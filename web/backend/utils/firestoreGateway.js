@@ -41,6 +41,17 @@ export class FirestoreDegradedError extends Error {
 }
 export const isDegraded = (e) => Boolean(e?.firestoreDegraded);
 
+/** Provenance: set on an error that came out of the Firestore SDK (or our own refusal), so that a quota or unavailable error from
+ *  ANY other library (another Google API's "Quota exceeded", a different gRPC service with code 8 or 14) is not taken for Firestore. */
+export const FIRESTORE_ORIGIN = Symbol.for('riddleverse.firestoreOrigin');
+export function markFirestoreError(err) {
+  if (err && typeof err === 'object' && !err[FIRESTORE_ORIGIN]) {
+    try { Object.defineProperty(err, FIRESTORE_ORIGIN, { value: true, enumerable: false, configurable: true }); } catch { /* frozen error: leave it */ }
+  }
+  return err;
+}
+export const isFirestoreOrigin = (e) => Boolean(e?.[FIRESTORE_ORIGIN] || e?.firestoreDegraded);
+
 /** 'quota' | 'unavailable' | 'deadline' | 'breaker' | 'budget' | null (any other error: not an availability problem). */
 export function classify(err) {
   if (!err) return null;
@@ -214,7 +225,12 @@ export function createGateway(opts = {}) {
     failed(kind, err, feature = currentFeature()) {
       rollDay();
       const cls = classify(err);
-      if (!cls || cls === 'breaker' || cls === 'budget') return cls;
+      if (cls === 'breaker' || cls === 'budget') return cls;
+      if (!cls) {                                                // Firestore answered (permission denied, not found...): it is reachable
+        if (s.breakers[group(kind)].state === 'half-open') close(group(kind));
+        else s.breakers[group(kind)].consecutive = 0;
+        return cls;
+      }
       s.errors[cls] += 1; featureStats(feature).errors += 1; s.dirty = true;
       const st = currentStore(); if (st) st.degraded = true;   // the request that hit it was degraded, whatever it answers
       const g = group(kind);

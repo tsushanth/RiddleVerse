@@ -2,8 +2,22 @@
 // is open or the day's budget is used up, gives it a deadline, counts the documents it read or wrote, classifies and
 // observes its failure (also when the caller swallows the error: the streak job once burned the free quota unseen), and
 // rethrows the SDK's own error unchanged. Wraps the promise-returning methods on the Firestore classes once, at startup.
+//
+// WHICH LAYER, AND WHY. In @google-cloud/firestore 7.11.6 (the locked version) the public operations call each other:
+//   DocumentReference.get -> Firestore.getAll;  set/create/update/delete -> new WriteBatch().commit();  CollectionReference.add
+//   -> DocumentReference.create -> WriteBatch.commit.  Only Query.get stands alone.
+// We wrap the PUBLIC operations (what the app calls: get, set, update, create, delete, add, Query.get, getAll, commit,
+// runTransaction, listCollections) and make the OUTERMOST one the only one that counts: a re-entrancy flag (AsyncLocalStorage)
+// makes every nested call a plain pass-through. The alternative, wrapping the lowest-level RPC (Firestore.request /
+// requestStream), would give exact counts but those are @private/@internal and one of them returns a raw stream whose documents
+// would have to be counted from 'data' events; a minor SDK release can rename them. The public surface is stable, the
+// documents read or written are in the results we already receive, and the outermost call is also the one the app waits on,
+// so the deadline and the half-open probe sit at the right place.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { isFirestoreQuotaError, reportFirestoreQuota } from './failureReporter.js';
-import { gateway as defaultGateway, FirestoreDegradedError, isDegraded } from './firestoreGateway.js';
+import { gateway as defaultGateway, FirestoreDegradedError, isDegraded, markFirestoreError } from './firestoreGateway.js';
+
+const nested = new AsyncLocalStorage();
 
 // method -> [quota counter, how many documents the answer counts for]
 const size = (r) => (typeof r?.size === 'number' ? Math.max(1, r.size) : Array.isArray(r) ? Math.max(1, r.length) : 1);
@@ -41,9 +55,10 @@ export function installFirestoreQuotaGuard(classes, onQuota = reportFirestoreQuo
       if (typeof orig !== 'function' || orig.__quotaGuard) continue;
       const isTxn = m === 'runTransaction';
       const fn = function (...args) {
-        let out;
+        if (nested.getStore()) return orig.apply(this, args);           // inside an outer guarded call: it counts, not us
         try { gw.before(kind); } catch (e) { return Promise.reject(e); }
-        try { out = orig.apply(this, args); } catch (e) { gw.failed(kind, e); throw e; }
+        let out;
+        try { out = nested.run(true, () => orig.apply(this, args)); } catch (e) { markFirestoreError(e); gw.failed(kind, e); throw e; }
         if (!out || typeof out.then !== 'function') return out;
         let timer;
         const deadline = new Promise((_, reject) => {
@@ -56,6 +71,7 @@ export function installFirestoreQuotaGuard(classes, onQuota = reportFirestoreQuo
           (e) => {
             clearTimeout(timer);
             if (isDegraded(e)) { gw.failed(kind, e); return; }
+            markFirestoreError(e);                                       // provenance: this error came from the Firestore SDK
             const cls = gw.failed(kind, e);
             if (cls !== 'quota' && !isFirestoreQuotaError(e)) return;
             if (READS.has(m)) readRejectedAt = Date.now();
