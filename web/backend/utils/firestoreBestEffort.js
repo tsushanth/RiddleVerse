@@ -16,7 +16,7 @@ export async function firestoreRead(read, { timeoutMs = READ_DEADLINE_MS, now = 
     }
     // The breaker is open or today's read budget is used up (utils/firestoreGateway.js): do not even start the read.
     const why = gateway.refusal('reads', now());
-    if (why) throw new FirestoreDegradedError(why);
+    if (why) { gateway.noteRefused(why); throw new FirestoreDegradedError(why); }
     let timer;
     try {
         return await Promise.race([

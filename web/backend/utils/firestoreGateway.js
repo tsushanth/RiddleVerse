@@ -207,13 +207,18 @@ export function createGateway(opts = {}) {
     /** Optional-work gate for code that can skip a Firestore read without calling the SDK: true = go ahead. */
     allows(kind = 'reads') { return gw.refusal(kind) === null; },
 
+    /** Records a call that was refused before reaching the SDK (also used by firestoreRead, which checks first). */
+    noteRefused(why, feature = currentFeature()) {
+      s.refused[why] += 1; s.dirty = true; featureStats(feature).refused += 1;
+      const st = currentStore(); if (st) st.degraded = true;
+    },
+
     /** Throws FirestoreDegradedError when the call must not be made. kind: 'reads' | 'writes' | 'deletes'. */
     before(kind, feature = currentFeature()) {
       const why = gw.refusal(kind);
       const b = s.breakers[group(kind)];
       if (why) {
-        s.refused[why] += 1; s.dirty = true; featureStats(feature).refused += 1;
-        const st = currentStore(); if (st) st.degraded = true;
+        gw.noteRefused(why, feature);
         throw new FirestoreDegradedError(why, why === 'breaker' ? b.reason : kind);
       }
       if (b.state !== 'closed') { b.state = 'half-open'; b.probeAt = now(); return { probe: true }; } // this call is the probe

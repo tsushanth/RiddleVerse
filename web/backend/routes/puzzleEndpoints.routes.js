@@ -4,7 +4,7 @@ import { supabase } from '../config/database.js';
 import { db } from '../config/firebaseAdmin.js';
 import { ensureUserDoc, firestoreRead } from '../utils/firestoreBestEffort.js';
 import { essential } from '../utils/firestoreGateway.js';
-import { loadBatchProgress, saveBatchProgress } from '../services/batchProgress.js';
+import { loadBatchProgress, saveBatchProgress, legacyPositions } from '../services/batchProgress.js';
 import { riddleVerseRateLimit } from '../config/middleware.js';
 import { normalizeDifficulty } from '../utils/puzzleUtils.js';
 import { userLimitService } from '../services/userLimitService.js';
@@ -197,9 +197,12 @@ router.post("/batch-fetch-puzzles", async (req, res) => {
         // budget never restarts a path from its first puzzle. A position that only exists in Firestore is read once and moved over.
         const { progress } = await loadBatchProgress({
             supabase, userId, puzzleTypes, difficulty,
-            readLegacy: () => essential(async () => {
-                const userDoc = await firestoreRead(() => db.collection("users").doc(userId).get());
-                return userDoc.exists ? userDoc.data()?.lastPuzzleProgress || {} : {};
+            readLegacy: () => legacyPositions.lookup(userId, (exempt) => {
+                const read = async () => {
+                    const userDoc = await firestoreRead(() => db.collection("users").doc(userId).get());
+                    return userDoc.exists ? userDoc.data()?.lastPuzzleProgress || {} : {};
+                };
+                return exempt ? essential(read) : read();   // past the per-minute / per-day cap it is an ordinary, budgeted read
             }),
         });
 
