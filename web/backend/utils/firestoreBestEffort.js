@@ -3,6 +3,7 @@
 // that can do without the answer gets a deadline, and after a quota rejection such reads are skipped for a while.
 import { readQuotaRejectedAt } from './firestoreQuotaGuard.js';
 import { isFirestoreQuotaError } from './failureReporter.js';
+import { gateway, FirestoreDegradedError } from './firestoreGateway.js';
 
 export const READ_DEADLINE_MS = 4000;
 export const SKIP_AFTER_QUOTA_MS = 60_000;
@@ -14,6 +15,9 @@ export async function firestoreRead(read, { timeoutMs = READ_DEADLINE_MS, now = 
     if (now() - readQuotaRejectedAt() < SKIP_AFTER_QUOTA_MS) {
         throw unavailable('Firestore read skipped: quota used up', { quotaSkip: true });
     }
+    // The breaker is open or today's read budget is used up (utils/firestoreGateway.js): do not even start the read.
+    const why = gateway.refusal('reads', now());
+    if (why) throw new FirestoreDegradedError(why);
     let timer;
     try {
         return await Promise.race([

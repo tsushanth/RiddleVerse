@@ -37,7 +37,7 @@ export function buildChecks({ supabase, getDb, workerUrl, fetchFn = fetch, now =
         await firestoreRead(() => db.collection('health_check').doc('test').get(), { timeoutMs: firestoreTimeoutMs, now });
       } catch (e) {
         if (!isFirestoreUnavailable(e)) throw e;
-        return { degraded: e.timeout ? 'timeout' : 'quota' };
+        return { degraded: e.timeout ? 'timeout' : e.firestoreDegraded === 'budget' ? 'budget' : 'quota' };
       }
       db[OK_AT] = now();
       return undefined;
