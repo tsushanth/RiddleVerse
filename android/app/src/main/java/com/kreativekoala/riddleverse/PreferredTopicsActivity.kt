@@ -123,11 +123,18 @@ fun PreferredTopicsScreen(onSaveComplete: () -> Unit) {
             isLoading = false
             return@LaunchedEffect
         }
-        db.collection("user_topics").document(userEmail).get().addOnSuccessListener { doc ->
+        // Optional: no spinner for more than a few seconds when Firestore is over quota, down or slow.
+        if (!FirestoreGate.allows()) { isLoading = false; return@LaunchedEffect }
+        val loadTimeout = android.os.Handler(android.os.Looper.getMainLooper())
+        val release = Runnable { isLoading = false }
+        loadTimeout.postDelayed(release, LOAD_TOPICS_TIMEOUT_MS)
+        FirestoreGate.watch(db.collection("user_topics").document(userEmail).get()).addOnSuccessListener { doc ->
             val topics = doc.get("topics") as? List<String> ?: emptyList()
             selectedTopics = topics.toMutableList()
+            loadTimeout.removeCallbacks(release)
             isLoading = false
         }.addOnFailureListener {
+            loadTimeout.removeCallbacks(release)
             isLoading = false
         }
     }
@@ -665,6 +672,12 @@ fun BottomActionButton(
     }
 }
 
+/** How long saving topics waits for Firestore before letting the user go (the SDK keeps the write queued). */
+private const val SAVE_TOPICS_TIMEOUT_MS = 8_000L
+
+/** How long the topic list waits for Firestore before showing an empty list. */
+private const val LOAD_TOPICS_TIMEOUT_MS = 5_000L
+
 // New function to handle the two-step process
 private fun saveTopicsAndGeneratePuzzles(
     selectedTopics: List<String>,
@@ -682,12 +695,25 @@ private fun saveTopicsAndGeneratePuzzles(
         onComplete()
         return
     }
+    // Firestore is optional. The write goes to the SDK, which queues it on disk (persistence is on) and sends it when it can, even
+    // after the app is killed, so nothing here needs to wait for the server. When Firestore is known to be down the write is still
+    // handed over and the screen is released at once; when it does not answer within SAVE_TOPICS_TIMEOUT_MS the screen is released too,
+    // without a message (nothing was lost: the write is queued). Topics are NOT copied into the guest-only local store: a signed-in
+    // account never reads it, and a stale copy could later be pushed over the account's own topics.
+    val topicsWrite = { db.collection("user_topics").document(userEmail).set(mapOf("topics" to selectedTopics)) }
+    if (!FirestoreGate.allows()) { topicsWrite(); onComplete(); return }
     onSavingStateChange(true)
 
+    val answered = java.util.concurrent.atomic.AtomicBoolean(false)
+    val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    val onTimeout = Runnable { if (answered.compareAndSet(false, true)) { onSavingStateChange(false); onComplete() } }
+    handler.postDelayed(onTimeout, SAVE_TOPICS_TIMEOUT_MS)
+
     // Step 1: Save topics to Firestore
-    db.collection("user_topics").document(userEmail)
-        .set(mapOf("topics" to selectedTopics))
+    FirestoreGate.watch(topicsWrite())
         .addOnSuccessListener {
+            if (!answered.compareAndSet(false, true)) return@addOnSuccessListener // the timeout already released the screen
+            handler.removeCallbacks(onTimeout)
             onSavingStateChange(false)
 
             // Show immediate success message and exit
@@ -731,6 +757,8 @@ private fun saveTopicsAndGeneratePuzzles(
             }
         }
         .addOnFailureListener { e ->
+            if (!answered.compareAndSet(false, true)) return@addOnFailureListener
+            handler.removeCallbacks(onTimeout)
             onSavingStateChange(false)
             Toast.makeText(
                 context,

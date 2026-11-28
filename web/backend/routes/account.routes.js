@@ -4,7 +4,7 @@ import { supabase } from '../config/database.js';
 import { admin, db } from '../config/firebaseAdmin.js';
 import { hasNotificationAdminKey } from '../middleware/notificationAuth.js';
 import { callerIsUid } from '../middleware/callerIdentity.js';
-import { firestoreRead } from '../utils/firestoreBestEffort.js';
+import { firestoreRead, answerDegraded } from '../utils/firestoreBestEffort.js';
 import { isOwnAccount } from '../middleware/accountReads.js';
 
 const router = express.Router();
@@ -240,6 +240,7 @@ router.post('/save-user-preferences', async (req, res) => {
         });
 
     } catch (error) {
+        if (answerDegraded(res, error)) return; // Firestore unavailable: 503 + Retry-After, not a 500 and not a failure report
         console.error('❌ Error saving user preferences:', error);
         res.status(500).json({
             success: false,

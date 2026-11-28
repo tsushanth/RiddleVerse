@@ -604,6 +604,8 @@ class AnalyticsManager private constructor(
         puzzleType: String,
         params: Map<String, Any>
     ) {
+        // Optional analytics: skipped while Firestore is down or over its free quota (FirestoreGate), never allowed to throw.
+        if (!FirestoreGate.allows()) return
         try {
             val firestore = FirebaseFirestore.getInstance()
             val analyticsData = hashMapOf<String, Any>(
@@ -619,8 +621,8 @@ class AnalyticsManager private constructor(
             }
 
             // Use the same collection name as iOS
-            firestore.collection("puzzle_analytics")
-                .add(analyticsData)
+            FirestoreGate.watch(firestore.collection("puzzle_analytics")
+                .add(analyticsData))
                 .addOnSuccessListener {
                     Log.d("Analytics", "📊 Stored analytics event in Firebase: $eventName for $puzzleType")
                 }

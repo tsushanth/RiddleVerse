@@ -29,6 +29,8 @@ class CompetitiveRankingManager private constructor() {
         private const val COLLECTION_GLOBAL_STATS = "global_puzzle_stats"
         private const val COLLECTION_USER_RANKINGS = "user_rankings"
         private const val TAG = "CompetitiveRanking"
+        /** The completion screen shows a spinner while this runs: Firestore gets this long, then the ranking card is simply skipped. */
+        const val RANKING_TIMEOUT_MS = 5_000L
     }
 
     private val firestore = FirebaseFirestore.getInstance()
@@ -90,7 +92,9 @@ class CompetitiveRankingManager private constructor() {
         difficulty: String,
         sessionScore: Int
     ): RankingImprovement? = withContext(Dispatchers.IO) {
-        try {
+        // Rankings are optional: a deadline and the breaker keep the completion screen from waiting on Firestore
+        // (used-up quota, offline, slow), and any failure just means no ranking card.
+        FirestoreGate.read(RANKING_TIMEOUT_MS) {
             Log.d(TAG, "🎯 Submitting score: $sessionScore for $puzzleType ($difficulty)")
 
             // Get current user ranking
@@ -101,7 +105,7 @@ class CompetitiveRankingManager private constructor() {
             // Only update if this is a new best score
             if (sessionScore <= oldBestScore) {
                 Log.d(TAG, "💭 Score $sessionScore not better than best $oldBestScore, no ranking update")
-                return@withContext null
+                return@read null
             }
 
             // Get global stats to calculate percentile
@@ -125,10 +129,6 @@ class CompetitiveRankingManager private constructor() {
                 rankingMessage = generateRankingMessage(oldPercentile, newPercentile, percentileGain),
                 showAnimation = percentileGain >= 5 // Show animation for 5%+ improvement
             )
-
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to submit score and get improvement", e)
-            null
         }
     }
 
@@ -140,12 +140,12 @@ class CompetitiveRankingManager private constructor() {
         puzzleType: String,
         difficulty: String
     ): CompetitiveInsight? = withContext(Dispatchers.IO) {
-        try {
+        FirestoreGate.read(RANKING_TIMEOUT_MS) {
             val userRanking = getUserRanking(userId, puzzleType, difficulty)
             val globalStats = getGlobalStats(puzzleType, difficulty)
 
             if (userRanking == null || globalStats == null) {
-                return@withContext null
+                return@read null
             }
 
             val currentPercentile = userRanking.currentPercentile
@@ -160,10 +160,6 @@ class CompetitiveRankingManager private constructor() {
                 competitiveMessage = generateCompetitiveMessage(currentPercentile, globalStats.totalPlayers),
                 performanceLevel = getPerformanceLevel(currentPercentile)
             )
-
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to get competitive insight", e)
-            null
         }
     }
 
@@ -175,20 +171,16 @@ class CompetitiveRankingManager private constructor() {
         puzzleType: String,
         difficulty: String
     ): UserRankingData? = withContext(Dispatchers.IO) {
-        try {
-            val docId = "${userId}_${puzzleType}_${difficulty}"
-            val doc = firestore.collection(COLLECTION_USER_RANKINGS)
-                .document(docId)
-                .get()
-                .await()
+        // No catch here: a failure must reach FirestoreGate.read, which opens the breaker and ends the whole attempt.
+        val docId = "${userId}_${puzzleType}_${difficulty}"
+        val doc = firestore.collection(COLLECTION_USER_RANKINGS)
+            .document(docId)
+            .get()
+            .await()
 
-            if (doc.exists()) {
-                doc.toObject(UserRankingData::class.java)
-            } else {
-                null
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to get user ranking", e)
+        if (doc.exists()) {
+            doc.toObject(UserRankingData::class.java)
+        } else {
             null
         }
     }
@@ -203,6 +195,7 @@ class CompetitiveRankingManager private constructor() {
         newBestScore: Int,
         newPercentile: Int
     ) = withContext(Dispatchers.IO) {
+        if (!FirestoreGate.allows()) return@withContext
         try {
             val docId = "${userId}_${puzzleType}_${difficulty}"
             val rankingData = UserRankingData(
@@ -214,12 +207,13 @@ class CompetitiveRankingManager private constructor() {
                 lastUpdated = System.currentTimeMillis()
             )
 
-            firestore.collection(COLLECTION_USER_RANKINGS)
+            // Not awaited: a write only completes when the server acknowledges it, which never happens offline or over quota.
+            // A set() IS queued on disk by the SDK (persistence is on) and retried; the screen does not wait, and the gate hears how it ended.
+            FirestoreGate.watch(firestore.collection(COLLECTION_USER_RANKINGS)
                 .document(docId)
-                .set(rankingData)
-                .await()
+                .set(rankingData))
 
-            Log.d(TAG, "✅ Updated user ranking: $newPercentile percentile")
+            Log.d(TAG, "✅ Queued user ranking update: $newPercentile percentile")
 
         } catch (e: Exception) {
             Log.e(TAG, "❌ Failed to update user ranking", e)
@@ -233,22 +227,17 @@ class CompetitiveRankingManager private constructor() {
         puzzleType: String,
         difficulty: String
     ): GlobalPuzzleStats? = withContext(Dispatchers.IO) {
-        try {
-            val docId = "${puzzleType}_${difficulty}"
-            val doc = firestore.collection(COLLECTION_GLOBAL_STATS)
-                .document(docId)
-                .get()
-                .await()
+        val docId = "${puzzleType}_${difficulty}"
+        val doc = firestore.collection(COLLECTION_GLOBAL_STATS)
+            .document(docId)
+            .get()
+            .await()
 
-            if (doc.exists()) {
-                doc.toObject(GlobalPuzzleStats::class.java)
-            } else {
-                // Create initial stats if none exist
-                createInitialGlobalStats(puzzleType, difficulty)
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to get global stats", e)
-            null
+        if (doc.exists()) {
+            doc.toObject(GlobalPuzzleStats::class.java)
+        } else {
+            // Create initial stats if none exist
+            createInitialGlobalStats(puzzleType, difficulty)
         }
     }
 
@@ -260,11 +249,15 @@ class CompetitiveRankingManager private constructor() {
         difficulty: String,
         newScore: Int
     ) = withContext(Dispatchers.IO) {
+        if (!FirestoreGate.allows()) return@withContext
         try {
             val docId = "${puzzleType}_${difficulty}"
             val docRef = firestore.collection(COLLECTION_GLOBAL_STATS).document(docId)
 
-            firestore.runTransaction { transaction ->
+            // Not awaited: a transaction needs the server, so offline it would hold the screen. Unlike set(), a transaction is NOT queued
+            // on disk and retried by the SDK: offline or over quota it fails and this global-stats update is simply dropped, which is
+            // harmless (the stats are an approximation built from many players).
+            FirestoreGate.watch(firestore.runTransaction { transaction ->
                 val snapshot = transaction.get(docRef)
                 val currentStats = if (snapshot.exists()) {
                     snapshot.toObject(GlobalPuzzleStats::class.java) ?: createDefaultGlobalStats(puzzleType, difficulty)
@@ -297,9 +290,9 @@ class CompetitiveRankingManager private constructor() {
                 )
 
                 transaction.set(docRef, updatedStats)
-            }.await()
+            })
 
-            Log.d(TAG, "✅ Updated global stats with score: $newScore")
+            Log.d(TAG, "✅ Queued global stats update with score: $newScore")
 
         } catch (e: Exception) {
             Log.e(TAG, "❌ Failed to update global stats", e)
@@ -397,9 +390,9 @@ class CompetitiveRankingManager private constructor() {
         return createDefaultGlobalStats(puzzleType, difficulty).also { stats ->
             // Save to Firebase
             val docId = "${puzzleType}_${difficulty}"
-            firestore.collection(COLLECTION_GLOBAL_STATS)
+            if (FirestoreGate.allows()) FirestoreGate.watch(firestore.collection(COLLECTION_GLOBAL_STATS)
                 .document(docId)
-                .set(stats)
+                .set(stats))
         }
     }
 

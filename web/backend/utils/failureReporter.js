@@ -27,6 +27,19 @@ export function reportBackendError(req, err, statusCode) {
   void post('backend_error', `${req.method} ${req.path ?? ''}`, err, { status: String(statusCode) }, 5000);
 }
 
+/** Daily gauges for the reporter's usage dashboard: [{metric, value, day?}] (idempotent per metric and day). Never throws. */
+export async function reportUsage(items) {
+  if (DISABLED || !items?.length) return;
+  try {
+    await fetch(ENDPOINT.replace(/\/v1\/report$/, '/v1/usage'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Report-Key': KEY },
+      body: JSON.stringify(items.slice(0, 50)),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch { /* usage gauges must never cause a failure of their own */ }
+}
+
 /** A background job or flow failed (worker, queue, cron). */
 export function reportFailure(flow, err, context = {}) {
   void post('failure', flow, err, context, 5000);

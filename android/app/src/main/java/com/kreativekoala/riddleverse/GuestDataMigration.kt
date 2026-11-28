@@ -195,10 +195,11 @@ object GuestDataMigration {
         val raw = prefs.getString(TOPICS_KEY, null)
         if (raw.isNullOrBlank() || email.isNullOrBlank()) return
         val topics = raw.split("\n").filter { it.isNotBlank() }
+        if (!FirestoreGate.allows()) return // optional: the topics stay on the phone and are copied on a later sign-in
         val doc = com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("user_topics").document(email)
-        doc.get().addOnSuccessListener { snap ->
+        FirestoreGate.watch(doc.get()).addOnSuccessListener { snap ->
             if (!snap.exists() || (snap.get("topics") as? List<*>).isNullOrEmpty()) {
-                doc.set(mapOf("topics" to topics)).addOnSuccessListener { prefs.edit().remove(TOPICS_KEY).apply() }
+                FirestoreGate.watch(doc.set(mapOf("topics" to topics))).addOnSuccessListener { prefs.edit().remove(TOPICS_KEY).apply() }
             } else {
                 prefs.edit().remove(TOPICS_KEY).apply() // account already has topics; theirs win
             }

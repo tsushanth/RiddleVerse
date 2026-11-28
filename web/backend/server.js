@@ -64,7 +64,11 @@ import { startSubscriptionSweep } from './services/playPurchases.js';
 import { createDeepHealthHandler, buildChecks as buildDeepChecks } from './services/deepHealth.js';
 import { wordFrequencyManager } from './services/wordFrequencyManager.js';
 import { errorHandler, reportUnhandled5xx } from './middleware/errorHandler.js';
-import { reportCrash, reportFailure } from './utils/failureReporter.js';
+import { firestoreFeature } from './middleware/firestoreFeature.js';
+import firestoreUsageRoutes from './routes/firestoreUsage.routes.js';
+import { createUsageReporter, createSupabaseUsageStore } from './services/firestoreUsage.js';
+import { createMonitor } from './services/firestoreMonitor.js';
+import { reportCrash, reportFailure, reportUsage } from './utils/failureReporter.js';
 
 // New simple daily puzzle system (in-memory, no Redis)
 import { refreshDailyPuzzles } from './services/dailyPuzzles.js';
@@ -107,6 +111,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 // The app's language (Accept-Language / x-app-language / ?lang=) -> req.contentLang, used by LLM prompts, caches and push.
 app.use(contentLanguageMiddleware);
+app.use(firestoreFeature); // which route spends Firestore quota, and whether a 5xx was only Firestore being degraded
 
 // Security middleware
 app.use((req, res, next) => {
@@ -142,6 +147,28 @@ async function initializeStreakNotificationService() {
     }
 }
 
+// Firestore use: counters to the Supabase table firestore_usage_daily, alerts through the failure reporter (see services/firestoreUsage.js).
+// Measuring never reads or writes Firestore. Does nothing without Supabase or in tests.
+const firestoreUsage = (supabase && !process.env.NODE_TEST_CONTEXT)
+    ? createUsageReporter({ store: createSupabaseUsageStore(supabase), report: reportFailure, pushUsage: reportUsage })
+    : null;
+// Cloud Monitoring's Firestore counters (all clients, including the Android SDK), polled at most every 10 min, from the health probe's
+// hits. Needs the Monitoring Viewer role on the Firebase service account; without it the server's own counters work alone.
+let firestoreProject = process.env.GOOGLE_CLOUD_PROJECT;
+try { firestoreProject = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_KEY || '{}').project_id || firestoreProject; } catch { /* no project: the monitor stays off */ }
+const firestoreMonitor = (firestoreUsage && firestoreProject && firebaseApp.apps?.length)
+    ? createMonitor({
+        projectId: firestoreProject,
+        getAccessToken: async () => (await firebaseApp.app().options.credential.getAccessToken()).access_token,
+        usage: firestoreUsage,
+        alertOnce: (name, flow, message, ctx) => firestoreUsage.alertOnce(name, flow, message, ctx),
+    })
+    : null;
+app.locals.firestoreMonitor = firestoreMonitor;
+function startFirestoreUsage() {
+    try { firestoreUsage?.start(); } catch (error) { console.error('Failed to start Firestore usage reporting:', error.message); }
+}
+
 // Server initialization
 async function initializeServer() {
     try {
@@ -159,6 +186,7 @@ async function initializeServer() {
         startForgeInvariantMonitor({ supabase });
         // Credits renewed subscriptions; does nothing until GOOGLE_PLAY_SERVICE_ACCOUNT_JSON is set.
         startSubscriptionSweep({ db: supabase });
+        startFirestoreUsage();
         const cacheInitResult = await initializeDailyPuzzleSystem();
 
         if (!cacheInitResult.success) {
@@ -193,6 +221,7 @@ async function initializeServer() {
 
 // Health check endpoints
 app.get('/api/health', (req, res) => {
+    firestoreMonitor?.maybeTick(); // a timestamp compare; polls Cloud Monitoring when one is due (see services/firestoreMonitor.js)
     if (lastHealthCheck && (Date.now() - lastHealthCheck.timestamp) < HEALTH_CHECK_CACHE_DURATION) {
         const statusCode = lastHealthCheck.healthy ? 200 : 503;
         return res.status(statusCode).json({
@@ -281,6 +310,7 @@ app.use('/api/leaderboard', writeRateLimit, leaderboardRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api', userConfigRoutes);
 app.use('/', adminRoutes);
+app.use('/api/admin', firestoreUsageRoutes); // GET /api/admin/firestore-usage (admin key): breaker, budget, reads and writes today
 app.use('/api/analytics', analyticsRoutes);
 app.use('/auth', authRoutes);
 app.use('/api/auth', authLinkRoutes);
@@ -667,11 +697,14 @@ for (const evt of ['uncaughtException', 'unhandledRejection']) {
     });
 }
 
-// Graceful shutdown (Fly sends SIGTERM when stopping the machine): flush pending spend rows, capped at 2.5 s, then exit.
-process.on('SIGTERM', () => {
+// Graceful shutdown (Fly stops a machine with SIGINT by default, SIGTERM when configured): flush pending spend rows and the
+// Firestore usage counters, capped at 2.5 s, then exit.
+const shutdown = () => {
     const cap = new Promise((resolve) => setTimeout(resolve, 2500));
-    Promise.race([llm.flush().catch(() => {}), cap]).finally(() => process.exit(0));
-});
+    Promise.race([Promise.all([llm.flush().catch(() => {}), firestoreUsage?.flush()]), cap]).finally(() => process.exit(0));
+};
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
 
 const PORT = process.env.PORT || 8080;
 

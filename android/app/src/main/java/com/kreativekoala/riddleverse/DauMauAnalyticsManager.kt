@@ -30,21 +30,30 @@ class DauMauAnalyticsManager private constructor() {
     private val firestore = FirebaseFirestore.getInstance()
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
+    // One write per user per day / month: this used to run on every app start (2 writes each) against the free 20,000 a day.
+    // The documents only record who was active, so once is enough. The last day and month written are kept in SharedPreferences, so a
+    // cold start on the same day writes nothing (a process-only memory still cost 2 writes per launch).
+    private val dauOnce = OncePerKey(PrefsLastKey({ firestore.app.applicationContext }, "dau_last"))
+    private val mauOnce = OncePerKey(PrefsLastKey({ firestore.app.applicationContext }, "mau_last"))
+
 
 
     // MARK: - Track Daily Active User
     fun trackDailyActiveUser(userId: String = getCurrentUserId()) {
         if (userId.isEmpty()) return
+        val today = getCurrentDateString()
+        val key = "$today:$userId"
+        if (!dauOnce.first(key)) return
+        if (!FirestoreGate.allows()) { dauOnce.forget(key); return } // optional: skipped while Firestore is down or over quota
 
         scope.launch {
             try {
-                val today = getCurrentDateString()
                 val dauDocument = firestore
                     .collection("daily_active_users")
                     .document(today)
 
                 // Use merge to avoid overwriting existing data
-                dauDocument.set(
+                FirestoreGate.watch(dauDocument.set(
                     mapOf(
                         "users" to mapOf(userId to mapOf(
                             "last_seen" to System.currentTimeMillis(),
@@ -54,9 +63,11 @@ class DauMauAnalyticsManager private constructor() {
                         "timestamp" to System.currentTimeMillis()
                     ),
                     com.google.firebase.firestore.SetOptions.merge()
-                ).addOnSuccessListener {
+                )).addOnSuccessListener {
                     Log.d(TAG, "✅ DAU tracked for user $userId on $today")
                 }.addOnFailureListener { e ->
+                    // Retry on a later launch only when the failure is transient; a rejected document (e.g. too large) must not retry on every foreground.
+                    if (classifyFirestoreFailure(e) != FsFailure.OTHER) dauOnce.forget(key)
                     Log.e(TAG, "❌ Failed to track DAU: ${e.message}")
                 }
 
@@ -69,15 +80,18 @@ class DauMauAnalyticsManager private constructor() {
     // MARK: - Track Monthly Active User
     fun trackMonthlyActiveUser(userId: String = getCurrentUserId()) {
         if (userId.isEmpty()) return
+        val currentMonth = getCurrentMonthString()
+        val key = "$currentMonth:$userId"
+        if (!mauOnce.first(key)) return
+        if (!FirestoreGate.allows()) { mauOnce.forget(key); return }
 
         scope.launch {
             try {
-                val currentMonth = getCurrentMonthString()
                 val mauDocument = firestore
                     .collection("monthly_active_users")
                     .document(currentMonth)
 
-                mauDocument.set(
+                FirestoreGate.watch(mauDocument.set(
                     mapOf(
                         "users" to mapOf(userId to mapOf(
                             "last_seen" to System.currentTimeMillis(),
@@ -88,9 +102,10 @@ class DauMauAnalyticsManager private constructor() {
                         "timestamp" to System.currentTimeMillis()
                     ),
                     com.google.firebase.firestore.SetOptions.merge()
-                ).addOnSuccessListener {
+                )).addOnSuccessListener {
                     Log.d(TAG, "✅ MAU tracked for user $userId in $currentMonth")
                 }.addOnFailureListener { e ->
+                    if (classifyFirestoreFailure(e) != FsFailure.OTHER) mauOnce.forget(key)
                     Log.e(TAG, "❌ Failed to track MAU: ${e.message}")
                 }
 
