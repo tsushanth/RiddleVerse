@@ -7,7 +7,7 @@ import fs from 'node:fs';
 
 console.warn = () => {};
 const { createGateway, FREE_LIMITS } = await import('../utils/firestoreGateway.js');
-const { createUsageReporter, createSupabaseUsageStore, thresholdMessage, breakerMessage, BREAKER_ALERT_COOLDOWN_MS } = await import('../services/firestoreUsage.js');
+const { createUsageReporter, createSupabaseUsageStore, thresholdMessage, breakerMessage, BREAKER_ALERT_COOLDOWN_MS, BREAKER_RECOVERY_MS } = await import('../services/firestoreUsage.js');
 const { installFirestoreQuotaGuard } = await import('../utils/firestoreQuotaGuard.js');
 
 const quota = () => Object.assign(new Error('8 RESOURCE_EXHAUSTED: Quota exceeded.'), { code: 8 });
@@ -161,16 +161,18 @@ async function episode(c, m) {
   await m.ref.get();                                                 // probe succeeds: closed
 }
 
-test('a breaker that flaps sends one email per breaker per six hours, not one per opening', async () => {
+test('a breaker that flaps sends one email, but a second outage after a full recovery emails again (even inside the six hours)', async () => {
   const c = clock(); const store = fakeStore(c); const reports = []; const m = machine(c, store, 'm1', reports);
   const breaker = () => reports.filter((r) => r.flow === 'firestore.breaker.reads').length;
-  for (let i = 0; i < 4; i++) await episode(c, m);                    // four separate episodes within a few minutes
+  for (let i = 0; i < 4; i++) await episode(c, m);                    // four episodes back to back: it never stayed closed
   assert.equal(m.gw.snapshot().breaker.reads.opens, 4);
   assert.equal(breaker(), 1);
-  c.tick(BREAKER_ALERT_COOLDOWN_MS - 10 * 60_000); await episode(c, m);
-  assert.equal(breaker(), 1, 'still inside the six hours');
-  c.tick(11 * 60_000); await episode(c, m);
-  assert.equal(breaker(), 2, 'a new email after the cool-down');
+  c.tick(5 * 60_000); await episode(c, m);
+  assert.equal(breaker(), 1, 'closed for only five minutes: still the same flapping');
+  c.tick(BREAKER_RECOVERY_MS + 1); await episode(c, m);
+  assert.equal(breaker(), 2, 'closed for a full recovery interval, then down again: a distinct outage');
+  c.tick(BREAKER_ALERT_COOLDOWN_MS + 1); await episode(c, m);
+  assert.equal(breaker(), 3, 'and after the cool-down in any case');
 });
 
 test('a failed probe re-opens the breaker without a new email', async () => {
@@ -184,7 +186,7 @@ test('a failed probe re-opens the breaker without a new email', async () => {
 });
 
 test('the cool-down holds across machines, restarts and midnight Pacific', async () => {
-  const c = clock(Date.parse('2026-11-29T07:30:00Z'));                // 23:30 PST
+  const c = clock(Date.parse('2026-11-29T07:55:00Z'));                // 23:55 PST
   const store = fakeStore(c); const ra = []; const rb = []; const rc = [];
   const a = machine(c, store, 'a', ra);
   await episode(c, a); await a.rep.flush();
@@ -192,7 +194,7 @@ test('the cool-down holds across machines, restarts and midnight Pacific', async
   const b = machine(c, store, 'b', rb);                               // another machine, or the same one after a restart
   await b.rep.refresh(); await episode(c, b);
   assert.equal(rb.filter((r) => r.flow.startsWith('firestore.breaker')).length, 0);
-  c.tick(60 * 60_000);                                                // 00:30 PST: a new Pacific day
+  c.tick(10 * 60_000);                                                // 00:05 PST: a new Pacific day, closed for only ten minutes
   const d = machine(c, store, 'd', rc);
   await d.rep.refresh(); await episode(c, d);
   assert.equal(rc.filter((r) => r.flow.startsWith('firestore.breaker')).length, 0, 'yesterday\'s alert time is still honoured');
@@ -221,4 +223,14 @@ test('the Supabase store pages its reads: more than 1000 scopes are not cut off,
   assert.equal(rows.some((r) => r.scope === 'monitor' && r.value === 41_000), true);
   assert.equal(rows.some((r) => r.scope === 'alerts'), true);
   assert.equal(rows.some((r) => r.counter.startsWith('feature:')), false, 'per-route counters are not needed and not loaded');
+});
+
+test('a recovery seen by one machine lets another machine email a second outage', async () => {
+  const c = clock(); const store = fakeStore(c); const ra = []; const rb = [];
+  const a = machine(c, store, 'a', ra); const b = machine(c, store, 'b', rb);
+  await episode(c, a); await a.rep.flush();
+  assert.equal(ra.length, 1);
+  c.tick(BREAKER_RECOVERY_MS + 1);
+  await b.rep.refresh(); await episode(c, b);
+  assert.equal(rb.filter((r) => r.flow.startsWith('firestore.breaker')).length, 1);
 });

@@ -16,6 +16,8 @@ import { gateway as defaultGateway, FREE_LIMITS } from '../utils/firestoreGatewa
 export const ALERT_LEVELS = Object.freeze([80, 100]);
 /** Breaker alerts: at most one email per breaker (reads / writes) per 6 hours, however often it flaps (shared across machines and restarts). */
 export const BREAKER_ALERT_COOLDOWN_MS = 6 * 3_600_000;
+/** ...unless the breaker stayed CLOSED for this long before opening again: that is a second, distinct outage, and it emails even inside the cool-down. */
+export const BREAKER_RECOVERY_MS = 15 * 60_000;
 const WORDS = { 50: 'half of', 80: 'four fifths of', 100: 'all of' };
 const TAIL = {
   50: 'nothing is degraded yet',
@@ -89,6 +91,7 @@ export function createUsageReporter({
   let disabledUntil = 0, lastUsagePush = 0, lastPrune = '', timers = [], warnedAt = 0, flushing = null;
   const pendingRows = new Map();   // 'alerts' scope counters to write at the next flush: flags (1) and breaker alert times (epoch seconds)
   const breakerAlertAt = { reads: 0, writes: 0 }; // ms; the latest breaker alert, from this process or (via refresh) any machine
+  const breakerClosedAt = { reads: 0, writes: 0 }; // ms; the latest time a breaker closed (recovered), likewise
   let flagsDay = '';
   const flagsToday = new Set();   // every flag under scope 'alerts' (threshold alerts and one-off notices), loaded by refresh()
 
@@ -107,11 +110,17 @@ export function createUsageReporter({
         // A failed probe re-opens the breaker: that is the same episode, not a new one. And an episode that flaps (open, closed, open)
         // must not email every time: one email per breaker per cool-down, whichever machine raised the last one.
         const g = d.group;
-        if (!d.reopened && now() - breakerAlertAt[g] >= BREAKER_ALERT_COOLDOWN_MS) {
+        const coolDownOver = now() - breakerAlertAt[g] >= BREAKER_ALERT_COOLDOWN_MS;
+        const recoveredSinceAlert = breakerClosedAt[g] > breakerAlertAt[g] && now() - breakerClosedAt[g] >= BREAKER_RECOVERY_MS;
+        if (!d.reopened && (coolDownOver || recoveredSinceAlert)) {
           breakerAlertAt[g] = now();
           pendingRows.set(`breaker_${g}_at`, Math.floor(now() / 1000));
           report(`firestore.breaker.${g}`, new Error(breakerMessage(g, d.reason)), { group: g, reason: d.reason });
         }
+        void flush();
+      } else if (event === 'breaker_close') {
+        breakerClosedAt[d.group] = now();
+        pendingRows.set(`breaker_${d.group}_closed_at`, Math.floor(now() / 1000));
         void flush();
       } else if (event === 'threshold') {
         if (!ALERT_LEVELS.includes(d.level)) { void flush(); return; }     // 50%: the daily gauges carry it, no email
@@ -141,7 +150,12 @@ export function createUsageReporter({
     return flushing;
   }
 
-  const noteBreakerAlert = (r) => { const m = /^breaker_(reads|writes)_at$/.exec(r.counter); if (m) breakerAlertAt[m[1]] = Math.max(breakerAlertAt[m[1]], Number(r.value) * 1000); };
+  const noteBreakerAlert = (r) => {
+    let m = /^breaker_(reads|writes)_at$/.exec(r.counter);
+    if (m) breakerAlertAt[m[1]] = Math.max(breakerAlertAt[m[1]], Number(r.value) * 1000);
+    m = /^breaker_(reads|writes)_closed_at$/.exec(r.counter);
+    if (m) breakerClosedAt[m[1]] = Math.max(breakerClosedAt[m[1]], Number(r.value) * 1000);
+  };
 
   /** Learns the other machines' totals, Cloud Monitoring's figure and today's alert flags. Never throws. */
   async function refresh() {
