@@ -64,6 +64,7 @@ import { startSubscriptionSweep } from './services/playPurchases.js';
 import { createDeepHealthHandler, buildChecks as buildDeepChecks } from './services/deepHealth.js';
 import { wordFrequencyManager } from './services/wordFrequencyManager.js';
 import { errorHandler, reportUnhandled5xx } from './middleware/errorHandler.js';
+import { firestoreFeature } from './middleware/firestoreFeature.js';
 import { reportCrash, reportFailure } from './utils/failureReporter.js';
 
 // New simple daily puzzle system (in-memory, no Redis)
@@ -107,6 +108,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 // The app's language (Accept-Language / x-app-language / ?lang=) -> req.contentLang, used by LLM prompts, caches and push.
 app.use(contentLanguageMiddleware);
+app.use(firestoreFeature); // which route spends Firestore quota, and whether a 5xx was only Firestore being degraded
 
 // Security middleware
 app.use((req, res, next) => {

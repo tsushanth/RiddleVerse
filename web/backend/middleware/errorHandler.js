@@ -1,4 +1,5 @@
 import { reportBackendError, isFirestoreQuotaError, reportFirestoreQuota } from '../utils/failureReporter.js';
+import { isFirestoreUnavailable } from '../utils/firestoreBestEffort.js';
 /**
  * Centralized error handling middleware
  */
@@ -99,6 +100,13 @@ export const errorHandler = (err, req, res, next) => {
         message = 'Request timeout';
     }
 
+    // Firestore is optional: quota, outage, deadline, open breaker or used-up budget answer 503 + Retry-After, marked
+    // `degraded` so the app can carry on without the feature. Not reported as a server failure: the breaker/budget alerts say so.
+    if (isFirestoreUnavailable(err)) {
+        if (isFirestoreQuotaError(err)) reportFirestoreQuota('express');
+        res.locals.failureReported = true;
+        return res.set('Retry-After', '60').status(503).json({ success: false, degraded: true, error: { message: 'Temporarily unavailable, please try again later' }, timestamp: new Date().toISOString() });
+    }
     if (isFirestoreQuotaError(err)) reportFirestoreQuota('express');
     if (statusCode >= 500) { res.locals.failureReported = true; reportBackendError(req, err, statusCode); }
 
@@ -166,7 +174,7 @@ export default {
 export const createUnhandled5xxReporter = (report = reportBackendError) => (req, res, next) => {
     res.on('finish', () => {
         try {
-            if (res.statusCode < 500 || res.locals?.failureReported) return;
+            if (res.statusCode < 500 || res.locals?.failureReported || res.locals?.firestoreDegraded) return; // a request that only failed because Firestore is degraded is not a new failure
             if (req.originalUrl?.startsWith('/api/health') || res.statusCode === 503 && req.path === '/health') return;
             const pattern = req.route?.path ? `${req.baseUrl || ''}${typeof req.route.path === 'string' ? req.route.path : ''}` : (req.baseUrl || 'unrouted');
             report({ method: req.method, path: pattern }, new Error(`Handler answered HTTP ${res.statusCode} after catching an error`), res.statusCode);

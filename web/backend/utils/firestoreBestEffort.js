@@ -3,7 +3,7 @@
 // that can do without the answer gets a deadline, and after a quota rejection such reads are skipped for a while.
 import { readQuotaRejectedAt } from './firestoreQuotaGuard.js';
 import { isFirestoreQuotaError } from './failureReporter.js';
-import { gateway, FirestoreDegradedError } from './firestoreGateway.js';
+import { gateway, FirestoreDegradedError, classify, currentStore } from './firestoreGateway.js';
 
 export const READ_DEADLINE_MS = 4000;
 export const SKIP_AFTER_QUOTA_MS = 60_000;
@@ -29,7 +29,22 @@ export async function firestoreRead(read, { timeoutMs = READ_DEADLINE_MS, now = 
     }
 }
 
-export const isFirestoreUnavailable = (e) => Boolean(e?.quotaSkip || e?.timeout || isFirestoreQuotaError(e));
+export const isFirestoreUnavailable = (e) => Boolean(e?.quotaSkip || e?.timeout || isFirestoreQuotaError(e) || ['quota', 'unavailable', 'deadline', 'breaker', 'budget'].includes(classify(e)));
+
+/**
+ * For a handler's catch block. When the error is Firestore being unavailable (quota, outage, deadline, open breaker, budget)
+ * answer instead of failing: with a `fallback` body the request still succeeds (200, `degraded: true`: reads the app can do
+ * without); without one the answer is 503 `{degraded: true}` with Retry-After (a write that did not happen). Neither is
+ * reported as a server failure: the breaker and budget alerts already say so. Returns true when it answered.
+ */
+export function answerDegraded(res, err, fallback) {
+    if (!isFirestoreUnavailable(err) || res.headersSent) return false;
+    res.locals.failureReported = true;
+    const st = currentStore(); if (st) st.degraded = true;
+    if (fallback !== undefined) { res.status(200).json({ ...fallback, degraded: true }); return true; }
+    res.set('Retry-After', '60').status(503).json({ success: false, degraded: true, error: 'Temporarily unavailable, please try again later' });
+    return true;
+}
 
 const seen = new Set();
 const MAX_SEEN = 5000;

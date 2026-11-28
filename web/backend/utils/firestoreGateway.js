@@ -50,7 +50,7 @@ export function classify(err) {
   const code = err.code;
   const msg = String(err.message || err.details || '');
   if (code === 8 || code === 'RESOURCE_EXHAUSTED' || /RESOURCE_EXHAUSTED|Quota exceeded/i.test(msg)) return 'quota';
-  if (code === 14 || code === 'UNAVAILABLE' || /\bUNAVAILABLE\b|ECONNRESET|ENOTFOUND|EAI_AGAIN/.test(msg)) return 'unavailable';
+  if (code === 14 || code === 'UNAVAILABLE' || /^\d+ UNAVAILABLE\b/.test(msg)) return 'unavailable';
   if (code === 4 || code === 'DEADLINE_EXCEEDED' || /DEADLINE_EXCEEDED/.test(msg)) return 'deadline';
   return null;
 }
@@ -75,6 +75,8 @@ export function pacificDayStart(ms = Date.now()) {
 const als = new AsyncLocalStorage();
 /** Runs fn with a feature label (route or job) that the counters are attributed to. */
 export const withFeature = (feature, fn) => als.run({ feature: String(feature).slice(0, 60), degraded: false }, fn);
+/** Starts a feature scope for the rest of the current async flow (an Express middleware after the body parsers). */
+export const enterFeature = (feature) => { const st = { feature: String(feature).slice(0, 60), degraded: false }; als.enterWith(st); return st; };
 export const currentStore = () => als.getStore();
 export const currentFeature = () => als.getStore()?.feature || 'background';
 
@@ -214,6 +216,7 @@ export function createGateway(opts = {}) {
       const cls = classify(err);
       if (!cls || cls === 'breaker' || cls === 'budget') return cls;
       s.errors[cls] += 1; featureStats(feature).errors += 1; s.dirty = true;
+      const st = currentStore(); if (st) st.degraded = true;   // the request that hit it was degraded, whatever it answers
       const g = group(kind);
       const b = s.breakers[g];
       if (b.state === 'half-open') { open(g, cls); return cls; }
