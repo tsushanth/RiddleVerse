@@ -1,0 +1,154 @@
+package com.kreativekoala.riddleverse
+
+import android.util.Log
+import com.google.android.gms.tasks.Task
+import com.google.firebase.firestore.FirebaseFirestoreException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
+
+/**
+ * Firestore is optional in RiddleVerse: it holds rankings, analytics counters and topic preferences, never puzzles. The
+ * project is on the free daily quota (50,000 reads, 20,000 writes) and 20,000 devices talk to it directly, so when it is
+ * used up, slow or unreachable every Firestore touch point must cost its own feature and nothing else: no crash, no
+ * spinner that never ends, no retry storm. Every Firestore call in the app goes through this gate.
+ *
+ *  - [read] gives a read a deadline and returns null instead of throwing or hanging;
+ *  - [allows] / [watch] guard fire-and-forget writes (analytics): skipped while the breaker is open, outcome recorded;
+ *  - the breaker opens at once on RESOURCE_EXHAUSTED (quota), after 3 in a row on UNAVAILABLE / deadline, stays open for a
+ *    window (1 min, doubling to 30 min on failed probes) and then lets ONE call through to test.
+ */
+enum class FsFailure { QUOTA, UNAVAILABLE, DEADLINE, OTHER }
+
+/** Maps a Firestore error to a class. `codeName` is FirebaseFirestoreException.Code.name when there is one. */
+fun classifyFirestoreFailure(codeName: String?, message: String?): FsFailure {
+    val text = "${codeName.orEmpty()} ${message.orEmpty()}"
+    return when {
+        codeName == "RESOURCE_EXHAUSTED" || text.contains("RESOURCE_EXHAUSTED") || text.contains("Quota exceeded", ignoreCase = true) -> FsFailure.QUOTA
+        codeName == "UNAVAILABLE" || text.contains("UNAVAILABLE") -> FsFailure.UNAVAILABLE
+        codeName == "DEADLINE_EXCEEDED" || text.contains("DEADLINE_EXCEEDED") -> FsFailure.DEADLINE
+        else -> FsFailure.OTHER
+    }
+}
+
+fun classifyFirestoreFailure(t: Throwable): FsFailure =
+    classifyFirestoreFailure((t as? FirebaseFirestoreException)?.code?.name, t.message)
+
+/** The breaker alone: no Android, no Firebase, so it is unit tested with a fake clock. */
+class FirestoreBreaker(
+    private val clock: () -> Long = System::currentTimeMillis,
+    private val quotaOpenMs: Long = 60_000L,
+    private val outageOpenMs: Long = 30_000L,
+    private val maxOpenMs: Long = 30 * 60_000L,
+    private val outageThreshold: Int = 3,
+    private val probeTimeoutMs: Long = 15_000L,
+) {
+    private var openUntil = 0L
+    private var windowMs = 0L
+    private var open = false
+    private var probeAt = 0L
+    private var consecutive = 0
+
+    val isOpen: Boolean @Synchronized get() = open
+
+    /** True when a call may be made. While open: false until the window is over, then true for ONE probe at a time. */
+    @Synchronized fun allows(): Boolean {
+        if (!open) return true
+        val now = clock()
+        if (now < openUntil) return false
+        if (probeAt != 0L && now - probeAt < probeTimeoutMs) return false // a probe is already out
+        probeAt = now
+        return true
+    }
+
+    @Synchronized fun success() {
+        consecutive = 0
+        open = false; windowMs = 0; probeAt = 0; openUntil = 0
+    }
+
+    @Synchronized fun failure(kind: FsFailure) {
+        when (kind) {
+            FsFailure.OTHER -> success() // e.g. PERMISSION_DENIED or NOT_FOUND: Firestore answered, it is reachable
+            FsFailure.QUOTA -> trip(quotaOpenMs)
+            FsFailure.UNAVAILABLE, FsFailure.DEADLINE -> {
+                consecutive += 1
+                if (open || consecutive >= outageThreshold) trip(outageOpenMs)
+            }
+        }
+    }
+
+    private fun trip(base: Long) {
+        windowMs = if (!open) base else minOf(maxOpenMs, maxOf(base, windowMs * 2))
+        open = true
+        consecutive = 0
+        probeAt = 0
+        openUntil = clock() + windowMs
+    }
+}
+
+/**
+ * "Once per key" for counters that were written on every app start: the daily and monthly active-user documents only need
+ * one write per user per day / month. Without this each foreground cost 2 writes against a free quota of 20,000 a day.
+ */
+class OncePerKey {
+    private var last: String? = null
+    /** True the first time `key` is seen (and remembers it). */
+    @Synchronized fun first(key: String): Boolean { if (last == key) return false; last = key; return true }
+    /** Forget `key` so the next call may try again (the write was skipped or failed). */
+    @Synchronized fun forget(key: String) { if (last == key) last = null }
+}
+
+object FirestoreGate {
+    private const val TAG = "FirestoreGate"
+    const val DEFAULT_TIMEOUT_MS = 4_000L
+
+    private val breaker = FirestoreBreaker()
+
+    /** Skipped Firestore work since launch, for the log only. */
+    @Volatile var skipped = 0
+        private set
+
+    fun isOpen(): Boolean = breaker.isOpen
+
+    @androidx.annotation.VisibleForTesting
+    internal fun resetForTests() { breaker.success(); skipped = 0 }
+
+    /** For fire-and-forget writes and optional reads: false means skip it (breaker open). */
+    fun allows(): Boolean {
+        val ok = breaker.allows()
+        if (!ok) skipped += 1
+        return ok
+    }
+
+    fun noteSuccess() = breaker.success()
+
+    fun noteFailure(t: Throwable?) {
+        val kind = if (t == null) FsFailure.OTHER else classifyFirestoreFailure(t)
+        breaker.failure(kind)
+        if (kind != FsFailure.OTHER) Log.w(TAG, "Firestore ${kind.name.lowercase()}: optional features degrade until it recovers")
+    }
+
+    /** Records how a task ended; use on every fire-and-forget Firestore write. Returns the task. */
+    fun <T> watch(task: Task<T>): Task<T> {
+        task.addOnCompleteListener { if (it.isSuccessful) noteSuccess() else noteFailure(it.exception) }
+        return task
+    }
+
+    /** Runs a Firestore read with a deadline. Returns null (never throws, never hangs) when the breaker is open or the read fails. */
+    suspend fun <T> read(timeoutMs: Long = DEFAULT_TIMEOUT_MS, block: suspend () -> T): T? {
+        if (!allows()) return null
+        return try {
+            val value = withTimeout(timeoutMs) { block() }
+            noteSuccess()
+            value
+        } catch (e: TimeoutCancellationException) {
+            breaker.failure(FsFailure.DEADLINE)
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            noteFailure(e)
+            null
+        }
+    }
+}

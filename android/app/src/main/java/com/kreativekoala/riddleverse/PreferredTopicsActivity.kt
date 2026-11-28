@@ -665,6 +665,9 @@ fun BottomActionButton(
     }
 }
 
+/** How long saving topics waits for Firestore before keeping them on the phone. */
+private const val SAVE_TOPICS_TIMEOUT_MS = 8_000L
+
 // New function to handle the two-step process
 private fun saveTopicsAndGeneratePuzzles(
     selectedTopics: List<String>,
@@ -682,12 +685,29 @@ private fun saveTopicsAndGeneratePuzzles(
         onComplete()
         return
     }
+    // Firestore is optional: when it is over quota, unreachable or does not answer, the topics are kept on this phone like a
+    // guest's (the SDK still has the write queued and sends it when it can) and the screen is released instead of spinning.
+    val keepOnPhone = {
+        context.getSharedPreferences(GuestDataMigration.TOPICS_PREFS, android.content.Context.MODE_PRIVATE)
+            .edit().putString(GuestDataMigration.TOPICS_KEY, selectedTopics.joinToString("\n")).apply()
+        onSavingStateChange(false)
+        Toast.makeText(context, R.string.onb_topics_saved_local, Toast.LENGTH_LONG).show()
+        onComplete()
+    }
+    if (!FirestoreGate.allows()) { keepOnPhone(); return }
     onSavingStateChange(true)
 
+    val answered = java.util.concurrent.atomic.AtomicBoolean(false)
+    val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    val onTimeout = Runnable { if (answered.compareAndSet(false, true)) keepOnPhone() }
+    handler.postDelayed(onTimeout, SAVE_TOPICS_TIMEOUT_MS)
+
     // Step 1: Save topics to Firestore
-    db.collection("user_topics").document(userEmail)
-        .set(mapOf("topics" to selectedTopics))
+    FirestoreGate.watch(db.collection("user_topics").document(userEmail)
+        .set(mapOf("topics" to selectedTopics)))
         .addOnSuccessListener {
+            if (!answered.compareAndSet(false, true)) return@addOnSuccessListener // the timeout already released the screen
+            handler.removeCallbacks(onTimeout)
             onSavingStateChange(false)
 
             // Show immediate success message and exit
@@ -731,6 +751,9 @@ private fun saveTopicsAndGeneratePuzzles(
             }
         }
         .addOnFailureListener { e ->
+            if (!answered.compareAndSet(false, true)) return@addOnFailureListener
+            handler.removeCallbacks(onTimeout)
+            if (classifyFirestoreFailure(e) != FsFailure.OTHER) { keepOnPhone(); return@addOnFailureListener }
             onSavingStateChange(false)
             Toast.makeText(
                 context,
