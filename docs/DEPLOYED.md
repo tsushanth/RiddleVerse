@@ -1,5 +1,14 @@
 # Deployed releases (Play)
 
+## Firestore made optional, server half 2026-11-28 22:45 UTC (PR #118, main 6fc5f21): quiz-web-frontend v74; Android merged, NOT released
+- v73 -> v74 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main 6fc5f21 (web tree 467f48b), image deployment-01M8J59TTBA1XPWVFM7GX4ZC79. No secrets changed. Rollback: `flyctl releases rollback 73 -a quiz-web-frontend` (the table and the `batch:` rows in `puzzle_progress` can stay; after a rollback, batch paths restart from the older Firestore position).
+- Migration applied through the Supabase management API before the deploy: `20261128120000_firestore_usage_daily.sql` (table `firestore_usage_daily` and view `firestore_usage_summary`; row level security on, no privilege for anon, authenticated or public; rollback file next to it).
+- Server: every Firestore call passes one gateway (circuit breaker, 10 s deadline, budget at 80% of the free daily quota, degraded 503s); boot no longer waits on Firestore; usage is counted per day in the Supabase table and, once the Firebase service account holds `roles/monitoring.viewer`, read for all clients from Cloud Monitoring. Alerts go through the failure reporter.
+- IAM: `roles/monitoring.viewer` granted to the Firebase Admin service account on the Firebase project (free). Revert: `gcloud projects remove-iam-policy-binding <project> --member=serviceAccount:<admin sdk account> --role=roles/monitoring.viewer`. The monitor retries a refused read after 60 minutes.
+- Checked after the deploy through `/api/health` and logs only (no Firestore read, no scanning route): health 200, listening about 5 s after start with no Firestore read in the boot log, no 5xx in the logs, counters table reachable.
+- Tests before merge: backend `npm test` 569 of 569 pass (sharp native module stubbed on this Mac).
+- NOT done: the Android changes in the same PR need a separate Play release (versionCode 188 on this base).
+
 ## First puzzle, new-player reminder (OFF) and next-day return 2026-11-27 00:36 UTC (PR #114, main bbc6c0f): quiz-web-frontend v73; Android merged, NOT released
 - v72 -> v73 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main bbc6c0f (web tree a4822d1; the 10 changed backend files on the machine are hash-identical to main), image deployment-01M8D6SCJXRRHZ8BESPA2ARTJK. No game build or forge session in the 45 minutes before; game worker 0 active generations. No secrets changed. Rollback: `flyctl releases rollback 72 -a quiz-web-frontend` (the new column can stay).
 - Migration applied through the Supabase management API before the deploy: `20261126120000_puzzle_events_traffic.sql` (nullable `puzzle_events.traffic`; rollback next to it).
