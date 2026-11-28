@@ -4,6 +4,7 @@ import { PUZZLE_TYPES, DIFFICULTY_LEVELS } from '../config/puzzleConfig.js';
 import { generateCustomPuzzles } from './puzzleService.js';
 import { callAI } from '../utils/aiClient.js';
 import { supabase } from '../config/database.js';
+import { firestoreRead, isFirestoreUnavailable } from '../utils/firestoreBestEffort.js';
 
 export async function performComprehensiveHealthCheck() {
     const startTime = Date.now();
@@ -92,13 +93,16 @@ async function checkDatabaseConnectivity(result) {
         }
 
         // Test Firestore connection
-        const testDoc = await db.collection('health_check').doc('test').get();
+        // Optional dependency: a used-up quota or a slow answer is reported as degraded, not as a failed database.
+        let firestoreState = 'connected';
+        try { await firestoreRead(() => db.collection('health_check').doc('test').get()); }
+        catch (e) { if (!isFirestoreUnavailable(e)) throw e; firestoreState = 'degraded'; }
 
         result.checks.database = {
             status: 'passed',
             message: 'Database connections working',
             supabase: 'connected',
-            firestore: 'connected'
+            firestore: firestoreState
         };
         result.summary.passed++;
 

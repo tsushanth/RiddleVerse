@@ -90,7 +90,9 @@ export async function validateConnections() {
     try {
         const { db } = await import('../config/firebaseAdmin.js');
         if (db) {
-            await db.collection('users').limit(1).get();
+            // Credentials loaded is all boot checks. It used to read a document, and the server only starts listening after this
+            // returns: a quota-throttled or slow Firestore held every cold start, and each boot spent a read. /api/health/deep
+            // checks Firestore itself, with a deadline, and treats an unavailable one as a warning.
             firebaseOk = true;
         } else {
             errors.push('Firebase: Client is null - missing credentials');
