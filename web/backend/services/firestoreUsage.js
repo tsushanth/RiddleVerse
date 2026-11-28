@@ -14,6 +14,8 @@ import { gateway as defaultGateway, FREE_LIMITS } from '../utils/firestoreGatewa
 // firestore.writes_pct in the reporter's Usage table, and the firestore_usage_summary view) as the daily digest line; only 80% and 100% email.
 // 80% = 40,000 reads / 16,000 writes: a pre-fix normal day peaked at 28,000, so it does not trip it. Re-tune once the post-fix volume is measured.
 export const ALERT_LEVELS = Object.freeze([80, 100]);
+/** Breaker alerts: at most one email per breaker (reads / writes) per 6 hours, however often it flaps (shared across machines and restarts). */
+export const BREAKER_ALERT_COOLDOWN_MS = 6 * 3_600_000;
 const WORDS = { 50: 'half of', 80: 'four fifths of', 100: 'all of' };
 const TAIL = {
   50: 'nothing is degraded yet',
@@ -64,6 +66,12 @@ export function createSupabaseUsageStore(supabase) {
       const [totals, shared] = await Promise.all([page((q) => q.in('counter', ['reads', 'writes', 'deletes'])), page((q) => q.in('scope', ['monitor', 'alerts']))]);
       return [...totals.filter((r) => r.scope !== 'monitor' && r.scope !== 'alerts'), ...shared];
     },
+    /** Only the alert flags and timestamps of one day (for the breaker cool-down across midnight). */
+    async loadAlerts(day) {
+      const { data, error } = await supabase.from(T).select('scope,counter,value,updated_at').eq('day', day).eq('scope', 'alerts').limit(500);
+      if (error) throw Object.assign(new Error(`usage load failed: ${error.message}`), { tableMissing: missing(error) });
+      return data || [];
+    },
     async prune(beforeDay) {
       const { error } = await supabase.from(T).delete().lt('day', beforeDay);
       if (error) throw new Error(`usage prune failed: ${error.message}`);
@@ -80,6 +88,7 @@ export function createUsageReporter({
 } = {}) {
   let disabledUntil = 0, lastUsagePush = 0, lastPrune = '', timers = [], warnedAt = 0, flushing = null;
   const pendingRows = new Map();   // 'alerts' scope counters to write at the next flush: flags (1) and breaker alert times (epoch seconds)
+  const breakerAlertAt = { reads: 0, writes: 0 }; // ms; the latest breaker alert, from this process or (via refresh) any machine
   let flagsDay = '';
   const flagsToday = new Set();   // every flag under scope 'alerts' (threshold alerts and one-off notices), loaded by refresh()
 
@@ -95,7 +104,14 @@ export function createUsageReporter({
   const onEvent = (event, d) => {
     try {
       if (event === 'breaker_open') {
-        report(`firestore.breaker.${d.group}`, new Error(breakerMessage(d.group, d.reason)), { group: d.group, reason: d.reason });
+        // A failed probe re-opens the breaker: that is the same episode, not a new one. And an episode that flaps (open, closed, open)
+        // must not email every time: one email per breaker per cool-down, whichever machine raised the last one.
+        const g = d.group;
+        if (!d.reopened && now() - breakerAlertAt[g] >= BREAKER_ALERT_COOLDOWN_MS) {
+          breakerAlertAt[g] = now();
+          pendingRows.set(`breaker_${g}_at`, Math.floor(now() / 1000));
+          report(`firestore.breaker.${g}`, new Error(breakerMessage(g, d.reason)), { group: g, reason: d.reason });
+        }
         void flush();
       } else if (event === 'threshold') {
         if (!ALERT_LEVELS.includes(d.level)) { void flush(); return; }     // 50%: the daily gauges carry it, no email
@@ -125,6 +141,8 @@ export function createUsageReporter({
     return flushing;
   }
 
+  const noteBreakerAlert = (r) => { const m = /^breaker_(reads|writes)_at$/.exec(r.counter); if (m) breakerAlertAt[m[1]] = Math.max(breakerAlertAt[m[1]], Number(r.value) * 1000); };
+
   /** Learns the other machines' totals, Cloud Monitoring's figure and today's alert flags. Never throws. */
   async function refresh() {
     const day = gateway.snapshot().day;
@@ -135,11 +153,16 @@ export function createUsageReporter({
     const monitor = {}; let monitorAt = 0; const fired = [];
     for (const r of rows) {
       if (r.scope === 'monitor') { monitor[r.counter] = Number(r.value); monitorAt = Math.max(monitorAt, Date.parse(r.updated_at) || 0); continue; }
-      if (r.scope === 'alerts') { flagsToday.add(r.counter); const m = /^alert_(reads|writes)_(\d+)$/.exec(r.counter); if (m) fired.push(`${m[1]}:${m[2]}`); continue; }
+      if (r.scope === 'alerts') { flagsToday.add(r.counter); noteBreakerAlert(r); const m = /^alert_(reads|writes)_(\d+)$/.exec(r.counter); if (m) fired.push(`${m[1]}:${m[2]}`); continue; }
       if (r.scope === scope || SHARED_SCOPES.has(r.scope)) continue;
       if (r.counter in others) others[r.counter] += Number(r.value);
     }
     gateway.setShared({ others, fired });
+    // The cool-down must hold across midnight Pacific: yesterday's breaker alert times too.
+    if (typeof store.loadAlerts === 'function') {
+      const yesterday = await guard('refresh alerts', () => store.loadAlerts(dayMinus(day, 1)));
+      for (const r of yesterday || []) noteBreakerAlert(r);
+    }
     if (monitorAt && 'reads' in monitor) gateway.setObserved({ reads: monitor.reads || 0, writes: monitor.writes || 0, deletes: monitor.deletes || 0, at: monitorAt });
     return true;
   }
