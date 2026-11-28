@@ -697,11 +697,14 @@ for (const evt of ['uncaughtException', 'unhandledRejection']) {
     });
 }
 
-// Graceful shutdown (Fly sends SIGTERM when stopping the machine): flush pending spend rows, capped at 2.5 s, then exit.
-process.on('SIGTERM', () => {
+// Graceful shutdown (Fly stops a machine with SIGINT by default, SIGTERM when configured): flush pending spend rows and the
+// Firestore usage counters, capped at 2.5 s, then exit.
+const shutdown = () => {
     const cap = new Promise((resolve) => setTimeout(resolve, 2500));
     Promise.race([Promise.all([llm.flush().catch(() => {}), firestoreUsage?.flush()]), cap]).finally(() => process.exit(0));
-});
+};
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
 
 const PORT = process.env.PORT || 8080;
 

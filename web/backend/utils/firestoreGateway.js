@@ -127,12 +127,23 @@ export function createGateway(opts = {}) {
     observed: null,               // {reads, writes, deletes, at, localAtObserved}  Cloud Monitoring, all clients
     breakers: { reads: newBreaker(), writes: newBreaker() }, // deletes share the writes breaker: the quotas are separate, the failures are not
     fired: new Set(),             // 'reads:50', ...  alerts already raised today
+    previous: [],                 // yesterday's counters, kept when the day rolls until they have been flushed under their own day
     dirty: false,
   };
+
+  function buildCounters() {
+    const c = { reads: s.local.reads, writes: s.local.writes, deletes: s.local.deletes, quota_errors: s.errors.quota, unavailable_errors: s.errors.unavailable,
+      deadline_errors: s.errors.deadline, refused_breaker: s.refused.breaker, refused_budget: s.refused.budget, breaker_opens: s.breakers.reads.opens + s.breakers.writes.opens };
+    for (const [name, f] of s.features) c[`feature:${name}`] = f.reads + f.writes + f.deletes;
+    return { day: s.day, counters: c };
+  }
 
   function rollDay() {
     const d = pacificDay(now());
     if (d === s.day) return;
+    // Keep yesterday's counts for the next flush, whoever touches the gateway first after midnight (a request, the flush timer, shutdown).
+    const prev = buildCounters();
+    if (Object.values(prev.counters).some((v) => v > 0)) { s.previous.push(prev); if (s.previous.length > 3) s.previous.shift(); }
     s.day = d; s.local = zero(); s.features = new Map(); s.errors = { quota: 0, unavailable: 0, deadline: 0 };
     s.refused = { breaker: 0, budget: 0 }; s.others = zero(); s.observed = null; s.fired = new Set(); s.dirty = true;
     // A quota breaker opened yesterday is stale: the quota has just reset. Let one probe through.
@@ -275,13 +286,13 @@ export function createGateway(opts = {}) {
     markClean: () => { s.dirty = false; },
     markDirty: () => { s.dirty = true; },
     /** What this machine would write to the shared store. */
-    counters() {
-      // No rollDay() here: the last seconds of yesterday's counts must be flushed under yesterday's date, not dropped at the roll.
-      const c = { reads: s.local.reads, writes: s.local.writes, deletes: s.local.deletes, quota_errors: s.errors.quota, unavailable_errors: s.errors.unavailable,
-        deadline_errors: s.errors.deadline, refused_breaker: s.refused.breaker, refused_budget: s.refused.budget, breaker_opens: s.breakers.reads.opens + s.breakers.writes.opens };
-      for (const [name, f] of s.features) c[`feature:${name}`] = f.reads + f.writes + f.deletes;
-      return { day: s.day, counters: c };
-    },
+    counters() { return buildCounters(); },   // today's counts as this process has them; no roll here (see drainPrevious)
+    /** Rolls the day if the clock has passed midnight Pacific. The flush timer calls it, so yesterday is kept even when nothing else touches the gateway. */
+    tick() { rollDay(); },
+    /** Yesterday's counters (one entry per rolled day not yet flushed), removed from the gateway. */
+    drainPrevious() { const p = s.previous; s.previous = []; return p; },
+    /** Puts drained counters back (the flush failed), oldest first. */
+    restorePrevious(list) { s.previous = [...list, ...s.previous].slice(-3); s.dirty = true; },
     firedAlerts: () => [...s.fired],
 
     isOpen(kind = 'reads') { rollDay(); return s.breakers[group(kind)].state !== 'closed'; },

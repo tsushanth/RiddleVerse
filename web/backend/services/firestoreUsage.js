@@ -132,22 +132,33 @@ export function createUsageReporter({
   };
 
   /** Writes this process's counters (and any new alert flags) if anything changed. Never throws. */
+  let rerun = false;
   function flush() {
-    if (flushing) return flushing;
+    if (flushing) { rerun = true; return flushing; }   // asked again while writing: write once more afterwards, so a flag raised meanwhile is not left for the next timer tick
     flushing = (async () => {
-      const dirty = gateway.isDirty();
-      if (!dirty && !pendingRows.size) return false;
-      const { day, counters } = gateway.counters();
-      gateway.markClean();
-      const ok = await guard('flush', async () => {
-        await store.upsert(day, scope, counters);
-        if (pendingRows.size) { const rows = Object.fromEntries(pendingRows); await store.upsert(day, 'alerts', rows); for (const k of Object.keys(rows)) pendingRows.delete(k); }
-        return true;
-      });
-      if (!ok) gateway.markDirty();
-      return Boolean(ok);
+      let wrote = false;
+      do { rerun = false; wrote = (await flushOnce()) || wrote; } while (rerun);
+      return wrote;
     })().finally(() => { flushing = null; });
     return flushing;
+  }
+
+  async function flushOnce() {
+    gateway.tick();                                   // roll the day even if no Firestore call has happened since midnight
+    const prev = gateway.drainPrevious();             // yesterday's last counts, still to be written under yesterday's date
+    const dirty = gateway.isDirty();
+    if (!dirty && !pendingRows.size && !prev.length) return false;
+    const { day, counters } = gateway.counters();
+    gateway.markClean();
+    const idle = Object.values(counters).every((v) => !v);   // a new day with nothing counted yet: no rows to write
+    const ok = await guard('flush', async () => {
+      for (const p of prev) await store.upsert(p.day, scope, p.counters);
+      if (!idle) await store.upsert(day, scope, counters);
+      if (pendingRows.size) { const rows = Object.fromEntries(pendingRows); await store.upsert(day, 'alerts', rows); for (const k of Object.keys(rows)) pendingRows.delete(k); }
+      return true;
+    });
+    if (!ok) { gateway.restorePrevious(prev); gateway.markDirty(); }
+    return Boolean(ok);
   }
 
   const noteBreakerAlert = (r) => {

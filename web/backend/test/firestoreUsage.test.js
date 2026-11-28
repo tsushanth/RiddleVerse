@@ -234,3 +234,44 @@ test('a recovery seen by one machine lets another machine email a second outage'
   await b.rep.refresh(); await episode(c, b);
   assert.equal(rb.filter((r) => r.flow.startsWith('firestore.breaker')).length, 1);
 });
+
+test('midnight Pacific with no Firestore call afterwards: the flush timer still writes yesterday\'s last counts under yesterday', async () => {
+  const c = clock(Date.parse('2026-11-29T07:59:30Z'));                // 23:59:30 PST on the 28th
+  const store = fakeStore(c); const m = machine(c, store, 'm1', []);
+  for (let i = 0; i < 5; i++) await m.ref.get();                      // counted, not yet flushed (the minute timer had not fired)
+  assert.equal(store.upserts, 0);
+  c.tick(60_000);                                                      // 00:00:30 on the 29th; nobody touches Firestore or the gateway
+  await m.rep.flush();                                                 // what the timer (or shutdown) calls
+  assert.equal(store.rows.get('2026-11-28|m1|reads')?.value, 5);
+  assert.equal([...store.rows.keys()].some((k) => k.startsWith('2026-11-29|m1|')), false, 'no empty rows for the new day');
+});
+
+test('a call after midnight rolls the day first: yesterday\'s counts are kept and flushed with today\'s', async () => {
+  const c = clock(Date.parse('2026-11-29T07:59:30Z'));
+  const store = fakeStore(c); const m = machine(c, store, 'm1', []);
+  for (let i = 0; i < 5; i++) await m.ref.get();
+  c.tick(60_000);
+  await m.ref.get();                                                   // the first touch after midnight rolls the day
+  await m.rep.flush();
+  assert.equal(store.rows.get('2026-11-28|m1|reads').value, 5);
+  assert.equal(store.rows.get('2026-11-29|m1|reads').value, 1);
+});
+
+test('yesterday\'s counts survive a failed flush and are written when Supabase is back', async () => {
+  const c = clock(Date.parse('2026-11-29T07:59:30Z'));
+  const store = fakeStore(c); const m = machine(c, store, 'm1', []);
+  for (let i = 0; i < 4; i++) await m.ref.get();
+  c.tick(60_000);
+  store.fail = new Error('supabase down');
+  assert.equal(await m.rep.flush(), false);
+  store.fail = null; c.tick(61 * 60_000);                              // past the hour the reporter waits after an error
+  await m.rep.flush();
+  assert.equal(store.rows.get('2026-11-28|m1|reads')?.value, 4);
+});
+
+test('shutdown flushes the counters on SIGINT as well as SIGTERM (Fly stops a machine with SIGINT by default)', () => {
+  const src = fs.readFileSync(new URL('../server.js', import.meta.url), 'utf8');
+  assert.match(src, /process\.on\('SIGTERM', shutdown\)/);
+  assert.match(src, /process\.on\('SIGINT', shutdown\)/);
+  assert.match(src, /firestoreUsage\?\.flush\(\)/);
+});
