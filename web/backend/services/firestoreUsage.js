@@ -59,6 +59,8 @@ export function createUsageReporter({
 } = {}) {
   let disabledUntil = 0, lastUsagePush = 0, lastPrune = '', timers = [], warnedAt = 0, flushing = null;
   const pendingFlags = new Set();
+  let flagsDay = '';
+  const flagsToday = new Set();   // every flag under scope 'alerts' (threshold alerts and one-off notices), loaded by refresh()
 
   const warn = (what, e) => { if (now() - warnedAt > 3_600_000) { warnedAt = now(); log.warn(`[firestore-usage] ${what}: ${e?.message || e}`); } };
   const guard = async (what, fn) => {
@@ -103,18 +105,31 @@ export function createUsageReporter({
 
   /** Learns the other machines' totals, Cloud Monitoring's figure and today's alert flags. Never throws. */
   async function refresh() {
-    const rows = await guard('refresh', () => store.loadDay(gateway.snapshot().day));
+    const day = gateway.snapshot().day;
+    const rows = await guard('refresh', () => store.loadDay(day));
     if (!rows) return false;
+    if (day !== flagsDay) { flagsDay = day; flagsToday.clear(); }
     const others = { reads: 0, writes: 0, deletes: 0 };
     const monitor = {}; let monitorAt = 0; const fired = [];
     for (const r of rows) {
       if (r.scope === 'monitor') { monitor[r.counter] = Number(r.value); monitorAt = Math.max(monitorAt, Date.parse(r.updated_at) || 0); continue; }
-      if (r.scope === 'alerts') { const m = /^alert_(reads|writes)_(\d+)$/.exec(r.counter); if (m) fired.push(`${m[1]}:${m[2]}`); continue; }
+      if (r.scope === 'alerts') { flagsToday.add(r.counter); const m = /^alert_(reads|writes)_(\d+)$/.exec(r.counter); if (m) fired.push(`${m[1]}:${m[2]}`); continue; }
       if (r.scope === scope || SHARED_SCOPES.has(r.scope)) continue;
       if (r.counter in others) others[r.counter] += Number(r.value);
     }
     gateway.setShared({ others, fired });
     if (monitorAt && 'reads' in monitor) gateway.setObserved({ reads: monitor.reads || 0, writes: monitor.writes || 0, deletes: monitor.deletes || 0, at: monitorAt });
+    return true;
+  }
+
+  /** One notice per day across all machines (e.g. 'the monitor lacks permission'): raised once, remembered in the shared table. */
+  function alertOnce(name, flow, message, ctx = {}) {
+    const flag = `alert_${name}`;
+    const d = gateway.snapshot().day; if (d !== flagsDay) { flagsDay = d; flagsToday.clear(); }
+    if (flagsToday.has(flag)) return false;
+    flagsToday.add(flag); pendingFlags.add(flag);
+    try { report(flow, new Error(message), ctx); } catch { /* never throws */ }
+    void flush();
     return true;
   }
 
@@ -147,7 +162,7 @@ export function createUsageReporter({
   }
 
   return {
-    scope, onEvent, flush, refresh, saveObserved, pushGauges, tick,
+    scope, onEvent, flush, refresh, saveObserved, alertOnce, pushGauges, tick,
     start() {
       gateway.on(onEvent);
       timers.push(setInterval(() => void flush(), flushMs), setInterval(() => void tick(), refreshMs));
