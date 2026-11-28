@@ -242,6 +242,7 @@ export function createGateway(opts = {}) {
 
     isDirty: () => s.dirty,
     markClean: () => { s.dirty = false; },
+    markDirty: () => { s.dirty = true; },
     /** What this machine would write to the shared store. */
     counters() {
       rollDay();

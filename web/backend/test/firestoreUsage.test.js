@@ -1,0 +1,138 @@
+// Firestore use is measured and alerted on without touching Firestore: counters are batched into one Supabase table (at most
+// one write a minute per process, none per request), machines see each other's totals, each threshold and each breaker opening
+// raises one alert, and a missing table or a failing Supabase never breaks anything. Fakes only.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+console.warn = () => {};
+const { createGateway, FREE_LIMITS } = await import('../utils/firestoreGateway.js');
+const { createUsageReporter, createSupabaseUsageStore, thresholdMessage, breakerMessage } = await import('../services/firestoreUsage.js');
+const { installFirestoreQuotaGuard } = await import('../utils/firestoreQuotaGuard.js');
+
+const quota = () => Object.assign(new Error('8 RESOURCE_EXHAUSTED: Quota exceeded.'), { code: 8 });
+function clock(start = Date.parse('2026-11-28T18:00:00Z')) { const c = { t: start, now: () => c.t, tick: (ms) => { c.t += ms; } }; return c; }
+
+/** In-memory stand-in for the firestore_usage_daily table. */
+function fakeStore(c) {
+  const rows = new Map();
+  const st = { upserts: 0, loads: 0, prunes: 0, fail: null, rows };
+  st.upsert = async (day, scope, counters) => {
+    if (st.fail) throw st.fail; st.upserts += 1;
+    for (const [counter, value] of Object.entries(counters)) rows.set(`${day}|${scope}|${counter}`, { day, scope, counter, value, updated_at: new Date(c.now()).toISOString() });
+  };
+  st.loadDay = async (day) => { if (st.fail) throw st.fail; st.loads += 1; return [...rows.values()].filter((r) => r.day === day); };
+  st.prune = async () => { st.prunes += 1; };
+  return st;
+}
+/** One "machine": its own gateway and reporter on the shared store and clock. */
+function machine(c, store, name, reports) {
+  const gw = createGateway({ now: c.now });
+  const rep = createUsageReporter({ gateway: gw, store, scope: name, now: c.now, report: (flow, err, ctx) => reports.push({ flow, message: err.message, ctx }), pushUsage: async () => {}, log: { warn() {} } });
+  gw.on(rep.onEvent);
+  class Ref { async get() { return machine.impl(); } async set() { return {}; } }
+  installFirestoreQuotaGuard({ DocumentReference: Ref }, () => {}, { gateway: gw });
+  return { gw, rep, ref: new Ref() };
+}
+machine.impl = async () => ({ exists: true });
+
+test('counters are written in batches, never per request, and an idle process writes nothing', async () => {
+  const c = clock(); const store = fakeStore(c); const m = machine(c, store, 'm1', []);
+  for (let i = 0; i < 100; i++) await m.ref.get();
+  assert.equal(store.upserts, 0);
+  assert.equal(await m.rep.flush(), true);
+  assert.equal(store.upserts, 1);
+  assert.equal(store.rows.get('2026-11-28|m1|reads').value, 100);
+  assert.equal(await m.rep.flush(), false);
+  assert.equal(store.upserts, 1);
+  await m.ref.get(); await m.rep.flush();
+  assert.equal(store.rows.get('2026-11-28|m1|reads').value, 101);
+});
+
+test('a machine learns what the others spent and its budget uses the combined total', async () => {
+  const c = clock(); const store = fakeStore(c); const a = machine(c, store, 'a', []); const b = machine(c, store, 'b', []);
+  b.gw.setShared({ others: { reads: 0 } });
+  store.rows.set('2026-11-28|b|reads', { day: '2026-11-28', scope: 'b', counter: 'reads', value: 39_999, updated_at: new Date(c.now()).toISOString() });
+  await a.rep.refresh();
+  assert.equal(a.gw.snapshot().reads.used, 39_999);
+  await a.ref.get();                                                     // the 40,000th read of the day: allowed
+  await assert.rejects(a.ref.get(), (e) => e.firestoreDegraded === 'budget');
+});
+
+test('each threshold and each breaker opening raises one alert with its own text, and the text has no digits', async () => {
+  const c = clock(); const store = fakeStore(c); const reports = []; const m = machine(c, store, 'm1', reports);
+  for (const [r, w] of [[25_000, 0], [40_000, 10_000], [50_000, 16_000], [50_000, 20_000]]) m.gw.setObserved({ reads: r, writes: w, at: c.now() });
+  const msgs = reports.filter((r) => r.flow.startsWith('firestore.usage')).map((r) => r.message);
+  assert.equal(msgs.length, 6);
+  assert.equal(new Set(msgs).size, 6, 'one distinct text per kind and level');
+  for (const m2 of msgs) assert.doesNotMatch(m2, /\d/, 'digits are collapsed by the reporter, which would merge the levels');
+  assert.deepEqual(msgs[0], thresholdMessage('reads', 50));
+  const m2b = machine(c, store, 'm2', reports);                        // the first machine is over its budget already
+  machine.impl = async () => { throw quota(); };
+  await assert.rejects(m2b.ref.get());
+  for (let i = 0; i < 20; i++) await assert.rejects(m2b.ref.get());
+  machine.impl = async () => ({ exists: true });
+  const breaker = reports.filter((r) => r.flow.startsWith('firestore.breaker'));
+  assert.equal(breaker.length, 1, 'refused calls do not raise more alerts');
+  assert.equal(breaker[0].message, breakerMessage('reads', 'quota'));
+  assert.doesNotMatch(breaker[0].message, /\d/);
+});
+
+test('a second machine does not repeat an alert the first already raised today', async () => {
+  const c = clock(); const store = fakeStore(c); const ra = []; const rb = [];
+  const a = machine(c, store, 'a', ra); const b = machine(c, store, 'b', rb);
+  a.gw.setObserved({ reads: 26_000, at: c.now() });
+  await a.rep.flush();
+  assert.equal(ra.length, 1);
+  await b.rep.refresh();                                                 // learns the alert flag and the figure
+  b.gw.setObserved({ reads: 27_000, at: c.now() });
+  assert.equal(rb.length, 0);
+});
+
+test('Supabase failing or the table missing never throws, and is not retried for an hour', async () => {
+  const c = clock(); const store = fakeStore(c); const m = machine(c, store, 'm1', []);
+  await m.ref.get();
+  store.fail = Object.assign(new Error('relation does not exist'), { tableMissing: true });
+  assert.equal(await m.rep.flush(), false);
+  assert.equal(m.gw.isDirty(), true, 'the counts are kept and written later');
+  store.fail = null; c.tick(30 * 60_000);
+  assert.equal(await m.rep.flush(), false, 'still within the hour');
+  c.tick(31 * 60_000);
+  assert.equal(await m.rep.flush(), true);
+  assert.equal(store.rows.get('2026-11-28|m1|reads').value, 1);
+});
+
+test('Cloud Monitoring\'s figure is saved for every machine and counts toward their budgets', async () => {
+  const c = clock(); const store = fakeStore(c); const a = machine(c, store, 'a', []); const b = machine(c, store, 'b', []);
+  await a.rep.saveObserved('2026-11-28', { reads: 41_000, writes: 10, deletes: 0 });
+  await b.rep.refresh();
+  assert.equal(b.gw.snapshot().observed.reads, 41_000);
+  await assert.rejects(b.ref.get(), (e) => e.firestoreDegraded === 'budget');
+});
+
+test('daily gauges go to the reporter dashboard at most every ten minutes', async () => {
+  const c = clock(); const store = fakeStore(c); let pushes = 0, last;
+  const gw = createGateway({ now: c.now });
+  const rep = createUsageReporter({ gateway: gw, store, now: c.now, pushUsage: async (items) => { pushes += 1; last = items; }, log: { warn() {} } });
+  await rep.pushGauges(); await rep.pushGauges(); c.tick(11 * 60_000); await rep.pushGauges();
+  assert.equal(pushes, 2);
+  assert.deepEqual(last.map((i) => i.metric).sort(), ['firestore.breaker_opens', 'firestore.reads', 'firestore.reads_pct', 'firestore.refused', 'firestore.writes', 'firestore.writes_pct']);
+});
+
+test('the Supabase store upserts on (day, scope, counter) and tolerates a missing table', async () => {
+  const calls = [];
+  const supa = (error) => ({ from: (t) => ({ upsert: async (rows, o) => { calls.push([t, rows, o]); return { error }; }, select: () => ({ eq: () => ({ limit: async () => ({ data: [], error }) }) }), delete: () => ({ lt: async () => ({ error }) }) }) });
+  await createSupabaseUsageStore(supa(null)).upsert('2026-11-28', 'm1', { reads: 3.4, writes: 1 });
+  assert.equal(calls[0][0], 'firestore_usage_daily');
+  assert.deepEqual(calls[0][2], { onConflict: 'day,scope,counter' });
+  assert.deepEqual(calls[0][1].map((r) => [r.counter, r.value]), [['reads', 3], ['writes', 1]]);
+  await assert.rejects(createSupabaseUsageStore(supa({ code: '42P01', message: 'relation "firestore_usage_daily" does not exist' })).loadDay('2026-11-28'), (e) => e.tableMissing === true);
+});
+
+test('measuring never reads or writes Firestore', () => {
+  for (const f of ['../services/firestoreUsage.js', '../utils/firestoreGateway.js', '../routes/firestoreUsage.routes.js']) {
+    const src = fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /firebaseAdmin|firebase-admin|\.collection\(|\.firestore\(/, f);
+  }
+  assert.ok(FREE_LIMITS.reads === 50_000 && FREE_LIMITS.writes === 20_000);
+});

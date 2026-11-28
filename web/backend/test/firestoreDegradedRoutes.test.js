@@ -10,6 +10,8 @@ process.env.DOCKER_BUILD = 'true';
 process.env.SUPABASE_URL = 'http://supabase.test';
 process.env.SUPABASE_ANON_KEY = 'test-anon-key';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
+const ADMIN = 'unit-test-admin-key-0123456789';
+process.env.ADMIN_KEY = ADMIN;
 console.log = () => {}; console.error = () => {}; console.warn = () => {};
 process.env.FIREBASE_SERVICE_ACCOUNT_KEY = JSON.stringify({
     type: 'service_account', project_id: 'unit-test', client_email: 'test@unit-test.iam.gserviceaccount.com',
@@ -27,6 +29,7 @@ const firebase = await import('../config/firebaseAdmin.js');
 const { default: account } = await import('../routes/account.routes.js');
 const { errorHandler, createUnhandled5xxReporter } = await import('../middleware/errorHandler.js');
 const { firestoreFeature } = await import('../middleware/firestoreFeature.js');
+const { default: usageRoutes } = await import('../routes/firestoreUsage.routes.js');
 const { gateway } = await import('../utils/firestoreGateway.js');
 const { installFirestoreQuotaGuard } = await import('../utils/firestoreQuotaGuard.js');
 const identity = await import('../auth/verifyIdentity.js');
@@ -48,6 +51,7 @@ app.use(createUnhandled5xxReporter((req, err, status) => reported.push([req.path
 app.use(express.json());
 app.use(firestoreFeature);
 app.use('/', account);
+app.use('/api/admin', usageRoutes);
 // A handler of the kind that catches and answers 500 itself, and one that lets the error through.
 app.get('/needs-firestore-500', async (req, res) => { try { await new FakeRef().get(); res.json({}); } catch { res.status(500).json({ error: 'x' }); } });
 app.get('/needs-firestore-throw', async (req, res, next) => { try { await new FakeRef().get(); res.json({}); } catch (e) { next(e); } });
@@ -115,4 +119,18 @@ test('rewards and badges answer "unavailable" without any SDK call while the bre
     assert.equal(r.status, 200);
     assert.deepEqual(await json(r), { rewards: [], badges: [], unavailable: true });
     assert.equal(sdkCalls, before);
+});
+
+test('the breaker state and the budget are readable with the admin key and nowhere else', async () => {
+    reset();
+    await realFetch(`${base}/needs-firestore-throw`);            // opens the read breaker
+    assert.equal((await realFetch(`${base}/api/admin/firestore-usage`)).status, 401);
+    assert.equal((await realFetch(`${base}/api/admin/firestore-usage`, { headers: { 'x-admin-key': 'wrong' } })).status, 401);
+    const r = await realFetch(`${base}/api/admin/firestore-usage`, { headers: { 'x-admin-key': ADMIN } });
+    assert.equal(r.status, 200);
+    const b = await json(r);
+    assert.equal(b.breaker.reads.state, 'open');
+    assert.equal(b.breaker.reads.reason, 'quota');
+    assert.equal(b.reads.limit, 50000);
+    assert.equal(b.reads.budget, 40000);
 });

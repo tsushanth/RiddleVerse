@@ -65,7 +65,9 @@ import { createDeepHealthHandler, buildChecks as buildDeepChecks } from './servi
 import { wordFrequencyManager } from './services/wordFrequencyManager.js';
 import { errorHandler, reportUnhandled5xx } from './middleware/errorHandler.js';
 import { firestoreFeature } from './middleware/firestoreFeature.js';
-import { reportCrash, reportFailure } from './utils/failureReporter.js';
+import firestoreUsageRoutes from './routes/firestoreUsage.routes.js';
+import { createUsageReporter, createSupabaseUsageStore } from './services/firestoreUsage.js';
+import { reportCrash, reportFailure, reportUsage } from './utils/failureReporter.js';
 
 // New simple daily puzzle system (in-memory, no Redis)
 import { refreshDailyPuzzles } from './services/dailyPuzzles.js';
@@ -144,6 +146,15 @@ async function initializeStreakNotificationService() {
     }
 }
 
+// Firestore use: counters to the Supabase table firestore_usage_daily, alerts through the failure reporter (see services/firestoreUsage.js).
+// Measuring never reads or writes Firestore. Does nothing without Supabase or in tests.
+const firestoreUsage = (supabase && !process.env.NODE_TEST_CONTEXT)
+    ? createUsageReporter({ store: createSupabaseUsageStore(supabase), report: reportFailure, pushUsage: reportUsage })
+    : null;
+function startFirestoreUsage() {
+    try { firestoreUsage?.start(); } catch (error) { console.error('Failed to start Firestore usage reporting:', error.message); }
+}
+
 // Server initialization
 async function initializeServer() {
     try {
@@ -161,6 +172,7 @@ async function initializeServer() {
         startForgeInvariantMonitor({ supabase });
         // Credits renewed subscriptions; does nothing until GOOGLE_PLAY_SERVICE_ACCOUNT_JSON is set.
         startSubscriptionSweep({ db: supabase });
+        startFirestoreUsage();
         const cacheInitResult = await initializeDailyPuzzleSystem();
 
         if (!cacheInitResult.success) {
@@ -283,6 +295,7 @@ app.use('/api/leaderboard', writeRateLimit, leaderboardRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api', userConfigRoutes);
 app.use('/', adminRoutes);
+app.use('/api/admin', firestoreUsageRoutes); // GET /api/admin/firestore-usage (admin key): breaker, budget, reads and writes today
 app.use('/api/analytics', analyticsRoutes);
 app.use('/auth', authRoutes);
 app.use('/api/auth', authLinkRoutes);
@@ -672,7 +685,7 @@ for (const evt of ['uncaughtException', 'unhandledRejection']) {
 // Graceful shutdown (Fly sends SIGTERM when stopping the machine): flush pending spend rows, capped at 2.5 s, then exit.
 process.on('SIGTERM', () => {
     const cap = new Promise((resolve) => setTimeout(resolve, 2500));
-    Promise.race([llm.flush().catch(() => {}), cap]).finally(() => process.exit(0));
+    Promise.race([Promise.all([llm.flush().catch(() => {}), firestoreUsage?.flush()]), cap]).finally(() => process.exit(0));
 });
 
 const PORT = process.env.PORT || 8080;
