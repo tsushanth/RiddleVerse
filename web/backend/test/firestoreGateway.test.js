@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 console.warn = () => {};
-const { createGateway, classify, pacificDay, pacificDayStart, withFeature, featureLabel, FREE_LIMITS, FirestoreDegradedError } = await import('../utils/firestoreGateway.js');
+const { createGateway, classify, pacificDay, pacificDayStart, withFeature, featureLabel, essential, FREE_LIMITS, FirestoreDegradedError } = await import('../utils/firestoreGateway.js');
 const { installFirestoreQuotaGuard } = await import('../utils/firestoreQuotaGuard.js');
 
 const quota = () => Object.assign(new Error('8 RESOURCE_EXHAUSTED: Quota exceeded.'), { code: 8 });
@@ -206,3 +206,14 @@ test('the last seconds of a day are flushed under that day, not dropped when the
   assert.equal(counters.reads, 5);
 });
 
+test('essential reads are not shed by the budget, but an open breaker still refuses them', async () => {
+  const c = clock(); const gw = createGateway({ now: c.now }); const sdk = fakeSdk(gw);
+  gw.setShared({ others: { reads: FREE_LIMITS.reads * 0.9, writes: 0, deletes: 0 } });
+  await assert.rejects(sdk.doc.get(), (e) => e.firestoreDegraded === 'budget');
+  assert.deepEqual(await essential(() => sdk.doc.get()), { exists: true });
+  gw.setShared({ others: { reads: FREE_LIMITS.reads * 0.9, writes: FREE_LIMITS.writes * 0.9, deletes: 0 } });
+  await assert.rejects(essential(() => sdk.doc.set()), (e) => e.firestoreDegraded === 'budget');   // only reads are exempt
+  sdk.getImpl = async () => { throw quota(); };
+  await assert.rejects(essential(() => sdk.doc.get()), /RESOURCE_EXHAUSTED/);
+  await assert.rejects(essential(() => sdk.doc.get()), (e) => e.firestoreDegraded === 'breaker');
+});

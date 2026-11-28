@@ -87,6 +87,12 @@ export function pacificDayStart(ms = Date.now()) {
 }
 
 const als = new AsyncLocalStorage();
+const essentialAls = new AsyncLocalStorage();
+/**
+ * Runs fn with its Firestore READS exempt from the 80% budget (never from the breaker, the deadline or the counters). For the few
+ * reads that keep core play intact (a player's puzzle position being migrated to Supabase); everything else is shed at the budget.
+ */
+export const essential = (fn) => essentialAls.run(true, fn);
 /** Runs fn with a feature label (route or job) that the counters are attributed to. */
 export const withFeature = (feature, fn) => als.run({ feature: String(feature).slice(0, 60), degraded: false }, fn);
 /** Starts a feature scope for the rest of the current async flow (an Express middleware after the body parsers). */
@@ -195,6 +201,7 @@ export function createGateway(opts = {}) {
       const b = s.breakers[group(kind)];
       if (b.state === 'open') return at < b.openUntil ? 'breaker' : null;           // window over: a probe may go
       if (b.state === 'half-open') return at - b.probeAt < cfg.probeTimeoutMs ? 'breaker' : null;
+      if (kind === 'reads' && essentialAls.getStore()) return null; // essential reads are not shed by the budget, only by an open breaker
       return total(kind) >= budget(kind) ? 'budget' : null;
     },
     /** Optional-work gate for code that can skip a Firestore read without calling the SDK: true = go ahead. */

@@ -3,6 +3,8 @@ import express from 'express';
 import { supabase } from '../config/database.js';
 import { db } from '../config/firebaseAdmin.js';
 import { ensureUserDoc, firestoreRead } from '../utils/firestoreBestEffort.js';
+import { essential } from '../utils/firestoreGateway.js';
+import { loadBatchProgress, saveBatchProgress } from '../services/batchProgress.js';
 import { riddleVerseRateLimit } from '../config/middleware.js';
 import { normalizeDifficulty } from '../utils/puzzleUtils.js';
 import { userLimitService } from '../services/userLimitService.js';
@@ -191,27 +193,15 @@ router.post("/batch-fetch-puzzles", async (req, res) => {
             });
         }
 
-        // Firestore only holds the player's position. If it cannot be read (quota, outage) serve from the start of each
-        // path and save nothing, so the stored position is not overwritten.
-        let userRef = null;
-        let progress = {};
-        try {
-            userRef = db.collection("users").doc(userId);
-            const userDoc = await firestoreRead(() => userRef.get());
-
-            if (!userDoc.exists) {
-                await userRef.set({
-                    email: email || "",
-                    lastPuzzleProgress: {},
-                    lastPuzzleTimestamps: {}
-                });
-            } else {
-                progress = userDoc.data()?.lastPuzzleProgress || {};
-            }
-        } catch (progressError) {
-            userRef = null;
-            console.error('Batch fetch: progress unavailable (non-fatal):', progressError.message);
-        }
+        // The player's position is in Supabase (services/batchProgress.js), so a used-up Firestore quota, an outage or our own Firestore
+        // budget never restarts a path from its first puzzle. A position that only exists in Firestore is read once and moved over.
+        const { progress } = await loadBatchProgress({
+            supabase, userId, puzzleTypes, difficulty,
+            readLegacy: () => essential(async () => {
+                const userDoc = await firestoreRead(() => db.collection("users").doc(userId).get());
+                return userDoc.exists ? userDoc.data()?.lastPuzzleProgress || {} : {};
+            }),
+        });
 
         const batchPromises = puzzleTypes.map(async (puzzleType) => {
             const progressKey = `${puzzleType}_${difficulty}`;
@@ -264,13 +254,12 @@ router.post("/batch-fetch-puzzles", async (req, res) => {
             }
         });
 
-        if (userRef && JSON.stringify(newProgress) !== JSON.stringify(progress)) {
-            try {
-                await userRef.set({ lastPuzzleProgress: newProgress }, { merge: true });
-            } catch (saveError) {
-                console.error('Batch fetch: progress not saved (non-fatal):', saveError.message);
-            }
+        const changed = {};
+        for (const type of puzzleTypes) {
+            const k = `${type}_${difficulty}`;
+            if (newProgress[k] && newProgress[k] !== progress[k]) changed[type] = newProgress[k];
         }
+        await saveBatchProgress({ supabase, userId, difficulty, changed });
 
         const response = {
             success: true,
