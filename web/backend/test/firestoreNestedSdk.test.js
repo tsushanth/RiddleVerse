@@ -124,3 +124,17 @@ test('a probe that is answered with another error (permission denied) proves Fir
   await assert.rejects(sdk.doc().get(), /PERMISSION_DENIED/);
   assert.equal(gw.snapshot().breaker.reads.state, 'closed');
 });
+
+test('Firestore calls made inside a transaction callback are counted like any other (the transaction itself is one write)', async () => {
+  const { gw, sdk } = setup();
+  await sdk.firestore.runTransaction(async () => { await sdk.doc().get(); await sdk.doc().get(); });
+  const m = gw.snapshot().thisMachine;
+  assert.deepEqual([m.reads, m.writes], [2, 1]);
+});
+
+test('a transaction callback\'s calls are refused while the breaker is open, like any other call', async () => {
+  const { gw, sdk } = setup();
+  sdk.net.fail = quota; await assert.rejects(sdk.doc().get());
+  sdk.net.fail = null;
+  await assert.rejects(sdk.firestore.runTransaction(async () => { await sdk.doc().get(); }), (e) => e.firestoreDegraded === 'breaker');
+});

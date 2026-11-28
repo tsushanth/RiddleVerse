@@ -13,6 +13,11 @@
 // would have to be counted from 'data' events; a minor SDK release can rename them. The public surface is stable, the
 // documents read or written are in the results we already receive, and the outermost call is also the one the app waits on,
 // so the deadline and the half-open probe sit at the right place.
+//
+// NOT wrapped, and not used by this server (a grep over web/backend is clean): Query.stream, onSnapshot, count()/aggregate queries,
+// BulkWriter, recursiveDelete, collection groups' listeners, and Transaction.get/set (the transaction as a whole counts as one write).
+// The update function of runTransaction runs OUTSIDE the re-entrancy flag, so the guarded calls made in it (doc.get, set) are counted
+// and gated like any other. If one of the unwrapped APIs is ever used, wrap it here first.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { isFirestoreQuotaError, reportFirestoreQuota } from './failureReporter.js';
 import { gateway as defaultGateway, FirestoreDegradedError, isDegraded, markFirestoreError } from './firestoreGateway.js';
@@ -58,6 +63,10 @@ export function installFirestoreQuotaGuard(classes, onQuota = reportFirestoreQuo
         if (nested.getStore()) return orig.apply(this, args);           // inside an outer guarded call: it counts, not us
         try { gw.before(kind); } catch (e) { return Promise.reject(e); }
         let out;
+        if (isTxn && typeof args[0] === 'function') {            // the callback is the app's own code: its Firestore calls count
+          const userFn = args[0];
+          args = [function (...a) { return nested.exit(() => userFn.apply(this, a)); }, ...args.slice(1)];
+        }
         try { out = nested.run(true, () => orig.apply(this, args)); } catch (e) { markFirestoreError(e); gw.failed(kind, e); throw e; }
         if (!out || typeof out.then !== 'function') return out;
         let timer;
