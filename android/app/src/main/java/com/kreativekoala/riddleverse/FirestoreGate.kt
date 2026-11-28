@@ -16,7 +16,7 @@ import kotlinx.coroutines.withTimeout
  *  - [read] gives a read a deadline and returns null instead of throwing or hanging;
  *  - [allows] / [watch] guard fire-and-forget writes (analytics): skipped while the breaker is open, outcome recorded;
  *  - the breaker opens at once on RESOURCE_EXHAUSTED (quota), after 3 in a row on UNAVAILABLE / deadline, stays open for a
- *    window (1 min, doubling to 30 min on failed probes) and then lets ONE call through to test.
+ *    window (1 min, doubling to 5 min on failed probes) and then lets ONE call through to test.
  */
 enum class FsFailure { QUOTA, UNAVAILABLE, DEADLINE, OTHER }
 
@@ -39,7 +39,7 @@ class FirestoreBreaker(
     private val clock: () -> Long = System::currentTimeMillis,
     private val quotaOpenMs: Long = 60_000L,
     private val outageOpenMs: Long = 30_000L,
-    private val maxOpenMs: Long = 30 * 60_000L,
+    private val maxOpenMs: Long = 5 * 60_000L,   // short: after being offline, rankings must come back within minutes of the network
     private val outageThreshold: Int = 3,
     private val probeTimeoutMs: Long = 15_000L,
 ) {
@@ -86,16 +86,37 @@ class FirestoreBreaker(
     }
 }
 
+/** One string kept somewhere that survives the process (SharedPreferences in the app, a map in tests). */
+interface LastKeyStore {
+    fun get(): String?
+    fun put(value: String?)
+}
+
 /**
- * "Once per key" for counters that were written on every app start: the daily and monthly active-user documents only need
- * one write per user per day / month. Without this each foreground cost 2 writes against a free quota of 20,000 a day.
+ * "Once per key" for counters that used to be written on every app start: the daily and monthly active-user documents need one write per
+ * user per day / month, not one per launch. The last key written is kept in [store], so a new process (cold start) does not write again
+ * on the same day. Without it each foreground cost 2 writes against a free quota of 20,000 a day.
  */
-class OncePerKey {
-    private var last: String? = null
-    /** True the first time `key` is seen (and remembers it). */
-    @Synchronized fun first(key: String): Boolean { if (last == key) return false; last = key; return true }
+class OncePerKey(private val store: LastKeyStore? = null) {
+    private var last: String? = runCatching { store?.get() }.getOrNull()
+    /** True the first time `key` is seen (and remembers it, also across restarts). */
+    @Synchronized fun first(key: String): Boolean {
+        if (last == key) return false
+        last = key
+        runCatching { store?.put(key) }
+        return true
+    }
     /** Forget `key` so the next call may try again (the write was skipped or failed). */
-    @Synchronized fun forget(key: String) { if (last == key) last = null }
+    @Synchronized fun forget(key: String) {
+        if (last == key) { last = null; runCatching { store?.put(null) } }
+    }
+}
+
+/** A [LastKeyStore] in SharedPreferences, resolved lazily because the managers have no Context of their own. */
+class PrefsLastKey(private val context: () -> android.content.Context, private val name: String) : LastKeyStore {
+    private fun prefs() = context().getSharedPreferences("firestore_gate", android.content.Context.MODE_PRIVATE)
+    override fun get(): String? = prefs().getString(name, null)
+    override fun put(value: String?) { prefs().edit().apply { if (value == null) remove(name) else putString(name, value) }.apply() }
 }
 
 object FirestoreGate {

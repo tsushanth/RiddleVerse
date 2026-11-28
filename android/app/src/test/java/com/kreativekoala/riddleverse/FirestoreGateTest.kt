@@ -110,6 +110,12 @@ class FirestoreGateTest {
         assertEquals(0, calls)
     }
 
+    private class MemStore : LastKeyStore {
+        var value: String? = null
+        override fun get() = value
+        override fun put(value: String?) { this.value = value }
+    }
+
     @Test fun activeUserCountersWriteOncePerUserPerDay() {
         val once = OncePerKey()
         assertTrue(once.first("2026-11-28:u1"))
@@ -117,5 +123,36 @@ class FirestoreGateTest {
         assertTrue(once.first("2026-11-29:u1"))
         once.forget("2026-11-29:u1")                                  // the write failed: try again next time
         assertTrue(once.first("2026-11-29:u1"))
+    }
+
+    @Test fun aColdStartOnTheSameDayDoesNotWriteAgain() {
+        val saved = MemStore()                                        // SharedPreferences: survives the process
+        assertTrue(OncePerKey(saved).first("2026-11-28:u1"))
+        repeat(3) { assertFalse("launch $it", OncePerKey(saved).first("2026-11-28:u1")) }   // three more cold starts the same day
+        assertTrue(OncePerKey(saved).first("2026-11-29:u1"))          // the next day writes once
+        assertFalse(OncePerKey(saved).first("2026-11-29:u1"))
+    }
+
+    @Test fun theMonthlyDocumentIsWrittenOncePerMonthAcrossRestarts() {
+        val saved = MemStore()
+        assertTrue(OncePerKey(saved).first("2026-11:u1"))
+        repeat(30) { assertFalse(OncePerKey(saved).first("2026-11:u1")) }
+        assertTrue(OncePerKey(saved).first("2026-12:u1"))
+    }
+
+    @Test fun aTransientFailureLetsTheNextLaunchTryAgainAcrossRestarts() {
+        val saved = MemStore()
+        val first = OncePerKey(saved)
+        assertTrue(first.first("2026-11-28:u1"))
+        first.forget("2026-11-28:u1")
+        assertTrue(OncePerKey(saved).first("2026-11-28:u1"))
+    }
+
+    @Test fun afterBeingOfflineFailedProbesNeverKeepTheBreakerClosedForMoreThanFiveMinutes() {
+        val b = breaker()
+        b.failure(FsFailure.QUOTA)
+        repeat(8) { now += 6 * 60_000; assertTrue("probe $it", b.allows()); b.failure(FsFailure.QUOTA) }   // doubling would be 30 min by now
+        now += 5 * 60_000 + 1
+        assertTrue(b.allows())
     }
 }

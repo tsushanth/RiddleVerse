@@ -208,7 +208,7 @@ class CompetitiveRankingManager private constructor() {
             )
 
             // Not awaited: a write only completes when the server acknowledges it, which never happens offline or over quota.
-            // The SDK keeps it queued and retries; the screen does not wait, and the gate hears how it ended.
+            // A set() IS queued on disk by the SDK (persistence is on) and retried; the screen does not wait, and the gate hears how it ended.
             FirestoreGate.watch(firestore.collection(COLLECTION_USER_RANKINGS)
                 .document(docId)
                 .set(rankingData))
@@ -254,7 +254,9 @@ class CompetitiveRankingManager private constructor() {
             val docId = "${puzzleType}_${difficulty}"
             val docRef = firestore.collection(COLLECTION_GLOBAL_STATS).document(docId)
 
-            // Not awaited (see updateUserRanking): a transaction needs the server, so offline it would hold the screen.
+            // Not awaited: a transaction needs the server, so offline it would hold the screen. Unlike set(), a transaction is NOT queued
+            // on disk and retried by the SDK: offline or over quota it fails and this global-stats update is simply dropped, which is
+            // harmless (the stats are an approximation built from many players).
             FirestoreGate.watch(firestore.runTransaction { transaction ->
                 val snapshot = transaction.get(docRef)
                 val currentStats = if (snapshot.exists()) {
