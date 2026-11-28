@@ -46,7 +46,7 @@ export function classify(err) {
   if (!err) return null;
   if (err.firestoreDegraded === 'breaker') return 'breaker';
   if (err.firestoreDegraded === 'budget') return 'budget';
-  if (err.firestoreDegraded === 'timeout' || err.timeout) return 'deadline';
+  if (err.firestoreDegraded === 'timeout') return 'deadline';   // only our own deadline: a bare `timeout` flag from another library is not Firestore
   const code = err.code;
   const msg = String(err.message || err.details || '');
   if (code === 8 || code === 'RESOURCE_EXHAUSTED' || /RESOURCE_EXHAUSTED|Quota exceeded/i.test(msg)) return 'quota';

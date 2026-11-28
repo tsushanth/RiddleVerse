@@ -22,14 +22,14 @@ export async function firestoreRead(read, { timeoutMs = READ_DEADLINE_MS, now = 
     try {
         return await Promise.race([
             read(),
-            new Promise((_, reject) => { timer = setTimeout(() => reject(unavailable('Firestore read timed out', { timeout: true })), timeoutMs); }),
+            new Promise((_, reject) => { timer = setTimeout(() => reject(unavailable('Firestore read timed out', { timeout: true, firestoreDegraded: 'timeout' })), timeoutMs); }),
         ]);
     } finally {
         clearTimeout(timer);
     }
 }
 
-export const isFirestoreUnavailable = (e) => Boolean(e?.quotaSkip || e?.timeout || isFirestoreQuotaError(e) || ['quota', 'unavailable', 'deadline', 'breaker', 'budget'].includes(classify(e)));
+export const isFirestoreUnavailable = (e) => Boolean(e?.quotaSkip || e?.firestoreDegraded === 'timeout' || isFirestoreQuotaError(e) || ['quota', 'unavailable', 'deadline', 'breaker', 'budget'].includes(classify(e)));
 
 /**
  * For a handler's catch block. When the error is Firestore being unavailable (quota, outage, deadline, open breaker, budget)
