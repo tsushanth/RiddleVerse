@@ -9,6 +9,11 @@
 import crypto from 'node:crypto';
 import { gateway as defaultGateway, FREE_LIMITS } from '../utils/firestoreGateway.js';
 
+// Which threshold crossings are EMAILED. 50% is informational only: before the boot-read fix a normal day was 22,000 to 28,000 reads, i.e.
+// 44-56% of the free quota, so a 50% email would have fired on a normal day. It is still recorded (daily gauges firestore.reads_pct and
+// firestore.writes_pct in the reporter's Usage table, and the firestore_usage_summary view) as the daily digest line; only 80% and 100% email.
+// 80% = 40,000 reads / 16,000 writes: a pre-fix normal day peaked at 28,000, so it does not trip it. Re-tune once the post-fix volume is measured.
+export const ALERT_LEVELS = Object.freeze([80, 100]);
 const WORDS = { 50: 'half of', 80: 'four fifths of', 100: 'all of' };
 const TAIL = {
   50: 'nothing is degraded yet',
@@ -74,7 +79,7 @@ export function createUsageReporter({
   now = Date.now, flushMs = 60_000, refreshMs = 120_000, usageMs = 10 * 60_000, retryAfterErrorMs = 60 * 60_000,
 } = {}) {
   let disabledUntil = 0, lastUsagePush = 0, lastPrune = '', timers = [], warnedAt = 0, flushing = null;
-  const pendingFlags = new Set();
+  const pendingRows = new Map();   // 'alerts' scope counters to write at the next flush: flags (1) and breaker alert times (epoch seconds)
   let flagsDay = '';
   const flagsToday = new Set();   // every flag under scope 'alerts' (threshold alerts and one-off notices), loaded by refresh()
 
@@ -93,8 +98,9 @@ export function createUsageReporter({
         report(`firestore.breaker.${d.group}`, new Error(breakerMessage(d.group, d.reason)), { group: d.group, reason: d.reason });
         void flush();
       } else if (event === 'threshold') {
+        if (!ALERT_LEVELS.includes(d.level)) { void flush(); return; }     // 50%: the daily gauges carry it, no email
         report(`firestore.usage.${d.kind}`, new Error(thresholdMessage(d.kind, d.level)), { kind: d.kind, level: String(d.level), day: d.day });
-        pendingFlags.add(`alert_${d.kind}_${d.level}`);
+        pendingRows.set(`alert_${d.kind}_${d.level}`, 1);
         void flush();
       }
     } catch { /* alerting must never break a request */ }
@@ -105,12 +111,12 @@ export function createUsageReporter({
     if (flushing) return flushing;
     flushing = (async () => {
       const dirty = gateway.isDirty();
-      if (!dirty && !pendingFlags.size) return false;
+      if (!dirty && !pendingRows.size) return false;
       const { day, counters } = gateway.counters();
       gateway.markClean();
       const ok = await guard('flush', async () => {
         await store.upsert(day, scope, counters);
-        if (pendingFlags.size) { const flags = Object.fromEntries([...pendingFlags].map((f) => [f, 1])); await store.upsert(day, 'alerts', flags); pendingFlags.clear(); }
+        if (pendingRows.size) { const rows = Object.fromEntries(pendingRows); await store.upsert(day, 'alerts', rows); for (const k of Object.keys(rows)) pendingRows.delete(k); }
         return true;
       });
       if (!ok) gateway.markDirty();
@@ -143,7 +149,7 @@ export function createUsageReporter({
     const flag = `alert_${name}`;
     const d = gateway.snapshot().day; if (d !== flagsDay) { flagsDay = d; flagsToday.clear(); }
     if (flagsToday.has(flag)) return false;
-    flagsToday.add(flag); pendingFlags.add(flag);
+    flagsToday.add(flag); pendingRows.set(flag, 1);
     try { report(flow, new Error(message), ctx); } catch { /* never throws */ }
     void flush();
     return true;

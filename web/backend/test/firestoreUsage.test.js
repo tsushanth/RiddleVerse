@@ -59,14 +59,14 @@ test('a machine learns what the others spent and its budget uses the combined to
   await assert.rejects(a.ref.get(), (e) => e.firestoreDegraded === 'budget');
 });
 
-test('each threshold and each breaker opening raises one alert with its own text, and the text has no digits', async () => {
+test('80% and 100% of reads and writes each raise one alert (50% does not email), and the breaker opening raises one; no digits in any text', async () => {
   const c = clock(); const store = fakeStore(c); const reports = []; const m = machine(c, store, 'm1', reports);
   for (const [r, w] of [[25_000, 0], [40_000, 10_000], [50_000, 16_000], [50_000, 20_000]]) m.gw.setObserved({ reads: r, writes: w, at: c.now() });
   const msgs = reports.filter((r) => r.flow.startsWith('firestore.usage')).map((r) => r.message);
-  assert.equal(msgs.length, 6);
-  assert.equal(new Set(msgs).size, 6, 'one distinct text per kind and level');
+  assert.equal(msgs.length, 4);
+  assert.equal(new Set(msgs).size, 4, 'one distinct text per kind and level');
   for (const m2 of msgs) assert.doesNotMatch(m2, /\d/, 'digits are collapsed by the reporter, which would merge the levels');
-  assert.deepEqual(msgs[0], thresholdMessage('reads', 50));
+  assert.deepEqual(msgs[0], thresholdMessage('reads', 80));
   const m2b = machine(c, store, 'm2', reports);                        // the first machine is over its budget already
   machine.impl = async () => { throw quota(); };
   await assert.rejects(m2b.ref.get());
@@ -81,11 +81,11 @@ test('each threshold and each breaker opening raises one alert with its own text
 test('a second machine does not repeat an alert the first already raised today', async () => {
   const c = clock(); const store = fakeStore(c); const ra = []; const rb = [];
   const a = machine(c, store, 'a', ra); const b = machine(c, store, 'b', rb);
-  a.gw.setObserved({ reads: 26_000, at: c.now() });
+  a.gw.setObserved({ reads: 40_500, at: c.now() });
   await a.rep.flush();
   assert.equal(ra.length, 1);
   await b.rep.refresh();                                                 // learns the alert flag and the figure
-  b.gw.setObserved({ reads: 27_000, at: c.now() });
+  b.gw.setObserved({ reads: 41_000, at: c.now() });
   assert.equal(rb.length, 0);
 });
 
@@ -135,6 +135,20 @@ test('measuring never reads or writes Firestore', () => {
     assert.doesNotMatch(src, /firebaseAdmin|firebase-admin|\.collection\(|\.firestore\(/, f);
   }
   assert.ok(FREE_LIMITS.reads === 50_000 && FREE_LIMITS.writes === 20_000);
+});
+
+test('a normal day does not alert: 28,000 reads (the busiest pre-fix day) and 25,000 (50%) email nothing, but the daily gauge carries the percentage', async () => {
+  const c = clock(); const store = fakeStore(c); const reports = []; let gauges;
+  const gw = createGateway({ now: c.now });
+  const rep = createUsageReporter({ gateway: gw, store, now: c.now, report: (f, e) => reports.push([f, e.message]), pushUsage: async (i) => { gauges = i; }, log: { warn() {} } });
+  gw.on(rep.onEvent);
+  gw.setObserved({ reads: 25_000, writes: 9_000, at: c.now() }); gw.setObserved({ reads: 28_000, writes: 9_500, at: c.now() });
+  assert.deepEqual(reports, []);
+  await rep.pushGauges(true);
+  assert.equal(gauges.find((g) => g.metric === 'firestore.reads_pct').value, 56);
+  gw.setObserved({ reads: 40_000, at: c.now() });
+  assert.equal(reports.length, 1);
+  assert.equal(reports[0][1], thresholdMessage('reads', 80));
 });
 
 test('the Supabase store pages its reads: more than 1000 scopes are not cut off, and the monitor and alert rows are always found', async () => {
