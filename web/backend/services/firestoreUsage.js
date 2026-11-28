@@ -28,6 +28,7 @@ const PRUNE_AFTER_DAYS = 14;
 const SHARED_SCOPES = new Set(['monitor', 'alerts']);
 
 /** The Supabase side. `supabase` is the service-role client the backend already uses. */
+const PAGE = 1000;
 export function createSupabaseUsageStore(supabase) {
   const T = 'firestore_usage_daily';
   const missing = (error) => error && (error.code === '42P01' || error.code === 'PGRST205' || /does not exist|schema cache/i.test(error.message || ''));
@@ -38,10 +39,25 @@ export function createSupabaseUsageStore(supabase) {
       const { error } = await supabase.from(T).upsert(rows, { onConflict: 'day,scope,counter' });
       if (error) throw Object.assign(new Error(`usage upsert failed: ${error.message}`), { tableMissing: missing(error) });
     },
+    /**
+     * The rows a machine needs, read in pages: PostgREST caps one response at max-rows (1000 by default), and every process start adds a
+     * scope, so one big unordered query would be cut at random. Only the counters the budget needs (reads, writes, deletes per scope) and the
+     * small 'monitor' and 'alerts' scopes are fetched, each ordered and paged until a short page.
+     */
     async loadDay(day) {
-      const { data, error } = await supabase.from(T).select('scope,counter,value,updated_at').eq('day', day).limit(5000);
-      if (error) throw Object.assign(new Error(`usage load failed: ${error.message}`), { tableMissing: missing(error) });
-      return data || [];
+      const page = async (apply) => {
+        const out = [];
+        for (let from = 0; from < 50_000; from += PAGE) {
+          const q = apply(supabase.from(T).select('scope,counter,value,updated_at').eq('day', day)).order('scope').order('counter').range(from, from + PAGE - 1);
+          const { data, error } = await q;
+          if (error) throw Object.assign(new Error(`usage load failed: ${error.message}`), { tableMissing: missing(error) });
+          out.push(...(data || []));
+          if (!data || data.length < PAGE) break;
+        }
+        return out;
+      };
+      const [totals, shared] = await Promise.all([page((q) => q.in('counter', ['reads', 'writes', 'deletes'])), page((q) => q.in('scope', ['monitor', 'alerts']))]);
+      return [...totals.filter((r) => r.scope !== 'monitor' && r.scope !== 'alerts'), ...shared];
     },
     async prune(beforeDay) {
       const { error } = await supabase.from(T).delete().lt('day', beforeDay);

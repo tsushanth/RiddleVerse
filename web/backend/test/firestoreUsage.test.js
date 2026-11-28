@@ -121,7 +121,7 @@ test('daily gauges go to the reporter dashboard at most every ten minutes', asyn
 
 test('the Supabase store upserts on (day, scope, counter) and tolerates a missing table', async () => {
   const calls = [];
-  const supa = (error) => ({ from: (t) => ({ upsert: async (rows, o) => { calls.push([t, rows, o]); return { error }; }, select: () => ({ eq: () => ({ limit: async () => ({ data: [], error }) }) }), delete: () => ({ lt: async () => ({ error }) }) }) });
+  const supa = (error) => ({ from: (t) => ({ upsert: async (rows, o) => { calls.push([t, rows, o]); return { error }; }, select: () => { const q = { eq: () => q, in: () => q, order: () => q, range: () => q, limit: () => q, then: (res) => res({ data: [], error }) }; return q; }, delete: () => ({ lt: async () => ({ error }) }) }) });
   await createSupabaseUsageStore(supa(null)).upsert('2026-11-28', 'm1', { reads: 3.4, writes: 1 });
   assert.equal(calls[0][0], 'firestore_usage_daily');
   assert.deepEqual(calls[0][2], { onConflict: 'day,scope,counter' });
@@ -135,4 +135,29 @@ test('measuring never reads or writes Firestore', () => {
     assert.doesNotMatch(src, /firebaseAdmin|firebase-admin|\.collection\(|\.firestore\(/, f);
   }
   assert.ok(FREE_LIMITS.reads === 50_000 && FREE_LIMITS.writes === 20_000);
+});
+
+test('the Supabase store pages its reads: more than 1000 scopes are not cut off, and the monitor and alert rows are always found', async () => {
+  const day = '2026-11-28'; const MAXROWS = 1000;
+  const all = [];
+  for (let i = 0; i < 2600; i++) for (const counter of ['reads', 'writes', 'deletes']) all.push({ day, scope: `m${String(i).padStart(4, '0')}`, counter, value: 1, updated_at: '2026-11-28T18:00:00Z' });
+  for (let i = 0; i < 2600; i++) all.push({ day, scope: `m${String(i).padStart(4, '0')}`, counter: 'feature:GET /x', value: 1, updated_at: '2026-11-28T18:00:00Z' });
+  all.push({ day, scope: 'monitor', counter: 'reads', value: 41_000, updated_at: '2026-11-28T18:00:00Z' });
+  all.push({ day, scope: 'alerts', counter: 'alert_reads_80', value: 1, updated_at: '2026-11-28T18:00:00Z' });
+  // A PostgREST stand-in: filters, ordering and a hard cap of 1000 rows per response, whatever range is asked for.
+  const query = (rows) => {
+    const q = { _rows: rows, _from: 0, _to: Infinity,
+      select() { return q; }, eq(c, v) { q._rows = q._rows.filter((r) => r[c] === v); return q; },
+      in(c, vs) { q._rows = q._rows.filter((r) => vs.includes(r[c])); return q; },
+      order(c) { q._rows = [...q._rows].sort((a, b) => String(a[c]).localeCompare(String(b[c]))); return q; },
+      range(a, b) { q._from = a; q._to = b; return q; }, limit() { return q; },
+      then(res) { res({ data: q._rows.slice(q._from, Math.min(q._to + 1, q._from + MAXROWS)), error: null }); } };
+    return q;
+  };
+  const store = createSupabaseUsageStore({ from: () => query(all) });
+  const rows = await store.loadDay(day);
+  assert.equal(rows.filter((r) => r.counter === 'reads' && /^m\d{4}$/.test(r.scope)).length, 2600, 'every machine\'s read count');
+  assert.equal(rows.some((r) => r.scope === 'monitor' && r.value === 41_000), true);
+  assert.equal(rows.some((r) => r.scope === 'alerts'), true);
+  assert.equal(rows.some((r) => r.counter.startsWith('feature:')), false, 'per-route counters are not needed and not loaded');
 });
