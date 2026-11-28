@@ -2,8 +2,7 @@
 // quota is used up the SDK keeps retrying a rejected read for many seconds, longer than the app waits, so a request
 // that can do without the answer gets a deadline, and after a quota rejection such reads are skipped for a while.
 import { readQuotaRejectedAt } from './firestoreQuotaGuard.js';
-import { isFirestoreQuotaError } from './failureReporter.js';
-import { gateway, FirestoreDegradedError, classify, currentStore } from './firestoreGateway.js';
+import { gateway, FirestoreDegradedError, classify, currentStore, markFirestoreError, isFirestoreOrigin } from './firestoreGateway.js';
 
 export const READ_DEADLINE_MS = 4000;
 export const SKIP_AFTER_QUOTA_MS = 60_000;
@@ -24,12 +23,20 @@ export async function firestoreRead(read, { timeoutMs = READ_DEADLINE_MS, now = 
             read(),
             new Promise((_, reject) => { timer = setTimeout(() => reject(unavailable('Firestore read timed out', { timeout: true, firestoreDegraded: 'timeout' })), timeoutMs); }),
         ]);
+    } catch (e) {
+        throw markFirestoreError(e); // whatever read() throws came from Firestore: this helper only wraps Firestore reads
     } finally {
         clearTimeout(timer);
     }
 }
 
-export const isFirestoreUnavailable = (e) => Boolean(e?.quotaSkip || e?.firestoreDegraded === 'timeout' || isFirestoreQuotaError(e) || ['quota', 'unavailable', 'deadline', 'breaker', 'budget'].includes(classify(e)));
+/**
+ * True for Firestore being unavailable: quota, outage, deadline, or our own breaker/budget refusal. Needs PROVENANCE: the error came
+ * out of the Firestore SDK (marked by the guard) or from firestoreRead, or is one of our own refusals. Another library's
+ * "Quota exceeded" or gRPC code 8/14 is not Firestore and stays a real error with its failure report.
+ */
+export const isFirestoreUnavailable = (e) => Boolean(e?.quotaSkip || e?.firestoreDegraded
+    || (isFirestoreOrigin(e) && ['quota', 'unavailable', 'deadline'].includes(classify(e))));
 
 /**
  * For a handler's catch block. When the error is Firestore being unavailable (quota, outage, deadline, open breaker, budget)

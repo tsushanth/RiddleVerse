@@ -1,5 +1,6 @@
-import { reportBackendError, isFirestoreQuotaError, reportFirestoreQuota } from '../utils/failureReporter.js';
+import { reportBackendError, reportFirestoreQuota } from '../utils/failureReporter.js';
 import { isFirestoreUnavailable } from '../utils/firestoreBestEffort.js';
+import { classify } from '../utils/firestoreGateway.js';
 /**
  * Centralized error handling middleware
  */
@@ -103,11 +104,10 @@ export const errorHandler = (err, req, res, next) => {
     // Firestore is optional: quota, outage, deadline, open breaker or used-up budget answer 503 + Retry-After, marked
     // `degraded` so the app can carry on without the feature. Not reported as a server failure: the breaker/budget alerts say so.
     if (isFirestoreUnavailable(err)) {
-        if (isFirestoreQuotaError(err)) reportFirestoreQuota('express');
+        if (classify(err) === 'quota') reportFirestoreQuota('express');
         res.locals.failureReported = true;
         return res.set('Retry-After', '60').status(503).json({ success: false, degraded: true, error: { message: 'Temporarily unavailable, please try again later' }, timestamp: new Date().toISOString() });
     }
-    if (isFirestoreQuotaError(err)) reportFirestoreQuota('express');
     if (statusCode >= 500) { res.locals.failureReported = true; reportBackendError(req, err, statusCode); }
 
     // Log error for debugging (only log 5xx errors or unexpected errors)

@@ -60,7 +60,9 @@ export function classify(err) {
   if (err.firestoreDegraded === 'timeout') return 'deadline';   // only our own deadline: a bare `timeout` flag from another library is not Firestore
   const code = err.code;
   const msg = String(err.message || err.details || '');
-  if (code === 8 || code === 'RESOURCE_EXHAUSTED' || /RESOURCE_EXHAUSTED|Quota exceeded/i.test(msg)) return 'quota';
+  // Structure only (gRPC code, status name). A bare "Quota exceeded" is NOT enough: other Google APIs say that too. Whether the error
+  // is Firestore's is a separate question, answered by provenance (markFirestoreError / isFirestoreOrigin).
+  if (code === 8 || code === 'RESOURCE_EXHAUSTED' || /RESOURCE_EXHAUSTED/.test(msg)) return 'quota';
   if (code === 14 || code === 'UNAVAILABLE' || /^\d+ UNAVAILABLE\b/.test(msg)) return 'unavailable';
   if (code === 4 || code === 'DEADLINE_EXCEEDED' || /DEADLINE_EXCEEDED/.test(msg)) return 'deadline';
   return null;
