@@ -17,7 +17,7 @@ create table if not exists public.firestore_usage_daily (
 alter table public.firestore_usage_daily enable row level security;
 revoke all privileges on public.firestore_usage_daily from anon, authenticated, public;
 
--- The owner's one query:  select * from firestore_usage_summary order by day desc, counter;
+-- The one query to read it:  select * from firestore_usage_summary order by day desc, counter;
 create or replace view public.firestore_usage_summary with (security_invoker = true) as
 select day, counter,
        coalesce(sum(value) filter (where scope not in ('monitor', 'alerts')), 0) as server_total,

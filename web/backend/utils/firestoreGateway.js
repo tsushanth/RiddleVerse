@@ -69,8 +69,9 @@ export function classify(err) {
 }
 
 /** The quota's day: Pacific time, resets at midnight PT. -> 'YYYY-MM-DD' */
+const pacificFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }); // built once: refusal() calls this on every Firestore call
 export function pacificDay(ms = Date.now()) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+  return pacificFormat.format(new Date(ms));
 }
 
 /** Start of the Pacific day containing ms, as epoch ms (for the Cloud Monitoring query window). */
@@ -263,7 +264,7 @@ export function createGateway(opts = {}) {
     markDirty: () => { s.dirty = true; },
     /** What this machine would write to the shared store. */
     counters() {
-      rollDay();
+      // No rollDay() here: the last seconds of yesterday's counts must be flushed under yesterday's date, not dropped at the roll.
       const c = { reads: s.local.reads, writes: s.local.writes, deletes: s.local.deletes, quota_errors: s.errors.quota, unavailable_errors: s.errors.unavailable,
         deadline_errors: s.errors.deadline, refused_breaker: s.refused.breaker, refused_budget: s.refused.budget, breaker_opens: s.breakers.reads.opens + s.breakers.writes.opens };
       for (const [name, f] of s.features) c[`feature:${name}`] = f.reads + f.writes + f.deletes;

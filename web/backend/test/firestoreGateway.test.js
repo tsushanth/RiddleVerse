@@ -195,3 +195,14 @@ test('allows() lets optional work skip a read without touching the SDK', async (
   assert.equal(gw.allows('reads'), false);
   assert.equal(gw.allows('writes'), true);
 });
+
+test('the last seconds of a day are flushed under that day, not dropped when the clock rolls', async () => {
+  const c = clock(Date.parse('2026-11-29T07:59:30Z'));               // 23:59:30 PST on the 28th
+  const gw = createGateway({ now: c.now }); const sdk = fakeSdk(gw);
+  for (let i = 0; i < 5; i++) await sdk.doc.get();
+  c.tick(60_000);                                                      // 00:00:30 PST on the 29th, nothing counted since
+  const { day, counters } = gw.counters();
+  assert.equal(day, '2026-11-28');
+  assert.equal(counters.reads, 5);
+});
+
