@@ -1,5 +1,6 @@
 // POST /api/push-campaign/tick     one idempotent tick of the staged push campaign (body { dryRun: true } = counts only,
-//                                  body { task: 'sweep' } = dead-token sweep, a dry run unless PUSH_TOKEN_SWEEP_ENABLED=true)
+//                                  body { task: 'validate' } = ask FCM, validate-only, which old tokens are dead; counts only
+//                                  unless PUSH_TOKEN_VALIDATE_ENABLED=true and the body says deactivate: true)
 // GET  /api/push-campaign/outcomes per-arm outcome rows (?campaign=<id>)
 // Called by an external scheduler, so no machine has to be awake on a schedule: the request itself wakes one. Closed unless
 // the request carries PUSH_CAMPAIGN_TICK_SECRET (header below); an unset secret closes it for everyone.
@@ -7,7 +8,7 @@ import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { isAdminKey } from '../middleware/adminKey.js';
 import { reportFailure } from '../utils/failureReporter.js';
-import { campaignConfig, runTick, dryRun, sweepStaleTokens } from '../services/pushCampaign.js';
+import { campaignConfig, runTick, dryRun, validateTokens } from '../services/pushCampaign.js';
 
 export const TICK_SECRET_HEADER = 'x-push-campaign-secret';
 const flag = (v) => ['true', '1'].includes(String(v || '').trim().toLowerCase());
@@ -24,9 +25,10 @@ export function createPushCampaignRouter({
         try {
             const config = campaignConfig(env);
             const at = now();
-            if (req.body?.task === 'sweep') {
-                const write = req.body.dryRun === false && flag(env.PUSH_TOKEN_SWEEP_ENABLED);
-                return res.json(await sweepStaleTokens({ db, now: at, dryRun: !write }));
+            if (req.body?.task === 'validate') {
+                const write = req.body.deactivate === true && flag(env.PUSH_TOKEN_VALIDATE_ENABLED);
+                const limit = Math.min(Math.max(Number.parseInt(req.body.limit, 10) || 2000, 1), 5000);
+                return res.json(await validateTokens({ db, messaging, now: at, olderThanDays: config.freshDays, limit, deactivate: write }));
             }
             if (req.body?.dryRun === true) return res.json(await dryRun({ db, config, now: at }));
             return res.json(await runTick({ db, messaging, config, now: at, report, log }));

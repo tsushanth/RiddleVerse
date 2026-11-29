@@ -27,7 +27,8 @@ sent to) so the effect on opens and sessions can be measured.
   - project or credential mismatch: at least 3 such errors and at least 10 percent;
   - uninstall spike: at least 5 percent of devices whose token was refreshed within 7 days answer "token not registered"
     (at least 30 such sends);
-  - stale audience: at least 25 percent of sends answer "token not registered" (at least 50 sends).
+  - stale audience (waves 1 and 2 only; in wave 3, old tokens answering "not registered" is expected clean-up): at least 25
+    percent of sends answer "token not registered" (at least 50 sends).
 - Dead tokens (`registration-token-not-registered`, `invalid-registration-token`) are set inactive right after the send.
 - Logging: one row per device in `push_campaign_sends` with the SHA-256 of the token, wave, arm, status, FCM error code,
   freshness bucket and language. No token, no address.
@@ -40,7 +41,7 @@ sent to) so the effect on opens and sessions can be measured.
 | `PUSH_CAMPAIGN_KILL=true` | stops all sending at once; wins over the line above |
 | `PUSH_CAMPAIGN_ID` | the campaign this deployment may send (`[a-z0-9_]`, at most 24 characters) |
 | `PUSH_CAMPAIGN_TICK_SECRET` | the secret the scheduler sends in `x-push-campaign-secret`; unset = the endpoint is closed |
-| `PUSH_TOKEN_SWEEP_ENABLED=true` | lets the sweep task write (it is a dry run otherwise) |
+| `PUSH_TOKEN_VALIDATE_ENABLED=true` | lets the token validation task deactivate dead tokens (it only counts otherwise) |
 
 Even with the switches on, nothing is sent until the `push_campaigns` row has status `approved`, an English text and a deep link.
 The text is never in the code.
@@ -88,9 +89,14 @@ opened the app (`app_open`) within 24 hours of being assigned. Only devices whos
 
 The in-process 18:00 UTC new-game digest (`services/remixDigestService.js`) is separate and untouched: it targets the first 1,000
 active tokens in no order, ignores opt-outs, sends English only with no deep link, and runs only if a machine is awake at that
-minute. The sweep (`{"task": "sweep"}`) sets tokens unused for 270 days inactive, which is also the audience the digest draws from.
+minute. Deactivating dead tokens (validation above) also shrinks the audience the digest draws its first 1,000 tokens from.
 
-## Token sweep
+## Token validation (what is really reachable)
 
-`POST /api/push-campaign/tick` with `{"task": "sweep", "dryRun": false}` deactivates up to 5000 active tokens (any platform) whose
-`last_used` is older than 270 days, the point at which FCM treats a token as expired. A dry run (the default) only counts.
+A token's `last_used` is when the app last registered it, not whether it still works, and registration was not reaching the
+server for months, so the age of a token is only an upper bound on how stale it is. `POST /api/push-campaign/tick` with
+`{"task": "validate"}` asks FCM, in validate-only mode (nothing is delivered, no text is involved), which of the active Android
+tokens older than `PUSH_CAMPAIGN_FRESH_DAYS` are dead, and answers `{checked, live, dead, other}`: the live share of the old
+tokens is the true size of the audience that waves 3 could reach. With `PUSH_TOKEN_VALIDATE_ENABLED=true` and
+`{"task": "validate", "deactivate": true}` exactly the dead ones are set inactive. At most 5000 tokens per call; unexpected or
+transient answers change nothing.

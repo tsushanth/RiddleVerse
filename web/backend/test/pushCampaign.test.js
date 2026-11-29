@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
     campaignConfig, tokenHash, holdoutBucket, isHoldout, classifyError, freshnessBucket,
-    selectAudience, dryRun, runTick, evaluateHealth, refreshOutcomes, sweepStaleTokens, HARD_DAILY_CAP,
+    selectAudience, dryRun, runTick, evaluateHealth, refreshOutcomes, validateTokens, HARD_DAILY_CAP,
 } from '../services/pushCampaign.js';
 import { fakeSupabase, fakeMessaging } from './helpers/fakeSupabase.js';
 
@@ -418,21 +418,45 @@ test('outcomes failure never breaks a tick', async () => {
     assert.equal(r.wave, 1);
 });
 
-test('token sweep: only tokens unused for 270 days are deactivated; dry run writes nothing', async () => {
-    const rows = [...tokens(3), { id: 'dead1', user_email: 'a@mail.test', fcm_token: 'DEAD1', platform: 'android', is_active: true, last_used: daysAgo(400) },
-        { id: 'dead2', user_email: 'b@mail.test', fcm_token: 'DEAD2', platform: 'ios', is_active: true, last_used: daysAgo(300) },
-        { id: 'edge', user_email: 'c@mail.test', fcm_token: 'EDGE', platform: 'android', is_active: true, last_used: daysAgo(200) }];
+test('token validation: FCM validate-only (nothing is delivered) finds dead tokens, only those are deactivated', async () => {
+    const rows = [...tokens(3), ...Array.from({ length: 6 }, (_, i) => ({ id: `old${i}`, user_email: `o${i}@mail.test`, fcm_token: `OLD-${i}`, platform: 'android', is_active: true, last_used: daysAgo(100 + i) })),
+        { id: 'ios', user_email: 'i@mail.test', fcm_token: 'IOS-1', platform: 'ios', is_active: true, last_used: daysAgo(120) }];
+    const dead = new Set(['OLD-1', 'OLD-4']);
     const db = world({ tokenRows: rows });
-    const dry = await sweepStaleTokens({ db, now: NOW, dryRun: true });
-    assert.equal(dry.found, 2);
-    assert.deepEqual(db.writes(), []);
-    const done = await sweepStaleTokens({ db, now: NOW, dryRun: false });
+    const { messaging, batches, dryRuns } = fakeMessaging({ failToken: (t) => (dead.has(t) ? UNREG : t === 'OLD-2' ? 'messaging/internal-error' : null) });
+    const out = await validateTokens({ db, messaging, now: NOW, olderThanDays: 30, limit: 100, deactivate: false });
+    assert.equal(batches.length, 0, 'nothing is ever delivered');
+    assert.equal(dryRuns.length, 1);
+    assert.deepEqual(dryRuns[0].tokens.sort(), ['OLD-0', 'OLD-1', 'OLD-2', 'OLD-3', 'OLD-4', 'OLD-5']);
+    assert.equal(dryRuns[0].notification, undefined, 'no notification text is needed to validate');
+    assert.deepEqual(out, { checked: 6, live: 3, dead: 2, other: 1, deactivated: 0, deactivate: false });
+    assert.deepEqual(db.writes(), [], 'a count only run writes nothing');
+    const done = await validateTokens({ db, messaging, now: NOW, olderThanDays: 30, limit: 100, deactivate: true });
     assert.equal(done.deactivated, 2);
     const state = Object.fromEntries(db.store.user_notification_tokens.map((t) => [t.id, t.is_active]));
-    assert.equal(state.dead1, false);
-    assert.equal(state.dead2, false);
-    assert.equal(state.edge, true);
+    assert.equal(state.old1, false);
+    assert.equal(state.old4, false);
+    assert.equal(state.old2, true, 'a transient error is not a dead token');
+    assert.equal(state.old0, true);
+    assert.equal(state.ios, true);
     assert.equal(state.id0, true);
+    assert.equal(batches.length, 0);
+});
+
+test('token validation: an FCM failure or an unexpected answer deactivates nothing', async () => {
+    const db = world({ tokenRows: [{ id: 'o', user_email: 'o@mail.test', fcm_token: 'OLD-0', platform: 'android', is_active: true, last_used: daysAgo(100) }] });
+    const { messaging } = fakeMessaging({ throwAll: 'messaging/internal-error' });
+    const out = await validateTokens({ db, messaging, now: NOW, olderThanDays: 30, limit: 10, deactivate: true });
+    assert.equal(out.deactivated, 0);
+    assert.equal(out.other, 1);
+    assert.equal(db.store.user_notification_tokens[0].is_active, true);
+});
+
+test('stale answers in the old-token wave (3) are clean-up, not a reason to stop; real errors there still stop', () => {
+    const cfg = on();
+    const mk = (n, over = () => ({})) => Array.from({ length: n }, (_, i) => ({ arm: 'campaign', status: 'sent', wave: 3, freshness: 'old', error_code: null, ...over(i) }));
+    assert.equal(evaluateHealth(mk(200, (i) => (i < 140 ? { status: 'failed', error_code: UNREG } : {})), cfg).stop, null);
+    assert.equal(evaluateHealth(mk(200, (i) => (i < 20 ? { status: 'failed', error_code: 'messaging/internal-error' } : {})), cfg).stop?.reason, 'send_error_rate');
 });
 
 test('no Firestore, no sendMulticast, no wording in the module', () => {

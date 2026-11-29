@@ -234,14 +234,18 @@ export function evaluateHealth(rows, config) {
         return { attempted: a.length, stale: of('stale').length, auth: of('auth').length, systemic: of('systemic').length, d7: d7.length, d7stale: d7.filter((r) => r.status === 'failed' && classifyError(r.error_code) === 'stale').length };
     };
     const lastWave = Math.max(0, ...rows.map((r) => r.wave || 0));
-    const scopes = [tally(rows), tally(rows.filter((r) => r.wave === lastWave))];
-    for (const s of scopes) {
-        if (s.auth >= t.authErrors && pct(s.auth, s.attempted) >= t.authErrorRate) return { stop: { reason: 'auth_or_project_mismatch', detail: `${s.auth} of ${s.attempted}` }, ...scopes[0] };
-        if (s.attempted >= t.minSample && pct(s.systemic, s.attempted) >= t.systemicErrorRate) return { stop: { reason: 'send_error_rate', detail: `${s.systemic} of ${s.attempted}` }, ...scopes[0] };
-        if (s.d7 >= t.uninstallMinSample && pct(s.d7stale, s.d7) >= t.uninstallRate) return { stop: { reason: 'uninstall_spike', detail: `${s.d7stale} of ${s.d7} recently active` }, ...scopes[0] };
-        if (s.attempted >= t.minSample && pct(s.stale, s.attempted) >= t.staleRate) return { stop: { reason: 'stale_audience', detail: `${s.stale} of ${s.attempted}` }, ...scopes[0] };
+    const all = tally(rows);
+    // "Token not registered" in wave 3 (old tokens) is expected clean-up, not a sign the audience is wrong: the stale-audience
+    // check only looks at the fresh waves 1 and 2. Every other check looks at everything.
+    const scopes = [{ s: all, fresh: tally(rows.filter((r) => r.wave <= 2)) }];
+    if (lastWave > 0) scopes.push({ s: tally(rows.filter((r) => r.wave === lastWave)), fresh: lastWave <= 2 ? tally(rows.filter((r) => r.wave === lastWave)) : null });
+    for (const { s, fresh } of scopes) {
+        if (s.auth >= t.authErrors && pct(s.auth, s.attempted) >= t.authErrorRate) return { stop: { reason: 'auth_or_project_mismatch', detail: `${s.auth} of ${s.attempted}` }, ...all };
+        if (s.attempted >= t.minSample && pct(s.systemic, s.attempted) >= t.systemicErrorRate) return { stop: { reason: 'send_error_rate', detail: `${s.systemic} of ${s.attempted}` }, ...all };
+        if (s.d7 >= t.uninstallMinSample && pct(s.d7stale, s.d7) >= t.uninstallRate) return { stop: { reason: 'uninstall_spike', detail: `${s.d7stale} of ${s.d7} recently active` }, ...all };
+        if (fresh && fresh.attempted >= t.minSample && pct(fresh.stale, fresh.attempted) >= t.staleRate) return { stop: { reason: 'stale_audience', detail: `${fresh.stale} of ${fresh.attempted}` }, ...all };
     }
-    return { stop: null, ...scopes[0] };
+    return { stop: null, ...all };
 }
 
 const validText = (t) => t && typeof t.title === 'string' && typeof t.body === 'string'
@@ -433,19 +437,32 @@ async function tick({ db, messaging, config, now, report, log }) {
 }
 
 /**
- * Deactivates tokens FCM has certainly expired (unused for `days`, default 270). dryRun only counts.
- * Touches only user_notification_tokens.is_active.
+ * Asks FCM, in validate-only mode (nothing is delivered, no notification text is involved), which of the active Android
+ * tokens older than `olderThanDays` are dead, and with `deactivate` sets exactly those inactive. A token's `last_used` is
+ * when the app last registered it, not whether it still works, so age alone proves nothing: this measures the audience that
+ * is really reachable. Transient or unexpected answers change nothing.
  */
-export async function sweepStaleTokens({ db, now = new Date(), days = 270, dryRun = true, limit = 5000 }) {
-    const cutoff = new Date(now.getTime() - days * DAY_MS).toISOString();
-    const { data } = must(await db.from('user_notification_tokens').select('id')
-        .eq('is_active', true).lt('last_used', cutoff).order('last_used', { ascending: true }).limit(limit), 'stale token');
-    const ids = data.map((r) => r.id);
-    if (dryRun || ids.length === 0) return { found: ids.length, deactivated: 0, dryRun };
-    let deactivated = 0;
-    for (const group of chunks(ids, 100)) {
-        const { error } = await db.from('user_notification_tokens').update({ is_active: false }).in('id', group);
-        if (!error) deactivated += group.length;
+export async function validateTokens({ db, messaging, now = new Date(), olderThanDays = 30, limit = 2000, deactivate = false }) {
+    const cutoff = new Date(now.getTime() - olderThanDays * DAY_MS).toISOString();
+    const { data } = must(await db.from('user_notification_tokens').select('fcm_token')
+        .eq('platform', 'android').eq('is_active', true).lt('last_used', cutoff)
+        .order('last_used', { ascending: false }).limit(limit), 'token');
+    const tokens = [...new Set(data.map((r) => r.fcm_token).filter(Boolean))];
+    const out = { checked: tokens.length, live: 0, dead: 0, other: 0, deactivated: 0, deactivate };
+    const dead = [];
+    for (const part of chunks(tokens, FCM_BATCH)) {
+        try {
+            const res = await messaging().sendEachForMulticast({ tokens: part, data: { type: 'validate' } }, true);
+            part.forEach((token, i) => {
+                const r = res.responses?.[i];
+                if (r?.success) out.live++;
+                else if (r && classifyError(r.error?.code) === 'stale') { out.dead++; dead.push(token); }
+                else out.other++;
+            });
+        } catch {
+            out.other += part.length;
+        }
     }
-    return { found: ids.length, deactivated, dryRun };
+    if (deactivate && dead.length) out.deactivated = await deactivateTokens(db, dead);
+    return out;
 }

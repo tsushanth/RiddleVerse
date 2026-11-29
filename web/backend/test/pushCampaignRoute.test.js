@@ -18,7 +18,9 @@ function boot({ env = {}, rows = 30 } = {}) {
         push_campaigns: [{ id: 'c_test', status: 'approved', deep_link: 'daily', texts: { en: { title: 'T', body: 'B' } } }],
         push_campaign_sends: [], push_campaign_outcomes: [],
     }, { uniqueKeys: { push_campaign_sends: ['campaign_id', 'token_hash'], push_campaigns: ['id'], push_campaign_outcomes: ['campaign_id', 'arm'] } });
-    const fm = fakeMessaging();
+    const dead = new Set();
+    const fm = fakeMessaging({ failToken: (t) => (dead.has(t) ? 'messaging/registration-token-not-registered' : null) });
+    fm.setDead = (t) => dead.add(t);
     const app = express();
     app.use(express.json());
     app.use('/api/push-campaign', createPushCampaignRouter({ db, messaging: fm.messaging, env: { PUSH_CAMPAIGN_TICK_SECRET: SECRET, PUSH_CAMPAIGN_ID: 'c_test', ...env }, now: () => NOW, report: () => {}, log: () => {} }));
@@ -104,19 +106,23 @@ test('an enabled tick sends once; repeating it sends nothing more (idempotent), 
     s.close();
 });
 
-test('sweep: dry run unless PUSH_TOKEN_SWEEP_ENABLED, and only with the secret', async () => {
+test('validate task: FCM validate-only; needs the secret; writes only with PUSH_TOKEN_VALIDATE_ENABLED', async () => {
     const s = await boot();
     s.db.store.user_notification_tokens.push({ id: 'dead', user_email: 'd@mail.test', fcm_token: 'DEAD', platform: 'android', is_active: true, last_used: daysAgo(400) });
-    assert.equal((await s.call('POST', '/tick', { task: 'sweep', dryRun: false })).status, 401);
-    const r = await s.call('POST', '/tick', { task: 'sweep', dryRun: false }, { [TICK_SECRET_HEADER]: SECRET });
-    assert.equal(r.body.dryRun, true, 'writes need the sweep flag');
-    assert.equal(r.body.found, 1);
+    s.fm.setDead('DEAD');
+    assert.equal((await s.call('POST', '/tick', { task: 'validate', deactivate: true })).status, 401);
+    const r = await s.call('POST', '/tick', { task: 'validate', deactivate: true }, { [TICK_SECRET_HEADER]: SECRET });
+    assert.equal(r.body.deactivate, false, 'writes need the flag');
+    assert.equal(r.body.dead, 1);
     assert.equal(s.db.store.user_notification_tokens.find((t) => t.id === 'dead').is_active, true);
+    assert.equal(s.fm.batches.length, 0, 'nothing is delivered');
     s.close();
-    const s2 = await boot({ env: { PUSH_TOKEN_SWEEP_ENABLED: 'true' } });
+    const s2 = await boot({ env: { PUSH_TOKEN_VALIDATE_ENABLED: 'true' } });
     s2.db.store.user_notification_tokens.push({ id: 'dead', user_email: 'd@mail.test', fcm_token: 'DEAD', platform: 'android', is_active: true, last_used: daysAgo(400) });
-    const w = await s2.call('POST', '/tick', { task: 'sweep', dryRun: false }, { [TICK_SECRET_HEADER]: SECRET });
+    s2.fm.setDead('DEAD');
+    const w = await s2.call('POST', '/tick', { task: 'validate', deactivate: true }, { [TICK_SECRET_HEADER]: SECRET });
     assert.equal(w.body.deactivated, 1);
+    assert.equal(s2.fm.batches.length, 0);
     s2.close();
 });
 

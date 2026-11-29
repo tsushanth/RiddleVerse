@@ -74,12 +74,14 @@ export function fakeSupabase(seed = {}, { failOn = {}, rpc = {}, uniqueKeys = {}
 /** A messaging double with the firebase-admin 13 surface: sendEachForMulticast only (sendMulticast does not exist). */
 export function fakeMessaging({ failToken = () => null, throwAll = null } = {}) {
     const batches = [];
+    const dryRuns = [];
     return {
         batches,
+        dryRuns,
         messaging: () => ({
-            async sendEachForMulticast(msg) {
+            async sendEachForMulticast(msg, dryRun) {
                 if (throwAll) throw Object.assign(new Error('down'), { code: throwAll });
-                batches.push(msg);
+                (dryRun ? dryRuns : batches).push(msg);
                 const responses = msg.tokens.map((t) => {
                     const code = failToken(t);
                     return code ? { success: false, error: { code } } : { success: true, messageId: 'm' };
