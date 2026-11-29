@@ -57,6 +57,9 @@ test('config: everything is OFF by default; kill switch and bounds', () => {
     assert.equal(campaignConfig({ PUSH_CAMPAIGN_WAVE1_SIZE: '100' }).wave1, 100);
     assert.equal(campaignConfig({}).wave2, 2000);
     assert.ok(campaignConfig({ PUSH_CAMPAIGN_FRESH_DAYS: '500' }).freshDays <= 60);
+    assert.equal(campaignConfig({}).wave3MaxAgeDays, 90);
+    assert.equal(campaignConfig({ PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS: '9999' }).wave3MaxAgeDays, 730);
+    assert.equal(campaignConfig({ PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS: '5' }).wave3MaxAgeDays, 30, 'never below the fresh limit');
 });
 
 test('hold-out: deterministic, about 10 percent, different per campaign, independent of order', () => {

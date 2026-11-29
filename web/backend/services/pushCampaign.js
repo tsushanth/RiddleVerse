@@ -43,7 +43,7 @@ export function campaignConfig(env = process.env) {
         wave1: boundedInt(env.PUSH_CAMPAIGN_WAVE1_SIZE, 500, 1, 500),
         wave2: boundedInt(env.PUSH_CAMPAIGN_WAVE2_SIZE, 2000, 1, 2000),
         freshDays,
-        wave3MaxAgeDays: boundedInt(env.PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS, 90, freshDays, 270),
+        wave3MaxAgeDays: boundedInt(env.PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS, 90, freshDays, 730),
         soakHours: boundedInt(env.PUSH_CAMPAIGN_SOAK_HOURS, 24, 1, 168),
         // The hold-out can be enlarged but never removed: without it nothing can be measured.
         holdoutPct: boundedInt(env.PUSH_CAMPAIGN_HOLDOUT_PCT, HOLDOUT_MIN_PCT, HOLDOUT_MIN_PCT, 50),

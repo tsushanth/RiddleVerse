@@ -9,7 +9,7 @@ A campaign is one approved text sent to Android devices in waves, with a fixed s
 sent to) so the effect on opens and sessions can be measured.
 
 - Audience: Android, active token, token refreshed within `PUSH_CAMPAIGN_FRESH_DAYS` (default 30; waves 1 and 2) or
-  `PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS` (default 90; wave 3), freshest first, not opted out (`user_notification_preferences`
+  `PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS` (default 90, at most 730; wave 3), freshest first, not opted out (`user_notification_preferences`
   `daily_notifications` or `puzzle_reminders` false; devices whose app reported that the system will not show its
   notifications are left out too), one device per token and per install id, never the same device twice.
 - Hold-out: 10 percent (`PUSH_CAMPAIGN_HOLDOUT_PCT`, never below 10), chosen by a hash of campaign id and token hash, so it is
