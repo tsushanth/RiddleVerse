@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">새 버전이 준비되었습니다. 다시 시작하여 업데이트를 완료하세요.</string>
+    <string name="update_ready_restart">다시 시작</string>
+    <string name="update_ready_later">나중에</string>
+</resources>

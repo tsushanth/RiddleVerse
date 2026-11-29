@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">নতুন সংস্করণ প্রস্তুত। আপডেট শেষ করতে রিস্টার্ট করুন।</string>
+    <string name="update_ready_restart">রিস্টার্ট</string>
+    <string name="update_ready_later">পরে</string>
+</resources>

@@ -166,6 +166,8 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-ads:24.3.0")
     implementation("com.google.android.gms:play-services-auth:20.7.0")
+    // Play in-app updates (optional prompt behind a remote flag, see InAppUpdate.kt). Adds no permission.
+    implementation("com.google.android.play:app-update:2.1.0")
 
     implementation("com.jakewharton.timber:timber:5.0.1")
     implementation(libs.kotlinx.coroutines.android)

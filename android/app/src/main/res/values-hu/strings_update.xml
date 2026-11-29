@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">Elkészült az új verzió. Indítsd újra a frissítés befejezéséhez.</string>
+    <string name="update_ready_restart">Újraindítás</string>
+    <string name="update_ready_later">Később</string>
+</resources>
