@@ -116,6 +116,11 @@ object PuzzleEvents {
         emit(PuzzleEvent("share_sent", puzzleType ?: "custom", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = channel))
     }
 
+    /** The first launch carried the Play install referrer of a shared game link. [channel] = the share channel (telegram, whatsapp, other). */
+    fun installReferrer(channel: String) = guarded {
+        emit(PuzzleEvent("install_referrer", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = channel))
+    }
+
     /** The app was opened from a link: [target] = a puzzle type, or "app"; [channel] = the link's src (share, telegram, auth, ...). */
     fun deepLinkOpen(target: String?, channel: String) = guarded {
         emit(PuzzleEvent("deeplink_open", target ?: "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = channel))

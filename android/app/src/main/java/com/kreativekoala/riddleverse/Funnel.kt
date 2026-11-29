@@ -136,6 +136,7 @@ object Funnel {
             override fun get(key: String) = prefs.getString(key, null)
             override fun put(key: String, value: String) { prefs.edit().putString(key, value).apply() }
         }, installTime)
+        InstallReferrerReader.readOnce(app, installTime) // no-op unless BuildConfig.SHARE_LOOP_ENABLED
     }
 
     /** Guest-flow steps ([FunnelStep]) mapped onto the allow-list; steps with no allow-listed equivalent stay local. */

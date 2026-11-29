@@ -34,6 +34,7 @@ foundationAndroid = "1.6.6"
 transportApi = "3.0.0"
 coil = "2.4.0"
 playServicesFido = "20.0.1"
+installReferrer = "2.2"
 mediationTestSuite = "3.0.0"
 glance = "1.1.1"
 identityJvm = "202411.1"
@@ -81,6 +82,7 @@ androidx-animation-android = { group = "androidx.compose.animation", name = "ani
 androidx-foundation-layout-android = { group = "androidx.compose.foundation", name = "foundation-layout-android", version.ref = "foundationLayoutAndroid" }
 androidx-foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundationAndroid" }
 transport-api = { group = "com.google.android.datatransport", name = "transport-api", version.ref = "transportApi" }
+installreferrer = { group = "com.android.installreferrer", name = "installreferrer", version.ref = "installReferrer" }
 play-services-fido = { group = "com.google.android.gms", name = "play-services-fido", version.ref = "playServicesFido" }
 mediation-test-suite = { group = "com.google.android.ads", name = "mediation-test-suite", version.ref = "mediationTestSuite" }
 androidx-glance = { group = "androidx.glance", name = "glance", version.ref = "glance" }

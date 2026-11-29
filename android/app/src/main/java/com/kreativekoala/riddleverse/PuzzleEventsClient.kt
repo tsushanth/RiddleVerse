@@ -45,8 +45,11 @@ class PuzzleEventsClient(
         const val BASE_BACKOFF_MS = 15_000L
         const val MAX_BACKOFF_MS = 15 * 60_000L
         const val MAX_ERROR_CHARS = 300
-        /** Sharing and Telegram-promo events. share_sent needs a real puzzle type; deeplink_open may use "app"; telegram_cta is always "app". */
-        val CHANNEL_TYPES = setOf("share_sent", "deeplink_open", "telegram_cta")
+        /**
+         * Sharing and Telegram-promo events. share_sent needs a real puzzle type; deeplink_open may use "app"; telegram_cta and
+         * install_referrer (a share-link Play referrer read on first launch; channel = the share channel) are always "app".
+         */
+        val CHANNEL_TYPES = setOf("share_sent", "deeplink_open", "telegram_cta", "install_referrer")
         private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES
         private val CHANNEL = Regex("^[a-z0-9_]{1,24}$")
         fun sanitizeChannel(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { CHANNEL.matches(it) }
@@ -127,7 +130,7 @@ class PuzzleEventsClient(
             val funnel = isFunnelType(type)
             val channelType = type in CHANNEL_TYPES
             val pt = when {
-                funnel || type == "telegram_cta" -> APP_PUZZLE_TYPE
+                funnel || type == "telegram_cta" || type == "install_referrer" -> APP_PUZZLE_TYPE
                 // share_sent must name a real puzzle: "app" is reserved for install-level events (the server rejects it too).
                 type == "share_sent" -> sanitizePuzzleType(event.puzzleType)?.takeIf { it != APP_PUZZLE_TYPE }
                 else -> sanitizePuzzleType(event.puzzleType)
