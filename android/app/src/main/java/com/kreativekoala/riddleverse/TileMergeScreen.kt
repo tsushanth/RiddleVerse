@@ -141,6 +141,7 @@ fun TileMergeScreen(tier: Int, level: String, onBack: () -> Unit, onFinish: (Boo
                 if (newBest) add("New best score!")
             },
             onContinue = { if (!reported) { reported = true; onFinish(won, game.score) } },
+            resultScore = game.score,
         )
     }
 }

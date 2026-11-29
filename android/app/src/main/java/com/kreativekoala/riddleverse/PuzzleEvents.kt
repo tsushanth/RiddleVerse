@@ -25,6 +25,10 @@ object PuzzleEvents {
     private const val ENDPOINT = "https://puzzleverseai.com/api/puzzle-events"
     private const val PREFS = "puzzle_events"
     private const val FLUSH_INTERVAL_MS = 15_000L
+    /** With the result_telemetry flag on: how long the app must stay in the background before open puzzles are reported as abandoned. */
+    private const val BACKGROUND_GRACE_MS = 45_000L
+    /** Puzzles open for less than this are not reported when the app goes to the background (a stray open). */
+    private const val BACKGROUND_MIN_OPEN_MS = 3_000L
 
     private val io = Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "puzzle-events").apply { isDaemon = true } }
     private val http by lazy {
@@ -35,7 +39,10 @@ object PuzzleEvents {
     @Volatile private var client: PuzzleEventsClient? = null
     @Volatile private var appCtx: Context? = null
     @Volatile private var enabledFlag = true
+    /** result_telemetry flag, read once on [io] in [initClient] so no preferences file is touched on the main thread. */
+    @Volatile private var resultTelemetry = false
     private var pending: ScheduledFuture<*>? = null
+    private var backgroundCheck: ScheduledFuture<*>? = null
     private var startedActivities = 0
 
     /**
@@ -54,7 +61,10 @@ object PuzzleEvents {
                 override fun onActivityPaused(a: Activity) {}
                 override fun onActivityStopped(a: Activity) {
                     val none = synchronized(this@PuzzleEvents) { startedActivities = (startedActivities - 1).coerceAtLeast(0); startedActivities == 0 }
-                    if (none) { if (client != null) flushSoon(0) else try { io.execute { flushSoon(0) } } catch (_: Throwable) { } }
+                    if (none) {
+                        if (client != null) flushSoon(0) else try { io.execute { flushSoon(0) } } catch (_: Throwable) { }
+                        scheduleBackgroundCheck()
+                    }
                 }
                 override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
                 override fun onActivityDestroyed(a: Activity) {}
@@ -68,6 +78,7 @@ object PuzzleEvents {
         if (client != null) return
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         enabledFlag = prefs.getBoolean("enabled", true)
+        resultTelemetry = PrefsFlagStore.isOn(app, GameFixFlags.Flag.RESULT_TELEMETRY)
         var id = prefs.getString("install_id", null)
         if (id.isNullOrEmpty()) { id = UUID.randomUUID().toString(); prefs.edit().putString("install_id", id).apply() }
         // Set on Firebase Test Lab devices, which also run Play's pre-launch checks: the server labels those events.
@@ -109,6 +120,40 @@ object PuzzleEvents {
         if (configChange) return@guarded
         val (key, _, _) = describe(puzzle, fallbackType) ?: return@guarded
         tracker.abandon(key)?.let { emit(it) }
+    }
+
+    /**
+     * Mistakes, hints and moves so far in the puzzle that is open (attached to its result or abandon). Only recorded with the
+     * result_telemetry flag on. Counts only: nothing the player typed.
+     */
+    fun noteDetail(mistakes: Int? = null, hints: Int? = null, moves: Int? = null) = guarded {
+        if (!resultTelemetry) return@guarded
+        tracker.noteDetail(mistakes, hints, moves)
+    }
+
+    /**
+     * With the result_telemetry flag on: when the app stays in the background for [BACKGROUND_GRACE_MS] with puzzles still
+     * open, each gets one `abandon` (and the queue is flushed at once). Without it, a puzzle left that way is never reported
+     * if the system ends the process, which is what shows up as a start with no result.
+     */
+    private fun scheduleBackgroundCheck() {
+        try {
+            if (!resultTelemetry) return
+            synchronized(this) {
+                backgroundCheck?.cancel(false)
+                backgroundCheck = io.schedule({ try { reportBackgroundedPuzzles() } catch (_: Throwable) { } }, BACKGROUND_GRACE_MS, TimeUnit.MILLISECONDS)
+            }
+        } catch (_: Throwable) { }
+    }
+
+    /** Runs on [io]. */
+    private fun reportBackgroundedPuzzles() {
+        if (synchronized(this) { startedActivities } > 0) return   // the player came back
+        val c = client ?: return
+        val events = tracker.backgrounded(BACKGROUND_MIN_OPEN_MS)
+        if (events.isEmpty()) return
+        events.forEach { c.enqueue(it) }
+        flushSoon(0)
     }
 
     /** A share sheet was opened for [puzzleType] (or a custom game, passed as "custom"). [channel] = telegram, whatsapp or other. */

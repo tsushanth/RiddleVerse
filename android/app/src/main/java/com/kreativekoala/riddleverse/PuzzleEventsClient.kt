@@ -226,10 +226,25 @@ class PuzzleEventsClient(
     }
 }
 
+/** The score a result event carries. Games that report their own score keep it; a correct quiz answer reports what the session awarded. */
+object ResultScore {
+    fun forEvent(reported: Int, isCorrect: Boolean, sessionGain: Int): Int = when {
+        reported > 0 -> reported
+        isCorrect -> sessionGain.coerceAtLeast(0)
+        else -> 0
+    }
+}
+
 /** Tracks per-puzzle sessions so start/complete/abandon pair up and abandon fires at most once. */
 class PuzzleSessionTracker(private val clock: () -> Long = { System.currentTimeMillis() }) {
-    private class Session(val id: String, val startedAt: Long, val type: String, val difficulty: String?)
-    private val active = HashMap<String, Session>()
+    private class Session(val id: String, val startedAt: Long, val type: String, val difficulty: String?) {
+        /** An abandon was already sent because the app went to the background with this puzzle open. */
+        var leftInBackground = false
+        var mistakes: Int? = null
+        var hints: Int? = null
+        var moves: Int? = null
+    }
+    private val active = LinkedHashMap<String, Session>()
     /** Results already reported for a screen that is still open: no second result, no new start after a rotation. */
     private val ended = HashSet<String>()
 
@@ -242,6 +257,15 @@ class PuzzleSessionTracker(private val clock: () -> Long = { System.currentTimeM
         return PuzzleEvent("start", puzzleType, difficulty, s.id, ts = s.startedAt)
     }
 
+    /** Mistakes, hints and moves so far for the puzzle that is open now (the most recently started one). Ignored when none is open. */
+    @Synchronized
+    fun noteDetail(mistakes: Int? = null, hints: Int? = null, moves: Int? = null) {
+        val s = active.values.lastOrNull() ?: return
+        if (mistakes != null) s.mistakes = mistakes
+        if (hints != null) s.hints = hints
+        if (moves != null) s.moves = moves
+    }
+
     @Synchronized
     fun finish(key: String, puzzleType: String, difficulty: String?, success: Boolean, score: Int?): PuzzleEvent? {
         if (ended.size > 50) ended.clear()
@@ -251,7 +275,7 @@ class PuzzleSessionTracker(private val clock: () -> Long = { System.currentTimeM
         return PuzzleEvent(
             if (success) "complete" else "fail", puzzleType, difficulty,
             s?.id ?: PuzzleEventsClient.newId(),
-            durationMs = s?.let { now - it.startedAt }, score = score, ts = now
+            durationMs = s?.let { now - it.startedAt }, score = score, moves = s?.moves, hintsUsed = s?.hints, mistakes = s?.mistakes, ts = now
         )
     }
 
@@ -260,8 +284,28 @@ class PuzzleSessionTracker(private val clock: () -> Long = { System.currentTimeM
     fun abandon(key: String): PuzzleEvent? {
         ended.remove(key)
         val s = active.remove(key) ?: return null
+        if (s.leftInBackground) return null   // already reported when the app went to the background
         val now = clock()
-        return PuzzleEvent("abandon", s.type, s.difficulty, s.id, durationMs = now - s.startedAt, ts = now)
+        return PuzzleEvent("abandon", s.type, s.difficulty, s.id, durationMs = now - s.startedAt,
+            moves = s.moves, hintsUsed = s.hints, mistakes = s.mistakes, ts = now)
+    }
+
+    /**
+     * The app has been in the background for a while with puzzles still open. Returns one abandon per open puzzle that was
+     * on screen for at least [minOpenMs] and was not reported yet. The sessions stay open: if the player comes back and
+     * finishes, the result keeps the same session id, so a session that has both rows counts as finished.
+     */
+    @Synchronized
+    fun backgrounded(minOpenMs: Long = 0): List<PuzzleEvent> {
+        val now = clock()
+        val out = ArrayList<PuzzleEvent>()
+        for (s in active.values) {
+            if (s.leftInBackground || now - s.startedAt < minOpenMs) continue
+            s.leftInBackground = true
+            out.add(PuzzleEvent("abandon", s.type, s.difficulty, s.id, durationMs = now - s.startedAt,
+                moves = s.moves, hintsUsed = s.hints, mistakes = s.mistakes, ts = now))
+        }
+        return out
     }
 
     @Synchronized

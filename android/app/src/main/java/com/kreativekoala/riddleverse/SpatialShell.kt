@@ -175,8 +175,12 @@ fun SpatialResultDialog(
     primaryLabel: String,
     onPrimary: () -> Unit,
     secondaryLabel: String? = null,
-    onSecondary: () -> Unit = {}
+    onSecondary: () -> Unit = {},
+    /** Score of a successful result, reported the moment the dialog appears (see [LocalWordResult]). */
+    resultScore: Int = 0
 ) {
+    val report = LocalWordResult.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (success) report(true, resultScore) }
     AlertDialog(
         // Back = the primary button; tapping outside is ignored.
         onDismissRequest = onPrimary,

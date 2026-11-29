@@ -82,6 +82,7 @@ fun WordHiveScreen(
     }
 
     LaunchedEffect(finished) {
+        if (finished) PuzzleEvents.noteDetail(hints = hints)
         if (finished && !recorded) { recorded = true; stats.record("wordhive", success) }
     }
 

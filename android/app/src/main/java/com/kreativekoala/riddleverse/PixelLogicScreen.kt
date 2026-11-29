@@ -363,7 +363,7 @@ private fun PixelLogicBoard(args: SpatialArgs, puzzle: NonogramPuzzle) {
             success = true, title = "Picture complete!",
             detail = "Hints used: ${game.hintsUsed}.  Score $s",
             stars = when { game.hintsUsed == 0 -> 3; game.hintsUsed <= 2 -> 2; else -> 1 },
-            primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }
+            primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }, resultScore = s
         )
     }
 }
