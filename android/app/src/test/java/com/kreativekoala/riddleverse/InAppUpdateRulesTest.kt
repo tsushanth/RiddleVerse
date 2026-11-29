@@ -16,18 +16,17 @@ class InAppUpdateRulesTest {
         available: Int = 190,
         staleness: Int? = 5,
         flexible: Boolean = true,
-        immediate: Boolean = true,
         inProgress: Boolean = false,
         openDays: Int = 3,
         firstSeen: Long? = now - 10 * day,
         last: Long? = null,
         prompts: Int = 0,
-    ) = UpdateInputs(flags, current, available, staleness, flexible, immediate, inProgress, openDays, firstSeen, now, last, prompts)
+    ) = UpdateInputs(flags, current, available, staleness, flexible, inProgress, openDays, firstSeen, now, last, prompts)
 
     private fun skip(i: UpdateInputs) = (InAppUpdateRules.decide(i) as UpdateDecision.Skip).reason
 
     @Test fun qualifyingPlayerGetsTheFlexibleFlow() {
-        assertEquals(UpdateDecision.Start(UpdateType.FLEXIBLE), InAppUpdateRules.decide(inputs()))
+        assertEquals(UpdateDecision.Start, InAppUpdateRules.decide(inputs()))
     }
 
     @Test fun flagOffNeverStarts() {
@@ -75,38 +74,13 @@ class InAppUpdateRulesTest {
         assertEquals(SkipReason.IN_PROGRESS, skip(inputs(inProgress = true)))
     }
 
-    @Test fun criticalVersionUsesTheImmediateFlow() {
-        val critical = UpdateFlags(enabled = true, criticalMinVersion = 190)
-        assertEquals(UpdateDecision.Start(UpdateType.IMMEDIATE), InAppUpdateRules.decide(inputs(flags = critical)))
-        // Critical skips the freshness wait and the 7 day wait, not the first-launch rule.
-        assertEquals(UpdateDecision.Start(UpdateType.IMMEDIATE),
-            InAppUpdateRules.decide(inputs(flags = critical, staleness = 0, last = now - 2 * day, prompts = 3)))
-        assertEquals(SkipReason.TOO_NEW, skip(inputs(flags = critical, openDays = 1)))
-    }
-
-    @Test fun criticalStillHasADailyLimitAndAHardCap() {
-        val critical = UpdateFlags(enabled = true, criticalMinVersion = 190)
-        assertEquals(SkipReason.COOLDOWN, skip(inputs(flags = critical, last = now - 3600 * 1000L)))
-        assertEquals(SkipReason.CAP, skip(inputs(flags = critical, prompts = 5, last = now - 3 * day)))
-    }
-
-    @Test fun criticalOnlyWhenThisPlayerIsBelowItAndTheUpdateReachesIt() {
-        // Already at or above the critical version: ordinary flexible rules.
-        assertEquals(UpdateDecision.Start(UpdateType.FLEXIBLE),
-            InAppUpdateRules.decide(inputs(flags = UpdateFlags(true, 189), current = 189, available = 190)))
-        // The available build is still below the critical version: it would not fix anything, so not immediate.
-        assertEquals(UpdateDecision.Start(UpdateType.FLEXIBLE),
-            InAppUpdateRules.decide(inputs(flags = UpdateFlags(true, 195), available = 190)))
-    }
-
-    @Test fun criticalFallsBackToFlexibleWhenPlayDoesNotAllowImmediate() {
-        val critical = UpdateFlags(enabled = true, criticalMinVersion = 190)
-        assertEquals(UpdateDecision.Start(UpdateType.FLEXIBLE),
-            InAppUpdateRules.decide(inputs(flags = critical, immediate = false)))
-    }
-
-    @Test fun criticalNeverBypassesTheFlag() {
-        assertEquals(SkipReason.FLAG_OFF, skip(inputs(flags = UpdateFlags(enabled = false, criticalMinVersion = 190))))
+    @Test fun aCriticalVersionKeyIsIgnored() {
+        // There is no immediate flow: the old `update_critical_min_version` key changes nothing.
+        val withKey = UpdateFlags.parse("""{"in_app_update":true,"update_critical_min_version":190}""")
+        assertEquals(UpdateFlags(true), withKey)
+        assertEquals(SkipReason.TOO_FRESH, skip(inputs(flags = withKey, staleness = 0)))
+        assertEquals(SkipReason.COOLDOWN, skip(inputs(flags = withKey, last = now - 3600 * 1000L)))
+        assertEquals(SkipReason.CAP, skip(inputs(flags = withKey, prompts = 3, last = now - 8 * day)))
     }
 
     @Test fun restartIsOfferedOnlyWhenDownloadedAndNotRecently() {
@@ -120,13 +94,11 @@ class InAppUpdateRulesTest {
     }
 
     @Test fun flagFileParsing() {
-        assertEquals(UpdateFlags(true, 190), UpdateFlags.parse("""{"supporter_offer":false,"in_app_update":true,"update_critical_min_version":190}"""))
-        assertEquals(UpdateFlags(false, 0), UpdateFlags.parse("""{"supporter_offer":true}"""))
-        assertEquals(UpdateFlags(true, 0), UpdateFlags.parse("""{"in_app_update":true}"""))
+        assertEquals(UpdateFlags(true), UpdateFlags.parse("""{"supporter_offer":false,"in_app_update":true}"""))
+        assertEquals(UpdateFlags(false), UpdateFlags.parse("""{"supporter_offer":true}"""))
+        assertEquals(UpdateFlags(true), UpdateFlags.parse("""{"in_app_update":true}"""))
         assertEquals(UpdateFlags(), UpdateFlags.parse(null))
         assertEquals(UpdateFlags(), UpdateFlags.parse("not json"))
         assertEquals(UpdateFlags(), UpdateFlags.parse("""{"in_app_update":"yes"}"""))
-        assertEquals(UpdateFlags(true, 0), UpdateFlags.parse("""{"in_app_update":true,"update_critical_min_version":-4}"""))
-        assertEquals(UpdateFlags(true, 0), UpdateFlags.parse("""{"in_app_update":true,"update_critical_min_version":"x"}"""))
     }
 }

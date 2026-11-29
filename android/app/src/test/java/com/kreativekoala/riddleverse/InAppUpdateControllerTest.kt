@@ -13,13 +13,13 @@ class InAppUpdateControllerTest {
         override fun put(key: String, value: String) { m[key] = value }
     }
     private class FakeClient(var info: PlayUpdateInfo?) : UpdateClient {
-        var fetches = 0; var started = mutableListOf<UpdateType>(); var completed = 0; var startOk = true
+        var fetches = 0; var started = 0; var completed = 0; var startOk = true
         override fun fetchInfo(onResult: (PlayUpdateInfo?) -> Unit) { fetches++; onResult(info) }
-        override fun start(info: PlayUpdateInfo, type: UpdateType, onStarted: (Boolean) -> Unit) { started += type; onStarted(startOk) }
+        override fun start(info: PlayUpdateInfo, onStarted: (Boolean) -> Unit) { started++; onStarted(startOk) }
         override fun completeFlexible() { completed++ }
     }
     private fun info(version: Int = 190, staleness: Int? = 5, downloaded: Boolean = false) =
-        PlayUpdateInfo(version, staleness, flexibleAllowed = true, immediateAllowed = true, downloaded = downloaded, inProgress = false)
+        PlayUpdateInfo(version, staleness, flexibleAllowed = true, downloaded = downloaded, inProgress = false)
 
     private val events = mutableListOf<String>()
     private val store = Mem()
@@ -45,20 +45,20 @@ class InAppUpdateControllerTest {
         val client = FakeClient(info())
         val c = controller(client); c.onAppStart()
         assertEquals(CalmOutcome.Skipped(SkipReason.TOO_NEW), run(c))
-        assertTrue(client.started.isEmpty())
+        assertEquals(0, client.started)
     }
 
     @Test fun qualifyingPlayerSeesOneFlowAndOneShownEvent() {
         val client = FakeClient(info())
         val c = controller(client); returningPlayer(c)
-        assertEquals(CalmOutcome.Started(UpdateType.FLEXIBLE), run(c))
-        assertEquals(listOf(UpdateType.FLEXIBLE), client.started)
+        assertEquals(CalmOutcome.Started, run(c))
+        assertEquals(1, client.started)
         assertEquals(listOf("update_prompt_shown"), events)
         // Straight after, and for the next 7 days, nothing more.
         assertEquals(CalmOutcome.Skipped(SkipReason.COOLDOWN), run(c))
         now += 6 * day
         assertEquals(CalmOutcome.Skipped(SkipReason.COOLDOWN), run(c))
-        assertEquals(1, client.started.size)
+        assertEquals(1, client.started)
     }
 
     @Test fun cooldownIsRecordedBeforePlayIsAskedSoACrashCannotLoop() {
@@ -89,14 +89,14 @@ class InAppUpdateControllerTest {
         c.onFlowResult(accepted = false)
         assertEquals(listOf("update_prompt_shown"), events)
         now += 7 * day
-        assertEquals(CalmOutcome.Started(UpdateType.FLEXIBLE), run(c))
+        assertEquals(CalmOutcome.Started, run(c))
     }
 
     @Test fun downloadedUpdateOffersRestartInsteadOfAnotherPrompt() {
         val client = FakeClient(info(downloaded = true))
         val c = controller(client); returningPlayer(c)
         assertEquals(CalmOutcome.OfferRestart, run(c))
-        assertTrue(client.started.isEmpty())
+        assertEquals(0, client.started)
         assertEquals(CalmOutcome.Skipped(SkipReason.COOLDOWN), run(c)) // not offered again within a day
         c.restartNow()
         assertEquals(1, client.completed)
@@ -109,10 +109,45 @@ class InAppUpdateControllerTest {
         assertTrue(events.isEmpty())
     }
 
-    @Test fun criticalFlagStartsTheImmediateFlow() {
-        flags = UpdateFlags(enabled = true, criticalMinVersion = 190)
+    @Test fun acceptedAndCompletedSurviveTheProcessDyingWhileTheDialogIsOpen() {
+        val client = FakeClient(info())
+        val c = controller(client); returningPlayer(c); run(c)
+        // The process dies with Play's dialog open: a new process, a new controller, the same device storage.
+        val afterDeath = controller(client)
+        afterDeath.onAppStart()
+        afterDeath.onFlowResult(accepted = true)
+        assertEquals(listOf("update_prompt_shown", "update_accepted"), events)
+        val updated = controller(client, current = 190)
+        updated.onAppStart()
+        assertEquals(listOf("update_prompt_shown", "update_accepted", "update_completed"), events)
+    }
+
+    @Test fun aDialogThatCouldNotOpenLeavesNoPendingMarker() {
+        val client = FakeClient(info()); client.startOk = false
+        val c = controller(client); returningPlayer(c)
+        assertEquals(CalmOutcome.Failed, run(c))
+        c.onFlowResult(accepted = true) // a stray result must not be counted
+        assertTrue(events.isEmpty())
+    }
+
+    @Test fun aDismissedDialogAfterProcessDeathReportsNothing() {
+        val client = FakeClient(info())
+        val c = controller(client); returningPlayer(c); run(c)
+        val afterDeath = controller(client)
+        afterDeath.onAppStart()
+        afterDeath.onFlowResult(accepted = false)
+        assertEquals(listOf("update_prompt_shown"), events)
+        // The marker is spent: a later stray result cannot be counted as an acceptance.
+        afterDeath.onFlowResult(accepted = true)
+        assertEquals(listOf("update_prompt_shown"), events)
+    }
+
+    @Test fun onlyTheFlexibleFlowIsEverStartedWhateverTheCriticalKeySays() {
+        flags = UpdateFlags.parse("""{"in_app_update":true,"update_critical_min_version":190}""")
         val client = FakeClient(info(staleness = 0))
         val c = controller(client); returningPlayer(c)
-        assertEquals(CalmOutcome.Started(UpdateType.IMMEDIATE), run(c))
+        // A critical key does not skip the 2-day settling wait any more: nothing is started.
+        assertEquals(CalmOutcome.Skipped(SkipReason.TOO_FRESH), run(c))
+        assertEquals(0, client.started)
     }
 }

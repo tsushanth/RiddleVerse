@@ -30,6 +30,7 @@ class InAppUpdateGate(
         const val K_PROMPT_VERSION = "upd_prompt_version"
         const val K_PROMPT_COUNT = "upd_prompt_count"
         const val K_ACCEPTED = "upd_accepted_version"
+        const val K_PENDING = "upd_pending_version"
         const val K_RESTART_AT = "upd_restart_at"
         const val K_RESTART_VERSION = "upd_restart_version"
         const val K_RESTART_COUNT = "upd_restart_count"
@@ -65,6 +66,22 @@ class InAppUpdateGate(
         store.put(K_PROMPT_COUNT, ((if (same) int(K_PROMPT_COUNT) else 0) + 1).toString())
         store.put(K_PROMPT_VERSION, availableVersion.toString())
         store.put(K_LAST_PROMPT, clock().toString())
+    }
+
+    /**
+     * Marks that Play's dialog was requested for [availableVersion]. Stored on the device because the app can be killed
+     * while the dialog is open; the player's answer then reaches the next process, which still needs to know which
+     * version it was for.
+     */
+    @Synchronized
+    fun recordPending(availableVersion: Int) { store.put(K_PENDING, availableVersion.toString()) }
+
+    /** The version of the dialog that is waiting for an answer, or 0. Reading it spends it: one answer, one report. */
+    @Synchronized
+    fun takePending(): Int {
+        val v = int(K_PENDING)
+        if (v != 0) store.put(K_PENDING, "0")
+        return v
     }
 
     @Synchronized

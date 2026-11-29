@@ -16,21 +16,23 @@ import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import okhttp3.Request
 import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 
-/** The screen that can start Play's update dialog: Home, with the launcher it registered. */
-internal class UpdateHost(activity: Activity, val launcher: ActivityResultLauncher<IntentSenderRequest>) {
-    private val ref = WeakReference(activity)
-    fun usableActivity(): Activity? = ref.get()?.takeIf { !it.isFinishing && !it.isDestroyed }
-}
+private typealias PlayHost = UpdateHost<Activity, ActivityResultLauncher<IntentSenderRequest>>
+
+/** The host's screen, unless it is going away. */
+private fun PlayHost.usableActivity(): Activity? = activity()?.takeIf { !it.isFinishing && !it.isDestroyed }
 
 /** [UpdateClient] over Google Play's AppUpdateManager. Every call is guarded: a Play failure is a quiet "no info". */
 internal class PlayUpdateClient(
     private val manager: AppUpdateManager,
     private val executor: java.util.concurrent.Executor,
-    private val host: () -> UpdateHost?,
+    private val host: () -> PlayHost?,
 ) : UpdateClient {
     @Volatile private var last: AppUpdateInfo? = null
 
@@ -52,20 +54,19 @@ internal class PlayUpdateClient(
             availableVersionCode = if (has) info.availableVersionCode() else 0,
             stalenessDays = info.clientVersionStalenessDays(),
             flexibleAllowed = info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE),
-            immediateAllowed = info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE),
             downloaded = downloaded,
             inProgress = running && !downloaded,
         )
     }
 
-    override fun start(info: PlayUpdateInfo, type: UpdateType, onStarted: (Boolean) -> Unit) {
+    override fun start(info: PlayUpdateInfo, onStarted: (Boolean) -> Unit) {
         Handler(Looper.getMainLooper()).post {
             val ok = try {
                 val h = host()
                 val raw = last
-                if (h?.usableActivity() == null || raw == null) false else {
-                    val t = if (type == UpdateType.IMMEDIATE) AppUpdateType.IMMEDIATE else AppUpdateType.FLEXIBLE
-                    manager.startUpdateFlowForResult(raw, h.launcher, AppUpdateOptions.newBuilder(t).build())
+                val launcher = h?.launcher()
+                if (h?.usableActivity() == null || launcher == null || raw == null) false else {
+                    manager.startUpdateFlowForResult(raw, launcher, AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build())
                 }
             } catch (_: Throwable) { false }
             onStarted(ok)
@@ -95,8 +96,9 @@ object InAppUpdate {
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "in-app-update").apply { isDaemon = true } }
     @Volatile private var app: Application? = null
     @Volatile private var controller: InAppUpdateController? = null
-    @Volatile private var host: UpdateHost? = null
+    private val hostHolder = UpdateHostHolder<Activity, ActivityResultLauncher<IntentSenderRequest>>()
     @Volatile private var calm = false
+    private var observed: WeakReference<Activity>? = null // main thread only
     @Volatile private var flags = UpdateFlags()
 
     private fun guarded(block: () -> Unit) { try { block() } catch (_: Throwable) { } }
@@ -116,7 +118,7 @@ object InAppUpdate {
             override fun get(key: String) = prefs.getString(key, null)
             override fun put(key: String, value: String) { prefs.edit().putString(key, value).apply() }
         }
-        val client = PlayUpdateClient(AppUpdateManagerFactory.create(application), io) { host }
+        val client = PlayUpdateClient(AppUpdateManagerFactory.create(application), io) { hostHolder.get() }
         controller = InAppUpdateController(
             client = client, gate = InAppUpdateGate(store), flags = { flags },
             currentVersion = BuildConfig.VERSION_CODE, clock = { System.currentTimeMillis() },
@@ -132,7 +134,8 @@ object InAppUpdate {
         if (!calm) return
         calm = false
         guarded {
-            host = UpdateHost(activity, launcher)
+            hostHolder.set(activity, launcher)
+            clearHostWhenDestroyed(activity)
             io.execute {
                 guarded {
                     refreshFlagsIfStale()
@@ -144,13 +147,22 @@ object InAppUpdate {
         }
     }
 
+    /** Drops the host the moment its screen is destroyed, instead of waiting for the next calm moment to replace it. */
+    private fun clearHostWhenDestroyed(activity: Activity) {
+        if (activity !is LifecycleOwner || observed?.get() === activity) return
+        observed = WeakReference(activity)
+        activity.lifecycle.addObserver(LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_DESTROY) hostHolder.clearIf(activity)
+        })
+    }
+
     /** Result of Play's dialog (RESULT_OK = the player tapped Update). */
     fun onFlowResult(resultCode: Int) {
         guarded { io.execute { guarded { controller?.onFlowResult(accepted = resultCode == Activity.RESULT_OK) } } }
     }
 
     private fun offerRestart() {
-        val activity = host?.usableActivity() as? androidx.appcompat.app.AppCompatActivity ?: return
+        val activity = hostHolder.get()?.usableActivity() as? androidx.appcompat.app.AppCompatActivity ?: return
         AlertDialog.Builder(activity)
             .setMessage(R.string.update_ready_message)
             .setPositiveButton(R.string.update_ready_restart) { _, _ -> controller?.restartNow() }

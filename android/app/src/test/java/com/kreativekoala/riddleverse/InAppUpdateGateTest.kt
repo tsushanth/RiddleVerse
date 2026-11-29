@@ -73,6 +73,15 @@ class InAppUpdateGateTest {
         assertFalse(gate().takeCompleted(currentVersion = 999))
     }
 
+    @Test fun aPendingDialogIsRememberedAcrossProcessesAndSpentOnRead() {
+        val store = Mem()
+        gate(store).recordPending(190)
+        val g = gate(store)           // a new process, the same storage
+        assertEquals(190, g.takePending())
+        assertEquals(0, g.takePending())
+        assertEquals(0, gate().takePending())
+    }
+
     @Test fun restartOffersAreCountedPerDownloadedVersion() {
         val g = gate()
         assertNull(g.restartState(190).lastOfferMs)

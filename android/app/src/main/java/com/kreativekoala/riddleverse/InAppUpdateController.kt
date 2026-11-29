@@ -5,7 +5,6 @@ data class PlayUpdateInfo(
     val availableVersionCode: Int,
     val stalenessDays: Int?,
     val flexibleAllowed: Boolean,
-    val immediateAllowed: Boolean,
     /** A flexible update has finished downloading and only waits for a restart. */
     val downloaded: Boolean,
     val inProgress: Boolean,
@@ -15,13 +14,13 @@ data class PlayUpdateInfo(
 interface UpdateClient {
     /** Null when Play has nothing to say (not installed from Play, no network, API error). */
     fun fetchInfo(onResult: (PlayUpdateInfo?) -> Unit)
-    /** Opens Play's own update dialog. [onStarted] = false when it could not be opened. */
-    fun start(info: PlayUpdateInfo, type: UpdateType, onStarted: (Boolean) -> Unit)
+    /** Opens Play's own (flexible) update dialog. [onStarted] = false when it could not be opened. */
+    fun start(info: PlayUpdateInfo, onStarted: (Boolean) -> Unit)
     fun completeFlexible()
 }
 
 sealed class CalmOutcome {
-    data class Started(val type: UpdateType) : CalmOutcome()
+    object Started : CalmOutcome()
     data class Skipped(val reason: SkipReason) : CalmOutcome()
     /** A downloaded update is waiting: the caller shows its restart offer. */
     object OfferRestart : CalmOutcome()
@@ -41,8 +40,6 @@ class InAppUpdateController(
     private val clock: () -> Long,
     private val emit: (String) -> Unit,
 ) {
-    @Volatile private var pendingVersion = 0
-
     companion object {
         const val EVENT_SHOWN = "update_prompt_shown"
         const val EVENT_ACCEPTED = "update_accepted"
@@ -74,26 +71,30 @@ class InAppUpdateController(
             val s = gate.snapshot(version)
             val decision = InAppUpdateRules.decide(UpdateInputs(
                 flags = f, currentVersion = currentVersion, availableVersion = version, stalenessDays = info.stalenessDays,
-                flexibleAllowed = info.flexibleAllowed, immediateAllowed = info.immediateAllowed, updateInProgress = info.inProgress,
+                flexibleAllowed = info.flexibleAllowed, updateInProgress = info.inProgress,
                 openDays = s.openDays, firstSeenMs = s.firstSeenMs, nowMs = now, lastPromptMs = s.lastPromptMs, promptsForAvailable = s.promptsForAvailable,
             ))
             when (decision) {
                 is UpdateDecision.Skip -> onOutcome(CalmOutcome.Skipped(decision.reason))
                 is UpdateDecision.Start -> {
                     gate.recordPrompt(version)
-                    pendingVersion = version
-                    client.start(info, decision.type) { ok ->
-                        if (ok) { emit(EVENT_SHOWN); onOutcome(CalmOutcome.Started(decision.type)) } else onOutcome(CalmOutcome.Failed)
+                    gate.recordPending(version)
+                    client.start(info) { ok ->
+                        if (ok) { emit(EVENT_SHOWN); onOutcome(CalmOutcome.Started) } else { gate.takePending(); onOutcome(CalmOutcome.Failed) }
                     }
                 }
             }
         }
     }
 
-    /** Result of Play's dialog: the player tapped Update (true) or closed it (false). */
+    /**
+     * Result of Play's dialog: the player tapped Update (true) or closed it (false). The version comes from the device
+     * (see [InAppUpdateGate.recordPending]), so an answer that arrives after the app was killed and restarted still counts.
+     */
     fun onFlowResult(accepted: Boolean) {
-        if (!accepted || pendingVersion <= 0) return
-        gate.recordAccepted(pendingVersion)
+        val version = gate.takePending()
+        if (!accepted || version <= 0) return
+        gate.recordAccepted(version)
         emit(EVENT_ACCEPTED)
     }
 
