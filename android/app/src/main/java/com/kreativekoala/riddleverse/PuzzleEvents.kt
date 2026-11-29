@@ -101,7 +101,10 @@ object PuzzleEvents {
         val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
         val event = tracker.finish(key, type, diff, success, score) ?: return@guarded
         emit(event)
-        if (success) Funnel.log("first_puzzle_completed")
+        if (success) {
+            Funnel.log("first_puzzle_completed")
+            appCtx?.let { WinnableFirst.markWon(it, type) }
+        }
     }
 
     /** Puzzle screen left; emits `abandon` if it was not completed. Skipped on rotation. */
@@ -124,6 +127,16 @@ object PuzzleEvents {
     /** A Telegram promo (banner, result card, daily card, settings row) was tapped. [surface] is the label of the place. */
     fun telegramCta(surface: String) = guarded {
         emit(PuzzleEvent("telegram_cta", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = surface))
+    }
+
+    /** Install id for the staged-exposure hash. Reads the id the client already keeps; null until the first launch has written it. */
+    internal fun installIdOrNull(c: Context): String? = try {
+        c.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("install_id", null)?.takeIf { it.isNotEmpty() }
+    } catch (_: Throwable) { null }
+
+    /** Aggregate first-impressions measurement (flagged feature, see WinnableFirst): [label] says which group or source, no ids. */
+    fun winnable(puzzleType: String, label: String) = guarded {
+        emit(PuzzleEvent("winnable", puzzleType, null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = label))
     }
 
     /** Handled exception around puzzle generation. Pass only a short message, never user content. */

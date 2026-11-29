@@ -20,6 +20,7 @@ and land in `public.puzzle_events` (Supabase). Debug builds log them but do not 
 | welcome_back_shown | `funnel` / `welcome_back_shown` | the "Welcome back" card is shown (3+ days away) | `Retention.kt` |
 | return_d1 / return_d7 | `app_open` with `days_since_install` = 1 / 7 (one per local day per install) | first foreground of the day | `Funnel.appOpen` |
 | supporter_offer_shown / supporter_purchased | `funnel` | only once the remote flag is on and the product exists | `Supporter.kt` |
+| winnable first impressions | `winnable` with `channel` = `arm_on` / `arm_off` (once per install), `daily_easy` / `daily_medium` (daily level served), `newrow_on` / `newrow_off`, `sug_measured` / `sug_legacy` (once), `sug_tap_measured` / `sug_tap_legacy` (every tap); `puzzle_type` = the game, or `app` for the arm labels | only while `WINNABLE_FIRST_PERCENT` is above 0 (it is 0 in every build until raised on purpose). Readout: views `winnable_first_by_install` and `winnable_first_readout` (migration `20261129133000_winnable_first_readout.sql`, not applied) | `WinnableFirst.kt` |
 
 `return_d1` / `return_d7` are not separate events: they are derived from `app_open` rows (`days_since_install = 1` or `7`), which is
 what the `retention_by_cohort` view in the funnel migration computes. One-time steps are reported once per install.

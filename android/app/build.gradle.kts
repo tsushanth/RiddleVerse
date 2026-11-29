@@ -30,6 +30,10 @@ android {
 
         // API base URL for sharing games
         buildConfigField("String", "API_BASE_URL", "\"https://puzzleverseai.com\"")
+
+        // Winnable first impressions (WinnableFirst.kt): share of installs, 0..100, that get an Easy daily for games they have
+        // not won, a shorter first-session New row and a measured first suggestion. 0 = off for everyone and no event is sent.
+        buildConfigField("int", "WINNABLE_FIRST_PERCENT", "0")
     }
 
     compileOptions {

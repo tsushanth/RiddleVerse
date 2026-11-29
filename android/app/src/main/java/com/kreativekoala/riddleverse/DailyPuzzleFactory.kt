@@ -12,8 +12,8 @@ class DailyBuiltPuzzle(val spec: DailyPuzzleSpec, val puzzle: Puzzle, val screen
 object DailyPuzzleFactory {
 
     /** May load word lists from assets for the word games, so call off the main thread. */
-    fun build(context: Context, spec: DailyPuzzleSpec): DailyBuiltPuzzle {
-        val d = DailyPuzzleSchedule.DIFFICULTY
+    fun build(context: Context, spec: DailyPuzzleSpec, difficulty: String = DailyPuzzleSchedule.DIFFICULTY): DailyBuiltPuzzle {
+        val d = difficulty
         val type = spec.type
         val grid = GridGame.fromKey(type)
         return when {

@@ -160,4 +160,27 @@ class PuzzleEventsClientTest {
         assertEquals("start", t.start("p1", "linkup", "easy")!!.type)                 // opened again: a new session
         assertEquals("fail", t.finish("p1", "linkup", "easy", false, 0)!!.type)
     }
+
+    // ---- winnable (first-impressions measurement) ----
+
+    @Test fun winnableEventKeepsItsLabelAndMayUseTheAppPlaceholder() {
+        val c = client()
+        c.enqueue(PuzzleEvent("winnable", "app", null, "s1", ts = now, channel = "arm_on"))
+        c.enqueue(PuzzleEvent("winnable", "signgrid", null, "s2", ts = now, channel = "daily_easy"))
+        assertEquals(2, c.flush())
+        val b = sent[0].first
+        assertTrue(b.contains("{\"type\":\"winnable\",\"puzzleType\":\"app\",\"sessionId\":\"s1\",\"channel\":\"arm_on\",\"ts\":$now}"))
+        assertTrue(b.contains("\"puzzleType\":\"signgrid\"") && b.contains("\"channel\":\"daily_easy\""))
+    }
+
+    @Test fun winnableLabelThatBreaksTheServerRuleIsDropped() {
+        val c = client()
+        c.enqueue(PuzzleEvent("winnable", "app", null, "s1", ts = now, channel = "Bad Label!"))
+        c.flush()
+        assertFalse(sent[0].first.contains("\"channel\""))
+    }
+
+    @Test fun winnableIsInTheChannelTypes() {
+        assertTrue("winnable" in PuzzleEventsClient.CHANNEL_TYPES)
+    }
 }

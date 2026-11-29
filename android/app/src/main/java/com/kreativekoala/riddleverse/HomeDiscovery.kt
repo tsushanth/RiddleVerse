@@ -97,7 +97,24 @@ private fun RowHeader(title: String, subtitle: String? = null, badge: String? = 
 /** Horizontal row of the newest games, with generated card art and a one-line tagline each. */
 @Composable
 fun NewGamesRow(onPuzzleTypeSelected: (String) -> Unit) {
-    val games = remember { DiscoveryCatalog.newGames(registryRefs()) }
+    val context = LocalContext.current
+    // Winnable first impressions (flag off = this row exactly as before): an early player in the group gets a short row that leads with a
+    // game people finish. While the flag can change the row, start empty so the row does not flash in its old order first.
+    val mayChange = BuildConfig.DEBUG || BuildConfig.WINNABLE_FIRST_PERCENT > 0
+    val games by produceState(initialValue = if (mayChange) emptyList<GameRef>() else DiscoveryCatalog.newGames(registryRefs())) {
+        value = withContext(Dispatchers.IO) {
+            val all = DiscoveryCatalog.newGames(registryRefs())
+            try {
+                if (!WinnableFirst.experimentActive(context)) return@withContext all
+                WinnableFirst.noteArm(context)
+                val early = WinnableFirst.isEarly(context)
+                val on = WinnableFirst.isOn(context)
+                val row = FirstSessionPlan.newRow(all, early, on)
+                if (early) WinnableFirst.noteNewRowLead(context, on, row.firstOrNull()?.type ?: all.firstOrNull()?.type)
+                row
+            } catch (_: Throwable) { all }
+        }
+    }
     if (games.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         RowHeader(stringResource(R.string.home_new_title), stringResource(R.string.home_new_subtitle), stringResource(R.string.home_new_badge))
@@ -119,6 +136,9 @@ fun NewGamesRow(onPuzzleTypeSelected: (String) -> Unit) {
     }
 }
 
+/** [measuredSource]: null = not measured; true = picks from the measured list; false = today's picks for the comparison group. */
+private class ForYouPicks(val picks: List<ForYouPick>, val measuredSource: Boolean?)
+
 /** "Picked for you": last played, similar games, easy wins; quick-win starters on a fresh install. */
 @Composable
 fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
@@ -131,7 +151,7 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
         owner.lifecycle.addObserver(obs)
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
-    val picks by produceState(initialValue = emptyList<ForYouPick>(), resumes) {
+    val result by produceState(initialValue = ForYouPicks(emptyList(), null), resumes) {
         value = withContext(Dispatchers.IO) {
             val history = try {
                 UserStatsManager.getInstance(context).getAllUserStats().map { (type, s) ->
@@ -140,9 +160,19 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
             } catch (e: Exception) {
                 emptyList()
             }
-            ForYouRanking.rank(history, registryRefs(), { PuzzleRecommendations.getRecommendationsFor(it) })
+            val legacy = ForYouRanking.rank(history, registryRefs(), { PuzzleRecommendations.getRecommendationsFor(it) })
+            // Winnable first impressions: an early player in the group gets starter picks from games people finish; the
+            // comparison group keeps today's picks and is only counted. Flag off: always today's picks.
+            try {
+                if (!WinnableFirst.experimentActive(context) || !WinnableFirst.isEarly(context)) return@withContext ForYouPicks(legacy, null)
+                val measured = WinnableFirst.isOn(context)
+                val picks = if (measured) FirstSessionPlan.suggestions(registryRefs(), WinnableFirst.wonTypes(context)).ifEmpty { legacy } else legacy
+                WinnableFirst.noteSuggestion(context, measured, picks.firstOrNull()?.game?.type)
+                ForYouPicks(picks, measured)
+            } catch (_: Throwable) { ForYouPicks(legacy, null) }
         }
     }
+    val picks = result.picks
     if (picks.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         RowHeader(stringResource(R.string.home_foryou_title))
@@ -163,6 +193,7 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
                         width = 132.dp, artHeight = 84.dp, showNewPill = false
                     ) {
                         trackDiscoveryTap("for_you_" + p.reason.name.lowercase(), p.game.type)
+                        result.measuredSource?.let { WinnableFirst.suggestionTap(it, p.game.type) }
                         onPuzzleTypeSelected(p.game.type)
                     }
                 }

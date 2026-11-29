@@ -116,6 +116,7 @@ object Retention {
             DailyReminder.onAppOpened(c)
             DailyReminder.schedule(c) // idempotent; keeps the alarm alive on devices that dropped it
             Thread { Supporter.refresh(c) }.start() // flag file + entitlement, off the main thread
+            Thread { WinnableFirst.refreshRemote(c) }.start() // the share of installs in the first-impressions group (off = 0)
         } catch (_: Throwable) {
         } finally {
             awayWritten?.countDown() // never leave the card waiting if anything above threw
