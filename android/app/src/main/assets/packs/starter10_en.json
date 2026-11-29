@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "pack": "starter10_en",
+  "lang": "en",
+  "kind": "mixed",
+  "source": "Original riddles written for this pack (no third-party riddle collection used). Ladders chosen from the game's own word list and checked by BFS.",
+  "review": "English: authored and read by the project; no native review needed.",
+  "match": {"typoMinLen": 5},
+  "riddles": [
+    {"id": "s10en-e001", "tier": "easy", "q": "I am round and deep. You pour soup or cereal into me and eat with a spoon. What am I?", "a": "bowl", "alt": [], "hints": ["I sit on the table at breakfast.", "You can hold me with both hands.", "It has 4 letters and it starts with B."], "why": "A bowl is a deep round dish for soup, cereal and fruit.", "starter": true},
+    {"id": "s10en-e002", "tier": "easy", "q": "I am baked in an oven and sliced for sandwiches. You can toast me for breakfast. What am I?", "a": "bread", "alt": [], "hints": ["You might spread jam on me.", "A baker makes me every morning.", "It has 5 letters and it starts with B."], "why": "Bread is baked from dough and cut into slices.", "starter": true, "strict": true},
+    {"id": "s10en-e003", "tier": "easy", "q": "I float on the water and carry people across a lake. I have no wheels. What am I?", "a": "boat", "alt": ["ship"], "hints": ["You might row me or sail me.", "A fisherman needs me to go out on the sea.", "It has 4 letters and it starts with B."], "why": "A boat floats because it pushes water out of the way.", "starter": true},
+    {"id": "s10en-e004", "tier": "easy", "q": "I am round and I bounce. Kids kick me, throw me and catch me. What am I?", "a": "ball", "alt": [], "hints": ["You play with me at the park.", "A soccer match cannot start without me.", "It has 4 letters and it starts with B."], "why": "A ball is round, so it rolls and bounces easily.", "starter": true},
+    {"id": "s10en-e005", "tier": "easy", "q": "I am a small house made of cloth. You sleep in me when you go camping. What am I?", "a": "tent", "alt": [], "hints": ["Poles hold me up in the grass.", "Campers zip me shut at night.", "It has 4 letters and it starts with T."], "why": "A tent is a portable shelter made of cloth held up by poles.", "starter": true},
+    {"id": "s10en-e006", "tier": "easy", "q": "I am white and I come from a cow. You can pour me on your cereal. What am I?", "a": "milk", "alt": [], "hints": ["You drink me from a glass.", "Cats love to lap me up from a saucer.", "It has 4 letters and it starts with M."], "why": "Milk comes from cows and is full of calcium.", "starter": true}
+  ],
+  "ladders": [
+    {"id": "s10en-l01", "tier": "easy", "start": "hat", "target": "pig", "par": 3, "length": 3, "solution": ["hat", "pat", "pit", "pig"], "starter": true},
+    {"id": "s10en-l02", "tier": "easy", "start": "bag", "target": "sun", "par": 3, "length": 3, "solution": ["bag", "bug", "bun", "sun"], "starter": true},
+    {"id": "s10en-l03", "tier": "easy", "start": "bug", "target": "mat", "par": 3, "length": 3, "solution": ["bug", "bag", "bat", "mat"], "starter": true},
+    {"id": "s10en-l04", "tier": "easy", "start": "ear", "target": "nap", "par": 3, "length": 3, "solution": ["ear", "car", "cap", "nap"], "starter": true}
+  ]
+}

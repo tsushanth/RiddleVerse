@@ -354,3 +354,36 @@ test('web_play: does not change the puzzle summary starts/completes (counted by 
     const out = buildAdminPuzzles({ puzzles: [{ puzzleType: 'sudoku', starts: 3, completes: 1 }] }, { days: 7, platform: 'all' }, NOW);
     assert.equal(out.byPuzzle.find((p) => p.puzzleType === 'sudoku').starts, 3);
 });
+
+// ---- content packs: content_pack_id on puzzle result events ----
+test('content pack: start, complete, fail and abandon keep a clean pack id', () => {
+    const v = validatePayload({ installId: 'i', platform: 'android', events: ['start', 'complete', 'fail', 'abandon'].map((type) => ({ type, puzzleType: 'riddles', contentPackId: 'starter10_en' })) }, NOW);
+    assert.deepEqual(v.events.map((r) => r.content_pack_id), ['starter10_en', 'starter10_en', 'starter10_en', 'starter10_en']);
+});
+test('content pack: anything else is dropped (bad ids, other event types, other fields)', () => {
+    const ev = (extra) => validatePayload({ installId: 'i', platform: 'android', events: [{ type: 'start', puzzleType: 'riddles', ...extra }] }, NOW).events[0];
+    for (const bad of ['Starter10', 'a-b', 'a b', 'x'.repeat(33), '', 5, null, { a: 1 }, 'a@b.com']) assert.ok(!('content_pack_id' in ev({ contentPackId: bad })), String(bad));
+    assert.ok(!('content_pack_id' in ev({})));
+    const hint = validatePayload({ installId: 'i', platform: 'android', events: [{ type: 'hint', puzzleType: 'riddles', contentPackId: 'starter10_en' }] }, NOW).events[0];
+    assert.ok(!('content_pack_id' in hint));
+    const funnel = validatePayload({ installId: 'i', platform: 'android', events: [{ type: 'funnel', puzzleType: 'app', funnelStep: 'home_shown', contentPackId: 'starter10_en' }] }, NOW).events[0];
+    assert.ok(!('content_pack_id' in funnel));
+});
+test('content pack: a database without the column still accepts the batch, and with it the id is stored', async () => {
+    const inserted = [];
+    const without = { from: () => ({ insert: async (rows) => {
+        if (rows.some((r) => 'content_pack_id' in r)) return { error: { message: "Could not find the 'content_pack_id' column of 'puzzle_events' in the schema cache" } };
+        inserted.push(...rows);
+        return { error: null };
+    } }) };
+    const body = { installId: 'abc', platform: 'android', events: [{ type: 'start', puzzleType: 'riddles', contentPackId: 'riddles_fr_a' }] };
+    const s = await boot({ client: without });
+    const s2 = await boot();
+    try {
+        assert.equal((await post(s.base, body)).status, 202);
+        assert.equal(inserted.length, 1);
+        assert.ok(!('content_pack_id' in inserted[0]));
+        assert.equal((await post(s2.base, body)).status, 202);
+        assert.equal(s2.client.inserted[0].content_pack_id, 'riddles_fr_a');
+    } finally { s.close(); s2.close(); }
+});

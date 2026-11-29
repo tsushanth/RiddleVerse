@@ -1,0 +1,18 @@
+#pack riddles_fr_w2
+#prefix frw2
+#lang fr
+#kind riddles
+#weeks 2
+#source Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.
+#review MACHINE DRAFT: native French read pending.
+#match {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5}
+easy | Je suis rond, on me tape du pied sur le terrain, et les buts attendent que j'y entre. Qui suis-je ? | ballon | balle | On me gonfle avec une pompe. | Les joueurs courent après moi. | Un ballon rebondit parce qu'il est rempli d'air.
+easy | Je mange de l'herbe, je dis meuh, et le fermier me trait chaque matin. Qui suis-je ? | vache | | Je vis dans un pré. | J'ai des taches noires et blanches. | La vache donne du lait.
+easy! | On souffle des bougies sur moi pour fêter un anniversaire. Qui suis-je ? | gâteau | | Je suis sucré. | On me coupe en parts. | Le gâteau est le dessert des fêtes d'anniversaire.
+medium | J'ai beaucoup de marches mais je ne marche jamais. Qui suis-je ? | escalier | | Je relie le rez-de-chaussée à l'étage. | On me monte et on me descend. | Un escalier a des marches pour monter d'un étage à l'autre.
+medium | Je flotte sans ailes, je change de forme, et je pleure parfois sur ta tête. Qui suis-je ? | nuage | | Je suis blanc ou gris. | Je traîne dans le ciel. | Un nuage est fait de minuscules gouttes d'eau.
+medium | Je n'apparais que quand la pluie et le soleil se rencontrent, et j'ai sept couleurs. Qui suis-je ? | arc-en-ciel | | Je dessine une grande courbe dans le ciel. | Le rouge est en haut et le violet en bas. | Un arc-en-ciel apparaît quand la lumière traverse les gouttes de pluie.
+medium | Je dors parfois pendant des siècles, puis je crache du feu et de la lave. Qui suis-je ? | volcan | | Je suis une montagne en colère. | Pompéi a été détruite par l'un de mes cousins. | Un volcan est une montagne qui expulse de la lave.
+medium | Je laisse entrer la lumière, mais pas le froid quand on me ferme. On regarde dehors à travers moi. Qui suis-je ? | fenêtre | | Je suis dans le mur d'une maison. | On m'ouvre pour aérer la pièce. | Une fenêtre éclaire la pièce et protège du froid quand elle est fermée.
+hard | Je t'appartiens, pourtant ce sont les autres qui m'utilisent le plus souvent. Qui suis-je ? | nom | prénom;ton nom;mon nom | Tu m'as reçu à la naissance. | On m'appelle quand on veut te parler. | Notre nom est utilisé surtout par les autres pour nous appeler.
+hard | Je suis facile à faire, difficile à tenir et facile à briser. Qui suis-je ? | promesse | | Je suis une parole donnée. | Un menteur ne me respecte pas. | Une promesse est vite faite mais demande de l'effort pour être tenue.

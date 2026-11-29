@@ -1,0 +1,38 @@
+#pack riddles_fr_a
+#prefix fra
+#lang fr
+#kind riddles
+#weeks 0
+#source Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.
+#review MACHINE DRAFT: native French read pending.
+#match {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5}
+easy* | Je me lève le matin et je me couche le soir. Je donne de la chaleur. Qui suis-je ? | soleil | | Regarde le ciel pendant la journée. | Je brille, mais il ne faut pas me regarder en face. | Le soleil se lève à l'est et se couche à l'ouest.
+easy* | Je change de forme chaque nuit, tantôt ronde, tantôt en croissant. Qui suis-je ? | lune | | Je brille dans le ciel quand il fait nuit. | Des astronautes ont marché sur moi. | La Lune tourne autour de la Terre et on la voit sous plusieurs formes.
+easy* | Je suis un fruit rond, rouge ou vert. Un ver aime parfois se cacher en moi. Qui suis-je ? | pomme | | On me croque à pleines dents. | Un conte de princesse parle d'une sorcière qui m'empoisonne. | La pomme est un fruit qui pousse sur un pommier.
+easy* | Je ronronne quand je suis content et j'adore chasser les souris. Qui suis-je ? | chat | | Je me lave avec ma patte. | Je miaule pour demander à manger. | Le chat est un petit félin qui vit souvent dans les maisons.
+easy* | Je tombe des nuages en petites gouttes et je fais pousser les fleurs. Qui suis-je ? | pluie | | Quand je viens, on enfile ses bottes. | Je fais des flaques par terre. | La pluie est de l'eau qui tombe des nuages.
+easy* | J'ai des pages mais pas de visage. On me lit avant de dormir. Qui suis-je ? | livre | | Une bibliothèque en est pleine. | J'ai une couverture et un titre. | Un livre est fait de pages reliées qui racontent une histoire.
+easy* | Je suis blanc et je viens de la vache. On me boit dans un bol au petit déjeuner. Qui suis-je ? | lait | | Les chats m'adorent. | On me met parfois dans le café ou sur les céréales. | Le lait vient des vaches et donne du calcium.
+easy* | J'ai deux roues et une chaîne, mais pas de moteur. On pédale pour me faire avancer. Qui suis-je ? | vélo | bicyclette | Je roule sur la route ou dans le parc. | On porte un casque quand on monte sur moi. | Le vélo avance grâce à la force des jambes.
+easy* | Je suis jaune et courbée. Il faut m'éplucher avant de me manger. Les singes m'adorent. Qui suis-je ? | banane | | Je pousse en grappes sur un grand arbre des pays chauds. | On peut me manger sans couteau. | La banane est un fruit jaune qui pousse dans les pays chauds.
+easy* | Je suis jaune avec des trous, ou blanc et crémeux. Les souris me trouvent délicieux. Qui suis-je ? | fromage | | On me mange sur du pain. | Le camembert est l'un de mes cousins. | Le fromage est fabriqué avec du lait.
+easy | J'ai des aiguilles mais je ne sais pas coudre. Je te dis quand c'est l'heure du déjeuner. Qui suis-je ? | horloge | pendule;montre | On me voit sur un mur. | Je fais tic-tac toute la journée. | Une horloge a des aiguilles qui montrent l'heure.
+easy | Je te montre ton visage tous les jours, mais je ne dis jamais un mot. Qui suis-je ? | miroir | glace | On me trouve dans la salle de bain. | Je fais un reflet de ce qui se trouve devant moi. | Un miroir renvoie la lumière et montre ton reflet.
+easy | Je te suis partout quand il y a du soleil, mais je disparais dans le noir. Qui suis-je ? | ombre | | Je suis plus longue le soir que le midi. | Je bouge quand tu bouges. | L'ombre se forme quand un objet bloque la lumière.
+easy | On m'ouvre quand il pleut et on me ferme quand le soleil revient. Qui suis-je ? | parapluie | | Je protège la tête et les épaules. | J'ai un manche et des baleines. | Un parapluie protège de la pluie.
+easy | Je vais par deux, mais on me perd souvent toute seule dans la machine à laver. Qui suis-je ? | chaussette | | Je me porte dans la chaussure. | Je tiens chaud aux pieds. | Une chaussette est un vêtement qui couvre le pied.
+easy | J'ai un tronc, des branches et des feuilles qui tombent en automne. Qui suis-je ? | arbre | | Les oiseaux font leur nid sur moi. | Le chêne et le sapin sont mes cousins. | Un arbre est une grande plante avec un tronc en bois.
+easy! | Je flotte sur l'eau et je transporte des gens d'une rive à l'autre. Qui suis-je ? | bateau | navire | On me rame ou on me navigue à la voile. | Le pêcheur a besoin de moi pour aller en mer. | Un bateau flotte parce qu'il pousse l'eau.
+easy | Je suis petite, en métal, et sans moi la porte reste fermée. Qui suis-je ? | clé | clef | On me glisse dans une serrure. | On me garde souvent dans la poche. | La clé ouvre et ferme une serrure.
+easy | Je tombe en flocons blancs et les enfants font des bonshommes avec moi. Qui suis-je ? | neige | | Je fais très froid. | Je recouvre les montagnes en hiver. | La neige est de l'eau gelée qui tombe en flocons.
+easy | Je laisse une trace grise sur la feuille et on m'aiguise quand je suis usé. Qui suis-je ? | crayon | | On me taille avec un petit outil. | J'ai souvent une gomme au bout. | Un crayon écrit grâce à la mine de graphite.
+medium | Je répète ce que tu dis, mais je ne parle jamais le premier. Qui suis-je ? | écho | | On m'entend dans les montagnes et les grottes. | Je suis la voix qui revient. | L'écho est un son qui rebondit sur une paroi.
+medium | Quand tu prononces mon nom, je disparais. Qui suis-je ? | silence | | Je suis le contraire du bruit. | À la bibliothèque, on me demande. | Dire le mot silence suffit à le briser.
+medium | Plus on m'enlève de terre, plus je deviens grand. Qui suis-je ? | trou | | On me creuse avec une pelle. | Je suis un vide dans le sol. | Un trou grandit quand on retire de la matière.
+medium | Dans la fable, je bats le lièvre à la course, même si je marche très lentement. Qui suis-je ? | tortue | | J'ai une carapace dure. | Je vis très longtemps. | Dans la fable de La Fontaine, la tortue gagne la course contre le lièvre.
+medium | Je fabrique du miel et je pique si on me dérange. Je danse pour dire où sont les fleurs. Qui suis-je ? | abeille | | Je vis dans une ruche. | Je butine de fleur en fleur. | Les abeilles dansent pour indiquer à leurs sœurs où trouver les fleurs.
+medium | Plus je travaille, plus je raccourcis, et je pleure de la cire. Qui suis-je ? | bougie | | Je donne une petite lumière. | On souffle sur moi pour m'éteindre. | Une bougie brûle et se consume peu à peu.
+medium | Je monte quand il fait chaud et je descends quand il fait froid, sans bouger de ma place. Qui suis-je ? | thermomètre | | On me regarde pour connaître la température. | Je contiens un liquide dans un tube. | Un thermomètre mesure la chaleur grâce à un liquide qui monte ou descend.
+medium | Je relie deux rives sans être un bateau, et les voitures roulent sur mon dos. Qui suis-je ? | pont | | Je passe au-dessus d'une rivière. | On me traverse à pied ou en voiture. | Un pont permet de franchir un cours d'eau.
+hard | Je passe sans bouger, on me gagne, on me perd, mais personne ne peut me rattraper. Qui suis-je ? | temps | | L'horloge me mesure. | Les jours, les heures et les secondes sont mes morceaux. | Le temps s'écoule sans qu'on puisse le retenir.
+hard | Tu ne m'as jamais vu et pourtant tu m'attends toujours. Qui suis-je ? | demain | | Je suis le jour qui suit celui-ci. | Quand j'arrive, je deviens aujourd'hui. | Demain n'existe pas encore, mais on l'attend toujours.

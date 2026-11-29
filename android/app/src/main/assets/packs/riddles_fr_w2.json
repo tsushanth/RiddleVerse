@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "pack": "riddles_fr_w2",
+  "lang": "fr",
+  "kind": "riddles",
+  "source": "Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.",
+  "review": "MACHINE DRAFT: native French read pending.",
+  "match": {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5},
+  "riddles": [
+    {"id": "frw2-e001", "tier": "easy", "q": "Je suis rond, on me tape du pied sur le terrain, et les buts attendent que j'y entre. Qui suis-je ?", "a": "ballon", "alt": ["balle"], "hints": ["On me gonfle avec une pompe.", "Les joueurs courent après moi.", "Il a 6 lettres et il commence par B."], "why": "Un ballon rebondit parce qu'il est rempli d'air."},
+    {"id": "frw2-e002", "tier": "easy", "q": "Je mange de l'herbe, je dis meuh, et le fermier me trait chaque matin. Qui suis-je ?", "a": "vache", "alt": [], "hints": ["Je vis dans un pré.", "J'ai des taches noires et blanches.", "Il a 5 lettres et il commence par V."], "why": "La vache donne du lait."},
+    {"id": "frw2-e003", "tier": "easy", "q": "On souffle des bougies sur moi pour fêter un anniversaire. Qui suis-je ?", "a": "gâteau", "alt": [], "hints": ["Je suis sucré.", "On me coupe en parts.", "Il a 6 lettres et il commence par G."], "why": "Le gâteau est le dessert des fêtes d'anniversaire.", "strict": true},
+    {"id": "frw2-m001", "tier": "medium", "q": "J'ai beaucoup de marches mais je ne marche jamais. Qui suis-je ?", "a": "escalier", "alt": [], "hints": ["Je relie le rez-de-chaussée à l'étage.", "On me monte et on me descend.", "Il a 8 lettres et il commence par E."], "why": "Un escalier a des marches pour monter d'un étage à l'autre."},
+    {"id": "frw2-m002", "tier": "medium", "q": "Je flotte sans ailes, je change de forme, et je pleure parfois sur ta tête. Qui suis-je ?", "a": "nuage", "alt": [], "hints": ["Je suis blanc ou gris.", "Je traîne dans le ciel.", "Il a 5 lettres et il commence par N."], "why": "Un nuage est fait de minuscules gouttes d'eau."},
+    {"id": "frw2-m003", "tier": "medium", "q": "Je n'apparais que quand la pluie et le soleil se rencontrent, et j'ai sept couleurs. Qui suis-je ?", "a": "arc-en-ciel", "alt": [], "hints": ["Je dessine une grande courbe dans le ciel.", "Le rouge est en haut et le violet en bas.", "Il a 9 lettres et il commence par A."], "why": "Un arc-en-ciel apparaît quand la lumière traverse les gouttes de pluie."},
+    {"id": "frw2-m004", "tier": "medium", "q": "Je dors parfois pendant des siècles, puis je crache du feu et de la lave. Qui suis-je ?", "a": "volcan", "alt": [], "hints": ["Je suis une montagne en colère.", "Pompéi a été détruite par l'un de mes cousins.", "Il a 6 lettres et il commence par V."], "why": "Un volcan est une montagne qui expulse de la lave."},
+    {"id": "frw2-m005", "tier": "medium", "q": "Je laisse entrer la lumière, mais pas le froid quand on me ferme. On regarde dehors à travers moi. Qui suis-je ?", "a": "fenêtre", "alt": [], "hints": ["Je suis dans le mur d'une maison.", "On m'ouvre pour aérer la pièce.", "Il a 7 lettres et il commence par F."], "why": "Une fenêtre éclaire la pièce et protège du froid quand elle est fermée."},
+    {"id": "frw2-h001", "tier": "hard", "q": "Je t'appartiens, pourtant ce sont les autres qui m'utilisent le plus souvent. Qui suis-je ?", "a": "nom", "alt": ["prénom", "ton nom", "mon nom"], "hints": ["Tu m'as reçu à la naissance.", "On m'appelle quand on veut te parler.", "Il a 3 lettres et il commence par N."], "why": "Notre nom est utilisé surtout par les autres pour nous appeler."},
+    {"id": "frw2-h002", "tier": "hard", "q": "Je suis facile à faire, difficile à tenir et facile à briser. Qui suis-je ?", "a": "promesse", "alt": [], "hints": ["Je suis une parole donnée.", "Un menteur ne me respecte pas.", "Il a 8 lettres et il commence par P."], "why": "Une promesse est vite faite mais demande de l'effort pour être tenue."}
+  ]
+}

@@ -34,7 +34,15 @@ data class Riddle(
     val alternates: List<String>,
     /** Exactly three steps: vague, pointed, first letter. */
     val hints: List<String>,
-    val explanation: String
+    val explanation: String,
+    /** Matching rules of the pack the riddle came from; [MatchProfile.LEGACY] for the original 300. */
+    val profile: MatchProfile = MatchProfile.LEGACY,
+    /** Content pack id (assets/packs), null for the original bank. */
+    val packId: String? = null,
+    /** One of the ten Easy riddles of a starter set. */
+    val starter: Boolean = false,
+    /** No typo tolerance (the answer has a common-word neighbour). */
+    val strict: Boolean = false
 ) {
     /** Every string the matcher accepts. */
     val acceptedAnswers: List<String> get() = listOf(answer) + alternates
@@ -45,6 +53,13 @@ data class Riddle(
     fun toJson(): JSONObject = JSONObject()
         .put("game", RiddlePack.TYPE).put("id", id).put("tier", tier.key).put("q", question).put("a", answer)
         .put("alt", JSONArray(alternates)).put("hints", JSONArray(hints)).put("why", explanation)
+        .also { o ->
+            // Only content-pack riddles carry these, so the puzzle JSON of the original bank is byte for byte what it was.
+            if (!profile.isLegacy) o.put("match", profile.toJson())
+            packId?.let { o.put("pack", it) }
+            if (starter) o.put("starter", true)
+            if (strict) o.put("strict", true)
+        }
 
     companion object {
         /** Throws if a required field is missing or malformed; the loader skips such entries. */
@@ -56,7 +71,11 @@ data class Riddle(
             }
             val hints = list("hints")
             require(hints.size == 3) { "hints" }
-            return Riddle(o.getString("id"), tier, o.getString("q"), o.getString("a"), list("alt"), hints, o.getString("why"))
+            return Riddle(
+                o.getString("id"), tier, o.getString("q"), o.getString("a"), list("alt"), hints, o.getString("why"),
+                profile = MatchProfile.fromJson(o.optJSONObject("match")), packId = o.optString("pack").ifEmpty { null },
+                starter = o.optBoolean("starter", false), strict = o.optBoolean("strict", false)
+            )
         }
     }
 }

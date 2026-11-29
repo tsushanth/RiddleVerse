@@ -20,7 +20,9 @@ data class PuzzleEvent(
     /** Only for type "app_open": whole local days since install. */
     val daysSinceInstall: Int? = null,
     /** Only for [PuzzleEventsClient.CHANNEL_TYPES]: a short label such as telegram, whatsapp, other, banner, result. */
-    val channel: String? = null
+    val channel: String? = null,
+    /** Only for start, complete, fail and abandon: the content pack the puzzle came from (a short [a-z0-9_] id), null for ordinary puzzles. */
+    val pack: String? = null
 )
 
 /**
@@ -50,6 +52,10 @@ class PuzzleEventsClient(
         private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES
         private val CHANNEL = Regex("^[a-z0-9_]{1,24}$")
         fun sanitizeChannel(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { CHANNEL.matches(it) }
+        /** Content pack ids ride on the four puzzle result events only. Never a user id: it is a fixed id from assets/packs. */
+        val PACK_TYPES = setOf("start", "complete", "fail", "abandon")
+        private val PACK = Regex("^[a-z0-9_]{1,32}$")
+        fun sanitizePack(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { PACK.matches(it) }
         /** Install-funnel event types. They carry the fixed puzzle type [APP_PUZZLE_TYPE] (puzzle_type is NOT NULL server side). */
         const val APP_PUZZLE_TYPE = "app"
         const val MAX_DAYS_SINCE_INSTALL = 3650
@@ -145,7 +151,8 @@ class PuzzleEventsClient(
                     hintsUsed = event.hintsUsed?.coerceAtLeast(0),
                     mistakes = event.mistakes?.coerceAtLeast(0),
                     errorMessage = if (type == "error") sanitizeError(event.errorMessage) else null,
-                    channel = if (channelType) sanitizeChannel(event.channel) else null
+                    channel = if (channelType) sanitizeChannel(event.channel) else null,
+                    pack = if (type in PACK_TYPES) sanitizePack(event.pack) else null
                 ).let {
                     if (funnel) it.copy(
                         difficulty = null, moves = null, hintsUsed = null, mistakes = null, durationMs = null,
@@ -182,6 +189,7 @@ class PuzzleEventsClient(
             e.funnelStep?.let { sb.append(",\"funnelStep\":\"").append(esc(it)).append('"') }
             e.daysSinceInstall?.let { sb.append(",\"daysSinceInstall\":").append(it) }
             e.channel?.let { sb.append(",\"channel\":\"").append(esc(it)).append('"') }
+            e.pack?.let { sb.append(",\"contentPackId\":\"").append(esc(it)).append('"') }
             sb.append(",\"ts\":").append(e.ts).append('}')
         }
         return sb.append("]}").toString()

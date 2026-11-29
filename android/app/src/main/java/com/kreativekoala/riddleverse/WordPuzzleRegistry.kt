@@ -81,14 +81,17 @@ object WordPuzzleRegistry {
         }
     }
 
-    fun createPuzzle(type: String, difficulty: String, context: Context, seed: Long = Random.nextLong()): Puzzle {
+    fun createPuzzle(type: String, difficulty: String, context: Context, seed: Long? = null): Puzzle {
         val t = type.lowercase()
-        if (t == RiddlePack.TYPE) return RiddlePack.createPuzzle(difficulty, context, seed) // riddle pack (feat/riddle-pack)
+        // content packs (flag OFF by default): only for a play the player chose, never for a seeded (daily) puzzle
+        if (seed == null) ContentPacks.serve(t, difficulty, context)?.let { return it }
+        val s = seed ?: Random.nextLong()
+        if (t == RiddlePack.TYPE) return RiddlePack.createPuzzle(difficulty, context, s) // riddle pack (feat/riddle-pack)
         return Puzzle(
             puzzleId = "${t}_${System.currentTimeMillis()}",
             puzzleType = t,
             question = try {
-                generateJson(t, difficulty, context, seed)
+                generateJson(t, difficulty, context, s)
             } catch (e: Exception) {
                 PuzzleEvents.error(t, difficulty, "word generation failed: ${e.javaClass.simpleName}")
                 throw e

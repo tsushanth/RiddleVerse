@@ -89,7 +89,7 @@ object PuzzleEvents {
     fun puzzleShown(puzzle: Puzzle?, fallbackType: String?) = guarded {
         val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
         appCtx?.let { StarterOffer.markPuzzleShown(it) }
-        tracker.start(key, type, diff)?.let { emit(it) }
+        tracker.start(key, type, diff)?.let { emit(it.withPack(key)) }
         Funnel.log("first_puzzle_started")
     }
 
@@ -100,7 +100,7 @@ object PuzzleEvents {
     fun puzzleFinished(puzzle: Puzzle?, fallbackType: String?, success: Boolean, score: Int) = guarded {
         val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
         val event = tracker.finish(key, type, diff, success, score) ?: return@guarded
-        emit(event)
+        emit(event.withPack(key))
         if (success) Funnel.log("first_puzzle_completed")
     }
 
@@ -108,7 +108,7 @@ object PuzzleEvents {
     fun puzzleLeft(puzzle: Puzzle?, fallbackType: String?, configChange: Boolean) = guarded {
         if (configChange) return@guarded
         val (key, _, _) = describe(puzzle, fallbackType) ?: return@guarded
-        tracker.abandon(key)?.let { emit(it) }
+        tracker.abandon(key)?.let { emit(it.withPack(key)) }
     }
 
     /** A share sheet was opened for [puzzleType] (or a custom game, passed as "custom"). [channel] = telegram, whatsapp or other. */
@@ -131,6 +131,9 @@ object PuzzleEvents {
         val sid = PuzzleEventsClient.newId()
         emit(PuzzleEvent("error", puzzleType ?: return@guarded, difficulty, sid, errorMessage = message, ts = System.currentTimeMillis()))
     }
+
+    /** Adds the content pack id (see ContentPackTelemetry) to a puzzle result event. Null for puzzles that did not come from a pack. */
+    private fun PuzzleEvent.withPack(key: String): PuzzleEvent = ContentPackTelemetry.packFor(key)?.let { copy(pack = it) } ?: this
 
     private fun describe(p: Puzzle?, fallback: String?): Triple<String, String, String?>? {
         val raw = if (StarterPuzzle.isStarter(p)) StarterPuzzle.TELEMETRY_TYPE else p?.puzzleType ?: fallback
