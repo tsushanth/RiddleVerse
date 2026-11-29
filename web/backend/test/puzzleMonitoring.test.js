@@ -227,8 +227,8 @@ test('funnel: every allow-listed step validates and maps to funnel_step', () => 
         assert.equal(v.events[0].puzzle_type, 'app');
         assert.equal(v.events[0].days_since_install, undefined);
     }
-    assert.equal(FUNNEL_STEPS.size, 18);
-    for (const step of ['daily_completed', 'streak_3', 'streak_7', 'reminder_enabled', 'notif_permission_granted', 'notif_permission_denied', 'welcome_back_shown', 'supporter_offer_shown', 'supporter_purchased']) {
+    assert.equal(FUNNEL_STEPS.size, 21);
+    for (const step of ['daily_completed', 'streak_3', 'streak_7', 'reminder_enabled', 'notif_permission_granted', 'notif_permission_denied', 'welcome_back_shown', 'supporter_offer_shown', 'supporter_purchased', 'update_prompt_shown', 'update_accepted', 'update_completed']) {
         assert.ok(FUNNEL_STEPS.has(step), step);
     }
 });

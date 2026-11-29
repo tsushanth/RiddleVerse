@@ -1,0 +1,57 @@
+// A small in-memory stand-in for the supabase-js query builder (select, insert, update, filters, range), shared by
+// tests that must never touch a database. Primary keys are declared per table; a repeated key answers 23505.
+export function fakeSupabase(tables = {}, { pk = {}, failOn = {} } = {}) {
+    const store = {};
+    for (const [name, rows] of Object.entries(tables)) store[name] = rows.map((r) => ({ ...r }));
+    const calls = [];
+    const table = (name) => (store[name] ||= []);
+    return {
+        store,
+        calls,
+        from(name) {
+            const q = { filters: [], op: 'select', limit: Infinity, from: 0, count: false, order: null };
+            const matches = (row) => q.filters.every((f) => f(row));
+            const run = () => {
+                calls.push(`${q.op} ${name}`);
+                const fail = failOn[`${q.op} ${name}`];
+                if (fail) return { data: null, error: fail };
+                const rows = table(name);
+                if (q.op === 'insert') {
+                    const keys = pk[name];
+                    if (keys && rows.some((r) => keys.every((k) => r[k] === q.row[k]))) {
+                        return { data: null, error: { code: '23505', message: 'duplicate key' } };
+                    }
+                    rows.push({ ...q.row });
+                    return { data: null, error: null };
+                }
+                if (q.op === 'update') {
+                    rows.filter(matches).forEach((r) => Object.assign(r, q.row));
+                    return { data: null, error: null };
+                }
+                let found = rows.filter(matches);
+                const count = found.length;
+                if (q.order) {
+                    const { col, ascending } = q.order;
+                    found = [...found].sort((a, b) => (String(a[col]) < String(b[col]) ? -1 : String(a[col]) > String(b[col]) ? 1 : 0) * (ascending ? 1 : -1));
+                }
+                return { data: found.slice(q.from, q.from + q.limit).map((r) => ({ ...r })), error: null, count: q.count ? count : null };
+            };
+            const api = {
+                select(_cols, opts) { q.count = opts?.count === 'exact'; return api; },
+                insert(row) { q.op = 'insert'; q.row = row; return api; },
+                update(row) { q.op = 'update'; q.row = row; return api; },
+                eq(col, v) { q.filters.push((r) => r[col] === v); return api; },
+                neq(col, v) { q.filters.push((r) => r[col] !== v); return api; },
+                gte(col, v) { q.filters.push((r) => r[col] != null && String(r[col]) >= v); return api; },
+                lte(col, v) { q.filters.push((r) => r[col] != null && String(r[col]) <= v); return api; },
+                in(col, list) { q.filters.push((r) => list.includes(r[col])); return api; },
+                is(col, v) { q.filters.push((r) => (v === null ? r[col] == null : r[col] === v)); return api; },
+                order(col, opts) { q.order = { col, ascending: opts?.ascending !== false }; return api; },
+                range(a, b) { q.from = a; q.limit = b - a + 1; return api; },
+                limit(n) { q.limit = n; return api; },
+                then(resolve, reject) { return Promise.resolve(run()).then(resolve, reject); },
+            };
+            return api;
+        },
+    };
+}
