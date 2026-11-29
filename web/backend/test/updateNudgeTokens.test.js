@@ -22,7 +22,7 @@ test('tokens verify and carry no address', () => {
     const hash = emailHash('a@b.test', keys);
     const t = signToken(keys, { purpose: 'u', campaign: 'nudge_1', variant: 'a', hash });
     assert.ok(!t.includes('@'));
-    assert.deepEqual(verifyToken(keys, t, 'u'), { purpose: 'u', campaign: 'nudge_1', variant: 'a', hash });
+    assert.deepEqual(verifyToken(keys, t, 'u'), { purpose: 'u', campaign: 'nudge_1', variant: 'a', hash, keyId: 'k1' });
 });
 
 test('a changed, foreign or wrong-purpose token is rejected', () => {

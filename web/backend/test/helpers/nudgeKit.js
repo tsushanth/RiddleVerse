@@ -30,7 +30,8 @@ export const ENV = {
     UPDATE_NUDGE_WEBHOOK_SECRET: WH_SECRET, UPDATE_NUDGE_APPROVED_FINGERPRINT: templateFingerprint(),
     UPDATE_NUDGE_BATCH_PAUSE_MS: '0', UPDATE_NUDGE_SEND_DELAY_MS: '0', UPDATE_NUDGE_FALLBACK_FILE: tmpFile('default.jsonl'),
 };
-export const cfg = (extra = {}) => nudgeConfig({ ...ENV, ...extra });
+/** A configuration with its own fallback file (so one test's unreconciled entries never block another's run). */
+export const cfg = (extra = {}) => nudgeConfig({ ...ENV, UPDATE_NUDGE_FALLBACK_FILE: tmpFile(), ...extra });
 
 /**
  * n Android sign-ins; `over(i)` customises person i. Options: noSelftest (no verified webhook event on record),
@@ -50,7 +51,7 @@ export function world(n, over = () => ({}), { extraTables = {}, noSelftest = fal
     const db = fakeSupabase({
         user_notification_tokens: tokens, user_notification_preferences: [], update_nudge_ledger: [], update_nudge_campaigns: [], update_nudge_suppressions: [],
         update_nudge_webhook_events: events, update_nudge_key_checks: [], ...extraTables,
-    }, { pk: PK, ...dbOptions });
+    }, { pk: PK, defaults: { update_nudge_ledger: { key_id: 'k1' }, update_nudge_suppressions: { key_id: 'k1' } }, ...dbOptions });
     const auth = { getUsers: async (ids) => ({ users: ids.map(({ uid }) => users.get(uid)).filter(Boolean) }) };
     return { db, auth, tokens, users };
 }
@@ -96,4 +97,10 @@ export async function runWaves(w, mailer, upTo, size = 5000, over = {}) {
         deliver(w, wave);
     }
     return out;
+}
+
+/** The database comes back: every injected failure is switched off (the stored rows are kept). */
+export function heal(w) {
+    for (const key of Object.keys(w.db.failOn)) delete w.db.failOn[key];
+    return w;
 }

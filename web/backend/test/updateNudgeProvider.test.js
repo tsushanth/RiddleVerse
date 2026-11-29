@@ -154,3 +154,13 @@ test('summaries count mails that were never confirmed', () => {
     assert.deepEqual([s.sent, s.unconfirmed, s.attempted, s.failed, s.bounced], [2, 1, 3, 1, 1]);
     assert.ok(Math.abs(s.bounceRate - 1 / 3) < 1e-9);
 });
+
+test('the pace is kept after a mail the provider refused softly too', async () => {
+    const w = world(100);
+    const sleeps = [];
+    let calls = 0;
+    const mailer = { async send() { calls++; if (calls % 3 === 0) throw Object.assign(new Error('x'), { hard: false, code: 'timeout' }); return { id: `m${calls}` }; } };
+    const r = await run(w, { mailer, size: 9, sleep: async (ms) => { sleeps.push(ms); }, config: cfg({ UPDATE_NUDGE_SEND_DELAY_MS: undefined }) });
+    assert.deepEqual([r.sent, r.failed], [6, 3]);
+    assert.equal(sleeps.filter((ms) => ms >= 600).length, 9, 'one pause after every mail that was tried');
+});

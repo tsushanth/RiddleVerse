@@ -5,8 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { campaignStats } from '../services/updateNudge/campaign.js';
-import { fakeSupabase } from './helpers/fakeSupabase.js';
-import { NOW, PK, cfg, world, fakeMailer, run, tmpFile } from './helpers/nudgeKit.js';
+import { NOW, cfg, world, fakeMailer, run, tmpFile, heal } from './helpers/nudgeKit.js';
 
 const ERR = { code: 'XX000', message: 'database unavailable' };
 const readLines = (file) => fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -104,8 +103,7 @@ test('when even the halt cannot be written, the process refuses to go on and a d
     assert.equal(mailer.sent.length, 1);
     assert.deepEqual(readLines(file).map((l) => l.type).sort(), ['halt_unrecorded', 'unconfirmed']);
     // a later run, with the database healthy again and the campaign row still "active", is refused by the file alone
-    const healthy = { db: fakeSupabase(w.db.store, { pk: PK }), auth: w.auth };
-    const again = await run(healthy, { mailer, config, wave: 2, now: new Date(NOW.getTime() + 48 * 3600e3) });
+    const again = await run(heal(w), { mailer, config, wave: 2, now: new Date(NOW.getTime() + 48 * 3600e3) });
     assert.equal(again.skipped, 'unreconciled');
     assert.equal(mailer.sent.length, 1);
 });
@@ -150,4 +148,54 @@ test('a campaign already marked killed refuses to start', async () => {
     const r = await run(w, { mailer, wave: 2, size: 10, now: new Date(NOW.getTime() + 48 * 3600e3) });
     assert.equal(r.skipped, 'killed');
     assert.equal(mailer.sent.length, 10);
+});
+
+test('a mail the provider accepted without an id cannot be matched to its events, so the run stops after it', async () => {
+    const w = world(300);
+    let n = 0;
+    const mailer = { sent: [], async send(m) { n++; this.sent.push(m); return { id: null }; } };
+    const r = await run(w, { mailer });
+    assert.equal(r.stopped, 'provider_no_id');
+    assert.equal(mailer.sent.length, 1);
+    assert.equal(w.db.store.update_nudge_campaigns[0].state, 'halted');
+});
+
+test('the rendered mail is checked again before every send: a value that goes bad mid-run stops it', async () => {
+    const w = world(300);
+    let tampered = false;
+    const base = cfg();
+    const config = { ...base, get postalAddress() { return tampered ? 'Somewhere Else 1' : base.postalAddress; } };
+    const mailer = fakeMailer({ onSend: async (_m, n) => { if (n === 3) tampered = true; } });
+    const r = await run(w, { mailer, config });
+    assert.equal(r.stopped, 'content_invalid');
+    assert.equal(mailer.sent.length, 3);
+    assert.equal(w.db.store.update_nudge_campaigns[0].halted_reason, 'content_invalid');
+});
+
+test('a key check that cannot be read stops the run before anything is written to the ledger', async () => {
+    const w = world(300, () => ({}), { db: { failOn: { 'select update_nudge_key_checks': ERR } } });
+    const mailer = fakeMailer();
+    const r = await run(w, { mailer });
+    assert.equal(r.skipped, 'ledger_unavailable');
+    assert.equal(mailer.sent.length, 0);
+    assert.equal(w.db.store.update_nudge_ledger.length, 0);
+});
+
+test('a wave that stops part-way is not marked complete', async () => {
+    const w = world(300);
+    const mailer = fakeMailer({ onSend: async (_m, n) => { if (n === 5) w.db.store.update_nudge_campaigns[0].state = 'halted'; } });
+    const r = await run(w, { mailer, config: cfg({ UPDATE_NUDGE_BATCH_SIZE: '5' }) });
+    assert.equal(r.stopped, 'halted');
+    assert.equal(w.db.store.update_nudge_campaigns[0].wave_progress?.[1], undefined);
+    const done = world(300);
+    await run(done, { size: 10 });
+    assert.equal(done.db.store.update_nudge_campaigns[0].wave_progress[1].complete, true);
+    assert.equal(done.db.store.update_nudge_campaigns[0].wave_progress[1].sent, 10);
+});
+
+test('a wave whose completion cannot be recorded halts the campaign', async () => {
+    const w = world(300, () => ({}), { db: { failOn: { 'update update_nudge_campaigns': (n, row) => (row.wave_progress ? ERR : null) } } });
+    const r = await run(w, { size: 10 });
+    assert.equal(r.stopped, 'ledger_unavailable');
+    assert.equal(w.db.store.update_nudge_campaigns[0].state, 'halted');
 });

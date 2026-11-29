@@ -57,9 +57,7 @@ import { initializeDailyPuzzleSystem } from './services/dailyPuzzleCacheSetup.js
 import { firebaseStreakNotificationService } from './services/firebaseStreakNotificationService.js';
 import { remixDigestService } from './services/remixDigestService.js';
 import { startNewPlayerReminder } from './services/newPlayerReminder.js';
-import { nudgeConfig } from './services/updateNudge/config.js';
-import { deriveKeys } from './services/updateNudge/tokens.js';
-import { createUpdateNudgeRouter } from './routes/updateNudge.routes.js';
+import { mountUpdateNudge } from './routes/updateNudge.mount.js';
 import { admin as firebaseApp } from './config/firebaseAdmin.js';
 import { startForgeSessionSweeper, startForgeInvariantMonitor } from './services/forgeSessionService.js';
 import { supabase } from './config/database.js';
@@ -111,17 +109,8 @@ app.post('/api/payouts/webhook', express.raw({ type: 'application/json' }), asyn
 app.use('/api/puzzle-events', puzzleEventsRouter);
 
 // Update-nudge email links (unsubscribe, tracked update link, provider webhook). OFF unless UPDATE_NUDGE_ENABLED=true and
-// UPDATE_NUDGE_SECRET is set; nothing here sends mail (a send is an operator command, scripts/updateNudge.js).
-{
-    const nudge = nudgeConfig();
-    if (nudge.enabled && supabase) {
-        try {
-            app.use('/api/update-nudge', createUpdateNudgeRouter({ db: supabase, keys: deriveKeys(nudge.secret), config: nudge, report: reportFailure }));
-        } catch (error) {
-            console.error('Update nudge routes not mounted:', error.message);
-        }
-    }
-}
+// UPDATE_NUDGE_SECRET is set; nothing here sends mail (a send is an operator command, scripts/updateNudge.mjs).
+mountUpdateNudge({ app, supabase, report: reportFailure });
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));

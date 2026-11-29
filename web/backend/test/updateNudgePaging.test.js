@@ -108,3 +108,14 @@ test('a database error while reading a list aborts the run', async () => {
     const w = world(30, () => ({}), { db: { failOn: { 'select user_notification_preferences': { code: 'XX000', message: 'down' } } } });
     await assert.rejects(audience(w), /preference/);
 });
+
+test('a server that answers more rows than the count says fails closed', async () => {
+    const w = world(30, () => ({}), { db: { tamper: (name, rows) => (name === 'user_notification_preferences' ? [...rows, { user_email: 'extra@mail.test' }] : rows) } });
+    w.db.store.user_notification_preferences.push({ user_email: 'player1@mail.test', marketing_notifications: false });
+    await assert.rejects(audience(w), /preference.*row count/);
+});
+
+test('an answer without a row count fails closed', async () => {
+    const w = world(30, () => ({}), { db: { noCount: true } });
+    await assert.rejects(audience(w), /no row count/);
+});

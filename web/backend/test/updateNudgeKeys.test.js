@@ -66,7 +66,7 @@ test('the key list is read from the environment, and a bad one is a problem for 
     assert.equal(c.keyId, 'k2');
     assert.deepEqual(c.previousKeys, [{ id: 'k1', secret: SECRET }]);
     assert.deepEqual(sendProblems(c), []);
-    const bad = (extra) => sendProblems(nudgeConfig({ ...ENV, ...extra })).filter((p) => /key/i.test(p));
+    const bad = (extra) => sendProblems(nudgeConfig({ ...ENV, ...extra })).filter((p) => /key|PREVIOUS_SECRETS/i.test(p));
     assert.ok(bad({ UPDATE_NUDGE_KEY_ID: 'Not Valid!' }).length > 0);
     assert.ok(bad({ UPDATE_NUDGE_PREVIOUS_SECRETS: 'k1:short' }).length > 0);
     assert.ok(bad({ UPDATE_NUDGE_PREVIOUS_SECRETS: `k1:${SECRET},k1:${SECRET2}` }).length > 0, 'duplicate ids');
@@ -114,4 +114,13 @@ test('the first mail rows are written with the current key id', async () => {
     const w = world(100);
     await run(w, { size: 10 });
     assert.ok(w.db.store.update_nudge_ledger.every((x) => x.key_id === 'k1'));
+});
+
+test('key ids and previous keys are validated when the keys are made', () => {
+    assert.throws(() => deriveKeys(SECRET, { id: 'Bad Id' }));
+    assert.throws(() => deriveKeys(SECRET, { previous: [{ id: 'k1', secret: SECRET2 }] }), /previous/, 'same id as the current key');
+    assert.throws(() => deriveKeys(SECRET, { id: 'k2', previous: [{ id: 'k1', secret: SECRET2 }, { id: 'k1', secret: SECRET2 }] }), /previous/);
+    assert.throws(() => deriveKeys(SECRET, { id: 'k2', previous: [{ id: 'k1', secret: 'short' }] }), /previous/);
+    assert.throws(() => deriveKeys('short'));
+    assert.equal(deriveKeys(SECRET).id, 'k1');
 });

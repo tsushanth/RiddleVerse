@@ -1,17 +1,19 @@
 // Outcome of a campaign, aggregates only: did the people who were mailed open the app (refresh their push token) more
 // than the held-out people? The ledger holds address hashes, so the push-token table is hashed in memory to match.
-import { emailHash } from './tokens.js';
+import { emailHashes } from './tokens.js';
 import { allRows } from './audience.js';
 import { ledgerRows, summarize } from './campaign.js';
 
 export async function outcomeReport({ db, keys, config }) {
     const rows = await ledgerRows(db, config.campaignId);
-    const tokens = await allRows((a, b) => db.from('user_notification_tokens').select('user_email,last_used,platform').eq('platform', 'android').order('id', { ascending: true }).range(a, b), 'token');
+    const tokens = await allRows((a, b) => db.from('user_notification_tokens').select('user_email,last_used,platform', { count: 'exact' }).eq('platform', 'android').order('id', { ascending: true }).range(a, b), 'token');
     const lastUse = new Map();
     for (const t of tokens) {
         if (!t.user_email || !t.last_used) continue;
-        const h = emailHash(t.user_email, keys);
-        if (!lastUse.has(h) || t.last_used > lastUse.get(h)) lastUse.set(h, t.last_used);
+        // rows may be stored under any listed key
+        for (const { hash } of emailHashes(t.user_email, keys)) {
+            if (!lastUse.has(hash) || t.last_used > lastUse.get(hash)) lastUse.set(hash, t.last_used);
+        }
     }
     // The hold-out has no send time: it is compared against the first send of its own wave.
     const waveStart = new Map();

@@ -122,3 +122,14 @@ test('events that are not ours or not recognised do not stop anything', async ()
     assert.equal(r.sent, 10);
     assert.equal(w.db.store.update_nudge_campaigns[0].state, 'active');
 });
+
+test('a complaint that arrives during the last batch is applied before the wave is called finished', async () => {
+    const w = world(300);
+    const h = handlersFor(w);
+    const mailer = fakeMailer({ onSend: async (_m, n) => { if (n === 4) await post(h, { type: 'email.complained', data: { email_id: 'msg_4' } }); } });
+    const r = await run(w, { mailer, size: 10 });
+    assert.equal(r.stopped, 'complaint');
+    assert.equal(mailer.sent.length, 10, 'it was one batch');
+    assert.equal(w.db.store.update_nudge_campaigns[0].halted_reason, 'complaint');
+    assert.equal(w.db.store.update_nudge_campaigns[0].wave_progress?.[1], undefined, 'a wave that ended in a halt is not complete');
+});

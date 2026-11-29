@@ -46,7 +46,7 @@ test('a reply-to, when set, can only be the sender address', () => {
 });
 
 test('the public base must be https on the company host, with nothing else in it', () => {
-    for (const base of ['http://puzzleverseai.com', 'https://evil.example', 'https://puzzleverseai.com.evil.example', 'https://puzzleverseai.com/x', 'https://puzzleverseai.com:8443', 'https://user:pw@puzzleverseai.com', 'https://puzzleverseai.com?a=1', 'puzzleverseai.com', 'https://puzzleverseai.com—x']) {
+    for (const base of ['http://puzzleverseai.com', 'https://evil.example', 'https://puzzleverseai.com.evil.example', 'https://puzzleverseai.com/x', 'https://puzzleverseai.com:8443', 'https://user:pw@puzzleverseai.com', 'https://puzzleverseai.com?a=1', 'https://puzzleverseai.com?', 'https://puzzleverseai.com#x', 'puzzleverseai.com', 'https://puzzleverseai.com—x']) {
         assert.ok(bad({ UPDATE_NUDGE_PUBLIC_BASE: base }).length > 0, base);
     }
     assert.deepEqual(bad({ UPDATE_NUDGE_PUBLIC_BASE: 'https://puzzleverseai.com/' }), []);

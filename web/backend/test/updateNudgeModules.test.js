@@ -14,7 +14,7 @@ import { renderEmail, templateFingerprint } from '../services/updateNudge/templa
 import { deriveKeys, emailHash } from '../services/updateNudge/tokens.js';
 import { planAudience } from '../services/updateNudge/audience.js';
 import { verifySvix } from '../services/updateNudge/resend.js';
-import { SECRET, WH_SECRET, ENV, NOW, keys, daysAgo, later, cfg, world, fakeMailer, run, tmpFile } from './helpers/nudgeKit.js';
+import { SECRET, WH_SECRET, ENV, NOW, keys, daysAgo, later, cfg, world, fakeMailer, run, tmpFile, heal, deliver } from './helpers/nudgeKit.js';
 
 const ERR = { code: 'XX000', message: 'database unavailable' };
 const readLines = (file) => fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -84,8 +84,8 @@ async function brokenRun() {
 
 test('reconcile writes the accepted mail into the ledger, marks the entry done and re-opens a campaign halted for that reason', async () => {
     const { file, w, config } = await brokenRun();
-    const healthy = { db: (await import('./helpers/fakeSupabase.js')).fakeSupabase(w.db.store, { pk: (await import('./helpers/nudgeKit.js')).PK }) };
-    const r = await reconcile({ db: healthy.db, config, now: NOW });
+    heal(w);
+    const r = await reconcile({ db: w.db, config, now: NOW });
     assert.deepEqual([r.reconciled, r.remaining, r.sendingRows, r.resumed], [1, 0, 0, true]);
     const row = w.db.store.update_nudge_ledger.find((x) => x.arm === 'send');
     assert.equal(row.state, 'sent');
@@ -93,7 +93,7 @@ test('reconcile writes the accepted mail into the ledger, marks the entry done a
     assert.ok(row.sent_at);
     assert.equal(w.db.store.update_nudge_campaigns[0].state, 'active');
     assert.equal(unreconciled(file, 'update_nudge_1').length, 0);
-    const again = await reconcile({ db: healthy.db, config, now: NOW });
+    const again = await reconcile({ db: w.db, config, now: NOW });
     assert.deepEqual([again.reconciled, again.remaining, again.resumed], [0, 0, false]);
 });
 
@@ -110,9 +110,8 @@ test('reconcile leaves the campaign halted while the ledger is still failing or 
 test('reconcile does not re-open a campaign that was halted for another reason, and reports rows stuck in sending', async () => {
     const { w, config } = await brokenRun();
     w.db.store.update_nudge_campaigns[0].halted_reason = 'complaint';
-    const { fakeSupabase } = await import('./helpers/fakeSupabase.js');
-    const { PK } = await import('./helpers/nudgeKit.js');
-    const db = fakeSupabase(w.db.store, { pk: PK });
+    heal(w);
+    const db = w.db;
     db.store.update_nudge_ledger.push({ campaign_id: 'update_nudge_1', email_hash: 'c'.repeat(32), arm: 'send', wave: 1, state: 'sending', created_at: NOW.toISOString() });
     const r = await reconcile({ db, config, now: NOW });
     assert.equal(r.resumed, false);
@@ -144,15 +143,15 @@ test('reconcile records a mail whose ledger row was never created, and applies w
 
 test('after reconcile the campaign sends again', async () => {
     const { file, w, config, mailer } = await brokenRun();
-    const { fakeSupabase } = await import('./helpers/fakeSupabase.js');
-    const { PK } = await import('./helpers/nudgeKit.js');
-    const db = fakeSupabase(w.db.store, { pk: PK });
-    const blocked = await run({ db, auth: w.auth }, { mailer, config, wave: 1, size: 10 });
-    assert.equal(blocked.skipped, 'halted');
-    await reconcile({ db, config, now: NOW });
-    const next = await run({ db, auth: w.auth }, { mailer, config, wave: 2, size: 10, now: later(48) });
-    assert.notEqual(next.skipped, 'unreconciled');
-    assert.notEqual(next.skipped, 'halted');
+    heal(w);
+    const blocked = await run(w, { mailer, config, wave: 1, size: 10 });
+    assert.equal(blocked.skipped, 'unreconciled', 'the fallback file alone keeps the campaign closed');
+    await reconcile({ db: w.db, config, now: NOW });
+    deliver(w, 1);
+    const next = await run(w, { mailer, config, wave: 2, size: 10, now: later(48) });
+    assert.equal(next.skipped, undefined);
+    assert.equal(next.sent, 10);
+    assert.deepEqual(w.db.store.update_nudge_campaigns[0].wave_progress[1].partial, true, 'the interrupted wave is closed as partial');
     assert.equal(unreconciled(file, 'update_nudge_1').length, 0);
 });
 
@@ -309,4 +308,58 @@ test('a bad secret leaves the routes off and the server up', () => {
     const app = { use: () => { throw new Error('should not mount'); } };
     assert.equal(mountUpdateNudge({ app, supabase: world(1).db, env: { ...ENV, UPDATE_NUDGE_SECRET: 'short' }, log: (m) => logs.push(m) }), false);
     assert.equal(logs.length, 1);
+});
+
+test('dry-run prints counts and the key check, and writes nothing', async () => {
+    const w = world(40);
+    const before = JSON.stringify(w.db.store);
+    const r = await cli(['dry-run'], { env: ENV, db: w.db });
+    assert.equal(r.code, 0);
+    assert.equal(r.out[0].counts.eligible, 40);
+    assert.deepEqual(r.out[0].keyring, { ok: true });
+    assert.deepEqual(r.out[0].sendProblems, []);
+    assert.equal(JSON.stringify(w.db.store), before);
+    assert.ok(w.db.calls.every((c) => c.startsWith('select')));
+    assert.ok(!JSON.stringify(r.out).includes('@'));
+});
+
+test('report prints aggregates only', async () => {
+    const w = world(60);
+    await run(w, { size: 20 });
+    const r = await cli(['report'], { env: ENV, db: w.db });
+    assert.equal(r.code, 0);
+    assert.equal(r.out[0].send.n, 20);
+    assert.ok(!JSON.stringify(r.out).includes('@'));
+});
+
+test('the pure commands need nothing from the outside', async () => {
+    const fp = await cli(['fingerprint'], { env: {} });
+    assert.equal(fp.out[0].fingerprint, templateFingerprint());
+    assert.deepEqual(fp.touched, []);
+    const dir = tmpFile('x').replace(/x$/, 'preview');
+    const pv = await cli(['preview', '--out', dir], { env: ENV });
+    assert.equal(pv.code, 0);
+    assert.equal(pv.out[0].written.length, 4);
+    assert.deepEqual(pv.touched, []);
+});
+
+test('the self-test command exits non-zero when the endpoint refuses it', async () => {
+    const r = await cli(['webhook-selftest'], { env: ENV, extra: { fetchImpl: async () => ({ status: 401 }), now: () => NOW } });
+    assert.equal(r.code, 1);
+    assert.deepEqual(r.out, [{ status: 401 }]);
+    const none = await cli(['webhook-selftest'], { env: { ...ENV, UPDATE_NUDGE_WEBHOOK_SECRET: '' } });
+    assert.equal(none.code, 1);
+});
+
+test('reconcile writes a halt the run could not record', async () => {
+    const file = tmpFile();
+    const config = cfg({ UPDATE_NUDGE_FALLBACK_FILE: file });
+    const w = world(3);
+    w.db.store.update_nudge_campaigns.push({ campaign_id: 'update_nudge_1', state: 'active' });
+    appendFallback(file, { type: 'halt_unrecorded', id: 'h5', campaign: 'update_nudge_1', reason: 'bounce_rate', wave: 1 });
+    const r = await reconcile({ db: w.db, config, now: NOW });
+    assert.equal(r.rehalted, 1);
+    assert.deepEqual([w.db.store.update_nudge_campaigns[0].state, w.db.store.update_nudge_campaigns[0].halted_reason], ['halted', 'bounce_rate']);
+    assert.equal(unreconciled(file, 'update_nudge_1').length, 0);
+    assert.equal(r.resumed, false);
 });

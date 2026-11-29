@@ -65,12 +65,12 @@ test('a mail left in the sending state blocks the next wave', async () => {
 test('the previous wave must be at least 24 hours old', async () => {
     const w = world(1500);
     const mailer = fakeMailer();
-    await run(w, { mailer, wave: 1, size: 100 });
+    // every mail of wave 1 is stamped at exactly NOW
+    await run(w, { mailer, wave: 1, size: 100, clock: () => NOW });
     deliver(w, 1);
-    // the wave's last mail went out a few seconds after NOW
-    const young = await run(w, { mailer, wave: 2, size: 500, now: new Date(NOW.getTime() + 23 * 3600e3) });
+    const young = await run(w, { mailer, wave: 2, size: 500, now: new Date(NOW.getTime() + 24 * 3600e3 - 1) });
     assert.equal(young.skipped, 'previous_wave_settling');
-    const old = await run(w, { mailer, wave: 2, size: 500, now: new Date(NOW.getTime() + 24 * 3600e3 + 200 * 1000) });
+    const old = await run(w, { mailer, wave: 2, size: 500, now: new Date(NOW.getTime() + 24 * 3600e3) });
     assert.equal(old.sent, 500);
 });
 
@@ -166,5 +166,5 @@ test('the wave summary shows how many of the previous wave were reported deliver
     await run(w, { mailer, wave: 1, size: 100 });
     deliver(w, 1);
     const r = await run(w, { mailer, wave: 2, size: 500, now: later(48) });
-    assert.deepEqual(r.previousWave, { wave: 1, accepted: 100, delivered: 100, events: 100 });
+    assert.deepEqual(r.previousWave, { wave: 1, accepted: 100, delivered: 100, bounced: 0, events: 100 });
 });

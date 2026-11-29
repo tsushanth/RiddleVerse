@@ -1,8 +1,8 @@
 // A small in-memory stand-in for the supabase-js query builder (select, insert, update, filters, range), shared by
 // tests that must never touch a database. Primary keys are declared per table; a repeated key answers 23505.
 // Options: pk (primary key columns per table), failOn ({ 'op table': error | (callNumber) => error|null }), maxRows (the
-// most rows one response may hold, like PostgREST max_rows; a failOn function gets (callNumber, row)), tamper ((table, rows) => rows, applied to select results).
-export function fakeSupabase(tables = {}, { pk = {}, failOn = {}, maxRows = Infinity, tamper = null } = {}) {
+// noCount (answers carry no row count), most rows one response may hold, like PostgREST max_rows; defaults (column defaults per table, filled in when a row lacks the column); a failOn function gets (callNumber, row)), tamper ((table, rows) => rows, applied to select results).
+export function fakeSupabase(tables = {}, { pk = {}, failOn = {}, maxRows = Infinity, tamper = null, defaults = {}, noCount = false } = {}) {
     const store = {};
     for (const [name, rows] of Object.entries(tables)) store[name] = rows.map((r) => ({ ...r }));
     const calls = [];
@@ -11,6 +11,7 @@ export function fakeSupabase(tables = {}, { pk = {}, failOn = {}, maxRows = Infi
     return {
         store,
         calls,
+        failOn,
         from(name) {
             const q = { filters: [], op: 'select', limit: Infinity, from: 0, count: false, head: false, returning: false, order: null };
             const matches = (row) => q.filters.every((f) => f(row));
@@ -22,6 +23,7 @@ export function fakeSupabase(tables = {}, { pk = {}, failOn = {}, maxRows = Infi
                 const fail = typeof failSpec === 'function' ? failSpec(callCount[key], q.row) : failSpec;
                 if (fail) return { data: null, error: fail };
                 const rows = table(name);
+                if (defaults[name]) for (const r of rows) for (const [k, v] of Object.entries(defaults[name])) if (r[k] === undefined) r[k] = v;
                 if (q.op === 'insert') {
                     const keys = pk[name];
                     if (keys && rows.some((r) => keys.every((k) => r[k] === q.row[k]))) {
@@ -46,10 +48,10 @@ export function fakeSupabase(tables = {}, { pk = {}, failOn = {}, maxRows = Infi
                     const { col, ascending } = q.order;
                     found = [...found].sort((a, b) => (String(a[col]) < String(b[col]) ? -1 : String(a[col]) > String(b[col]) ? 1 : 0) * (ascending ? 1 : -1));
                 }
-                if (q.head) return { data: null, error: null, count: q.count ? count : null };
+                if (q.head) return { data: null, error: null, count: q.count && !noCount ? count : null };
                 let page = found.slice(q.from, q.from + Math.min(q.limit, maxRows)).map((r) => ({ ...r }));
                 if (tamper) page = tamper(name, page);
-                return { data: page, error: null, count: q.count ? count : null };
+                return { data: page, error: null, count: q.count && !noCount ? count : null };
             };
             const api = {
                 select(_cols, opts) { q.count = opts?.count === 'exact'; q.head = opts?.head === true; if (q.op !== 'select') q.returning = true; return api; },
