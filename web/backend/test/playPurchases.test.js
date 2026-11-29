@@ -347,3 +347,58 @@ test('coin pack by token: one account, signed in, purchased, not older than this
         assert.deepEqual(fresh.writes, []);
     }
 });
+
+// While the Play account for purchase tokens is not set up, a coin pack can still be credited by its Play order id, the
+// way versions up to 188 do it. Off unless COIN_TOKEN_FALLBACK_TO_ORDER=true.
+const FALLBACK = { COIN_TOKEN_FALLBACK_TO_ORDER: 'true' };
+const orderOk = { isConfigured: () => true, verifyOrder: async () => ({ ok: true, order: { orderId: ORDER } }) };
+async function buyWith(db, { env = FALLBACK, tokenVerifier, order = orderOk, body = {}, authed = true, uid = 'u1' } = {}) {
+    const h = createPurchaseHandler({ env, supabase: db, now, tokenVerifier, verifier: order, verifyCaller: signedIn(uid) });
+    const res = mkRes();
+    await h({ body: { userId: uid, productId: COINS, purchaseToken: TOKEN, transactionId: ORDER, platform: 'android', ...body }, headers: authed ? { authorization: 'Bearer x' } : {}, ip: '3.3.3.3' }, res);
+    return res;
+}
+const noPlayAccount = { isConfigured: () => false, getProduct: async () => assert.fail('no lookup without the Play account') };
+const playRefuses = play(() => ({ ok: false, code: 'unavailable', detail: 'play api 403' }));
+
+test('token fallback: without the Play account a pack is credited by its order id, once, under the same ledger id', async () => {
+    const db = mkDb();
+    const a = await buyWith(db, { tokenVerifier: noPlayAccount });
+    assert.equal(a.code, 200);
+    assert.equal(a.body.coinsAdded, 500);
+    assert.equal(db.balance('u1'), 500);
+    assert.deepEqual(db.ledger.map((l) => l.id), [ORDER]);
+    assert.equal(db.tables.play_purchases.length, 0, 'an unverified token is not bound to the account');
+    assert.equal((await buyWith(db, { tokenVerifier: noPlayAccount })).body.message, 'Transaction already processed');
+    // once the Play account exists, the same purchase is not credited again
+    const later = await buyWith(db, { tokenVerifier: play(pack()) });
+    assert.equal(later.body.message, 'Transaction already processed');
+    assert.equal(db.balance('u1'), 500);
+});
+
+test('token fallback: also when Play refuses the account (permission not active yet)', async () => {
+    const db = mkDb();
+    const r = await buyWith(db, { tokenVerifier: playRefuses });
+    assert.equal(r.code, 200);
+    assert.equal(db.balance('u1'), 500);
+});
+
+test('token fallback: off by default, and never past a definite no, a missing order id, or an order that cannot be checked', async () => {
+    for (const [opts, code] of [
+        [{ env: {}, tokenVerifier: noPlayAccount }, 503],
+        [{ env: { COIN_TOKEN_FALLBACK_TO_ORDER: 'false' }, tokenVerifier: noPlayAccount }, 503],
+        [{ tokenVerifier: play(pack({ purchaseState: 1 })) }, 400],
+        [{ tokenVerifier: play(() => ({ ok: false, code: 'not_found' })) }, 400],
+        [{ tokenVerifier: noPlayAccount, body: { transactionId: '' } }, 503],
+        [{ tokenVerifier: noPlayAccount, body: { transactionId: 'not-an-order-id' } }, 503],
+        [{ tokenVerifier: noPlayAccount, order: { isConfigured: () => false } }, 503],
+        [{ tokenVerifier: noPlayAccount, order: { isConfigured: () => true, verifyOrder: async () => ({ ok: false, code: 'unavailable' }) } }, 503],
+        [{ tokenVerifier: noPlayAccount, order: { isConfigured: () => true, verifyOrder: async () => ({ ok: false, code: 'not_found' }) } }, 400],
+        [{ tokenVerifier: noPlayAccount, authed: false }, 401],
+    ]) {
+        const fresh = mkDb();
+        const r = await buyWith(fresh, opts);
+        assert.equal(r.code, code, `${code} ${JSON.stringify(r.body)}`);
+        assert.deepEqual(fresh.writes, []);
+    }
+});

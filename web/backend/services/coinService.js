@@ -78,6 +78,9 @@ export async function getCoinBalance(req, res) {
  * A request with a purchaseToken must be signed in; the token is looked up at Play (services/playPurchases.js), bound to
  * that account and credited under the order id Play returns, so the same order is never credited twice by either route.
  *
+ * With COIN_TOKEN_FALLBACK_TO_ORDER=true (off by default) a token that cannot be looked up at Play yet falls back to the order
+ * id in the same request, checked like the older route.
+ *
  * Android versions up to 188 send no token and no credential, so for them an Authorization header is optional: when present
  * it must verify and match userId; COIN_PURCHASE_REQUIRE_AUTH=true makes it mandatory once clients send it.
  */
@@ -156,60 +159,73 @@ export function createPurchaseHandler(deps = {}) {
 
             // The id the ledger is unique on: the order id Play knows.
             let creditId = transactionId;
+            // Set when a token cannot be looked up yet and COIN_TOKEN_FALLBACK_TO_ORDER=true lets the order id decide.
+            let byOrderId = false;
             if (withToken) {
                 // Always verified, whatever COIN_PURCHASE_VERIFY says.
                 const verifier = d.tokenVerifier || getPlayTokenVerifier();
+                const mayUseOrderId = String(d.env.COIN_TOKEN_FALLBACK_TO_ORDER || '').toLowerCase() === 'true' &&
+                    typeof transactionId === 'string' && PLAY_ORDER_ID_RE.test(transactionId);
+                let v = null;
                 if (!verifier.isConfigured()) {
-                    logAnomaly('verifier_not_configured', { productId, userId, token: true });
-                    return res.status(503).json(UNAVAILABLE);
+                    logAnomaly('verifier_not_configured', { productId, userId, token: true, fallback: mayUseOrderId });
+                    if (!mayUseOrderId) return res.status(503).json(UNAVAILABLE);
+                    byOrderId = true;
+                } else {
+                    v = await verifier.getProduct(productId, purchaseToken);
+                    if (!v.ok && v.code === 'unavailable') {
+                        logAnomaly('verifier_unavailable', { detail: v.detail, productId, userId, token: true, fallback: mayUseOrderId });
+                        if (!mayUseOrderId) return res.status(503).json(UNAVAILABLE);
+                        byOrderId = true;
+                    }
                 }
-                const v = await verifier.getProduct(productId, purchaseToken);
-                if (!v.ok && v.code === 'unavailable') {
-                    logAnomaly('verifier_unavailable', { detail: v.detail, productId, userId, token: true });
-                    return res.status(503).json(UNAVAILABLE);
+                if (!byOrderId) {
+                    const p = v.ok ? v.data : null;
+                    if (p?.purchaseState === 2) return res.status(202).json({ success: false, pending: true, retryable: true });
+                    if (!p || p.purchaseState !== 0 || Number(p.quantity ?? 1) !== 1) {
+                        logAnomaly('purchase_not_verified', { code: v.ok ? 'state_or_quantity' : v.code, productId, userId, token: true, ip });
+                        return res.status(400).json({ success: false, error: 'purchase_not_verified', retryable: false });
+                    }
+                    if (!(Number(p.purchaseTimeMillis) >= TOKEN_CREDIT_NOT_BEFORE)) {
+                        logAnomaly('purchase_predates_token_crediting', { productId, userId });
+                        return res.status(400).json({ success: false, error: 'purchase_needs_review', retryable: false });
+                    }
+                    creditId = p.orderId || `play_${claimKey}`;
                 }
-                const p = v.ok ? v.data : null;
-                if (p?.purchaseState === 2) return res.status(202).json({ success: false, pending: true, retryable: true });
-                if (!p || p.purchaseState !== 0 || Number(p.quantity ?? 1) !== 1) {
-                    logAnomaly('purchase_not_verified', { code: v.ok ? 'state_or_quantity' : v.code, productId, userId, token: true, ip });
-                    return res.status(400).json({ success: false, error: 'purchase_not_verified', retryable: false });
+            }
+            if (!withToken || byOrderId) {
+                if (policy.mode === 'enforce') {
+                    const verifier = d.verifier || getPlayPurchaseVerifier();
+                    if (!verifier.isConfigured()) {
+                        logAnomaly('verifier_not_configured', { productId, userId, authed: hasAuth });
+                        return res.status(503).json({
+                            error: 'purchase_verification_unavailable',
+                            retryable: true,
+                            message: 'We could not confirm your purchase yet. Your coins will not be lost: please try again later.'
+                        });
+                    }
+                    const v = await verifier.verifyOrder({ orderId: transactionId, productId }, { maxAgeMs: policy.maxOrderAgeMs });
+                    if (!v.ok && v.code === 'unavailable') {
+                        logAnomaly('verifier_unavailable', { detail: v.detail, productId, userId, authed: hasAuth });
+                        return res.status(503).json({
+                            error: 'purchase_verification_unavailable',
+                            retryable: true,
+                            message: 'We could not confirm your purchase yet. Your coins will not be lost: please try again later.'
+                        });
+                    }
+                    if (!v.ok) {
+                        logAnomaly('purchase_not_verified', { code: v.code, productId, userId, authed: hasAuth, ip });
+                        return res.status(400).json({ error: 'purchase_not_verified' });
+                    }
+                    creditId = v.order?.orderId || transactionId;
+                } else {
+                    // interim: no receipt check; the shape check is the only validation of the id.
+                    if (!PLAY_ORDER_ID_RE.test(transactionId)) {
+                        logAnomaly('bad_order_id_shape', { productId, userId, authed: hasAuth, ip });
+                        return res.status(400).json({ error: 'purchase_not_verified' });
+                    }
+                    logAnomaly('unverified_credit', { productId, userId, authed: hasAuth, ip, orderIdPrefix: transactionId.slice(0, 8) });
                 }
-                if (!(Number(p.purchaseTimeMillis) >= TOKEN_CREDIT_NOT_BEFORE)) {
-                    logAnomaly('purchase_predates_token_crediting', { productId, userId });
-                    return res.status(400).json({ success: false, error: 'purchase_needs_review', retryable: false });
-                }
-                creditId = p.orderId || `play_${claimKey}`;
-            } else if (policy.mode === 'enforce') {
-                const verifier = d.verifier || getPlayPurchaseVerifier();
-                if (!verifier.isConfigured()) {
-                    logAnomaly('verifier_not_configured', { productId, userId, authed: hasAuth });
-                    return res.status(503).json({
-                        error: 'purchase_verification_unavailable',
-                        retryable: true,
-                        message: 'We could not confirm your purchase yet. Your coins will not be lost: please try again later.'
-                    });
-                }
-                const v = await verifier.verifyOrder({ orderId: transactionId, productId }, { maxAgeMs: policy.maxOrderAgeMs });
-                if (!v.ok && v.code === 'unavailable') {
-                    logAnomaly('verifier_unavailable', { detail: v.detail, productId, userId, authed: hasAuth });
-                    return res.status(503).json({
-                        error: 'purchase_verification_unavailable',
-                        retryable: true,
-                        message: 'We could not confirm your purchase yet. Your coins will not be lost: please try again later.'
-                    });
-                }
-                if (!v.ok) {
-                    logAnomaly('purchase_not_verified', { code: v.code, productId, userId, authed: hasAuth, ip });
-                    return res.status(400).json({ error: 'purchase_not_verified' });
-                }
-                creditId = v.order?.orderId || transactionId;
-            } else {
-                // interim: no receipt check; the shape check is the only validation of the id.
-                if (!PLAY_ORDER_ID_RE.test(transactionId)) {
-                    logAnomaly('bad_order_id_shape', { productId, userId, authed: hasAuth, ip });
-                    return res.status(400).json({ error: 'purchase_not_verified' });
-                }
-                logAnomaly('unverified_credit', { productId, userId, authed: hasAuth, ip, orderIdPrefix: transactionId.slice(0, 8) });
             }
 
             // Second layer, both modes: per-account and global ceilings. In enforce mode the order is verified but not recorded
@@ -226,7 +242,7 @@ export function createPurchaseHandler(deps = {}) {
                 return res.status(503).json({ error: 'purchase_verification_unavailable', retryable: true });
             }
 
-            if (withToken) {
+            if (withToken && !byOrderId) {
                 const claim = await claimToken(d.supabase, { token: purchaseToken, userId, kind: 'coins', productId });
                 if (claim === 'other_account') {
                     logAnomaly('token_other_account', { productId, userId });
@@ -235,7 +251,7 @@ export function createPurchaseHandler(deps = {}) {
                 if (claim !== 'ok') return res.status(500).json({ error: 'Failed to record purchase', retryable: true });
             }
 
-            console.log(`[Coins] Purchase: ${userId.slice(0, 6)}… buying ${pack.coins} coins (${productId}) via ${platform} [${withToken ? 'token' : policy.mode}]`);
+            console.log(`[Coins] Purchase: ${userId.slice(0, 6)}… buying ${pack.coins} coins (${productId}) via ${platform} [${withToken && !byOrderId ? 'token' : policy.mode}]`);
 
             const { data, error } = await d.supabase.rpc('add_purchased_coins', {
                 p_user_id: userId,
