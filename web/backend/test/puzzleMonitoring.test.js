@@ -354,3 +354,22 @@ test('web_play: does not change the puzzle summary starts/completes (counted by 
     const out = buildAdminPuzzles({ puzzles: [{ puzzleType: 'sudoku', starts: 3, completes: 1 }] }, { days: 7, platform: 'all' }, NOW);
     assert.equal(out.byPuzzle.find((p) => p.puzzleType === 'sudoku').starts, 3);
 });
+
+test('install_referrer: app-scoped channel event keeps only a short source label', async () => {
+    const s = await boot();
+    const ok = (channel) => ({ installId: 'abc', platform: 'android', events: [{ type: 'install_referrer', puzzleType: 'app', channel }] });
+    for (const label of ['organic', 'invite', 'share', 'ads', 'other', 'none']) {
+        const r = await post(s.base, ok(label));
+        assert.equal(r.status, 202, label);
+    }
+    assert.deepEqual(s.client.inserted.map((r) => r.channel), ['organic', 'invite', 'share', 'ads', 'other', 'none']);
+    assert.ok(s.client.inserted.every((r) => r.event_type === 'install_referrer' && r.puzzle_type === 'app'));
+    // anything that is not a short label is dropped to null, never stored raw (an invite code or url must not reach the table)
+    await post(s.base, ok('ref=AB12 https://x.example/?utm=1'));
+    assert.equal(s.client.inserted.at(-1).channel, null);
+    // a real puzzle type is not accepted for this event: it is install-level
+    assert.equal((await post(s.base, { installId: 'abc', platform: 'android', events: [{ type: 'install_referrer', puzzleType: 'sudoku', channel: 'share' }] })).status, 400);
+    // web clients cannot report it
+    assert.equal((await post(s.base, { installId: 'abc', platform: 'web', events: [{ type: 'install_referrer', puzzleType: 'app', channel: 'share' }] })).status, 400);
+    s.close();
+});

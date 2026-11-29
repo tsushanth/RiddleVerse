@@ -196,6 +196,7 @@ dependencies {
     implementation(project(":crosspromokit"))
     implementation(project(":ratingkit"))
     implementation("com.github.tiktok:tiktok-business-android-sdk:1.6.0")
+    implementation("com.android.installreferrer:installreferrer:2.2")
     implementation(libs.play.services.fido)
     // AdMob Mediation Test Suite is a developer tool: debug builds only. In release it shipped 4 extra
     // activities that the Play pre-launch crawler launched without extras (NPE in NetworkDetailActivity).

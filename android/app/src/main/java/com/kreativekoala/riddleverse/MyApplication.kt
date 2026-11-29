@@ -52,6 +52,7 @@ class MyApplication : Application() {
         PuzzleEvents.init(this)
         Funnel.init(this)
         Retention.init(this)
+        com.kreativekoala.riddleverse.referrer.InstallReferrer.init(this) // flag-gated, default OFF
 
         // FirebaseInitProvider has already initialised the default app before Application.onCreate, so this is a no-op
         // safety net, not the real init.
