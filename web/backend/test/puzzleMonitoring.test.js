@@ -227,10 +227,36 @@ test('funnel: every allow-listed step validates and maps to funnel_step', () => 
         assert.equal(v.events[0].puzzle_type, 'app');
         assert.equal(v.events[0].days_since_install, undefined);
     }
-    assert.equal(FUNNEL_STEPS.size, 18);
+    assert.ok(FUNNEL_STEPS.size >= 18); // names are added by separate changes; the loop below pins the originals
     for (const step of ['daily_completed', 'streak_3', 'streak_7', 'reminder_enabled', 'notif_permission_granted', 'notif_permission_denied', 'welcome_back_shown', 'supporter_offer_shown', 'supporter_purchased']) {
         assert.ok(FUNNEL_STEPS.has(step), step);
     }
+});
+test('funnel: the in-app update steps are allow-listed and a batch holding them is accepted', async () => {
+    const steps = ['update_prompt_shown', 'update_accepted', 'update_completed'];
+    for (const step of steps) assert.ok(FUNNEL_STEPS.has(step), step);
+    const v = validatePayload(fpay(...steps.map((funnelStep) => fev({ funnelStep })), { type: 'start', puzzleType: 'sudoku', ts: NOW }), NOW);
+    assert.ok(v);
+    assert.deepEqual(v.events.slice(0, 3).map((e) => e.funnel_step), steps);
+    const t = await boot();
+    try {
+        const r = await post(t.base, fpay(...steps.map((funnelStep) => fev({ funnelStep })), { type: 'start', puzzleType: 'sudoku', ts: NOW }));
+        assert.equal(r.status, 202);
+        assert.equal(t.client.inserted.length, 4);
+        assert.deepEqual(t.client.inserted.slice(0, 3).map((e) => e.funnel_step), steps);
+    } finally { t.close(); }
+});
+test('funnel: other unknown step names are still rejected, even next to the update steps', async () => {
+    const batch = [fev({ funnelStep: 'update_prompt_shown' }), fev({ funnelStep: 'update_prompt_shownn' })];
+    assert.equal(validatePayload(fpay(...batch), NOW), null);
+    for (const bad of ['update_', 'update_bogus', 'UPDATE_ACCEPTED', 'update_accepted ', 'update']) {
+        assert.equal(validatePayload(fpay(fev({ funnelStep: bad })), NOW), null, bad);
+    }
+    const t = await boot();
+    try {
+        assert.equal((await post(t.base, fpay(...batch))).status, 400);
+        assert.equal(t.client.inserted.length, 0);
+    } finally { t.close(); }
 });
 test('funnel: rejects unknown/missing step, wrong puzzleType, and free text', () => {
     const bad = [
