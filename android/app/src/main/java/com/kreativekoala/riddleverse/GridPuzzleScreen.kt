@@ -99,12 +99,14 @@ fun GridPuzzleScreen(
     level: String,
     onGameComplete: (Boolean, Int) -> Unit,
     onBack: () -> Unit,
-    starter: Boolean = false
+    starter: Boolean = false,
+    /** grid_logic_solvable flag: boards that never need a guess. */
+    humanSolvable: Boolean = false
 ) {
-    val spec by produceState<GridSpec?>(null, game, difficulty, seed) {
+    val spec by produceState<GridSpec?>(null, game, difficulty, seed, humanSolvable) {
         value = withContext(Dispatchers.Default) {
             try {
-                if (starter) StarterPuzzle.spec(seed) else GridPuzzleFactory.build(game, difficulty, seed)
+                if (starter) StarterPuzzle.spec(seed) else GridPuzzleFactory.build(game, difficulty, seed, humanSolvable)
             } catch (e: Exception) {
                 PuzzleEvents.error(game.key, difficulty, "grid generation failed: ${e.javaClass.simpleName}")
                 throw e
