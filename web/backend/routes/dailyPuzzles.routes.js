@@ -500,7 +500,9 @@ export async function registerFcmTokenHandler(req, res) {
         // The app language the device registered with (body.language; unsupported -> 'en'), so push text can be localized.
         // Apps that send none leave a stored language untouched.
         const language = req.body?.language ? (matchLanguage(req.body.language) || 'en') : null;
-        const result = await storeFCMToken(userEmail, userId, fcmToken, platform, language);
+        // The anonymous install id (the one puzzle_events carries), so push sends can be joined to opens. Malformed -> ignored.
+        const installId = typeof req.body?.installId === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(req.body.installId) ? req.body.installId : null;
+        const result = await storeFCMToken(userEmail, userId, fcmToken, platform, language, installId);
         
         if (result.success) {
             // The app says the player answered the reminder question itself (on-device reminder, or declined): the

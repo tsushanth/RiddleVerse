@@ -1,0 +1,48 @@
+// POST /api/push-campaign/tick     one idempotent tick of the staged push campaign (body { dryRun: true } = counts only,
+//                                  body { task: 'sweep' } = dead-token sweep, a dry run unless PUSH_TOKEN_SWEEP_ENABLED=true)
+// GET  /api/push-campaign/outcomes per-arm outcome rows (?campaign=<id>)
+// Called by an external scheduler, so no machine has to be awake on a schedule: the request itself wakes one. Closed unless
+// the request carries PUSH_CAMPAIGN_TICK_SECRET (header below); an unset secret closes it for everyone.
+import express from 'express';
+import rateLimit from 'express-rate-limit';
+import { isAdminKey } from '../middleware/adminKey.js';
+import { reportFailure } from '../utils/failureReporter.js';
+import { campaignConfig, runTick, dryRun, sweepStaleTokens } from '../services/pushCampaign.js';
+
+export const TICK_SECRET_HEADER = 'x-push-campaign-secret';
+const flag = (v) => ['true', '1'].includes(String(v || '').trim().toLowerCase());
+
+export function createPushCampaignRouter({
+    db, messaging, env = process.env, now = () => new Date(), report = reportFailure, log = console.log,
+} = {}) {
+    const router = express.Router();
+    const limiter = rateLimit({ windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'rate_limited' } });
+    const allowed = (req) => isAdminKey(req.headers[TICK_SECRET_HEADER], env.PUSH_CAMPAIGN_TICK_SECRET);
+    const guard = (req, res, next) => (allowed(req) ? next() : res.status(401).json({ error: 'Unauthorized' }));
+
+    router.post('/tick', limiter, guard, async (req, res) => {
+        try {
+            const config = campaignConfig(env);
+            const at = now();
+            if (req.body?.task === 'sweep') {
+                const write = req.body.dryRun === false && flag(env.PUSH_TOKEN_SWEEP_ENABLED);
+                return res.json(await sweepStaleTokens({ db, now: at, dryRun: !write }));
+            }
+            if (req.body?.dryRun === true) return res.json(await dryRun({ db, config, now: at }));
+            return res.json(await runTick({ db, messaging, config, now: at, report, log }));
+        } catch (err) {
+            report('push_campaign', err, { code: err?.code || null });
+            return res.status(500).json({ error: 'tick_failed' });
+        }
+    });
+
+    router.get('/outcomes', limiter, guard, async (req, res) => {
+        const campaign = String(req.query.campaign || env.PUSH_CAMPAIGN_ID || '');
+        if (!/^[a-z0-9_]{1,24}$/.test(campaign)) return res.status(400).json({ error: 'bad_campaign' });
+        const { data, error } = await db.from('push_campaign_outcomes').select('*').eq('campaign_id', campaign);
+        if (error) return res.status(500).json({ error: 'read_failed' });
+        return res.json({ campaign, outcomes: data || [] });
+    });
+
+    return router;
+}

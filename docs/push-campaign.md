@@ -1,0 +1,95 @@
+# Staged push campaign
+
+Code: `web/backend/services/pushCampaign.js`, `web/backend/routes/pushCampaign.routes.js`. Supabase and FCM only.
+Everything is off until a person turns it on; merging this changes no behaviour.
+
+## What it does
+
+A campaign is one approved text sent to Android devices in waves, with a fixed share of devices held out (assigned but never
+sent to) so the effect on opens and sessions can be measured.
+
+- Audience: Android, active token, token refreshed within `PUSH_CAMPAIGN_FRESH_DAYS` (default 30; waves 1 and 2) or
+  `PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS` (default 90; wave 3), freshest first, not opted out (`user_notification_preferences`
+  `daily_notifications` or `puzzle_reminders` false), one device per token and per install id, never the same device twice.
+- Hold-out: 10 percent (`PUSH_CAMPAIGN_HOLDOUT_PCT`, never below 10), chosen by a hash of campaign id and token hash, so it is
+  stable and cannot be influenced by the send order.
+- Waves: 1 = `PUSH_CAMPAIGN_WAVE1_SIZE` devices (default and maximum 500), 2 = `PUSH_CAMPAIGN_WAVE2_SIZE` (default and
+  maximum 2000), 3 = everyone left. Sizes count hold-out devices too. A wave starts only `PUSH_CAMPAIGN_SOAK_HOURS` (default
+  24) after the previous wave's last send.
+- Hard daily cap: `PUSH_CAMPAIGN_DAILY_CAP` real sends per UTC day (default 500, absolute maximum 5000). A wave larger than the
+  cap continues on the next tick after midnight UTC.
+- Send: firebase-admin 13 `sendEachForMulticast`, 500 tokens per call, one text per language (a device whose language has no text
+  gets English). `sendMulticast` does not exist in firebase-admin 13.
+- Automatic stop (the campaign row becomes `stopped`, the failure reporter emails, later ticks send nothing). Checked after
+  every 500-device chunk, on the whole campaign and on the latest wave:
+  - send error rate: errors other than a dead token are at least 5 percent of sends (at least 50 sends);
+  - project or credential mismatch: at least 3 such errors and at least 10 percent;
+  - uninstall spike: at least 5 percent of devices whose token was refreshed within 7 days answer "token not registered"
+    (at least 30 such sends);
+  - stale audience: at least 25 percent of sends answer "token not registered" (at least 50 sends).
+- Dead tokens (`registration-token-not-registered`, `invalid-registration-token`) are set inactive right after the send.
+- Logging: one row per device in `push_campaign_sends` with the SHA-256 of the token, wave, arm, status, FCM error code,
+  freshness bucket and language. No token, no address.
+
+## Switches (all default off or closed)
+
+| Variable | Meaning |
+|---|---|
+| `PUSH_CAMPAIGN_ENABLED=true` | allows ticks to send |
+| `PUSH_CAMPAIGN_KILL=true` | stops all sending at once; wins over the line above |
+| `PUSH_CAMPAIGN_ID` | the campaign this deployment may send (`[a-z0-9_]`, at most 24 characters) |
+| `PUSH_CAMPAIGN_TICK_SECRET` | the secret the scheduler sends in `x-push-campaign-secret`; unset = the endpoint is closed |
+| `PUSH_TOKEN_SWEEP_ENABLED=true` | lets the sweep task write (it is a dry run otherwise) |
+
+Even with the switches on, nothing is sent until the `push_campaigns` row has status `approved`, an English text and a deep link.
+The text is never in the code.
+
+## Applying the migrations (by hand, when the campaign is approved)
+
+`web/backend/supabase/migrations/20261129130000_push_campaigns.sql` (three tables and the outcome function) and
+`20261129130100_push_token_install_id.sql` (install id on tokens). Each has a `.rollback.sql`. The backend works without the
+install id column; without it devices cannot be matched to opens, so opens and sessions are not measurable.
+
+## Approving a campaign
+
+```sql
+insert into push_campaigns (id, status, deep_link, texts, approved_at)
+values ('c_<short>', 'approved', 'daily',   -- or 'newest_game'
+        '{"en": {"title": "<approved title>", "body": "<approved body>"}}'::jsonb, now());
+```
+
+Title at most 65 characters, body at most 240. Set `status` back to `draft` to pause without the kill switch.
+
+## Dry run (counts only, writes nothing, sends nothing)
+
+`PUSH_CAMPAIGN_ID=c_<short> node web/backend/scripts/pushCampaignDryRun.js`, or
+`POST /api/push-campaign/tick` with body `{"dryRun": true}` and the secret header. It prints the exact audience for waves 1 and 2,
+the hold-out split, the size of each wave, days to finish at the daily cap, token freshness, and how many tokens registered in the
+last 1, 7 and 30 days (a registration count that drops to zero is the signal that the app can no longer register tokens).
+
+## Running ticks without a machine being awake
+
+The tick is an HTTP call, so the request wakes a stopped Fly machine. Use any external scheduler (nothing is created by this
+change): `POST https://<app host>/api/push-campaign/tick` with header `x-push-campaign-secret: <secret>` and an empty JSON body, every
+15 to 60 minutes. Ticks are idempotent: each device has a unique row per campaign written before the send, so repeated or
+concurrent ticks never send twice, and a crash can only lose a send. A tick answers with a summary (`wave`, `sent`, `failed`,
+`holdout`, `cleaned`, `errorCodes`, `stopped`) or `skipped` and the reason (`disabled`, `killed`, `not_approved`, `wave_soaking`,
+`daily_cap_reached`, `audience_exhausted`, ...). Rate limit: 30 requests a minute.
+
+## Results
+
+`push_campaign_outcomes` (refreshed by every tick; `GET /api/push-campaign/outcomes?campaign=<id>`) has per arm: assigned, sent,
+failed, stale, joinable devices, devices that opened the push (`push_opened` with the campaign id in `channel`) and devices that
+opened the app (`app_open`) within 24 hours of being assigned. Only devices whose app registered an install id are joinable
+(Android builds that include this change); the campaign arm and the hold-out are compared on those devices only.
+
+## Related existing behaviour (unchanged)
+
+The in-process 18:00 UTC new-game digest (`services/remixDigestService.js`) is separate and untouched: it targets the first 1,000
+active tokens in no order, ignores opt-outs, sends English only with no deep link, and runs only if a machine is awake at that
+minute. The sweep (`{"task": "sweep"}`) sets tokens unused for 270 days inactive, which is also the audience the digest draws from.
+
+## Token sweep
+
+`POST /api/push-campaign/tick` with `{"task": "sweep", "dryRun": false}` deactivates up to 5000 active tokens (any platform) whose
+`last_used` is older than 270 days, the point at which FCM treats a token as expired. A dry run (the default) only counts.
