@@ -1,19 +1,25 @@
 // A small in-memory stand-in for the supabase-js query builder (select, insert, update, filters, range), shared by
 // tests that must never touch a database. Primary keys are declared per table; a repeated key answers 23505.
-export function fakeSupabase(tables = {}, { pk = {}, failOn = {} } = {}) {
+// Options: pk (primary key columns per table), failOn ({ 'op table': error | (callNumber) => error|null }), maxRows (the
+// most rows one response may hold, like PostgREST max_rows; a failOn function gets (callNumber, row)), tamper ((table, rows) => rows, applied to select results).
+export function fakeSupabase(tables = {}, { pk = {}, failOn = {}, maxRows = Infinity, tamper = null } = {}) {
     const store = {};
     for (const [name, rows] of Object.entries(tables)) store[name] = rows.map((r) => ({ ...r }));
     const calls = [];
+    const callCount = {};
     const table = (name) => (store[name] ||= []);
     return {
         store,
         calls,
         from(name) {
-            const q = { filters: [], op: 'select', limit: Infinity, from: 0, count: false, order: null };
+            const q = { filters: [], op: 'select', limit: Infinity, from: 0, count: false, head: false, returning: false, order: null };
             const matches = (row) => q.filters.every((f) => f(row));
             const run = () => {
                 calls.push(`${q.op} ${name}`);
-                const fail = failOn[`${q.op} ${name}`];
+                const key = `${q.op} ${name}`;
+                callCount[key] = (callCount[key] || 0) + 1;
+                const failSpec = failOn[key];
+                const fail = typeof failSpec === 'function' ? failSpec(callCount[key], q.row) : failSpec;
                 if (fail) return { data: null, error: fail };
                 const rows = table(name);
                 if (q.op === 'insert') {
@@ -25,8 +31,14 @@ export function fakeSupabase(tables = {}, { pk = {}, failOn = {} } = {}) {
                     return { data: null, error: null };
                 }
                 if (q.op === 'update') {
-                    rows.filter(matches).forEach((r) => Object.assign(r, q.row));
-                    return { data: null, error: null };
+                    const hit = rows.filter(matches);
+                    hit.forEach((r) => Object.assign(r, q.row));
+                    return { data: q.returning ? hit.map((r) => ({ ...r })) : null, error: null };
+                }
+                if (q.op === 'delete') {
+                    const hit = rows.filter(matches);
+                    store[name] = rows.filter((r) => !hit.includes(r));
+                    return { data: q.returning ? hit.map((r) => ({ ...r })) : null, error: null };
                 }
                 let found = rows.filter(matches);
                 const count = found.length;
@@ -34,10 +46,14 @@ export function fakeSupabase(tables = {}, { pk = {}, failOn = {} } = {}) {
                     const { col, ascending } = q.order;
                     found = [...found].sort((a, b) => (String(a[col]) < String(b[col]) ? -1 : String(a[col]) > String(b[col]) ? 1 : 0) * (ascending ? 1 : -1));
                 }
-                return { data: found.slice(q.from, q.from + q.limit).map((r) => ({ ...r })), error: null, count: q.count ? count : null };
+                if (q.head) return { data: null, error: null, count: q.count ? count : null };
+                let page = found.slice(q.from, q.from + Math.min(q.limit, maxRows)).map((r) => ({ ...r }));
+                if (tamper) page = tamper(name, page);
+                return { data: page, error: null, count: q.count ? count : null };
             };
             const api = {
-                select(_cols, opts) { q.count = opts?.count === 'exact'; return api; },
+                select(_cols, opts) { q.count = opts?.count === 'exact'; q.head = opts?.head === true; if (q.op !== 'select') q.returning = true; return api; },
+                delete() { q.op = 'delete'; return api; },
                 insert(row) { q.op = 'insert'; q.row = row; return api; },
                 update(row) { q.op = 'update'; q.row = row; return api; },
                 eq(col, v) { q.filters.push((r) => r[col] === v); return api; },

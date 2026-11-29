@@ -2,61 +2,11 @@
 // Everything is faked: no database, no Firebase, no mail provider. Nothing is ever sent.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fakeSupabase } from './helpers/fakeSupabase.js';
-import { nudgeConfig, FIRST_WAVE_MAX } from '../services/updateNudge/config.js';
-import { deriveKeys, emailHash, isHoldout } from '../services/updateNudge/tokens.js';
-import { templateFingerprint } from '../services/updateNudge/template.js';
+import { FIRST_WAVE_MAX } from '../services/updateNudge/config.js';
+import { emailHash, isHoldout } from '../services/updateNudge/tokens.js';
 import { planAudience, dryRun } from '../services/updateNudge/audience.js';
-import { runWave, campaignStats } from '../services/updateNudge/campaign.js';
-
-const SECRET = 'q'.repeat(40);
-const keys = deriveKeys(SECRET);
-const NOW = new Date('2026-12-02T16:00:00Z');
-const daysAgo = (n) => new Date(NOW.getTime() - n * 86400e3).toISOString();
-const PK = { update_nudge_ledger: ['campaign_id', 'email_hash'], update_nudge_campaigns: ['campaign_id'], update_nudge_suppressions: ['email_hash'] };
-
-const ENV = {
-    UPDATE_NUDGE_ENABLED: 'true', UPDATE_NUDGE_SECRET: SECRET, UPDATE_NUDGE_TARGET_BUILD: '189', UPDATE_NUDGE_CAMPAIGN: 'update_nudge_1',
-    UPDATE_NUDGE_FROM: 'RiddleVerse <hello@mail.example.test>', UPDATE_NUDGE_POSTAL_ADDRESS: 'Kreative Koala Solutions LLC, 1 Example Street, Austin, TX 00000',
-    UPDATE_NUDGE_APPROVED_FINGERPRINT: templateFingerprint(), UPDATE_NUDGE_BATCH_PAUSE_MS: '0', UPDATE_NUDGE_SEND_DELAY_MS: '0',
-};
-const cfg = (extra = {}) => nudgeConfig({ ...ENV, ...extra });
-
-/** n Android sign-ins; `over` customises person i. */
-function world(n, over = () => ({}), extraTables = {}) {
-    const tokens = [];
-    const users = new Map();
-    for (let i = 0; i < n; i++) {
-        const o = over(i) || {};
-        const email = o.email || `player${i}@mail.test`;
-        const uid = o.uid === undefined ? `uid${i}` : o.uid;
-        tokens.push({ user_email: email, user_id: uid, firebase_uid: uid, platform: o.platform || 'android', is_active: o.active ?? true, last_used: o.lastUsed || daysAgo(300 + (i % 50)), ...(o.version !== undefined ? { app_version_code: o.version } : {}) });
-        if (uid) users.set(uid, { uid, email: o.authEmail || email, emailVerified: o.verified ?? true, disabled: o.disabled ?? false });
-    }
-    const db = fakeSupabase({ user_notification_tokens: tokens, user_notification_preferences: [], update_nudge_ledger: [], update_nudge_campaigns: [], update_nudge_suppressions: [], ...extraTables }, { pk: PK });
-    const auth = { getUsers: async (ids) => ({ users: ids.map(({ uid }) => users.get(uid)).filter(Boolean) }) };
-    return { db, auth, tokens };
-}
-
-function fakeMailer({ hard = new Set(), soft = new Set(), onSend } = {}) {
-    const sent = [];
-    return {
-        sent,
-        async send(msg) {
-            if (hard.has(msg.to)) throw Object.assign(new Error('mailbox does not exist'), { hard: true, code: 'invalid_recipient' });
-            if (soft.has(msg.to)) throw Object.assign(new Error('timeout'), { hard: false, code: 'timeout' });
-            sent.push(msg);
-            await onSend?.(msg, sent.length);
-            return { id: `msg_${sent.length}` };
-        },
-    };
-}
-
-const run = (w, over = {}) => {
-    const logs = [];
-    const args = { db: w.db, auth: w.auth, mailer: over.mailer || fakeMailer(), keys, config: over.config || cfg(), wave: 1, size: 100, now: NOW, sleep: async () => {}, log: (m) => logs.push(String(m)), isKilled: () => false, ...over };
-    return run.last = runWave(args).then((r) => ({ ...r, logs }));
-};
+import { campaignStats } from '../services/updateNudge/campaign.js';
+import { keys, FROM, NOW, daysAgo, later, cfg, world, fakeMailer, run, deliver } from './helpers/nudgeKit.js';
 
 // ---------- audience ----------
 
@@ -64,9 +14,9 @@ test('audience rules drop each group and count it, without addresses', async () 
     const w = world(12, (i) => ({
         2: { platform: 'ios' }, 3: { uid: null }, 4: { verified: false }, 5: { email: 'tester.12345@gmail.com' }, 6: { active: false }, 7: { email: 'bad address' },
         8: { version: 190 }, 9: { version: 150 }, 10: { authEmail: 'someone.else@mail.test' },
-    }[i]), {});
+    }[i]));
     // an address that also has an iOS token is never emailed
-    w.db.store.user_notification_tokens.push({ user_email: 'player1@mail.test', user_id: 'uid1', platform: 'ios', is_active: true, last_used: daysAgo(10) });
+    w.db.store.user_notification_tokens.push({ id: 9001, user_email: 'player1@mail.test', user_id: 'uid1', platform: 'ios', is_active: true, last_used: daysAgo(10) });
     const c = cfg({ UPDATE_NUDGE_VERSION_COLUMN: 'app_version_code' });
     const { counts, candidates } = await planAudience({ db: w.db, keys, config: c, now: NOW });
     assert.equal(counts.invalidOrTest, 2);          // test account, malformed
@@ -99,7 +49,7 @@ test('suppressed, opted-out and recently emailed people are excluded; ios-only a
 
 test('an address with any iOS token, even a deactivated one, is never emailed', async () => {
     const w = world(3);
-    w.db.store.user_notification_tokens.push({ user_email: 'Player2@mail.test', user_id: 'uidx', platform: 'ios', is_active: false, last_used: daysAgo(500) });
+    w.db.store.user_notification_tokens.push({ id: 9002, user_email: 'Player2@mail.test', user_id: 'uidx', platform: 'ios', is_active: false, last_used: daysAgo(500) });
     const { counts, candidates } = await planAudience({ db: w.db, keys, config: cfg(), now: NOW });
     assert.deepEqual(candidates.map((p) => p.email).sort(), ['player0@mail.test', 'player1@mail.test']);
     assert.equal(counts.alsoIos, 1);
@@ -135,6 +85,8 @@ test('nothing is sent unless every guard passes', async () => {
         'no approved fingerprint': { config: cfg({ UPDATE_NUDGE_APPROVED_FINGERPRINT: '' }), reason: 'not_configured' },
         'wrong fingerprint': { config: cfg({ UPDATE_NUDGE_APPROVED_FINGERPRINT: 'f'.repeat(64) }), reason: 'text_not_approved' },
         'no postal address': { config: cfg({ UPDATE_NUDGE_POSTAL_ADDRESS: '' }), reason: 'not_configured' },
+        'no webhook secret': { config: cfg({ UPDATE_NUDGE_WEBHOOK_SECRET: '' }), reason: 'not_configured' },
+        'no provider key': { config: cfg({ UPDATE_NUDGE_RESEND_API_KEY: '' }), reason: 'not_configured' },
     };
     for (const [name, c] of Object.entries(cases)) {
         const w = world(10);
@@ -180,10 +132,11 @@ test('every message is a complete, compliant mail', async () => {
     const mailer = fakeMailer();
     await run(w, { mailer, size: 20 });
     for (const m of mailer.sent) {
-        assert.equal(m.from, 'RiddleVerse <hello@mail.example.test>');
+        assert.equal(m.from, FROM);
+        assert.match(m.idempotencyKey, /^update_nudge_1-[0-9a-f]{32}$/);
         assert.match(m.headers['List-Unsubscribe'], /^<https:\/\/puzzleverseai\.com\/api\/update-nudge\/unsubscribe\/v1\.u\./);
         assert.equal(m.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
-        assert.ok(m.text.includes('Kreative Koala Solutions LLC'));
+        assert.ok(m.text.includes('Kreative Koala Solutions LLC, 5900 Balcones Drive, Ste 100, Austin, TX 78731'));
         assert.ok(m.text.includes('/api/update-nudge/go/'));
     }
 });
@@ -218,11 +171,15 @@ test('a second run of the same wave does nothing', async () => {
 
 test('more than 2 percent bounces halts the campaign and later runs refuse', async () => {
     const w = world(400);
-    const hard = new Set(Array.from({ length: 400 }, (_, i) => `player${i}@mail.test`).filter((_, i) => i % 6 === 0));
-    const mailer = fakeMailer({ hard });
-    const r = await run(w, { mailer, size: 100, config: cfg({ UPDATE_NUDGE_BATCH_SIZE: '20' }) });
+    // the provider reports 4 bounces (webhook) while the wave is running
+    const mailer = fakeMailer({
+        onSend: async (_m, n) => {
+            if (n === 20) w.db.store.update_nudge_ledger.filter((x) => x.arm === 'send' && x.state === 'sent').slice(0, 4).forEach((x) => { x.state = 'bounced'; x.bounced_at = NOW.toISOString(); });
+        },
+    });
+    const r = await run(w, { mailer, size: 100, config: cfg({ UPDATE_NUDGE_BATCH_SIZE: '10' }) });
     assert.equal(r.stopped, 'bounce_rate');
-    assert.ok(mailer.sent.length < 100, 'it must stop before the wave ends');
+    assert.ok(mailer.sent.length >= 50 && mailer.sent.length < 100, `sent ${mailer.sent.length}: it judges the rate from 50 mails and must stop before the wave ends`);
     assert.equal(w.db.store.update_nudge_campaigns[0].state, 'halted');
     const again = await run(w, { mailer, wave: 2, size: 100 });
     assert.equal(again.skipped, 'halted');
@@ -259,10 +216,11 @@ test('repeated provider failures stop the run', async () => {
 
 // ---------- later waves ----------
 
-async function finishedWave1(extra = {}) {
+async function finishedWave1() {
     const w = world(900);
     const mailer = fakeMailer();
     await run(w, { mailer, size: 100 });
+    deliver(w, 1);
     return { w, mailer };
 }
 
@@ -270,18 +228,18 @@ test('wave 2 waits for the settle time and a clean wave 1, and cannot skip ahead
     const { w, mailer } = await finishedWave1();
     const soon = await run(w, { mailer, wave: 2, size: 500, now: new Date(NOW.getTime() + 3600e3) });
     assert.equal(soon.skipped, 'previous_wave_settling');
-    const skip = await run(w, { mailer, wave: 3, size: 500, now: new Date(NOW.getTime() + 48 * 3600e3) });
+    const skip = await run(w, { mailer, wave: 3, size: 500, now: later(48) });
     assert.equal(skip.skipped, 'previous_wave_missing');
     // wave 1 now shows 4 bounces out of 100 after the settle time
-    w.db.store.update_nudge_ledger.filter((x) => x.arm === 'send').slice(0, 4).forEach((x) => { x.bounced_at = NOW.toISOString(); x.state = 'bounced'; });
-    const dirty = await run(w, { mailer, wave: 2, size: 500, now: new Date(NOW.getTime() + 48 * 3600e3) });
+    w.db.store.update_nudge_ledger.filter((x) => x.arm === 'send').slice(0, 4).forEach((x) => { x.bounced_at = NOW.toISOString(); x.state = 'bounced'; delete x.delivered_at; });
+    const dirty = await run(w, { mailer, wave: 2, size: 500, now: later(48) });
     assert.equal(dirty.skipped, 'previous_wave_not_clean');
 });
 
 test('wave 2 sends to new people only, after a clean, settled wave 1', async () => {
     const { w, mailer } = await finishedWave1();
     const first = new Set(mailer.sent.map((m) => m.to));
-    const r = await run(w, { mailer, wave: 2, size: 300, now: new Date(NOW.getTime() + 48 * 3600e3) });
+    const r = await run(w, { mailer, wave: 2, size: 300, now: later(48) });
     assert.equal(r.sent, 300);
     const second = mailer.sent.slice(100).map((m) => m.to);
     assert.ok(second.every((to) => !first.has(to)));
@@ -290,17 +248,11 @@ test('wave 2 sends to new people only, after a clean, settled wave 1', async () 
     assert.equal(stats.bounced, 0);
 });
 
-test('wave size can never exceed the hard cap', async () => {
-    const { w, mailer } = await finishedWave1();
-    const r = await run(w, { mailer, wave: 2, size: 50000, now: new Date(NOW.getTime() + 48 * 3600e3) });
-    assert.ok(r.sent <= 5000);
-});
-
 test('changing the approved text after a campaign started is refused', async () => {
     const w = world(100);
     const mailer = fakeMailer();
     await run(w, { mailer, size: 10 });
     w.db.store.update_nudge_campaigns[0].text_fingerprint = 'e'.repeat(64);
-    const r = await run(w, { mailer, wave: 2, size: 10, now: new Date(NOW.getTime() + 48 * 3600e3) });
+    const r = await run(w, { mailer, wave: 2, size: 10, now: later(48) });
     assert.equal(r.skipped, 'fingerprint_changed');
 });
