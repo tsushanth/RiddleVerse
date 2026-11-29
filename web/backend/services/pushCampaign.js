@@ -106,16 +106,17 @@ async function loadSendRows(db, campaignId) {
 }
 
 async function readTokenRows(db, cutoffIso) {
-    const base = (cols) => (from) => db.from('user_notification_tokens').select(cols)
+    // install_id and notifications_enabled come from 20261129130100_push_token_device_fields.sql. A database without them
+    // still works: devices then dedupe per token only and are assumed reachable.
+    let optional = ['install_id', 'notifications_enabled'];
+    const page = (from) => db.from('user_notification_tokens').select(['user_email', 'fcm_token', 'language', 'last_used', ...optional].join(','))
         .eq('platform', 'android').eq('is_active', true).gte('last_used', cutoffIso)
         .order('last_used', { ascending: false }).range(from, from + PAGE - 1);
-    let page = base('user_email,fcm_token,language,install_id,last_used');
     const out = [];
     for (let from = 0; out.length < MAX_TOKEN_ROWS; from += PAGE) {
         let res = await page(from);
-        if (res.error && /install_id/i.test(res.error.message || '')) {
-            // 20261129130000_push_token_install_id.sql not applied yet: fall back, devices then dedupe per token only.
-            page = base('user_email,fcm_token,language,last_used');
+        while (res.error && optional.some((c) => new RegExp(c, 'i').test(res.error.message || ''))) {
+            optional = optional.filter((c) => !new RegExp(c, 'i').test(res.error.message || ''));
             res = await page(from);
         }
         const { data } = must(res, 'token');
@@ -143,7 +144,7 @@ async function optedOutEmails(db, emails) {
 export async function selectAudience({ db, config, wave, now = new Date(), assigned = null }) {
     const days = wave >= 3 ? config.wave3MaxAgeDays : config.freshDays;
     const rows = await readTokenRows(db, new Date(now.getTime() - days * DAY_MS).toISOString());
-    const counts = { rows: rows.length, testAccounts: 0, optedOut: 0, duplicates: 0, alreadyAssigned: 0, eligible: 0 };
+    const counts = { rows: rows.length, testAccounts: 0, optedOut: 0, notificationsOff: 0, duplicates: 0, alreadyAssigned: 0, eligible: 0 };
 
     // Tokens keep the address as typed, opt-outs are stored lower-case: ask for both spellings.
     const optedOut = await optedOutEmails(db, new Set(rows.flatMap((r) => (r.user_email ? [r.user_email, lower(r.user_email)] : []))));
@@ -157,6 +158,8 @@ export async function selectAudience({ db, config, wave, now = new Date(), assig
         if (!r.fcm_token || !email) continue;
         if (TEST_ACCOUNT_RE.test(email)) { counts.testAccounts++; continue; }
         if (optedOut.has(email)) { counts.optedOut++; continue; }
+        // The app says the system will not show our notifications (null = an older app that did not say: assumed on).
+        if (r.notifications_enabled === false) { counts.notificationsOff++; continue; }
         const hash = tokenHash(r.fcm_token);
         if (seenTokens.has(hash) || (r.install_id && seenInstalls.has(r.install_id))) { counts.duplicates++; continue; }
         seenTokens.add(hash);

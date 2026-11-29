@@ -97,3 +97,32 @@ test('a malformed installId is ignored, registration still succeeds', async () =
         assert.ok(!('install_id' in row()), JSON.stringify(installId));
     }
 });
+
+test('storeFCMToken writes notifications_enabled only when the app said true or false', async () => {
+    missingColumns = new Set();
+    calls.length = 0;
+    await storeFCMToken('u@example.test', 'uid', 'tok', 'android', null, null, false);
+    assert.equal(row().notifications_enabled, false);
+    await storeFCMToken('u@example.test', 'uid', 'tok', 'android', null, null, true);
+    assert.equal(row().notifications_enabled, true);
+    await storeFCMToken('u@example.test', 'uid', 'tok', 'android', null, null, null);
+    assert.ok(!('notifications_enabled' in row()), 'an older app leaves the stored value untouched');
+});
+
+test('a database without the notifications_enabled column still registers the token and keeps the install id', async () => {
+    missingColumns = new Set(['notifications_enabled']);
+    const r = await storeFCMToken('u@example.test', 'uid', 'tok', 'android', 'fr', 'inst-abc12345', false);
+    assert.equal(r.success, true);
+    assert.ok(!('notifications_enabled' in row()));
+    assert.equal(row().install_id, 'inst-abc12345');
+});
+
+test('POST /register-fcm-token stores notificationsEnabled only when it is a boolean', async () => {
+    missingColumns = new Set();
+    assert.equal(await post({ notificationsEnabled: false }), 200);
+    assert.equal(row().notifications_enabled, false);
+    for (const v of ['false', 0, 1, null, 'yes', {}]) {
+        assert.equal(await post({ notificationsEnabled: v }), 200);
+        assert.ok(!('notifications_enabled' in row()), JSON.stringify(v));
+    }
+});

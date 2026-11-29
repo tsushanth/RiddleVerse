@@ -117,6 +117,30 @@ test('audience: Android only, active only, fresh only, freshest first, opt-outs 
     assert.ok(!JSON.stringify(counts).includes('mail.test'));
 });
 
+test('audience: devices that said their notifications are off are left out; unknown (older apps) stay in', async () => {
+    const rows = tokens(6, (i) => ({ notifications_enabled: i === 1 ? false : i === 2 ? true : null }));
+    const db = world({ tokenRows: rows });
+    const { candidates, counts } = await selectAudience({ db, config: on(), wave: 1, now: NOW });
+    assert.equal(candidates.length, 5);
+    assert.equal(counts.notificationsOff, 1);
+    assert.ok(!candidates.some((c) => c.hash === tokenHash(rows[1].fcm_token)));
+});
+
+test('audience: a database without the install_id or notifications_enabled column still gives an audience', async () => {
+    const rows = tokens(4);
+    for (const missing of [['install_id'], ['notifications_enabled'], ['install_id', 'notifications_enabled']]) {
+        const db = world({ tokenRows: rows });
+        const real = db.from.bind(db);
+        db.from = (t) => {
+            const q = real(t);
+            if (t !== 'user_notification_tokens') return q;
+            return { ...q, select(cols, o) { const bad = missing.find((m) => String(cols).includes(m)); if (bad) { const err = { message: `column user_notification_tokens.${bad} does not exist` }; const dead = { eq() { return dead; }, gte() { return dead; }, order() { return dead; }, range() { return dead; }, then(r) { return Promise.resolve({ data: null, error: err }).then(r); } }; return dead; } return q.select(cols, o); }, __proto__: q };
+        };
+        const { candidates } = await selectAudience({ db, config: on(), wave: 1, now: NOW });
+        assert.equal(candidates.length, 4, missing.join());
+    }
+});
+
 test('audience: tokens already assigned in this campaign are not selected again', async () => {
     const rows = tokens(4);
     const db = world({ tokenRows: rows, sends: [{ campaign_id: 'c_test', token_hash: tokenHash(rows[0].fcm_token), arm: 'campaign', status: 'sent', wave: 1, created_at: daysAgo(1) }] });

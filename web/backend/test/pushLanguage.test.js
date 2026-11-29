@@ -131,10 +131,10 @@ test('streak push still works before the language column exists (all English)', 
 test('storeFCMToken stores the language, and retries without it when the column is missing', async () => {
     const dailyPath = new URL('../services/dailyPuzzleService.js', import.meta.url);
     const src = fs.readFileSync(dailyPath, 'utf8');
-    assert.match(src, /storeFCMToken\(userEmail, userId, fcmToken, platform, language = null, installId = null\)/);
+    assert.match(src, /storeFCMToken\(userEmail, userId, fcmToken, platform, language = null, installId = null, notificationsEnabled = null\)/);
     assert.match(src, /language \? \{ language \} : \{\}/);
     const routes = fs.readFileSync(new URL('../routes/dailyPuzzles.routes.js', import.meta.url), 'utf8');
-    assert.match(routes, /storeFCMToken\(userEmail, userId, fcmToken, platform, language, installId\)/);
+    assert.match(routes, /storeFCMToken\(userEmail, userId, fcmToken, platform, language, installId, notificationsEnabled\)/);
     try {
         const r1 = await quiet(() => storeFCMToken('a@b.c', 'u', 'tok', 'android', 'de'));
         assert.equal(r1.success, true);

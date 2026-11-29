@@ -10,7 +10,8 @@ sent to) so the effect on opens and sessions can be measured.
 
 - Audience: Android, active token, token refreshed within `PUSH_CAMPAIGN_FRESH_DAYS` (default 30; waves 1 and 2) or
   `PUSH_CAMPAIGN_WAVE3_MAX_AGE_DAYS` (default 90; wave 3), freshest first, not opted out (`user_notification_preferences`
-  `daily_notifications` or `puzzle_reminders` false), one device per token and per install id, never the same device twice.
+  `daily_notifications` or `puzzle_reminders` false; devices whose app reported that the system will not show its
+  notifications are left out too), one device per token and per install id, never the same device twice.
 - Hold-out: 10 percent (`PUSH_CAMPAIGN_HOLDOUT_PCT`, never below 10), chosen by a hash of campaign id and token hash, so it is
   stable and cannot be influenced by the send order.
 - Waves: 1 = `PUSH_CAMPAIGN_WAVE1_SIZE` devices (default and maximum 500), 2 = `PUSH_CAMPAIGN_WAVE2_SIZE` (default and
@@ -47,8 +48,8 @@ The text is never in the code.
 ## Applying the migrations (by hand, when the campaign is approved)
 
 `web/backend/supabase/migrations/20261129130000_push_campaigns.sql` (three tables and the outcome function) and
-`20261129130100_push_token_install_id.sql` (install id on tokens). Each has a `.rollback.sql`. The backend works without the
-install id column; without it devices cannot be matched to opens, so opens and sessions are not measurable.
+`20261129130100_push_token_device_fields.sql` (install id and notification state on tokens). Each has a `.rollback.sql`. The backend works without the
+new token columns; without the install id devices cannot be matched to opens, so opens and sessions are not measurable.
 
 ## Approving a campaign
 
