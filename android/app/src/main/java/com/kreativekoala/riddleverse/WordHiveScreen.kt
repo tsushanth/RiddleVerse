@@ -60,7 +60,9 @@ fun WordHiveScreen(
     val puzzle = remember(data) { WordHivePuzzle.fromJson(data) }
     val difficulty = remember(data) { data.optString("difficulty", "Medium") }
     val solutions = remember(puzzle) { puzzle.words.toHashSet() }
-    val targetIdx = WordHiveRules.targetRankIndex(difficulty)
+    // word_hive_gentle_goal flag (off): a lower goal rank for Medium and Hard.
+    val gentle = remember { PrefsFlagStore.isOn(context, GameFixFlags.Flag.WORD_HIVE_GENTLE_GOAL) }
+    val targetIdx = WordHiveRules.targetRankIndex(difficulty, gentle)
 
     var foundEnc by rememberSaveable(puzzleJson) { mutableStateOf("") }
     var entry by rememberSaveable(puzzleJson) { mutableStateOf("") }

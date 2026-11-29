@@ -204,6 +204,19 @@ object LinkupRules {
         else s.copy(selected = s.selected + word)
     }
 
+    /**
+     * The board a game opens with. With [gentle], the easiest group is already found, so a first-time player sees what a
+     * solved group looks like and starts with twelve tiles instead of sixteen. Everything else is as normal.
+     */
+    fun openingState(p: LinkupPuzzle, gentle: Boolean): LinkupState {
+        if (!gentle) return LinkupState()
+        val easiest = p.groups.indices.minByOrNull { p.groups[it].tier } ?: return LinkupState()
+        return LinkupState(solved = listOf(easiest))
+    }
+
+    /** The gentle opening is for players who have not won a Linkup game yet. */
+    fun useGentleOpening(flagOn: Boolean, gamesWon: Int): Boolean = flagOn && gamesWon == 0
+
     fun deselectAll(s: LinkupState) = s.copy(selected = emptyList())
 
     fun shuffle(s: LinkupState) = s.copy(shuffle = s.shuffle + 1)
