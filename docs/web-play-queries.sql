@@ -58,3 +58,31 @@ with s as (
 select played, count(*) as page_loads, count(*) filter (where clicked) as clicked_play,
        round(100.0 * count(*) filter (where clicked) / count(*), 1) as cta_pct
 from s group by played order by played;
+
+-- ===== PLAY_SEO_V2 (index and daily pages measured; Play link carries the referrer parameter) =====
+-- With the backend flag PLAY_SEO_V2=1 the /play and /play/daily pages also send web_play_view and web_play_cta (puzzle_type 'index'
+-- and 'daily'). The server-side hit recorder (event_type 'web_play_hit', one row per non-bot page open, no cookies, honours GPC/DNT)
+-- counts arrivals even when the page script never runs. Rows from before the flag was switched on have no index/daily views.
+
+-- 5) Weekly funnel over every page: server-side arrivals, in-page views, played, solved, Play clicks. Run weekly for four weeks.
+select date_trunc('week', ts)::date                                      as week,
+       count(*) filter (where event_type = 'web_play_hit')               as arrivals_server_side,
+       count(*) filter (where event_type = 'share_open')                 as arrivals_from_shared_links,
+       count(*) filter (where event_type = 'web_play_view')              as page_views,
+       count(*) filter (where event_type = 'web_play_start')             as starts,
+       count(*) filter (where event_type = 'web_play_complete')          as completes,
+       count(*) filter (where event_type = 'web_play_cta')               as play_clicks
+from public.puzzle_events
+where event_type in ('web_play_hit', 'share_open', 'web_play_view', 'web_play_start', 'web_play_complete', 'web_play_cta')
+  and platform = 'web' and ts >= now() - interval '90 days'
+group by 1 order by 1 desc;
+
+-- 6) Which entry pages get arrivals and Play clicks (slug 'index' = /play, 'daily' = /play/daily). Search arrivals show up as
+--    web_play_hit rows on game pages that were never linked from the app or a share (channel is null).
+select puzzle_type as page,
+       count(*) filter (where event_type = 'web_play_hit' and channel is null)  as arrivals_unlabelled,
+       count(*) filter (where event_type = 'web_play_hit' and channel is not null) as arrivals_labelled_channel,
+       count(*) filter (where event_type = 'web_play_cta')                       as play_clicks
+from public.puzzle_events
+where event_type in ('web_play_hit', 'web_play_cta') and platform = 'web' and ts >= now() - interval '28 days'
+group by 1 order by arrivals_unlabelled desc, play_clicks desc;

@@ -9,6 +9,8 @@ import PuzzleRenderer from '../components/puzzles/PuzzleRenderer'
 import { getPlayGame } from '../utils/playCatalog'
 import { applyPageMeta } from '../utils/pageMeta'
 import { trackEvent } from '../services/firebase'
+import { webPlay } from '../utils/webPlayAnalytics'
+import { playSeoV2Enabled } from '../utils/playSeoFlag'
 import { dayOf, specFor, numberOf, millisUntilNext, webSeedFor } from '../daily/dailySchedule.js'
 import { applySolve, display, solvedOn, loadDailyState, saveDailyState } from '../daily/dailyStreak.js'
 import { PLAY_URL, formatTime, attemptGrid, buildShareText } from '../daily/dailyShare.js'
@@ -231,6 +233,7 @@ export default function DailyPage() {
 
   useEffect(() => {
     applyPageMeta({ title: TITLE, description: DESCRIPTION, path: '/play/daily' })
+    if (playSeoV2Enabled()) webPlay.view('daily') // anonymous page view (once per browser session; silent under GPC/DNT)
   }, [])
 
   const solved = solvedOn(state.streak, day)

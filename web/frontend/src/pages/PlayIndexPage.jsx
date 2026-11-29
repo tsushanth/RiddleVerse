@@ -6,12 +6,15 @@ import { isNewVisitor } from '../utils/starterPuzzle'
 import usePlayLang from '../hooks/usePlayLang'
 import { PLAY_CATEGORIES, PLAY_GAMES, PLAY_INDEX_TITLE, playIndexDescription } from '../utils/playCatalog'
 import { applyPageMeta } from '../utils/pageMeta'
+import { webPlay } from '../utils/webPlayAnalytics'
+import { playSeoV2Enabled } from '../utils/playSeoFlag'
 
 export default function PlayIndexPage() {
   const { t } = usePlayLang()
   const [starter] = useState(() => isNewVisitor(() => window.localStorage))
   useEffect(() => {
     applyPageMeta({ title: PLAY_INDEX_TITLE, description: playIndexDescription(), path: '/play' })
+    if (playSeoV2Enabled()) webPlay.view('index') // anonymous page view (once per browser session; silent under GPC/DNT)
   }, [])
 
   return (

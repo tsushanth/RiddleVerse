@@ -7,12 +7,24 @@
     "4. Run: cd web/backend && npm test; cd web/frontend && npm test. Tests derive every expectation from this file, so no test needs a new count.",
     "Copy rules: written from the game rules in code, no invented numbers or claims, ASCII only."
   ],
-  "_note": "Single source of truth for the public /play pages. Read by the backend (meta injection, sitemap) and bundled into the frontend. Copy is written from the game rules in web/frontend/src/components/puzzles; do not add numbers or claims the code does not back up. Keep ASCII only. summary must stay under 120 characters.",
+  "_note": "Single source of truth for the public /play pages. Read by the backend (meta injection, sitemap) and bundled into the frontend. Copy is written from the game rules in web/frontend/src/components/puzzles; do not add numbers or claims the code does not back up. Keep ASCII only. summary must stay under 120 characters. Optional per-game fields used when the PLAY_SEO_V2 flag is on: example (one or two ASCII sentences, a worked example from the rules), and exampleQuestion + exampleAnswer for a game whose example is a single question (they become schema.org Question markup, so both must also appear in the example text).",
   "categories": [
-    { "id": "grid", "name": "Grid logic" },
-    { "id": "classic", "name": "Classic casual" },
-    { "id": "spatial", "name": "Spatial" },
-    { "id": "word", "name": "Word games" }
+    {
+      "id": "grid",
+      "name": "Grid logic"
+    },
+    {
+      "id": "classic",
+      "name": "Classic casual"
+    },
+    {
+      "id": "spatial",
+      "name": "Spatial"
+    },
+    {
+      "id": "word",
+      "name": "Word games"
+    }
   ],
   "games": [
     {
@@ -27,7 +39,8 @@
         "Switch on the pencil tool to note candidate digits before you commit.",
         "Every puzzle has exactly one solution, so you can always reason your way to it."
       ],
-      "tip": "Scan for a row, column or box that is missing only one or two digits and start there."
+      "tip": "Scan for a row, column or box that is missing only one or two digits and start there.",
+      "example": "Example on a 4x4 grid: if a row already holds 1, 2 and 4, the empty cell in that row must be 3."
     },
     {
       "slug": "binarygrid",
@@ -41,7 +54,8 @@
         "Each row and each column must contain as many 0s as 1s.",
         "No two rows may be identical, and no two columns may be identical."
       ],
-      "tip": "Two equal digits side by side force the cells on both ends to be the opposite digit."
+      "tip": "Two equal digits side by side force the cells on both ends to be the opposite digit.",
+      "example": "Example: if a row or column starts with 1 1, the next cell must be 0, because no more than two equal digits may touch."
     },
     {
       "slug": "cagemath",
@@ -55,7 +69,8 @@
         "The digits in a cage must add, subtract, multiply or divide to reach the target.",
         "A cage showing only a number is a single cell. Digits may repeat inside a cage if they sit in different rows and columns."
       ],
-      "tip": "Start with single-cell cages and cages that have very few possible digit combinations."
+      "tip": "Start with single-cell cages and cages that have very few possible digit combinations.",
+      "example": "Example: a two-cell cage marked 3+ in a grid that uses the digits 1 to 4 must hold 1 and 2, in either order."
     },
     {
       "slug": "signgrid",
@@ -69,7 +84,8 @@
         "The cell at the narrow end of the sign holds the smaller digit.",
         "Use the signs together with the no-repeat rule to narrow down each cell."
       ],
-      "tip": "A cell that is smaller than all of its neighbours in a line is a strong candidate for the lowest digit."
+      "tip": "A cell that is smaller than all of its neighbours in a line is a strong candidate for the lowest digit.",
+      "example": "Example: if a sign between two cells points to the left cell, the left cell is the smaller one, so it can never hold the largest digit of the grid."
     },
     {
       "slug": "tilemerge",
@@ -83,7 +99,8 @@
         "Reach the goal tile before you run out of moves or space.",
         "You get 3 undos if a move goes wrong."
       ],
-      "tip": "Keep your biggest tile in a corner and build next to it."
+      "tip": "Keep your biggest tile in a corner and build next to it.",
+      "example": "Example: when two 4 tiles touch as you slide, they merge into a single 8 tile."
     },
     {
       "slug": "slidetiles",
@@ -97,7 +114,8 @@
         "Put the numbers in order.",
         "Finish with the empty space in the bottom right corner."
       ],
-      "tip": "Solve the top row first, then the next one, and leave the last two rows for the end."
+      "tip": "Solve the top row first, then the next one, and leave the last two rows for the end.",
+      "example": "Example: if the empty space is in the middle of the bottom row, the tile above it, the tile to its left and the tile to its right can each slide into it."
     },
     {
       "slug": "lightflip",
@@ -111,7 +129,8 @@
         "Fewer taps give a better score.",
         "Hint is available if you get stuck, and each hint costs score."
       ],
-      "tip": "Tapping the same cell twice does nothing, so look for a cell that has not been tapped yet."
+      "tip": "Tapping the same cell twice does nothing, so look for a cell that has not been tapped yet.",
+      "example": "Example: tapping a light in the middle of the board flips five lights, that one and the four around it, while tapping a corner flips only three."
     },
     {
       "slug": "safesweep",
@@ -125,7 +144,8 @@
         "Flag the mines you are sure about, then open every safe square.",
         "Long press, right click or use Flag mode to place a flag."
       ],
-      "tip": "Tap a number whose flags are all placed to open its other neighbours in one go."
+      "tip": "Tap a number whose flags are all placed to open its other neighbours in one go.",
+      "example": "Example: if a square shows 1 and only one of its neighbours is still unopened, that neighbour is the mine, so you can flag it."
     },
     {
       "slug": "disctower",
@@ -139,7 +159,8 @@
         "Never put a bigger disc on a smaller one.",
         "Tap a peg to pick up its top disc, then tap where to drop it."
       ],
-      "tip": "The fewest possible moves is 2 to the power of the number of discs, minus 1. Hint shows the next best move."
+      "tip": "The fewest possible moves is 2 to the power of the number of discs, minus 1. Hint shows the next best move.",
+      "example": "Example: with 3 discs the fewest possible moves is 7, which is 2 to the power of 3, minus 1."
     },
     {
       "slug": "pixellogic",
@@ -153,7 +174,8 @@
         "Drag to paint a line of squares.",
         "Use the magnifier on big grids."
       ],
-      "tip": "A clue that nearly fills its line tells you exactly where the squares go. Finished lines turn grey."
+      "tip": "A clue that nearly fills its line tells you exactly where the squares go. Finished lines turn grey.",
+      "example": "Example: in a row of 5 squares, a clue of 1 3 can only mean one filled square, one empty square, then three filled squares."
     },
     {
       "slug": "tubetint",
@@ -167,7 +189,8 @@
         "There must be room in the tube you pour into.",
         "Sort until every tube is a single colour."
       ],
-      "tip": "Free up an empty tube early. If you get stuck, undo, or add one extra tube."
+      "tip": "Free up an empty tube early. If you get stuck, undo, or add one extra tube.",
+      "example": "Example: a tube whose top colour is red can pour onto another tube whose top colour is red, or into an empty tube, but not onto a blue top."
     },
     {
       "slug": "piecepack",
@@ -181,7 +204,8 @@
         "Clear the target number of lines to win.",
         "You lose if you run out of pieces, or if no piece fits."
       ],
-      "tip": "You can select a piece and then tap the board. Keep the board tidy, because holes are hard to fill."
+      "tip": "You can select a piece and then tap the board. Keep the board tidy, because holes are hard to fill.",
+      "example": "Example: if the last three gaps in a row are side by side and a piece fits exactly into them, placing it completes the row and clears it."
     },
     {
       "slug": "crateshift",
@@ -195,7 +219,8 @@
         "You cannot pull crates or push two at once.",
         "Use the arrow keys, swipe, or the arrow buttons. Fewer moves earn more stars."
       ],
-      "tip": "A crate in a corner is stuck for good, so use Undo freely."
+      "tip": "A crate in a corner is stuck for good, so use Undo freely.",
+      "example": "Example: stand to the left of a crate with an empty square on its right and walk right to push it one square. If a wall is behind the crate, it will not move."
     },
     {
       "slug": "conduit",
@@ -209,7 +234,8 @@
         "Leave no open ends.",
         "Work outward from the source until the whole network is connected."
       ],
-      "tip": "Edges and corners have few options. Fix those first."
+      "tip": "Edges and corners have few options. Fix those first.",
+      "example": "Example: a straight pipe lying sideways connects left and right. One tap turns it a quarter turn so that it connects up and down instead."
     },
     {
       "slug": "wordguess",
@@ -223,7 +249,8 @@
         "Use that feedback to refine your next guess.",
         "You have six tries to find the word."
       ],
-      "tip": "Open with a word that uses common letters, and use every clue from the previous guess."
+      "tip": "Open with a word that uses common letters, and use every clue from the previous guess.",
+      "example": "Example: if the answer is PLANT and you guess PAINT, the P, N and T tiles show as correct, the A shows as in the word but in the wrong place, and the I shows as not in the word."
     },
     {
       "slug": "wordladder",
@@ -237,7 +264,8 @@
         "Every step must be a word in the word list, and you cannot reuse a word.",
         "Finishing at or close to the par number of steps scores best."
       ],
-      "tip": "Work from both ends: think about which words are one letter away from the target."
+      "tip": "Work from both ends: think about which words are one letter away from the target.",
+      "example": "Example: a ladder from COLD to WARM could run COLD, CORD, CARD, WARD, WARM, changing one letter each step, as long as every word is in the word list."
     },
     {
       "slug": "letterballoons",
@@ -251,7 +279,8 @@
         "Wrong letters cost you a life.",
         "Use a hint to reveal one letter, at a score penalty."
       ],
-      "tip": "Start with common vowels, then use the category to narrow down the consonants."
+      "tip": "Start with common vowels, then use the category to narrow down the consonants.",
+      "example": "Example: in the category animals, a pattern like _ A T could be CAT, BAT or RAT, so pick the next letter that tells those apart."
     },
     {
       "slug": "wordhive",
@@ -265,7 +294,8 @@
         "Words must be at least four letters long.",
         "Longer words score more, and a pangram that uses all seven letters earns a bonus."
       ],
-      "tip": "Look for common endings such as -ING, -ED and -ER to build longer words quickly."
+      "tip": "Look for common endings such as -ING, -ED and -ER to build longer words quickly.",
+      "example": "Example: with the letters A, E, G, I, N, T and R in the centre, GRAIN is a valid word, TEA is not (too short and no R), and GRANITE uses all seven letters, so it is a pangram."
     },
     {
       "slug": "codecracker",
@@ -279,7 +309,8 @@
         "Misplaced means the right colour in the wrong slot.",
         "Use the feedback to deduce the code within the limited number of tries."
       ],
-      "tip": "Use early guesses to find which colours are in the code, then work out their positions."
+      "tip": "Use early guesses to find which colours are in the code, then work out their positions.",
+      "example": "Example: for a three-colour code of red, blue, green, the guess red, green, blue scores 1 exact (red) and 2 misplaced (green and blue)."
     },
     {
       "slug": "riddles",
@@ -293,7 +324,10 @@
         "Solve riddles in a row to build a streak on this device. Skipping or revealing an answer resets it.",
         "Use Share riddle to send a friend the riddle without the answer."
       ],
-      "tip": "Try a first guess before opening a hint. The third hint gives the first letter, so save it for last."
+      "tip": "Try a first guess before opening a hint. The third hint gives the first letter, so save it for last.",
+      "example": "Example: the classic riddle \"What has keys but cannot open any lock?\" has the answer piano, and typing \"a piano\" or \"Piano\" counts as correct.",
+      "exampleQuestion": "What has keys but cannot open any lock?",
+      "exampleAnswer": "piano"
     },
     {
       "slug": "linkup",
@@ -308,7 +342,8 @@
         "Use Shuffle to reorder the remaining words, or Hint to mark one word from the easiest group left.",
         "Find all four groups before you run out of mistakes."
       ],
-      "tip": "Some words fit more than one group, so start with the set you are surest of and let the leftovers settle the rest."
+      "tip": "Some words fit more than one group, so start with the set you are surest of and let the leftovers settle the rest.",
+      "example": "Example: the words MERCURY, VENUS, MARS and SATURN share one link, planets. If one of them also seems to fit another group, hold it back until the other groups are solved."
     },
     {
       "slug": "trail",
@@ -323,7 +358,8 @@
         "Prefer not to drag? Tap a square next to the end of the line to extend it, or use the arrow keys.",
         "Stuck? Hint marks the next few squares of the solution."
       ],
-      "tip": "Squares in a corner or beside walls have only one or two ways through, so start your reasoning there."
+      "tip": "Squares in a corner or beside walls have only one or two ways through, so start your reasoning there.",
+      "example": "Example: on a 5x5 board your line starts at dot 1, must reach dot 2, dot 3 and the rest in order, and must pass through all 25 squares exactly once."
     },
     {
       "slug": "crowns",
@@ -337,7 +373,8 @@
         "No two crowns may touch, including diagonally. Crowns that break a rule are outlined in red.",
         "Use the arrow keys and Space to play with a keyboard, and Undo or Hint if you get stuck."
       ],
-      "tip": "Look for a colour that fits in only one row or column: its crown is there, which rules out the rest of that line."
+      "tip": "Look for a colour that fits in only one row or column: its crown is there, which rules out the rest of that line.",
+      "example": "Example: if a coloured region is a single square, that square must hold its crown, so no other square in its row, column or touching it, even diagonally, can hold one."
     }
   ]
 }
