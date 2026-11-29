@@ -68,8 +68,7 @@ object PuzzleEvents {
         if (client != null) return
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         enabledFlag = prefs.getBoolean("enabled", true)
-        var id = prefs.getString("install_id", null)
-        if (id.isNullOrEmpty()) { id = UUID.randomUUID().toString(); prefs.edit().putString("install_id", id).apply() }
+        val id = readOrCreateInstallId(prefs)
         // Set on Firebase Test Lab devices, which also run Play's pre-launch checks: the server labels those events.
         val testLab = try { android.provider.Settings.System.getString(app.contentResolver, "firebase.test.lab") == "true" } catch (_: Throwable) { false }
         client = PuzzleEventsClient(
@@ -78,6 +77,21 @@ object PuzzleEvents {
             tokenProvider = { null }, // events are anonymous: no account id is attached (privacy)
             enabled = { enabledFlag }
         )
+    }
+
+    /**
+     * The anonymous install id every event carries. Also sent with the push token, so a campaign send can be joined to the
+     * opens and sessions of the same install. Reads preferences: call from a background thread.
+     */
+    fun installId(context: Context): String? = try {
+        readOrCreateInstallId(context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE))
+    } catch (_: Throwable) { null }
+
+    @Synchronized
+    private fun readOrCreateInstallId(prefs: android.content.SharedPreferences): String {
+        var id = prefs.getString("install_id", null)
+        if (id.isNullOrEmpty()) { id = UUID.randomUUID().toString(); prefs.edit().putString("install_id", id).apply() }
+        return id
     }
 
     fun setEnabled(enabled: Boolean) {
@@ -119,6 +133,16 @@ object PuzzleEvents {
     /** The app was opened from a link: [target] = a puzzle type, or "app"; [channel] = the link's src (share, telegram, auth, ...). */
     fun deepLinkOpen(target: String?, channel: String) = guarded {
         emit(PuzzleEvent("deeplink_open", target ?: "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = channel))
+    }
+
+    /** The player tapped a campaign push. [campaignId] is the push's campaign slug (null when absent or malformed). */
+    fun pushOpened(campaignId: String?) = guarded {
+        emit(PuzzleEvent("push_opened", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
+    }
+
+    /** A campaign push reached the running app (foreground only: in the background the system shows it without the app). */
+    fun pushReceived(campaignId: String?) = guarded {
+        emit(PuzzleEvent("push_received", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
     }
 
     /** A Telegram promo (banner, result card, daily card, settings row) was tapped. [surface] is the label of the place. */

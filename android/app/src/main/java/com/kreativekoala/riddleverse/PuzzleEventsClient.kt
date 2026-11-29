@@ -46,7 +46,9 @@ class PuzzleEventsClient(
         const val MAX_BACKOFF_MS = 15 * 60_000L
         const val MAX_ERROR_CHARS = 300
         /** Sharing and Telegram-promo events. share_sent needs a real puzzle type; deeplink_open may use "app"; telegram_cta is always "app". */
-        val CHANNEL_TYPES = setOf("share_sent", "deeplink_open", "telegram_cta")
+        val CHANNEL_TYPES = setOf("share_sent", "deeplink_open", "telegram_cta", "push_received", "push_opened")
+        /** Push telemetry: app level (puzzle type "app"), the campaign id in `channel`. Nothing else is sent. */
+        private val PUSH_TYPES = setOf("push_received", "push_opened")
         private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES
         private val CHANNEL = Regex("^[a-z0-9_]{1,24}$")
         fun sanitizeChannel(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { CHANNEL.matches(it) }
@@ -127,7 +129,7 @@ class PuzzleEventsClient(
             val funnel = isFunnelType(type)
             val channelType = type in CHANNEL_TYPES
             val pt = when {
-                funnel || type == "telegram_cta" -> APP_PUZZLE_TYPE
+                funnel || type == "telegram_cta" || type in PUSH_TYPES -> APP_PUZZLE_TYPE
                 // share_sent must name a real puzzle: "app" is reserved for install-level events (the server rejects it too).
                 type == "share_sent" -> sanitizePuzzleType(event.puzzleType)?.takeIf { it != APP_PUZZLE_TYPE }
                 else -> sanitizePuzzleType(event.puzzleType)
@@ -151,6 +153,8 @@ class PuzzleEventsClient(
                         difficulty = null, moves = null, hintsUsed = null, mistakes = null, durationMs = null,
                         // daily_solved keeps its streak length in `score`; every other funnel event carries no score.
                         score = if (type == "daily_solved") it.score else null
+                    ) else if (type in PUSH_TYPES) it.copy(
+                        difficulty = null, moves = null, hintsUsed = null, mistakes = null, durationMs = null, score = null
                     ) else it
                 }
                 synchronized(lock) {
