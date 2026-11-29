@@ -228,7 +228,7 @@ test('funnel: every allow-listed step validates and maps to funnel_step', () => 
         assert.equal(v.events[0].days_since_install, undefined);
     }
     assert.ok(FUNNEL_STEPS.size >= 18); // names are added by separate changes; the loop below pins the originals
-    for (const step of ['daily_completed', 'streak_3', 'streak_7', 'reminder_enabled', 'notif_permission_granted', 'notif_permission_denied', 'welcome_back_shown', 'supporter_offer_shown', 'supporter_purchased']) {
+    for (const step of ['first_open', 'welcome_shown', 'auth_started', 'auth_done', 'guest_started', 'onboarding_done', 'home_shown', 'first_puzzle_started', 'first_puzzle_completed', 'daily_completed', 'streak_3', 'streak_7', 'reminder_enabled', 'notif_permission_granted', 'notif_permission_denied', 'welcome_back_shown', 'supporter_offer_shown', 'supporter_purchased']) {
         assert.ok(FUNNEL_STEPS.has(step), step);
     }
 });
