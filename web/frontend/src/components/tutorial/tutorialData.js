@@ -588,9 +588,191 @@ const crateShift = {
   ],
 }
 
-export const TUTORIALS = { tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+// ---- Conduit: 3x3, every square is a pipe; rotate tiles a quarter turn clockwise per tap ----
+const PIPE = { 1: '╹', 2: '╺', 4: '╻', 8: '╸', 3: '┗', 6: '┏', 12: '┓', 9: '┛', 5: '┃', 10: '━', 7: '┣', 14: '┳', 13: '┫', 11: '┻', 15: '╋' }
+const pipe = (mask, tone) => ({ v: PIPE[mask], tone })
+const CONDUIT_START = [6, 14, 3, 5, 10, 5, 1, 1, 8]
+const conduit = {
+  slug: 'conduit',
+  title: 'Conduit',
+  board: {
+    kind: 'plain', rows: 3, cols: 3,
+    cells: [pipe(6, 'src'), pipe(14, 'pwr'), pipe(3, 'pipe'), pipe(5, 'pwr'), pipe(10, 'pipe'), pipe(5, 'pipe'), pipe(1, 'lampon'), pipe(1, 'lamp'), pipe(8, 'lamp')],
+  },
+  steps: [
+    { say: 'Rotate the pipe tiles so power flows from the blue source to every lamp, with no open pipe ends left over. Tap a tile to turn it a quarter turn clockwise.', focus: [0] },
+    { say: 'Power spreads along connected pipes and lights them yellow. It already reaches part of the board, but it stops at the top right corner, which points the wrong way.', focus: [1, 2] },
+    {
+      say: 'Tap the top right corner. It needs two taps to point down and left.',
+      taps: { list: [{ cell: 2, set: { 2: pipe(6, 'pipe') } }, { cell: 2, set: { 2: pipe(12, 'pwr'), 5: pipe(5, 'pwr') } }], ok: 'Connected: power flows down the right side.' },
+    },
+    { say: 'The middle tile lies sideways, so it does not join the pipe above it. Tap it once.', tap: { cell: 4, set: { 4: pipe(5, 'pwr'), 7: pipe(1, 'lampon') }, ok: 'The lamp below it is lit.' } },
+    { say: 'One lamp is still dark: it faces the wrong way. Tap it once.', tap: { cell: 8, set: { 8: pipe(1, 'lampon') }, ok: 'Every lamp is lit and no pipe has an open end.' } },
+    { say: 'Solved! A pipe end may never point off the edge of the board, so start with the tiles along the edges and work inwards.' },
+  ],
+}
 
-export { PX_SOL, LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
+// ---- Letter Balloons: guess ZEBRA (Animals) with 8 balloons; keyboard A-Z in rows of eight ----
+const LB_WORD = 'ZEBRA'
+const kb = (ch) => 16 + ch.charCodeAt(0) - 65
+const lbHit = (ch) => ({ [kb(ch)]: { v: ch, tone: 'hit' }, ...Object.fromEntries([...LB_WORD].map((c, k) => (c === ch ? [8 + k, { v: ch, tone: 'typed' }] : null)).filter(Boolean)) })
+const lbMiss = (ch, popped) => ({ [kb(ch)]: { v: ch, tone: 'miss' }, [8 - popped]: { v: '', tone: 'gap' } })
+const lbCells = Array.from({ length: 48 }, (_, i) => {
+  if (i < 8) return { v: '●', tone: 'bal' }
+  if (i < 13) return { v: '', tone: 'slot' }
+  if (i < 16) return { v: '', tone: 'void' }
+  if (i < 42) return { v: String.fromCharCode(65 + i - 16), tone: 'key' }
+  return { v: '', tone: 'void' }
+})
+const letterBalloons = {
+  slug: 'letterballoons',
+  title: 'Letter Balloons',
+  board: { kind: 'plain', rows: 6, cols: 8, cells: lbCells },
+  steps: [
+    { say: 'Guess the hidden word one letter at a time. The category is Animals and the word has five letters. Every wrong letter pops a balloon, and when they are all gone you lose.', focus: [8, 9, 10, 11, 12] },
+    { say: 'Start with a common letter: E.', tap: { cell: kb('E'), set: lbHit('E'), ok: 'E is in the word, so it appears in its place.' } },
+    { say: 'Now a letter that is not in the word: Q.', tap: { cell: kb('Q'), set: lbMiss('Q', 1), ok: 'Not in the word: one balloon pops. A wrong letter costs a balloon, a right one is free.' } },
+    {
+      say: 'The pattern is _ E _ _ _ and the category is Animals: it looks like ZEBRA. Tap A, R, B and Z.',
+      taps: { list: ['A', 'R', 'B', 'Z'].map((ch) => ({ cell: kb(ch), set: lbHit(ch) })), ok: 'Solved with seven balloons left: the more balloons you keep, the higher the score.' },
+    },
+    { say: 'Stuck? Hint reveals one letter. It costs some score, but not a balloon.' },
+  ],
+}
+
+// ---- Code Cracker: crack a four-colour code in three guesses (secret: Blue, Red, Yellow, Purple) ----
+const CC_SECRET = [1, 0, 3, 4]
+const CC_GUESSES = [[0, 1, 2, 3], [1, 0, 4, 3], [1, 0, 3, 4]]
+const CC_SYMBOLS = ['●', '▲', '■', '★', '◆', '✖']
+const ccRow = (r) => Object.fromEntries(CC_GUESSES[r].map((col, k) => [r * 5 + k, { v: CC_SYMBOLS[col], tone: `c${col}` }]))
+const ccPegs = (exact, near) => '●'.repeat(exact) + '○'.repeat(near)
+const crackerCells = Array.from({ length: 16 }, (_, i) => (i === 15 ? { v: 'Check', tone: 'action' } : i % 5 === 4 ? { v: '', tone: 'fb' } : { v: '', tone: 'slot' }))
+const codeCracker = {
+  slug: 'codecracker',
+  title: 'Code Cracker',
+  board: { kind: 'plain', rows: 3, cols: 5, extra: 1, cells: crackerCells },
+  steps: [
+    { say: 'A secret code of four colours is hidden. Colours can repeat on the harder levels. After each guess you get clues: a black dot means a right colour in the right place, a white ring means a right colour in the wrong place.' },
+    {
+      say: 'Make a first guess: Red, Blue, Green, Yellow. Press Check.',
+      apply: ccRow(0),
+      tap: { cell: 15, set: { 4: { v: ccPegs(0, 3), tone: 'fb' } }, ok: 'Three white rings: three of these colours are in the code, but none is in the right place.' },
+    },
+    {
+      say: 'Swap them around and try Purple instead of Green: Blue, Red, Purple, Yellow. Press Check.',
+      apply: ccRow(1),
+      tap: { cell: 15, set: { 9: { v: ccPegs(2, 2), tone: 'fb' } }, ok: 'Two black and two white add up to four: all four colours are right, and only their order is unknown.' },
+    },
+    {
+      say: 'Pick a guess that agrees with every clue so far: Blue, Red, Yellow, Purple. Press Check.',
+      apply: ccRow(2),
+      tap: { cell: 15, set: { 14: { v: ccPegs(4, 0), tone: 'fb' } }, ok: 'Four black dots: code cracked in three tries.' },
+    },
+    { say: 'Cracked! Use each clue to rule colours and places in or out, and choose guesses that could still be the answer. You get ten tries.' },
+  ],
+}
+
+// ---- Riddles: type the answer, up to three free hints (each costs a star), streak counts answers in a row ----
+const rdLabel = (v) => ({ v, tone: 'lbl' })
+const rdStar = { v: '★', tone: 'star' }
+const rdSlot = (ch) => ({ v: ch, tone: 'typed' })
+const RD_ANSWER = 'CLOCK'
+const riddles = {
+  slug: 'riddles',
+  title: 'Riddles',
+  board: {
+    kind: 'plain', rows: 2, cols: 5, extra: 1,
+    cells: [rdStar, rdStar, rdStar, rdLabel('Streak'), rdLabel('0'), ...Array.from({ length: 5 }, () => ({ v: '', tone: 'slot' })), { v: 'Hint', tone: 'action' }],
+  },
+  steps: [
+    { say: 'Each card shows a riddle. Type your answer and press Check. Sample riddle: "What has hands but cannot clap?" The stars show how well you did: you start with three.', focus: [0, 1, 2] },
+    {
+      say: 'Stuck? Tap Hint. You get up to three free hints, but each one takes a star off your score.',
+      tap: { cell: 10, set: { 2: { v: '☆', tone: 'star' } }, ok: 'Hint 1: You can find one on a wall. One star is gone: you always keep at least one.' },
+    },
+    {
+      say: 'Now type the answer: CLOCK. Tap each letter slot.',
+      taps: { list: [...RD_ANSWER].map((ch, k) => ({ cell: 5 + k, set: { [5 + k]: rdSlot(ch) } })) },
+      apply: { 10: { v: 'Check', tone: 'action' } },
+    },
+    {
+      say: 'Press Check.',
+      tap: { cell: 10, set: { 4: rdLabel('1'), 5: { v: 'C', tone: 'right' }, 6: { v: 'L', tone: 'right' }, 7: { v: 'O', tone: 'right' }, 8: { v: 'C', tone: 'right' }, 9: { v: 'K', tone: 'right' } }, ok: 'Correct! Your streak counts answers in a row: skipping or revealing a riddle resets it.' },
+    },
+    { say: 'Solved with two stars. A wrong answer just says "Not quite", so try again or take a hint. Using fewer hints means more stars.' },
+  ],
+}
+
+// ---- Disc Tower: two discs (the game starts with three or more); tap the peg to lift from, then the peg to drop on ----
+const dpeg = { v: '│', tone: 'peg' }
+const d1 = { v: '▬', tone: 'd1' }
+const d2 = { v: '▬▬▬', tone: 'd2' }
+const dtStatus = (v) => ({ v, tone: 'status' })
+const discTower = {
+  slug: 'disctower',
+  title: 'Disc Tower',
+  board: { kind: 'plain', rows: 3, cols: 3, extra: 1, cells: [dpeg, dpeg, dpeg, d1, dpeg, dpeg, d2, dpeg, dpeg, dtStatus('Tap a peg to pick up its top disc')] },
+  steps: [
+    { say: 'Move the whole tower of discs to the right-hand peg. Move one disc at a time, and never put a bigger disc on a smaller one. We use two discs here; the game starts with three.', focus: [6, 7, 8] },
+    {
+      say: 'The small disc must go first, because only the top disc can move. Tap the left peg, then the middle peg.',
+      taps: { list: [{ cell: 6, set: { 9: dtStatus('Picked up from peg 1') } }, { cell: 7, set: { 3: dpeg, 7: d1, 9: dtStatus('Moved to peg 2') } }] },
+    },
+    {
+      say: 'Now the big disc is free. Tap the left peg, then the right peg.',
+      taps: { list: [{ cell: 6, set: { 9: dtStatus('Picked up from peg 1') } }, { cell: 8, set: { 6: dpeg, 8: d2, 9: dtStatus('Moved to peg 3') } }] },
+    },
+    {
+      say: 'Last, put the small disc back on top of the big one. Tap the middle peg, then the right peg.',
+      taps: { list: [{ cell: 7, set: { 9: dtStatus('Picked up from peg 2') } }, { cell: 8, set: { 7: dpeg, 5: d1, 9: dtStatus('Solved in 3 moves') } }], ok: 'Three moves is the best possible for two discs.' },
+    },
+    { say: 'Solved! Each extra disc doubles the work: three discs take at least 7 moves, four take 15. Park the small discs on the spare peg to free the big one.' },
+  ],
+}
+
+// ---- Tube Tint: pour one tube into another; the top colour moves together; tubes hold four ----
+const tcell = (c) => (c === null ? { v: '', tone: '' } : { v: c === 0 ? '●' : '▲', tone: `t${c}` })
+const tubeCells = (tubes) => {
+  const cells = Array.from({ length: 12 }, () => tcell(null))
+  tubes.forEach((tube, col) => tube.forEach((c, lvl) => { cells[(3 - lvl) * 3 + col] = tcell(c) }))
+  return cells
+}
+const tubeSet = (before, after) => {
+  const a = tubeCells(before), b = tubeCells(after), out = {}
+  a.forEach((c, i) => { if (c.v !== b[i].v || c.tone !== b[i].tone) out[i] = b[i] })
+  return out
+}
+const TT_STEPS = [
+  { from: 0, to: 2, tubes: [[0, 0, 1, 1], [1, 1, 0, 0], []], after: [[0, 0], [1, 1, 0, 0], [1, 1]] },
+  { from: 1, to: 0, tubes: [[0, 0], [1, 1, 0, 0], [1, 1]], after: [[0, 0, 0, 0], [1, 1], [1, 1]] },
+  { from: 1, to: 2, tubes: [[0, 0, 0, 0], [1, 1], [1, 1]], after: [[0, 0, 0, 0], [], [1, 1, 1, 1]] },
+]
+const ttStatus = (v) => ({ v, tone: 'status' })
+const tubeTint = {
+  slug: 'tubetint',
+  title: 'Tube Tint',
+  board: { kind: 'plain', rows: 4, cols: 3, extra: 1, cells: [...tubeCells(TT_STEPS[0].tubes), ttStatus('Tap a tube to pour from it')] },
+  steps: [
+    { say: 'Pour the coloured liquid between tubes until every tube holds only one colour. Each tube holds four layers.', focus: [9, 10, 11] },
+    {
+      say: 'Pour the left tube into the empty one. Tap the left tube, then the empty tube on the right. The whole top colour moves together.',
+      taps: { list: [{ cell: 9, set: { 12: ttStatus('Pour from tube 1 into...') } }, { cell: 11, set: { ...tubeSet(TT_STEPS[0].tubes, TT_STEPS[0].after), 12: ttStatus('Poured two blue layers') } }] },
+    },
+    {
+      say: 'You can pour onto the same colour, or into an empty tube. The middle tube has red on top, and the left tube now shows red: pour it there.',
+      taps: { list: [{ cell: 10, set: { 12: ttStatus('Pour from tube 2 into...') } }, { cell: 9, set: { ...tubeSet(TT_STEPS[1].tubes, TT_STEPS[1].after), 12: ttStatus('Poured two red layers') } }] },
+    },
+    {
+      say: 'Finish with the blue layers in the middle tube: pour them onto the right tube.',
+      taps: { list: [{ cell: 10, set: { 12: ttStatus('Pour from tube 2 into...') } }, { cell: 11, set: { ...tubeSet(TT_STEPS[2].tubes, TT_STEPS[2].after), 12: ttStatus('Every tube is one colour') } }], ok: 'Each tube holds a single colour: solved in three pours.' },
+    },
+    { say: 'Solved! You cannot pour onto a different colour or into a full tube. Keep one tube empty as long as you can, and undo any pour that boxes you in.' },
+  ],
+}
+
+export const TUTORIALS = { conduit, letterballoons: letterBalloons, codecracker: codeCracker, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+
+export { CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, PX_SOL, LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
 
 export function getTutorial(slug) {
   return TUTORIALS[String(slug || '').toLowerCase()] || null
