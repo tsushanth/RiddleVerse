@@ -293,6 +293,9 @@ def validate_pack(pack, ctx, seen_forms=None, seen_questions=None):
                     err("%s: answer form %r appears in %s" % (rid, f, where))
                 elif len(at) == 1 and len(at[0]) >= (6 if lang == "en" else 5) and any(at[0] in t for t in tt):
                     err("%s: answer form %r is a substring of a word in %s" % (rid, f, where))
+                elif lang in ("fr", "ar", "fa") and len(at) == 1 and len(at[0]) >= 3 and any(t.startswith(at[0]) and len(t) - len(at[0]) == 1 for t in tt):
+                    # the answer plus one letter (fa "snow" inside "snowy", the adjective suffix; fr plural s) gives it away too. Longer derivations such as baker for bread are left to the reviewer
+                    err("%s: answer form %r starts a word in %s (a derived form leaks the answer)" % (rid, f, where))
         # hint 3
         try:
             if r["hints"][2] != hint3(lang, r["a"]):

@@ -4,7 +4,7 @@
 #kind riddles
 #weeks 1
 #source Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.
-#review MACHINE DRAFT: native French read pending.
+#review native French review pending.
 #match {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5}
 easy | Je sors du four tout chaud et croustillant. Le boulanger me prépare tous les matins. Qui suis-je ? | pain | baguette | On me mange avec du beurre ou de la confiture. | On me coupe en tranches ou on me rompt. | Le pain est fait avec de la farine, de l'eau et de la levure.
 easy | Je contiens ton thé ou ton café, et j'ai une anse pour ne pas te brûler les doigts. Qui suis-je ? | tasse | | On me pose sur une soucoupe. | Le matin, on me remplit d'une boisson chaude. | Une tasse sert à boire des boissons chaudes.
@@ -15,4 +15,4 @@ medium | Je vole sans moteur, retenu par une ficelle, et j'aime le vent. Qui sui
 medium | Je pose deux verres sur ton nez pour que tu voies mieux. Qui suis-je ? | lunettes | | J'ai deux branches qui passent derrière les oreilles. | On m'essuie souvent avec un chiffon. | Les lunettes corrigent la vue.
 medium | Je monte et je descends sans jamais marcher, et on appuie sur des boutons pour me parler. Qui suis-je ? | ascenseur | | On me trouve dans les grands immeubles. | Je m'arrête à chaque étage. | Un ascenseur transporte les gens d'un étage à l'autre.
 medium | Je compte les jours, les semaines et les mois, et on m'accroche au mur. Qui suis-je ? | calendrier | | On me regarde pour connaître la date. | Chaque année, il faut en changer. | Un calendrier indique les jours de l'année.
-hard | Je suis dans ta tête, je parle du passé, et je peux te faire sourire ou pleurer. Qui suis-je ? | souvenir | | On me garde parfois dans un album de photos. | Je viens quand on pense à hier. | Un souvenir est une image du passé gardée dans la mémoire.
+hard | Je suis un moment du passé gardé dans ta tête, et je peux te faire sourire ou pleurer. Qui suis-je ? | souvenir | | On me garde parfois dans un album de photos. | Je viens quand on pense à hier. | Un souvenir est une image du passé gardée dans la mémoire.

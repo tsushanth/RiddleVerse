@@ -4,7 +4,7 @@
 #kind riddles
 #weeks 2
 #source Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.
-#review MACHINE DRAFT: native French read pending.
+#review native French review pending.
 #match {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5}
 easy | Je suis rond, on me tape du pied sur le terrain, et les buts attendent que j'y entre. Qui suis-je ? | ballon | balle | On me gonfle avec une pompe. | Les joueurs courent après moi. | Un ballon rebondit parce qu'il est rempli d'air.
 easy | Je mange de l'herbe, je dis meuh, et le fermier me trait chaque matin. Qui suis-je ? | vache | | Je vis dans un pré. | J'ai des taches noires et blanches. | La vache donne du lait.

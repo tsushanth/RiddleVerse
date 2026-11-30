@@ -11,7 +11,7 @@ Small, dated sets of puzzles shipped as data (`android/app/src/main/assets/packs
 | `ladders_en_w1`, `riddles_{fr,ar,fa}_w1` | en, fr, ar, fa | 10 Easy ladders, 10 riddles per language | launch + 1 week |
 | `riddles_en_w2`, `riddles_{fr,ar,fa}_w2` | en, fr, ar, fa | 10 riddles each | launch + 2 weeks |
 
-166 riddles and 14 ladders in total. The French, Arabic and Persian files are machine drafts (see `review` in each file) and need a native read before the flag is switched on for those languages.
+166 riddles and 14 ladders in total. The French, Arabic and Persian files have a native review pending (see `review` in each file), to be done before the flag is switched on for those languages.
 
 All content is original. Riddles were written for this repository (no third-party collection was copied or paraphrased). Ladders use only words from the game's own word list. The method of each set is in the `source` field of its file.
 

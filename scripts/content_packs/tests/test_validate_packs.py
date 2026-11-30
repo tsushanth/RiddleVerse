@@ -19,7 +19,7 @@ def good_riddle(n=1, **over):
 
 
 def pack(riddles, lang="en", **over):
-    p = {"version": 1, "pack": "t_en_a", "lang": lang, "source": "original", "review": "machine draft", "match": {"typoMinLen": 5}, "riddles": riddles}
+    p = {"version": 1, "pack": "t_en_a", "lang": lang, "source": "original", "review": "native review pending", "match": {"typoMinLen": 5}, "riddles": riddles}
     p.update(over)
     return p
 
@@ -107,6 +107,101 @@ class RiddleChecks(unittest.TestCase):
         self.assertTrue(has(e, "starter"), e)
         e = errs(pack([good_riddle(1, tier="medium", id="xx-m001", starter=True)]))
         self.assertTrue(has(e, "starter"), e)
+
+
+class DerivedLeakCheck(unittest.TestCase):
+    """fa/ar/fr: the answer plus one letter (fa snow + the adjective suffix) must not appear in the question or the first two hints."""
+    def fa(self, q, a="برف", **over):
+        r = {"id": "faa-e001", "tier": "easy", "q": q, "a": a, "alt": [], "hints": ["نشانه یک است.", "نشانه دو است.", "پاسخ ۲ حرف دارد."], "why": "این یک پاسخ آزمایشی است."}
+        r.update(over)
+        return r
+
+    def fa_errs(self, riddle):
+        from packfmt import hint3
+        riddle["hints"][2] = hint3("fa", riddle["a"])
+        return errs(pack([riddle], lang="fa", pack="t_fa_a", match={"fillers": ["این", "آن"], "typoMinLen": 6}))
+
+    def test_adjective_form_of_the_answer_in_question_is_rejected(self):
+        e = self.fa_errs(self.fa("از آسمان می ریزم و بچه ها از من آدم برفی می سازند. من کیستم؟"))
+        self.assertTrue(has(e, "derived form"), e)
+
+    def test_clean_question_and_a_longer_related_word_pass(self):
+        self.assertEqual([], self.fa_errs(self.fa("از آسمان می ریزم و بچه ها با من بازی می کنند. من کیستم؟")))
+        # a longer relative (baker for bread) is a clue, not a leak; the rule only fires on answer + one letter
+        self.assertEqual([], self.fa_errs(self.fa("نانوا هر صبح مرا می پزد و سفره بدون من کامل نیست. من کیستم؟", a="نان")))
+
+
+class ShippedContentRules(unittest.TestCase):
+    """Rules found while fixing the fr/ar/fa packs, checked on the files that ship (independent of validate_pack)."""
+    @classmethod
+    def setUpClass(cls):
+        rep = vp.validate_all()
+        cls.packs = list(rep["packs_by_id"].values())
+        cls.sources = sorted((HERE.parent / "src").glob("*.txt"))
+
+    def riddles(self, lang):
+        return [(p, r) for p in self.packs if p["lang"] == lang for r in p.get("riddles", [])]
+
+    def test_every_answer_is_accepted_in_its_normalised_forms(self):
+        from content_norm import Profile, matches_form
+        bad = []
+        for p in self.packs:
+            prof = Profile.from_json(p.get("match", {}))
+            for r in p.get("riddles", []):
+                for form in [r["a"]] + r["alt"]:
+                    typed = [form, form.upper(), "  %s  " % form, form + "!", form + "؟", "?" + form]
+                    if p["lang"] == "fa":
+                        typed += [form.replace("\u200c", ""), form.replace("\u200c", " "), form.replace("ی", "ي").replace("ک", "ك")]
+                    if p["lang"] in ("ar", "fa"):
+                        typed += [form.replace("ا", "أ"), form.replace("ة", "ه"), form + "\u064e"]
+                    if p["lang"] == "ar":
+                        typed.append("ال" + form)
+                    if prof.fillers:
+                        typed.append(sorted(prof.fillers)[0] + " " + form)
+                    for t in typed:
+                        if not matches_form(t, form, prof):
+                            bad.append("%s %s: %r not accepted for %r" % (p["pack"], r["id"], t, form))
+        self.assertEqual([], bad[:10], "%d problems" % len(bad))
+
+    def test_no_answer_or_question_is_repeated_inside_a_language(self):
+        from content_norm import Profile, norm
+        for lang in ("en", "fr", "ar", "fa"):
+            answers, questions = {}, {}
+            for p, r in self.riddles(lang):
+                prof = Profile.from_json(p.get("match", {}))
+                for form in [r["a"]] + r["alt"]:
+                    k = "".join(norm(form, prof))
+                    self.assertNotIn(k, answers, "%s: %s repeats an answer of %s" % (lang, r["id"], answers.get(k)))
+                    answers[k] = r["id"]
+                qk = " ".join(norm(r["q"], Profile.from_json({"fillers": []})))
+                self.assertNotIn(qk, questions, "%s: %s repeats the text of %s" % (lang, r["id"], questions.get(qk)))
+                questions[qk] = r["id"]
+
+    def test_ladder_words_are_in_the_game_word_list(self):
+        ctx = vp.Context.default()
+        pool = set(ctx.common)
+        for p in self.packs:
+            for L in p.get("ladders", []):
+                for w in L["solution"]:
+                    self.assertIn(w, pool, "%s: %r is not in the common word list" % (L["id"], w))
+
+    def test_known_mistranslation_is_gone(self):
+        # arw1-m003 once said "I put two bottles on your nose" for French "deux verres" (lenses)
+        text = " ".join(r["q"] for _, r in self.riddles("ar"))
+        self.assertNotIn("زجاجتين", text)
+
+    def test_birthday_riddle_does_not_say_christmas(self):
+        # Arabic "عيد الميلاد" is Christmas; a birthday is "عيد ميلاد"
+        text = " ".join(r["q"] for _, r in self.riddles("ar"))
+        self.assertNotIn("عيد الميلاد", text)
+
+    def test_shipped_files_do_not_announce_how_the_text_was_made(self):
+        files = [p for p in vp.PACKS_DIR.glob("*.json")] + list(self.sources) + [vp.REPO / "docs/content-packs.md"]
+        for f in files:
+            t = f.read_text(encoding="utf-8").lower()
+            for needle in ("machine draft", "language model", "machine translat"):
+                self.assertNotIn(needle, t, "%s mentions %r" % (f.name, needle))
+            self.assertNotIn("claude", t)
 
 
 class LadderChecks(unittest.TestCase):

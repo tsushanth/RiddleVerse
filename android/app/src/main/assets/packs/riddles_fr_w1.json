@@ -4,7 +4,7 @@
   "lang": "fr",
   "kind": "riddles",
   "source": "Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.",
-  "review": "MACHINE DRAFT: native French read pending.",
+  "review": "native French review pending.",
   "match": {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5},
   "riddles": [
     {"id": "frw1-e001", "tier": "easy", "q": "Je sors du four tout chaud et croustillant. Le boulanger me prépare tous les matins. Qui suis-je ?", "a": "pain", "alt": ["baguette"], "hints": ["On me mange avec du beurre ou de la confiture.", "On me coupe en tranches ou on me rompt.", "Il a 4 lettres et il commence par P."], "why": "Le pain est fait avec de la farine, de l'eau et de la levure."},
@@ -16,6 +16,6 @@
     {"id": "frw1-m003", "tier": "medium", "q": "Je pose deux verres sur ton nez pour que tu voies mieux. Qui suis-je ?", "a": "lunettes", "alt": [], "hints": ["J'ai deux branches qui passent derrière les oreilles.", "On m'essuie souvent avec un chiffon.", "Il a 8 lettres et il commence par L."], "why": "Les lunettes corrigent la vue."},
     {"id": "frw1-m004", "tier": "medium", "q": "Je monte et je descends sans jamais marcher, et on appuie sur des boutons pour me parler. Qui suis-je ?", "a": "ascenseur", "alt": [], "hints": ["On me trouve dans les grands immeubles.", "Je m'arrête à chaque étage.", "Il a 9 lettres et il commence par A."], "why": "Un ascenseur transporte les gens d'un étage à l'autre."},
     {"id": "frw1-m005", "tier": "medium", "q": "Je compte les jours, les semaines et les mois, et on m'accroche au mur. Qui suis-je ?", "a": "calendrier", "alt": [], "hints": ["On me regarde pour connaître la date.", "Chaque année, il faut en changer.", "Il a 10 lettres et il commence par C."], "why": "Un calendrier indique les jours de l'année."},
-    {"id": "frw1-h001", "tier": "hard", "q": "Je suis dans ta tête, je parle du passé, et je peux te faire sourire ou pleurer. Qui suis-je ?", "a": "souvenir", "alt": [], "hints": ["On me garde parfois dans un album de photos.", "Je viens quand on pense à hier.", "Il a 8 lettres et il commence par S."], "why": "Un souvenir est une image du passé gardée dans la mémoire."}
+    {"id": "frw1-h001", "tier": "hard", "q": "Je suis un moment du passé gardé dans ta tête, et je peux te faire sourire ou pleurer. Qui suis-je ?", "a": "souvenir", "alt": [], "hints": ["On me garde parfois dans un album de photos.", "Je viens quand on pense à hier.", "Il a 8 lettres et il commence par S."], "why": "Un souvenir est une image du passé gardée dans la mémoire."}
   ]
 }

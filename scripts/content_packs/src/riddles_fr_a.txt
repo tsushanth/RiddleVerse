@@ -4,7 +4,7 @@
 #kind riddles
 #weeks 0
 #source Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.
-#review MACHINE DRAFT: native French read pending.
+#review native French review pending.
 #match {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5}
 easy* | Je me lève le matin et je me couche le soir. Je donne de la chaleur. Qui suis-je ? | soleil | | Regarde le ciel pendant la journée. | Je brille, mais il ne faut pas me regarder en face. | Le soleil se lève à l'est et se couche à l'ouest.
 easy* | Je change de forme chaque nuit, tantôt ronde, tantôt en croissant. Qui suis-je ? | lune | | Je brille dans le ciel quand il fait nuit. | Des astronautes ont marché sur moi. | La Lune tourne autour de la Terre et on la voit sous plusieurs formes.

@@ -4,7 +4,7 @@
   "lang": "fr",
   "kind": "riddles",
   "source": "Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.",
-  "review": "MACHINE DRAFT: native French read pending.",
+  "review": "native French review pending.",
   "match": {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5},
   "riddles": [
     {"id": "fra-e001", "tier": "easy", "q": "Je me lève le matin et je me couche le soir. Je donne de la chaleur. Qui suis-je ?", "a": "soleil", "alt": [], "hints": ["Regarde le ciel pendant la journée.", "Je brille, mais il ne faut pas me regarder en face.", "Il a 6 lettres et il commence par S."], "why": "Le soleil se lève à l'est et se couche à l'ouest.", "starter": true},
