@@ -22,9 +22,10 @@ as "new" is behind a flag that is OFF by default; with the flags off the behavio
    (`platform=session`) keeps the old overlay.
 4. The install button is `/api/share/install?g=<id>&c=<channel>&from=page|end`. It counts the tap and redirects (302) to
    Google Play with `referrer=utm_source%3Drv_share%26utm_medium%3D<channel>%26utm_campaign%3Dcustom_game%26utm_content%3D<id>`.
-5. On the new install, with `SHARE_LOOP_ENABLED`, the app reads the Play install referrer once (first 2 days after install), and if it is
-   a share link reports `install_referrer` with the channel (not the game id). Joined to the funnel's `first_open` on `install_id` that
-   is a referrer-attributed first open.
+5. This feature only BUILDS that Play link. Reading the referrer back on the new install and reporting the one `install_referrer`
+   event is the install-referrer reader's job, with one label scheme for every link producer: `docs/install-referrer.md`. A share link
+   comes back as the label `share` (the channel and the game id are read and dropped on the phone). Until that reader ships and its
+   flag is on, share installs are not attributed; the number of store taps per channel is `share_install_click`, which is counted here.
 
 ## Flags
 
@@ -32,8 +33,8 @@ as "new" is behind a flag that is OFF by default; with the flags off the behavio
 |---|---|---|---|
 | `SHARE_PAGE_ENABLED` | backend env | off | share page, `/api/share/install`, `/api/share/report`, `share_open` / `share_play_started` / `share_install_click` / `share_report` events |
 | `GAME_END_CTA_ENABLED` | backend env | off | web end-of-game overlay with the call to action (independent of the page flag) |
-| `SHARE_REPORT_EMAIL` | backend env | unset | when set to an address, the report link opens a prefilled email to it; when unset it shows a confirmation page and only the count records the report |
-| `SHARE_LOOP_ENABLED` | Android `BuildConfig` | false | Share button on the creator card, install referrer reading. Needs a release to turn on |
+| `SHARE_REPORT_EMAIL` | backend env | unset | when set to an address, the report link opens a prefilled email to it; when unset it shows a notice page (it says reports are not reviewed individually and are not answered) and only the count records the report |
+| `SHARE_LOOP_ENABLED` | Android `BuildConfig` | false | Share button on the creator card. Needs a release to turn on. (Install referrer reading is a separate reader and flag: `docs/install-referrer.md`) |
 
 ## Events (`puzzle_events`, aggregate only)
 
@@ -47,7 +48,9 @@ Crawlers, link-preview fetchers, Global Privacy Control and Do Not Track request
 | `share_play_started` | server | Play now was tapped (the game request that follows) |
 | `share_install_click` | server redirect | the Play install link was tapped (`from` is not stored) |
 | `share_report` | server | the report link was tapped |
-| `install_referrer` | app | the first launch carried a share referrer; `puzzle_type = 'app'`, `channel` = share channel |
+
+`install_referrer` is NOT an event of this feature: it has one meaning and one producer (the Android reader), described in
+`docs/install-referrer.md`. Nothing in `services/sharePage.js` writes or accepts it.
 
 The server rejects `share_open`, `share_play_started`, `share_install_click` and `share_report` from clients, so the numbers cannot be
 inflated from outside.
@@ -65,12 +68,13 @@ where event_type in ('share_sent','share_open','share_play_started','share_insta
   and ts >= now() - interval '30 days'
 group by 1 order by 2 desc;
 
--- new installs attributed to a share link (first_open joined to install_referrer on install_id)
+-- new installs by referrer source (first_open joined to install_referrer on install_id). `share` = came through a shared-game link.
+-- Empty until the install-referrer reader (docs/install-referrer.md) is released and its flag is on.
 with fo as (select install_id from public.puzzle_events
             where event_type = 'funnel' and funnel_step = 'first_open' and ts >= now() - interval '30 days' group by 1),
      ref as (select install_id, (array_agg(channel order by ts))[1] as channel from public.puzzle_events
              where event_type = 'install_referrer' and ts >= now() - interval '30 days' group by 1)
-select (select count(*) from fo) as new_installs, ref.channel, count(*) as installs_from_share
+select (select count(*) from fo) as new_installs, ref.channel as referrer_source, count(*) as installs
 from fo join ref using (install_id) group by ref.channel;
 ```
 
@@ -96,8 +100,25 @@ of the game, and the service is a single dependency.
 
 Created games are public the moment they are saved and nothing reviews them (no profanity or safety check in `/generate` or `/save`).
 Sharing puts that content in front of people who never opened the app, under the app's name. This change adds only a report link
-(counted, and optionally emailed). It does not moderate. Recommended minimum before turning `SHARE_PAGE_ENABLED` on for real traffic:
+(counted, and optionally emailed). It does not moderate, and the report confirmation page says so: nothing queues, flags, hides or reviews a
+reported game (an earlier draft of the page text said the game "has been flagged for review", which was not true and is gone). The report
+wording is the owner's to approve before the flag is turned on. A report is counted only when it passes the same checks as every share
+event (not a bot, no Global Privacy Control or Do Not Track, within the rate limit), so `share_report` is a floor. Recommended minimum before turning `SHARE_PAGE_ENABLED` on for real traffic:
 
 1. Alert on any `share_report` (one row is enough at this volume).
 2. A way to unpublish a game by id (set `status` to `draft`; the share page already refuses games whose status is not `published`).
 3. A text check on the title and description before they appear on a share page (the page escapes them but does not judge them).
+
+## Known limits (not fixed in this change)
+
+- English only. The page and the overlay are hard-coded English (`lang="en"`) while shared links reach people in any language; the
+  app has about 40 locales. Fine for a first test. Creator text is not translated either; it is shown with `dir="auto"` so a right-to-left
+  title lays out correctly, and bidirectional control characters are stripped from titles and descriptions.
+- `share_play_started` counts plays, not people: the overlay's Play again reloads `/play/<id>?play=1&src=share...`, which counts again.
+- The share page is sent with `Cache-Control: public, max-age=60`; a cache in front of the server would under-count `share_open`.
+  Link-preview fetchers that are not in the bot pattern (iMessage, Signal, Viber, LINE) are counted as opens.
+- `SHARE_REPORT_EMAIL` is redirected to as a `mailto:` URL, so every reporter sees the address, and it often does nothing inside the
+  in-app browsers of WhatsApp and Telegram.
+- The placeholder thumbnail is recognised by one ETag. A later blank capture with a different hash would be used as the preview image.
+  The 390x700 `og:image` size for stored thumbnails is assumed, not measured.
+- The share page itself has no rate limit (only the event writes do); each view with the flag on is one Supabase read of `custom_games`.

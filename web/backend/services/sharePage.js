@@ -9,7 +9,9 @@
 //   share_install_click  the Play install link was tapped     (server redirect, so it counts without JavaScript)
 //   share_report         the report link was tapped           (server)
 //   share_sent           the app opened the share sheet       (app, existing)
-//   install_referrer     the app read a share referrer on its first launch (app; join to funnel first_open on install_id)
+// This page only BUILDS the Play link (and counts the click on its own redirect). Reading the referrer back on the phone and
+// reporting the one `install_referrer` event is the install-referrer reader's job, with one label scheme for every producer:
+// docs/install-referrer.md. Nothing in this file produces or accepts an `install_referrer` event.
 // share_open is the existing event name for "a shared link was opened"; it is reused so the existing share funnel keeps working.
 import express from 'express';
 import { escapeHtml, SITE_ORIGIN, PLAY_STORE_BASE, OG_IMAGE_PATH } from './playPages.js';
@@ -56,7 +58,9 @@ export function reportRedirectPath(gameId) {
     return isGameId(gameId) ? `/api/share/report?g=${gameId}` : null;
 }
 
-// ---------- Play install referrer ----------
+// ---------- Play install referrer (the link side only) ----------
+// The reader labels this string `share` (utm_source=rv_share) and drops the channel and the game id; see docs/install-referrer.md.
+// web/backend/test/fixtures/install-referrer-labels.json holds the exact strings, and sharePage.test.js fails if this builder drifts from them.
 export const REFERRER_SOURCE = 'rv_share';
 
 /** The string Google Play hands back to the app after install (Install Referrer API): UTM-style, game id included when valid. */
@@ -69,24 +73,6 @@ export function installReferrer({ gameId, channel = 'other' } = {}) {
 /** Google Play listing URL with the referrer attached (the value is URL-encoded once, as Play requires). */
 export function playStoreGameUrl({ gameId, channel = 'other' } = {}) {
     return `${PLAY_STORE_BASE}&referrer=${encodeURIComponent(installReferrer({ gameId, channel }))}`;
-}
-
-/**
- * Parse the install referrer string the app reads on its first launch. Returns { source: 'share', channel, gameId|null }
- * for our own share links, null for anything else (ads, organic, garbage). Mirrored by InstallReferrerParser.kt; keep both in step.
- */
-export function parseInstallReferrer(raw) {
-    if (typeof raw !== 'string' || raw.length === 0 || raw.length > 1024) return null;
-    let s = raw;
-    if (!s.includes('=') && s.includes('%3D')) {
-        try { s = decodeURIComponent(s); } catch { return null; }
-    }
-    let p;
-    try { p = new URLSearchParams(s); } catch { return null; }
-    if (p.get('utm_source') !== REFERRER_SOURCE) return null;
-    const medium = (p.get('utm_medium') || '').toLowerCase();
-    const content = p.get('utm_content') || '';
-    return { source: 'share', channel: CHANNEL_RE.test(medium) ? medium : 'other', gameId: isGameId(content) ? content : null };
 }
 
 // ---------- thumbnails ----------
@@ -152,8 +138,12 @@ function hostOf(url) {
 }
 
 // ---------- page ----------
+// Bidirectional-text controls (LRM, RLM, ALM, embeddings/overrides U+202A-202E, isolates U+2066-2069) are removed from creator text:
+// one RLO in a title would reverse the rest of the line in the page, the og:title and the chat card. dir="auto" on the page handles
+// genuine right-to-left titles without them.
+const BIDI_CONTROLS = /[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g;
 export function cleanDescription(raw, max = 200) {
-    const s = String(raw ?? '').replace(/[\u0000-\u001f\u007f]+/g, (m) => (/[\t\n\r]/.test(m) ? ' ' : '')).replace(/\s+/g, ' ').trim();
+    const s = String(raw ?? '').replace(BIDI_CONTROLS, '').replace(/[\u0000-\u001f\u007f]+/g, (m) => (/[\t\n\r]/.test(m) ? ' ' : '')).replace(/\s+/g, ' ').trim();
     if (s.length <= max) return s;
     const cut = s.slice(0, max);
     const sp = cut.lastIndexOf(' ');
@@ -216,14 +206,14 @@ a.btn{display:block;padding:.95rem 1rem;border-radius:.9rem;font-weight:600;font
 a.play{background:#6c63ff;box-shadow:0 4px 16px rgba(108,99,255,.4)}
 a.get{background:rgba(255,255,255,.12)}
 .note{color:rgba(255,255,255,.55);font-size:.85rem;margin:.25rem 0 1.5rem}
-a.report{color:rgba(255,255,255,.45);font-size:.8rem}
+a.report{display:inline-block;color:rgba(255,255,255,.75);font-size:.9rem;padding:.6rem .8rem}
 </style>
 </head>
 <body>
 <main>
 ${hero}
-<h1>${e(title)}</h1>
-<p class="desc">${e(description)}</p>
+<h1 dir="auto">${e(title)}</h1>
+<p class="desc" dir="auto">${e(description)}</p>
 <a class="btn play" href="${e(gamePlayNowUrl(id, ch))}">Play now</a>
 <p class="note">Free in your browser. No sign-up needed.</p>
 <a class="btn get" href="${e(installRedirectPath(id, ch, 'page'))}">Get RiddleVerse on Google Play</a>
@@ -277,11 +267,17 @@ function createShareRecorder({ getClient, limiter, log }) {
 const EMAIL_RE = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
 const noStore = (res) => res.set('Cache-Control', 'no-store');
 
-function reportPage() {
-    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Report received | RiddleVerse</title></head>
-<body style="margin:0;background:#1a1a2e;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center"><main style="max-width:24rem;padding:1.5rem"><h1 style="font-size:1.4rem">Report received</h1><p>Thank you. This game has been flagged for review.</p><p><a style="color:#fff" href="/play">Play other free games</a></p></main></body></html>
+// What a report actually does: one counted row in puzzle_events when it passes the bot, GPC/DNT and rate-limit checks, and a prefilled
+// email only when SHARE_REPORT_EMAIL is set. Nothing queues it, flags the game or hides it, so this text promises none of that.
+// Wording is the owner's to approve before SHARE_PAGE_ENABLED is turned on (docs/share-loop.md).
+const REPORT_STYLE = 'margin:0;background:#1a1a2e;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center';
+const reportShell = (title, heading, text) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} | RiddleVerse</title></head>
+<body style="${REPORT_STYLE}"><main style="max-width:24rem;padding:1.5rem"><h1 style="font-size:1.4rem">${heading}</h1><p>${text}</p><p><a style="color:#fff" href="/play">Play other free games</a></p></main></body></html>
 `;
-}
+export const reportPage = () => reportShell('Thanks for letting us know', 'Thanks for letting us know',
+    'We do not review each report individually and we cannot reply to it.');
+export const reportInvalidPage = () => reportShell('Report link not valid', 'That report link is not valid',
+    'We could not tell which game you meant, so nothing was reported.');
 
 /**
  * Express router. deps are injectable for tests: getClient (Supabase), env, inspectThumbnail, limiter, log.
@@ -330,7 +326,7 @@ export function createShareRouter({ getClient, env = process.env, inspectThumbna
         if (!sharePageEnabled(env)) return next();
         const gameId = req.query?.g;
         noStore(res);
-        if (!isGameId(gameId)) return res.status(200).type('html').send(reportPage());
+        if (!isGameId(gameId)) return res.status(400).type('html').send(reportInvalidPage());
         record('share_report', req);
         const to = String(env?.SHARE_REPORT_EMAIL ?? '').trim();
         if (EMAIL_RE.test(to)) {

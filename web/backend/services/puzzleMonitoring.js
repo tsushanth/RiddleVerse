@@ -16,9 +16,8 @@ export const WEB_PLAY_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 // Sharing and channel events (Android and web): who shared what through which channel, how deep links and the Telegram promos
 // perform. `channel` is a short [a-z0-9_] label (telegram, whatsapp, other, banner, result, settings, ...). share_open, the
 // server-side "someone opened a shared link" event, is written by the server itself and is NOT accepted from clients.
-// install_referrer: the app read a share-link Play install referrer on its first launch (puzzle_type 'app', channel = the share channel).
-export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta', 'install_referrer']);
-const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', 'install_referrer']); // may use the reserved puzzle_type 'app'
+export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta']);
+const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta']); // may use the reserved puzzle_type 'app'
 export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
 const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
 // Install-funnel events (no puzzle): puzzle_type is the fixed placeholder 'app'; they carry funnelStep / daysSinceInstall only.
@@ -81,7 +80,7 @@ export function validatePayload(body, now = Date.now()) {
             return null; // 'app' is reserved for funnel events; keep it out of puzzle stats
         }
         const isChannel = CHANNEL_EVENT_TYPES.has(e.type);
-        if (isChannel && (e.type === 'telegram_cta' || e.type === 'install_referrer') && e.puzzleType !== APP_PUZZLE_TYPE) return null;
+        if (isChannel && e.type === 'telegram_cta' && e.puzzleType !== APP_PUZZLE_TYPE) return null;
         let eventTs = null;
         if (typeof e.ts === 'number' && Number.isFinite(e.ts)) {
             eventTs = new Date(Math.min(Math.max(e.ts, now - DAY), now + DAY)).toISOString();

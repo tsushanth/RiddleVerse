@@ -65,7 +65,7 @@ setTimeout(function(){
     +'<a href="#" onclick="location.reload();return false" style="'+btn+'background:#6C63FF;box-shadow:0 4px 16px rgba(108,99,255,0.4)">Play again</a>'
     +'<a href="/play" style="'+btn+'background:rgba(255,255,255,0.12)">Play another game</a>'
     +'<a href="'+IH+'" style="'+btn+'background:rgba(255,255,255,0.12)">Create your own game in the app</a>'
-    +'<a href="'+RH+'" style="display:block;color:rgba(255,255,255,0.45);padding:6px;text-decoration:underline;font-size:12px">Report this game</a>'
+    +'<a href="'+RH+'" style="display:block;color:rgba(255,255,255,0.75);padding:12px;text-decoration:underline;font-size:14px">Report this game</a>'
     +'</div>';
   document.body.appendChild(o);
 },1500);

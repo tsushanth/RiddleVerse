@@ -1,0 +1,213 @@
+{
+  "scheme": "install-referrer-v1",
+  "note": "Shared by Android InstallReferrerParser (Kotlin test), the server allow-list (backend test) and the share-page link builder (backend test). Keep byte-identical in every branch that carries it. See docs/install-referrer.md.",
+  "labels": [
+    "none",
+    "organic",
+    "invite",
+    "share",
+    "web",
+    "ads",
+    "other"
+  ],
+  "cases": [
+    {
+      "name": "missing referrer",
+      "referrer": null,
+      "label": "none"
+    },
+    {
+      "name": "empty string",
+      "referrer": "",
+      "label": "none"
+    },
+    {
+      "name": "blank string",
+      "referrer": "   ",
+      "label": "none"
+    },
+    {
+      "name": "play organic",
+      "referrer": "utm_source=google-play&utm_medium=organic",
+      "label": "organic"
+    },
+    {
+      "name": "play no campaign data, decoded",
+      "referrer": "utm_source=(not set)&utm_medium=(not set)",
+      "label": "none"
+    },
+    {
+      "name": "play no campaign data, encoded",
+      "referrer": "utm_source=(not%20set)&utm_medium=(not%20set)",
+      "label": "none"
+    },
+    {
+      "name": "share page link, telegram, with game",
+      "referrer": "utm_source=rv_share&utm_medium=telegram&utm_campaign=custom_game&utm_content=3f2c9a54-1111-4222-8333-444455556666",
+      "label": "share",
+      "producer": "share_page",
+      "args": {
+        "gameId": "3f2c9a54-1111-4222-8333-444455556666",
+        "channel": "telegram"
+      }
+    },
+    {
+      "name": "share page link, telegram, no game",
+      "referrer": "utm_source=rv_share&utm_medium=telegram&utm_campaign=custom_game",
+      "label": "share",
+      "producer": "share_page",
+      "args": {
+        "gameId": null,
+        "channel": "telegram"
+      }
+    },
+    {
+      "name": "share page link, whatsapp, with game",
+      "referrer": "utm_source=rv_share&utm_medium=whatsapp&utm_campaign=custom_game&utm_content=3f2c9a54-1111-4222-8333-444455556666",
+      "label": "share",
+      "producer": "share_page",
+      "args": {
+        "gameId": "3f2c9a54-1111-4222-8333-444455556666",
+        "channel": "whatsapp"
+      }
+    },
+    {
+      "name": "share page link, whatsapp, no game",
+      "referrer": "utm_source=rv_share&utm_medium=whatsapp&utm_campaign=custom_game",
+      "label": "share",
+      "producer": "share_page",
+      "args": {
+        "gameId": null,
+        "channel": "whatsapp"
+      }
+    },
+    {
+      "name": "share page link, other, with game",
+      "referrer": "utm_source=rv_share&utm_medium=other&utm_campaign=custom_game&utm_content=3f2c9a54-1111-4222-8333-444455556666",
+      "label": "share",
+      "producer": "share_page",
+      "args": {
+        "gameId": "3f2c9a54-1111-4222-8333-444455556666",
+        "channel": "other"
+      }
+    },
+    {
+      "name": "share page link, other, no game",
+      "referrer": "utm_source=rv_share&utm_medium=other&utm_campaign=custom_game",
+      "label": "share",
+      "producer": "share_page",
+      "args": {
+        "gameId": null,
+        "channel": "other"
+      }
+    },
+    {
+      "name": "share page link, whole value encoded",
+      "referrer": "utm_source%3Drv_share%26utm_medium%3Dtelegram%26utm_campaign%3Dcustom_game%26utm_content%3D3f2c9a54-1111-4222-8333-444455556666",
+      "label": "share"
+    },
+    {
+      "name": "share page link, encoded twice",
+      "referrer": "utm_source%253Drv_share%2526utm_medium%253Dwhatsapp%2526utm_campaign%253Dcustom_game",
+      "label": "share"
+    },
+    {
+      "name": "share page link, upper case source",
+      "referrer": "UTM_SOURCE=RV_SHARE&utm_medium=telegram",
+      "label": "share"
+    },
+    {
+      "name": "share page link, odd medium still share",
+      "referrer": "utm_source=rv_share&utm_medium=Bad%20Chan&utm_content=nope",
+      "label": "share"
+    },
+    {
+      "name": "web play page link",
+      "referrer": "utm_source=web&utm_medium=play_page&utm_campaign=sudoku",
+      "label": "web",
+      "producer": "web_play_page",
+      "args": {
+        "campaign": "sudoku"
+      }
+    },
+    {
+      "name": "web play page link, index",
+      "referrer": "utm_source=web&utm_medium=play_page&utm_campaign=index",
+      "label": "web",
+      "producer": "web_play_page",
+      "args": {
+        "campaign": "index"
+      }
+    },
+    {
+      "name": "web play page link, whole value encoded",
+      "referrer": "utm_source%3Dweb%26utm_medium%3Dplay_page%26utm_campaign%3Ddaily",
+      "label": "web"
+    },
+    {
+      "name": "invite link (reserved, no producer yet)",
+      "referrer": "utm_source=share&utm_medium=invite&utm_campaign=ref&ref=AB12CD34",
+      "label": "invite"
+    },
+    {
+      "name": "invite by medium only",
+      "referrer": "utm_medium=INVITE",
+      "label": "invite"
+    },
+    {
+      "name": "a bare ref= parameter is not an invite",
+      "referrer": "ref=AB12CD34",
+      "label": "other"
+    },
+    {
+      "name": "plain utm_source=share",
+      "referrer": "utm_source=share&utm_medium=app_share",
+      "label": "share"
+    },
+    {
+      "name": "ads by gclid",
+      "referrer": "gclid=abc123&utm_medium=cpc",
+      "label": "ads"
+    },
+    {
+      "name": "ads by gclid alone",
+      "referrer": "gclid=abc123",
+      "label": "ads"
+    },
+    {
+      "name": "ads by medium",
+      "referrer": "utm_medium=cpc&utm_source=google",
+      "label": "ads"
+    },
+    {
+      "name": "newsletter",
+      "referrer": "utm_source=newsletter&utm_medium=email",
+      "label": "other"
+    },
+    {
+      "name": "html garbage",
+      "referrer": "<script>alert(1)</script>",
+      "label": "other"
+    },
+    {
+      "name": "percent garbage",
+      "referrer": "%%%&&==",
+      "label": "other"
+    },
+    {
+      "name": "longer than 1024 chars",
+      "referrer": "utm_source=rv_share&utm_content=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "label": "other"
+    },
+    {
+      "name": "rv_share is not matched as a substring",
+      "referrer": "utm_source=not_rv_share&utm_medium=telegram",
+      "label": "other"
+    },
+    {
+      "name": "first duplicate key wins",
+      "referrer": "utm_source=google-play&utm_medium=organic&utm_source=rv_share",
+      "label": "organic"
+    }
+  ]
+}

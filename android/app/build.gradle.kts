@@ -31,8 +31,8 @@ android {
         // API base URL for sharing games
         buildConfigField("String", "API_BASE_URL", "\"https://puzzleverseai.com\"")
 
-        // Share loop for created games: a Share button on the creator's "game ready" card, and reading the Play install referrer
-        // of a share link on first launch (reported as the install_referrer event). OFF: flip to true in the release that turns it on.
+        // Share loop for created games: a Share button on the "game ready" card. OFF: flip to true in the release that turns it on.
+        // (Attributing installs that came from a shared game is the install referrer reader's job: docs/install-referrer.md.)
         buildConfigField("boolean", "SHARE_LOOP_ENABLED", "false")
     }
 
@@ -203,7 +203,6 @@ dependencies {
     implementation(project(":ratingkit"))
     implementation("com.github.tiktok:tiktok-business-android-sdk:1.6.0")
     implementation(libs.play.services.fido)
-    implementation(libs.installreferrer) // Play Install Referrer API: attributes installs that came from a shared game link
     // AdMob Mediation Test Suite is a developer tool: debug builds only. In release it shipped 4 extra
     // activities that the Play pre-launch crawler launched without extras (NPE in NetworkDetailActivity).
     debugImplementation(libs.mediation.test.suite)

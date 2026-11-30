@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'http';
+import fs from 'fs';
 import express from 'express';
 import {
     sharePageEnabled, gameEndCtaEnabled, isGameId, shareChannel,
     gameShareUrl, gamePlayNowUrl, installRedirectPath, reportRedirectPath,
-    installReferrer, playStoreGameUrl, parseInstallReferrer,
+    installReferrer, playStoreGameUrl, REFERRER_SOURCE, reportPage, reportInvalidPage,
     isPlaceholderThumbnail, PLACEHOLDER_THUMBNAIL, chooseOgImage, cleanDescription,
     renderSharePage, createThumbnailInspector, shareEventRow, createShareRouter, FALLBACK_OG_IMAGE,
 } from '../services/sharePage.js';
@@ -83,15 +84,37 @@ test('installReferrer / playStoreGameUrl without a valid id still attribute the 
     assert.ok(playStoreGameUrl({ gameId: null, channel: 'x y' }).includes('utm_medium%3Dother'));
 });
 
-test('parseInstallReferrer: round trip, and rejects anything that is not ours', () => {
-    const r = installReferrer({ gameId: ID, channel: 'whatsapp' });
-    assert.deepEqual(parseInstallReferrer(r), { source: 'share', channel: 'whatsapp', gameId: ID });
-    assert.deepEqual(parseInstallReferrer(encodeURIComponent(r)), { source: 'share', channel: 'whatsapp', gameId: ID });
-    assert.deepEqual(parseInstallReferrer('utm_source=rv_share&utm_medium=telegram&utm_campaign=custom_game'), { source: 'share', channel: 'telegram', gameId: null });
-    assert.deepEqual(parseInstallReferrer(`utm_source=rv_share&utm_medium=Bad%20Chan&utm_content=nope`), { source: 'share', channel: 'other', gameId: null });
-    for (const other of [null, undefined, '', 'utm_source=google-play&utm_medium=organic', 'utm_source=facebook_ads&utm_campaign=x', 'garbage', 42, 'x'.repeat(5000)]) {
-        assert.equal(parseInstallReferrer(other), null, String(other).slice(0, 20));
+// The label scheme (docs/install-referrer.md) is read by the Android reader in another branch/PR, and enforced here only through the
+// shared fixture: the strings below must equal what the page builds, and the fixture says each one is labelled `share`.
+const referrerFixture = JSON.parse(fs.readFileSync(new URL('./fixtures/install-referrer-labels.json', import.meta.url), 'utf8'));
+
+test('referrer scheme: every share_page case in the shared fixture is exactly what the page builds, and is labelled share', () => {
+    const cases = referrerFixture.cases.filter((c) => c.producer === 'share_page');
+    assert.ok(cases.length >= 6, 'telegram, whatsapp and other, each with and without a game id');
+    assert.deepEqual([...new Set(cases.map((c) => c.args.channel))].sort(), ['other', 'telegram', 'whatsapp']);
+    assert.ok(cases.some((c) => c.args.gameId) && cases.some((c) => !c.args.gameId));
+    for (const c of cases) {
+        assert.equal(c.label, 'share', c.name);
+        assert.equal(installReferrer(c.args), c.referrer, c.name);
+        // Play hands the app the store URL's referrer parameter decoded once
+        const url = new URL(playStoreGameUrl(c.args));
+        assert.equal(url.searchParams.get('referrer'), c.referrer, c.name);
     }
+});
+
+test('referrer scheme: the page uses the rv_share source the reader labels share, and the doc says so', () => {
+    assert.equal(REFERRER_SOURCE, 'rv_share');
+    assert.ok(referrerFixture.labels.includes('share'));
+    const doc = fs.readFileSync(new URL('../../../docs/install-referrer.md', import.meta.url), 'utf8');
+    assert.ok(doc.includes(`utm_source=${REFERRER_SOURCE}`));
+    assert.ok(doc.includes('install-referrer-labels.json'));
+});
+
+test('referrer scheme: this feature emits no install_referrer event of its own', () => {
+    const src = fs.readFileSync(new URL('../services/sharePage.js', import.meta.url), 'utf8');
+    assert.equal(shareEventRow('install_referrer', { method: 'GET', headers: { 'user-agent': 'Mozilla/5.0' }, query: {} }), null);
+    // the only mentions are comments pointing at the reader's doc
+    for (const line of src.split('\n').filter((l) => l.includes('install_referrer'))) assert.match(line.trim(), /^\/\/|^\*|^\/\*/, line);
 });
 
 // ---------- thumbnails ----------
@@ -163,9 +186,34 @@ test('cleanDescription: collapses whitespace, strips control chars, caps length 
     assert.ok(c.length <= 60);
 });
 
+test('cleanDescription: bidirectional-text controls are removed (an RLO cannot reverse the title), real RTL text is kept', () => {
+    const controls = ['\u200e', '\u200f', '\u061c', '\u202a', '\u202b', '\u202c', '\u202d', '\u202e', '\u2066', '\u2067', '\u2068', '\u2069'];
+    for (const c of controls) assert.equal(cleanDescription(`ab${c}cd`), 'abcd', JSON.stringify(c));
+    assert.equal(cleanDescription('\u202eevil title'), 'evil title');
+    assert.equal(cleanDescription('لعبة ألغاز'), 'لعبة ألغاز');
+});
+
 // ---------- OG tag rendering ----------
 const render = (over = {}) => renderSharePage({ game: TG, channel: 'telegram', inspection: { placeholder: false }, reportEmailConfigured: false, ...over });
 const metaContent = (html, attr, name) => { const m = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`).exec(html); return m ? m[1] : null; };
+
+test('share page: creator text carries dir="auto" and no bidi control reaches the page, og:title or twitter:title', () => {
+    const html = render({ game: { ...TG, title: '\u202eMaze Runner\u2066', description: 'x\u202ey' } });
+    assert.match(html, /<h1 dir="auto">Maze Runner<\/h1>/);
+    assert.match(html, /<p class="desc" dir="auto">xy<\/p>/);
+    assert.ok(!/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/.test(html));
+    const rtl = render({ game: { ...TG, title: 'لعبة ألغاز' } });
+    assert.match(rtl, /<h1 dir="auto">لعبة ألغاز<\/h1>/);
+});
+
+test('share page: the report link is readable (at least 70 percent white on the dark background, 14px or larger, tap padding)', () => {
+    const m = /a\.report\{([^}]*)\}/.exec(render());
+    assert.ok(m, 'a.report rule');
+    const alpha = Number(/color:rgba\(255,255,255,([0-9.]+)\)/.exec(m[1])?.[1]);
+    assert.ok(alpha >= 0.7, `alpha ${alpha}`);
+    assert.ok(Number.parseFloat(/font-size:([0-9.]+)rem/.exec(m[1])?.[1]) >= 0.875);
+    assert.match(m[1], /padding:/);
+});
 
 test('share page: Open Graph and Twitter tags, absolute URLs, noindex, canonical share URL', () => {
     const html = render();
@@ -349,7 +397,11 @@ test('router: report link counts share_report and shows a confirmation; mailto o
     await withApp({ env: { SHARE_PAGE_ENABLED: 'true' } }, async (base, ua, inserted) => {
         const res = await fetch(`${base}/api/share/report?g=${ID}`, { headers: ua, redirect: 'manual' });
         assert.equal(res.status, 200);
-        assert.match(await res.text(), /report/i);
+        const text = await res.text();
+        assert.match(text, /Thanks for letting us know/);
+        // the page must not promise anything the code does not do: nothing queues, flags or reviews a reported game
+        assert.doesNotMatch(text, /flagged|has been (reported|reviewed|removed)|we will (review|look|remove)|under review|received/i);
+        assert.match(text, /do not review each report/);
         await settle();
         assert.deepEqual(inserted.map(([, r]) => r.event_type), ['share_report']);
     });
@@ -390,13 +442,27 @@ test('end overlay, web mode: no dead riddleverse:// link, play another, create y
     assert.ok(!s.includes('10</span>'), 'no coin price on the web');
 });
 
+test('router: a report link with no valid game id counts nothing and says so (not a confirmation)', async () => {
+    await withApp({ env: { SHARE_PAGE_ENABLED: 'true' } }, async (base, ua, inserted) => {
+        for (const q of ['', '?g=nope', `?g=${ID}x`]) {
+            const res = await fetch(`${base}/api/share/report${q}`, { headers: ua, redirect: 'manual' });
+            assert.equal(res.status, 400, q);
+            const text = await res.text();
+            assert.match(text, /nothing was reported/);
+            assert.doesNotMatch(text, /Thanks|flagged|received/);
+        }
+        await settle();
+        assert.deepEqual(inserted, []);
+    });
+    assert.ok(reportPage().includes('Thanks for letting us know') && reportInvalidPage().includes('nothing was reported'));
+});
+
 test('end overlay: values reach the script only as escaped JS literals', () => {
     const s = head({ mode: 'web', userId: '</script><script>alert(1)</script>', channel: 'telegram' });
     assert.ok(!s.includes('</script><script>alert(1)'));
 });
 
 // ---------- wiring (server.js cannot be imported in unit tests: it boots the whole backend) ----------
-import fs from 'fs';
 test('server.js: the share router is mounted after the /play pages and before the game assets and game routes; the overlay comes from the module', () => {
     const src = fs.readFileSync(new URL('../server.js', import.meta.url), 'utf8');
     const pages = src.indexOf('app.use(createPlayPagesRouter(');
