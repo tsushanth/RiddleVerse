@@ -1,0 +1,57 @@
+[
+ {
+  "puzzle": {
+   "puzzleId": "srv-1",
+   "puzzleType": "dualcard",
+   "question": "{\"category\":\"Countries\",\"cardA\":{\"name\":\"Russia\",\"area\":\"17.1M km²\",\"pop\":\"144M\",\"continent\":\"Europe/Asia\"},\"cardB\":{\"name\":\"Canada\",\"area\":\"10M km²\",\"pop\":\"38M\",\"continent\":\"North America\"},\"comparison\":\"Which has a larger area?\"}",
+   "answer": "Russia",
+   "options": [
+    "Russia",
+    "Canada"
+   ],
+   "timer": "0:20"
+  },
+  "text": "|0:20|Countries|Dual Card Compare|Russia|area|17.1M km²|pop|144M|continent|Europe/Asia|VS|Canada|area|10M km²|pop|38M|continent|North America|Which has a larger area?|Russia|Canada|"
+ },
+ {
+  "puzzle": {
+   "puzzleId": "srv-2",
+   "puzzleType": "dualcard",
+   "question": {
+    "category": "Animals",
+    "cardA": {
+     "name": "Cheetah",
+     "weight": "50 kg",
+     "speed": "120 km/h"
+    },
+    "cardB": {
+     "name": "Lion",
+     "weight": "190 kg",
+     "speed": "80 km/h"
+    },
+    "comparison": "Which is faster?"
+   },
+   "answer": "Cheetah",
+   "options": [
+    "Lion",
+    "Cheetah"
+   ],
+   "timer": "0:30"
+  },
+  "text": "|0:30|Animals|Dual Card Compare|Cheetah|weight|50 kg|speed|120 km/h|VS|Lion|weight|190 kg|speed|80 km/h|Which is faster?|Lion|Cheetah|"
+ },
+ {
+  "puzzle": {
+   "puzzleId": "srv-3",
+   "puzzleType": "dualcard",
+   "question": "Which is larger?",
+   "answer": "A",
+   "options": [
+    "A",
+    "B"
+   ],
+   "timer": "0:15"
+  },
+  "text": "|0:15|Dual Card Compare|VS|Which is larger?|A|B|"
+ }
+]
