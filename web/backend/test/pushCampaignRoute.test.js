@@ -136,3 +136,34 @@ test('outcomes endpoint returns the per-arm table for a campaign (secret require
     assert.equal(r.body.outcomes[0].opened, 1);
     s.close();
 });
+
+// ------------------------------------------------------------------ review 125: should-fix 8 and 2
+test('S8 callers without the secret cannot use up the scheduler\'s allowance, but are still throttled themselves', async () => {
+    const s = await boot({ env: { PUSH_CAMPAIGN_ENABLED: 'true' } });
+    const statuses = [];
+    for (let i = 0; i < 60; i++) statuses.push((await s.call('POST', '/tick', {}, { [TICK_SECRET_HEADER]: 'wrong' })).status);
+    assert.equal(statuses[0], 401);
+    assert.ok(statuses.includes(429), 'guessing the secret is rate limited');
+    assert.ok(statuses.every((x) => x === 401 || x === 429));
+    const r = await s.call('POST', '/tick', { dryRun: true }, { [TICK_SECRET_HEADER]: SECRET });
+    assert.equal(r.status, 200, 'the scheduler was locked out by other callers');
+    s.close();
+});
+
+test('S2 outcomes lists devices still pending from an old tick (a crashed tick or a failed result write)', async () => {
+    const s = await boot();
+    const row = (i, st, ago) => ({ campaign_id: 'c_test', token_hash: String(i).padStart(64, '0'), arm: 'campaign', status: st, wave: 1, created_at: new Date(NOW.getTime() - ago * 3600e3).toISOString() });
+    s.db.store.push_campaign_sends.push(row(1, 'pending', 5), row(2, 'pending', 2), row(3, 'pending', 0.1), row(4, 'sent', 5), { ...row(5, 'holdout', 9), arm: 'holdout' });
+    const r = await s.call('GET', '/outcomes?campaign=c_test', null, { [TICK_SECRET_HEADER]: SECRET });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.stalePending, 2, 'pending for more than an hour');
+    s.close();
+});
+
+test('B1 through the route: PUSH_CAMPAIGN_KILL=yes sends nothing', async () => {
+    const s = await boot({ env: { PUSH_CAMPAIGN_ENABLED: 'true', PUSH_CAMPAIGN_KILL: 'yes' } });
+    const r = await s.call('POST', '/tick', {}, { [TICK_SECRET_HEADER]: SECRET });
+    assert.equal(r.body.skipped, 'killed');
+    assert.equal(s.fm.batches.length, 0);
+    s.close();
+});

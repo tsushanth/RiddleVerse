@@ -1,9 +1,12 @@
 // A small in-memory stand-in for the supabase-js query builder (the parts the push campaign uses). Records every call
 // so tests can prove that a path wrote nothing. No network.
-export function fakeSupabase(seed = {}, { failOn = {}, rpc = {}, uniqueKeys = {} } = {}) {
+// failOn[key] may be a function (callNumber) => error | null to fail only some calls. shuffleTies: rows that tie on every
+// order() column come back in a random order on each query, like an unordered tie in Postgres (paging then needs a unique key).
+export function fakeSupabase(seed = {}, { failOn = {}, rpc = {}, uniqueKeys = {}, shuffleTies = false } = {}) {
     const store = {};
     for (const [t, rows] of Object.entries(seed)) store[t] = rows.map((r) => ({ ...r }));
     const calls = [];
+    const callCount = {};
     const table = (t) => (store[t] ||= []);
     return {
         store,
@@ -21,7 +24,10 @@ export function fakeSupabase(seed = {}, { failOn = {}, rpc = {}, uniqueKeys = {}
             const keyOf = (row) => (uniqueKeys[name] || ['id']).map((k) => row[k]).join('|');
             const run = () => {
                 calls.push(`${q.op} ${name}`);
-                const fail = failOn[`${q.op} ${name}`];
+                const key = `${q.op} ${name}`;
+                callCount[key] = (callCount[key] || 0) + 1;
+                const failSpec = failOn[key];
+                const fail = typeof failSpec === 'function' ? failSpec(callCount[key]) : failSpec;
                 if (fail) return { data: null, error: fail };
                 const rows = table(name);
                 if (q.op === 'insert' || q.op === 'upsert') {
@@ -44,9 +50,15 @@ export function fakeSupabase(seed = {}, { failOn = {}, rpc = {}, uniqueKeys = {}
                 }
                 let found = rows.filter(matches);
                 const count = found.length;
-                if (q.order) {
-                    const { col, asc } = q.order;
-                    found = [...found].sort((a, b) => (String(a[col]) < String(b[col]) ? -1 : String(a[col]) > String(b[col]) ? 1 : 0) * (asc ? 1 : -1));
+                if (shuffleTies) found = [...found].sort(() => Math.random() - 0.5);
+                if (q.orders?.length) {
+                    found = [...found].sort((a, b) => {
+                        for (const { col, asc } of q.orders) {
+                            const c = String(a[col]) < String(b[col]) ? -1 : String(a[col]) > String(b[col]) ? 1 : 0;
+                            if (c) return c * (asc ? 1 : -1);
+                        }
+                        return 0;
+                    });
                 }
                 return { data: found.slice(q.from, q.from + q.limit).map((r) => ({ ...r })), error: null, count: q.count ? count : null };
             };
@@ -61,7 +73,8 @@ export function fakeSupabase(seed = {}, { failOn = {}, rpc = {}, uniqueKeys = {}
                 lt(col, v) { q.filters.push((r) => r[col] != null && String(r[col]) < String(v)); return api; },
                 in(col, list) { q.filters.push((r) => list.includes(r[col])); return api; },
                 is(col, v) { q.filters.push((r) => (v === null ? r[col] == null : r[col] === v)); return api; },
-                order(col, o) { q.order = { col, asc: o?.ascending !== false }; return api; },
+                not(col, op, v) { q.filters.push((r) => (op === 'is' && v === null ? r[col] != null : r[col] !== v)); return api; },
+                order(col, o) { (q.orders ||= []).push({ col, asc: o?.ascending !== false }); calls.push(`order ${name} ${col}`); return api; },
                 limit(n) { q.limit = n; return api; },
                 range(a, b) { q.from = a; q.limit = b - a + 1; return api; },
                 then(resolve, reject) { return Promise.resolve(run()).then(resolve, reject); },

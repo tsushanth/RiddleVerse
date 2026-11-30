@@ -126,3 +126,12 @@ test('POST /register-fcm-token stores notificationsEnabled only when it is a boo
         assert.ok(!('notifications_enabled' in row()), JSON.stringify(v));
     }
 });
+
+test('S7 storeFCMToken itself ignores a notifications flag that is not a real boolean', async () => {
+    missingColumns = new Set();
+    for (const v of ['false', 'true', 0, 1, 'yes', {}, []]) {
+        calls.length = 0;
+        await storeFCMToken('u@example.test', 'uid', 'tok', 'android', null, null, v);
+        assert.ok(!('notifications_enabled' in row()), JSON.stringify(v));
+    }
+});

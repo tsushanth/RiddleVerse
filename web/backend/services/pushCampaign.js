@@ -93,7 +93,7 @@ function must({ data, error, count }, what) {
 }
 const chunks = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
 
-async function loadSendRows(db, campaignId) {
+export async function loadSendRows(db, campaignId) {
     const out = [];
     for (let from = 0; out.length < MAX_TOKEN_ROWS; from += PAGE) {
         const { data } = must(await db.from('push_campaign_sends')
@@ -105,7 +105,7 @@ async function loadSendRows(db, campaignId) {
     return out;
 }
 
-async function readTokenRows(db, cutoffIso) {
+export async function readTokenRows(db, cutoffIso) {
     // install_id and notifications_enabled come from 20261129130100_push_token_device_fields.sql. A database without them
     // still works: devices then dedupe per token only and are assumed reachable.
     let optional = ['install_id', 'notifications_enabled'];
