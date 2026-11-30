@@ -214,9 +214,223 @@ const trail = {
   ],
 }
 
-export const TUTORIALS = { lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail }
 
-export { LINKUP_GROUPS, TRAIL_PATH }
+// ---- Sudoku: 4x4 with 2x2 boxes (cage id = box). Unique solution, every step is a single candidate ----
+// Solution: 1 2 3 4 / 3 4 1 2 / 2 1 4 3 / 4 3 2 1
+const box = (i) => ['A', 'A', 'B', 'B', 'A', 'A', 'B', 'B', 'C', 'C', 'D', 'D', 'C', 'C', 'D', 'D'][i]
+const sd = (i, v) => (v ? { v: String(v), tone: 'given', cage: box(i) } : { v: '', tone: '', cage: box(i) })
+const SUDOKU_GIVENS = { 0: 1, 3: 4, 5: 4, 8: 2, 11: 3, 14: 2 }
+const sudoku = {
+  slug: 'sudoku',
+  title: 'Sudoku',
+  board: { kind: 'cages', rows: 4, cols: 4, cells: Array.from({ length: 16 }, (_, i) => sd(i, SUDOKU_GIVENS[i])) },
+  steps: [
+    { say: 'Fill the grid with 1 to 4 so every row, every column and every 2×2 box holds each digit exactly once. (Full puzzles are 9×9; the idea is the same.)' },
+    { say: 'The boxes are the four tinted blocks. Start where the rules leave only one choice for a cell.', focus: [0, 3, 5, 8, 11, 14] },
+    {
+      say: 'The top row has 1 and 4, so it needs 2 and 3. The third column already holds a 2 at the bottom, so this cell cannot be 2: it must be 3. Tap it.',
+      tap: { cell: 2, set: { 2: fill('3'), 1: fill('2') }, ok: 'Which leaves 2 for the other empty cell in the row.' },
+    },
+    {
+      say: 'Left column: it has a 1 at the top and a 2 lower down, and the second row already has a 4. Only 3 fits the empty cell in the second row. Tap it.',
+      tap: { cell: 4, set: { 4: fill('3') } },
+    },
+    {
+      say: 'The second row now has 3 and 4, so its two empty cells are 1 and 2. The third column already has a 3 and a 2, so the cell under the top box is 1 and the last one is 2. Tap the 1.',
+      tap: { cell: 6, set: { 6: fill('1'), 7: fill('2') } },
+    },
+    {
+      say: 'Third row: it has 2 and 3 and needs 1 and 4. The second column already has a 4, so the cell there is 1. Tap it.',
+      tap: { cell: 9, set: { 9: fill('1') } },
+    },
+    {
+      say: 'The last empty cell in the third row can only be 4. Tap it.',
+      tap: { cell: 10, set: { 10: fill('4') } },
+    },
+    {
+      say: 'Bottom row: the first column has 1, 3 and 2, so its bottom cell is 4; then the rest fall into place. Tap it.',
+      tap: { cell: 12, set: { 12: fill('4'), 13: fill('3'), 15: fill('1') }, ok: 'Every row, column and box holds 1 to 4 once.' },
+    },
+    { say: 'Solved! Every puzzle has exactly one solution, so you can always reason your way to it. Scan for a row, column or box that is missing only one or two digits and start there.' },
+  ],
+}
+
+// ---- Binary Grid: 4x4, solved with the pair, gap and balance rules ----
+// Solution: 0011 / 0101 / 1010 / 1100
+const bit = (v) => (v === undefined ? { v: '', tone: '' } : { v: String(v), tone: 'given' })
+const BIN_GIVENS = { 2: 1, 8: 1, 10: 1, 15: 0 }
+const binaryGrid = {
+  slug: 'binarygrid',
+  title: 'Binary Grid',
+  board: { kind: 'plain', rows: 4, cols: 4, cells: Array.from({ length: 16 }, (_, i) => bit(BIN_GIVENS[i])) },
+  steps: [
+    { say: 'Fill every cell with a 0 or a 1. No more than two equal digits may touch in a row or column, every row and column needs as many 0s as 1s, and no two rows (or columns) may be identical.' },
+    {
+      say: 'Third row: 1 _ 1. A 0 must go in the middle, because three 1s in a row are not allowed. The row then holds two 1s, so its last cell is 0. Tap the middle cell.',
+      tap: { cell: 9, set: { 9: fill('0'), 11: fill('0') }, ok: 'The same trick works in columns.' },
+    },
+    {
+      say: 'Third column: a 1 above and a 1 below the gap, so the gap is 0, and then the column has two 1s, so its last cell is 0. Tap the gap.',
+      tap: { cell: 6, set: { 6: fill('0'), 14: fill('0') } },
+    },
+    {
+      say: 'Bottom row ends with 0 0. Two equal digits side by side force the cell next to them to be the opposite digit: 1. The row then needs a second 1 at the start. Tap the cell next to the pair.',
+      tap: { cell: 13, set: { 13: fill('1'), 12: fill('1') } },
+    },
+    {
+      say: 'First column: two 1s together at the bottom, so the cell above them is 0. Tap it.',
+      tap: { cell: 4, set: { 4: fill('0') } },
+    },
+    {
+      say: 'Second row: 0 _ 0 means the gap is 1, and then the row holds two 0s, so its last cell is 1. Tap the gap.',
+      tap: { cell: 5, set: { 5: fill('1'), 7: fill('1') } },
+    },
+    {
+      say: 'The top row and top two columns each still need an equal count of 0s and 1s: fill what is left. Tap the top-left cell.',
+      tap: { cell: 0, set: { 0: fill('0'), 1: fill('0'), 3: fill('1') }, ok: 'No two rows match and no two columns match.' },
+    },
+    { say: 'Solved! Two equal digits side by side force both ends, a gap between equal digits is the opposite digit, and a line that already has its fill of one digit gets the other.' },
+  ],
+}
+
+// ---- Crowns: 4x4, regions A purple, B blue, C yellow, D pink; one crown per row, column and region, none touching ----
+// Regions: A A B B / A A B B / C B B B / D D D D.  Solution cells: 1, 7, 8, 14
+const REGIONS = ['A', 'A', 'B', 'B', 'A', 'A', 'B', 'B', 'C', 'B', 'B', 'B', 'D', 'D', 'D', 'D']
+const crown = { v: '♛', tone: 'crown' }
+const cross = { v: '×', tone: 'x' }
+const xs = (list) => Object.fromEntries(list.map((i) => [i, cross]))
+const twoTaps = (cell, rest, ok) => ({
+  taps: { list: [{ cell, set: { [cell]: cross } }, { cell, set: { [cell]: crown, ...rest } }], ok },
+})
+const crowns = {
+  slug: 'crowns',
+  title: 'Crowns',
+  board: { kind: 'cages', rows: 4, cols: 4, cells: REGIONS.map((cage) => ({ v: '', tone: '', cage })) },
+  steps: [
+    { say: 'Place exactly one crown in each row, each column and each coloured region. No two crowns may touch, even diagonally.' },
+    { say: 'The four colours are the four regions. Look for a region where a crown can only go in one place.', focus: [8] },
+    {
+      say: 'The yellow region is a single square, so its crown must go there. Tap it once for an X, then tap it again for a crown.',
+      ...twoTaps(8, xs([0, 4, 5, 9, 10, 11, 12, 13]), 'A crown rules out its row, its column, its neighbours and the rest of its region. An X means a crown cannot go there.'),
+    },
+    {
+      say: 'In the purple region only one square is left without an X. Tap it twice.',
+      ...twoTaps(1, xs([2, 3, 6])),
+    },
+    {
+      say: 'The blue region has one square left as well. Tap it twice.',
+      ...twoTaps(7, xs([15])),
+    },
+    {
+      say: 'Only one square is free in the pink region: the last crown. Tap it twice.',
+      ...twoTaps(14, {}, 'One crown in every row, column and region, and none touch.'),
+    },
+    { say: 'Solved! Look for a colour that fits in only one row or column: its crown is there, which rules out the rest of that line. A third tap clears a square.' },
+  ],
+}
+
+// ---- Slide Tiles: 3x3, three slides ----
+const tile = (v, i) => ({ v: String(v), tone: v === i + 1 ? 'home' : 'tile' })
+const gap = { v: '', tone: 'gap' }
+const slideTiles = {
+  slug: 'slidetiles',
+  title: 'Slide Tiles',
+  board: { kind: 'plain', rows: 3, cols: 3, cells: [tile(1, 0), tile(2, 1), tile(3, 2), tile(4, 3), tile(8, 4), tile(5, 5), tile(7, 6), gap, tile(6, 8)] },
+  steps: [
+    { say: 'Slide the numbered tiles into order, 1 to 8, with the empty space in the bottom right corner.', focus: [7] },
+    {
+      say: 'Tap a tile in the same row or column as the empty space to slide it in. The 8 is right above the gap: tap it.',
+      tap: { cell: 4, set: { 7: tile(8, 7), 4: gap } },
+    },
+    {
+      say: 'The gap is in the middle now. The 5 sits to its right: tap it to slide it left.',
+      tap: { cell: 5, set: { 4: tile(5, 4), 5: gap } },
+    },
+    {
+      say: 'One more: the 6 is below the gap. Tap it.',
+      tap: { cell: 8, set: { 5: tile(6, 5), 8: gap }, ok: 'The numbers are in order and the gap is in the corner.' },
+    },
+    { say: 'Solved! On a bigger board, solve the top row first, then the next one, and leave the last two rows for the end.' },
+  ],
+}
+
+// ---- Word Guess: guess CRANE in three tries (rows of five letters, cell 15 is Enter) ----
+const WG_ANSWER = 'CRANE'
+const WG_GUESSES = ['STORE', 'BRAKE', 'CRANE']
+const wgFeedback = (guess, answer) => {
+  const res = Array(5).fill('miss')
+  const left = {}
+  for (let i = 0; i < 5; i++) { if (guess[i] === answer[i]) res[i] = 'right'; else left[answer[i]] = (left[answer[i]] || 0) + 1 }
+  for (let i = 0; i < 5; i++) if (res[i] === 'miss' && left[guess[i]] > 0) { res[i] = 'near'; left[guess[i]]-- }
+  return res
+}
+const typed = (row, word) => Object.fromEntries([...word].map((ch, k) => [row * 5 + k, { v: ch, tone: 'typed' }]))
+const scored = (row, word) => Object.fromEntries(wgFeedback(word, WG_ANSWER).map((t, k) => [row * 5 + k, { v: word[k], tone: t }]))
+const wordGuess = {
+  slug: 'wordguess',
+  title: 'Word Guess',
+  answer: WG_ANSWER,
+  board: { kind: 'plain', rows: 3, cols: 5, extra: 1, cells: [...Array.from({ length: 15 }, () => ({ v: '', tone: '' })), { v: 'Enter', tone: 'action' }] },
+  steps: [
+    { say: 'Find the hidden five-letter word in six tries. Type a word and press Enter, and the tiles tell you how close you were.' },
+    {
+      say: 'We typed STORE. Press Enter to submit it.',
+      apply: typed(0, 'STORE'),
+      tap: { cell: 15, set: scored(0, 'STORE'), ok: 'Green: right letter, right place. Yellow: in the word, wrong place. Grey: not in the word.' },
+    },
+    { say: 'Read the clues: E is green (it is the last letter), R is yellow (it is in the word, but not fourth), and S, T and O are grey, so they are not in the word at all.', focus: [3, 4] },
+    {
+      say: 'Next guess: keep the green E, move the R to second place, and try letters we have not used. We typed BRAKE. Press Enter.',
+      apply: typed(1, 'BRAKE'),
+      tap: { cell: 15, set: scored(1, 'BRAKE'), ok: 'R, A and E are green. B and K are grey, so they are not in the word either.' },
+    },
+    {
+      say: 'R, A and E are in place. Fill the gaps with letters we have not ruled out: CRANE. Press Enter.',
+      apply: typed(2, 'CRANE'),
+      tap: { cell: 15, set: scored(2, 'CRANE'), ok: 'Solved in three tries.' },
+    },
+    { say: 'Open with a word that uses common letters, and use every clue from the previous guess. You have six tries.' },
+  ],
+}
+
+// ---- Word Ladder: COLD to WARM in four steps (rows of four letters; row 4 shows the target faintly) ----
+const LADDER = ['COLD', 'CORD', 'WORD', 'WARD', 'WARM']
+const ladderRow = (r, tones) => Object.fromEntries([...LADDER[r]].map((ch, k) => [r * 4 + k, { v: ch, tone: tones[k] || 'miss' }]))
+const ladderCells = Array.from({ length: 20 }, (_, i) => {
+  const r = Math.floor(i / 4), k = i % 4
+  if (r === 0) return { v: LADDER[0][k], tone: 'given' }
+  if (r === 4) return { v: LADDER[4][k], tone: 'clue' }
+  return { v: '', tone: '' }
+})
+const ladderStep = (r, changeAt, say, ok) => ({
+  say,
+  tap: {
+    cell: r * 4 + changeAt,
+    set: Object.fromEntries([...LADDER[r]].map((ch, k) => [r * 4 + k, { v: ch, tone: k === changeAt ? 'right' : 'tile' }])),
+    ok,
+  },
+})
+const wordLadder = {
+  slug: 'wordladder',
+  title: 'Word Ladder',
+  ladder: LADDER,
+  board: { kind: 'plain', rows: 5, cols: 4, cells: ladderCells },
+  steps: [
+    { say: 'Turn COLD into WARM by changing exactly one letter at a time. Every step must be a real word, and you cannot reuse a word. The faint word at the bottom is the target.', focus: [16, 17, 18, 19] },
+    ladderStep(1, 2, 'Change one letter of COLD: L to R makes CORD. Tap the letter that changes.', 'CORD is a word, one letter away from COLD.'),
+    ladderStep(2, 0, 'Now C to W: WORD. Tap the letter that changes.', 'Each step changes exactly one letter.'),
+    ladderStep(3, 1, 'O to A makes WARD, which is one step from the target. Tap the letter that changes.'),
+    {
+      say: 'Last step: D to M makes WARM. Tap the letter that changes.',
+      tap: { cell: 19, set: Object.fromEntries([16, 17, 18, 19].map((i) => [i, { tone: 'right' }])), ok: 'Four steps, which matches the par number: the best possible score.' },
+    },
+    { say: 'Finishing at or close to the par number of steps scores best. Work from both ends: think about which words are one letter away from the target.' },
+  ],
+}
+
+export const TUTORIALS = { lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+
+export { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
 
 export function getTutorial(slug) {
   return TUTORIALS[String(slug || '').toLowerCase()] || null

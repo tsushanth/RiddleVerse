@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TUTORIALS, getTutorial } from '../../src/components/tutorial/tutorialData.js'
 import { boardAt, tapResult, canAdvance, focusCells, isLastStep, validateTutorial, tapList, builtWord, progressOf } from '../../src/components/tutorial/tutorialLogic.js'
-import { LINKUP_GROUPS, TRAIL_PATH } from '../../src/components/tutorial/tutorialData.js'
+import { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
 
 const last = (t) => t.steps.length - 1
 const finalBoard = (t) => boardAt(t, last(t), false)
@@ -232,4 +232,188 @@ test('multi-tap steps: progress is counted, taps must come in order, Next waits 
   assert.equal(canAdvance(t, i, 2), false)
   assert.equal(canAdvance(t, i, 3), true)
   assert.deepEqual(focusCells(t, i, 1), [1])
+})
+
+// ---------- batch 3: Sudoku, Binary Grid, Crowns, Slide Tiles, Word Guess, Word Ladder ----------
+const filledBy = (t, stepIndex, progress = true) => boardAt(t, stepIndex, progress).cells.map((c) => c.v)
+const tapSteps = (t) => t.steps.map((s, i) => [s, i]).filter(([s]) => tapList(s).length)
+
+// Place the cells of a tap's patch in any order, each only when the game's rule forces it. Returns false if some cell is never forced.
+function placeForced(values, set, forcedFn) {
+  const todo = Object.entries(set).map(([k, c]) => [Number(k), c.v])
+  const cur = values.slice()
+  let progressed = true
+  while (todo.length && progressed) {
+    progressed = false
+    for (let k = 0; k < todo.length; k++) {
+      const [i, v] = todo[k]
+      if (forcedFn(cur, i) === v) { cur[i] = v; todo.splice(k, 1); progressed = true; break }
+    }
+  }
+  return todo.length === 0
+}
+
+test('Sudoku 4x4: unique solution, boxes are the four 2x2 blocks, every fill is the only candidate left', () => {
+  const t = TUTORIALS.sudoku
+  const peers = (i) => {
+    const r = Math.floor(i / 4), c = i % 4, s = new Set()
+    for (let k = 0; k < 4; k++) { s.add(r * 4 + k); s.add(k * 4 + c) }
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) s.add((Math.floor(r / 2) * 2 + a) * 4 + Math.floor(c / 2) * 2 + b)
+    s.delete(i); return s
+  }
+  // boxes in the data are the 2x2 blocks
+  const boxes = {}
+  t.board.cells.forEach((c, i) => { (boxes[c.cage] ||= []).push(i) })
+  for (const idxs of Object.values(boxes)) assert.equal(idxs.length, 4)
+  for (const idxs of Object.values(boxes)) assert.equal(new Set(idxs.map((i) => `${Math.floor(Math.floor(i / 4) / 2)}${Math.floor((i % 4) / 2)}`)).size, 1, 'a box is one 2x2 block')
+  // solution count from the givens
+  const g = Array(16).fill(0); for (const [i, v] of Object.entries(SUDOKU_GIVENS)) g[i] = v
+  let count = 0
+  const rec = (k) => {
+    if (count > 1) return
+    while (k < 16 && g[k]) k++
+    if (k === 16) { count++; return }
+    for (let v = 1; v <= 4; v++) if ([...peers(k)].every((p) => g[p] !== v)) { g[k] = v; rec(k + 1); g[k] = 0 }
+  }
+  rec(0)
+  assert.equal(count, 1, 'exactly one solution')
+  const forced = (cur, i) => {
+    const cand = [1, 2, 3, 4].filter((v) => [...peers(i)].every((p) => Number(cur[p] || 0) !== v))
+    return cand.length === 1 ? String(cand[0]) : null
+  }
+  for (const [s, i] of tapSteps(t)) assert.ok(placeForced(filledBy(t, i, false), s.tap.set, forced), `step ${i}: every fill is forced`)
+  const fb = finalBoard(t)
+  assert.ok(isLatin(grid(fb)))
+  const bvals = Object.values(boxes).map((idxs) => idxs.map((i) => fb.cells[i].v).sort().join(''))
+  assert.ok(bvals.every((v) => v === '1234'), 'every box holds 1-4')
+  for (const [i, v] of Object.entries(SUDOKU_GIVENS)) assert.equal(fb.cells[i].v, String(v), 'givens never change')
+})
+
+test('Binary Grid: unique solution, the final grid obeys all three rules, every fill is forced by pair, gap or balance', () => {
+  const t = TUTORIALS.binarygrid
+  const validLine = (l) => l.filter((x) => x === '0').length === 2 && !l.some((x, i) => i < 2 && x === l[i + 1] && x === l[i + 2])
+  const rowsOf = (v) => [0, 1, 2, 3].map((r) => v.slice(r * 4, r * 4 + 4))
+  const colsOf = (v) => [0, 1, 2, 3].map((c) => [0, 1, 2, 3].map((r) => v[r * 4 + c]))
+  const okGrid = (v) => [...rowsOf(v), ...colsOf(v)].every(validLine) && new Set(rowsOf(v).map((r) => r.join(''))).size === 4 && new Set(colsOf(v).map((r) => r.join(''))).size === 4
+  // brute-force solution count from the givens
+  let count = 0
+  for (let m = 0; m < 1 << 16; m++) {
+    const v = Array.from({ length: 16 }, (_, i) => String((m >> i) & 1))
+    if (Object.entries(BIN_GIVENS).every(([i, d]) => v[i] === String(d)) && okGrid(v)) count++
+  }
+  assert.equal(count, 1, 'exactly one solution')
+  const line = (cur, idxs) => idxs.map((i) => cur[i] || null)
+  const forced = (cur, i) => {
+    const r = Math.floor(i / 4), c = i % 4
+    for (const idxs of [[0, 1, 2, 3].map((k) => r * 4 + k), [0, 1, 2, 3].map((k) => k * 4 + c)]) {
+      const l = line(cur, idxs), p = idxs.indexOf(i)
+      for (let a = 0; a < 3; a++) if (l[a] && l[a] === l[a + 1]) for (const e of [a - 1, a + 2]) if (e === p) return l[a] === '0' ? '1' : '0' // pair
+      for (let a = 0; a < 2; a++) if (l[a] && l[a] === l[a + 2] && a + 1 === p) return l[a] === '0' ? '1' : '0' // gap
+      for (const d of ['0', '1']) if (l.filter((x) => x === d).length === 2) return d === '0' ? '1' : '0' // balance
+    }
+    return null
+  }
+  for (const [s, i] of tapSteps(t)) assert.ok(placeForced(filledBy(t, i, false), s.tap.set, forced), `step ${i}: every fill is forced`)
+  const fv = finalBoard(t).cells.map((c) => c.v)
+  assert.ok(okGrid(fv), 'final grid obeys every rule')
+  for (const [i, d] of Object.entries(BIN_GIVENS)) assert.equal(fv[i], String(d))
+})
+
+test('Crowns: the layout has one solution; every crown is the last square of its region; every X is truly ruled out', () => {
+  const t = TUTORIALS.crowns
+  const N = 4
+  const nb = (a, b) => a !== b && Math.abs(Math.floor(a / N) - Math.floor(b / N)) <= 1 && Math.abs((a % N) - (b % N)) <= 1
+  assert.deepEqual(t.board.cells.map((c) => c.cage), REGIONS)
+  assert.equal(new Set(REGIONS).size, 4)
+  // regions are connected
+  for (const id of new Set(REGIONS)) {
+    const cells = REGIONS.map((r, i) => (r === id ? i : -1)).filter((i) => i >= 0)
+    const seen = new Set([cells[0]]); const q = [cells[0]]
+    while (q.length) { const a = q.pop(); for (const b of cells) if (!seen.has(b) && Math.abs(Math.floor(a / N) - Math.floor(b / N)) + Math.abs((a % N) - (b % N)) === 1) { seen.add(b); q.push(b) } }
+    assert.equal(seen.size, cells.length, `region ${id} is connected`)
+  }
+  // solution count by permutation search
+  const perms = (n) => (n === 1 ? [[0]] : perms(n - 1).flatMap((p) => Array.from({ length: n }, (_, k) => [...p.slice(0, k), n - 1, ...p.slice(k)])))
+  const sols = perms(N).map((p) => p.map((c, r) => r * N + c)).filter((cells) => !cells.some((a, x) => cells.some((b, y) => x < y && nb(a, b))) && new Set(cells.map((c) => REGIONS[c])).size === N)
+  assert.equal(sols.length, 1)
+  const placed = []
+  const xed = new Set()
+  t.steps.forEach((s, i) => {
+    const list = tapList(s)
+    if (!list.length) return
+    // two taps on one square: first an X, then a crown (the game cycles empty -> X -> crown)
+    assert.equal(list.length, 2, `step ${i}: two taps per crown`)
+    assert.equal(list[0].cell, list[1].cell)
+    assert.equal(list[0].set[list[0].cell].tone, 'x')
+    assert.equal(list[1].set[list[1].cell].tone, 'crown')
+    const cell = list[0].cell
+    const live = (j) => !xed.has(j) && !placed.includes(j)
+    const regionLive = REGIONS.map((r, j) => (r === REGIONS[cell] && live(j) ? j : -1)).filter((j) => j >= 0)
+    assert.deepEqual(regionLive, [cell], `step ${i}: the crown is the only square left in its region`)
+    placed.push(cell)
+    for (const [k, c] of Object.entries(list[1].set)) {
+      const j = Number(k)
+      if (c.tone !== 'x') continue
+      const reason = placed.some((p) => Math.floor(p / N) === Math.floor(j / N) || p % N === j % N || nb(p, j) || (REGIONS[p] === REGIONS[j] && p !== j))
+      assert.ok(reason, `step ${i}: X at ${j} is ruled out by a placed crown`)
+      xed.add(j)
+    }
+  })
+  assert.deepEqual([...placed].sort((a, b) => a - b), sols[0])
+  const fb = finalBoard(t)
+  assert.equal(fb.cells.filter((c) => c.tone === 'crown').length, 4)
+})
+
+test('Slide Tiles: every slide moves a tile into the neighbouring gap and the board ends in order with the gap in the corner', () => {
+  const t = TUTORIALS.slidetiles
+  let cur = t.board.cells.map((c) => c.v)
+  tapSteps(t).forEach(([s, i]) => {
+    const tapped = s.tap.cell
+    const gapAt = cur.indexOf('')
+    const d = Math.abs(Math.floor(tapped / 3) - Math.floor(gapAt / 3)) + Math.abs((tapped % 3) - (gapAt % 3))
+    assert.equal(d, 1, `step ${i}: the tile is next to the gap`)
+    const next = cur.slice(); next[gapAt] = cur[tapped]; next[tapped] = ''
+    assert.deepEqual(filledBy(t, i, true), next, `step ${i}: the patch equals the real slide`)
+    cur = next
+  })
+  assert.deepEqual(cur, ['1', '2', '3', '4', '5', '6', '7', '8', ''])
+})
+
+test('Word Guess: the colours are the real feedback for each guess, guesses never reuse a known-absent letter, the last guess is the answer', () => {
+  const t = TUTORIALS.wordguess
+  assert.equal(t.answer, WG_ANSWER)
+  const absent = new Set()
+  tapSteps(t).forEach(([s, i], k) => {
+    const guess = WG_GUESSES[k]
+    assert.equal(guess.length, 5)
+    const row = boardAt(t, i, true).cells.slice(k * 5, k * 5 + 5)
+    assert.equal(row.map((c) => c.v).join(''), guess)
+    assert.deepEqual(row.map((c) => c.tone), wgFeedback(guess, WG_ANSWER), `guess ${guess}`)
+    assert.ok([...guess].every((ch) => !absent.has(ch)), `${guess} does not reuse a letter known to be absent`)
+    row.forEach((c, p) => { if (c.tone === 'miss' && !WG_ANSWER.includes(guess[p])) absent.add(guess[p]) })
+    assert.equal(s.tap.cell, 15, 'the tap is Enter')
+  })
+  assert.equal(WG_GUESSES[WG_GUESSES.length - 1], WG_ANSWER)
+  // known feedback cases: duplicates are handled like the real game
+  assert.deepEqual(wgFeedback('EERIE', 'CRANE'), ['miss', 'miss', 'near', 'miss', 'right'])
+})
+
+test('Word Ladder: each step changes exactly one letter, no word repeats, par equals the steps, each tap is the changed letter', () => {
+  const t = TUTORIALS.wordladder
+  assert.deepEqual(t.ladder, LADDER)
+  assert.equal(new Set(LADDER).size, LADDER.length, 'no repeated word')
+  const steps = LADDER.length - 1
+  const changedAt = []
+  for (let r = 1; r < LADDER.length; r++) {
+    const diff = [...LADDER[r]].map((ch, k) => (ch !== LADDER[r - 1][k] ? k : -1)).filter((k) => k >= 0)
+    assert.equal(diff.length, 1, `${LADDER[r - 1]} -> ${LADDER[r]} changes one letter`)
+    changedAt.push(diff[0])
+  }
+  const taps = tapSteps(t).map(([s]) => s.tap.cell)
+  assert.deepEqual(taps, changedAt.map((k, r) => (r + 1) * 4 + k), 'each tap is the changed letter')
+  assert.equal(steps, 4)
+  assert.ok(t.steps.some((s) => /par/.test(s.tap?.ok || '')))
+  const fb = finalBoard(t)
+  for (let r = 0; r < LADDER.length; r++) assert.equal(fb.cells.slice(r * 4, r * 4 + 4).map((c) => c.v).join(''), LADDER[r])
+  assert.ok(fb.cells.slice(16).every((c) => c.tone === 'right'), 'the target is marked reached')
 })
