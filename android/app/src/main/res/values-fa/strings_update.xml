@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">نسخه جدید آماده است. برای تکمیل به‌روزرسانی، برنامه را دوباره راه‌اندازی کنید.</string>
+    <string name="update_ready_restart">راه‌اندازی مجدد</string>
+    <string name="update_ready_later">بعداً</string>
+</resources>
