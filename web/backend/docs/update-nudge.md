@@ -27,11 +27,27 @@ Everything is off unless `UPDATE_NUDGE_ENABLED=true`. Nothing sends on deploy; a
 2. Apply the migration, deploy with the flag on, then `webhook-selftest` (posts a signed test event to the public webhook; no mail). The first send is refused until a verified webhook event is on record.
 3. `dry-run` (counts only; also reports key problems).
 4. `send --wave 1 --size 100 --confirm <fingerprint>`.
-5. Look at `report`. A later wave needs the previous one to have finished, to be at least 24 hours old, to have no complaint, a bounce rate under 2 percent of delivered plus bounced, and delivery events for at least half of its mails.
+5. Look at `report`. A later wave needs the previous one to be complete (it ran to its end), to be at least 24 hours old, to have no complaint, a bounce rate under 2 percent of delivered plus bounced, delivery events for at least half of its mails, and to have taken at least half of its cap (50, 250, 1,000 mails for waves 1, 2, 3) unless the audience ran out.
 
 The ramp is enforced in code: wave 1 at most 100, wave 2 at most 500, wave 3 at most 2,000, every later wave at most 5,000. A bigger `--size` is cut to the cap.
 
-A wave that stops part-way (halt, kill, crash) is not re-run: its unsent remainder is not sent later, and the next wave is available only after `reconcile` closes the interrupted wave.
+Webhook events that match no mail in the ledger yet are kept waiting for it: delivered events for 7 days, bounce and complaint events for 60 days, then deleted. A campaign that stays halted for more than 60 days can therefore lose a complaint or bounce that arrived before its mail was recorded; reconcile such a campaign within 60 days.
+
+## A wave that stopped part-way
+
+Repeating the same `send` for a wave that already has rows in the ledger answers `wave_already_ran`, and the next wave answers `previous_wave_incomplete`. What happens next depends on why the wave stopped (the `stopped` field of the send output):
+
+| Why it stopped | Campaign state | Way on |
+| --- | --- | --- |
+| `state_unreadable` (the campaign state could not be read 4 times in a row, see Stopping) | still `active`, nothing written | When the database answers again, run the same send with `--resume`. |
+| `killed` through `UPDATE_NUDGE_KILL` | still `active` | Unset the variable and run the same send with `--resume`. |
+| `ledger_unconfirmed` | `halted` | `reconcile`. It re-opens the campaign and closes the interrupted wave as partial: the wave is then complete and cannot be resumed, and if it holds less than half of its cap the next wave answers `previous_wave_too_small`. |
+| `complaint`, `bounce_rate`, `send_errors`, `content_invalid`, `provider_auth`, `provider_rejected`, `provider_no_id`, `ledger_unavailable` | `halted` | Not lifted by `reconcile`, and `--resume` is refused while the campaign is halted. Find the cause first; only then set `state='active'` and `halted_reason=null` on the campaign row by hand and finish the wave with `--resume` (without `--resume` the wave stays `wave_already_ran`). |
+| the `kill` command | `killed` | Final. |
+
+`send --wave N --size M --resume --confirm <fingerprint>` finishes wave N. It draws only people who are not yet in the ledger (nobody is mailed twice, nobody held out is mailed), counts the mails already in that wave towards the cap and towards `--size`, and applies every gate of a normal send (wave N-1 must still be complete, settled, clean and confirmed by events). It answers `nothing_to_resume` (the wave has no rows), `wave_already_ran` (the wave is complete), `wave_unsettled` (a row is still `sending`: run `reconcile --abandon-sending` first), `wave_not_latest`, `wave_already_full` (the wave already holds `--size` people), `halted` or `killed`. Without `--resume` nothing changes.
+
+A wave that is complete cannot be topped up, even if it is small. The way out is a new campaign id (`UPDATE_NUDGE_CAMPAIGN`): the 30-day and permanent exclusions carry over, and the ramp starts again at wave 1.
 
 ## When a mail was accepted but the ledger could not record it
 
@@ -43,7 +59,11 @@ It writes each entry to the ledger, closes it, applies webhook events that were 
 
 ## Stopping
 
-`kill` marks the campaign killed in the database; it needs no secret and fails with a message if no campaign row exists. A running send checks `UPDATE_NUDGE_KILL` and reads the campaign state from the database before every mail, so a kill or a halt (for example a complaint) is seen before the next mail goes out. A mail already handed to the provider cannot be recalled. If the state cannot be read (one retry after a short pause), the run stops and halts the campaign with `ledger_unavailable` instead of sending; that halt is not lifted by `reconcile` and needs SQL to reopen.
+`kill` marks the campaign killed in the database; it needs no secret and fails with a message if no campaign row exists. A running send checks `UPDATE_NUDGE_KILL` and reads the campaign state from the database before every mail, so a kill or a halt (for example a complaint) is seen before the next mail goes out. A mail already handed to the provider cannot be recalled; a kill that lands after the read and before the send lets that one mail out, never a second. Complaints seen through the webhook halt the campaign the same way. A complaint that is only on a ledger row (the webhook's halt write failed) is seen at the next batch start (20 mails by default, at most 100).
+
+If the campaign state cannot be read, the read is tried 4 times with pauses of 0.25, 1 and 3.5 seconds (4.75 seconds in all, plus the time each request takes). If every try fails the run stops with `stopped: state_unreadable`: nothing more is sent, the campaign is NOT halted and its row is not written, and the wave is finished later with `send --resume` (see "A wave that stopped part-way"). This costs nothing on a healthy database: the read is the same single select per mail as before and the pauses happen only after a failure.
+
+A row that is missing, or has no usable state, is different: the database answered but what it said makes no sense, so the run halts the campaign with `ledger_unavailable` (and writes a fallback entry if even that halt cannot be recorded). That is not lifted by `reconcile`; someone has to look at the campaign row first.
 
 ## Rotating UPDATE_NUDGE_SECRET
 

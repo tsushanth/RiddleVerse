@@ -75,7 +75,7 @@ test('the per-batch complaint check still works when the complaint is only in th
     assert.equal(campaignRow(w).halted_reason, 'complaint');
 });
 
-test('a per-mail state read that fails stops the run: no further mail, halted as ledger_unavailable', async () => {
+test('a per-mail state read that keeps failing stops the run: no further mail, the campaign row is left untouched', async () => {
     const w = world(300);
     // the first reads (start, batch check, check before mail 1) work; the read before mail 3 fails
     let reads = 0;
@@ -86,14 +86,15 @@ test('a per-mail state read that fails stops the run: no further mail, halted as
     });
     const r = await run(w, { mailer, size: 100, config: cfg({ UPDATE_NUDGE_BATCH_SIZE: '100' }) });
     assert.ok(reads >= 1);
-    assert.equal(r.stopped, 'ledger_unavailable');
+    assert.equal(r.stopped, 'state_unreadable');
     assert.equal(mailer.sent.length, 2, 'nothing is sent after the read failed');
     assert.equal(sendRows(w).length, 2);
     assert.equal(r.skipped, undefined);
+    assert.equal(campaignRow(w).state, 'active', 'not halted: the database could not say anything, so nothing is written');
     assert.equal(campaignRow(w).wave_progress?.[1], undefined);
 });
 
-test('a per-mail state read that throws, or returns no row or an unreadable row, stops the run', async () => {
+test('a per-mail state read that throws stops the run unchanged; one that returns no row or an unusable row halts the campaign', async () => {
     const modes = {
         throws: () => { throw new Error('socket closed'); },
         'no row': null,
@@ -122,7 +123,12 @@ test('a per-mail state read that throws, or returns no row or an unreadable row,
             },
         });
         const r = await run(w, { mailer, size: 100, config: cfg({ UPDATE_NUDGE_BATCH_SIZE: '100' }) });
-        assert.equal(r.stopped, 'ledger_unavailable', name);
+        if (name === 'throws') {
+            assert.equal(r.stopped, 'state_unreadable', name);
+            assert.equal(campaignRow(w).state, 'active', name);
+        } else {
+            assert.equal(r.stopped, 'ledger_unavailable', name); // the database answered but the row is missing or unusable: not a blip
+        }
         assert.equal(mailer.sent.length, 2, name);
     }
 });

@@ -4,9 +4,10 @@
 //   node scripts/updateNudge.mjs preview --out <dir>          renders both variants with placeholder data to files; no database, no send
 //   node scripts/updateNudge.mjs dry-run                      audience counts and expected hold-out split; reads only
 //   node scripts/updateNudge.mjs webhook-selftest             posts a signed test event to the public webhook (no mail); a first send needs one
-//   node scripts/updateNudge.mjs send --wave N --size M --confirm <fingerprint>
+//   node scripts/updateNudge.mjs send --wave N --size M [--resume] --confirm <fingerprint>
 //                                                             the only command that sends; needs UPDATE_NUDGE_ENABLED=true, the
-//                                                             approved fingerprint in UPDATE_NUDGE_APPROVED_FINGERPRINT and --confirm
+//                                                             approved fingerprint in UPDATE_NUDGE_APPROVED_FINGERPRINT and --confirm;
+//                                                             --resume finishes a wave that stopped part-way (see docs/update-nudge.md)
 //   node scripts/updateNudge.mjs report                       mailed vs held-out token refreshes, clicks, unsubscribes, bounces
 //   node scripts/updateNudge.mjs kill                         marks the campaign killed in the ledger (fails loudly if there is no campaign row)
 //   node scripts/updateNudge.mjs reconcile [--abandon-sending]  settles mails the ledger could not record (see docs/update-nudge.md)

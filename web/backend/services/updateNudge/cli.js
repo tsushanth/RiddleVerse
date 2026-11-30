@@ -10,7 +10,7 @@ import { SELFTEST } from './events.js';
 
 export const USAGE = [
     'fingerprint | preview --out <dir> | dry-run | report | kill | reconcile [--abandon-sending] | rotate | webhook-selftest',
-    'send --wave N --size M --confirm <fingerprint>',
+    'send --wave N --size M [--resume] --confirm <fingerprint>',
 ].join('\n');
 
 export async function runCli(argv, { env = process.env, deps, print, error }) {
@@ -69,7 +69,7 @@ export async function runCli(argv, { env = process.env, deps, print, error }) {
     } else if (command === 'send') {
         const auth = await deps.getAuth();
         print(await runWave({
-            db, keys, config, wave: Number.parseInt(flag('wave', '1'), 10), size: Number.parseInt(flag('size', '100'), 10), auth, mailer: deps.createMailer(config),
+            db, keys, config, wave: Number.parseInt(flag('wave', '1'), 10), size: Number.parseInt(flag('size', '100'), 10), resume: rest.includes('--resume'), auth, mailer: deps.createMailer(config),
             isKilled: () => String(env.UPDATE_NUDGE_KILL || '').trim().toLowerCase() === 'true', report: deps.report, log: deps.log || (() => {}),
         }));
     }

@@ -60,7 +60,7 @@ test('a halt for any other reason written to the database also stops the run bef
     assert.equal(mailer.sent.length, 2);
 });
 
-test('a state read that fails before a mail stops the run: no further mail, the campaign is halted ledger_unavailable', async () => {
+test('a state read that fails before a mail stops the run: no further mail; an unreadable state leaves the campaign alone, a missing or unusable row halts it', async () => {
     for (const how of ['error', 'thrown', 'no_state', 'no_row']) {
         const w = world(300);
         const file = tmpFile();
@@ -75,13 +75,15 @@ test('a state read that fails before a mail stops the run: no further mail, the 
         });
         const sleeps = [];
         const r = await run(w, { mailer, size: 100, config: cfg({ UPDATE_NUDGE_FALLBACK_FILE: file }), sleep: async (ms) => { sleeps.push(ms); } });
-        assert.equal(r.stopped, 'ledger_unavailable', how);
         assert.equal(mailer.sent.length, 2, how);
-        assert.ok(sleeps.includes(250), `${how}: one retry after a short pause`);
+        assert.ok([250, 1000, 3500].every((ms) => sleeps.includes(ms)), `${how}: 4 tries with growing pauses`);
         if (how === 'error' || how === 'thrown') {
-            assert.equal(campaignRow(w).state, 'halted', how);
-            assert.equal(campaignRow(w).halted_reason, 'ledger_unavailable', how);
+            assert.equal(r.stopped, 'state_unreadable', how);
+            assert.equal(campaignRow(w).state, 'active', how);
+            assert.equal(campaignRow(w).halted_reason ?? null, null, how);
+            assert.ok(!fs.existsSync(file) || !fs.readFileSync(file, 'utf8').includes('halt_unrecorded'), `${how}: nothing is written to the fallback file`);
         } else {
+            assert.equal(r.stopped, 'ledger_unavailable', how);
             // the halt cannot be recorded on a row that is missing or has no state: the fallback file keeps later runs from sending
             assert.ok(fs.readFileSync(file, 'utf8').includes('halt_unrecorded'), how);
         }
@@ -97,11 +99,12 @@ test('a state read that fails once is retried and the run goes on', async () => 
     assert.equal(mailer.sent.length, 10);
 });
 
-test('a state read that fails when the batch starts sends nothing and halts the campaign (the batch-boundary read fails closed too)', async () => {
+test('a state read that fails when the batch starts sends nothing and leaves the campaign unchanged (the batch-boundary read fails closed too)', async () => {
     const w = world(300, () => ({}), { db: { failOn: { 'select update_nudge_campaigns': (n) => (n >= 3 ? ERR : null) } } });
     const mailer = fakeMailer();
     const r = await run(w, { mailer, size: 100 });
-    assert.equal(r.stopped, 'ledger_unavailable');
+    assert.equal(r.stopped, 'state_unreadable');
+    assert.equal(w.db.store.update_nudge_campaigns[0].state, 'active');
     assert.equal(mailer.sent.length, 0);
     assert.equal(w.db.store.update_nudge_ledger.filter((x) => x.arm === 'send').length, 0);
 });
