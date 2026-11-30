@@ -4,7 +4,7 @@
 --   push_campaigns          one row per campaign: the approved text, the deep link and the go/no-go (status).
 --   push_campaign_sends     one row per device per campaign (the SHA-256 of the push token only: no token, no address).
 --                           Unique on (campaign_id, token_hash), so a device is never sent the same campaign twice.
---                           arm = 'campaign' (sent to) or 'holdout' (assigned, never sent to).
+--                           arm = 'campaign' (sent to) or 'holdout' (assigned, never sent to). status 'unconfirmed' = see below.
 --   push_campaign_outcomes  per campaign and arm: sends, opens and sessions within 24 h, refreshed by the tick.
 --
 -- Opens and sessions come from puzzle_events (event_type 'push_opened' with channel = campaign id, and 'app_open'),
@@ -36,7 +36,7 @@ create table if not exists public.push_campaign_sends (
     token_hash text not null check (token_hash ~ '^[0-9a-f]{64}$'),
     wave int not null,
     arm text not null check (arm in ('campaign', 'holdout')),
-    status text not null check (status in ('pending', 'sent', 'failed', 'holdout')),
+    status text not null check (status in ('pending', 'sent', 'failed', 'holdout', 'unconfirmed')),
     error_code text,
     freshness text,                                -- how recently the token was refreshed: d7, d30, d90, old
     language text,
@@ -44,6 +44,12 @@ create table if not exists public.push_campaign_sends (
     updated_at timestamptz not null default now(),
     primary key (campaign_id, token_hash)
 );
+-- 'unconfirmed': a row left 'pending' by a crash or a failed result write that a person resolved (delivery unknown; the device is
+-- never sent again and is left out of the delivery rate). A copy of this file applied before 'unconfirmed' existed gets the wider
+-- check here (the inline check above is named push_campaign_sends_status_check).
+alter table public.push_campaign_sends drop constraint if exists push_campaign_sends_status_check;
+alter table public.push_campaign_sends add constraint push_campaign_sends_status_check
+    check (status in ('pending', 'sent', 'failed', 'holdout', 'unconfirmed'));
 create index if not exists push_campaign_sends_day_idx on public.push_campaign_sends (created_at) where arm = 'campaign';
 
 create table if not exists public.push_campaign_outcomes (

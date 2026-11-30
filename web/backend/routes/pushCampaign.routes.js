@@ -1,6 +1,8 @@
 // POST /api/push-campaign/tick     one idempotent tick of the staged push campaign (body { dryRun: true } = counts only,
 //                                  body { task: 'validate' } = ask FCM, validate-only, which old tokens are dead; counts only
 //                                  unless PUSH_TOKEN_VALIDATE_ENABLED=true and the body says deactivate: true)
+//                                  body { task: 'resolve_stale' } = count the send-log rows left pending for hours (a crashed tick or a failed
+//                                  result write); with confirm: true and PUSH_CAMPAIGN_ENABLED=true it sets exactly those to 'unconfirmed'
 // GET  /api/push-campaign/outcomes per-arm outcome rows (?campaign=<id>)
 // Called by an external scheduler, so no machine has to be awake on a schedule: the request itself wakes one. Closed unless
 // the request carries PUSH_CAMPAIGN_TICK_SECRET (header below); an unset secret closes it for everyone.
@@ -8,7 +10,7 @@ import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { isAdminKey } from '../middleware/adminKey.js';
 import { reportFailure } from '../utils/failureReporter.js';
-import { campaignConfig, runTick, dryRun, validateTokens } from '../services/pushCampaign.js';
+import { campaignConfig, runTick, dryRun, validateTokens, resolveStalePending, staleReport, STALE_PENDING_HOURS } from '../services/pushCampaign.js';
 
 export const TICK_SECRET_HEADER = 'x-push-campaign-secret';
 const flag = (v) => ['true', '1'].includes(String(v || '').trim().toLowerCase());
@@ -33,6 +35,13 @@ export function createPushCampaignRouter({
                 const limit = Math.min(Math.max(Number.parseInt(req.body.limit, 10) || 2000, 1), 5000);
                 return res.json(await validateTokens({ db, messaging, now: at, olderThanDays: config.freshDays, limit, deactivate: write }));
             }
+            if (req.body?.task === 'resolve_stale') {
+                if (!config.campaignId) return res.json({ skipped: 'no_campaign' });
+                // Writes only when asked to (confirm: true) and only while the campaign switch is on; otherwise it just counts.
+                const write = req.body.confirm === true && config.enabled;
+                const out = await resolveStalePending({ db, campaignId: config.campaignId, now: at, hours: req.body.olderThanHours, confirm: write, log });
+                return res.json(req.body.confirm === true && !config.enabled ? { ...out, skipped: 'disabled' } : out);
+            }
             if (req.body?.dryRun === true) return res.json(await dryRun({ db, config, now: at }));
             return res.json(await runTick({ db, messaging, config, now: at, report, log }));
         } catch (err) {
@@ -46,10 +55,11 @@ export function createPushCampaignRouter({
         if (!/^[a-z0-9_]{1,24}$/.test(campaign)) return res.status(400).json({ error: 'bad_campaign' });
         const { data, error } = await db.from('push_campaign_outcomes').select('*').eq('campaign_id', campaign);
         if (error) return res.status(500).json({ error: 'read_failed' });
-        // Devices claimed more than an hour ago whose result was never recorded (a crashed tick or a failed result write).
-        const old = await db.from('push_campaign_sends').select('token_hash', { count: 'exact' }).eq('campaign_id', campaign).eq('status', 'pending')
-            .lt('created_at', new Date(now().getTime() - 3600e3).toISOString()).limit(1);
-        return res.json({ campaign, outcomes: data || [], stalePending: old.error ? null : (old.count ?? 0) });
+        // stalePending: devices claimed more than STALE_PENDING_HOURS ago whose result was never recorded (a crashed tick or a failed
+        // result write). unconfirmed: those a person has resolved (delivery unknown); they are in `assigned` and in neither `sent` nor `failed`.
+        let stale = { stalePending: null, unconfirmed: null };
+        try { stale = await staleReport({ db, campaignId: campaign, now: now() }); } catch { /* the counts are extra; the outcome rows stand */ }
+        return res.json({ campaign, outcomes: data || [], stalePending: stale.stalePending, staleAfterHours: STALE_PENDING_HOURS, unconfirmed: stale.unconfirmed });
     });
 
     return router;

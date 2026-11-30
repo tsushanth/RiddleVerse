@@ -8,12 +8,26 @@
 // One tick = at most one slice of one wave. Ticks are idempotent: every device gets one row per campaign (unique on
 // campaign_id + token_hash) written BEFORE the send, so a repeated or concurrent tick cannot send to a device twice
 // and a crash can only lose a send, never repeat it. Logs hold the SHA-256 of the token, never the token or an email.
+//
+// A row left `pending` (a crash, or a result write that failed) holds its wave's gate shut on purpose: nobody can tell whether
+// the message went out. A person can resolve such rows after STALE_PENDING_HOURS (resolveStalePending): they become
+// `unconfirmed`, a terminal status that is never re-selected or re-sent, is left out of the delivery-rate denominator and is
+// always counted and reported. The campaign still stops when unconfirmed devices are UNCONFIRMED_STOP_SHARE or more of what it has claimed.
 import crypto from 'node:crypto';
 
 export const HARD_DAILY_CAP = 5000;
 export const FCM_BATCH = 500; // sendEachForMulticast takes at most 500 tokens
 export const DEEP_LINKS = new Set(['daily', 'newest_game']);
 export const HOLDOUT_MIN_PCT = 10;
+// A pending row is only "stale" once no tick can still be writing its result. Nothing here enforces a tick timeout, so the
+// runbook asks for a scheduler call timeout of 30 minutes or less; one FCM call is far shorter, so 2 hours is a wide margin.
+// An operator can ask for longer, never shorter.
+export const STALE_PENDING_HOURS = 2;
+// Unconfirmed devices (delivery unknown) at or above this share of the claimed campaign-arm rows stop the next wave. One lost
+// canary that was replaced by a fresh one sits at about 50 percent and may go on; a second loss reaches about 67 percent.
+export const UNCONFIRMED_STOP_SHARE = 0.6;
+const UNCONFIRMED = 'unconfirmed';
+const MAX_RESOLVE_ROUNDS = 50; // 50 x 500 rows per call; run it again for more
 const CAMPAIGN_ID_RE = /^[a-z0-9_]{1,24}$/;
 const PAGE = 1000;
 const MAX_TOKEN_ROWS = 20000;
@@ -320,7 +334,14 @@ export function waveGate(rows, config, nextWave) {
     const earlier = rows.filter((r) => (r.wave || 0) < nextWave).map((r) => r.wave || 0);
     const prev = Math.max(0, ...earlier);
     const prevRows = rows.filter((r) => r.wave === prev);
-    const arm = prevRows.filter((r) => r.arm === 'campaign');
+    // Unconfirmed devices (resolved by a person: delivery unknown) are left out of the delivery rate, but a campaign whose
+    // claimed devices are mostly unconfirmed has no evidence to go on, so that share stops it.
+    const claimed = rows.filter((r) => (r.wave || 0) < nextWave && r.arm === 'campaign');
+    const unconfirmed = claimed.filter((r) => r.status === UNCONFIRMED).length;
+    if (unconfirmed > 0 && unconfirmed >= UNCONFIRMED_STOP_SHARE * claimed.length) {
+        return { stop: { reason: 'canary_unconfirmed_high', detail: `${unconfirmed} of ${claimed.length} claimed devices unconfirmed` } };
+    }
+    const arm = prevRows.filter((r) => r.arm === 'campaign' && r.status !== UNCONFIRMED);
     if (arm.length === 0) return { skip: 'canary_no_sends' };
     const attempted = arm.filter((r) => r.status === 'sent' || r.status === 'failed').length;
     const min = Math.max(1, Math.min(GATE_MIN_SAMPLE, attempted));
@@ -328,7 +349,7 @@ export function waveGate(rows, config, nextWave) {
     const health = evaluateHealth(prevRows, gated);
     if (health.stop) return { stop: health.stop };
     const delivered = arm.filter((r) => r.status === 'sent').length;
-    if (delivered * 2 < arm.length) return { stop: { reason: 'canary_delivery_low', detail: `${delivered} of ${arm.length} delivered in wave ${prev}` } };
+    if (delivered * 2 < arm.length) return { stop: { reason: 'canary_delivery_low', detail: `${delivered} of ${arm.length} delivered in wave ${prev}${unconfirmed ? `, ${unconfirmed} unconfirmed` : ''}` } };
     return { ok: true };
 }
 
@@ -355,6 +376,45 @@ export async function refreshOutcomes({ db, campaignId, now = new Date() }) {
     } catch {
         return [];
     }
+}
+
+/** Send-log counts a person needs to see: stale pending rows (what resolveStalePending would move) and unconfirmed rows. */
+export async function staleReport({ db, campaignId, now = new Date(), hours = STALE_PENDING_HOURS }) {
+    const cutoff = new Date(now.getTime() - hours * 3600e3).toISOString();
+    const count = async (build) => must(await build(db.from('push_campaign_sends').select('token_hash', { count: 'exact' }).eq('campaign_id', campaignId).limit(1)), 'stale report').count ?? 0;
+    return {
+        stalePending: await count((q) => q.eq('status', 'pending').lt('created_at', cutoff)),
+        recentPending: await count((q) => q.eq('status', 'pending').gte('created_at', cutoff)),
+        unconfirmed: await count((q) => q.eq('status', UNCONFIRMED)),
+    };
+}
+
+/**
+ * The explicit way out of rows left `pending` by a crash or a failed result write. Moves rows that are still `pending` and were
+ * claimed more than `hours` ago (never fewer than STALE_PENDING_HOURS) to `unconfirmed`: nothing is deleted, nothing is sent, the
+ * devices stay assigned (so they are never selected or sent again) and the rows keep their wave and arm. Only pending rows move,
+ * so a result that arrived late is never overwritten, and a second run finds nothing. Without `confirm` it only counts.
+ */
+export async function resolveStalePending({ db, campaignId, now = new Date(), hours = STALE_PENDING_HOURS, confirm = false, log = console.log }) {
+    const age = Math.min(Math.max(Number(hours) || STALE_PENDING_HOURS, STALE_PENDING_HOURS), 24 * 30);
+    const cutoff = new Date(now.getTime() - age * 3600e3).toISOString();
+    const before = await staleReport({ db, campaignId, now, hours: age });
+    const out = { campaignId, olderThanHours: age, cutoff, confirm, stalePending: before.stalePending, recentPending: before.recentPending, unconfirmedBefore: before.unconfirmed, resolved: 0, unconfirmed: before.unconfirmed };
+    if (!confirm) return out;
+    for (let round = 0; round < MAX_RESOLVE_ROUNDS; round++) {
+        const { data } = must(await db.from('push_campaign_sends').select('token_hash').eq('campaign_id', campaignId).eq('status', 'pending')
+            .lt('created_at', cutoff).order('token_hash', { ascending: true }).limit(FCM_BATCH), 'stale pending');
+        if (!data.length) break;
+        // The same conditions again on the write: a row whose result landed in between is no longer pending and is left alone.
+        const res = await db.from('push_campaign_sends').update({ status: UNCONFIRMED, error_code: 'stale_pending', updated_at: now.toISOString() })
+            .eq('campaign_id', campaignId).eq('status', 'pending').lt('created_at', cutoff).in('token_hash', data.map((r) => r.token_hash)).select('token_hash');
+        if (res.error) throw Object.assign(new Error('stale pending update failed'), { code: res.error.code || null });
+        out.resolved += (res.data || []).length;
+        if (!(res.data || []).length) break;
+    }
+    out.unconfirmed = before.unconfirmed + out.resolved;
+    log(`Push campaign ${campaignId}: ${out.resolved} stale pending rows (claimed more than ${age} h ago) set to unconfirmed; ${out.unconfirmed} unconfirmed in total`);
+    return out;
 }
 
 let ticking = false;
@@ -404,9 +464,12 @@ async function tick({ db, messaging, config, now, report, log }) {
     const assigned = new Set(rows.map((r) => r.token_hash));
     const assignedInstalls = await assignedInstallIds(db, assigned);
     let wave = Math.max(1, ...rows.map((r) => r.wave || 0));
+    // Devices a person resolved to `unconfirmed` stay assigned (never selected or sent again) but do not fill the wave: the wave
+    // gets fresh devices instead, which is how a canary that was lost to a crash is replaced by one that can be judged.
+    const countInWave = (w) => rows.filter((r) => r.wave === w && r.status !== UNCONFIRMED).length;
     let audience;
     for (;;) {
-        const inWave = rows.filter((r) => r.wave === wave).length;
+        const inWave = countInWave(wave);
         audience = await selectAudience({ db, config, wave, now, assigned, assignedInstalls });
         if (inWave < sizes[wave - 1] && audience.candidates.length > 0) break;
         // This wave is full, or nobody is left for it.
@@ -423,7 +486,7 @@ async function tick({ db, messaging, config, now, report, log }) {
         }
         wave++;
     }
-    const inWave = rows.filter((r) => r.wave === wave).length;
+    const inWave = countInWave(wave);
     const capacity = sizes[wave - 1] - inWave;
 
     // A new wave starts only if the wave before it was healthy (the in-wave checks need 30 to 50 sends, a canary has fewer).

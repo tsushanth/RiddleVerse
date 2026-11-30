@@ -20,7 +20,8 @@ sent to) so the effect on opens and sessions can be measured.
   `audience_empty`, it does not fall through to wave 3), and each starts only if the wave before it was healthy: the same stop
   rules are applied to that wave with a small minimum sample (20 sends, or all of them when fewer), and a wave in which fewer
   than half of the claimed devices were confirmed delivered also blocks the next one (`canary_delivery_low`). A failed batch is
-  never retried automatically (a retry could send a device twice); it counts against the next wave's gate instead.
+  never retried automatically (a retry could send a device twice); it counts against the next wave's gate instead. Rows left `pending`
+  (a crash, or a result write that failed) count as not delivered, however old they are: nothing resolves them by itself. See "Rows stuck pending".
 - Hard daily cap: `PUSH_CAMPAIGN_DAILY_CAP` real sends per UTC day (default 500, absolute maximum 5000). A wave larger than the
   cap continues on the next tick after midnight UTC.
 - Send: firebase-admin 13 `sendEachForMulticast`, 500 tokens per call, one text per language (a device whose language has no text
@@ -51,7 +52,7 @@ sent to) so the effect on opens and sessions can be measured.
 | `PUSH_CAMPAIGN_ENABLED=true` | allows ticks to send |
 | `PUSH_CAMPAIGN_KILL` | stops all sending at once; wins over the line above. Fails closed: any value except empty, `false`, `0`, `no` or `off` (so `yes`, `on`, `true`, `1` all kill) |
 | `PUSH_CAMPAIGN_ID` | the campaign this deployment may send (`[a-z0-9_]`, at most 24 characters) |
-| `PUSH_CAMPAIGN_TICK_SECRET` | the secret the scheduler sends in `x-push-campaign-secret`; unset = the endpoint is closed |
+| `PUSH_CAMPAIGN_TICK_SECRET` | the secret the scheduler sends in `x-push-campaign-secret`; unset = the endpoint is closed. Use at least 32 random characters (for example `openssl rand -hex 32`, 64 hex characters), never a word or a name: guesses are only throttled per client IP (30 a minute), so the length and randomness of the value is what makes guessing pointless. Do not reuse another secret |
 | `PUSH_TOKEN_VALIDATE_ENABLED=true` | lets the token validation task deactivate dead tokens (it only counts otherwise). The validate task itself is validate-only (nothing is delivered) and is not stopped by the kill switch or the enable flag |
 
 Even with the switches on, nothing is sent until the `push_campaigns` row has status `approved`, an English text and a deep link.
@@ -63,6 +64,13 @@ The text is never in the code.
 `20261129130100_push_token_device_fields.sql` (install id and notification state on tokens). Each has a `.rollback.sql`. Apply them in
 either order: the campaign migration adds `install_id` itself (idempotently) because its outcome function reads it, and both files can be
 re-applied. The backend works without the new token columns; without the install id devices cannot be matched to opens, so opens and sessions are not measurable.
+The campaign file also widens the send log's status check to include `unconfirmed` (see "Rows stuck pending"); it does so idempotently, so a
+copy of the table created from an earlier version of the file is fixed by re-applying it. The versions (`20261129130050`, `20261129130100`) differ
+from the update-nudge migration's (`20261129130000`), so none of the three clash.
+
+**Rollback order: the campaigns rollback first, then the device-fields rollback.** Running the device-fields rollback first drops
+`install_id` while the outcome function still names it, and every call to that function fails until the campaigns rollback has run
+(both then complete and the final state is clean).
 
 ## Approving a campaign
 
@@ -97,8 +105,41 @@ failed, stale, joinable devices, devices that opened the push (`push_opened` wit
 opened the app (`app_open`) within 24 hours of being assigned. Only devices whose app registered an install id are joinable
 (Android builds that include this change); the campaign arm and the hold-out are compared on those devices only.
 
-The outcomes response also has `stalePending`: devices claimed more than an hour ago whose result was never recorded (a crashed
-tick or a failed result write). Anything above zero deserves a look before the next wave.
+The outcomes response also has `stalePending` (devices claimed more than `staleAfterHours`, 2, ago whose result was never recorded: a
+crashed tick or a failed result write) and `unconfirmed` (stale rows a person has resolved, see below). Anything above zero in
+`stalePending` holds the next wave shut until it is resolved. Unconfirmed devices are in `assigned` (so the arms stay comparable) and in neither `sent` nor `failed`.
+
+## Rows stuck pending (a crash or a failed result write)
+
+Every device is written to the send log as `pending` BEFORE its message goes out, and its result is written afterwards. If the process
+dies in between, or the result write fails (`resultWriteFailed: true`), the rows stay `pending`: nobody can tell whether the messages
+were delivered. They are never re-sent. They also count as "not delivered" in the next wave's gate, so with more than half of the
+canary pending every later tick answers `stopped: canary_delivery_low` and approving the campaign again stops it again at once. That
+is the fail-safe working; this is the safe way out. Do not delete send-log rows and do not set them to `failed` by hand (a deleted row
+makes the device selectable again, which can send twice; failed rows trip the error-rate stop).
+
+1. Pause: set the campaign `status` to `draft` (or leave it `stopped`).
+2. Wait until the rows are more than 2 hours old (`STALE_PENDING_HOURS`: set the scheduler's call timeout to 30 minutes or less, and one FCM
+   call is much shorter, so no live tick can still be writing them; the tool refuses a shorter window). Look at `GET /api/push-campaign/outcomes`
+   (`stalePending`) and at the failure reports to see why the write failed or the machine died. If the cause is still there (the database
+   is unreachable, ticks keep dying), fix that first: resolving rows does not fix the cause.
+3. Preview, which only counts: `POST /api/push-campaign/tick` with body `{"task": "resolve_stale"}` and the secret header. It answers
+   `stalePending` (what would move), `recentPending` (too young, left alone) and `unconfirmed` (already resolved).
+4. Resolve: the same call with `{"task": "resolve_stale", "confirm": true}` (it only writes while `PUSH_CAMPAIGN_ENABLED=true`; add
+   `"olderThanHours": N` for a longer window). It moves exactly the rows that are still `pending` and older than the window to status
+   `unconfirmed` (error code `stale_pending`), logs one line with the counts and answers `resolved` and `unconfirmed`. Nothing is deleted or sent, and
+   running it again changes nothing.
+5. Approve the campaign again: `update push_campaigns set status = 'approved', stopped_at = null, stop_reason = null where id = '<id>';`.
+6. The next tick goes on. `unconfirmed` devices stay assigned, so they are never selected or sent again, and they are left out of the
+   delivery rate. They do not use up the wave either: wave 1 is refilled with fresh devices, which is the replacement for a canary that
+   was lost, so the gate again has real results to judge. Wave 1 can therefore end up larger than `PUSH_CAMPAIGN_WAVE1_SIZE` by the
+   number of unconfirmed devices; the daily cap counts them as claimed.
+
+What still stops the campaign: a tick or a wave whose results are mostly still pending (the half-delivered rule above), and a
+campaign in which unconfirmed devices are 60 percent or more of everything it has claimed (`stopped: canary_unconfirmed_high`, checked
+when a later wave is about to start). One lost canary that was replaced sits near 50 percent and goes on; repeated losses do not, because
+repeated losses mean results cannot be written reliably and that must be fixed, not resolved away. The stop is the same fail-safe: a
+person decides again after finding the cause, by starting a new campaign id.
 
 Registration note: `installId` and `notificationsEnabled` come from the app's unauthenticated registration call, so a caller can
 claim another device's install id (the first row per install wins in the audience) or mark its own token notifications-off. Low

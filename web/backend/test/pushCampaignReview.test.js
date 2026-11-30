@@ -408,3 +408,55 @@ test('the kill switch and the guards are not duplicated loosely: the route modul
     const src = fs.readFileSync(new URL('../routes/pushCampaign.routes.js', import.meta.url), 'utf8');
     assert.ok(/PUSH_TOKEN_VALIDATE_ENABLED/.test(src));
 });
+
+// ---------------------------------------------------------------- round 2 recheck N5: test gaps
+test('N5 assignedInstallIds reads every page: a device whose assigned token is beyond the first 1,000 token rows is still found', async () => {
+    const rows = dense(1500);
+    const assignedHash = tokenHash(rows[1200].fcm_token);
+    const db = world({ tokenRows: rows });
+    const found = await PC.assignedInstallIds(db, new Set([assignedHash]));
+    assert.deepEqual([...found], ['inst1200'], 'page 2 was read');
+    // end to end: a fresher row with a rotated token of that install must not become a candidate
+    const rotated = { ...rows[3], id: 'id99999', fcm_token: `ROTATED-${'y'.repeat(40)}`, install_id: 'inst1200' };
+    const db2 = world({ tokenRows: [...rows, rotated] });
+    const { candidates, counts } = await selectAudience({ db: db2, config: on(), wave: 1, now: NOW, assigned: new Set([assignedHash]) });
+    assert.ok(!candidates.some((c) => c.token === rotated.fcm_token), 'the rotated token of an assigned install is not selected');
+    assert.ok(!candidates.some((c) => c.installId === 'inst1200'));
+    assert.ok(counts.alreadyAssigned >= 1);
+});
+
+test('N5 a failed result write stops the later chunks of the same tick: nothing more is claimed or sent', async () => {
+    const rows = dense(1400);
+    const done = rows.slice(0, 100).map((t) => sentRow(t));
+    const db = world({ tokenRows: rows, sends: done, campaign: campaignRow({ status: 'running' }), opts: { failOn: { 'upsert push_campaign_sends': (n) => (n === 2 ? { code: '57014', message: 'timeout' } : null) } } });
+    const { messaging, batches } = fakeMessaging();
+    const r = await runTick({ db, messaging, config: on({ PUSH_CAMPAIGN_WAVE1_SIZE: '100', PUSH_CAMPAIGN_WAVE2_SIZE: '1200', PUSH_CAMPAIGN_DAILY_CAP: '5000' }), now: NOW, ...quiet });
+    assert.equal(r.wave, 2);
+    assert.equal(r.resultWriteFailed, true);
+    assert.equal(batches.length, 1, 'only the first chunk was sent');
+    assert.equal(db.store.push_campaign_sends.length, 100 + 500, 'only the first chunk of 500 was claimed; chunks 2 and 3 were never claimed');
+});
+
+test('N5 daily cap: counts claimed campaign-arm rows of any status since 00:00 UTC, and not hold-out rows', async () => {
+    const rows = dense(300);
+    const today = '2026-12-02T01:00:00.000Z';
+    const yesterday = '2026-12-01T20:00:00.000Z';
+    const held = rows.slice(50, 150).map((t) => ({ ...sentRow(t, { created_at: today }), arm: 'holdout', status: 'holdout' }));
+    const yest = rows.slice(0, 50).map((t) => sentRow(t, { created_at: yesterday }));
+    const cfg = on({ PUSH_CAMPAIGN_WAVE1_SIZE: '500', PUSH_CAMPAIGN_DAILY_CAP: '10' });
+    // 100 hold-out rows today and 50 sends yesterday: the whole cap of 10 is still free
+    const db = world({ tokenRows: rows, sends: [...yest, ...held], campaign: campaignRow({ status: 'running' }) });
+    const { messaging, batches } = fakeMessaging();
+    const r = await runTick({ db, messaging, config: cfg, now: NOW, ...quiet });
+    assert.equal(r.sent, 10, JSON.stringify(r));
+    assert.equal(batches.flatMap((b) => b.tokens).length, 10);
+    // 10 claimed rows today, whatever their status, use the cap up
+    for (const st of ['pending', 'sent', 'failed', 'unconfirmed']) {
+        const used = rows.slice(150, 160).map((t) => sentRow(t, { created_at: today, status: st, freshness: 'd30', error_code: st === 'failed' ? UNREG : null }));
+        const db2 = world({ tokenRows: rows, sends: [...yest, ...used], campaign: campaignRow({ status: 'running' }) });
+        const m = fakeMessaging();
+        const r2 = await runTick({ db: db2, messaging: m.messaging, config: cfg, now: NOW, ...quiet });
+        assert.equal(r2.skipped, 'daily_cap_reached', st);
+        assert.equal(m.batches.length, 0, st);
+    }
+});

@@ -153,10 +153,64 @@ test('S8 callers without the secret cannot use up the scheduler\'s allowance, bu
 test('S2 outcomes lists devices still pending from an old tick (a crashed tick or a failed result write)', async () => {
     const s = await boot();
     const row = (i, st, ago) => ({ campaign_id: 'c_test', token_hash: String(i).padStart(64, '0'), arm: 'campaign', status: st, wave: 1, created_at: new Date(NOW.getTime() - ago * 3600e3).toISOString() });
-    s.db.store.push_campaign_sends.push(row(1, 'pending', 5), row(2, 'pending', 2), row(3, 'pending', 0.1), row(4, 'sent', 5), { ...row(5, 'holdout', 9), arm: 'holdout' });
+    s.db.store.push_campaign_sends.push(row(1, 'pending', 5), row(2, 'pending', 3), row(3, 'pending', 0.1), row(4, 'sent', 5), { ...row(5, 'holdout', 9), arm: 'holdout' }, row(6, 'unconfirmed', 9), row(7, 'unconfirmed', 9));
     const r = await s.call('GET', '/outcomes?campaign=c_test', null, { [TICK_SECRET_HEADER]: SECRET });
     assert.equal(r.status, 200);
-    assert.equal(r.body.stalePending, 2, 'pending for more than an hour');
+    assert.equal(r.body.stalePending, 2, 'pending for more than 2 hours');
+    assert.equal(r.body.staleAfterHours, 2);
+    assert.equal(r.body.unconfirmed, 2, 'rows a person resolved are counted and reported');
+    s.close();
+});
+
+// ------------------------------------------------------------------ N1: the way out of rows left pending
+const pendingRow = (i, ago, st = 'pending') => ({ campaign_id: 'c_test', token_hash: String(i).padStart(64, '0'), arm: 'campaign', status: st, wave: 1, created_at: new Date(NOW.getTime() - ago * 3600e3).toISOString() });
+
+test('N1 resolve_stale: closed without the secret; without confirm it only counts and writes nothing', async () => {
+    const s = await boot({ env: { PUSH_CAMPAIGN_ENABLED: 'true' } });
+    s.db.store.push_campaign_sends.push(pendingRow(1, 5), pendingRow(2, 3), pendingRow(3, 0.1));
+    assert.equal((await s.call('POST', '/tick', { task: 'resolve_stale', confirm: true })).status, 401);
+    assert.ok(s.db.store.push_campaign_sends.every((r) => r.status === 'pending'));
+    const r = await s.call('POST', '/tick', { task: 'resolve_stale' }, { [TICK_SECRET_HEADER]: SECRET });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.stalePending, 2);
+    assert.equal(r.body.recentPending, 1);
+    assert.equal(r.body.resolved, 0);
+    assert.deepEqual(s.db.writes(), []);
+    s.close();
+});
+
+test('N1 resolve_stale with confirm: moves exactly the stale pending rows, reports the count, sends nothing, is repeatable', async () => {
+    const s = await boot({ env: { PUSH_CAMPAIGN_ENABLED: 'true' } });
+    s.db.store.push_campaign_sends.push(pendingRow(1, 5), pendingRow(2, 3), pendingRow(3, 0.1), pendingRow(4, 9, 'sent'));
+    const h = { [TICK_SECRET_HEADER]: SECRET };
+    const r = await s.call('POST', '/tick', { task: 'resolve_stale', confirm: true }, h);
+    assert.equal(r.body.resolved, 2);
+    assert.equal(r.body.unconfirmed, 2);
+    assert.deepEqual(s.db.store.push_campaign_sends.map((x) => x.status), ['unconfirmed', 'unconfirmed', 'pending', 'sent']);
+    assert.equal(s.fm.batches.length, 0);
+    const again = await s.call('POST', '/tick', { task: 'resolve_stale', confirm: true }, h);
+    assert.equal(again.body.resolved, 0);
+    assert.equal(again.body.unconfirmed, 2);
+    s.close();
+});
+
+test('N1 resolve_stale needs the campaign switch to write: with it off, confirm only counts', async () => {
+    const s = await boot();
+    s.db.store.push_campaign_sends.push(pendingRow(1, 5));
+    const r = await s.call('POST', '/tick', { task: 'resolve_stale', confirm: true }, { [TICK_SECRET_HEADER]: SECRET });
+    assert.equal(r.body.skipped, 'disabled');
+    assert.equal(r.body.resolved, 0);
+    assert.equal(s.db.store.push_campaign_sends[0].status, 'pending');
+    assert.deepEqual(s.db.writes(), []);
+    s.close();
+});
+
+test('N1 resolve_stale: a window shorter than 2 hours is raised to 2 hours', async () => {
+    const s = await boot({ env: { PUSH_CAMPAIGN_ENABLED: 'true' } });
+    s.db.store.push_campaign_sends.push(pendingRow(1, 1.5), pendingRow(2, 2.5));
+    const r = await s.call('POST', '/tick', { task: 'resolve_stale', confirm: true, olderThanHours: 0.01 }, { [TICK_SECRET_HEADER]: SECRET });
+    assert.equal(r.body.olderThanHours, 2);
+    assert.deepEqual(s.db.store.push_campaign_sends.map((x) => x.status), ['pending', 'unconfirmed']);
     s.close();
 });
 
