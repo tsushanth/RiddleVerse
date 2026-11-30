@@ -2,8 +2,8 @@ package com.kreativekoala.riddleverse
 
 /**
  * Switches for the game-completion fixes. Every flag is OFF until it is switched on, so shipping this code changes
- * nothing for players. The flags live in a small SharedPreferences file ([PrefsFlagStore]); there is no remote switch
- * yet, so turning one on for a release means changing its default in a build or adding a remote source behind [Store].
+ * nothing for players. The flags live in a small SharedPreferences file ([PrefsFlagStore]). The remote switch is
+ * [GameFixRemote]: a percent per flag in app-flags.json, applied from the download the supporter flag already makes.
  */
 object GameFixFlags {
     enum class Flag(val key: String) {

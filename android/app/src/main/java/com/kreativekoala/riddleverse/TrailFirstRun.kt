@@ -12,9 +12,11 @@ object TrailFirstRun {
     const val GHOST_CELLS = 6
     const val TAP_HELP = "Drag from dot 1, do not tap: slide along the squares to draw the line"
 
-    /** Cells of the solution from dot 1 to dot 2, both included. */
+    /** Cells of the solution from dot 1 to dot 2, both included. Empty for a puzzle that has no second dot. */
     fun firstLeg(p: TrailPuzzle): IntArray {
+        if (p.waypoints.size < 2) return IntArray(0)
         val end = p.solution.indexOf(p.waypoints[1])
+        if (end < 0) return IntArray(0)
         return p.solution.copyOfRange(0, end + 1)
     }
 
@@ -32,7 +34,16 @@ object TrailFirstRun {
         return (a.first + (b.first - a.first) * f) to (a.second + (b.second - a.second) * f)
     }
 
-    fun shouldShow(flagOn: Boolean, alreadyDone: Boolean): Boolean = flagOn && !alreadyDone
+    /**
+     * Whether the help shows on this board. It teaches dragging, so it is not shown when a screen reader (touch exploration) is
+     * on: those players use the square buttons instead, and the board does not take drags for them. [alreadyDone] is only asked
+     * when the flag is on and no screen reader is running, so with the flag off nothing is read.
+     */
+    fun shouldShow(flagOn: Boolean, screenReader: Boolean, alreadyDone: () -> Boolean): Boolean =
+        flagOn && !screenReader && !alreadyDone()
+
+    /** Keep the board clear of the system edge-swipe gesture: with the flag on, for touch play only. */
+    fun edgeGuard(flagOn: Boolean, screenReader: Boolean): Boolean = flagOn && !screenReader
 
     /** The player has drawn a move. */
     fun isDone(lineLength: Int): Boolean = lineLength >= 2

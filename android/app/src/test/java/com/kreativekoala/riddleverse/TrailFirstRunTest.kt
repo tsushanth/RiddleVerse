@@ -28,7 +28,8 @@ class TrailFirstRunTest {
             val p = TrailEngine.generate(d, seed)
             val ghost = TrailFirstRun.ghostPath(p)
             val leg = TrailFirstRun.firstLeg(p)
-            assertTrue("$d/$seed ghost of ${ghost.size} cells", ghost.size in 2..TrailFirstRun.GHOST_CELLS)
+            assertTrue("$d/$seed ghost of ${ghost.size} cells", ghost.size in 2..6)
+            assertTrue("$d/$seed the ghost shows the gesture, not the answer", ghost.size <= p.solution.size / 2)
             assertEquals("$d/$seed is the start of the leg", leg.take(ghost.size), ghost.toList())
         }
     }
@@ -59,11 +60,35 @@ class TrailFirstRunTest {
     }
 
     @Test fun hintShowsOnlyWithTheFlagOnAndUntilTheFirstDrawnMove() {
-        assertTrue(TrailFirstRun.shouldShow(flagOn = true, alreadyDone = false))
-        assertFalse(TrailFirstRun.shouldShow(flagOn = false, alreadyDone = false))
-        assertFalse(TrailFirstRun.shouldShow(flagOn = true, alreadyDone = true))
+        assertTrue(TrailFirstRun.shouldShow(flagOn = true, screenReader = false) { false })
+        assertFalse(TrailFirstRun.shouldShow(flagOn = false, screenReader = false) { false })
+        assertFalse(TrailFirstRun.shouldShow(flagOn = true, screenReader = false) { true })
         assertTrue(TrailFirstRun.isDone(lineLength = 2))
         assertFalse(TrailFirstRun.isDone(lineLength = 1))
+    }
+
+    @Test fun nothingIsShownToAScreenReaderUserWhoPlaysWithTheSquareButtons() {
+        assertFalse(TrailFirstRun.shouldShow(flagOn = true, screenReader = true) { false })
+        assertFalse(TrailFirstRun.edgeGuard(flagOn = true, screenReader = true))
+        assertTrue(TrailFirstRun.edgeGuard(flagOn = true, screenReader = false))
+        assertFalse(TrailFirstRun.edgeGuard(flagOn = false, screenReader = false))
+    }
+
+    @Test fun withTheFlagOffOrAScreenReaderTheDoneMarkIsNotEvenRead() {
+        var reads = 0
+        TrailFirstRun.shouldShow(flagOn = false, screenReader = false) { reads++; false }
+        TrailFirstRun.shouldShow(flagOn = true, screenReader = true) { reads++; false }
+        assertEquals(0, reads)
+        TrailFirstRun.shouldShow(flagOn = true, screenReader = false) { reads++; false }
+        assertEquals(1, reads)
+    }
+
+    @Test fun aPuzzleWithoutASecondDotHasNoHelpInsteadOfCrashing() {
+        val p = TrailPuzzle(2, intArrayOf(0), BooleanArray(4), BooleanArray(4), intArrayOf(0, 1, 3, 2), 0, 0)
+        assertEquals(0, TrailFirstRun.firstLeg(p).size)
+        assertEquals(0, TrailFirstRun.ghostPath(p).size)
+        val q = TrailPuzzle(2, intArrayOf(0, 2), BooleanArray(4), BooleanArray(4), intArrayOf(0, 1, 3), 0, 0)
+        assertEquals(0, TrailFirstRun.firstLeg(q).size)   // dot 2 is not on the solution
     }
 
     @Test fun aTapThatMovesNothingGetsAnInstructionOnlyWhileTheHintIsOn() {

@@ -96,10 +96,13 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
     }
 
     // trail_first_run_hint flag (off): a ghost finger draws the first steps and the board keeps clear of the edge-swipe back gesture.
-    val firstRunPrefs = remember { ctx.getSharedPreferences("trail_first_run", Context.MODE_PRIVATE) }
+    // The hint teaches dragging, so it is not shown under TalkBack (see TrailFirstRun.shouldShow); with the flag off nothing is read.
     val helpFlag = remember { PrefsFlagStore.isOn(ctx, GameFixFlags.Flag.TRAIL_FIRST_RUN_HINT) }
-    var helpActive by remember { mutableStateOf(TrailFirstRun.shouldShow(helpFlag, firstRunPrefs.getBoolean("done", false))) }
-    val ghost = remember(p) { TrailFirstRun.ghostPath(p) }
+    var helpActive by remember {
+        mutableStateOf(TrailFirstRun.shouldShow(helpFlag, screenReader) { ctx.getSharedPreferences("trail_first_run", Context.MODE_PRIVATE).getBoolean("done", false) })
+    }
+    val edgeGuard = TrailFirstRun.edgeGuard(helpFlag, screenReader)
+    val ghost = remember(p) { if (helpActive) TrailFirstRun.ghostPath(p) else IntArray(0) }
     val ghostPhase = if (helpActive) {
         rememberInfiniteTransition(label = "trail-ghost").animateFloat(
             0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart), label = "trail-ghost-phase"
@@ -110,7 +113,7 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
         tick++; saved.value = game.encode(); hintCells = IntArray(0); message = ""
         if (helpActive && TrailFirstRun.isDone(game.length)) {
             helpActive = false
-            try { firstRunPrefs.edit().putBoolean("done", true).apply() } catch (_: Throwable) { }
+            try { ctx.getSharedPreferences("trail_first_run", Context.MODE_PRIVATE).edit().putBoolean("done", true).apply() } catch (_: Throwable) { }
         }
     }
     LaunchedEffect(tick) { if (!done && game.solved()) done = true }
@@ -172,7 +175,7 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
                     Modifier
                         .fillMaxSize()
                         .semantics { contentDescription = desc }
-                        .then(if (helpFlag) Modifier.systemGestureExclusion() else Modifier)
+                        .then(if (edgeGuard) Modifier.systemGestureExclusion() else Modifier)
                         .pointerInput(p, done, screenReader, helpActive) {
                             if (done || screenReader) return@pointerInput
                             awaitEachGesture {
