@@ -171,12 +171,14 @@ private fun LinkupTile(word: String, selected: Boolean, hinted: Boolean, modifie
         contentAlignment = Alignment.Center
     ) {
         CappedFontScale(1.0f) {
-            // A long word on a narrow phone used to be cut off at the tile edge: shrink until it fits.
+            // A long word on a narrow phone used to be cut off at the tile edge: shrink until it fits, down to 10 sp, then wrap.
             var shrink by remember(word) { mutableStateOf(1f) }
+            val wrap = LinkupTileText.wraps(word.length, shrink)
             Text(
-                word, color = text, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
-                fontSize = (when { word.length <= 6 -> 15f; word.length <= 8 -> 13f; else -> 11f } * shrink).sp,
-                onTextLayout = { if (it.didOverflowWidth && shrink > 0.55f) shrink *= 0.92f },
+                word, color = text, fontWeight = FontWeight.Bold,
+                maxLines = if (wrap) LinkupTileText.MAX_LINES_WHEN_WRAPPING else 1, softWrap = wrap, textAlign = TextAlign.Center,
+                fontSize = LinkupTileText.sp(word.length, shrink).sp,
+                onTextLayout = { shrink = LinkupTileText.nextShrink(word.length, shrink, it.didOverflowWidth) },
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
             if (selected) Text("✓", color = text, fontSize = 12.sp, fontWeight = FontWeight.Bold,

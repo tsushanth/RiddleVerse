@@ -116,4 +116,41 @@ class GentleStartTest {
             assertEquals(p.id, 12, LinkupRules.available(p, s).size)
         }
     }
+
+    // ---------------------------------------------------------------- Linkup tile text
+
+    @Test fun aTileThatFitsKeepsTheSizeItAlwaysHad() {
+        assertEquals(15f, LinkupTileText.sp(5, 1f), 0f)
+        assertEquals(15f, LinkupTileText.sp(6, 1f), 0f)
+        assertEquals(13f, LinkupTileText.sp(7, 1f), 0f)
+        assertEquals(13f, LinkupTileText.sp(8, 1f), 0f)
+        assertEquals(11f, LinkupTileText.sp(9, 1f), 0f)
+        assertEquals(11f, LinkupTileText.sp(14, 1f), 0f)
+        for (len in 1..20) assertFalse("len $len", LinkupTileText.wraps(len, 1f))
+    }
+
+    @Test fun textNeverGetsSmallerThanTenSp() {
+        for (len in 1..20) {
+            var shrink = 1f
+            repeat(60) { shrink = LinkupTileText.nextShrink(len, shrink, overflowed = true) }
+            assertTrue("len $len size ${LinkupTileText.sp(len, shrink)}", LinkupTileText.sp(len, shrink) >= 10f)
+            assertTrue("len $len wraps at the floor", LinkupTileText.wraps(len, shrink))
+        }
+    }
+
+    @Test fun anOverflowingWordShrinksStepByStepUntilItWraps() {
+        assertEquals(0.92f, LinkupTileText.nextShrink(12, 1f, overflowed = true), 0.0001f)
+        assertEquals(1f, LinkupTileText.nextShrink(12, 1f, overflowed = false), 0f)     // fits: unchanged
+        val sizes = generateSequence(1f) { LinkupTileText.nextShrink(12, it, true).takeIf { n -> n != it } }.map { LinkupTileText.sp(12, it) }.toList()
+        assertEquals(11f, sizes.first(), 0f)
+        assertTrue(sizes.zipWithNext().all { (a, b) -> b <= a })
+        assertEquals(10f, sizes.last(), 0f)
+    }
+
+    @Test fun wrappingStartsWhereTheSizeReachesTheFloor() {
+        assertFalse(LinkupTileText.wraps(12, 0.95f))   // 10.45 sp: still shrinking
+        assertTrue(LinkupTileText.wraps(12, 0.9f))     // 9.9 sp would be below the floor: wraps at 10 sp
+        assertEquals(10f, LinkupTileText.sp(12, 0.9f), 0f)
+        assertEquals(0.9f, LinkupTileText.nextShrink(12, 0.9f, overflowed = true), 0f)  // no further shrinking
+    }
 }
