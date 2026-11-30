@@ -712,10 +712,11 @@ test('Tube Tint: each pour is legal in the real engine and moves the real number
   assert.ok(TT.solve(TT_STEPS[0].tubes.map((x) => x.slice())).length >= 3, 'no shorter solution than ours was found by the solver')
 })
 
-test('every game in the play catalog has a tutorial, and every tutorial belongs to a catalog game', async () => {
+test('every game in the play catalog has a tutorial; any other tutorial is for a signed-in app game and keyed by its PuzzleRenderer key', async () => {
   const { readFileSync } = await import('node:fs')
   const catalog = JSON.parse(readFileSync(new URL('../../../shared/playCatalog.json', import.meta.url), 'utf8'))
   const slugs = catalog.games.map((g) => g.slug).sort()
-  assert.deepEqual(Object.keys(TUTORIALS).sort(), slugs)
+  for (const slug of slugs) assert.ok(TUTORIALS[slug], `${slug} has a tutorial`)
   for (const [slug, tut] of Object.entries(TUTORIALS)) assert.equal(tut.slug, slug, `${slug}: key and slug agree`)
+  // The extra tutorials are checked against the real renderer keys in tutorialSurfaces.test.mjs.
 })

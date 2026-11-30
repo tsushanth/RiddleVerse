@@ -9,6 +9,9 @@ export const TUTORIAL_SLUGS = [
   'sudoku', 'binarygrid', 'cagemath', 'signgrid', 'tilemerge', 'slidetiles', 'lightflip', 'safesweep', 'disctower',
   'pixellogic', 'tubetint', 'piecepack', 'crateshift', 'conduit', 'wordguess', 'wordladder', 'letterballoons',
   'wordhive', 'codecracker', 'riddles', 'linkup', 'trail', 'crowns',
+  // Quiz-style games of the signed-in app; the slug is the PuzzleRenderer key, so aliases (math, synonym, ...) find them.
+  'trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle',
+  'percentage', 'division', 'subtraction',
 ]
 const HAS = new Set(TUTORIAL_SLUGS)
 
@@ -16,7 +19,10 @@ const HAS = new Set(TUTORIAL_SLUGS)
  * Slugs whose play has a countdown or a timed phase (memorise, then it hides). A tutorial opened over these loses the
  * player time or the memorised items, so it never opens by itself there: the button pulses once instead.
  */
-export const TIMED_SLUGS = new Set([])
+export const TIMED_SLUGS = new Set([
+  'trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle',
+  'percentage', 'division', 'subtraction',
+])
 
 const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^a-z]/g, '')
 
