@@ -6,6 +6,11 @@
 //   web_play_cta       click on "Get it on Google Play" (its link carries utm_campaign = the same slug)
 //   web_play_telegram  click on a "Play in Telegram" button (puzzleType = slug, or 'index' / 'welcome'; channel = surface label,
 //                      the same label the bot records from the /start payload: web_game, web_share, web_index, web_home)
+// Three more names exist only for the optional "Challenge a friend" links (flag off by default, see utils/challengeFlag.js):
+//   web_play_challenge_created    the player shared a challenge link (channel = share | copy)
+//   web_play_challenge_opened     a page was opened from a challenge link (channel = link | stale)
+//   web_play_challenge_completed  that friend solved it (channel = beat | tie | short, versus the shared time)
+// puzzleType is the game slug, or 'daily' for the Daily. The link's own values (time, seed) are never sent.
 //
 // Privacy: sends nothing at all when Global Privacy Control or Do Not Track is on (re-read on every call).
 // The only identifier is a random id kept in localStorage under its own key (not the signed-in app's id, not a
@@ -20,6 +25,12 @@ export const WEB_PLAY_EVENTS = {
   cta: 'web_play_cta',
   telegram: 'web_play_telegram',
 }
+export const WEB_PLAY_CHALLENGE_EVENTS = {
+  created: 'web_play_challenge_created',
+  opened: 'web_play_challenge_opened',
+  completed: 'web_play_challenge_completed',
+}
+const CHALLENGE_TYPES = new Set(Object.values(WEB_PLAY_CHALLENGE_EVENTS))
 export const INSTALL_KEY = 'rv_play_vid'
 const VIEW_KEY_PREFIX = 'rv_play_viewed_'
 const APP_VERSION = 'web-play'
@@ -129,7 +140,7 @@ export function createWebPlayAnalytics(env = {}) {
           ev.durationMs = Math.trunc(extra.durationMs)
         }
       }
-      if (type === WEB_PLAY_EVENTS.telegram && extra && typeof extra.channel === 'string' && CHANNEL_RE.test(extra.channel)) ev.channel = extra.channel
+      if ((type === WEB_PLAY_EVENTS.telegram || CHALLENGE_TYPES.has(type)) && extra && typeof extra.channel === 'string' && CHANNEL_RE.test(extra.channel)) ev.channel = extra.channel
       post(ev)
       return true
     } catch {
@@ -162,6 +173,8 @@ export function createWebPlayAnalytics(env = {}) {
     complete: (slug, extra) => { emit(WEB_PLAY_EVENTS.complete, slug, extra || {}) },
     cta: (slug) => { emit(WEB_PLAY_EVENTS.cta, slug) },
     telegram: (slug, channel) => { emit(WEB_PLAY_EVENTS.telegram, slug, { channel }) },
+    /** kind: 'created' | 'opened' | 'completed'. Anything else sends nothing. */
+    challenge: (kind, slug, channel) => { if (Object.prototype.hasOwnProperty.call(WEB_PLAY_CHALLENGE_EVENTS, kind)) emit(WEB_PLAY_CHALLENGE_EVENTS[kind], slug, { channel }) },
   }
 }
 

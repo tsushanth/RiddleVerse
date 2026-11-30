@@ -13,6 +13,9 @@ import { webPlay, createRoundTracker } from '../utils/webPlayAnalytics'
 import usePlayLang from '../hooks/usePlayLang'
 import { parseTelegramContext, submitScore, telegramShareUrl } from '../utils/telegramPlay'
 import { loadTelegramWebApp } from '../utils/telegramScript'
+import { CHALLENGE_LINKS_ENABLED } from '../utils/challengeFlag'
+import usePlayChallenge from '../hooks/usePlayChallenge'
+import { ChallengeBanner, ChallengeResult, ChallengeRetry, ChallengeShare } from '../components/play/Challenge'
 
 const DIFFICULTY_LABEL = { 1: 'easy', 2: 'medium', 3: 'hard' }
 
@@ -31,7 +34,8 @@ export default function PlayGamePage() {
   return <PlayGame key={game.slug} game={game} />
 }
 
-function PlayGame({ game }) {
+// `challengeEnabled` is the build flag; tests pass it explicitly.
+export function PlayGame({ game, challengeEnabled = CHALLENGE_LINKS_ENABLED }) {
   const [difficulty, setDifficulty] = useState(1)
   const [round, setRound] = useState(0)
   const [finishedOnce, setFinishedOnce] = useState(false)
@@ -47,9 +51,12 @@ function PlayGame({ game }) {
     applyPageMeta({ title: playGameTitle(game), description: playGameDescription(game), path: `/play/${game.slug}` })
   }, [game])
 
+  // "Challenge a friend" (web only, off unless the build flag is set): inert when off.
+  const challenge = usePlayChallenge({ game, enabled: challengeEnabled, analytics: webPlay })
+
   // A fresh puzzleId per round gives every game a fresh seed.
   const puzzle = useMemo(
-    () => ({
+    () => challenge.decorate({
       puzzleId: `web-guest-${game.slug}-${round}-${difficulty}-${Math.random().toString(36).slice(2, 10)}`,
       puzzleType: game.slug,
       question: '',
@@ -59,7 +66,7 @@ function PlayGame({ game }) {
       timer: '1:30',
       difficulty,
     }),
-    [game.slug, round, difficulty]
+    [game.slug, round, difficulty, challenge.decorate]
   )
 
   // Anonymous page measurement (view / start / complete / Play CTA); sends nothing when GPC or DNT is on.
@@ -72,6 +79,8 @@ function PlayGame({ game }) {
   diffRef.current = diffLabel
   useEffect(() => { webPlay.view(game.slug) }, [game.slug])
   useEffect(() => { tracker.reset() }, [tracker, puzzle.puzzleId])
+  const { clearSent } = challenge
+  useEffect(() => { clearSent() }, [clearSent, puzzle.puzzleId])
   const onInteract = useCallback(() => tracker.interact(diffRef.current), [tracker])
 
   // Opened from the Telegram bot (Mini App): report the finished round with Telegram's signed initData; the server scores it.
@@ -84,17 +93,20 @@ function PlayGame({ game }) {
     loadTelegramWebApp().then((app) => { tgApp.current = app; try { app && app.ready(); app && app.expand() } catch { /* ignore */ } })
   }, [tg.fromTelegram])
 
+  const puzzleRef = useRef(puzzle)
+  puzzleRef.current = puzzle
   const advance = startsNextRoundOnAnswer(game)
   const onAnswer = useCallback((isCorrect) => {
     setFinishedOnce(true)
     const round = tracker.answered(isCorrect, diffRef.current)
+    challenge.onAnswer(isCorrect, round, puzzleRef.current)
     // Continue on a finished classic game starts a fresh board (a new puzzle id remounts the game).
     if (advance) setRound((r) => r + 1)
     if (round && tg.fromTelegram && tgApp.current && tgApp.current.initData) {
       submitScore({ initData: tgApp.current.initData, fetch: (...a) => fetch(...a) }, { slug: game.slug, difficulty: round.difficulty, durationMs: round.durationMs, ctx: tg.ctx })
         .then((r) => { if (r) setTgResult(r) })
     }
-  }, [tracker, tg, game.slug, advance])
+  }, [tracker, tg, game.slug, advance, challenge.onAnswer])
   const others = PLAY_GAMES.filter((g) => g.slug !== game.slug && g.category === game.category)
   const more = others.length ? others : PLAY_GAMES.filter((g) => g.slug !== game.slug).slice(0, 4)
 
@@ -105,6 +117,13 @@ function PlayGame({ game }) {
       </nav>
 
       <h1 className="text-3xl font-extrabold">Play {game.name} online, free</h1>
+
+      {challenge.incoming && (
+        <ChallengeBanner
+          seconds={challenge.incoming.seconds}
+          onLeave={() => { challenge.leave(); setRound((r) => r + 1); setFinishedOnce(false) }}
+        />
+      )}
 
       {tutorial && (
         <div>
@@ -118,7 +137,7 @@ function PlayGame({ game }) {
         </div>
       )}
 
-      {!selfManaged && (
+      {!selfManaged && !challenge.incoming && (
       <div className="glass rounded-2xl p-3 flex items-center gap-2" role="group" aria-label="Difficulty">
         <span className="text-sm text-white/70 pr-1">Difficulty</span>
         {LEVELS.map(({ level, label }) => (
@@ -138,11 +157,26 @@ function PlayGame({ game }) {
       )}
 
       <div className="glass rounded-2xl p-4 sm:p-6" onPointerDownCapture={onInteract} onKeyDownCapture={onInteract}>
-        <PuzzleRenderer key={puzzle.puzzleId} puzzleType={game.slug} puzzle={puzzle} onAnswer={onAnswer} />
+        <PuzzleRenderer key={`${puzzle.puzzleId}${challenge.attempt ? `-try${challenge.attempt}` : ''}`} puzzleType={game.slug} puzzle={puzzle} onAnswer={onAnswer} />
       </div>
 
+      {challenge.incoming && challenge.failed && (
+        <ChallengeRetry onRetry={() => { challenge.retry(); tracker.reset() }} />
+      )}
+      {challenge.incoming && challenge.mine && <ChallengeResult mine={challenge.mine} target={challenge.incoming.seconds} />}
+      {challenge.share && (
+        <ChallengeShare
+          title={challenge.share.title}
+          text={challenge.share.text}
+          url={challenge.share.url}
+          seconds={challenge.share.seconds}
+          heading={challenge.incoming ? 'Challenge a friend back' : 'Challenge a friend'}
+          onCreated={challenge.created}
+        />
+      )}
+
       <div className="flex flex-wrap gap-3 items-center">
-        {!selfManaged && (
+        {!selfManaged && !challenge.incoming && (
           <button
             type="button"
             onClick={() => { setRound((r) => r + 1); setFinishedOnce(false) }}
@@ -164,7 +198,7 @@ function PlayGame({ game }) {
           {t('score_result', { score: tgResult.score, best: tgResult.best })}
         </p>
       )}
-      {finishedOnce && (
+      {finishedOnce && !challenge.share && (
         <a
           href={telegramShareUrl(game.slug, t('share_message', { game: game.name }))}
           target="_blank"

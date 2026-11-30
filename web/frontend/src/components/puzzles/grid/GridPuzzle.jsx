@@ -363,7 +363,11 @@ export default function GridPuzzle({ game, puzzle, onAnswer }) {
     const t = setTimeout(() => {
       if (cancelled) return
       try {
-        setBuilt({ key, spec: buildSpec(game, tier, seed), error: null })
+        const spec = buildSpec(game, tier, seed)
+        setBuilt({ key, spec, error: null })
+        // Challenge links: tell the page which board is on screen (the player can change the level or re-roll in here).
+        // Absent unless a page opts in with puzzle.onBoard, so nothing changes for any other caller.
+        if (typeof puzzle?.onBoard === 'function') { try { puzzle.onBoard({ game, tier, seed }) } catch { /* the page's callback must never break the game */ } }
       } catch (e) {
         trackPuzzleEvent('error', game, { difficulty: tier, errorMessage: (e && e.message) || 'generation failed' })
         setBuilt({ key, spec: null, error: e })

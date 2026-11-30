@@ -2,7 +2,7 @@
 // Today's game and number come from the UTC-day schedule; the board is generated in the browser from a
 // deterministic per-day seed by the same /play web ports. Streak and result live in localStorage only.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Flame, Share2, Download, Timer } from 'lucide-react'
 import PlayShell, { PlayStoreButton } from '../components/play/PlayShell'
 import PuzzleRenderer from '../components/puzzles/PuzzleRenderer'
@@ -13,6 +13,10 @@ import { dayOf, specFor, numberOf, millisUntilNext, webSeedFor } from '../daily/
 import { applySolve, display, solvedOn, loadDailyState, saveDailyState } from '../daily/dailyStreak.js'
 import { PLAY_URL, formatTime, attemptGrid, buildShareText } from '../daily/dailyShare.js'
 import { drawShareCard, renderShareCardBlob, CARD_SIZE } from '../daily/dailyShareCard.js'
+import { webPlay } from '../utils/webPlayAnalytics'
+import { CHALLENGE_LINKS_ENABLED } from '../utils/challengeFlag'
+import { DAILY, buildDailyChallengeText, buildDailyChallengeUrl, compareTimes, parseChallenge, secondsOf } from '../utils/challengeLink'
+import { ChallengeBanner, ChallengeResult, ChallengeShare, ChallengeStale } from '../components/play/Challenge'
 
 const TITLE = 'Daily Puzzle: One Free Puzzle a Day, No Sign-Up | RiddleVerse'
 const DESCRIPTION = 'A new free puzzle every day, the same for everyone. Solve it in your browser with no account, keep a streak and share your time without spoilers.'
@@ -84,13 +88,17 @@ function ShareCardPreview({ result }) {
   )
 }
 
-function Complete({ spec, game, saved, streak, now }) {
+function Complete({ spec, game, saved, streak, now, challengeEnabled = false, incoming = null }) {
   const [status, setStatus] = useState('')
   const result = useMemo(
     () => ({ number: spec.number, gameName: game.name, seconds: saved.seconds, attempts: saved.attempts, streak }),
     [spec.number, game.name, saved.seconds, saved.attempts, streak]
   )
   const text = buildShareText(result)
+  // Challenge a friend (flag): the link carries the day number and this player's own time, nothing else.
+  const challengeSeconds = challengeEnabled ? secondsOf(saved.seconds * 1000) : null
+  const challengeUrl = challengeSeconds == null ? null : buildDailyChallengeUrl({ number: spec.number, seconds: challengeSeconds })
+  const cmp = incoming && challengeSeconds != null ? compareTimes(challengeSeconds, incoming.seconds) : null
 
   const copy = async () => {
     try {
@@ -162,6 +170,18 @@ function Complete({ spec, game, saved, streak, now }) {
       </div>
       <p role="status" aria-live="polite" className="text-center text-sm text-white/80 min-h-[1.25rem]">{status}</p>
 
+      {cmp && <ChallengeResult mine={{ seconds: challengeSeconds, ...cmp }} target={incoming.seconds} />}
+      {challengeUrl && (
+        <ChallengeShare
+          title={`Daily #${spec.number} challenge`}
+          text={buildDailyChallengeText({ number: spec.number, gameName: game.name, seconds: challengeSeconds, url: challengeUrl })}
+          url={challengeUrl}
+          seconds={challengeSeconds}
+          heading={incoming ? 'Challenge a friend back' : 'Challenge a friend'}
+          onCreated={(method) => webPlay.challenge('created', DAILY, method)}
+        />
+      )}
+
       <Countdown now={now} />
       <div className="flex justify-center"><PlayStoreButton campaign="daily" /></div>
     </div>
@@ -222,12 +242,23 @@ function DailyGame({ spec, game, onSolved, streak }) {
   )
 }
 
-export default function DailyPage() {
+export default function DailyPage({ challengeEnabled = CHALLENGE_LINKS_ENABLED }) {
   const now = useNow()
+  const { search } = useLocation()
   const [day, setDay] = useState(() => dayOf(Date.now()))
   const [state, setState] = useState(() => loadDailyState(storage()))
   const spec = useMemo(() => specFor(day), [day])
   const game = getPlayGame(spec.type)
+  // A challenge link is read once, when the page opens. A number from the future (a wrong clock) is ignored.
+  const incoming = useMemo(() => {
+    const c = challengeEnabled ? parseChallenge(search, DAILY) : null
+    return c && c.number <= numberOf(dayOf(Date.now())) ? c : null
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const liveChallenge = incoming && incoming.number === numberOf(day) ? incoming : null
+  const staleChallenge = incoming && incoming.number < numberOf(day) ? incoming : null
+  useEffect(() => {
+    if (incoming) webPlay.challenge('opened', DAILY, incoming.number === numberOf(dayOf(Date.now())) ? 'link' : 'stale')
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     applyPageMeta({ title: TITLE, description: DESCRIPTION, path: '/play/daily' })
@@ -248,8 +279,12 @@ export default function DailyPage() {
         return next
       })
       trackEvent('daily_solved', { puzzle_type: spec.type, number: spec.number })
+      if (liveChallenge) {
+        const cmp = compareTimes(secondsOf(seconds * 1000) ?? seconds, liveChallenge.seconds)
+        if (cmp) webPlay.challenge('completed', DAILY, cmp.outcome)
+      }
     },
-    [day, spec]
+    [day, spec, liveChallenge]
   )
 
   if (!game) return null // unreachable: every rotation slug is in the catalog (covered by a test)
@@ -265,6 +300,9 @@ export default function DailyPage() {
         Solve it to extend your streak. No account needed.
       </p>
 
+      {liveChallenge && !solved && <ChallengeBanner daily seconds={liveChallenge.seconds} />}
+      {staleChallenge && <ChallengeStale number={staleChallenge.number} todayNumber={numberOf(day)} />}
+
       {newDayReady && (
         <div className="glass rounded-xl p-4 flex flex-wrap items-center justify-between gap-3" role="status">
           <span>A new daily puzzle is ready.</span>
@@ -275,7 +313,7 @@ export default function DailyPage() {
       )}
 
       {solved && saved ? (
-        <Complete spec={spec} game={game} saved={saved} streak={streakNow} now={now} />
+        <Complete spec={spec} game={game} saved={saved} streak={streakNow} now={now} challengeEnabled={challengeEnabled} incoming={liveChallenge} />
       ) : solved ? (
         <div className="glass rounded-2xl p-5 text-center space-y-3">
           <p className="font-bold text-lg">You already solved today's puzzle.</p>

@@ -11,6 +11,10 @@ COPY frontend ./
 # Shared public-play-page catalog (imported by the frontend as ../../../shared/playCatalog.json)
 COPY shared /shared
 
+# "Challenge a friend" links on /play (web only). Off unless built with --build-arg VITE_CHALLENGE_LINKS=1.
+ARG VITE_CHALLENGE_LINKS=0
+ENV VITE_CHALLENGE_LINKS=$VITE_CHALLENGE_LINKS
+
 # Build the frontend
 RUN npm run build
 
