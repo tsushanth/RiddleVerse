@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PIPE } from './tutorialData'
+import { pauseForTutorial } from '../../utils/tutorialPause.js'
 import { boardAt, tapList, tapResult, canAdvance, focusCells, isLastStep, builtWord, okText, progressOf } from './tutorialLogic'
 
 const CAGE_LINE = '3px solid rgba(255,255,255,0.95)'
@@ -24,10 +25,11 @@ const TONES = {
   t0: ['#E53935', '#fff'], t1: ['#1E88E5', '#fff'], pipe: ['rgba(255,255,255,0.14)', '#fff'], pwr: ['#F5C542', '#3B2A00'], src: ['#38BDF8', '#06283D'],
   lamp: ['rgba(255,255,255,0.14)', '#FDE68A'], lampon: ['#F5C542', '#3B2A00'],
   c0: ['#e53935', '#fff'], c1: ['#1e88e5', '#fff'], c2: ['#43a047', '#fff'], c3: ['#fdd835', '#3B2A00'], c4: ['#8e24aa', '#fff'], c5: ['#fb8c00', '#3B2A00'],
+  lit: ['#FACC15', '#3B2A00'], pick: ['#22D3EE', '#06283D'], ok: ['#2DC98E', '#fff'], bad: ['#F87171', '#3B0A0A'],
   wall: ['#2A2742', '#9d97c9'], crate: ['#C98A3D', '#fff'], done: ['#2DC98E', '#fff'], goal: ['rgba(255,255,255,0.10)', '#FDE68A'], player: ['#38BDF8', '#06283D'],
 }
 // Spoken description for squares whose meaning is their colour or symbol.
-const ARIA_TONE = { void: 'blank', bal: 'balloon', slot: 'empty letter slot', peg: 'peg', d1: 'small disc', d2: 'big disc', t0: 'red liquid', t1: 'blue liquid', hit: 'in the word', hid: 'hidden', flag: 'flagged', fill: 'filled', blk: 'filled', wall: 'wall', goal: 'target ring', crate: 'crate', done: 'crate on target', player: 'player' }
+const ARIA_TONE = { lit: 'highlighted square', pick: 'chosen', ok: 'correct', bad: 'wrong', void: 'blank', bal: 'balloon', slot: 'empty letter slot', peg: 'peg', d1: 'small disc', d2: 'big disc', t0: 'red liquid', t1: 'blue liquid', hit: 'in the word', hid: 'hidden', flag: 'flagged', fill: 'filled', blk: 'filled', wall: 'wall', goal: 'target ring', crate: 'crate', done: 'crate on target', player: 'player' }
 const FEEDBACK = { right: 'green', near: 'yellow', miss: 'grey' }
 const COLOUR_NAMES = ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange']
 // Which sides a pipe glyph is open to, for the spoken label.
@@ -144,20 +146,60 @@ function WordsBoard({ board, focus, pending, onCell }) {
     return { background: 'rgba(255,255,255,0.12)', color: '#fff' }
   }
   return (
-    <div className="mx-auto w-full max-w-[340px] rounded-2xl bg-black/25 p-2 grid grid-cols-4 gap-1.5" role="group" aria-label="Sample word grid">
+    <div className="mx-auto w-full max-w-[340px] rounded-2xl bg-black/25 p-2 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${board.cols || 4}, minmax(0, 1fr))` }} role="group" aria-label="Sample word grid">
       {board.cells.map((c, i) => {
         const isFocus = focus.includes(i)
         return (
           <button
             key={i} type="button" disabled={!pending} onClick={() => onCell(i)}
-            aria-label={i < n ? `Word ${c.v}${c.tone && GROUP_COLORS[c.tone] ? ', solved' : c.tone === 'sel' ? ', selected' : ''}${isFocus && pending ? ', tap here' : ''}` : `Submit${isFocus && pending ? ', tap here' : ''}`}
-            className={`rounded-lg font-extrabold text-[11px] sm:text-xs uppercase tracking-tight px-0.5 min-h-[48px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 ${i >= n ? 'col-span-4 text-sm' : ''} ${isFocus ? FOCUS : ''}`}
-            style={style(c)}
+            aria-label={i < n ? `${board.noun || 'Word'} ${c.v}${c.tone && GROUP_COLORS[c.tone] ? ', solved' : c.tone === 'sel' ? ', selected' : ''}${isFocus && pending ? ', tap here' : ''}` : `Submit${isFocus && pending ? ', tap here' : ''}`}
+            className={`rounded-lg font-extrabold text-[11px] sm:text-xs uppercase tracking-tight px-0.5 min-h-[48px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 ${i >= n ? 'text-sm' : ''} ${isFocus ? FOCUS : ''}`}
+            style={i >= n ? { ...style(c), gridColumn: '1 / -1' } : style(c)}
           >
             <span aria-hidden="true">{c.v}</span>
           </button>
         )
       })}
+    </div>
+  )
+}
+
+// A question with answers to tap or a box to type in: the look of the quiz, maths and memory games. Cell tones:
+// '' idle, 'right' / 'wrong' (a mark and a colour), 'dim', 'field' (empty box, `hint` is its placeholder), 'typed', 'action'.
+const QUIZ_TONES = {
+  '': 'bg-white/10 border-white/25', right: 'bg-green-500/30 border-green-400 text-green-200', wrong: 'bg-red-500/30 border-red-400 text-red-200',
+  dim: 'bg-white/5 border-white/10 text-white/40', field: 'bg-white/5 border-dashed border-white/40', typed: 'bg-white/10 border-white/40 font-mono text-xl',
+  action: 'bg-green-500 border-green-400 text-white justify-center',
+}
+const QUIZ_MARK = { right: 'correct', wrong: 'wrong' }
+function QuizBoard({ board, focus, pending, onCell }) {
+  const n = board.rows * board.cols
+  return (
+    <div className="mx-auto w-full max-w-[340px] rounded-2xl bg-black/25 p-3 space-y-3" role="group" aria-label="Sample question">
+      {board.timer ? (
+        <div className="flex items-center gap-2 text-xs text-white/70" role="img" aria-label={`Countdown timer, ${board.timer} left`}>
+          <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><span className="block h-full w-2/3 rounded-full bg-green-500" /></span>
+          <span className="font-mono font-semibold">{board.timer}</span>
+        </div>
+      ) : null}
+      {board.caption ? <p className="text-xs font-semibold uppercase tracking-widest text-white/60">{board.caption}</p> : null}
+      <p className={board.mono ? 'text-center font-mono text-2xl font-bold' : 'text-base font-medium leading-snug'} data-testid="tutorial-prompt">{board.prompt}</p>
+      <div className="grid gap-2">
+        {board.cells.map((c, i) => {
+          const isFocus = focus.includes(i)
+          const tone = QUIZ_TONES[c.tone] ? c.tone : ''
+          const label = `${i < n && board.letters ? `Option ${String.fromCharCode(65 + i)}, ` : ''}${c.v || c.hint || 'empty'}${QUIZ_MARK[tone] ? `, ${QUIZ_MARK[tone]}` : ''}${tone === 'field' ? ', empty answer box' : ''}${isFocus && pending ? ', tap here' : ''}`
+          return (
+            <button
+              key={i} type="button" disabled={!pending} onClick={() => onCell(i)} aria-label={label}
+              className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${QUIZ_TONES[tone]} ${isFocus ? FOCUS : ''}`}
+            >
+              {board.letters && i < n ? <span aria-hidden="true" className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-white/70">{String.fromCharCode(65 + i)}</span> : null}
+              <span aria-hidden="true" className={c.v ? '' : 'text-white/50'}>{QUIZ_MARK[tone] ? (tone === 'right' ? '\u2713 ' : '\u2717 ') : ''}{c.v || c.hint}</span>
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -217,6 +259,7 @@ function Board(props) {
   const kind = props.board.kind
   if (kind === 'hive') return <HiveBoard {...props} />
   if (kind === 'words') return <WordsBoard {...props} />
+  if (kind === 'quiz') return <QuizBoard {...props} />
   return <GridBoard {...props} />
 }
 
@@ -240,11 +283,28 @@ export default function TutorialPlayer({ tutorial, onClose }) {
   const built = builtWord(tutorial, step, progress)
   const feedback = !pending && total ? okText(s) : undefined
 
+  const dialog = useRef(null)
   useEffect(() => { primary.current?.focus() }, [step])
+  // While open, the game underneath is paused: its clocks stop and its reported duration leaves this time out.
+  useEffect(() => pauseForTutorial(), [])
+  // Keys belong to the tutorial while it is open. A capture listener on window runs before the games' own window and
+  // document key handlers (arrow keys, letters, digits), so a keypress here can never move a crate or type into a guess.
+  // Escape closes; Tab stays inside the dialog.
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(last) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      e.stopPropagation()
+      if (e.key === 'Escape') { onClose(last); return }
+      if (e.key !== 'Tab' || !dialog.current) return
+      const items = [...dialog.current.querySelectorAll('button:not([disabled])')]
+      if (!items.length) return
+      const i = items.indexOf(document.activeElement)
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1)
+      e.preventDefault()
+      items[next].focus()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
   }, [onClose, last])
 
   const go = (n) => { setStep(n); setProgress(0); setNudge(false) }
@@ -258,7 +318,7 @@ export default function TutorialPlayer({ tutorial, onClose }) {
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={`How to play ${tutorial.title}`}>
-      <div className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-gray-900 border border-white/20 p-5 space-y-4 text-white" data-tutorial={tutorial.slug}>
+      <div ref={dialog} className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-gray-900 border border-white/20 p-5 space-y-4 text-white" data-tutorial={tutorial.slug}>
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-xl font-bold">How to play {tutorial.title}</h2>
           <button type="button" onClick={() => onClose(last)} className={`${btn} !min-h-[36px] bg-white/10 hover:bg-white/20 px-3`} aria-label="Close tutorial">Close</button>

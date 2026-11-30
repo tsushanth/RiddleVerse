@@ -2,12 +2,11 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { RefreshCw } from 'lucide-react'
 import PlayShell, { PlayStoreButton, TelegramButton } from '../components/play/PlayShell'
-import PuzzleRenderer from '../components/puzzles/PuzzleRenderer'
+import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import { PLAY_GAMES, getPlayGame, playGameDescription, playGameTitle } from '../utils/playCatalog'
 import { startsNextRoundOnAnswer } from '../utils/playRound'
-import TutorialPlayer from '../components/tutorial/TutorialPlayer'
-import { getTutorial } from '../components/tutorial/tutorialData'
-import { markTutorialSeen, shouldAutoOpenTutorial } from '../utils/tutorialSeen'
+import TutorialHelp from '../components/tutorial/TutorialHelp'
+import { activeNow } from '../utils/tutorialPause'
 import { applyPageMeta } from '../utils/pageMeta'
 import { webPlay, createRoundTracker } from '../utils/webPlayAnalytics'
 import usePlayLang from '../hooks/usePlayLang'
@@ -35,13 +34,6 @@ function PlayGame({ game }) {
   const [difficulty, setDifficulty] = useState(1)
   const [round, setRound] = useState(0)
   const [finishedOnce, setFinishedOnce] = useState(false)
-  // Guided sample-board tutorial: opens by itself on the first visit to a game that has one, and from the button.
-  const tutorial = getTutorial(game.slug)
-  const [tutorialOpen, setTutorialOpen] = useState(false)
-  useEffect(() => {
-    if (tutorial && shouldAutoOpenTutorial(game.slug)) setTutorialOpen(true)
-  }, [game.slug, tutorial])
-  const closeTutorial = useCallback(() => { markTutorialSeen(game.slug); setTutorialOpen(false) }, [game.slug])
 
   useEffect(() => {
     applyPageMeta({ title: playGameTitle(game), description: playGameDescription(game), path: `/play/${game.slug}` })
@@ -63,7 +55,7 @@ function PlayGame({ game }) {
   )
 
   // Anonymous page measurement (view / start / complete / Play CTA); sends nothing when GPC or DNT is on.
-  const tracker = useMemo(() => createRoundTracker(webPlay, game.slug), [game.slug])
+  const tracker = useMemo(() => createRoundTracker(webPlay, game.slug, activeNow), [game.slug])
   // The four grid games ship their own difficulty chips and New puzzle control; do not double them up.
   const selfManaged = game.category === 'grid'
   // Grid games own their difficulty chips, so no difficulty label for them.
@@ -106,17 +98,8 @@ function PlayGame({ game }) {
 
       <h1 className="text-3xl font-extrabold">Play {game.name} online, free</h1>
 
-      {tutorial && (
-        <div>
-          <button
-            type="button"
-            onClick={() => setTutorialOpen(true)}
-            className="inline-flex items-center gap-2 glass rounded-xl px-4 min-h-[44px] font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
-          >
-            <span aria-hidden="true">{'\u25b6'}</span> Show me how to play
-          </button>
-        </div>
-      )}
+      {/* Guided sample-board tutorial: the button, plus one automatic opening on the first visit (see TutorialHelp). */}
+      <TutorialHelp type={game.slug} surface="play" typeMap={typeMap} />
 
       {!selfManaged && (
       <div className="glass rounded-2xl p-3 flex items-center gap-2" role="group" aria-label="Difficulty">
@@ -202,7 +185,6 @@ function PlayGame({ game }) {
           <li><Link to="/play" className="glass inline-block rounded-xl px-4 py-2 hover:bg-white/25">All games</Link></li>
         </ul>
       </section>
-      {tutorialOpen && tutorial && <TutorialPlayer tutorial={tutorial} onClose={closeTutorial} />}
     </PlayShell>
   )
 }

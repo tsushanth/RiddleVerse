@@ -5,6 +5,7 @@ import { createStats } from './lib/stats.js'
 import { hashSeed, normalizeDifficulty } from './lib/prng.js'
 import { trackPuzzleEvent, newSessionId } from '../../../utils/puzzleEvents.js'
 import { reportWebFailure } from '../../../utils/failureReporter.js'
+import { activeNow } from '../../../utils/tutorialPause'
 
 export const stats = createStats()
 
@@ -56,7 +57,7 @@ export function ListsGate({ state, children }) {
 /** Telemetry session: start on mount, abandon on unmount unless finished. */
 export function useGameSession(puzzleType, difficulty) {
   const s = useRef(null)
-  if (!s.current) s.current = { id: newSessionId(), t0: Date.now(), done: false, hints: 0, mistakes: 0, moves: 0 }
+  if (!s.current) s.current = { id: newSessionId(), t0: activeNow(), done: false, hints: 0, mistakes: 0, moves: 0 }
   useEffect(() => {
     const ss = s.current
     ss.done = false
@@ -64,7 +65,7 @@ export function useGameSession(puzzleType, difficulty) {
     return () => {
       if (!ss.done) {
         trackPuzzleEvent('abandon', puzzleType, {
-          difficulty, sessionId: ss.id, durationMs: Date.now() - ss.t0,
+          difficulty, sessionId: ss.id, durationMs: activeNow() - ss.t0,
           moves: ss.moves, hintsUsed: ss.hints, mistakes: ss.mistakes,
         })
       }
@@ -80,7 +81,7 @@ export function useGameSession(puzzleType, difficulty) {
       if (ss.done) return
       ss.done = true
       trackPuzzleEvent(success ? 'complete' : 'fail', puzzleType, {
-        difficulty, sessionId: ss.id, durationMs: Date.now() - ss.t0, score,
+        difficulty, sessionId: ss.id, durationMs: activeNow() - ss.t0, score,
         moves: ss.moves, hintsUsed: ss.hints, mistakes: ss.mistakes,
       })
     },

@@ -3,6 +3,7 @@ import { Component, useEffect, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { trackPuzzleEvent } from '../../../utils/puzzleEvents'
 import { CLASSIC_NAMES, TIER_LABELS, TUTORIALS, tutorialSeen, markTutorialSeen } from './common'
+import { activeNow } from '../../../utils/tutorialPause'
 
 /** Tracks start / abandon / complete / fail for one mounted game. Returns stable event helpers. */
 export function useClassicSession(puzzleType, tier) {
@@ -12,7 +13,7 @@ export function useClassicSession(puzzleType, tier) {
   useEffect(() => {
     const s = ref.current
     s.id = `${puzzleType}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
-    s.t0 = Date.now()
+    s.t0 = activeNow()
     s.finished = false
     s.hints = 0
     s.mistakes = 0
@@ -25,7 +26,7 @@ export function useClassicSession(puzzleType, tier) {
       clearTimeout(startTimer)
       if (s.started && !s.finished) {
         trackPuzzleEvent('abandon', puzzleType, {
-          difficulty, sessionId: s.id, durationMs: Date.now() - s.t0, hintsUsed: s.hints, mistakes: s.mistakes,
+          difficulty, sessionId: s.id, durationMs: activeNow() - s.t0, hintsUsed: s.hints, mistakes: s.mistakes,
         })
       }
       s.started = false
@@ -42,7 +43,7 @@ export function useClassicSession(puzzleType, tier) {
       if (s.finished) return
       s.finished = true
       trackPuzzleEvent(success ? 'complete' : 'fail', puzzleType, {
-        ...base(), durationMs: Date.now() - s.t0, score, moves, hintsUsed: s.hints, mistakes: s.mistakes,
+        ...base(), durationMs: activeNow() - s.t0, score, moves, hintsUsed: s.hints, mistakes: s.mistakes,
       })
     }, [puzzleType, difficulty]), // eslint-disable-line
   }

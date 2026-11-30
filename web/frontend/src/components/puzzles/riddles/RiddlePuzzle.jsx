@@ -6,6 +6,7 @@ import { createDeck, createLocalStore } from './riddleDeck'
 import { isCorrect } from './riddleMatcher'
 import { MAX_STARS, loadStats, points, recordResult, shareText, stars as starsFor, tierFromPuzzle } from './riddlePack'
 import { trackPuzzleEvent } from '../../../utils/puzzleEvents'
+import { activeNow } from '../../../utils/tutorialPause'
 
 const MAX_INPUT = 60
 const btn =
@@ -61,7 +62,7 @@ function RiddleCard({ bank, deck, store, tier, onAnswer }) {
   // One telemetry session per riddle shown. Deferred so StrictMode's double mount does not emit a phantom start.
   useEffect(() => {
     sessionId.current = `riddles-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
-    t0.current = Date.now()
+    t0.current = activeNow()
     const t = setTimeout(() => trackPuzzleEvent('start', 'riddles', { difficulty: tier, sessionId: sessionId.current }), 0)
     return () => clearTimeout(t)
   }, [riddle, tier])
@@ -69,7 +70,7 @@ function RiddleCard({ bank, deck, store, tier, onAnswer }) {
   const finish = useCallback((didSolve, hints, how) => {
     setStats(recordResult(store, didSolve))
     trackPuzzleEvent(didSolve ? 'complete' : 'fail', 'riddles', {
-      difficulty: tier, sessionId: sessionId.current, durationMs: Date.now() - t0.current, hintsUsed: hints, score: points(tier, hints, didSolve),
+      difficulty: tier, sessionId: sessionId.current, durationMs: activeNow() - t0.current, hintsUsed: hints, score: points(tier, hints, didSolve),
     })
     onAnswer?.(didSolve, how, !didSolve)
   }, [store, tier, onAnswer])

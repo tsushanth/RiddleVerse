@@ -386,6 +386,16 @@ export function getNextDailyPuzzle(type, difficulty, lang = DEFAULT_LANGUAGE) {
 }
 
 /**
+ * Today's set for a type+difficulty as { day, puzzles, contentLanguage }, or null when it is not cached. The array is the cache's
+ * own: read it, never change it. Unlike getNextDailyPuzzle it keeps no position, so it is safe to use per player.
+ */
+export function getDailyPool(type, difficulty, lang = DEFAULT_LANGUAGE) {
+  const day = todayUTC();
+  const { cached, contentLanguage } = resolveLocalized(type.toLowerCase(), (difficulty || 'easy').toLowerCase(), day, lang);
+  return cached && cached.puzzles.length > 0 ? { day, puzzles: cached.puzzles, contentLanguage } : null;
+}
+
+/**
  * Check whether the cache has puzzles for a given type+difficulty today.
  */
 export function hasDailyPuzzles(type, difficulty, lang = DEFAULT_LANGUAGE) {

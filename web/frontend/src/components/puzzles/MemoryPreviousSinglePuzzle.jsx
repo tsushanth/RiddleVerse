@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { formatTime } from './puzzleUtils'
+import { useTutorialOpen } from '../../utils/tutorialPause.js'
 import {
   parseMemorySingle, newSession, reduce, scoreRun, timeBudgetSeconds,
   FIRST_SYMBOL_MS, FEEDBACK_MS,
@@ -22,6 +23,7 @@ const SYMBOLS = {
 function Session({ symbols, onAnswer }) {
   const [state, dispatch] = useReducer(reduce, symbols, newSession)
   const reported = useRef(false)
+  const helpOpen = useTutorialOpen() // the how-to-play tutorial holds the symbol and the tick/cross pause
 
   const report = (result) => {
     if (reported.current) return
@@ -31,17 +33,17 @@ function Session({ symbols, onAnswer }) {
 
   // First symbol: show it alone, then move on.
   useEffect(() => {
-    if (state.done || state.index !== 0) return
+    if (state.done || state.index !== 0 || helpOpen) return
     const t = setTimeout(() => dispatch({ type: 'firstShown' }), FIRST_SYMBOL_MS)
     return () => clearTimeout(t)
-  }, [state.done, state.index])
+  }, [state.done, state.index, helpOpen])
 
   // Tick/cross pause after each answer.
   useEffect(() => {
-    if (state.feedback === null) return
+    if (state.feedback === null || helpOpen) return
     const t = setTimeout(() => dispatch({ type: 'feedbackDone' }), FEEDBACK_MS)
     return () => clearTimeout(t)
-  }, [state.feedback, state.index])
+  }, [state.feedback, state.index, helpOpen])
 
   // Finished: report once, after a short beat so the last tick/cross is visible.
   useEffect(() => {
