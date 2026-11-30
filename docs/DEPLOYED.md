@@ -1,5 +1,13 @@
 # Deployed releases (Play)
 
+## Android 189 staged at 20% 2026-11-30 00:42 UTC (main 7b30d2ff): production 189.0 (versionCode 189) inProgress 0.2; 188 stays completed
+- Upload through the Play edits API. Bundle sha256 2be9506ab3603ffad130a451b4255b25bf4a5b76ed4bbe8b282cda421ea00f7c (77,449,031 bytes), signed with the upload key (same signer as 188), versionName 189.0, targetSdk 36, minSdk 26, no minify, no READ_MEDIA permissions. Release notes en-US only. Tag play/RiddleVerse-189.0-189 at 7b30d2ff.
+- Read back after the commit: production = 189.0 inProgress 0.2 plus 188.0 completed; beta 174, alpha 188 and internal 179 unchanged.
+- In 189 since 188: starter puzzle and first-session return (#114), word results (#94), purchase token retry (#96), right-to-left boards (#109, #116), Word Hive goal (#111), Linkup stats (#113), feedback address (#117), Android Firestore gate (#118), in-app update prompt behind a default-off flag (#126), version bump (#122).
+- Device smoke test (Pixel 9 Pro, Android 17): in-place update from 188, fresh-user first run, core play, Arabic layout, create and settings screens and a 2-minute background all passed. Known issue, probably present in 188 too (the code path is unchanged since 188): Settings, Upgrade (subscription) crashed twice in the smoke run when the paywall loaded; on fresh installs of both 188 and 189 the paywall stayed on its loading spinner and did not crash, so the baseline is inconclusive. The fix is planned for 190. Not tested: purchases, push delivery, the Play update flow.
+- Halt: set the production 189 release to halted in the Play Console (188 stays completed). Raise the rollout only after a vitals check: 50% after about a day, 100% after another clean day.
+- Server side: the Play purchase verification secret was applied at 23:29 UTC on 2026-11-29 (v75) and the funnel step allow-list for the update events went out in v76.
+
 ## Continue on finished classic games 2026-11-30 00:15 UTC (PR #137, main 95b7a565): quiz-web-frontend v76; Android 189 not yet released
 - v75 -> v76 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main 95b7a565 (web tree bab613d), image deployment-01M8MWV1BR9T2AX3CCEEFEMTGN. No secrets or migrations changed. Rollback: `flyctl releases rollback 75 -a quiz-web-frontend`.
 - What changed for users: on the public /play pages, Continue on a finished classic game (Light Flip, Tile Merge, Slide Tiles, Safe Sweep, Disc Tower) now starts a fresh round; before, the finished board and its result dialog stayed on screen. The same deploy carries PR #136 (the three in-app update funnel step names are accepted by /api/puzzle-events; no client sends them yet, the Android flag is off).
