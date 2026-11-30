@@ -3,6 +3,10 @@
 All events are anonymous: a random per-install id, no email, no device id, no free text. They go to `POST /api/puzzle-events`
 and land in `public.puzzle_events` (Supabase). Debug builds log them but do not send them unless the `debug_emit` pref is set.
 
+One exception, off by default: when the remote switch `push_campaign_install_id` is on (see `android/docs/push-campaign-android.md`), the app
+also sends this install id with its push token, and the server stores it in the same row as the player's email address. Until the owner has
+decided on that, it is not sent.
+
 ## Event list
 
 | Wanted event | Wire form (`event_type` / `funnel_step`) | Fires | Source |
@@ -12,6 +16,7 @@ and land in `public.puzzle_events` (Supabase). Debug builds log them but do not 
 | puzzle_completed | `complete` / `fail` / `abandon` (+ `first_puzzle_completed` once) | every puzzle result | `PuzzleEvents.puzzleFinished` |
 | starter puzzle | `puzzle_type = 'starter'`: `start` / `complete` / `abandon` on Android, `web_play_view` / `web_play_start` / `web_play_complete` on web | the first puzzle a new player meets (builds after 188; web from 2026-11-26) | `StarterPuzzle.kt`, `utils/starterPuzzle.js` |
 | reminder push opened | `deeplink_open` with `channel = 'push_reminder'` | a tap on the server reminder (builds after 188 only) | `MainActivity.kt` |
+| campaign push received / opened | `push_received` (app in the foreground) / `push_opened` (tap), puzzle type `app`, `channel` = campaign id | only while the remote switch `push_campaign` is on (off by default); nothing else is sent with them | `PuzzleEvents.pushReceived/pushOpened` |
 | automated traffic | column `traffic`: `testlab` / `other` / null | set by the server at ingest, from 2026-11-26 | `services/trafficClass.js` |
 | daily_completed | `funnel` / `daily_completed` once per install, and `daily_solved` for EVERY solved daily (`score` = streak length, `days_since_install`) | on a first solve of that day's daily | `Funnel.dailySolved` |
 | streak_day | `daily_solved.score` (every solve) plus `funnel` / `streak_3`, `streak_7` once | same | `Funnel.dailySolved` |

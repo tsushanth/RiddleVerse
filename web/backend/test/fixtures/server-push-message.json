@@ -1,0 +1,8 @@
+{
+  "_comment": "What the server (services/pushCampaign.js buildMessage, checked by test/androidPushContract.test.js) puts in the FCM data of a campaign push, one per deep link. The Android test PushContractTest reads these same objects through PushCampaign.accept. Edit only together with both tests.",
+  "data": {
+    "daily": { "type": "campaign", "campaign_id": "c_test", "push_id": "c_test", "deep_link": "daily" },
+    "newest_game": { "type": "campaign", "campaign_id": "c_test", "push_id": "c_test", "deep_link": "newest_game" }
+  },
+  "channelId": "puzzle_notifications"
+}

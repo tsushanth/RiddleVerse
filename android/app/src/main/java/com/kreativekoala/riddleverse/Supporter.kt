@@ -110,6 +110,7 @@ object Supporter {
                 // Failure keeps the last known value; the timestamp moves so a dead endpoint is not hammered.
                 if (body != null) p.edit().putBoolean(K_FLAG, SupporterRules.parseFlag(body)).apply()
                 p.edit().putLong(K_FLAG_AT, System.currentTimeMillis()).apply()
+                PushCampaignFlag.applyFlagsBody(c, body) // same file, same fetch: the staged push campaign switches (no request of its own)
             }
             RevenueCatBootstrap.instance.getCustomerInfo(object : ReceiveCustomerInfoCallback {
                 override fun onReceived(customerInfo: CustomerInfo) { apply(c, customerInfo) }

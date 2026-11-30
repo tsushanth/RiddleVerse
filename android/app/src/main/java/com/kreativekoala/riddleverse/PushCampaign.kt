@@ -25,6 +25,13 @@ object PushCampaign {
         return Open(PuzzleEventsClient.sanitizeChannel(campaignId), target)
     }
 
+    /**
+     * [parse], but only while the remote flag push_campaign is on ([flagOn] is asked only for a campaign push, so ordinary
+     * launches and pushes never touch it). Null = treat this exactly like any push or launch that is not a campaign one.
+     */
+    fun accept(flagOn: () -> Boolean, type: String?, campaignId: String?, deepLink: String?): Open? =
+        if (type == TYPE && flagOn()) parse(type, campaignId, deepLink) else null
+
     private val GAME_ID = Regex(""""id"\s*:\s*"([0-9a-fA-F-]{36})"""")
 
     /** The first game id in a `/api/game-creation/browse?sort=newest` answer, or null. Only a well-formed id is returned. */

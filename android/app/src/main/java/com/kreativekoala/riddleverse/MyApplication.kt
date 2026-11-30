@@ -259,8 +259,7 @@ class MyApplication : Application() {
                 return@addOnCompleteListener
             }
 
-            val token = task.result
-            Log.d(TAG, "FCM Token: $token")
+            Log.d(TAG, "FCM token fetched")
         }
     }
 }

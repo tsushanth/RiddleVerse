@@ -118,12 +118,15 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     /**
      * A staged-campaign push received while the app is in the foreground (in the background the system shows it and the app
      * only sees the tap). Counts push_received, then shows the notification; the tap carries the same keys as the system's.
+     * While the remote flag push_campaign is off (default) it is shown like any other generic push and nothing is counted.
      */
     private fun handleCampaign(remoteMessage: RemoteMessage) {
-        val open = PushCampaign.parse(
+        val open = PushCampaign.accept(
+            { PushCampaignFlag.isOn(this) },
             remoteMessage.data[PushCampaign.KEY_TYPE], remoteMessage.data[PushCampaign.KEY_CAMPAIGN_ID], remoteMessage.data[PushCampaign.KEY_DEEP_LINK],
-        ) ?: return
-        PuzzleEvents.pushReceived(open.campaignId)
+        )
+        if (open == null) { handleGenericNotification(remoteMessage); return }
+        PuzzleEvents.pushReceived(this, open.campaignId)
         val title = remoteMessage.notification?.title ?: return
         val body = remoteMessage.notification?.body ?: return
         val intent = Intent(this, MainActivity::class.java).apply {

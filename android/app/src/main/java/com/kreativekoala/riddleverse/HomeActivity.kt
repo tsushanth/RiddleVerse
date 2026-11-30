@@ -2705,9 +2705,9 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        // A player who just signed in gets a push token on the server now, not at their next launch; after that the token is
-        // sent again at most every 12 h per process, so the server's "last used" time of this device stays fresh.
-        PushRegistration.registerIfNewAccount(this)
+        // Staged push campaigns (flag push_campaign, off by default): while the flag is off this does nothing at all. When on, the
+        // token is sent again at most every 12 h per process, so the server's "last used" time of this device stays fresh.
+        PushCampaignFlag.onHomeStart(this)
     }
 
     override fun onResume() {
@@ -2718,6 +2718,8 @@ class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Funnel.log("home_shown")
+        // A player who just signed in must have a push token on the server now, not only from their next launch.
+        PushRegistration.registerIfNewAccount(this)
         if (savedInstanceState == null) openStarterPuzzleForNewPlayer()
         val activityScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
         var dailyStreakReward: StreakReward? = null

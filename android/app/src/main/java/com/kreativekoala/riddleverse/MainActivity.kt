@@ -101,11 +101,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         // A tap on a staged-campaign push (data keys arrive as extras): count it once, then open the screen it points at.
-        val campaign = PushCampaign.parse(
+        // Only while the remote flag push_campaign is on; otherwise the extras are ignored and the app opens as it always did.
+        val campaign = PushCampaign.accept(
+            { PushCampaignFlag.isOn(this) },
             intent?.getStringExtra(PushCampaign.KEY_TYPE), intent?.getStringExtra(PushCampaign.KEY_CAMPAIGN_ID), intent?.getStringExtra(PushCampaign.KEY_DEEP_LINK),
         )
         if (campaign != null) {
-            if (savedInstanceState == null) PuzzleEvents.pushOpened(campaign.campaignId)
+            if (savedInstanceState == null) PuzzleEvents.pushOpened(this, campaign.campaignId)
             when (campaign.target) {
                 PushCampaign.Target.DAILY -> if (openPuzzleLink("daily")) return
                 PushCampaign.Target.NEWEST_GAME -> if (openNewestGame()) return

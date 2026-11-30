@@ -80,11 +80,13 @@ object PuzzleEvents {
     }
 
     /**
-     * The anonymous install id every event carries. Also sent with the push token, so a campaign send can be joined to the
-     * opens and sessions of the same install. Reads preferences: call from a background thread.
+     * The anonymous install id every event carries, for the push token registration (second campaign switch only). Null when
+     * the analytics switch is off: the player who turned events off does not get an id sent anywhere. Reads preferences: call
+     * from a background thread.
      */
-    fun installId(context: Context): String? = try {
-        readOrCreateInstallId(context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE))
+    fun installIdForPush(context: Context): String? = try {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean("enabled", true)) readOrCreateInstallId(prefs) else null
     } catch (_: Throwable) { null }
 
     @Synchronized
@@ -136,14 +138,25 @@ object PuzzleEvents {
         emit(PuzzleEvent("deeplink_open", target ?: "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = channel))
     }
 
-    /** The player tapped a campaign push. [campaignId] is the push's campaign slug (null when absent or malformed). */
-    fun pushOpened(campaignId: String?) = guarded {
-        emit(PuzzleEvent("push_opened", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
+    /** Where the two push events go; replaced by tests. */
+    internal var pushSink: (PuzzleEvent) -> Unit = { emit(it) }
+
+    /**
+     * The player tapped a campaign push. [campaignId] is the push's campaign slug (null when absent or malformed). Nothing happens
+     * while the campaign flag is off.
+     */
+    fun pushOpened(context: Context, campaignId: String?) = guarded {
+        if (!PushCampaignFlag.isOn(context)) return@guarded
+        pushSink(PuzzleEvent("push_opened", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
     }
 
-    /** A campaign push reached the running app (foreground only: in the background the system shows it without the app). */
-    fun pushReceived(campaignId: String?) = guarded {
-        emit(PuzzleEvent("push_received", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
+    /**
+     * A campaign push reached the running app (foreground only: in the background the system shows it without the app).
+     * Nothing happens while the campaign flag is off.
+     */
+    fun pushReceived(context: Context, campaignId: String?) = guarded {
+        if (!PushCampaignFlag.isOn(context)) return@guarded
+        pushSink(PuzzleEvent("push_received", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
     }
 
     /** A Telegram promo (banner, result card, daily card, settings row) was tapped. [surface] is the label of the place. */
