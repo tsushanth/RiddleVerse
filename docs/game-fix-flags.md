@@ -90,9 +90,10 @@ from g group by 1 order by 1;
 
 ## #131 Word Hive and Linkup gentler start: what to know
 
-- Linkup tile text now shrinks only down to 10 sp; a word that still does not fit wraps onto a second line instead of getting
-  smaller. This applies with the flags off too (it only acts on a tile that used to be cut off at the edge; a word that fits
-  looks the same as before).
+- Linkup tile text: on main a word wider than its tile is cut off at the tile edge. This PR shrinks the text until it fits, but
+  only down to 10 sp; a word that still does not fit wraps onto more lines (up to three) instead of getting smaller. It applies
+  with the flags off too (it is not behind a flag) and only acts on a tile that was being cut off; a word that fits is drawn
+  exactly as before (15, 13 or 11 sp by length).
 - With `word_hive_gentle_goal` on, Medium and Easy share the same goal rank (Solid); the two differ by puzzle size only.
 
 ## #132 Trail first-run hint: what to know
