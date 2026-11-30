@@ -11,6 +11,7 @@ export const TUTORIAL_SLUGS = [
   'wordhive', 'codecracker', 'riddles', 'linkup', 'trail', 'crowns',
   // Quiz-style games of the signed-in app; the slug is the PuzzleRenderer key, so aliases (math, synonym, ...) find them.
   'trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle',
+  'percentage', 'division', 'subtraction',
 ]
 const HAS = new Set(TUTORIAL_SLUGS)
 
@@ -20,6 +21,7 @@ const HAS = new Set(TUTORIAL_SLUGS)
  */
 export const TIMED_SLUGS = new Set([
   'trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle',
+  'percentage', 'division', 'subtraction',
 ])
 
 const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^a-z]/g, '')

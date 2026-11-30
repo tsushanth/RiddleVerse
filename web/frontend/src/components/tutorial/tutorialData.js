@@ -901,7 +901,23 @@ const nback = {
   ],
 }
 
-export const TUTORIALS = { trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+// ---- Percentage, Division, Subtraction: one question, type the number, Submit (no hint button on these screens) ----
+const typedSum = (slug, title, caption, prompt, mono, typed, working, extra) => ({
+  slug,
+  title,
+  board: { kind: 'quiz', rows: 2, cols: 1, timer: '0:25', caption, mono, prompt, cells: [{ v: '', tone: 'field', hint: 'Your answer...' }, opt('Submit', 'action')] },
+  steps: [
+    { say: `${title} shows one question. Work it out in your head, type the answer and press Submit. The bar at the top is a countdown.`, focus: [0] },
+    { say: `${working} Tap the box and type ${typed}.`, tap: { cell: 0, set: { 0: { v: typed, tone: 'typed' } }, ok: 'On a phone this opens the number keyboard.' } },
+    { say: 'Now press Submit.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'The answer turns green.' } },
+    { say: `If you are wrong, or the countdown ends first, the screen shows "Answer:" and the right number. ${extra}` },
+  ],
+})
+const percentage = typedSum('percentage', 'Percentage', 'Percentage', 'What is 25% of 80?', false, '20', '25% is a quarter, and a quarter of 80 is 20.', 'Some answers have a decimal point, such as 7.5: type it with the point.')
+const division = typedSum('division', 'Division', 'Division', '56 \u00f7 7 = ?', true, '8', 'Ask what times 7 makes 56: 7 \u00d7 8 = 56.', 'Division puzzles come out even, so the answer is a whole number.')
+const subtraction = typedSum('subtraction', 'Subtraction', 'Subtraction', '90 - 35 = ?', true, '55', 'Take 35 away from 90: 90 - 30 = 60, then 60 - 5 = 55.', 'Take the numbers away from the first one, left to right.')
+
+export const TUTORIALS = { percentage, division, subtraction, trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
 
 export { CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, PX_SOL, LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
 

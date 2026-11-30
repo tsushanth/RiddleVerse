@@ -9,7 +9,7 @@ import { isCorrectChoice } from '../../src/components/puzzles/choiceJudge.js'
 import { fuzzyMatch } from '../../src/components/puzzles/puzzleUtils.js'
 import { newSession, reduce, scoreRun, expectedAnswers, PASS_RATIO } from '../../src/components/puzzles/memorySingleLogic.js'
 
-const QUIZ = ['trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle']
+const QUIZ = ['trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle', 'percentage', 'division', 'subtraction']
 const final = (t) => boardAt(t, t.steps.length - 1, false)
 const src = (p) => readFileSync(new URL(`../../src/components/puzzles/${p}`, import.meta.url), 'utf8')
 
@@ -128,4 +128,29 @@ test('n-back: the scripted answers are the right ones for the scripted symbols, 
   assert.deepEqual([r.correct, r.total, r.passed], [2, 2, true])
   assert.equal(PASS_RATIO, 0.6, 'the tutorial says 60 percent')
   assert.match(t.steps[t.steps.length - 1].say, /60 percent/)
+})
+
+test('percentage, division, subtraction: the sample sum is worked out from its own question, the typed number is right and the game accepts it', () => {
+  const typed = (t) => tapList(t.steps[1])[0].set[0].v
+  const pct = TUTORIALS.percentage
+  const [, p, b] = pct.board.prompt.match(/What is (\d+)% of (\d+)\?/)
+  assert.equal((Number(p) / 100) * Number(b), Number(typed(pct)))
+  const div = TUTORIALS.division
+  const [, dividend, divisor] = div.board.prompt.match(/(\d+) \u00f7 (\d+) = \?/)
+  assert.equal(Number(dividend) % Number(divisor), 0, 'comes out even')
+  assert.equal(Number(dividend) / Number(divisor), Number(typed(div)))
+  const sub = TUTORIALS.subtraction
+  const nums = sub.board.prompt.match(/\d+/g).map(Number)
+  assert.equal(nums.reduce((a, c) => a - c), Number(typed(sub)))
+  for (const t of [pct, div, sub]) {
+    assert.equal(fuzzyMatch(typed(t), typed(t)), true)
+    assert.equal(fuzzyMatch(String(Number(typed(t)) + 1), typed(t)), false)
+    assert.equal(final(t).cells[1].v, 'Correct!')
+  }
+  for (const f of ['PercentagePuzzle.jsx', 'DivisionPuzzle.jsx', 'SubtractionPuzzle.jsx']) {
+    const code = src(f)
+    assert.match(code, /placeholder="Your answer\.\.\."/, f)
+    assert.match(code, /Answer: \$\{correctAnswer\}/, f)
+    assert.ok(!/Lightbulb|Hint/.test(code), `${f} has no hint button, so the tutorial does not mention one`)
+  }
 })
