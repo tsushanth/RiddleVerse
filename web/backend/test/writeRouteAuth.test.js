@@ -229,6 +229,7 @@ const OPEN = {
     'notificationConfig.routes.js': { '/test-notification': 'apps; capped in the handler' },
     'puzzleEndpoints.routes.js': { '/batch-fetch-puzzles': 'apps', '/check-answer': 'apps, web', '/request-puzzle-regeneration': 'iOS', '/update-puzzle-leaderboard': 'apps' },
     'puzzleMonitoring.routes.js': { '/': 'anonymous event ingest' },
+    'pushCampaign.routes.js': { '/tick': 'tick secret header, constant time compare, closed for everyone while the secret is unset' },
     'scoring.routes.js': { '/update-score': 'apps' },
     'sessions.routes.js': { '/start': 'apps, web', '/event': 'play page', '/end': 'play page' },
     'sharing.routes.js': { '/share-riddle': 'apps; one recipient, rate limited' },
