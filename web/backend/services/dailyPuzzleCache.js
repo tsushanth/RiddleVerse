@@ -2,6 +2,26 @@
 import Redis from 'ioredis';
 import { supabase } from '../config/database.js';
 
+const DAY_MS = 86_400_000;
+/** The app asks for 5 at a time (PuzzleQueueManager.fetchTodaysPuzzles); the window moves by that much per day. */
+export const WINDOW_STRIDE = 5;
+
+/**
+ * Today's window into the cached pool. The pool is the type's oldest puzzles in a fixed order and never changes from day to day,
+ * so serving its head (what this did) gave every player the same few puzzles on every day. The window now starts at
+ * (UTC day number x 5) mod pool size: a pure function of the date and the pool, so it is the same for every player and every
+ * machine on a given date (the daily contract), and a different, mostly new window on the next date.
+ * A pool no bigger than the window is served whole, in its own order. Wraps around the end of the pool.
+ */
+export function windowForDate(puzzles, count, now = Date.now()) {
+  const size = puzzles.length;
+  const want = count || size;
+  if (size <= want) return puzzles;
+  const day = Math.floor(now / DAY_MS);
+  const start = (((day * WINDOW_STRIDE) % size) + size) % size;
+  return Array.from({ length: want }, (_, i) => puzzles[(start + i) % size]);
+}
+
 class DailyPuzzleCache {
   constructor() {
     // Redis client (reusing same pattern as generation tracker)
@@ -74,7 +94,7 @@ class DailyPuzzleCache {
         const puzzles = JSON.parse(cachedData);
         
         // Return requested count or all cached puzzles
-        const result = count ? puzzles.slice(0, count) : puzzles;
+        const result = windowForDate(puzzles, count);
         
         console.log(`Cache HIT: Retrieved ${result.length} puzzles for ${puzzleType}/${normalizedDifficulty}`);
         
@@ -96,7 +116,7 @@ class DailyPuzzleCache {
       const buildResult = await this.buildDailyCache(puzzleType, normalizedDifficulty);
       
       if (buildResult.success) {
-        const result = count ? buildResult.puzzles.slice(0, count) : buildResult.puzzles;
+        const result = windowForDate(buildResult.puzzles, count);
         
         return {
           success: true,
