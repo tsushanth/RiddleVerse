@@ -10,7 +10,8 @@ import {
 } from 'lucide-react'
 import ShareButton from '../components/ShareButton'
 import DifficultySelector from '../components/DifficultySelector'
-import PuzzleRenderer from '../components/puzzles/PuzzleRenderer'
+import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
+import TutorialHelp from '../components/tutorial/TutorialHelp'
 
 // Puzzle type display names
 const puzzleTypeNames = {
@@ -362,6 +363,9 @@ export default function PuzzlePage() {
           </div>
         </div>
       </motion.div>
+
+      {/* How to play: always reachable, even while a puzzle is loading or showing its result */}
+      <TutorialHelp type={type} surface="puzzle" typeMap={typeMap} className="flex justify-center" />
 
       {/* Difficulty Selector */}
       <DifficultySelector

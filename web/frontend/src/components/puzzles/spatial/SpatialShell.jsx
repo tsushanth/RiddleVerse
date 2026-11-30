@@ -4,6 +4,7 @@ import { Component, useCallback, useEffect, useRef, useState } from 'react'
 import { Lightbulb, Undo2, RotateCcw, SkipForward, Star, HelpCircle } from 'lucide-react'
 import { trackPuzzleEvent, newSessionId, flushPuzzleEvents } from '../../../utils/puzzleEvents'
 import { SPATIAL_NAMES, SPATIAL_RULES, SPATIAL_TIPS } from './engine/common.js'
+import { activeNow } from '../../../utils/tutorialPause'
 
 /** Distinct hues. Every colour also has a glyph so the game never relies on colour alone. */
 export const PALETTE = [
@@ -87,7 +88,7 @@ export function useSpatialSession(puzzleType, difficulty) {
   const begin = useCallback(() => {
     const s = ref.current
     s.id = newSessionId()
-    s.t0 = Date.now()
+    s.t0 = activeNow()
     s.finished = false
     s.hints = 0
     trackPuzzleEvent('start', puzzleType, { difficulty, sessionId: s.id })
@@ -99,7 +100,7 @@ export function useSpatialSession(puzzleType, difficulty) {
       const s = ref.current
       if (!s.finished) {
         trackPuzzleEvent('abandon', puzzleType, {
-          difficulty, sessionId: s.id, durationMs: Date.now() - s.t0, moves: s.moves, hintsUsed: s.hints,
+          difficulty, sessionId: s.id, durationMs: activeNow() - s.t0, moves: s.moves, hintsUsed: s.hints,
         })
       }
     }
@@ -109,7 +110,7 @@ export function useSpatialSession(puzzleType, difficulty) {
     const s = ref.current
     if (s.finished) return
     s.finished = true
-    trackPuzzleEvent(type, puzzleType, { difficulty, sessionId: s.id, durationMs: Date.now() - s.t0, ...extra })
+    trackPuzzleEvent(type, puzzleType, { difficulty, sessionId: s.id, durationMs: activeNow() - s.t0, ...extra })
   }
   return {
     complete: finish('complete'),

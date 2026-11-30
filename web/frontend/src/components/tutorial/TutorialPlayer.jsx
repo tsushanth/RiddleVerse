@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PIPE } from './tutorialData'
+import { pauseForTutorial } from '../../utils/tutorialPause.js'
 import { boardAt, tapList, tapResult, canAdvance, focusCells, isLastStep, builtWord, okText, progressOf } from './tutorialLogic'
 
 const CAGE_LINE = '3px solid rgba(255,255,255,0.95)'
@@ -240,11 +241,28 @@ export default function TutorialPlayer({ tutorial, onClose }) {
   const built = builtWord(tutorial, step, progress)
   const feedback = !pending && total ? okText(s) : undefined
 
+  const dialog = useRef(null)
   useEffect(() => { primary.current?.focus() }, [step])
+  // While open, the game underneath is paused: its clocks stop and its reported duration leaves this time out.
+  useEffect(() => pauseForTutorial(), [])
+  // Keys belong to the tutorial while it is open. A capture listener on window runs before the games' own window and
+  // document key handlers (arrow keys, letters, digits), so a keypress here can never move a crate or type into a guess.
+  // Escape closes; Tab stays inside the dialog.
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(last) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      e.stopPropagation()
+      if (e.key === 'Escape') { onClose(last); return }
+      if (e.key !== 'Tab' || !dialog.current) return
+      const items = [...dialog.current.querySelectorAll('button:not([disabled])')]
+      if (!items.length) return
+      const i = items.indexOf(document.activeElement)
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1)
+      e.preventDefault()
+      items[next].focus()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
   }, [onClose, last])
 
   const go = (n) => { setStep(n); setProgress(0); setNudge(false) }
@@ -258,7 +276,7 @@ export default function TutorialPlayer({ tutorial, onClose }) {
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={`How to play ${tutorial.title}`}>
-      <div className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-gray-900 border border-white/20 p-5 space-y-4 text-white" data-tutorial={tutorial.slug}>
+      <div ref={dialog} className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-gray-900 border border-white/20 p-5 space-y-4 text-white" data-tutorial={tutorial.slug}>
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-xl font-bold">How to play {tutorial.title}</h2>
           <button type="button" onClick={() => onClose(last)} className={`${btn} !min-h-[36px] bg-white/10 hover:bg-white/20 px-3`} aria-label="Close tutorial">Close</button>

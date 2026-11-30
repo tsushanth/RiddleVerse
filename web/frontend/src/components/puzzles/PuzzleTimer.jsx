@@ -2,18 +2,20 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Timer } from 'lucide-react'
 import { parseTimer, formatTime } from './puzzleUtils'
+import { useTutorialOpen } from '../../utils/tutorialPause'
 
 export default function PuzzleTimer({ timerStr, onTimeUp, paused = false }) {
   const totalSeconds = parseTimer(timerStr)
   const [remaining, setRemaining] = useState(totalSeconds)
   const intervalRef = useRef(null)
+  const tutorialOpen = useTutorialOpen() // the how-to-play tutorial pauses every countdown
 
   useEffect(() => {
     setRemaining(totalSeconds)
   }, [totalSeconds, timerStr])
 
   useEffect(() => {
-    if (paused) {
+    if (paused || tutorialOpen) {
       clearInterval(intervalRef.current)
       return
     }
@@ -28,7 +30,7 @@ export default function PuzzleTimer({ timerStr, onTimeUp, paused = false }) {
       })
     }, 1000)
     return () => clearInterval(intervalRef.current)
-  }, [paused, onTimeUp])
+  }, [paused, tutorialOpen, onTimeUp])
 
   const pct = (remaining / totalSeconds) * 100
   const isLow = remaining <= 10
