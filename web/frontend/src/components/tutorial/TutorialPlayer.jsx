@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { PIPE } from './tutorialData'
 import { boardAt, tapList, tapResult, canAdvance, focusCells, isLastStep, builtWord, okText, progressOf } from './tutorialLogic'
 
 const CAGE_LINE = '3px solid rgba(255,255,255,0.95)'
@@ -12,9 +13,39 @@ const FOCUS = 'ring-4 ring-yellow-300 motion-safe:animate-pulse'
 const TONES = {
   right: ['#2DC98E', '#fff'], home: ['#2DC98E', '#fff'], near: ['#F5C542', '#3B2A00'], miss: ['#4B4A5E', '#fff'],
   tile: ['#6C4CF1', '#fff'], gap: ['rgba(255,255,255,0.05)', '#fff'], typed: ['rgba(255,255,255,0.28)', '#fff'],
-  clue: ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.55)'], action: ['#8B5CF6', '#fff'],
+  clue: ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.55)'], action: ['#8B5CF6', '#fff'], sel: ['#E08A00', '#fff'],
+  // Tile Merge numbers, Safe Sweep squares, Pixel Logic, Piece Pack and Crate Shift
+  n2: ['#EEE4DA', '#3B2A00'], n4: ['#EDE0C8', '#3B2A00'], n8: ['#F2B179', '#fff'], n16: ['#F59563', '#fff'], n32: ['#F67C5F', '#fff'],
+  hid: ['#4B3FA8', '#fff'], open: ['rgba(255,255,255,0.16)', '#fff'], flag: ['#F59E0B', '#fff'],
+  fill: ['#2DC98E', '#fff'], nclue: ['transparent', '#FDE68A'], blk: ['#8B5CF6', '#fff'],
+  slot: ['rgba(255,255,255,0.10)', '#fff'], void: ['transparent', 'transparent'], key: ['rgba(255,255,255,0.18)', '#fff'], hit: ['#2DC98E', '#fff'],
+  bal: ['transparent', '#F87171'], fb: ['rgba(255,255,255,0.06)', '#fff'], lbl: ['transparent', 'rgba(255,255,255,0.7)'], star: ['transparent', '#FDE047'],
+  status: ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.85)'], peg: ['transparent', 'rgba(255,255,255,0.35)'], d1: ['#F5C542', '#3B2A00'], d2: ['#6AA7FF', '#0B1F4A'],
+  t0: ['#E53935', '#fff'], t1: ['#1E88E5', '#fff'], pipe: ['rgba(255,255,255,0.14)', '#fff'], pwr: ['#F5C542', '#3B2A00'], src: ['#38BDF8', '#06283D'],
+  lamp: ['rgba(255,255,255,0.14)', '#FDE68A'], lampon: ['#F5C542', '#3B2A00'],
+  c0: ['#e53935', '#fff'], c1: ['#1e88e5', '#fff'], c2: ['#43a047', '#fff'], c3: ['#fdd835', '#3B2A00'], c4: ['#8e24aa', '#fff'], c5: ['#fb8c00', '#3B2A00'],
+  wall: ['#2A2742', '#9d97c9'], crate: ['#C98A3D', '#fff'], done: ['#2DC98E', '#fff'], goal: ['rgba(255,255,255,0.10)', '#FDE68A'], player: ['#38BDF8', '#06283D'],
 }
+// Spoken description for squares whose meaning is their colour or symbol.
+const ARIA_TONE = { void: 'blank', bal: 'balloon', slot: 'empty letter slot', peg: 'peg', d1: 'small disc', d2: 'big disc', t0: 'red liquid', t1: 'blue liquid', hit: 'in the word', hid: 'hidden', flag: 'flagged', fill: 'filled', blk: 'filled', wall: 'wall', goal: 'target ring', crate: 'crate', done: 'crate on target', player: 'player' }
 const FEEDBACK = { right: 'green', near: 'yellow', miss: 'grey' }
+const COLOUR_NAMES = ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange']
+// Which sides a pipe glyph is open to, for the spoken label.
+const PIPE_SIDES = { '\u2579': 'north', '\u257A': 'east', '\u257B': 'south', '\u2578': 'west', '\u2517': 'north and east', '\u250F': 'east and south', '\u2513': 'south and west', '\u251B': 'north and west', '\u2503': 'north and south', '\u2501': 'east and west' }
+const PIPE_TONES = ['pipe', 'pwr', 'src', 'lamp', 'lampon']
+
+// Pipe masks: 1 north, 2 east, 4 south, 8 west. The glyph in the data tells which sides are open.
+const GLYPH_MASK = Object.fromEntries(Object.entries(PIPE).map(([m, g]) => [g, Number(m)]))
+function PipeArt({ mask, tone }) {
+  const arms = [[1, 50, 0], [2, 100, 50], [4, 50, 100], [8, 0, 50]].filter(([bit]) => mask & bit)
+  const lamp = tone === 'lamp' || tone === 'lampon'
+  return (
+    <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true" focusable="false">
+      {arms.map(([bit, x, y]) => <line key={bit} x1="50" y1="50" x2={x} y2={y} stroke="currentColor" strokeWidth="16" strokeLinecap="butt" />)}
+      <circle cx="50" cy="50" r={lamp || tone === 'src' ? 20 : 11} fill={lamp ? (tone === 'lampon' ? '#fff7cc' : 'none') : 'currentColor'} stroke="currentColor" strokeWidth={lamp ? 6 : 0} />
+    </svg>
+  )
+}
 
 function ariaFor(board, i, interactive) {
   const c = board.cells[i]
@@ -24,6 +55,10 @@ function ariaFor(board, i, interactive) {
   let what = ''
   if (board.kind === 'lights') what = c.tone === 'on' ? ', light on' : ', light off'
   else if (board.kind === 'hive') what = `, letter ${c.v}${c.tone === 'center' || c.tone === 'selc' ? ', centre letter' : ''}`
+  else if (/^c[0-5]$/.test(c.tone || '')) what = `, ${COLOUR_NAMES[Number(c.tone[1])]}`
+  else if (PIPE_TONES.includes(c.tone) && PIPE_SIDES[c.v]) what = `, ${c.tone === 'src' ? 'power source' : c.tone.startsWith('lamp') ? `lamp, ${c.tone === 'lampon' ? 'lit' : 'dark'}` : 'pipe'}, open to ${PIPE_SIDES[c.v]}${c.tone === 'pwr' ? ', powered' : ''}`
+  else if (ARIA_TONE[c.tone] && !(c.tone === 'hit' && c.v)) what = `, ${ARIA_TONE[c.tone]}`
+  else if (c.tone === 'hit') what = `, ${c.v}, in the word`
   else if (c.v) what = `, ${c.v}${FEEDBACK[c.tone] ? `, ${FEEDBACK[c.tone]}` : ''}`
   else what = c.tone === 'gap' ? ', empty space' : ', empty'
   return `${pos}${what}${c.label ? `, cage ${c.label}` : ''}${interactive ? ', tap here' : ''}`
@@ -33,7 +68,7 @@ function gridCellStyle(board, i, cageIds) {
   const { rows, cols, kind } = board
   const c = board.cells[i]
   const r = Math.floor(i / cols), col = i % cols
-  const base = { minHeight: 56, aspectRatio: '1 / 1' }
+  const base = { minHeight: cols > 5 ? 32 : 56, aspectRatio: '1 / 1' }
   if (kind === 'lights') {
     return { ...base, background: c.tone === 'on' ? '#FFB020' : '#3A3463', color: c.tone === 'on' ? '#3B2A00' : '#9d97c9', borderRadius: 12 }
   }
@@ -132,7 +167,7 @@ function GridBoard({ board, focus, pending, onCell }) {
   const withSigns = kind === 'signs'
   const cageIds = [...new Set(board.cells.map((c) => c.cage))]
   // Sign grids interleave a thin track for the sign between neighbouring cells.
-  const colTracks = Array.from({ length: cols }, (_, c) => (c < cols - 1 && withSigns ? '1fr 28px' : '1fr')).join(' ')
+  const colTracks = Array.from({ length: cols }, (_, c) => (c < cols - 1 && withSigns ? 'minmax(0, 1fr) 28px' : 'minmax(0, 1fr)')).join(' ')
   const rowTracks = Array.from({ length: rows }, (_, r) => (r < rows - 1 && withSigns ? 'auto 28px' : 'auto')).join(' ')
   const pos = (r, c) => ({ gridRow: withSigns ? r * 2 + 1 : r + 1, gridColumn: withSigns ? c * 2 + 1 : c + 1 })
   return (
@@ -146,7 +181,7 @@ function GridBoard({ board, focus, pending, onCell }) {
         const isFocus = focus.includes(i)
         const interactive = pending && isFocus
         const glyph = kind === 'lights' ? (c.tone === 'on' ? '●' : '○') : c.v
-        const glyphClass = c.tone === 'crown' ? 'text-3xl drop-shadow' : c.tone === 'x' ? 'text-2xl text-white/60' : ''
+        const glyphClass = c.tone === 'crown' ? 'text-3xl drop-shadow' : c.tone === 'x' ? 'text-2xl text-white/60' : cols > 5 ? 'text-sm' : c.tone === 'fb' ? 'text-xs tracking-tighter' : c.tone === 'nclue' ? 'text-xl' : PIPE_TONES.includes(c.tone) ? 'text-4xl' : ''
         const extra = i >= rows * cols
         const dot = kind === 'trail' && c.v
         return (
@@ -160,6 +195,8 @@ function GridBoard({ board, focus, pending, onCell }) {
             {c.label ? <span className="absolute left-1.5 top-1 text-[14px] font-extrabold leading-none text-white" aria-hidden="true">{c.label}</span> : null}
             {dot ? (
               <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-black/40 text-lg">{glyph}</span>
+            ) : PIPE_TONES.includes(c.tone) && GLYPH_MASK[c.v] ? (
+              <PipeArt mask={GLYPH_MASK[c.v]} tone={c.tone} />
             ) : (
               <span aria-hidden="true" className={glyphClass}>{glyph}</span>
             )}
