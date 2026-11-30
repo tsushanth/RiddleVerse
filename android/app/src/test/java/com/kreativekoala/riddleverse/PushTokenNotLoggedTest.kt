@@ -13,10 +13,14 @@ class PushTokenNotLoggedTest {
     private val src = File("src/main/java/com/kreativekoala/riddleverse")
     private val logCall = Regex("""\b(Log\.[a-z]|println|Timber\.[a-z])\(""")
     private val tokenInText = Regex("""\$\{?\w*[tT]oken\w*""")
+    /** In the files that fetch the token, a fetch result (`task.result`) in a log line is the token itself. */
+    private val tokenFiles = setOf("MyApplication.kt", "MyFirebaseMessagingService.kt", "FCMTokenManager.kt", "PushRegistration.kt")
+    private val fetchResultInText = Regex("""\$\{?[\w.]*\bresult\b""")
 
     private fun offenders(): List<String> = src.walkTopDown().filter { it.isFile && it.extension == "kt" }.flatMap { f ->
         f.readLines().mapIndexedNotNull { i, line ->
-            if (logCall.containsMatchIn(line) && (tokenInText.containsMatchIn(line) || Regex("""[tT]oken\w*\.take\(""").containsMatchIn(line))) "${f.name}:${i + 1}: ${line.trim()}" else null
+            if (logCall.containsMatchIn(line) && (tokenInText.containsMatchIn(line) || Regex("""[tT]oken\w*\.take\(""").containsMatchIn(line) ||
+                    (f.name in tokenFiles && fetchResultInText.containsMatchIn(line)))) "${f.name}:${i + 1}: ${line.trim()}" else null
         }
     }.toList()
 
@@ -34,11 +38,12 @@ class PushTokenNotLoggedTest {
 
     @Test fun the_scan_itself_catches_the_old_lines() {
         val old = listOf(
+            """Log.d(TAG, "FCM Token: ${'$'}{task.result}")""",
             """Log.d(TAG, "FCM Token: ${'$'}token")""",
             """Log.d(TAG, "New FCM token received: ${'$'}token")""",
             """Log.d(TAG, "FCM Token retrieved: ${'$'}{token.take(20)}...")""",
             """Log.d(TAG, "New FCM token retrieved: ${'$'}{newToken.take(20)}...")""",
         )
-        for (line in old) assertTrue(line, logCall.containsMatchIn(line) && (tokenInText.containsMatchIn(line) || Regex("""[tT]oken\w*\.take\(""").containsMatchIn(line)))
+        for (line in old) assertTrue(line, logCall.containsMatchIn(line) && (tokenInText.containsMatchIn(line) || Regex("""[tT]oken\w*\.take\(""").containsMatchIn(line) || fetchResultInText.containsMatchIn(line)))
     }
 }
