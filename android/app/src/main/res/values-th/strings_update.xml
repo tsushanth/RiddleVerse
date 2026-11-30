@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">เวอร์ชันใหม่พร้อมแล้ว รีสตาร์ทเพื่ออัปเดตให้เสร็จสมบูรณ์</string>
+    <string name="update_ready_restart">รีสตาร์ท</string>
+    <string name="update_ready_later">ภายหลัง</string>
+</resources>

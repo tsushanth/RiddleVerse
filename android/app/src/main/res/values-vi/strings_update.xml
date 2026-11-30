@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">Đã có phiên bản mới. Khởi động lại để hoàn tất cập nhật.</string>
+    <string name="update_ready_restart">Khởi động lại</string>
+    <string name="update_ready_later">Để sau</string>
+</resources>

@@ -20,6 +20,7 @@ and land in `public.puzzle_events` (Supabase). Debug builds log them but do not 
 | welcome_back_shown | `funnel` / `welcome_back_shown` | the "Welcome back" card is shown (3+ days away) | `Retention.kt` |
 | return_d1 / return_d7 | `app_open` with `days_since_install` = 1 / 7 (one per local day per install) | first foreground of the day | `Funnel.appOpen` |
 | supporter_offer_shown / supporter_purchased | `funnel` | only once the remote flag is on and the product exists | `Supporter.kt` |
+| update_prompt_shown / update_accepted / update_completed | `funnel`, once per install each | only once the remote flag `in_app_update` is on: Play's update dialog opened / the player tapped Update / the build ran at or above the accepted version | `InAppUpdate.kt` |
 
 `return_d1` / `return_d7` are not separate events: they are derived from `app_open` rows (`days_since_install = 1` or `7`), which is
 what the `retention_by_cohort` view in the funnel migration computes. One-time steps are reported once per install.
