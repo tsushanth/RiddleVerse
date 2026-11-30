@@ -37,7 +37,8 @@ export function fakeSupabase(seed = {}, { failOn = {}, rpc = {}, uniqueKeys = {}
                         const dup = rows.some((x) => keyOf(x) === keyOf(r));
                         if (dup && q.op === 'insert') return { data: null, error: { code: '23505', message: 'duplicate key' } };
                         if (dup && q.opts?.ignoreDuplicates) continue;
-                        if (dup) { Object.assign(rows.find((x) => keyOf(x) === keyOf(r)), r); continue; }
+                        // like PostgREST: an upsert WITHOUT ignoreDuplicates answers with the rows it updated as well
+                        if (dup) { const row = rows.find((x) => keyOf(x) === keyOf(r)); Object.assign(row, r); inserted.push({ ...row }); continue; }
                         rows.push({ ...r });
                         inserted.push({ ...r });
                     }

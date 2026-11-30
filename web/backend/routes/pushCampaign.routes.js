@@ -17,11 +17,14 @@ export function createPushCampaignRouter({
     db, messaging, env = process.env, now = () => new Date(), report = reportFailure, log = console.log,
 } = {}) {
     const router = express.Router();
-    const limiter = rateLimit({ windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'rate_limited' } });
+    const opts = { windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'rate_limited' } };
+    const limiter = rateLimit(opts); // requests that carry the secret
+    const failLimiter = rateLimit(opts); // requests that do not: guessing the secret stays throttled per client
     const allowed = (req) => isAdminKey(req.headers[TICK_SECRET_HEADER], env.PUSH_CAMPAIGN_TICK_SECRET);
-    const guard = (req, res, next) => (allowed(req) ? next() : res.status(401).json({ error: 'Unauthorized' }));
+    // The secret is checked first, so callers without it can never use up the scheduler's allowance.
+    const guard = (req, res, next) => (allowed(req) ? next() : failLimiter(req, res, () => res.status(401).json({ error: 'Unauthorized' })));
 
-    router.post('/tick', limiter, guard, async (req, res) => {
+    router.post('/tick', guard, limiter, async (req, res) => {
         try {
             const config = campaignConfig(env);
             const at = now();
@@ -38,12 +41,15 @@ export function createPushCampaignRouter({
         }
     });
 
-    router.get('/outcomes', limiter, guard, async (req, res) => {
+    router.get('/outcomes', guard, limiter, async (req, res) => {
         const campaign = String(req.query.campaign || env.PUSH_CAMPAIGN_ID || '');
         if (!/^[a-z0-9_]{1,24}$/.test(campaign)) return res.status(400).json({ error: 'bad_campaign' });
         const { data, error } = await db.from('push_campaign_outcomes').select('*').eq('campaign_id', campaign);
         if (error) return res.status(500).json({ error: 'read_failed' });
-        return res.json({ campaign, outcomes: data || [] });
+        // Devices claimed more than an hour ago whose result was never recorded (a crashed tick or a failed result write).
+        const old = await db.from('push_campaign_sends').select('token_hash', { count: 'exact' }).eq('campaign_id', campaign).eq('status', 'pending')
+            .lt('created_at', new Date(now().getTime() - 3600e3).toISOString()).limit(1);
+        return res.json({ campaign, outcomes: data || [], stalePending: old.error ? null : (old.count ?? 0) });
     });
 
     return router;

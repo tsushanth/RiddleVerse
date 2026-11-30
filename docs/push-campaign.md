@@ -16,11 +16,17 @@ sent to) so the effect on opens and sessions can be measured.
   stable and cannot be influenced by the send order.
 - Waves: 1 = `PUSH_CAMPAIGN_WAVE1_SIZE` devices (default and maximum 500), 2 = `PUSH_CAMPAIGN_WAVE2_SIZE` (default and
   maximum 2000), 3 = everyone left. Sizes count hold-out devices too. A wave starts only `PUSH_CAMPAIGN_SOAK_HOURS` (default
-  24) after the previous wave's last send.
+  24) after the previous wave's last send. Waves 2 and 3 never start unless wave 1 went out (an empty wave 1 answers
+  `audience_empty`, it does not fall through to wave 3), and each starts only if the wave before it was healthy: the same stop
+  rules are applied to that wave with a small minimum sample (20 sends, or all of them when fewer), and a wave in which fewer
+  than half of the claimed devices were confirmed delivered also blocks the next one (`canary_delivery_low`). A failed batch is
+  never retried automatically (a retry could send a device twice); it counts against the next wave's gate instead.
 - Hard daily cap: `PUSH_CAMPAIGN_DAILY_CAP` real sends per UTC day (default 500, absolute maximum 5000). A wave larger than the
   cap continues on the next tick after midnight UTC.
 - Send: firebase-admin 13 `sendEachForMulticast`, 500 tokens per call, one text per language (a device whose language has no text
   gets English). `sendMulticast` does not exist in firebase-admin 13.
+- A pause (set `status` back to `draft`) takes effect before the next 500-device chunk of a running tick, and a tick never
+  overwrites a pause: its `running` and `done` updates only apply while the status is `approved` or `running`.
 - Automatic stop (the campaign row becomes `stopped`, the failure reporter emails, later ticks send nothing). Checked after
   every 500-device chunk, on the whole campaign and on the latest wave:
   - send error rate: errors other than a dead token are at least 5 percent of sends (at least 50 sends);
@@ -29,6 +35,11 @@ sent to) so the effect on opens and sessions can be measured.
     (at least 30 such sends);
   - stale audience (waves 1 and 2 only; in wave 3, old tokens answering "not registered" is expected clean-up): at least 25
     percent of sends answer "token not registered" (at least 50 sends).
+- A device whose push token rotated mid-campaign (same install id, new token) is not assigned or sent a second time, and
+  a hold-out device stays out: the audience drops any install id that already has a row in the send log, inactive token rows
+  included. Old-build tokens carry no install id and cannot be protected this way.
+- The send carries `android.notification.tag` = the campaign id, so a duplicate delivery from an SDK-level retry replaces the first
+  on the screen (FCM has no idempotency key).
 - Dead tokens (`registration-token-not-registered`, `invalid-registration-token`) are set inactive right after the send.
 - Logging: one row per device in `push_campaign_sends` with the SHA-256 of the token, wave, arm, status, FCM error code,
   freshness bucket and language. No token, no address.
@@ -38,10 +49,10 @@ sent to) so the effect on opens and sessions can be measured.
 | Variable | Meaning |
 |---|---|
 | `PUSH_CAMPAIGN_ENABLED=true` | allows ticks to send |
-| `PUSH_CAMPAIGN_KILL=true` | stops all sending at once; wins over the line above |
+| `PUSH_CAMPAIGN_KILL` | stops all sending at once; wins over the line above. Fails closed: any value except empty, `false`, `0`, `no` or `off` (so `yes`, `on`, `true`, `1` all kill) |
 | `PUSH_CAMPAIGN_ID` | the campaign this deployment may send (`[a-z0-9_]`, at most 24 characters) |
 | `PUSH_CAMPAIGN_TICK_SECRET` | the secret the scheduler sends in `x-push-campaign-secret`; unset = the endpoint is closed |
-| `PUSH_TOKEN_VALIDATE_ENABLED=true` | lets the token validation task deactivate dead tokens (it only counts otherwise) |
+| `PUSH_TOKEN_VALIDATE_ENABLED=true` | lets the token validation task deactivate dead tokens (it only counts otherwise). The validate task itself is validate-only (nothing is delivered) and is not stopped by the kill switch or the enable flag |
 
 Even with the switches on, nothing is sent until the `push_campaigns` row has status `approved`, an English text and a deep link.
 The text is never in the code.
@@ -77,7 +88,7 @@ change): `POST https://<app host>/api/push-campaign/tick` with header `x-push-ca
 15 to 60 minutes. Ticks are idempotent: each device has a unique row per campaign written before the send, so repeated or
 concurrent ticks never send twice, and a crash can only lose a send. A tick answers with a summary (`wave`, `sent`, `failed`,
 `holdout`, `cleaned`, `errorCodes`, `stopped`) or `skipped` and the reason (`disabled`, `killed`, `not_approved`, `wave_soaking`,
-`daily_cap_reached`, `audience_exhausted`, ...). Rate limit: 30 requests a minute.
+`daily_cap_reached`, `audience_exhausted`, `audience_empty`, `canary_no_sends`, ...). Rate limit: 30 requests a minute with the secret; requests without it get 401 and are throttled separately per client (30 a minute, then 429), so they cannot use up the scheduler's allowance. A tick whose results could not be written answers `resultWriteFailed: true` and reports it; the devices stay `pending` (never re-sent).
 
 ## Results
 
@@ -85,6 +96,13 @@ concurrent ticks never send twice, and a crash can only lose a send. A tick answ
 failed, stale, joinable devices, devices that opened the push (`push_opened` with the campaign id in `channel`) and devices that
 opened the app (`app_open`) within 24 hours of being assigned. Only devices whose app registered an install id are joinable
 (Android builds that include this change); the campaign arm and the hold-out are compared on those devices only.
+
+The outcomes response also has `stalePending`: devices claimed more than an hour ago whose result was never recorded (a crashed
+tick or a failed result write). Anything above zero deserves a look before the next wave.
+
+Registration note: `installId` and `notificationsEnabled` come from the app's unauthenticated registration call, so a caller can
+claim another device's install id (the first row per install wins in the audience) or mark its own token notifications-off. Low
+impact, and the same trust level as the rest of that endpoint.
 
 ## Related existing behaviour (unchanged)
 

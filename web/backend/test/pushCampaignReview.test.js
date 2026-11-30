@@ -154,14 +154,15 @@ test('B4 a canary that fails entirely (47 of 47 internal errors) blocks wave 2: 
 });
 
 test('B4 a canary that is all "not registered" (45 of 45) blocks wave 2', async () => {
-    const rows = dense(700);
+    // refreshed 8 to 15 days ago (not the d7 bucket), so the in-wave uninstall rule cannot fire: only the wave gate can stop it
+    const rows = tokens(700, (i) => ({ last_used: daysAgo(8 + i / 100) }));
     const db = world({ tokenRows: rows });
     const { messaging, batches } = fakeMessaging({ failToken: () => UNREG });
     const cfg = on({ PUSH_CAMPAIGN_WAVE1_SIZE: '50', PUSH_CAMPAIGN_WAVE2_SIZE: '600', PUSH_CAMPAIGN_DAILY_CAP: '5000' });
     await runTick({ db, messaging, config: cfg, now: NOW, ...quiet });
     const sentBefore = batches.flatMap((b) => b.tokens).length;
     const w2 = await runTick({ db, messaging, config: cfg, now: hoursLater(25), ...quiet });
-    assert.ok(['stale_audience', 'uninstall_spike'].includes(w2.stopped), String(w2.stopped));
+    assert.ok(['stale_audience', 'uninstall_spike'].includes(w2.stopped), JSON.stringify(w2));
     assert.equal(batches.flatMap((b) => b.tokens).length, sentBefore);
 });
 

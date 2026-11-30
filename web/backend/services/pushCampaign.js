@@ -1,5 +1,5 @@
 // Staged push campaign. Supabase + FCM only (no other data store). OFF unless PUSH_CAMPAIGN_ENABLED=true, and never while
-// PUSH_CAMPAIGN_KILL is set.
+// PUSH_CAMPAIGN_KILL is set (any value except empty/false/0/no/off: the kill switch fails closed, the enable flag does not).
 //
 // Nothing here knows any notification wording: the text, the deep link and the go/no-go live in one row of
 // `push_campaigns` (status 'approved' once the owner has signed the exact text off). A tick without an approved row
@@ -31,13 +31,15 @@ function boundedNum(value, fallback, min, max) {
     return Number.isFinite(n) ? Math.min(Math.max(n, min), max) : fallback;
 }
 const flag = (v) => ['true', '1'].includes(String(v || '').trim().toLowerCase());
+// A kill switch must not depend on how the owner spells "on" in the middle of an incident: only an explicit off value is off.
+const killFlag = (v) => !['', 'false', '0', 'no', 'off'].includes(String(v ?? '').trim().toLowerCase());
 
 export function campaignConfig(env = process.env) {
     const freshDays = boundedInt(env.PUSH_CAMPAIGN_FRESH_DAYS, 30, 1, 60);
     const id = String(env.PUSH_CAMPAIGN_ID || '').trim();
     return {
         enabled: flag(env.PUSH_CAMPAIGN_ENABLED),
-        killed: flag(env.PUSH_CAMPAIGN_KILL),
+        killed: killFlag(env.PUSH_CAMPAIGN_KILL),
         campaignId: CAMPAIGN_ID_RE.test(id) ? id : null,
         dailyCap: boundedInt(env.PUSH_CAMPAIGN_DAILY_CAP, 500, 0, HARD_DAILY_CAP),
         wave1: boundedInt(env.PUSH_CAMPAIGN_WAVE1_SIZE, 500, 1, 500),
@@ -98,7 +100,8 @@ export async function loadSendRows(db, campaignId) {
     for (let from = 0; out.length < MAX_TOKEN_ROWS; from += PAGE) {
         const { data } = must(await db.from('push_campaign_sends')
             .select('token_hash,wave,arm,status,error_code,freshness,created_at')
-            .eq('campaign_id', campaignId).order('created_at', { ascending: true }).range(from, from + PAGE - 1), 'send log');
+            .eq('campaign_id', campaignId).order('created_at', { ascending: true }).order('token_hash', { ascending: true }) // unique last key: rows of one tick share created_at
+            .range(from, from + PAGE - 1), 'send log');
         out.push(...data);
         if (data.length < PAGE) break;
     }
@@ -111,7 +114,7 @@ export async function readTokenRows(db, cutoffIso) {
     let optional = ['install_id', 'notifications_enabled'];
     const page = (from) => db.from('user_notification_tokens').select(['user_email', 'fcm_token', 'language', 'last_used', ...optional].join(','))
         .eq('platform', 'android').eq('is_active', true).gte('last_used', cutoffIso)
-        .order('last_used', { ascending: false }).range(from, from + PAGE - 1);
+        .order('last_used', { ascending: false }).order('id', { ascending: true }).range(from, from + PAGE - 1);
     const out = [];
     for (let from = 0; out.length < MAX_TOKEN_ROWS; from += PAGE) {
         let res = await page(from);
@@ -121,6 +124,25 @@ export async function readTokenRows(db, cutoffIso) {
         }
         const { data } = must(res, 'token');
         out.push(...data);
+        if (data.length < PAGE) break;
+    }
+    return out;
+}
+
+/**
+ * Install ids of devices that already hold a row in this campaign's send log, under ANY token row of that install (inactive
+ * rows included). A device whose FCM token rotated keeps its install id, so this keeps it from being assigned or sent twice
+ * and keeps a hold-out device in the hold-out. Old-build tokens carry no install id and cannot be protected this way.
+ */
+export async function assignedInstallIds(db, assignedHashes) {
+    const out = new Set();
+    if (!assignedHashes.size) return out;
+    for (let from = 0; from < MAX_TOKEN_ROWS * 5; from += PAGE) {
+        const res = await db.from('user_notification_tokens').select('fcm_token,install_id').not('install_id', 'is', null)
+            .order('id', { ascending: true }).range(from, from + PAGE - 1);
+        if (res.error && /install_id/i.test(res.error.message || '')) return out; // column not there: nothing to match on
+        const { data } = must(res, 'install id');
+        for (const r of data) if (r.fcm_token && assignedHashes.has(tokenHash(r.fcm_token))) out.add(r.install_id);
         if (data.length < PAGE) break;
     }
     return out;
@@ -141,7 +163,7 @@ async function optedOutEmails(db, emails) {
  * not opted out, one per token and per install, not already assigned in this campaign.
  * Returns { candidates: [{ token, hash, language, installId, lastUsed, freshness, holdout }], counts }.
  */
-export async function selectAudience({ db, config, wave, now = new Date(), assigned = null }) {
+export async function selectAudience({ db, config, wave, now = new Date(), assigned = null, assignedInstalls = null }) {
     const days = wave >= 3 ? config.wave3MaxAgeDays : config.freshDays;
     const rows = await readTokenRows(db, new Date(now.getTime() - days * DAY_MS).toISOString());
     const counts = { rows: rows.length, testAccounts: 0, optedOut: 0, notificationsOff: 0, duplicates: 0, alreadyAssigned: 0, eligible: 0 };
@@ -149,6 +171,14 @@ export async function selectAudience({ db, config, wave, now = new Date(), assig
     // Tokens keep the address as typed, opt-outs are stored lower-case: ask for both spellings.
     const optedOut = await optedOutEmails(db, new Set(rows.flatMap((r) => (r.user_email ? [r.user_email, lower(r.user_email)] : []))));
     const hashes = assigned || new Set((await loadSendRows(db, config.campaignId)).map((r) => r.token_hash));
+    const installs = assignedInstalls || await assignedInstallIds(db, hashes);
+
+    // A token that appears under several addresses is dropped when ANY of its rows is opted out or has notifications off.
+    const blocked = new Set();
+    for (const r of rows) {
+        if (!r.fcm_token || !r.user_email) continue;
+        if (optedOut.has(lower(r.user_email)) || r.notifications_enabled === false) blocked.add(tokenHash(r.fcm_token));
+    }
 
     const seenTokens = new Set();
     const seenInstalls = new Set();
@@ -161,10 +191,11 @@ export async function selectAudience({ db, config, wave, now = new Date(), assig
         // The app says the system will not show our notifications (null = an older app that did not say: assumed on).
         if (r.notifications_enabled === false) { counts.notificationsOff++; continue; }
         const hash = tokenHash(r.fcm_token);
+        if (blocked.has(hash)) { counts.optedOut++; continue; } // same token, another row opted out
         if (seenTokens.has(hash) || (r.install_id && seenInstalls.has(r.install_id))) { counts.duplicates++; continue; }
         seenTokens.add(hash);
         if (r.install_id) seenInstalls.add(r.install_id);
-        if (hashes.has(hash)) { counts.alreadyAssigned++; continue; }
+        if (hashes.has(hash) || (r.install_id && installs.has(r.install_id))) { counts.alreadyAssigned++; continue; }
         candidates.push({
             token: r.fcm_token, hash, language: r.language || null, installId: r.install_id || null, lastUsed: r.last_used,
             freshness: freshnessBucket(r.last_used, now), holdout: isHoldout(config.campaignId, hash, config.holdoutPct),
@@ -257,12 +288,48 @@ function buildMessage(campaign, text, tokens) {
         notification: { title: text.title, body: text.body },
         // Read by the app: opens the right screen and reports push_opened with this campaign id.
         data: { type: 'campaign', campaign_id: campaign.id, push_id: campaign.id, deep_link: campaign.deep_link },
-        android: { priority: 'normal', ttl: 6 * 3600 * 1000, collapseKey: campaign.id, notification: { channelId: CHANNEL_ID } },
+        // collapseKey only merges messages queued for an offline device; the tag makes a second delivery (the SDK retries a lost
+        // response and FCM has no idempotency key) replace the first on the screen.
+        android: { priority: 'normal', ttl: 6 * 3600 * 1000, collapseKey: campaign.id, notification: { channelId: CHANNEL_ID, tag: campaign.id } },
     };
 }
 
 async function setCampaign(db, id, patch) {
     return db.from('push_campaigns').update(patch).eq('id', id);
+}
+const LIVE = ['approved', 'running'];
+/** Like setCampaign, but only while the owner has not paused or stopped it. Returns true when the row was updated. */
+async function setCampaignIfLive(db, id, patch) {
+    const res = await db.from('push_campaigns').update(patch).eq('id', id).in('status', LIVE).select('id');
+    if (res.error) throw Object.assign(new Error('campaign update failed'), { code: res.error.code || null });
+    return (res.data || []).length > 0;
+}
+async function campaignIsLive(db, id) {
+    const { data } = must(await db.from('push_campaigns').select('status').eq('id', id).limit(1), 'campaign status');
+    return LIVE.includes(data[0]?.status);
+}
+
+export const GATE_MIN_SAMPLE = 20;
+/**
+ * Pure. May wave `nextWave` (2 or 3) start? Judges the latest earlier wave with the stop rules, but with a small minimum
+ * sample (GATE_MIN_SAMPLE sends, or all of them when fewer): the canary is small, so the usual 50 / 30 send minimums never trip
+ * on it. Systemic failures count as "do not proceed" (a failed batch is never retried: that could send a device twice).
+ * Returns { ok: true } | { stop: { reason, detail } } | { skip: 'canary_no_sends' }.
+ */
+export function waveGate(rows, config, nextWave) {
+    const earlier = rows.filter((r) => (r.wave || 0) < nextWave).map((r) => r.wave || 0);
+    const prev = Math.max(0, ...earlier);
+    const prevRows = rows.filter((r) => r.wave === prev);
+    const arm = prevRows.filter((r) => r.arm === 'campaign');
+    if (arm.length === 0) return { skip: 'canary_no_sends' };
+    const attempted = arm.filter((r) => r.status === 'sent' || r.status === 'failed').length;
+    const min = Math.max(1, Math.min(GATE_MIN_SAMPLE, attempted));
+    const gated = { ...config, thresholds: { ...config.thresholds, minSample: min, uninstallMinSample: min } };
+    const health = evaluateHealth(prevRows, gated);
+    if (health.stop) return { stop: health.stop };
+    const delivered = arm.filter((r) => r.status === 'sent').length;
+    if (delivered * 2 < arm.length) return { stop: { reason: 'canary_delivery_low', detail: `${delivered} of ${arm.length} delivered in wave ${prev}` } };
+    return { ok: true };
 }
 
 async function deactivateTokens(db, tokens) {
@@ -335,18 +402,21 @@ async function tick({ db, messaging, config, now, report, log }) {
 
     const sizes = [config.wave1, config.wave2, Infinity];
     const assigned = new Set(rows.map((r) => r.token_hash));
+    const assignedInstalls = await assignedInstallIds(db, assigned);
     let wave = Math.max(1, ...rows.map((r) => r.wave || 0));
     let audience;
     for (;;) {
         const inWave = rows.filter((r) => r.wave === wave).length;
-        audience = await selectAudience({ db, config, wave, now, assigned });
+        audience = await selectAudience({ db, config, wave, now, assigned, assignedInstalls });
         if (inWave < sizes[wave - 1] && audience.candidates.length > 0) break;
         // This wave is full, or nobody is left for it.
         if (wave >= 3) {
             if (rows.length === 0) return { skipped: 'audience_empty' };
-            await setCampaign(db, id, { status: 'done', last_tick_at: now.toISOString() });
+            await setCampaignIfLive(db, id, { status: 'done', last_tick_at: now.toISOString() });
             return { skipped: 'audience_exhausted' };
         }
+        // Waves 2 and 3 need a wave 1 that really went out: with no canary there is nothing to judge them by.
+        if (!rows.some((r) => r.wave === 1)) return { skipped: 'audience_empty' };
         if (rows.length > 0) {
             const lastAt = Math.max(...rows.map((r) => Date.parse(r.created_at)));
             if (now.getTime() - lastAt < config.soakHours * 3600e3) return { skipped: 'wave_soaking' };
@@ -355,6 +425,16 @@ async function tick({ db, messaging, config, now, report, log }) {
     }
     const inWave = rows.filter((r) => r.wave === wave).length;
     const capacity = sizes[wave - 1] - inWave;
+
+    // A new wave starts only if the wave before it was healthy (the in-wave checks need 30 to 50 sends, a canary has fewer).
+    if (wave >= 2 && inWave === 0) {
+        const gate = waveGate(rows, config, wave);
+        if (gate.skip) return { skipped: gate.skip };
+        if (gate.stop) return { ...(await stop(gate.stop.reason, gate.stop.detail)), sent: 0 };
+        const codes = {};
+        for (const r of rows) if (r.status === 'failed' && r.error_code) codes[r.error_code] = (codes[r.error_code] || 0) + 1;
+        log(`Push campaign ${id} starting wave ${wave}; error codes so far: ${JSON.stringify(codes)}`);
+    }
 
     // Slice: up to `capacity` devices, of which at most `room` are real sends.
     const slice = [];
@@ -366,12 +446,15 @@ async function tick({ db, messaging, config, now, report, log }) {
         if (!c.holdout) sends++;
     }
 
-    const summary = { wave, holdout: 0, sent: 0, failed: 0, cleaned: 0, errorCodes: {}, stopped: null };
+    const summary = { wave, holdout: 0, sent: 0, failed: 0, cleaned: 0, errorCodes: {}, stopped: null, resultWriteFailed: false };
     const created = now.toISOString();
     const known = [...rows];
-    await setCampaign(db, id, { status: 'running', started_at: campaign.started_at || created, current_wave: wave, last_tick_at: created });
+    // Conditional: an owner pause (status draft) that landed since the status was read must not be overwritten.
+    if (!await setCampaignIfLive(db, id, { status: 'running', started_at: campaign.started_at || created, current_wave: wave, last_tick_at: created })) return { skipped: 'not_approved' };
 
     for (const part of chunks(slice, FCM_BATCH)) {
+        // Pause and stop take effect between chunks too: a tick can run through a whole day's cap.
+        if (!await campaignIsLive(db, id)) { summary.stopped = 'paused'; break; }
         const logRows = part.map((c) => ({
             campaign_id: id, wave, arm: c.holdout ? 'holdout' : 'campaign', token_hash: c.hash, status: c.holdout ? 'holdout' : 'pending',
             error_code: null, freshness: c.freshness, language: c.language || null, created_at: created, updated_at: created,
@@ -419,8 +502,15 @@ async function tick({ db, messaging, config, now, report, log }) {
             const row = known.find((k) => k.token_hash === c.hash);
             if (row) { row.status = status; row.error_code = code || null; }
         }
-        if (resultRows.length) await db.from('push_campaign_sends').upsert(resultRows, { onConflict: 'campaign_id,token_hash' });
+        let resultError = null;
+        if (resultRows.length) resultError = (await db.from('push_campaign_sends').upsert(resultRows, { onConflict: 'campaign_id,token_hash' })).error;
         summary.cleaned += await deactivateTokens(db, dead);
+        if (resultError) {
+            // The messages went out but their outcome was not recorded: the rows stay pending (never re-sent, never judged).
+            summary.resultWriteFailed = true;
+            report('push_campaign', new Error('send result not writable; rows stay pending'), { code: resultError.code || null });
+            break;
+        }
 
         const health = evaluateHealth(known, config);
         if (health.stop) {
