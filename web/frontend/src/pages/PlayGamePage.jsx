@@ -4,6 +4,7 @@ import { RefreshCw } from 'lucide-react'
 import PlayShell, { PlayStoreButton, TelegramButton } from '../components/play/PlayShell'
 import PuzzleRenderer from '../components/puzzles/PuzzleRenderer'
 import { PLAY_GAMES, getPlayGame, playGameDescription, playGameTitle } from '../utils/playCatalog'
+import { startsNextRoundOnAnswer } from '../utils/playRound'
 import { applyPageMeta } from '../utils/pageMeta'
 import { webPlay, createRoundTracker } from '../utils/webPlayAnalytics'
 import usePlayLang from '../hooks/usePlayLang'
@@ -73,14 +74,17 @@ function PlayGame({ game }) {
     loadTelegramWebApp().then((app) => { tgApp.current = app; try { app && app.ready(); app && app.expand() } catch { /* ignore */ } })
   }, [tg.fromTelegram])
 
+  const advance = startsNextRoundOnAnswer(game)
   const onAnswer = useCallback((isCorrect) => {
     setFinishedOnce(true)
     const round = tracker.answered(isCorrect, diffRef.current)
+    // Continue on a finished classic game starts a fresh board (a new puzzle id remounts the game).
+    if (advance) setRound((r) => r + 1)
     if (round && tg.fromTelegram && tgApp.current && tgApp.current.initData) {
       submitScore({ initData: tgApp.current.initData, fetch: (...a) => fetch(...a) }, { slug: game.slug, difficulty: round.difficulty, durationMs: round.durationMs, ctx: tg.ctx })
         .then((r) => { if (r) setTgResult(r) })
     }
-  }, [tracker, tg, game.slug])
+  }, [tracker, tg, game.slug, advance])
   const others = PLAY_GAMES.filter((g) => g.slug !== game.slug && g.category === game.category)
   const more = others.length ? others : PLAY_GAMES.filter((g) => g.slug !== game.slug).slice(0, 4)
 
