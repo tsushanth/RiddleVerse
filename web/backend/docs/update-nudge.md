@@ -43,7 +43,7 @@ It writes each entry to the ledger, closes it, applies webhook events that were 
 
 ## Stopping
 
-`kill` marks the campaign killed in the database; it needs no secret and fails with a message if no campaign row exists. A running send also checks `UPDATE_NUDGE_KILL` before every mail and the database state before every batch.
+`kill` marks the campaign killed in the database; it needs no secret and fails with a message if no campaign row exists. A running send checks `UPDATE_NUDGE_KILL` and reads the campaign state from the database before every mail, so a kill or a halt (for example a complaint) is seen before the next mail goes out. A mail already handed to the provider cannot be recalled. If the state cannot be read (one retry after a short pause), the run stops and halts the campaign with `ledger_unavailable` instead of sending; that halt is not lifted by `reconcile` and needs SQL to reopen.
 
 ## Rotating UPDATE_NUDGE_SECRET
 

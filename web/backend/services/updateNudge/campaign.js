@@ -204,19 +204,41 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
         }
         report('update_nudge', new Error(`campaign halted: ${reason}`), { wave });
     };
+    // One cheap select of the campaign state. Read once more after a short pause if it fails; null when it still cannot be
+    // read, or the row is missing or unreadable (the caller then fails closed).
+    const readState = async () => {
+        for (let n = 1; n <= 2; n++) {
+            try {
+                const res = await db.from('update_nudge_campaigns').select('state,halted_reason').eq('campaign_id', config.campaignId).limit(1);
+                const row = res?.error ? null : res?.data?.[0];
+                if (row && typeof row.state === 'string') return row;
+            } catch { /* retried once */ }
+            if (n < 2) await sleep(250);
+        }
+        return null;
+    };
+    // true when the run may go on. A kill or halt in the database stops it with that reason; a state that cannot be read halts it.
+    const mayGoOn = async () => {
+        const seen = await readState();
+        if (!seen) { await halt('ledger_unavailable'); return false; }
+        if (seen.state !== 'active') { stopped = seen.state === 'killed' ? 'killed' : (seen.halted_reason || 'halted'); return false; }
+        return true;
+    };
     const writeRow = (hash, patch) => confirmed(sleep, () => db.from('update_nudge_ledger').update(patch).eq('campaign_id', config.campaignId).eq('email_hash', hash).select('email_hash'));
 
     for (let i = 0; i < toSend.length && !stopped; i += config.batchSize) {
         if (i > 0) await sleep(config.batchPauseMs);
         await rematchPending({ db, at: stamp(), report });
-        const row = await readCampaign();
-        if (row && (row.state === 'halted' || row.state === 'killed')) { stopped = row.state === 'killed' ? 'killed' : (row.halted_reason || 'halted'); break; }
+        if (!(await mayGoOn())) break;
         const why = stopReason(summarize(await ledgerRows(db, config.campaignId)), config.maxBounceRate);
         if (why) { await halt(why); break; }
         if (attempts >= 5 && failedSoft / attempts > 0.05) { await halt('send_errors'); break; }
 
         for (const p of toSend.slice(i, i + config.batchSize)) {
             if (isKilled()) { stopped = 'killed'; break; }
+            // A kill or halt written to the database (the kill command, a complaint webhook) is seen before the next mail, not
+            // only at the next batch. A state that cannot be read, or is not 'active', stops the run: nothing is sent blind.
+            if (!(await mayGoOn())) break;
             const mail = renderEmail({ variant: p.variant, hash: p.hash, keys, config });
             const message = { to: p.email, from: config.from, replyTo: config.replyTo || undefined, subject: mail.subject, text: mail.text, html: mail.html, headers: mail.headers, idempotencyKey: `${config.campaignId}-${p.hash}` };
             if (mailProblems(message, config).length) { await halt('content_invalid'); break; }

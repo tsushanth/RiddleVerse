@@ -131,13 +131,13 @@ test('the environment kill switch is checked before every single mail', async ()
     assert.equal(mailer.sent.length, 3, 'the default batch is 20: it must stop within the batch');
 });
 
-test('a campaign marked killed or halted in the database stops a running send at the next batch', async () => {
+test('a campaign marked killed or halted in the database stops a running send before the next mail', async () => {
     for (const state of ['killed', 'halted']) {
         const w = world(300);
         const mailer = fakeMailer({ onSend: async (_m, n) => { if (n === 15) w.db.store.update_nudge_campaigns[0].state = state; } });
         const r = await run(w, { mailer, config: cfg({ UPDATE_NUDGE_BATCH_SIZE: '10' }) });
         assert.equal(r.stopped, state);
-        assert.equal(mailer.sent.length, 20, state);
+        assert.equal(mailer.sent.length, 15, state);
     }
 });
 
