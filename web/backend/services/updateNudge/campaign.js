@@ -6,8 +6,9 @@
 // ledger write after the provider accepted a mail is checked; if one cannot be confirmed the message id goes to a durable
 // fallback file, the campaign is halted, and nothing more is sent until `reconcile` has dealt with it. The run stops on a
 // complaint, a bounce rate over the limit, repeated send errors, a provider refusal, or the kill switch (checked before
-// every mail). Waves follow the owner's ramp (waveCap) and each needs the previous one complete, settled, clean and
-// confirmed by webhook events.
+// every mail). A campaign state that cannot be read stops the run WITHOUT halting the campaign (see readState); `resume`
+// then finishes the wave. Waves follow the owner's ramp (waveCap) and each needs the previous one complete, settled,
+// clean and confirmed by webhook events.
 import crypto from 'node:crypto';
 import { sendProblems, waveCap } from './config.js';
 import { isHoldout, variantFor } from './tokens.js';
@@ -21,6 +22,8 @@ import { checkKeyring } from './keyring.js';
 const HOUR_MS = 3600 * 1000;
 const MIN_SAMPLE = 50;  // the bounce RATE is judged mid-run once this many mails are out
 const WRITE_TRIES = 3;
+// Pauses between the 4 tries at reading the campaign state before a mail: 4.75 s in all. A blip shorter than that is ridden out.
+export const STATE_READ_PAUSES_MS = [250, 1000, 3500];
 export const MIN_WAVE_SHARE = 0.5;  // the next wave needs this share of the previous wave's cap to have been accepted (or an exhausted audience)
 export const SENT_STATES = new Set(['sent', 'bounced', 'complained']);
 const COUNT = { count: 'exact' };
@@ -110,7 +113,7 @@ export async function killCampaign(db, campaignId, now = new Date()) {
     return { killed: true };
 }
 
-export async function runWave({ db, auth, mailer, keys, config, wave, size, now = new Date(), clock = () => new Date(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = () => {}, isKilled = () => false, report = () => {} }) {
+export async function runWave({ db, auth, mailer, keys, config, wave, size, resume = false, now = new Date(), clock = () => new Date(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = () => {}, isKilled = () => false, report = () => {} }) {
     const problems = sendProblems(config);
     if (problems.length) return { skipped: 'not_configured', problems };
     if (!keys || !mailer || !auth) return { skipped: 'not_configured', problems: ['mailer, auth or keys missing'] };
@@ -146,7 +149,19 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
 
     await rematchPending({ db, at: stamp(), report });
     const rows = await ledgerRows(db, config.campaignId);
-    if (rows.some((r) => r.wave === wave)) return { skipped: 'wave_already_ran' };
+    const waveRows = rows.filter((r) => r.wave === wave);
+    // `resume` finishes a wave that stopped part-way while the campaign is still active (for example 'state_unreadable'). It
+    // only draws the people who are not yet in the ledger, up to the wave's cap, and every gate below still applies.
+    let alreadyInWave = 0;
+    if (waveRows.length) {
+        if (!resume) return { skipped: 'wave_already_ran' };
+        if (campaign.wave_progress?.[wave]?.complete === true) return { skipped: 'wave_already_ran' };
+        if (rows.some((r) => r.wave > wave)) return { skipped: 'wave_not_latest' };
+        if (rows.some((r) => r.arm === 'send' && r.state === 'sending')) return { skipped: 'wave_unsettled' };
+        alreadyInWave = waveRows.filter((r) => r.arm === 'send').length;
+    } else if (resume) {
+        return { skipped: 'nothing_to_resume' };
+    }
     let previousWave = null;
     if (wave > 1) {
         const prev = rows.filter((r) => r.wave === wave - 1 && r.arm === 'send');
@@ -162,8 +177,10 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
         if (previousWave.delivered < previousWave.accepted * config.minDeliveredShare) return { skipped: 'webhook_silent' };
     }
 
-    const want = Math.min(size, waveCap(wave));
-    if (!(want >= 1)) return { skipped: 'bad_size' };
+    const waveWant = Math.min(size, waveCap(wave));
+    if (!(waveWant >= 1)) return { skipped: 'bad_size' };
+    const want = waveWant - alreadyInWave; // a resumed wave never goes over its cap or its size
+    if (!(want >= 1)) return { skipped: 'wave_already_full' };
 
     // Draw: walk the ordered audience, verify each chunk with Firebase, put each person in the send or hold-out arm.
     const { counts, candidates } = await planAudience({ db, keys, config, now });
@@ -204,24 +221,39 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
         }
         report('update_nudge', new Error(`campaign halted: ${reason}`), { wave });
     };
-    // One cheap select of the campaign state. Read once more after a short pause if it fails; null when it still cannot be
-    // read, or the row is missing or unreadable (the caller then fails closed).
+    // One cheap select of the campaign state, tried 4 times with growing pauses (STATE_READ_PAUSES_MS, 4.75 s in all).
+    //   { row }               the state was read
+    //   { unreadable: true }  the database did not answer (an error or an exception) on every try: a blip, nothing is known
+    //   { row: null }         the database answered every time but the row is missing or has no usable state: not a blip
     const readState = async () => {
-        for (let n = 1; n <= 2; n++) {
+        let last = { unreadable: true };
+        for (let n = 0; n <= STATE_READ_PAUSES_MS.length; n++) {
             try {
                 const res = await db.from('update_nudge_campaigns').select('state,halted_reason').eq('campaign_id', config.campaignId).limit(1);
-                const row = res?.error ? null : res?.data?.[0];
-                if (row && typeof row.state === 'string') return row;
-            } catch { /* retried once */ }
-            if (n < 2) await sleep(250);
+                if (res?.error) last = { unreadable: true };
+                else {
+                    const row = res?.data?.[0];
+                    if (row && typeof row.state === 'string') return { row };
+                    last = { row: null };
+                }
+            } catch { last = { unreadable: true }; }
+            if (n < STATE_READ_PAUSES_MS.length) await sleep(STATE_READ_PAUSES_MS[n]);
         }
-        return null;
+        return last;
     };
-    // true when the run may go on. A kill or halt in the database stops it with that reason; a state that cannot be read halts it.
+    // true when the run may go on. A kill or halt in the database stops it with that reason. A state that cannot be read stops
+    // the run with 'state_unreadable' and writes nothing: the campaign stays active and the wave can be resumed. A row that is
+    // missing or has no usable state is an inconsistency, not a blip, and halts the campaign.
     const mayGoOn = async () => {
         const seen = await readState();
-        if (!seen) { await halt('ledger_unavailable'); return false; }
-        if (seen.state !== 'active') { stopped = seen.state === 'killed' ? 'killed' : (seen.halted_reason || 'halted'); return false; }
+        if (seen.unreadable) {
+            stopped = 'state_unreadable';
+            log('Update nudge: the campaign state could not be read, the run stopped without sending more (the campaign is unchanged)');
+            report('update_nudge', new Error('campaign state unreadable: run stopped, campaign not halted'), { wave });
+            return false;
+        }
+        if (!seen.row) { await halt('ledger_unavailable'); return false; }
+        if (seen.row.state !== 'active') { stopped = seen.row.state === 'killed' ? 'killed' : (seen.row.halted_reason || 'halted'); return false; }
         return true;
     };
     const writeRow = (hash, patch) => confirmed(sleep, () => db.from('update_nudge_ledger').update(patch).eq('campaign_id', config.campaignId).eq('email_hash', hash).select('email_hash'));
@@ -289,11 +321,11 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
     if (!stopped) {
         // the wave ran to its end: the next wave may rely on it
         const fresh = await readCampaign();
-        const progress = { ...(fresh?.wave_progress || {}), [wave]: { complete: true, completed_at: stamp(), wanted: want, sent, exhausted: ranOut } };
+        const progress = { ...(fresh?.wave_progress || {}), [wave]: { complete: true, completed_at: stamp(), wanted: waveWant, sent: alreadyInWave + sent, exhausted: ranOut, ...(resume ? { resumed: true } : {}) } };
         const marked = await confirmed(sleep, () => db.from('update_nudge_campaigns').update({ wave_progress: progress, updated_at: stamp() }).eq('campaign_id', config.campaignId).select('campaign_id'));
         if (!marked) await halt('ledger_unavailable');
     }
-    const summary = { wave, wanted: want, exhausted: ranOut && !stopped, scanned, sent, failed: failedSoft, heldOut, skippedUnverified: unverified, stopped, audience: counts, previousWave };
+    const summary = { wave, wanted: waveWant, ...(resume ? { resumed: true, alreadyInWave } : {}), exhausted: ranOut && !stopped, scanned, sent, failed: failedSoft, heldOut, skippedUnverified: unverified, stopped, audience: counts, previousWave };
     log(`Update nudge wave ${wave}: ${sent} sent, ${heldOut} held out, ${unverified} not verified, ${failedSoft} failed${stopped ? `, stopped: ${stopped}` : ''}`);
     return summary;
 }
