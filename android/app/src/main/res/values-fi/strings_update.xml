@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">Uusi versio on valmis. Käynnistä uudelleen viimeistelläksesi päivityksen.</string>
+    <string name="update_ready_restart">Käynnistä uudelleen</string>
+    <string name="update_ready_later">Myöhemmin</string>
+</resources>

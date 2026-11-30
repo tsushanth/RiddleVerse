@@ -64,7 +64,9 @@ class PuzzleEventsClient(
             "daily_completed", "streak_3", "streak_7", "reminder_enabled",
             "notif_permission_granted", "notif_permission_denied", "welcome_back_shown",
             // Optional supporter offer (flag OFF until the owner creates the product).
-            "supporter_offer_shown", "supporter_purchased"
+            "supporter_offer_shown", "supporter_purchased",
+            // Optional Play in-app update prompt (flag OFF by default).
+            "update_prompt_shown", "update_accepted", "update_completed"
         )
         val FUNNEL_STEPS = INSTALL_STEPS + RETENTION_STEPS
         /** Anonymous event types that carry days_since_install: one `app_open` per local day, one `daily_solved` per solved daily (score = streak length). */

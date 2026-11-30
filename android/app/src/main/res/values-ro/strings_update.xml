@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">O versiune nouă este gata. Repornește pentru a termina actualizarea.</string>
+    <string name="update_ready_restart">Repornește</string>
+    <string name="update_ready_later">Mai târziu</string>
+</resources>

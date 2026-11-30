@@ -1,4 +1,5 @@
 {
   "supporter_offer": false,
-  "winnable_first_percent": 0
+  "winnable_first_percent": 0,
+  "in_app_update": false
 }
