@@ -112,7 +112,7 @@ test('builders refuse out-of-range numbers instead of writing a bad link', () =>
 
 test('strictInt, secondsOf, randomSeed31, levelOfTier', () => {
   assert.equal(strictInt('12', 1, 20), 12)
-  for (const v of ['', '0', '21', '-1', '+1', '1.0', ' 1', '1 ', '１２', '00000000000', undefined, null, 5]) assert.equal(strictInt(v, 1, 20), v === '0' ? null : null, String(v))
+  for (const v of ['', '0', '21', '-1', '+1', '1.0', ' 1', '1 ', '\uFF11\uFF12', '00000000000', undefined, null, 5]) assert.equal(strictInt(v, 1, 20), v === '0' ? null : null, String(v))
   assert.equal(secondsOf(160400), 160); assert.equal(secondsOf(400), 1); assert.equal(secondsOf(0), 1)
   assert.equal(secondsOf(MAX_SECONDS * 1000), MAX_SECONDS); assert.equal(secondsOf((MAX_SECONDS + 1) * 1000), null)
   for (const v of [-1, NaN, Infinity, '5', null, undefined]) assert.equal(secondsOf(v), null)
@@ -185,11 +185,11 @@ test('share text is spoiler free, ASCII plus one stopwatch, contains the link ex
   const t = buildChallengeText({ gameName: 'Sudoku', difficulty: 2, seconds: 161, url })
   assert.match(t, /Sudoku, Medium/); assert.match(t, /2:41/); assert.match(t, /Can you beat it\?/)
   assert.equal(t.split(url).length - 1, 1)
-  assert.ok(/^[\x20-\x7E\n⏱]+$/.test(t), JSON.stringify(t))
+  assert.ok(/^[\x20-\x7E\n\u23F1]+$/.test(t), JSON.stringify(t))
   assert.ok(!/solution|answer|seed/i.test(t.replace(url, '')))
   const dUrl = buildDailyChallengeUrl({ number: 30, seconds: 95 })
   const dt = buildDailyChallengeText({ number: 30, gameName: 'Sudoku', seconds: 95, url: dUrl })
   assert.match(dt, /Daily #30, Sudoku/); assert.match(dt, /1:35/); assert.match(dt, /Plays in your browser/)
-  assert.ok(/^[\x20-\x7E\n⏱]+$/.test(dt))
+  assert.ok(/^[\x20-\x7E\n\u23F1]+$/.test(dt))
   assert.deepEqual(Object.keys(DIFFICULTY_LABELS), ['1', '2', '3'])
 })

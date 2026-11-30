@@ -148,7 +148,7 @@ export function formatSeconds(seconds) {
   return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${m}:${pad(sec)}`
 }
 
-const STOPWATCH = '⏱'
+const STOPWATCH = '\u23F1'
 const HEADLINE = 'RiddleVerse challenge'
 
 /** Spoiler-free text for the share sheet: game, level, time, the link. Never a board, seed in words, or answer. */
