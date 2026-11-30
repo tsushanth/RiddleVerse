@@ -63,6 +63,11 @@ from s group by played order by played;
 -- With the backend flag PLAY_SEO_V2=1 the /play and /play/daily pages also send web_play_view and web_play_cta (puzzle_type 'index'
 -- and 'daily'). The server-side hit recorder (event_type 'web_play_hit', one row per non-bot page open, no cookies, honours GPC/DNT)
 -- counts arrivals even when the page script never runs. Rows from before the flag was switched on have no index/daily views.
+-- Two things to know when reading the numbers: (a) the Play button click also still sends the Firebase Analytics event
+-- play_page_cta_click, which does not look at Global Privacy Control or Do Not Track (it did not before this flag either); only the
+-- web_play_* events in puzzle_events are silent under GPC/DNT. (b) The browser side switches to the v2 behaviour only when the page
+-- was server-rendered by the backend with the flag on (it reads the rv-play-seo meta tag); a visitor who lands on another page and
+-- then moves to /play without a full page load gets the old behaviour, so those visits are missing from the v2 events.
 
 -- 5) Weekly funnel over every page: server-side arrivals, in-page views, played, solved, Play clicks. Run weekly for four weeks.
 select date_trunc('week', ts)::date                                      as week,

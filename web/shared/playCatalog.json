@@ -85,7 +85,7 @@
         "Use the signs together with the no-repeat rule to narrow down each cell."
       ],
       "tip": "A cell that is smaller than all of its neighbours in a line is a strong candidate for the lowest digit.",
-      "example": "Example: if a sign between two cells points to the left cell, the left cell is the smaller one, so it can never hold the largest digit of the grid."
+      "example": "Example: if the sign between two neighbouring cells in a row is <, the cell on the left holds the smaller digit, so it can never be the largest digit of the grid. A > sign means the cell on the right is the smaller one."
     },
     {
       "slug": "tilemerge",
@@ -295,7 +295,7 @@
         "Longer words score more, and a pangram that uses all seven letters earns a bonus."
       ],
       "tip": "Look for common endings such as -ING, -ED and -ER to build longer words quickly.",
-      "example": "Example: with the letters A, E, G, I, N, T and R in the centre, GRAIN is a valid word, TEA is not (too short and no R), and GRANITE uses all seven letters, so it is a pangram."
+      "example": "Example: with R as the centre letter and A, E, G, I, N and T around it, GRAIN is a valid word, TEA is not (too short and it has no R), and GRANITE uses all seven letters, so it is a pangram."
     },
     {
       "slug": "codecracker",
@@ -325,8 +325,8 @@
         "Use Share riddle to send a friend the riddle without the answer."
       ],
       "tip": "Try a first guess before opening a hint. The third hint gives the first letter, so save it for last.",
-      "example": "Example: the classic riddle \"What has keys but cannot open any lock?\" has the answer piano, and typing \"a piano\" or \"Piano\" counts as correct.",
-      "exampleQuestion": "What has keys but cannot open any lock?",
+      "example": "Example: the riddle \"What has keys but cannot open a single door?\" has the answer piano, and typing \"a piano\" or \"Piano\" counts as correct.",
+      "exampleQuestion": "What has keys but cannot open a single door?",
       "exampleAnswer": "piano"
     },
     {

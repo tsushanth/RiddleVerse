@@ -163,7 +163,8 @@ function questionNode(game) {
 const BODY_STYLE = 'max-width:42rem;margin:0 auto;padding:1.5rem;color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.5';
 const LINK_STYLE = 'color:#fff;text-decoration:underline';
 const DAILY_V2_HTML = '<h2>How the daily puzzle works</h2>'
-    + '<p>Each day has one puzzle, and it is the same for everyone. The game rotates through a fixed set of puzzles and always uses one fixed level, so a time on your share card means the same thing on every phone and browser. When you solve it you see your time and how many tries it took, and your streak grows for each day in a row.</p>'
+    + '<p>Each day has one puzzle. Everyone who plays on this website on the same day gets the same game and the same day number, and the game rotates through a fixed set of puzzles at one level. When you solve it you see your time and how many tries it took, and your streak grows for each day in a row.</p>'
+    + '<p>The board is built in your browser. The Riddleverse app has its own daily puzzle, which can be a different game or a different board on the same day, so a time from this website cannot be compared with a time from the app.</p>'
     + '<p>The share card shows the game, the day number and your time, never the answer, so you can send it to a friend without spoiling anything.</p>';
 
 // Text shown to crawlers (and to people for a moment before the React app mounts and replaces it).

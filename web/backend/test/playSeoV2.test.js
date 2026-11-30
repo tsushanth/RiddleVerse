@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'http';
+import { readFileSync } from 'fs';
 import express from 'express';
 import { DOMParser } from '@xmldom/xmldom';
 import {
@@ -170,6 +171,49 @@ test('flag on: the Riddles page also describes its visible example riddle as a Q
     assert.ok(m.bodyHtml.includes(escapeHtml(q.name)), 'the question text is visible on the page');
     assert.ok(m.bodyHtml.includes(escapeHtml(q.acceptedAnswer.text)), 'the answer text is visible on the page');
     assert.ok(!pages({ v2: true }).filter((x) => x.slug !== 'riddles').some((x) => x.jsonLd.some((o) => o['@type'] === 'Question')));
+});
+
+// ---- example copy must match the rules, the UI and the real data ----
+test('Riddles example: the riddle is a real one in the shared riddle bank (also loaded by the web app) and its answer is accepted', () => {
+    const bank = JSON.parse(readFileSync(new URL('../../shared/riddles_v1.json', import.meta.url), 'utf8'));
+    const g = catalog.games.find((x) => x.slug === 'riddles');
+    const hit = bank.riddles.find((r) => r.q === g.exampleQuestion);
+    assert.ok(hit, `"${g.exampleQuestion}" is not in riddles_v1.json`);
+    assert.equal(hit.a, g.exampleAnswer);
+    assert.ok(g.example.includes(g.exampleQuestion) && g.example.includes(g.exampleAnswer));
+});
+
+test('Word Hive example: names the centre letter and every word it judges follows the rules (min 4 letters, has the centre, only hive letters)', () => {
+    const g = catalog.games.find((x) => x.slug === 'wordhive');
+    const m = /with ([A-Z]) as the centre letter and ((?:[A-Z], )*[A-Z] and [A-Z]) around it, ([A-Z]+) is a valid word, ([A-Z]+) is not \(too short and it has no \1\), and ([A-Z]+) uses all seven letters/.exec(g.example);
+    assert.ok(m, `example does not name a centre letter in the expected shape: ${g.example}`);
+    const centre = m[1];
+    const outer = m[2].match(/[A-Z]/g);
+    const hive = new Set([centre, ...outer]);
+    assert.equal(outer.length, 6);
+    assert.equal(hive.size, 7, 'seven different letters');
+    const [, , , valid, short, pangram] = m;
+    const ok = (w) => w.length >= 4 && w.includes(centre) && [...w].every((c) => hive.has(c));
+    assert.ok(ok(valid), `${valid} must be valid`);
+    assert.ok(!ok(short) && short.length < 4 && !short.includes(centre), `${short} must be invalid for the stated reasons`);
+    assert.ok(ok(pangram) && [...hive].every((c) => pangram.includes(c)), `${pangram} must use all seven letters`);
+});
+
+test('Sign Grid example: describes the signs the board draws (< means the left cell is smaller, > the right one)', () => {
+    const g = catalog.games.find((x) => x.slug === 'signgrid');
+    assert.match(g.example, /sign between two neighbouring cells in a row is <, the cell on the left holds the smaller digit/);
+    assert.match(g.example, /A > sign means the cell on the right is the smaller one/);
+    const grid = readFileSync(new URL('../../frontend/src/components/puzzles/grid/GridBoard.jsx', import.meta.url), 'utf8');
+    assert.match(grid, /hRel === 1 \? '<' : '>'/, 'the board still draws < for "left cell is smaller"');
+    assert.ok(!resolvePlayPage('/play/signgrid', catalog, { v2: true }).bodyHtml.includes('is <,'), 'the sign character is HTML-escaped in the page');
+});
+
+test('flag on: the Daily page does not claim times are comparable with the app or on every device', () => {
+    const body = resolvePlayPage(DAILY_PATH, catalog, { v2: true }).bodyHtml;
+    assert.match(body, /Everyone who plays on this website on the same day gets the same game and the same day number/);
+    assert.match(body, /a time from this website cannot be compared with a time from the app/);
+    assert.ok(!/same thing on every|every phone and browser|one fixed level|always uses one/i.test(body), 'the old comparability claim is gone');
+    assert.ok(!/[^\x20-\x7E]/.test(body.replace(/&[a-z]+;/g, '')), 'ASCII only');
 });
 
 // ---- hreflang: the pages are one English URL (browser language switches the text client-side), so none is emitted ----
