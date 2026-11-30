@@ -16,10 +16,15 @@ import java.util.concurrent.Executors
  *
  * The referrer string is reduced to ONE short label ([LABELS]). The raw string, any invite code and any URL stay on the
  * device and are never stored or sent: only the label leaves, as the channel of one `install_referrer` event.
+ *
+ * This is the ONE reader and the ONE label scheme for the install referrer (docs/install-referrer.md). Anything that builds a
+ * Play link with a `referrer=` parameter (the web /play pages, the shared-game page) is checked against this parser through the
+ * shared cases in web/backend/test/fixtures/install-referrer-labels.json, which both this module's test and those producers' tests read.
  */
 object InstallReferrerParser {
     const val FLAG_KEY = "install_referrer_read"
-    val LABELS = setOf("none", "organic", "invite", "share", "ads", "other")
+    /** Keep in step with `INSTALL_REFERRER_LABELS` in web/backend/services/puzzleMonitoring.js and the fixture's `labels`. */
+    val LABELS = setOf("none", "organic", "invite", "share", "web", "ads", "other")
     private const val MAX_CHARS = 1024
 
     /** Anything unexpected means OFF. */
@@ -29,27 +34,46 @@ object InstallReferrerParser {
 
     private fun decode(s: String): String = try { URLDecoder.decode(s, "UTF-8") } catch (_: Throwable) { s }
 
-    /** Maps a raw Play referrer string to one of [LABELS]. Never throws. */
+    /**
+     * Maps a raw Play referrer string to one of [LABELS]. Never throws.
+     *
+     * Play normally returns the value of the store link's `referrer` parameter already decoded once (`utm_source=rv_share&utm_medium=...`).
+     * A link that was encoded one time too many arrives as `utm_source%3Drv_share%26...` (no `=` at all), so a value without `=` is
+     * decoded, at most twice, before it is split. Keys and values are decoded after the split so an encoded `&` inside a value cannot
+     * start a new parameter. Rules, first match wins (see docs/install-referrer.md):
+     *  1. utm_source=rv_share (the shared-game page)                -> share
+     *  2. utm_medium=invite                                         -> invite
+     *  3. utm_source=share or src=share                             -> share
+     *  4. gclid present or utm_medium=cpc                           -> ads
+     *  5. utm_source=web (the web /play pages)                      -> web
+     *  6. utm_source=google-play and utm_medium=organic             -> organic
+     *  7. utm_source=(not set) and utm_medium=(not set)             -> none (Play had no campaign data for this install)
+     *  8. anything else, including more than [MAX_CHARS] characters -> other
+     * A missing or blank string is `none`.
+     */
     fun sourceOf(raw: String?): String {
         return try {
             val text = raw?.trim().orEmpty()
             if (text.isEmpty()) return "none"
-            // Play sends the value URL-encoded once; some links are encoded twice. Decode up to twice.
-            var s = text.take(MAX_CHARS)
-            repeat(2) { if (s.contains('%')) s = decode(s) }
+            if (text.length > MAX_CHARS) return "other"
+            var s = text
+            repeat(2) { if (!s.contains('=') && s.contains('%')) s = decode(s) }
             val kv = HashMap<String, String>()
             for (part in s.split('&')) {
                 val i = part.indexOf('=')
                 if (i <= 0) continue
-                kv.putIfAbsent(part.substring(0, i).trim().lowercase(), part.substring(i + 1).trim().lowercase())
+                kv.putIfAbsent(decode(part.substring(0, i)).trim().lowercase(), decode(part.substring(i + 1)).trim().lowercase())
             }
             val medium = kv["utm_medium"]
             val source = kv["utm_source"]
             when {
-                medium == "invite" || kv.containsKey("ref") -> "invite"
+                source == "rv_share" -> "share"
+                medium == "invite" -> "invite"
                 source == "share" || kv["src"] == "share" -> "share"
                 kv.containsKey("gclid") || medium == "cpc" -> "ads"
+                source == "web" -> "web"
                 source == "google-play" && medium == "organic" -> "organic"
+                source == "(not set)" && medium == "(not set)" -> "none"
                 else -> "other"
             }
         } catch (_: Throwable) { "other" }
@@ -85,7 +109,9 @@ class InstallReferrerState(private val store: Store) {
  * `referrer_source` label. Join it to the install's `first_open` funnel row by install id (see the referrer_cohorts view).
  *
  * Behind a remote flag that defaults OFF (app-flags.json `install_referrer_read`, same file and 12 h cache as the supporter
- * offer). While the flag is off or unreachable nothing is read, stored or sent. Everything runs on one background thread;
+ * offer). While the flag is off or unreachable the Play referrer is not read and no event is sent. The code is not inert though:
+ * on every launch a daemon thread starts, reads this object's SharedPreferences and, at most every 12 h, fetches app-flags.json
+ * (stored as `flag_on` / `flag_at`); no identifier is sent with that request. Everything runs on that one background thread;
  * nothing here touches the main thread and every failure is swallowed.
  */
 object InstallReferrer {

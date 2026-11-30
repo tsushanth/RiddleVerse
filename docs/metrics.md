@@ -21,6 +21,7 @@ and land in `public.puzzle_events` (Supabase). Debug builds log them but do not 
 | return_d1 / return_d7 | `app_open` with `days_since_install` = 1 / 7 (one per local day per install) | first foreground of the day | `Funnel.appOpen` |
 | supporter_offer_shown / supporter_purchased | `funnel` | only once the remote flag is on and the product exists | `Supporter.kt` |
 | update_prompt_shown / update_accepted / update_completed | `funnel`, once per install each | only once the remote flag `in_app_update` is on: Play's update dialog opened / the player tapped Update / the build ran at or above the accepted version | `InAppUpdate.kt` |
+| install_referrer | `install_referrer` with `puzzle_type = 'app'`, `channel` = one label: `none`, `organic`, `invite`, `share`, `web`, `ads`, `other` | once per new Android install, only once the remote flag `install_referrer_read` is on. The one and only producer of this event; the label scheme is `docs/install-referrer.md`; read it with the `referrer_cohorts` view | `referrer/InstallReferrer.kt` |
 
 `return_d1` / `return_d7` are not separate events: they are derived from `app_open` rows (`days_since_install = 1` or `7`), which is
 what the `retention_by_cohort` view in the funnel migration computes. One-time steps are reported once per install.

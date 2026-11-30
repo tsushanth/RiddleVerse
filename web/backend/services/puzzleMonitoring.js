@@ -16,7 +16,10 @@ export const WEB_PLAY_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 // Sharing and channel events (Android and web): who shared what through which channel, how deep links and the Telegram promos
 // perform. `channel` is a short [a-z0-9_] label (telegram, whatsapp, other, banner, result, settings, ...). share_open, the
 // server-side "someone opened a shared link" event, is written by the server itself and is NOT accepted from clients.
-// install_referrer: sent once per Android install (flag-gated in the app); channel = a short source label (organic, invite, share, ads, other, none).
+// install_referrer: sent once per Android install (flag-gated in the app); channel = ONE source label from INSTALL_REFERRER_LABELS.
+// The label scheme is docs/install-referrer.md; the Android reader (referrer/InstallReferrer.kt) is the only producer. A value outside
+// the set is stored as 'other', never raw, so a new label needs a backend change first (the same order as a new event type).
+export const INSTALL_REFERRER_LABELS = new Set(['none', 'organic', 'invite', 'share', 'web', 'ads', 'other']);
 export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta', 'install_referrer']);
 const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', 'install_referrer']); // may use the reserved puzzle_type 'app'
 export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
@@ -91,7 +94,9 @@ export function validatePayload(body, now = Date.now()) {
             events.push({
                 event_ts: eventTs, event_type: e.type, puzzle_type: e.puzzleType, difficulty: null,
                 session_id: str(e.sessionId, 64), duration_ms: null, score: null, moves: null, hints_used: null, mistakes: null, error_message: null,
-                channel: typeof e.channel === 'string' && CHANNEL_RE.test(e.channel) ? e.channel : null,
+                channel: e.type === 'install_referrer'
+                    ? (typeof e.channel === 'string' && INSTALL_REFERRER_LABELS.has(e.channel) ? e.channel : 'other')
+                    : (typeof e.channel === 'string' && CHANNEL_RE.test(e.channel) ? e.channel : null),
             });
             continue;
         }

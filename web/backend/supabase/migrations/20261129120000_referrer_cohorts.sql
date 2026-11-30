@@ -4,7 +4,7 @@
 -- the source label rides in the existing puzzle_events.channel column (20261122120000_telegram_bot.sql).
 --
 -- Event model (anonymous, keyed by the client-generated install_id): event_type = 'install_referrer', puzzle_type = 'app',
--- channel = one of none | organic | invite | share | ads | other. At most one per install. The raw referrer string and any
+-- channel = one of none | organic | invite | share | web | ads | other (docs/install-referrer.md). At most one per install. The raw referrer string and any
 -- invite code are never sent.
 --
 -- "Referred player who came back on day 2" = an install whose referrer_source is invite or share AND which has an app_open
