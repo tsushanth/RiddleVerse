@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## Guided tutorials for Word Hive, Linkup and Trail 2026-11-30 01:42 UTC (PR #142, main bbc95690): quiz-web-frontend v78; Android 189 staged at 20% (unchanged)
+- v77 -> v78 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main bbc95690 (web tree 605e00c), image deployment-01M8N1Q44115XF1HXRM9R9HDNR. No secrets or migrations changed. Rollback: `flyctl releases rollback 77 -a quiz-web-frontend`.
+- What changed for users: /play/wordhive, /play/linkup and /play/trail get the same 'Show me how to play' button and one-time guided tutorial as the three games from v77. The player now supports several taps in order (spell a word, pick four words and press Submit, draw a path) and three more board looks (a honeycomb, word tiles with Submit, a path grid with walls). Word Hive: RAIN and the pangram RETAINS; Linkup: colours, fruits, pets, shapes; Trail: a 3x3 line with a wall.
+- Checked live: `/api/health` 200; headless Chrome with Do Not Track on production: all six tutorials auto-open on a first visit, walk to the end (11, 15 and 9 taps for the new three), nudge on a wrong tap without changing the board, block Next until the taps are done, do not reopen after a reload, reopen from the button, close with Escape; no page errors, no horizontal scroll. Frontend tests 376 of 376.
+- Not verified: Safari, Firefox and touch devices; the sample words against the game's own word list; no analytics for the tutorial yet.
+
 ## Guided tutorial on the public play pages 2026-11-30 01:29 UTC (PR #140, main b6d84198): quiz-web-frontend v77; Android 189 staged at 20% (unchanged)
 - v76 -> v77 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main b6d84198 (web tree 1105540), image deployment-01M8N0ZN5PDM3S8WDWCHH9YFP2. No secrets or migrations changed. Rollback: `flyctl releases rollback 76 -a quiz-web-frontend`.
 - What changed for users: /play/lightflip, /play/cagemath and /play/signgrid get a 'Show me how to play' button and a guided sample-board tutorial (a small board with scripted steps; the learner taps the highlighted cell, and the board shows what the rule does). It opens once by itself on the first visit to a game that has one, never for automated browsers, and stays closed when storage is blocked. Other games are unchanged.
