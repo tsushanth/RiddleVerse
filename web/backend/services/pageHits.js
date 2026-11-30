@@ -5,8 +5,8 @@
 // ignores crawlers and link-preview fetchers (the Telegram preview fetcher is "TelegramBot"; the Mini App WebView is a real
 // browser whose user agent may carry "Telegram", so only "TelegramBot" is filtered), stores no IP, no user agent, no referrer and no query string beyond a short
 // whitelisted channel label, and uses the fixed install id 'server' (not a person).
-const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|telegrambot|whatsapp|discord|slack|curl|wget|python|go-http|headless|lighthouse|monitor|uptime/i;
-const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
+export const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|telegrambot|whatsapp|discord|slack|curl|wget|python|go-http|headless|lighthouse|monitor|uptime/i;
+export const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
 
 export function pageHitRow(req, meta) {
     const h = req.headers || {};

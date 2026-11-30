@@ -34,6 +34,13 @@ object ShareLinks {
         return "$ORIGIN$path?src=share&utm_source=$ch&utm_medium=$med&utm_campaign=$campaign"
     }
 
+    /**
+     * The link the creator shares from the "game ready" card: the playable page of their saved game, or null when there is no saved
+     * game id (a game built only on the device has nothing to link to).
+     */
+    fun createdGameUrl(gameId: String?, channel: String = CHANNEL_OTHER): String? =
+        gameId?.trim()?.takeIf { GAME_ID.matches(it) }?.let { playUrl(it, channel) }
+
     /** The puzzle type to report in share_sent for a share target (custom game ids are reported as "custom"). */
     fun eventTarget(target: String?): String? = target?.trim()?.takeIf { SLUG.matches(it) }
 

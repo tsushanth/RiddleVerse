@@ -30,6 +30,10 @@ android {
 
         // API base URL for sharing games
         buildConfigField("String", "API_BASE_URL", "\"https://puzzleverseai.com\"")
+
+        // Share loop for created games: a Share button on the "game ready" card. OFF: flip to true in the release that turns it on.
+        // (Attributing installs that came from a shared game is the install referrer reader's job: docs/install-referrer.md.)
+        buildConfigField("boolean", "SHARE_LOOP_ENABLED", "false")
     }
 
     compileOptions {

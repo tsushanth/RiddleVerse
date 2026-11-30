@@ -82,9 +82,9 @@ import { registerFcmTokenHandler } from './routes/dailyPuzzles.routes.js';
 import { fcmTokenRegisterLimiter } from './config/middleware.js';
 import { createPlayPagesRouter } from './services/playPages.js';
 import { createPageHitRecorder } from './services/pageHits.js';
+import { createShareRouter, gameEndCtaEnabled, shareChannel } from './services/sharePage.js';
+import { buildGameHeadScript } from './services/gameEndOverlay.js';
 import { createMissingApiRouter } from './middleware/missingApi.js';
-import { jsLiteral } from './utils/jsLiteral.js';
-import { publicUserId } from './utils/publicIdentity.js';
 import { contentLanguageMiddleware } from './utils/contentLanguage.js';
 import { createLimiter as createHitLimiter } from './services/puzzleMonitoring.js';
 
@@ -361,6 +361,9 @@ app.get('/.well-known/assetlinks.json', (req, res) => {
 // Public no-login play pages: /play, /play/<puzzle-type>, robots.txt, sitemap.xml (per-route meta injected into index.html).
 // Anything it does not own falls through to the custom-game /play/:gameId routes and the SPA.
 app.use(createPlayPagesRouter({ onHit: createPageHitRecorder({ getClient: () => supabase, limiter: createHitLimiter() }) }));
+// Share page for a created game (/play/<id>?src=share), its counting Play install / report redirects and share events. OFF unless
+// SHARE_PAGE_ENABLED=true; with the flag off every route here calls next() and the game route below answers as before.
+app.use(createShareRouter({ getClient: () => supabase, limiter: createHitLimiter() }));
 
 // Static files
 app.use(express.static(path.join(__dirname, "public")));
@@ -615,31 +618,10 @@ app.get('/play/:gameId', async (req, res) => {
         }
 
         // Inject minimal score bridge in <head> — non-destructive, doesn't override game code
-        const headScript = `<script>
-window.__VB_GAME_ID=${jsLiteral(gameId)};window.__VB_USER_ID=${jsLiteral(userId)};window.__VB_CREATOR_ID=${jsLiteral(publicUserId(creatorId))};window.__VB_ENDED=false;
-window.AndroidBridge={postScore:function(){},gameOver:function(s){if(!window.__VB_ENDED){window.__VB_ENDED=true;window.__VB_SUBMIT(s)}},reportError:function(){}};
-window.webkit=window.webkit||{};window.webkit.messageHandlers=window.webkit.messageHandlers||{};
-window.webkit.messageHandlers.gameScore={postMessage:function(d){if(d.gameOver&&!window.__VB_ENDED){window.__VB_ENDED=true;window.__VB_SUBMIT(d.score)}}};
-window.__VB_SUBMIT=function(score){
-fetch('/api/game-score/'+window.__VB_GAME_ID,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:window.__VB_USER_ID,score:score})}).catch(function(){});
-setTimeout(function(){
-  var q=encodeURIComponent;
-  var dl='riddleverse://game-complete?gameId='+q(window.__VB_GAME_ID)+'&score='+q(score)+'&userId='+q(window.__VB_USER_ID)+'&creatorId='+q(window.__VB_CREATOR_ID);
-  var o=document.createElement('div');
-  o.id='__vb_game_over';
-  o.style.cssText='position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);font-family:system-ui';
-  o.innerHTML='<div style="background:#1a1a2e;border-radius:24px;padding:32px 28px;text-align:center;max-width:340px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.5)">'
-    +'<div style="font-size:48px;margin-bottom:8px">🏆</div>'
-    +'<div style="color:#fff;font-size:22px;font-weight:700;margin-bottom:4px">Game Complete!</div>'
-    +'<div style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:12px">Score</div>'
-    +'<div style="color:#fff;font-size:52px;font-weight:800;margin-bottom:24px">'+score+'</div>'
-    +'<a href="'+dl+'&action=playAgain" style="display:block;background:#6C63FF;color:#fff;padding:14px;border-radius:14px;text-decoration:none;font-weight:600;font-size:16px;margin-bottom:10px;box-shadow:0 4px 16px rgba(108,99,255,0.4)">🔄 Play Again <span style="background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:8px;font-size:13px;margin-left:6px">🪙 10</span></a>'
-    +'<a href="'+dl+'" style="display:block;color:rgba(255,255,255,0.6);padding:12px;text-decoration:none;font-size:15px">Back to Home</a>'
-    +'</div>';
-  document.body.appendChild(o);
-},1500);
-};
-</script>`;
+        // Shared-link visitors on the web (no app) get the end-of-game call to action when GAME_END_CTA_ENABLED is on; the app's own
+        // Chrome Custom Tab (platform=session) and everything with the flag off keep the original overlay.
+        const overlayMode = gameEndCtaEnabled() && req.query.platform !== 'session' ? 'web' : 'app';
+        const headScript = buildGameHeadScript({ gameId, userId, creatorId, mode: overlayMode, channel: shareChannel(req.query) });
 
         // Inject in <head> so bridges exist before game code runs
         if (html.includes('</head>')) {

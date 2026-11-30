@@ -44,4 +44,10 @@ class ShareLinksTest {
         assertEquals(null, ShareLinks.eventTarget("3f2b1c9e-7a44-4d1e-9a31-0c5d2b8e6f10"))
         assertEquals(null, ShareLinks.eventTarget(null))
     }
+    @Test fun createdGameUrl_isThePlayablePageOfTheSavedGame_andNullWithoutAValidId() {
+        val id = "3f2b1c9e-7a44-4d1e-9a31-0c5d2b8e6f10"
+        assertEquals("https://puzzleverseai.com/play/$id?src=share&utm_source=other&utm_medium=app_share&utm_campaign=custom", ShareLinks.createdGameUrl(id))
+        assertEquals("https://puzzleverseai.com/play/$id?src=share&utm_source=whatsapp&utm_medium=app_share&utm_campaign=custom", ShareLinks.createdGameUrl(" $id ", ShareLinks.CHANNEL_WHATSAPP))
+        for (bad in listOf(null, "", "sudoku", "not-a-uuid", "../x")) assertEquals(bad.toString(), null, ShareLinks.createdGameUrl(bad))
+    }
 }

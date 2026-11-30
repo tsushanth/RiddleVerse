@@ -692,6 +692,15 @@ fun GameCreationScreen(
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                             ) { Text(stringResource(R.string.create_another_game), maxLines = 1, softWrap = false) }
                         }
+                        // Share the link to the saved game (its page shows a preview card and a Play button). Hidden until SHARE_LOOP_ENABLED.
+                        val shareUrl = if (BuildConfig.SHARE_LOOP_ENABLED) ShareLinks.createdGameUrl(readyGameId) else null
+                        if (shareUrl != null) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            OutlinedButton(
+                                onClick = { ShareLinks.shareText(context, shareUrl, readyGameId, context.getString(R.string.browse_share_game)) },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                            ) { Text(stringResource(R.string.share), maxLines = 1) }
+                        }
                     }
                 }
             }
