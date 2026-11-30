@@ -15,8 +15,6 @@ fun GridPuzzleScreenWrapper(
 ) {
     val game = GridGame.fromKey(currentPuzzle.puzzleType) ?: GridGame.SUDOKU
     val seed = remember(currentPuzzle.puzzleId) { GridPuzzleFactory.seedFrom(currentPuzzle) }
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val humanSolvable = remember { PrefsFlagStore.isOn(context, GameFixFlags.Flag.GRID_LOGIC_SOLVABLE) }
     val level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/" +
         "${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}"
     GridPuzzleScreen(
@@ -26,8 +24,7 @@ fun GridPuzzleScreenWrapper(
         level = level,
         onGameComplete = { success, score -> handlePuzzleCompletion(success, true, score) },
         onBack = onBack,
-        starter = StarterPuzzle.isStarter(currentPuzzle),
-        humanSolvable = humanSolvable
+        starter = StarterPuzzle.isStarter(currentPuzzle)
     )
 }
 

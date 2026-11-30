@@ -99,10 +99,12 @@ fun GridPuzzleScreen(
     level: String,
     onGameComplete: (Boolean, Int) -> Unit,
     onBack: () -> Unit,
-    starter: Boolean = false,
-    /** grid_logic_solvable flag: boards that never need a guess. */
-    humanSolvable: Boolean = false
+    starter: Boolean = false
 ) {
+    // grid_logic_solvable flag (off): boards that never need a guess. Read here, not passed in, so the caller (the wrapper) is
+    // exactly what it is on main and does not collide with the result-telemetry change that wraps the same call.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val humanSolvable = remember { PrefsFlagStore.isOn(context, GameFixFlags.Flag.GRID_LOGIC_SOLVABLE) }
     val spec by produceState<GridSpec?>(null, game, difficulty, seed, humanSolvable) {
         value = withContext(Dispatchers.Default) {
             try {
