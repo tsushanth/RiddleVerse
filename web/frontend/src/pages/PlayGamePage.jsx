@@ -5,6 +5,9 @@ import PlayShell, { PlayStoreButton, TelegramButton } from '../components/play/P
 import PuzzleRenderer from '../components/puzzles/PuzzleRenderer'
 import { PLAY_GAMES, getPlayGame, playGameDescription, playGameTitle } from '../utils/playCatalog'
 import { startsNextRoundOnAnswer } from '../utils/playRound'
+import TutorialPlayer from '../components/tutorial/TutorialPlayer'
+import { getTutorial } from '../components/tutorial/tutorialData'
+import { markTutorialSeen, shouldAutoOpenTutorial } from '../utils/tutorialSeen'
 import { applyPageMeta } from '../utils/pageMeta'
 import { webPlay, createRoundTracker } from '../utils/webPlayAnalytics'
 import usePlayLang from '../hooks/usePlayLang'
@@ -32,6 +35,13 @@ function PlayGame({ game }) {
   const [difficulty, setDifficulty] = useState(1)
   const [round, setRound] = useState(0)
   const [finishedOnce, setFinishedOnce] = useState(false)
+  // Guided sample-board tutorial: opens by itself on the first visit to a game that has one, and from the button.
+  const tutorial = getTutorial(game.slug)
+  const [tutorialOpen, setTutorialOpen] = useState(false)
+  useEffect(() => {
+    if (tutorial && shouldAutoOpenTutorial(game.slug)) setTutorialOpen(true)
+  }, [game.slug, tutorial])
+  const closeTutorial = useCallback(() => { markTutorialSeen(game.slug); setTutorialOpen(false) }, [game.slug])
 
   useEffect(() => {
     applyPageMeta({ title: playGameTitle(game), description: playGameDescription(game), path: `/play/${game.slug}` })
@@ -95,6 +105,18 @@ function PlayGame({ game }) {
       </nav>
 
       <h1 className="text-3xl font-extrabold">Play {game.name} online, free</h1>
+
+      {tutorial && (
+        <div>
+          <button
+            type="button"
+            onClick={() => setTutorialOpen(true)}
+            className="inline-flex items-center gap-2 glass rounded-xl px-4 min-h-[44px] font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+          >
+            <span aria-hidden="true">{'\u25b6'}</span> Show me how to play
+          </button>
+        </div>
+      )}
 
       {!selfManaged && (
       <div className="glass rounded-2xl p-3 flex items-center gap-2" role="group" aria-label="Difficulty">
@@ -180,6 +202,7 @@ function PlayGame({ game }) {
           <li><Link to="/play" className="glass inline-block rounded-xl px-4 py-2 hover:bg-white/25">All games</Link></li>
         </ul>
       </section>
+      {tutorialOpen && tutorial && <TutorialPlayer tutorial={tutorial} onClose={closeTutorial} />}
     </PlayShell>
   )
 }
