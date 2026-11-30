@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## Guided tutorial on the public play pages 2026-11-30 01:29 UTC (PR #140, main b6d84198): quiz-web-frontend v77; Android 189 staged at 20% (unchanged)
+- v76 -> v77 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main b6d84198 (web tree 1105540), image deployment-01M8N0ZN5PDM3S8WDWCHH9YFP2. No secrets or migrations changed. Rollback: `flyctl releases rollback 76 -a quiz-web-frontend`.
+- What changed for users: /play/lightflip, /play/cagemath and /play/signgrid get a 'Show me how to play' button and a guided sample-board tutorial (a small board with scripted steps; the learner taps the highlighted cell, and the board shows what the rule does). It opens once by itself on the first visit to a game that has one, never for automated browsers, and stays closed when storage is blocked. Other games are unchanged.
+- Checked live: `/api/health` 200; headless Chrome with Do Not Track on production: each of the three tutorials auto-opens on a first visit, walks to the end, nudges on a wrong tap without changing the board, blocks Next until the tap, does not reopen after a reload, reopens from the button, closes with Escape; no page errors, no horizontal scroll. Frontend tests 372 of 372.
+- Not verified: Safari, Firefox and touch devices; no analytics for the tutorial yet (new event names would need the server allow-list first).
+
 ## Android 189 staged at 20% 2026-11-30 00:42 UTC (main 7b30d2ff): production 189.0 (versionCode 189) inProgress 0.2; 188 stays completed
 - Upload through the Play edits API. Bundle sha256 2be9506ab3603ffad130a451b4255b25bf4a5b76ed4bbe8b282cda421ea00f7c (77,449,031 bytes), signed with the upload key (same signer as 188), versionName 189.0, targetSdk 36, minSdk 26, no minify, no READ_MEDIA permissions. Release notes en-US only. Tag play/RiddleVerse-189.0-189 at 7b30d2ff.
 - Read back after the commit: production = 189.0 inProgress 0.2 plus 188.0 completed; beta 174, alpha 188 and internal 179 unchanged.
