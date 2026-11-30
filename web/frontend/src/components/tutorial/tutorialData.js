@@ -428,9 +428,169 @@ const wordLadder = {
   ],
 }
 
-export const TUTORIALS = { lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+// ---- Tile Merge: 4x4, two swipes. Cell 16 is the swipe button. New tiles are scripted (the real game picks them at random) ----
+const nt = (v) => ({ v: String(v), tone: `n${v}` })
+const E0 = { v: '', tone: '' }
+const swipeBtn = (label) => ({ v: label, tone: 'action' })
+const tileMerge = {
+  slug: 'tilemerge',
+  title: 'Tile Merge',
+  board: {
+    kind: 'plain', rows: 4, cols: 4, extra: 1,
+    cells: [nt(2), nt(2), E0, E0, E0, E0, nt(4), E0, E0, E0, nt(4), E0, E0, E0, E0, E0, swipeBtn('Swipe left ←')],
+  },
+  steps: [
+    { say: 'Slide every tile in one direction with a swipe, the arrow keys or the arrow buttons. When two tiles with the same number touch, they merge into one with double the value. Reach the goal tile before you run out of moves.' },
+    {
+      say: 'Two 2s are side by side. Swipe left: every tile slides to the left edge and the 2s merge into a 4.',
+      taps: {
+        list: [{ cell: 16, set: { 0: nt(4), 1: E0, 6: E0, 4: nt(4), 10: E0, 8: nt(4), 15: nt(2) } }],
+        ok: '2 + 2 = 4. After each move a new tile (a 2, sometimes a 4) appears in an empty square.',
+      },
+    },
+    { say: 'Now there are three 4s stacked in the left column. What happens if we swipe up?', apply: { 16: swipeBtn('Swipe up ↑') }, focus: [0, 4, 8] },
+    {
+      say: 'Swipe up.',
+      taps: {
+        list: [{ cell: 16, set: { 0: nt(8), 4: nt(4), 8: E0, 3: nt(2), 15: E0, 10: nt(2) } }],
+        ok: 'Only the first pair merged: a tile merges once per swipe, so the third 4 slid up and waits for a partner.',
+      },
+    },
+    { say: 'Nice! Keep merging: 8, 16, 32 and on to the goal tile. Keep your biggest tile in a corner, and use Undo if a move goes wrong.' },
+  ],
+}
 
-export { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
+// ---- Safe Sweep: 4x4 with two mines, flag mode toggled by cell 16 ----
+const hid = { v: '', tone: 'hid' }
+const op = (n) => ({ v: n ? String(n) : '', tone: 'open' })
+const flag = { v: '⚑', tone: 'flag' }
+const flagBtn = (on) => ({ v: `⚑ Flag mode: ${on ? 'ON' : 'OFF'}`, tone: 'action' })
+const safeSweep = {
+  slug: 'safesweep',
+  title: 'Safe Sweep',
+  board: { kind: 'plain', rows: 4, cols: 4, extra: 1, cells: [...Array.from({ length: 16 }, () => hid), flagBtn(false)] },
+  steps: [
+    { say: 'Open every square that does not hide a mine. A number tells you how many of the eight squares around it are mines. Your first tap is always safe.' },
+    {
+      say: 'Tap any square to start. We will open the one in the bottom right corner.',
+      tap: {
+        cell: 15,
+        set: { 2: op(1), 3: op(0), 6: op(1), 7: op(0), 8: op(1), 9: op(1), 10: op(1), 11: op(0), 12: op(0), 13: op(0), 14: op(0), 15: op(0) },
+        ok: 'A square with no mines around it opens its neighbours for you, so a whole area appeared.',
+      },
+    },
+    { say: 'Look at the glowing 1. Of the squares around it, only one is still hidden (also glowing), so that square has to be the mine.', focus: [10, 5] },
+    {
+      say: 'Mark it with a flag. First turn on flag mode.',
+      taps: {
+        list: [{ cell: 16, set: { 16: flagBtn(true) } }, { cell: 5, set: { 5: flag } }],
+        ok: 'In flag mode a tap places a flag instead of opening a square. On a phone you can also long-press.',
+      },
+    },
+    {
+      say: 'The 1 at the top has one mine next to it, and the flag already accounts for it. So the other hidden square beside it is safe. Turn flag mode off and open it, then the safe square on the left.',
+      taps: {
+        list: [{ cell: 16, set: { 16: flagBtn(false) } }, { cell: 1, set: { 1: op(2) } }, { cell: 4, set: { 4: op(2), 0: flag } }],
+        ok: 'Every safe square is open, so the board is cleared.',
+      },
+    },
+    { say: 'Cleared! When a number already has all its flags, tap it to open the rest of its neighbours at once. Flag a square only when you are sure.' },
+  ],
+}
+
+// ---- Pixel Logic: 4x4 picture, clues in the first row and column of a 5x5 grid ----
+const PX_SOL = [0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0]
+const cl = (n) => ({ v: String(n), tone: 'nclue' })
+const px = (r, c) => (r + 1) * 5 + (c + 1)
+const pf = { v: '', tone: 'fill' }
+const pixelLogic = {
+  slug: 'pixellogic',
+  title: 'Pixel Logic',
+  board: {
+    kind: 'plain', rows: 5, cols: 5,
+    cells: Array.from({ length: 25 }, (_, i) => {
+      const r = Math.floor(i / 5), c = i % 5
+      if (r === 0 && c > 0) return cl([2, 4, 4, 2][c - 1])
+      if (c === 0 && r > 0) return cl([2, 4, 4, 2][r - 1])
+      return { v: '', tone: '' }
+    }),
+  },
+  steps: [
+    { say: 'Fill in squares to reveal a hidden picture. The number beside each row and above each column says how many squares in a row are filled in that line.', focus: [10, 2] },
+    {
+      say: 'The second row says 4 and the row has only 4 squares, so all of them are filled. Tap each square.',
+      taps: { list: [px(1, 0), px(1, 1), px(1, 2), px(1, 3)].map((cell) => ({ cell, set: { [cell]: pf } })), ok: 'A clue as long as its line fills the whole line.' },
+    },
+    {
+      say: 'The second column also says 4, so fill the rest of it.',
+      taps: { list: [px(0, 1), px(2, 1), px(3, 1)].map((cell) => ({ cell, set: { [cell]: pf } })) },
+    },
+    {
+      say: 'The third column says 4 too. Fill the rest of it.',
+      taps: { list: [px(0, 2), px(2, 2), px(3, 2)].map((cell) => ({ cell, set: { [cell]: pf } })) },
+    },
+    {
+      say: 'The third row says 4. Two of its squares are done; fill the two at the ends.',
+      taps: { list: [px(2, 0), px(2, 3)].map((cell) => ({ cell, set: { [cell]: pf } })), ok: 'Every clue is satisfied: the picture is complete.' },
+    },
+    { say: 'Solved! The first row says 2 and already has its 2 filled squares, so the corners stay empty. Mark squares you know are empty with the X tool.' },
+  ],
+}
+
+// ---- Piece Pack: 8x8 board; tap the piece, then the gap (the game drags it). Cell 64 is the piece in hand ----
+const bk = { v: '', tone: 'blk' }
+const ppBoard = Array.from({ length: 64 }, (_, i) => {
+  const r = Math.floor(i / 8), c = i % 8
+  const filledRow7 = r === 7 && (c < 3 || c > 5)
+  const scattered = [[5, 1], [5, 2], [6, 6], [6, 7], [4, 4]].some(([rr, cc]) => rr === r && cc === c)
+  return filledRow7 || scattered ? bk : { v: '', tone: '' }
+})
+const ppClear = Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7].map((c) => [56 + c, { v: '', tone: '' }]))
+const piecePack = {
+  slug: 'piecepack',
+  title: 'Piece Pack',
+  board: { kind: 'plain', rows: 8, cols: 8, extra: 1, cells: [...ppBoard, { v: '▬▬▬  3-bar', tone: 'action' }] },
+  steps: [
+    { say: 'Place the pieces from your hand onto the board. Every full row or column clears. Clear enough lines before you run out of pieces or space.' },
+    { say: 'The bottom row has a gap exactly three squares wide, and the piece in your hand is a bar of three.', focus: [59, 60, 61, 64] },
+    {
+      say: 'In the game you drag the piece onto the board. Here, tap the piece, then tap the gap.',
+      taps: {
+        list: [{ cell: 64, set: { 64: { v: '▬▬▬  3-bar', tone: 'sel' } } }, { cell: 60, set: { ...ppClear, 64: { v: '(next piece)', tone: 'gap' } } }],
+        ok: 'The bottom row was full, so it cleared and the space is free again.',
+      },
+    },
+    { say: 'Cleared! Before you place a piece, look for rows and columns that are almost full, and keep room so the next pieces still fit.' },
+  ],
+}
+
+// ---- Crate Shift: 5x3, push both crates onto the rings. Tap the square the player walks into (the game uses arrows or swipes) ----
+const csPlayer = { v: '☺', tone: 'player' }
+const csCrate = { v: '▣', tone: 'crate' }
+const csDone = { v: '▣', tone: 'done' }
+const csGoal = { v: '◎', tone: 'goal' }
+const csWall = { v: '', tone: 'wall' }
+const csEmpty = { v: '', tone: '' }
+const crateShift = {
+  slug: 'crateshift',
+  title: 'Crate Shift',
+  board: {
+    kind: 'plain', rows: 3, cols: 5,
+    cells: [csEmpty, csEmpty, csEmpty, csEmpty, csEmpty, csPlayer, csCrate, csEmpty, csGoal, csEmpty, csWall, csEmpty, csEmpty, csCrate, csGoal],
+  },
+  steps: [
+    { say: 'Push every crate onto a ring. You can only push, never pull, and only one crate at a time. In the game you use the arrow buttons, swipes or arrow keys; here, tap the glowing square next to the player.', focus: [5, 6, 8] },
+    { say: 'Walking into a crate pushes it one square. Tap the square where the crate is.', tap: { cell: 6, set: { 5: csEmpty, 6: csPlayer, 7: csCrate } } },
+    { say: 'Once more: the crate goes onto the ring.', tap: { cell: 7, set: { 6: csEmpty, 7: csPlayer, 8: csDone }, ok: 'A crate on a ring turns green.' } },
+    { say: 'The second crate needs a push to the right, so get to its left side first. Step down.', tap: { cell: 12, set: { 7: csEmpty, 12: csPlayer } } },
+    { say: 'Now push it onto the last ring.', tap: { cell: 13, set: { 12: csEmpty, 13: csPlayer, 14: csDone }, ok: 'Both crates are home in four moves.' } },
+    { say: 'Solved! Think before you push: a crate pushed into a corner can never be moved again. Undo is there for mistakes.' },
+  ],
+}
+
+export const TUTORIALS = { tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+
+export { PX_SOL, LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
 
 export function getTutorial(slug) {
   return TUTORIALS[String(slug || '').toLowerCase()] || null

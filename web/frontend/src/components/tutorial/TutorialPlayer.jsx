@@ -12,8 +12,15 @@ const FOCUS = 'ring-4 ring-yellow-300 motion-safe:animate-pulse'
 const TONES = {
   right: ['#2DC98E', '#fff'], home: ['#2DC98E', '#fff'], near: ['#F5C542', '#3B2A00'], miss: ['#4B4A5E', '#fff'],
   tile: ['#6C4CF1', '#fff'], gap: ['rgba(255,255,255,0.05)', '#fff'], typed: ['rgba(255,255,255,0.28)', '#fff'],
-  clue: ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.55)'], action: ['#8B5CF6', '#fff'],
+  clue: ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.55)'], action: ['#8B5CF6', '#fff'], sel: ['#E08A00', '#fff'],
+  // Tile Merge numbers, Safe Sweep squares, Pixel Logic, Piece Pack and Crate Shift
+  n2: ['#EEE4DA', '#3B2A00'], n4: ['#EDE0C8', '#3B2A00'], n8: ['#F2B179', '#fff'], n16: ['#F59563', '#fff'], n32: ['#F67C5F', '#fff'],
+  hid: ['#4B3FA8', '#fff'], open: ['rgba(255,255,255,0.16)', '#fff'], flag: ['#F59E0B', '#fff'],
+  fill: ['#2DC98E', '#fff'], nclue: ['transparent', '#FDE68A'], blk: ['#8B5CF6', '#fff'],
+  wall: ['#2A2742', '#9d97c9'], crate: ['#C98A3D', '#fff'], done: ['#2DC98E', '#fff'], goal: ['rgba(255,255,255,0.10)', '#FDE68A'], player: ['#38BDF8', '#06283D'],
 }
+// Spoken description for squares whose meaning is their colour or symbol.
+const ARIA_TONE = { hid: 'hidden', flag: 'flagged', fill: 'filled', blk: 'filled', wall: 'wall', goal: 'target ring', crate: 'crate', done: 'crate on target', player: 'player' }
 const FEEDBACK = { right: 'green', near: 'yellow', miss: 'grey' }
 
 function ariaFor(board, i, interactive) {
@@ -24,6 +31,7 @@ function ariaFor(board, i, interactive) {
   let what = ''
   if (board.kind === 'lights') what = c.tone === 'on' ? ', light on' : ', light off'
   else if (board.kind === 'hive') what = `, letter ${c.v}${c.tone === 'center' || c.tone === 'selc' ? ', centre letter' : ''}`
+  else if (ARIA_TONE[c.tone]) what = `, ${ARIA_TONE[c.tone]}`
   else if (c.v) what = `, ${c.v}${FEEDBACK[c.tone] ? `, ${FEEDBACK[c.tone]}` : ''}`
   else what = c.tone === 'gap' ? ', empty space' : ', empty'
   return `${pos}${what}${c.label ? `, cage ${c.label}` : ''}${interactive ? ', tap here' : ''}`
@@ -33,7 +41,7 @@ function gridCellStyle(board, i, cageIds) {
   const { rows, cols, kind } = board
   const c = board.cells[i]
   const r = Math.floor(i / cols), col = i % cols
-  const base = { minHeight: 56, aspectRatio: '1 / 1' }
+  const base = { minHeight: cols > 5 ? 32 : 56, aspectRatio: '1 / 1' }
   if (kind === 'lights') {
     return { ...base, background: c.tone === 'on' ? '#FFB020' : '#3A3463', color: c.tone === 'on' ? '#3B2A00' : '#9d97c9', borderRadius: 12 }
   }
@@ -146,7 +154,7 @@ function GridBoard({ board, focus, pending, onCell }) {
         const isFocus = focus.includes(i)
         const interactive = pending && isFocus
         const glyph = kind === 'lights' ? (c.tone === 'on' ? '●' : '○') : c.v
-        const glyphClass = c.tone === 'crown' ? 'text-3xl drop-shadow' : c.tone === 'x' ? 'text-2xl text-white/60' : ''
+        const glyphClass = c.tone === 'crown' ? 'text-3xl drop-shadow' : c.tone === 'x' ? 'text-2xl text-white/60' : cols > 5 ? 'text-sm' : c.tone === 'nclue' ? 'text-xl' : ''
         const extra = i >= rows * cols
         const dot = kind === 'trail' && c.v
         return (
