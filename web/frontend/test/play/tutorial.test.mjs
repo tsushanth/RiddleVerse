@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TUTORIALS, getTutorial } from '../../src/components/tutorial/tutorialData.js'
 import { boardAt, tapResult, canAdvance, focusCells, isLastStep, validateTutorial, tapList, builtWord, progressOf } from '../../src/components/tutorial/tutorialLogic.js'
-import { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
+import { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, PX_SOL, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
 
 const last = (t) => t.steps.length - 1
 const finalBoard = (t) => boardAt(t, last(t), false)
@@ -416,4 +416,150 @@ test('Word Ladder: each step changes exactly one letter, no word repeats, par eq
   const fb = finalBoard(t)
   for (let r = 0; r < LADDER.length; r++) assert.equal(fb.cells.slice(r * 4, r * 4 + 4).map((c) => c.v).join(''), LADDER[r])
   assert.ok(fb.cells.slice(16).every((c) => c.tone === 'right'), 'the target is marked reached')
+})
+
+// ---------- batch 4: Tile Merge, Safe Sweep, Pixel Logic, Piece Pack, Crate Shift (checked against the games' own engines) ----------
+import * as TM from '../../src/components/puzzles/classic/tileMergeLogic.js'
+import * as SS from '../../src/components/puzzles/classic/safeSweepLogic.js'
+import * as NG from '../../src/components/puzzles/spatial/engine/nonogram.js'
+import * as PP from '../../src/components/puzzles/spatial/engine/piecepack.js'
+import * as CS from '../../src/components/puzzles/spatial/engine/crateshift.js'
+
+test('Tile Merge: each swipe is what the real game does (slide + merge once), plus one new 2 or 4 in an empty square', () => {
+  const t = TUTORIALS.tilemerge
+  const val = (c) => (c.v ? Number(c.v) : 0)
+  let cur = t.board.cells.slice(0, 16).map(val)
+  const dirs = ['left', 'up']
+  const swipes = tapSteps(t)
+  assert.equal(swipes.length, dirs.length)
+  swipes.forEach(([s, i], k) => {
+    const g = { cells: cur.slice(), score: 0, moves: 0, seed: 7, reachedTarget: false, prev: null }
+    const real = TM.move(g, dirs[k], 128)
+    assert.notEqual(real, g, 'the swipe really moves something')
+    const mine = boardAt(t, i, true).cells.slice(0, 16).map(val)
+    // the real game adds one random tile; ours adds one scripted tile: everything else must be identical
+    const diff = mine.map((v, j) => (v !== real.cells[j] ? j : -1)).filter((j) => j >= 0)
+    const spawned = mine.map((v, j) => (v && !real.cells[j] ? j : -1)).filter((j) => j >= 0)
+    const realSpawn = real.cells.map((v, j) => (v && !mine[j] ? j : -1)).filter((j) => j >= 0)
+    assert.ok(diff.length <= 2, `step ${i}: boards differ only at the new tile`)
+    assert.ok(diff.every((j) => spawned.includes(j) || realSpawn.includes(j) || (mine[j] === 2 || mine[j] === 4) || (real.cells[j] === 2 || real.cells[j] === 4)), `step ${i}: only spawn squares differ`)
+    assert.equal(mine.filter(Boolean).length, real.cells.filter(Boolean).length, `step ${i}: same number of tiles`)
+    const slid = real.cells.slice(); realSpawn.forEach((j) => { slid[j] = 0 })
+    const minus = mine.slice(); spawned.forEach((j) => { minus[j] = 0 })
+    // remove the (single) scripted spawn from ours and the real spawn from theirs: the remaining boards are equal
+    assert.deepEqual(spawned.length === 1 ? minus : mine, spawned.length === 1 ? slid : real.cells, `step ${i}: slide and merge match the real rule`)
+    assert.ok([2, 4].includes(mine[spawned[0]]), 'new tile is a 2 or a 4')
+    cur = mine
+  })
+  assert.equal(Math.max(...cur), 8)
+  assert.equal(cur[4], 4, 'the third 4 did not merge in the same swipe')
+})
+
+test('Safe Sweep: each step matches the real game (first tap cascade, the forced flag, safe squares, cleared board)', () => {
+  const t = TUTORIALS.safesweep
+  let g = SS.withMines(4, 4, [0, 5])
+  let flagMode = false
+  const shown = (g) => g.state.map((s, i) => (s === 'F' ? 'flag' : s === '.' ? 'hid' : `open${SS.adjacentMines(g, i) || ''}`))
+  const mineShown = (cells) => cells.slice(0, 16).map((c) => (c.tone === 'flag' ? 'flag' : c.tone === 'hid' ? 'hid' : `open${c.v}`))
+  let deduced = false
+  tapSteps(t).forEach(([s, i]) => {
+    tapList(s).forEach((tp, k) => {
+      if (tp.cell === 16) { flagMode = !flagMode; return }
+      if (flagMode) {
+        // flagging must be forced: a revealed number touches exactly that many hidden squares, and this is one of them
+        const forced = g.state.some((st, n) => st === 'R' && SS.adjacentMines(g, n) > 0 && SS.neighbors(g, n).filter((x) => g.state[x] === '.').length === SS.adjacentMines(g, n) && SS.neighbors(g, n).includes(tp.cell))
+        assert.ok(forced && SS.isMine(g, tp.cell), 'the flagged square is forced and really a mine')
+        deduced = true
+        g = SS.toggleFlag(g, tp.cell)
+      } else {
+        if (SS.started(g) && g.state.some((x) => x === 'R')) {
+          const safe = !SS.isMine(g, tp.cell)
+          // a satisfied number next to it proves it is safe
+          const proven = SS.neighbors(g, tp.cell).some((n) => g.state[n] === 'R' && SS.adjacentMines(g, n) > 0 && SS.neighbors(g, n).filter((x) => g.state[x] === 'F').length === SS.adjacentMines(g, n))
+          assert.ok(safe && proven, `step ${i}: square ${tp.cell} is proven safe by a number with all its flags`)
+        }
+        g = SS.tap(g, tp.cell)
+      }
+      const done = k + 1
+      assert.deepEqual(mineShown(boardAt(t, i, done).cells), shown(g), `step ${i} tap ${k}: the board matches the real game`)
+    })
+  })
+  assert.ok(deduced)
+  assert.equal(g.status, 'won')
+})
+
+test('Pixel Logic: clues are the real clues of the picture, the picture is the only solution, every tap is forced', () => {
+  const t = TUTORIALS.pixellogic
+  const [rows, cols] = NG.cluesFor(4, PX_SOL)
+  const cell = (r, c) => t.board.cells[(r + 1) * 5 + c + 1]
+  for (let k = 0; k < 4; k++) {
+    assert.deepEqual([Number(t.board.cells[(k + 1) * 5].v)], rows[k], `row clue ${k}`)
+    assert.deepEqual([Number(t.board.cells[k + 1].v)], cols[k], `column clue ${k}`)
+  }
+  assert.equal(NG.countSolutions(4, rows, cols), 1, 'exactly one solution')
+  const filled = new Set()
+  tapSteps(t).forEach(([s, i]) => {
+    for (const tp of tapList(s)) {
+      const r = Math.floor(tp.cell / 5) - 1, c = (tp.cell % 5) - 1
+      assert.equal(PX_SOL[r * 4 + c], 1, `step ${i}: square ${r},${c} belongs to the picture`)
+      // forced by a clue as long as its line
+      assert.ok(rows[r][0] === 4 || cols[c][0] === 4, `step ${i}: a clue of 4 in a line of 4 forces it`)
+      filled.add(r * 4 + c)
+    }
+  })
+  assert.deepEqual([...filled].sort((a, b) => a - b), PX_SOL.map((v, i) => (v ? i : -1)).filter((i) => i >= 0))
+  const fb = finalBoard(t)
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) assert.equal(fb.cells[(r + 1) * 5 + c + 1].tone === 'fill', PX_SOL[r * 4 + c] === 1)
+  assert.ok(cell(0, 0))
+})
+
+test('Piece Pack: the real engine places the 3-bar in the gap, clears exactly one row, and the board after matches', () => {
+  const t = TUTORIALS.piecepack
+  const board = new Array(64).fill(0)
+  t.board.cells.slice(0, 64).forEach((c, i) => { if (c.tone === 'blk') board[i] = 1 })
+  const bar3 = PP.SHAPES.find((s) => s.name === 'bar3-h')
+  const taps = tapList(t.steps[2])
+  assert.equal(taps.length, 2)
+  const target = taps[1].cell
+  const r = Math.floor(target / 8)
+  // the gap is exactly three wide, so the tapped square is its middle and the bar is placed at column target-1
+  const c0 = (target % 8) - 1
+  assert.ok(PP.fits(board, bar3, r, c0), 'the bar fits in the gap')
+  assert.ok(![0, 1, 2, 3, 4, 5, 6, 7].some((c) => c >= c0 && c < c0 + 3 ? false : board[r * 8 + c] === 0), 'every other square of that row is already filled')
+  const lines = PP.place(board, bar3, r, c0)
+  assert.equal(lines, 1, 'one line clears')
+  const after = boardAt(t, 2, true).cells.slice(0, 64).map((c) => (c.tone === 'blk' ? 1 : 0))
+  assert.deepEqual(after, board.map((v) => (v ? 1 : 0)), 'our board equals the real board after the move')
+  // no other row or column was close to full by accident
+  const pre = new Array(64).fill(0); t.board.cells.slice(0, 64).forEach((c, i) => { if (c.tone === 'blk') pre[i] = 1 })
+  for (let k = 0; k < 8; k++) { if (k !== r) assert.ok(pre.slice(k * 8, k * 8 + 8).some((v) => !v), `row ${k} is not full`) }
+})
+
+test('Crate Shift: the real engine accepts every tap as a move, ends solved, and four moves is the shortest solution', () => {
+  const t = TUTORIALS.crateshift
+  const w = 5, h = 3
+  const cells = t.board.cells
+  const level = {
+    w, h,
+    walls: cells.map((c) => c.tone === 'wall'),
+    goals: cells.map((c) => c.tone === 'goal' || c.tone === 'done'),
+    boxes: cells.map((c) => c.tone === 'crate' || c.tone === 'done'),
+    player: cells.findIndex((c) => c.tone === 'player'),
+  }
+  const st = new CS.CrateShiftState(level)
+  const par = CS.solve(level).length
+  let at = level.player
+  tapSteps(t).forEach(([s, i]) => {
+    const target = tapList(s)[0].cell
+    const d = [0, 1, 2, 3].find((dd) => CS.step(w, h, at, dd) === target)
+    assert.notEqual(d, undefined, `step ${i}: the tapped square is next to the player`)
+    assert.ok(st.move(d), `step ${i}: the real game accepts the move`)
+    at = target
+    const shown = boardAt(t, i, true).cells
+    assert.equal(shown.findIndex((c) => c.tone === 'player'), st.player, `step ${i}: player square`)
+    assert.deepEqual(shown.map((c, j) => (c.tone === 'crate' || c.tone === 'done' ? j : -1)).filter((j) => j >= 0), st.boxes.map((b, j) => (b ? j : -1)).filter((j) => j >= 0), `step ${i}: crate squares`)
+  })
+  assert.ok(st.solved())
+  assert.equal(st.moves, par, 'the scripted solution is a shortest one')
+  assert.equal(st.pushes, 3)
 })
