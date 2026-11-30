@@ -1,12 +1,17 @@
 // Guided tutorials for the public /play pages. A tutorial is data: a small sample board and a list of steps.
-// A step either just explains, or asks the learner to tap one highlighted cell. A tap applies the step's `set`
-// patch (cell changes) so the board shows what the rule does. No game rules live here: every state is scripted.
+// A step either just explains, or asks the learner to tap highlighted cells. Each tap applies a patch (cell changes)
+// so the board shows what the rule does. No game rules live here: every state is scripted and the tests check the
+// scripted finish against the real rules.
 //
-// Board: { rows, cols, cells: [{ v, tone, cage, label }], signsH?: [[glyph]], signsV?: [[glyph]] }
-// Step:  { say, focus?: number[], tap?: { cell, set: { [cellIndex]: patch }, ok?: string } }
+// Board: { kind, rows, cols, cells: [{ v, tone, cage, label }], extra?, signsH?, signsV?, walls? }
+//   extra = number of cells after the rows*cols grid cells (for example a Submit button).
+// Step:  { say, focus?: number[], apply?: patch,
+//          tap?:  { cell, set, ok? }                         // one tap
+//          taps?: { list: [{ cell, set? }], ok?, word? } }   // several taps in order; word: spell the tapped letters
+// A patch is { [cellIndex]: partialCell }.
 
 export function cellCount(board) {
-  return board.rows * board.cols
+  return board.rows * board.cols + (board.extra || 0)
 }
 
 function applyPatch(cells, set) {
@@ -15,40 +20,75 @@ function applyPatch(cells, set) {
   return next
 }
 
-/** The board shown at a step. `tapped` says whether the learner has done this step's tap. */
-export function boardAt(tutorial, stepIndex, tapped) {
+/** The taps a step asks for, in order: [] for an explaining step. */
+export function tapList(step) {
+  if (!step) return []
+  if (step.taps) return step.taps.list
+  if (step.tap) return [{ cell: step.tap.cell, set: step.tap.set }]
+  return []
+}
+
+/** The feedback text shown once every tap of the step is done. */
+export function okText(step) {
+  if (!step) return undefined
+  return step.taps ? step.taps.ok : step.tap ? step.tap.ok : undefined
+}
+
+/** Progress is the number of taps done in the current step. A boolean is accepted: true means all, false means none. */
+export function progressOf(step, progress) {
+  const n = tapList(step).length
+  if (progress === true) return n
+  if (!progress) return 0
+  return Math.min(Number(progress), n)
+}
+
+/** The board shown at a step with `progress` taps done in it. */
+export function boardAt(tutorial, stepIndex, progress) {
   let cells = tutorial.board.cells.map((c) => ({ ...c }))
-  for (let i = 0; i < stepIndex; i++) {
-    const t = tutorial.steps[i].tap
-    if (t) cells = applyPatch(cells, t.set)
+  for (let i = 0; i <= stepIndex && i < tutorial.steps.length; i++) {
+    const st = tutorial.steps[i]
+    if (st.apply) cells = applyPatch(cells, st.apply)
+    const list = tapList(st)
+    const done = i < stepIndex ? list.length : progressOf(st, progress)
+    for (let k = 0; k < done; k++) cells = applyPatch(cells, list[k].set)
   }
-  const cur = tutorial.steps[stepIndex]
-  if (tapped && cur && cur.tap) cells = applyPatch(cells, cur.tap.set)
   return { ...tutorial.board, cells }
 }
 
-/** What happens when a cell is tapped at the current step: 'done' (the right cell), 'wrong' (another cell) or 'ignore'. */
-export function tapResult(tutorial, stepIndex, tapped, cell) {
+/** What a tap does at the current step: 'done' (the expected cell), 'wrong' (another cell) or 'ignore'. */
+export function tapResult(tutorial, stepIndex, progress, cell) {
   const step = tutorial.steps[stepIndex]
-  if (!step || !step.tap || tapped) return 'ignore'
-  return cell === step.tap.cell ? 'done' : 'wrong'
+  const list = tapList(step)
+  const p = progressOf(step, progress)
+  if (!list.length || p >= list.length) return 'ignore'
+  return cell === list[p].cell ? 'done' : 'wrong'
 }
 
-/** Next is allowed once any required tap has been made. */
-export function canAdvance(tutorial, stepIndex, tapped) {
+export function canAdvance(tutorial, stepIndex, progress) {
   const step = tutorial.steps[stepIndex]
-  return !step.tap || tapped
+  return progressOf(step, progress) >= tapList(step).length
 }
 
 export function isLastStep(tutorial, stepIndex) {
   return stepIndex >= tutorial.steps.length - 1
 }
 
-/** Cells that should pulse at a step: the tap target while a tap is pending, otherwise the step's own focus list. */
-export function focusCells(tutorial, stepIndex, tapped) {
+/** Cells that should pulse: the next tap target while taps are pending, otherwise the step's own focus list. */
+export function focusCells(tutorial, stepIndex, progress) {
   const step = tutorial.steps[stepIndex]
-  if (step.tap && !tapped) return [step.tap.cell]
+  const list = tapList(step)
+  const p = progressOf(step, progress)
+  if (list.length && p < list.length) return [list[p].cell]
   return step.focus || []
+}
+
+/** For word steps: the letters tapped so far, joined. */
+export function builtWord(tutorial, stepIndex, progress) {
+  const step = tutorial.steps[stepIndex]
+  if (!step || !step.taps || !step.taps.word) return ''
+  const list = step.taps.list
+  const p = progressOf(step, progress)
+  return list.slice(0, p).map((t) => tutorial.board.cells[t.cell].v).join('')
 }
 
 /** Structural checks used by the tests: every index in range, every tap target exists, text present. */
@@ -59,19 +99,29 @@ export function validateTutorial(t) {
   if (t.board.cells.length !== n) problems.push(`board has ${t.board.cells.length} cells, expected ${n}`)
   if (!Array.isArray(t.steps) || t.steps.length < 3) problems.push('needs at least 3 steps')
   const inRange = (i) => Number.isInteger(i) && i >= 0 && i < n
+  const checkPatch = (set, where) => {
+    for (const k of Object.keys(set || {})) if (!inRange(Number(k))) problems.push(`${where}: set index ${k} out of range`)
+  }
   t.steps.forEach((s, i) => {
     if (!s.say || !s.say.trim()) problems.push(`step ${i}: no text`)
     for (const f of s.focus || []) if (!inRange(f)) problems.push(`step ${i}: focus ${f} out of range`)
-    if (s.tap) {
-      if (!inRange(s.tap.cell)) problems.push(`step ${i}: tap cell out of range`)
-      for (const k of Object.keys(s.tap.set || {})) if (!inRange(Number(k))) problems.push(`step ${i}: set index ${k} out of range`)
-      if (!s.tap.set || Object.keys(s.tap.set).length === 0) problems.push(`step ${i}: tap changes nothing`)
+    checkPatch(s.apply, `step ${i} apply`)
+    if (s.tap && s.taps) problems.push(`step ${i}: use tap or taps, not both`)
+    const list = tapList(s)
+    if (s.tap || s.taps) {
+      if (!list.length) problems.push(`step ${i}: taps is empty`)
+      list.forEach((tp, k) => {
+        if (!inRange(tp.cell)) problems.push(`step ${i}: tap ${k} cell out of range`)
+        checkPatch(tp.set, `step ${i} tap ${k}`)
+        if (!tp.set || Object.keys(tp.set).length === 0) problems.push(`step ${i}: tap ${k} changes nothing`)
+      })
     }
   })
   const last = t.steps[t.steps.length - 1]
-  if (last && last.tap) problems.push('the last step should be a summary, not a tap')
+  if (last && tapList(last).length) problems.push('the last step should be a summary, not a tap')
   const { signsH, signsV, rows, cols } = t.board
   if (signsH && (signsH.length !== rows || signsH.some((r) => r.length !== cols - 1))) problems.push('signsH shape mismatch')
   if (signsV && (signsV.length !== rows - 1 || signsV.some((r) => r.length !== cols))) problems.push('signsV shape mismatch')
+  for (const w of t.board.walls || []) if (!inRange(w[0]) || !inRange(w[1])) problems.push(`wall ${w} out of range`)
   return problems
 }

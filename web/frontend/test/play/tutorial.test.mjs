@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TUTORIALS, getTutorial } from '../../src/components/tutorial/tutorialData.js'
-import { boardAt, tapResult, canAdvance, focusCells, isLastStep, validateTutorial } from '../../src/components/tutorial/tutorialLogic.js'
+import { boardAt, tapResult, canAdvance, focusCells, isLastStep, validateTutorial, tapList, builtWord, progressOf } from '../../src/components/tutorial/tutorialLogic.js'
+import { LINKUP_GROUPS, TRAIL_PATH } from '../../src/components/tutorial/tutorialData.js'
 
 const last = (t) => t.steps.length - 1
 const finalBoard = (t) => boardAt(t, last(t), false)
@@ -140,4 +141,95 @@ test('Cage Math and Sign Grid: a tap step never fills a cell that is already fil
       for (const k of Object.keys(s.tap.set)) assert.equal(before.cells[Number(k)].v, '', `${slug} step ${i} cell ${k}`)
     })
   }
+})
+
+test('Word Hive: every spelled word uses only hive letters, includes the centre letter and is at least four long; the last is a pangram', () => {
+  const t = TUTORIALS.wordhive
+  const letters = t.board.cells.map((c) => c.v)
+  const centre = t.board.cells.find((c) => c.tone === 'center').v
+  assert.equal(letters.length, 7)
+  assert.equal(new Set(letters).size, 7, 'seven distinct letters')
+  const spelled = []
+  t.steps.forEach((s, i) => {
+    if (!s.taps || !s.taps.word) return
+    const w = builtWord(t, i, true)
+    assert.equal(w, tapList(s).map((tp) => letters[tp.cell]).join(''))
+    assert.ok(w.length >= 4, `${w} is at least four letters`)
+    assert.ok(w.includes(centre), `${w} has the centre letter`)
+    assert.ok([...w].every((ch) => letters.includes(ch)), `${w} only uses hive letters`)
+    spelled.push(w)
+  })
+  assert.deepEqual(spelled, ['RAIN', 'RETAINS'])
+  assert.equal(new Set([...spelled[1]]).size, 7, 'RETAINS uses all seven letters')
+  // the step that says TINS has no centre letter is true
+  assert.ok([...'TINS'].every((ch) => letters.includes(ch)) && !'TINS'.includes(centre))
+  // the word builds up letter by letter and the hive returns to normal after each word
+  const i = t.steps.findIndex((s) => s.taps && s.taps.word)
+  assert.equal(builtWord(t, i, 2), 'RA')
+  assert.equal(builtWord(t, i, 0), '')
+  assert.deepEqual(boardAt(t, i, true).cells.map((c) => c.tone), t.board.cells.map((c) => c.tone))
+})
+
+test('Linkup: 16 distinct words in four groups of four, each solved group is exactly one of them, and every word ends up solved', () => {
+  const t = TUTORIALS.linkup
+  const words = t.board.cells.slice(0, 16).map((c) => c.v)
+  assert.equal(new Set(words).size, 16)
+  const groups = Object.values(LINKUP_GROUPS)
+  assert.deepEqual(groups.flat().sort((a, b) => a - b), Array.from({ length: 16 }, (_, k) => k), 'groups partition the 16 words')
+  assert.ok(groups.every((g) => g.length === 4))
+  const names = Object.fromEntries(Object.entries(LINKUP_GROUPS).map(([k, g]) => [k, g.map((i) => words[i]).sort().join(',')]))
+  assert.equal(names.g1, 'BLUE,GREEN,PINK,RED')
+  assert.equal(names.g2, 'APPLE,LIME,PEAR,PLUM')
+  assert.equal(names.g3, 'BIRD,CAT,DOG,FISH')
+  assert.equal(names.g4, 'CIRCLE,HEART,SQUARE,STAR')
+  // each tapped step selects one whole group and then presses Submit (cell 16)
+  const picked = []
+  t.steps.forEach((s) => {
+    const list = tapList(s)
+    if (!list.length) return
+    assert.equal(list[list.length - 1].cell, 16, 'ends with Submit')
+    picked.push(list.slice(0, -1).map((tp) => tp.cell).sort((a, b) => a - b))
+  })
+  assert.deepEqual(picked, [LINKUP_GROUPS.g1, LINKUP_GROUPS.g2, LINKUP_GROUPS.g3].map((g) => [...g].sort((a, b) => a - b)))
+  const fb = finalBoard(t)
+  for (const [tone, g] of Object.entries(LINKUP_GROUPS)) for (const i of g) assert.equal(fb.cells[i].tone, tone, `word ${words[i]} solved as ${tone}`)
+  // the overlap the lesson points out: LIME also reads as a colour but the colours group is already full
+  assert.ok(LINKUP_GROUPS.g2.includes(words.indexOf('LIME')) && !LINKUP_GROUPS.g1.includes(words.indexOf('LIME')))
+})
+
+test('Trail: the drawn line is a continuous path over every square once, reaches the dots in order and never crosses the wall', () => {
+  const t = TUTORIALS.trail
+  const b = t.board
+  const cells = t.steps.flatMap((s) => tapList(s).map((tp) => tp.cell))
+  assert.deepEqual(cells, TRAIL_PATH)
+  assert.equal(new Set(cells).size, b.rows * b.cols, 'every square once')
+  const adj = (a, c) => Math.abs(Math.floor(a / b.cols) - Math.floor(c / b.cols)) + Math.abs((a % b.cols) - (c % b.cols)) === 1
+  for (let k = 1; k < cells.length; k++) assert.ok(adj(cells[k - 1], cells[k]), `step ${k} is next to the last square`)
+  const walls = new Set(b.walls.flatMap(([x, y]) => [`${x}-${y}`, `${y}-${x}`]))
+  for (let k = 1; k < cells.length; k++) assert.ok(!walls.has(`${cells[k - 1]}-${cells[k]}`), `no wall crossed at step ${k}`)
+  const dots = b.cells.map((c, i) => [c.v, i]).filter(([v]) => v).sort((x, y) => Number(x[0]) - Number(y[0]))
+  assert.equal(cells[0], dots[0][1], 'starts on dot 1')
+  const order = dots.map(([, i]) => cells.indexOf(i))
+  assert.deepEqual(order, [...order].sort((x, y) => x - y), 'dots reached in numeric order')
+  assert.equal(cells[cells.length - 1], dots[dots.length - 1][1], 'ends on the last dot')
+  const fb = finalBoard(t)
+  assert.ok(fb.cells.every((c) => c.tone === 'path' || c.tone === 'head'), 'the whole board is covered at the end')
+  assert.equal(fb.cells.filter((c) => c.tone === 'head').length, 1, 'one head')
+  // the wall really sits between two squares the lesson points at
+  assert.ok(t.steps[1].focus.every((i) => b.walls.flat().includes(i)))
+})
+
+test('multi-tap steps: progress is counted, taps must come in order, Next waits for the last tap', () => {
+  const t = TUTORIALS.trail
+  const i = t.steps.findIndex((s) => tapList(s).length === 3)
+  assert.equal(progressOf(t.steps[i], 2), 2)
+  assert.equal(progressOf(t.steps[i], 99), 3)
+  assert.equal(progressOf(t.steps[i], true), 3)
+  assert.equal(tapResult(t, i, 0, 1), 'wrong', 'cannot skip ahead')
+  assert.equal(tapResult(t, i, 0, 0), 'done')
+  assert.equal(tapResult(t, i, 1, 1), 'done')
+  assert.equal(tapResult(t, i, 3, 2), 'ignore')
+  assert.equal(canAdvance(t, i, 2), false)
+  assert.equal(canAdvance(t, i, 3), true)
+  assert.deepEqual(focusCells(t, i, 1), [1])
 })
