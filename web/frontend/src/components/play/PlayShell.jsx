@@ -1,19 +1,28 @@
 import { Link } from 'react-router-dom'
 import { trackEvent } from '../../services/firebase'
 import { playStoreUrl } from '../../utils/playLinks'
+import { playSeoV2Enabled } from '../../utils/playSeoFlag'
 import { telegramBotUrl, telegramSrc } from '../../utils/telegramPlay'
 import { webPlay } from '../../utils/webPlayAnalytics'
 import usePlayLang from '../../hooks/usePlayLang'
 
-/** "Get the app" button. Link is UTM-tagged per game; the click is one GA event via the existing Firebase Analytics. */
-export function PlayStoreButton({ campaign, className = '' }) {
+/**
+ * "Get the app" button. Link is UTM-tagged per game; the click is one GA event via the existing Firebase Analytics.
+ * With the server flag PLAY_SEO_V2 on, the link also carries the Play referrer parameter and, on the pages that did not already
+ * count it themselves (/play and /play/daily; `counted` is set by the game pages), the click is one anonymous web_play_cta event.
+ */
+export function PlayStoreButton({ campaign, className = '', counted = false }) {
   const { t } = usePlayLang()
+  const v2 = playSeoV2Enabled()
   return (
     <a
-      href={playStoreUrl(campaign)}
+      href={playStoreUrl(campaign, { referrer: v2 })}
       target="_blank"
       rel="noopener"
-      onClick={() => trackEvent('play_page_cta_click', { puzzle_type: campaign })}
+      onClick={() => {
+        trackEvent('play_page_cta_click', { puzzle_type: campaign })
+        if (v2 && !counted) webPlay.cta(campaign)
+      }}
       className={`inline-flex items-center justify-center gap-2 bg-black hover:bg-gray-900 text-white font-semibold px-5 py-3 min-h-[48px] rounded-xl border border-white/30 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white ${className}`}
     >
       <span aria-hidden="true">{'\u25B6'}</span>

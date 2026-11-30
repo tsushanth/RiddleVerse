@@ -10,6 +10,7 @@ import { getTutorial } from '../components/tutorial/tutorialData'
 import { markTutorialSeen, shouldAutoOpenTutorial } from '../utils/tutorialSeen'
 import { applyPageMeta } from '../utils/pageMeta'
 import { webPlay, createRoundTracker } from '../utils/webPlayAnalytics'
+import { playSeoV2Enabled } from '../utils/playSeoFlag'
 import usePlayLang from '../hooks/usePlayLang'
 import { parseTelegramContext, submitScore, telegramShareUrl } from '../utils/telegramPlay'
 import { loadTelegramWebApp } from '../utils/telegramScript'
@@ -152,7 +153,7 @@ function PlayGame({ game }) {
           </button>
         )}
         <span className="contents" onClickCapture={() => webPlay.cta(game.slug)}>
-          <PlayStoreButton campaign={game.slug} />
+          <PlayStoreButton campaign={game.slug} counted />
         </span>
         {!tg.fromTelegram && <TelegramButton slug={game.slug} />}
       </div>
@@ -188,6 +189,12 @@ function PlayGame({ game }) {
         <ol className="list-decimal pl-6 space-y-1 text-white/90">
           {game.howToPlay.map((s) => <li key={s}>{s}</li>)}
         </ol>
+        {playSeoV2Enabled() && game.example && (
+          <>
+            <h2 className="text-xl font-bold pt-2">A quick example of {game.name}</h2>
+            <p className="text-white/90">{game.example}</p>
+          </>
+        )}
         <p className="text-white/90"><strong>Tip:</strong> {game.tip}</p>
       </section>
 
