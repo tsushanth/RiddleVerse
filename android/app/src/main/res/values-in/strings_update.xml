@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">Versi baru sudah siap. Mulai ulang untuk menyelesaikan pembaruan.</string>
+    <string name="update_ready_restart">Mulai ulang</string>
+    <string name="update_ready_later">Nanti</string>
+</resources>
