@@ -1,18 +1,44 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { boardAt, tapResult, canAdvance, focusCells, isLastStep } from './tutorialLogic'
+import { boardAt, tapList, tapResult, canAdvance, focusCells, isLastStep, builtWord, okText, progressOf } from './tutorialLogic'
 
 const CAGE_LINE = '3px solid rgba(255,255,255,0.95)'
 const THIN_LINE = '1px solid rgba(255,255,255,0.10)'
 const CAGE_TINTS = ['rgba(167,139,250,0.30)', 'rgba(56,189,248,0.28)', 'rgba(251,191,36,0.26)', 'rgba(244,114,182,0.28)', 'rgba(52,211,153,0.26)', 'rgba(251,146,60,0.28)']
+// Linkup group colours: easiest to hardest.
+const GROUP_COLORS = { g1: ['#F5C542', '#3B2A00'], g2: ['#6BCF8A', '#0B3B2B'], g3: ['#6AA7FF', '#0B1F4A'], g4: ['#B27DFF', '#fff'] }
+const FOCUS = 'ring-4 ring-yellow-300 motion-safe:animate-pulse'
 
-function cellStyle(board, i, focused, interactive, cageIds) {
+function ariaFor(board, i, interactive) {
+  const c = board.cells[i]
+  const r = Math.floor(i / board.cols) + 1
+  const col = (i % board.cols) + 1
+  const pos = i < board.rows * board.cols ? `Row ${r} column ${col}` : 'Control'
+  let what = ''
+  if (board.kind === 'lights') what = c.tone === 'on' ? ', light on' : ', light off'
+  else if (board.kind === 'hive') what = `, letter ${c.v}${c.tone === 'center' || c.tone === 'selc' ? ', centre letter' : ''}`
+  else if (c.v) what = `, ${c.v}`
+  else what = ', empty'
+  return `${pos}${what}${c.label ? `, cage ${c.label}` : ''}${interactive ? ', tap here' : ''}`
+}
+
+function gridCellStyle(board, i, cageIds) {
   const { rows, cols, kind } = board
   const c = board.cells[i]
   const r = Math.floor(i / cols), col = i % cols
-  const base = { minHeight: 56, aspectRatio: '1 / 1', cursor: interactive ? 'pointer' : 'default' }
+  const base = { minHeight: 56, aspectRatio: '1 / 1' }
   if (kind === 'lights') {
     return { ...base, background: c.tone === 'on' ? '#FFB020' : '#3A3463', color: c.tone === 'on' ? '#3B2A00' : '#9d97c9', borderRadius: 12 }
+  }
+  if (kind === 'trail') {
+    const style = { ...base, color: '#fff', borderRadius: 4, background: c.tone === 'head' ? '#2DC98E' : c.tone === 'path' ? 'rgba(45,201,142,0.45)' : 'rgba(255,255,255,0.10)' }
+    const wall = (j) => (board.walls || []).some(([a, b]) => (a === i && b === j) || (a === j && b === i))
+    const WALL = '6px solid #F87171'
+    if (col < cols - 1 && wall(i + 1)) style.borderRight = WALL
+    if (col > 0 && wall(i - 1)) style.borderLeft = WALL
+    if (r < rows - 1 && wall(i + cols)) style.borderBottom = WALL
+    if (r > 0 && wall(i - cols)) style.borderTop = WALL
+    return style
   }
   const style = { ...base, background: c.tone === 'given' ? 'rgba(255,255,255,0.28)' : c.tone === 'new' ? 'rgba(45,201,142,0.35)' : 'rgba(255,255,255,0.10)', color: '#fff', borderRadius: 6 }
   if (kind === 'cages') {
@@ -23,12 +49,73 @@ function cellStyle(board, i, focused, interactive, cageIds) {
     style.borderRight = col === cols - 1 || !same(i + 1) ? CAGE_LINE : THIN_LINE
     style.borderRadius = 0
     if (c.tone !== 'given' && c.tone !== 'new') style.background = CAGE_TINTS[cageIds.indexOf(c.cage) % CAGE_TINTS.length]
-    else style.background = c.tone === 'new' ? 'rgba(45,201,142,0.45)' : style.background
+    else if (c.tone === 'new') style.background = 'rgba(45,201,142,0.45)'
   }
   return style
 }
 
-function Board({ board, focus, pending, onCell }) {
+// Seven hexagons in rows of 2, 3 and 2; cell 3 is the centre.
+function HiveBoard({ board, focus, pending, onCell }) {
+  const rows = [[0, 1], [2, 3, 4], [5, 6]]
+  const hexStyle = (c) => {
+    const centre = c.tone === 'center' || c.tone === 'selc'
+    const selected = c.tone === 'sel' || c.tone === 'selc'
+    const bg = c.tone === 'selc' ? '#E08A00' : centre ? '#FFB020' : selected ? '#8B5CF6' : 'rgba(255,255,255,0.18)'
+    return { width: 78, height: 88, background: bg, color: centre ? '#3B2A00' : '#fff', clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }
+  }
+  return (
+    <div className="flex flex-col items-center py-1" role="group" aria-label="Sample hive">
+      {rows.map((row, ri) => (
+        <div key={ri} className="flex gap-1" style={{ marginTop: ri ? -18 : 0 }}>
+          {row.map((i) => {
+            const isFocus = focus.includes(i)
+            return (
+              <span key={i} className={isFocus ? 'motion-safe:animate-pulse' : ''} style={{ filter: isFocus ? 'drop-shadow(0 0 7px #fde047)' : undefined }}>
+                <button
+                  type="button" disabled={!pending} onClick={() => onCell(i)}
+                  aria-label={ariaFor(board, i, pending && isFocus)}
+                  className="flex items-center justify-center text-2xl font-extrabold focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150"
+                  style={hexStyle(board.cells[i])}
+                >
+                  <span aria-hidden="true">{board.cells[i].v}</span>
+                </button>
+              </span>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function WordsBoard({ board, focus, pending, onCell }) {
+  const n = board.rows * board.cols
+  const style = (c) => {
+    if (GROUP_COLORS[c.tone]) return { background: GROUP_COLORS[c.tone][0], color: GROUP_COLORS[c.tone][1] }
+    if (c.tone === 'sel') return { background: 'rgba(255,255,255,0.42)', color: '#fff' }
+    if (c.tone === 'action') return { background: '#8B5CF6', color: '#fff' }
+    return { background: 'rgba(255,255,255,0.12)', color: '#fff' }
+  }
+  return (
+    <div className="mx-auto w-full max-w-[340px] rounded-2xl bg-black/25 p-2 grid grid-cols-4 gap-1.5" role="group" aria-label="Sample word grid">
+      {board.cells.map((c, i) => {
+        const isFocus = focus.includes(i)
+        return (
+          <button
+            key={i} type="button" disabled={!pending} onClick={() => onCell(i)}
+            aria-label={i < n ? `Word ${c.v}${c.tone && GROUP_COLORS[c.tone] ? ', solved' : c.tone === 'sel' ? ', selected' : ''}${isFocus && pending ? ', tap here' : ''}` : `Submit${isFocus && pending ? ', tap here' : ''}`}
+            className={`rounded-lg font-extrabold text-[11px] sm:text-xs uppercase tracking-tight px-0.5 min-h-[48px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 ${i >= n ? 'col-span-4 text-sm' : ''} ${isFocus ? FOCUS : ''}`}
+            style={style(c)}
+          >
+            <span aria-hidden="true">{c.v}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function GridBoard({ board, focus, pending, onCell }) {
   const { rows, cols, kind, signsH, signsV } = board
   const withSigns = kind === 'signs'
   const cageIds = [...new Set(board.cells.map((c) => c.cage))]
@@ -38,7 +125,7 @@ function Board({ board, focus, pending, onCell }) {
   const pos = (r, c) => ({ gridRow: withSigns ? r * 2 + 1 : r + 1, gridColumn: withSigns ? c * 2 + 1 : c + 1 })
   return (
     <div
-      className={`mx-auto w-full max-w-[300px] rounded-2xl bg-black/25 p-2 grid ${kind === 'cages' ? 'gap-0' : 'gap-0.5'}`}
+      className={`mx-auto w-full max-w-[300px] rounded-2xl bg-black/25 p-2 grid ${kind === 'cages' || kind === 'trail' ? 'gap-0' : 'gap-0.5'}`}
       style={{ gridTemplateColumns: colTracks, gridTemplateRows: rowTracks }}
       role="group" aria-label="Sample board"
     >
@@ -47,16 +134,21 @@ function Board({ board, focus, pending, onCell }) {
         const isFocus = focus.includes(i)
         const interactive = pending && isFocus
         const glyph = kind === 'lights' ? (c.tone === 'on' ? '●' : '○') : c.v
+        const dot = kind === 'trail' && c.v
         return (
           <button
             key={i} type="button" disabled={!pending}
             onClick={() => onCell(i)}
-            aria-label={`Row ${r + 1} column ${col + 1}${kind === 'lights' ? (c.tone === 'on' ? ', light on' : ', light off') : c.v ? `, ${c.v}` : ', empty'}${c.label ? `, cage ${c.label}` : ''}${interactive ? ', tap here' : ''}`}
-            className={`relative flex items-center justify-center text-2xl font-extrabold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${isFocus ? 'ring-4 ring-yellow-300 motion-safe:animate-pulse' : ''}`}
-            style={{ ...cellStyle(board, i, isFocus, interactive, cageIds), ...pos(r, col) }}
+            aria-label={ariaFor(board, i, interactive)}
+            className={`relative flex items-center justify-center text-2xl font-extrabold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${isFocus ? FOCUS : ''}`}
+            style={{ ...gridCellStyle(board, i, cageIds), ...pos(r, col) }}
           >
             {c.label ? <span className="absolute left-1.5 top-1 text-[14px] font-extrabold leading-none text-white" aria-hidden="true">{c.label}</span> : null}
-            <span aria-hidden="true">{glyph}</span>
+            {dot ? (
+              <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-black/40 text-lg">{glyph}</span>
+            ) : (
+              <span aria-hidden="true">{glyph}</span>
+            )}
           </button>
         )
       })}
@@ -70,20 +162,32 @@ function Board({ board, focus, pending, onCell }) {
   )
 }
 
+function Board(props) {
+  const kind = props.board.kind
+  if (kind === 'hive') return <HiveBoard {...props} />
+  if (kind === 'words') return <WordsBoard {...props} />
+  return <GridBoard {...props} />
+}
+
 /**
  * Guided sample-board tutorial. onClose(completed) is called when the player closes it:
  * completed is true only when the learner reached the last step.
  */
 export default function TutorialPlayer({ tutorial, onClose }) {
   const [step, setStep] = useState(0)
-  const [tapped, setTapped] = useState(false)
+  const [progress, setProgress] = useState(0)
   const [nudge, setNudge] = useState(false)
   const primary = useRef(null)
   const s = tutorial.steps[step]
-  const board = boardAt(tutorial, step, tapped)
-  const focus = focusCells(tutorial, step, tapped)
-  const pending = !!s.tap && !tapped
+  const total = tapList(s).length
+  const done = progressOf(s, progress)
+  const board = boardAt(tutorial, step, progress)
+  const focus = focusCells(tutorial, step, progress)
+  const pending = done < total
   const last = isLastStep(tutorial, step)
+  const isWord = !!(s.taps && s.taps.word)
+  const built = builtWord(tutorial, step, progress)
+  const feedback = !pending && total ? okText(s) : undefined
 
   useEffect(() => { primary.current?.focus() }, [step])
   useEffect(() => {
@@ -92,13 +196,13 @@ export default function TutorialPlayer({ tutorial, onClose }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose, last])
 
-  const go = (n) => { setStep(n); setTapped(false); setNudge(false) }
+  const go = (n) => { setStep(n); setProgress(0); setNudge(false) }
   const onCell = (i) => {
-    const res = tapResult(tutorial, step, tapped, i)
-    if (res === 'done') { setTapped(true); setNudge(false) }
+    const res = tapResult(tutorial, step, progress, i)
+    if (res === 'done') { setProgress(done + 1); setNudge(false) }
     else if (res === 'wrong') setNudge(true)
   }
-  const showMe = () => { setTapped(true); setNudge(false) }
+  const showMe = () => { setProgress(total); setNudge(false) }
   const btn = 'inline-flex items-center justify-center rounded-xl px-4 min-h-[44px] font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-white'
 
   return createPortal(
@@ -108,10 +212,16 @@ export default function TutorialPlayer({ tutorial, onClose }) {
           <h2 className="text-xl font-bold">How to play {tutorial.title}</h2>
           <button type="button" onClick={() => onClose(last)} className={`${btn} !min-h-[36px] bg-white/10 hover:bg-white/20 px-3`} aria-label="Close tutorial">Close</button>
         </div>
+        {isWord ? (
+          <div className="text-center text-2xl font-extrabold tracking-widest min-h-[36px]" aria-live="polite" data-testid="tutorial-word">
+            {built || <span className="text-white/40 text-base font-semibold tracking-normal">Tap the letters to spell the word</span>}
+          </div>
+        ) : null}
         <Board board={board} focus={focus} pending={pending} onCell={onCell} />
         <div className="min-h-[96px] space-y-2" aria-live="polite">
           <p className="text-white/95 leading-snug" data-testid="tutorial-say">{s.say}</p>
-          {tapped && s.tap.ok ? <p className="text-green-300 text-sm" data-testid="tutorial-ok">{s.tap.ok}</p> : null}
+          {feedback ? <p className="text-green-300 text-sm" data-testid="tutorial-ok">{feedback}</p> : null}
+          {total > 1 && pending ? <p className="text-white/60 text-xs">Tap {done + 1} of {total}</p> : null}
           {nudge ? <p className="text-yellow-200 text-sm" role="status">Tap the glowing cell to continue, or press Show me.</p> : null}
         </div>
         <div className="flex items-center justify-between text-xs text-white/70" aria-label={`Step ${step + 1} of ${tutorial.steps.length}`}>
@@ -128,7 +238,7 @@ export default function TutorialPlayer({ tutorial, onClose }) {
           <button
             type="button" ref={pending ? undefined : primary}
             className={`${btn} flex-1 bg-purple-500 hover:bg-purple-600 disabled:opacity-40 disabled:cursor-not-allowed`}
-            disabled={!canAdvance(tutorial, step, tapped)}
+            disabled={!canAdvance(tutorial, step, progress)}
             onClick={() => (last ? onClose(true) : go(step + 1))}
           >
             {last ? 'Play now' : 'Next'}
