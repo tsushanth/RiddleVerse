@@ -108,6 +108,28 @@ test('reconcile still resumes a clean ledger_unconfirmed halt (no complaint, not
     assert.equal(campaignRow(w).state, 'active');
 });
 
+test('reconcile does not resume when the ledger cannot be read for the complaint check', async () => {
+    const w = world(400);
+    const config = cfg();
+    failSentWrite(w);
+    await run(w, { mailer: fakeMailer(), wave: 1, size: 100, config });
+    heal(w);
+    const orig = w.db.from.bind(w.db);
+    w.db.from = (t) => {
+        const q = orig(t);
+        if (t === 'update_nudge_ledger') {
+            const order = q.order.bind(q);
+            // only the complete, ordered read of the campaign's rows fails; the single-row lookups work
+            q.order = (...a) => { const x = order(...a); x.then = (res) => Promise.resolve({ data: null, error: { code: 'XX000' } }).then(res); return x; };
+        }
+        return q;
+    };
+    const rec = await reconcile({ db: w.db, config, now: later(30) });
+    assert.equal(rec.resumed, false);
+    assert.equal(rec.resumeRefused, 'ledger_unreadable');
+    assert.equal(campaignRow(w).state, 'halted');
+});
+
 test('the resume write is conditional: a kill that lands between the read and the write is not undone', async () => {
     const w = world(400);
     const config = cfg();

@@ -46,6 +46,22 @@ test('an unmatched bounce or complaint is kept longer than a delivered event (it
     assert.deepEqual(events(w).map((e) => e.event_id).sort(), ['b', 'c']);
 });
 
+test('an unmatched bounce or complaint is deleted after 60 days, and kept at 59', async () => {
+    const w = world(3, () => ({}), { noSelftest: true });
+    events(w).push(ev('b61', { event_type: 'email.bounced', received_at: daysAgo(61) }), ev('c61', { event_type: 'email.complained', received_at: daysAgo(61) }), ev('b59', { event_type: 'email.bounced', received_at: daysAgo(59) }), ev('c59', { event_type: 'email.complained', received_at: daysAgo(59) }));
+    await rematchPending({ db: w.db, at: NOW.toISOString() });
+    assert.deepEqual(events(w).map((e) => e.event_id).sort(), ['b59', 'c59']);
+});
+
+test('an expired bounce or complaint whose delete failed is still never matched', async () => {
+    const w = world(3, () => ({}), { noSelftest: true, db: { failOn: { 'delete update_nudge_webhook_events': { code: 'XX000' } } } });
+    events(w).push(ev('c90', { event_type: 'email.complained', received_at: daysAgo(90) }));
+    w.db.store.update_nudge_ledger.push(ledgerRow('c90'));
+    w.db.store.update_nudge_campaigns.push({ campaign_id: 'update_nudge_1', state: 'active' });
+    assert.equal(await rematchPending({ db: w.db, at: NOW.toISOString() }), 0);
+    assert.equal(w.db.store.update_nudge_ledger[0].state, 'sent');
+});
+
 test('an event that arrived before its ledger row existed still matches later (inside the window)', async () => {
     const w = world(3, () => ({}), { noSelftest: true });
     events(w).push(ev('late', { received_at: daysAgo(3) }));
@@ -114,6 +130,7 @@ test('a foreign-sender event whose id is in our ledger is still applied (the led
     const res = await post(w, { type: 'email.complained', data: { email_id: 'm_k', from: 'Weird Display <elsewhere@x.example>' } }, 'evt_k');
     assert.equal(res.code, 200);
     assert.equal(w.db.store.update_nudge_ledger[0].state, 'complained');
+    assert.deepEqual(events(w).map((e) => [e.event_id, e.matched, e.campaign_id]), [['evt_k', true, 'update_nudge_1']], 'it is stored as matched, so the campaign has its verified event on record');
 });
 
 test('a run clears expired events as it goes and still matches an event for a mail it just sent', async () => {
