@@ -122,6 +122,10 @@ class CompetitiveRankingManager private constructor() {
 
             Log.d(TAG, "📈 Ranking update: $oldPercentile% -> $newPercentile% (+$percentileGain)")
 
+            // The score and ranking above are still stored, but a comparison against the stored stats is not shown
+            // unless it is allowed (the stats population is seeded, not real: see RankingComparisonGate).
+            if (!RankingComparisonGate.canShow(globalStats?.totalPlayers)) return@read null
+
             RankingImprovement(
                 oldPercentile = oldPercentile,
                 newPercentile = newPercentile,
@@ -147,6 +151,9 @@ class CompetitiveRankingManager private constructor() {
             if (userRanking == null || globalStats == null) {
                 return@read null
             }
+
+            // No percentile / "better than X of N players" unless the comparison is allowed (see RankingComparisonGate).
+            if (!RankingComparisonGate.canShow(globalStats.totalPlayers)) return@read null
 
             val currentPercentile = userRanking.currentPercentile
             val nextPercentileTarget = getNextPercentileTarget(currentPercentile)
