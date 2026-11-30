@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sendProblems } from '../services/updateNudge/config.js';
 import { renderEmail } from '../services/updateNudge/template.js';
+import { publicBaseOk } from '../services/updateNudge/pinned.js';
 import { keys, cfg, world, fakeMailer, run } from './helpers/nudgeKit.js';
 
 const bad = (extra) => sendProblems(cfg(extra));
@@ -95,4 +96,22 @@ test('the rendered variants carry the approved wording unchanged', () => {
     assert.equal(a.subject, 'New puzzle games in RiddleVerse');
     assert.ok(a.text.includes('- The app in 29 languages'));
     assert.ok(a.text.includes('Sushanth'));
+});
+
+test('the public base is lower-cased and trimmed, so links never go out in odd spelling', async () => {
+    for (const spelled of ['https://PUZZLEVERSEAI.COM', 'HTTPS://puzzleverseai.com', ' https://puzzleverseai.com ', 'https://Puzzleverseai.com/']) {
+        const config = cfg({ UPDATE_NUDGE_PUBLIC_BASE: spelled });
+        assert.equal(config.publicBase, 'https://puzzleverseai.com', spelled);
+        assert.deepEqual(sendProblems(config), [], spelled);
+    }
+    const w = world(300);
+    const mailer = fakeMailer();
+    await run(w, { mailer, size: 5, config: cfg({ UPDATE_NUDGE_PUBLIC_BASE: 'HTTPS://PuzzleVerseAI.com' }) });
+    assert.equal(mailer.sent.length, 5);
+    for (const m of mailer.sent) for (const url of (m.text + m.html).match(/https?:\/\/[^\s"'<>)]+/g)) assert.ok(url.startsWith('https://puzzleverseai.com/'), url);
+});
+
+test('publicBaseOk itself refuses a base that is not already lower-case', () => {
+    assert.equal(publicBaseOk('https://puzzleverseai.com'), true);
+    for (const base of ['https://PUZZLEVERSEAI.COM', 'HTTPS://puzzleverseai.com', 'https://Puzzleverseai.com', ' https://puzzleverseai.com', 'https://puzzleverseai.com ']) assert.equal(publicBaseOk(base), false, JSON.stringify(base));
 });

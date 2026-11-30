@@ -98,7 +98,7 @@ test('a send refuses when rows exist under a key id that is not in the key list'
 test('a rotated send works when the old key is listed, and new rows carry the new key id', async () => {
     const w = world(400);
     const mailer = fakeMailer();
-    await run(w, { mailer, size: 30 });
+    await run(w, { mailer, size: 50 });
     for (const x of w.db.store.update_nudge_ledger) x.delivered_at = NOW.toISOString();
     const config = cfg({ UPDATE_NUDGE_SECRET: SECRET2, UPDATE_NUDGE_KEY_ID: 'k2', UPDATE_NUDGE_PREVIOUS_SECRETS: `k1:${SECRET}` });
     const r = await run(w, { mailer, size: 50, wave: 2, now: later(48), keys: keys2, config });

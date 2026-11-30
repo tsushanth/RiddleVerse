@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { campaignStats } from '../services/updateNudge/campaign.js';
+import { appendFallback } from '../services/updateNudge/fallback.js';
 import { NOW, cfg, world, fakeMailer, run, tmpFile, heal } from './helpers/nudgeKit.js';
 
 const ERR = { code: 'XX000', message: 'database unavailable' };
@@ -198,4 +199,15 @@ test('a wave whose completion cannot be recorded halts the campaign', async () =
     const r = await run(w, { size: 10 });
     assert.equal(r.stopped, 'ledger_unavailable');
     assert.equal(w.db.store.update_nudge_campaigns[0].state, 'halted');
+});
+
+test('the fallback file is created readable by its owner only, whatever the process umask is', () => {
+    const file = tmpFile();
+    const before = process.umask(0);
+    try {
+        appendFallback(file, { type: 'unconfirmed', id: 'a', campaign: 'c' });
+        appendFallback(file, { type: 'unconfirmed', id: 'b', campaign: 'c' });
+    } finally { process.umask(before); }
+    assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+    assert.equal(fs.readFileSync(file, 'utf8').trim().split('\n').length, 2);
 });

@@ -19,8 +19,8 @@ test('each wave is capped by its place in the ramp: 100, 500, 2000, then 5000', 
 test('a smaller size is honoured, a bigger one is cut to the wave cap', async () => {
     const w = world(1500);
     const mailer = fakeMailer();
-    const first = await run(w, { mailer, wave: 1, size: 40 });
-    assert.equal(first.sent, 40);
+    const first = await run(w, { mailer, wave: 1, size: 60 });
+    assert.equal(first.sent, 60);
     deliver(w, 1);
     const second = await run(w, { mailer, wave: 2, size: 5000, now: later(48) });
     assert.equal(second.sent, 500, 'asking for 5000 in wave 2 must not send more than 500');

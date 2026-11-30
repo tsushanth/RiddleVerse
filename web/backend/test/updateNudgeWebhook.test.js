@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import { sendProblems } from '../services/updateNudge/config.js';
 import { createHandlers } from '../services/updateNudge/handlers.js';
 import { emailHash } from '../services/updateNudge/tokens.js';
+import { verifySvix, signSvix } from '../services/updateNudge/resend.js';
 import { NOW, WH_SECRET, keys, cfg, world, fakeMailer, run } from './helpers/nudgeKit.js';
 
 function signed(payload, { id = `evt_${Math.random().toString(36).slice(2)}`, at = Math.floor(NOW.getTime() / 1000) } = {}) {
@@ -132,4 +133,25 @@ test('a complaint that arrives during the last batch is applied before the wave 
     assert.equal(mailer.sent.length, 10, 'it was one batch');
     assert.equal(w.db.store.update_nudge_campaigns[0].halted_reason, 'complaint');
     assert.equal(w.db.store.update_nudge_campaigns[0].wave_progress?.[1], undefined, 'a wave that ended in a halt is not complete');
+});
+
+test('verifySvix refuses everything when there is no secret, even a body signed with the text "undefined"', () => {
+    const rawBody = Buffer.from('{"type":"email.delivered"}');
+    const ts = Math.floor(NOW.getTime() / 1000);
+    for (const secret of [undefined, null, '']) {
+        const headers = signSvix({ secret, id: 'evt_s', timestamp: ts, rawBody });
+        assert.equal(verifySvix({ secret, headers, rawBody, now: NOW }), false, `secret ${String(secret)}`);
+    }
+    const good = signSvix({ secret: WH_SECRET, id: 'evt_s', timestamp: ts, rawBody });
+    assert.equal(verifySvix({ secret: WH_SECRET, headers: good, rawBody, now: NOW }), true);
+});
+
+test('a server with no webhook secret answers 401 to a body signed with the text "undefined"', async () => {
+    const w = world(3, () => ({}), { noSelftest: true });
+    const rawBody = Buffer.from(JSON.stringify({ type: 'email.complained', data: { email_id: 'x1' } }));
+    const headers = signSvix({ secret: undefined, id: 'evt_u', timestamp: Math.floor(NOW.getTime() / 1000), rawBody });
+    const res = fakeRes();
+    await handlersFor(w, { config: cfg({ UPDATE_NUDGE_WEBHOOK_SECRET: '' }) }).webhook({ body: rawBody, headers }, res);
+    assert.equal(res.code, 401);
+    assert.equal(w.db.store.update_nudge_webhook_events.length, 0);
 });

@@ -130,7 +130,7 @@ test('reconcile records a mail whose ledger row was never created, and applies w
     w.db.store.update_nudge_campaigns.push({ campaign_id: 'update_nudge_1', state: 'halted', halted_reason: 'ledger_unconfirmed' });
     const hash = 'd'.repeat(32);
     appendFallback(file, { type: 'unconfirmed', id: 'u9', campaign: 'update_nudge_1', hash, messageId: 'msg_77', wave: 1, variant: 'b', sentAt: NOW.toISOString(), keyId: 'k1' });
-    w.db.store.update_nudge_webhook_events.push({ event_id: 'e77', event_type: 'email.complained', email_id: 'msg_77', matched: false, selftest: false });
+    w.db.store.update_nudge_webhook_events.push({ event_id: 'e77', event_type: 'email.complained', email_id: 'msg_77', matched: false, selftest: false, received_at: NOW.toISOString() });
     const r = await reconcile({ db: w.db, config, now: NOW });
     assert.equal(r.reconciled, 1);
     const row = w.db.store.update_nudge_ledger.find((x) => x.email_hash === hash);
@@ -149,9 +149,9 @@ test('after reconcile the campaign sends again', async () => {
     await reconcile({ db: w.db, config, now: NOW });
     deliver(w, 1);
     const next = await run(w, { mailer, config, wave: 2, size: 10, now: later(48) });
-    assert.equal(next.skipped, undefined);
-    assert.equal(next.sent, 10);
+    assert.equal(next.skipped, 'previous_wave_too_small', 'a one-mail wave is closed as partial and is too small a sample to unlock wave 2');
     assert.deepEqual(w.db.store.update_nudge_campaigns[0].wave_progress[1].partial, true, 'the interrupted wave is closed as partial');
+    assert.equal(w.db.store.update_nudge_campaigns[0].state, 'active', 'the campaign itself is open again');
     assert.equal(unreconciled(file, 'update_nudge_1').length, 0);
 });
 
