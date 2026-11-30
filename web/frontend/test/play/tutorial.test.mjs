@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TUTORIALS, getTutorial } from '../../src/components/tutorial/tutorialData.js'
 import { boardAt, tapResult, canAdvance, focusCells, isLastStep, validateTutorial, tapList, builtWord, progressOf } from '../../src/components/tutorial/tutorialLogic.js'
-import { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, PX_SOL, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
+import { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, PX_SOL, CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
 
 const last = (t) => t.steps.length - 1
 const finalBoard = (t) => boardAt(t, last(t), false)
@@ -562,4 +562,160 @@ test('Crate Shift: the real engine accepts every tap as a move, ends solved, and
   assert.ok(st.solved())
   assert.equal(st.moves, par, 'the scripted solution is a shortest one')
   assert.equal(st.pushes, 3)
+})
+
+// ---------- batch 5: Conduit, Letter Balloons, Code Cracker, Riddles, Disc Tower, Tube Tint (checked against the games' own logic) ----------
+import * as CO from '../../src/components/puzzles/spatial/engine/conduit.js'
+import * as LB from '../../src/components/puzzles/word/lib/letterBalloonsLogic.js'
+import * as CC from '../../src/components/puzzles/word/lib/codeCrackerLogic.js'
+import * as TT from '../../src/components/puzzles/spatial/engine/tubetint.js'
+import * as DT from '../../src/components/puzzles/classic/discTowerLogic.js'
+import { isCorrect } from '../../src/components/puzzles/riddles/riddleMatcher.js'
+import { MAX_STARS, stars as rdStars, recordResult } from '../../src/components/puzzles/riddles/riddlePack.js'
+
+test('Conduit: every tap is the real quarter turn, power is exactly what the real flood says, and the end state solves the puzzle with the fewest taps', () => {
+  const t = TUTORIALS.conduit
+  const maskOf = (c) => Number(Object.keys(PIPE).find((m) => PIPE[m] === c.v))
+  const masks = (cells) => cells.map(maskOf)
+  const toneOk = (cells) => {
+    const on = CO.powered(3, 0, masks(cells))
+    cells.forEach((c, i) => {
+      const lamp = i !== 0 && [1, 2, 4, 8].includes(maskOf(c))
+      const expected = i === 0 ? 'src' : lamp ? (on[i] ? 'lampon' : 'lamp') : on[i] ? 'pwr' : 'pipe'
+      assert.equal(c.tone, expected, `tile ${i} shows the real power state`)
+    })
+  }
+  assert.deepEqual(masks(t.board.cells), CONDUIT_START)
+  assert.ok(!CO.isSolved(3, 0, CONDUIT_START), 'starts unsolved')
+  toneOk(t.board.cells)
+  const cur = CONDUIT_START.slice()
+  const taps = []
+  tapSteps(t).forEach(([s, i]) => {
+    tapList(s).forEach((tp, k) => {
+      cur[tp.cell] = CO.rotCW(cur[tp.cell]); taps.push(tp.cell)
+      const shown = boardAt(t, i, k + 1).cells
+      assert.deepEqual(masks(shown), cur, `step ${i} tap ${k}: the tile turned a quarter turn clockwise`)
+      toneOk(shown)
+    })
+  })
+  assert.ok(CO.isSolved(3, 0, cur), 'solved at the end')
+  const fewest = CONDUIT_START.reduce((n, m, i) => n + CO.tapsToReach(m, cur[i]), 0)
+  assert.equal(taps.length, fewest, 'no wasted taps')
+})
+
+test('Letter Balloons: every guess matches the real game (hit fills the word, miss pops one balloon) and the word is solved', () => {
+  const t = TUTORIALS.letterballoons
+  assert.ok(LB.CATEGORIES.Animals.includes(LB_WORD.toLowerCase()), 'the word is a real Animals word')
+  let g = LB.newGame(LB_WORD.toLowerCase(), 'Animals', 8)
+  const shown = (cells) => ({
+    balloons: cells.slice(0, 8).filter((c) => c.tone === 'bal').length,
+    leftmost: cells.slice(0, 8).findIndex((c) => c.tone !== 'bal') === -1 ? 8 : cells.slice(0, 8).findIndex((c) => c.tone !== 'bal'),
+    word: cells.slice(8, 13).map((c) => (c.tone === 'typed' ? c.v.toLowerCase() : null)),
+    keys: Object.fromEntries(cells.slice(16, 42).filter((c) => c.tone === 'hit' || c.tone === 'miss').map((c) => [c.v.toLowerCase(), c.tone])),
+  })
+  tapSteps(t).forEach(([s, i]) => {
+    tapList(s).forEach((tp, k) => {
+      const ch = String.fromCharCode(65 + tp.cell - 16).toLowerCase()
+      g = LB.guess(g, ch)
+      const v = shown(boardAt(t, i, k + 1).cells)
+      assert.equal(v.balloons, LB.livesLeft(g), `guess ${ch}: balloons left`)
+      assert.equal(v.leftmost, LB.livesLeft(g), `guess ${ch}: popped balloons are the ones on the right`)
+      assert.deepEqual(v.word, LB.maskedLetters(g), `guess ${ch}: letters shown`)
+      assert.deepEqual(v.keys, Object.fromEntries(g.guessed.map((c) => [c, LB_WORD.toLowerCase().includes(c) ? 'hit' : 'miss'])), `guess ${ch}: key colours`)
+    })
+  })
+  assert.ok(LB.isWon(g))
+  assert.equal(LB.livesLeft(g), 7)
+  assert.equal(LB.score(g), 50 + 7 * 10)
+})
+
+test('Code Cracker: the pegs are the real feedback, the colours and symbols are the real ones, the third guess agrees with every clue', () => {
+  const t = TUTORIALS.codecracker
+  assert.deepEqual(CC_SYMBOLS, CC.COLOR_SYMBOLS, 'same symbol per colour as the game')
+  const history = []
+  const pegsOf = (v) => ({ exact: [...v].filter((c) => c === '●').length, misplaced: [...v].filter((c) => c === '○').length })
+  tapSteps(t).forEach(([s, i], r) => {
+    const board = boardAt(t, i, true).cells
+    const guess = [0, 1, 2, 3].map((k) => board[r * 5 + k])
+    guess.forEach((c, k) => { assert.equal(c.v, CC.COLOR_SYMBOLS[CC_GUESSES[r][k]]); assert.equal(c.tone, `c${CC_GUESSES[r][k]}`) })
+    const fb = CC.feedback(CC_SECRET, CC_GUESSES[r])
+    assert.deepEqual(pegsOf(board[r * 5 + 4].v), fb, `guess ${r + 1}: pegs`)
+    if (r === 2) assert.ok(CC.consistent(CC_GUESSES[2], history), 'the winning guess agrees with every earlier clue')
+    history.push([CC_GUESSES[r], fb])
+  })
+  // after two guesses the clues leave a handful of codes, and the secret is one of them
+  const left = []
+  for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) for (let c = 0; c < 6; c++) for (let d = 0; d < 6; d++) if (CC.consistent([a, b, c, d], history.slice(0, 2))) left.push([a, b, c, d].join(''))
+  assert.ok(left.includes(CC_SECRET.join('')) && left.length <= 4, 'few codes remain after two guesses')
+  assert.deepEqual(CC.feedback(CC_SECRET, CC_GUESSES[2]), { exact: 4, misplaced: 0 })
+  // the "all four colours are right" claim: exact + misplaced = 4 means the guess uses exactly the secret's colours
+  assert.equal(CC.feedback(CC_SECRET, CC_GUESSES[1]).exact + CC.feedback(CC_SECRET, CC_GUESSES[1]).misplaced, 4)
+  assert.ok(TUTORIALS.codecracker.steps[0].say.includes('ten') || TUTORIALS.codecracker.steps[4].say.includes('ten'))
+  assert.equal(CC.config('medium').maxTries, 10)
+})
+
+test('Riddles: stars follow the real rule (one per hint, never below one), the answer is accepted by the real matcher, the streak grows by one', () => {
+  const t = TUTORIALS.riddles
+  assert.equal(MAX_STARS, 3)
+  const starCount = (cells) => cells.slice(0, 3).filter((c) => c.v === '★').length
+  assert.equal(starCount(t.board.cells), rdStars(0))
+  const hint = t.steps.findIndex((s) => s.tap && s.tap.cell === 10 && /Hint 1/.test(s.tap.ok || ''))
+  assert.ok(hint > 0)
+  assert.equal(starCount(boardAt(t, hint, true).cells), rdStars(1), 'one hint costs one star')
+  assert.equal(rdStars(3), 1, 'never below one star')
+  const typed = tapSteps(t).find(([s]) => tapList(s).length === 5)
+  const word = boardAt(t, typed[1], true).cells.slice(5, 10).map((c) => c.v).join('')
+  assert.equal(word, RD_ANSWER)
+  assert.ok(isCorrect(word.toLowerCase(), { answer: RD_ANSWER.toLowerCase() }), 'the real matcher accepts it')
+  const store = { m: {}, getString(k) { return this.m[k] ?? null }, putString(k, v) { this.m[k] = v } }
+  const after = recordResult(store, true)
+  const fb = finalBoard(t)
+  assert.equal(fb.cells[4].v, String(after.streak), 'the streak shows what the real rule gives')
+  assert.equal(recordResult(store, false).streak, 0, 'a skip or reveal resets it')
+  assert.equal(starCount(fb.cells), 2)
+})
+
+test('Disc Tower: every pair of taps is a legal move in the real rules, ends solved in the minimum number of moves', () => {
+  const t = TUTORIALS.disctower
+  let g = DT.newGame(2)
+  const pegsOf = (cells) => [0, 1, 2].map((p) => [2, 1, 0].map((row) => cells[row * 3 + p]).filter((c) => c.tone === 'd1' || c.tone === 'd2').map((c) => (c.tone === 'd1' ? 1 : 2)))
+  assert.deepEqual(pegsOf(t.board.cells), g.pegs, 'start position')
+  tapSteps(t).forEach(([s, i]) => {
+    const list = tapList(s)
+    assert.equal(list.length, 2)
+    const from = list[0].cell - 6, to = list[1].cell - 6
+    assert.ok(DT.canMove(g, from, to), `step ${i}: the move is legal`)
+    g = DT.move(g, from, to)
+    assert.deepEqual(pegsOf(boardAt(t, i, true).cells), g.pegs, `step ${i}: board equals the real position`)
+  })
+  assert.ok(DT.isSolved(g))
+  assert.equal(g.moves, DT.parFor(2))
+  assert.equal(DT.parFor(3), 7)
+  assert.equal(DT.parFor(4), 15)
+})
+
+test('Tube Tint: each pour is legal in the real engine and moves the real number of layers; the last position is solved', () => {
+  const t = TUTORIALS.tubetint
+  const fromCells = (cells) => [0, 1, 2].map((col) => [3, 2, 1, 0].map((row) => cells[row * 3 + col]).filter((c) => c.tone === 't0' || c.tone === 't1').map((c) => (c.tone === 't0' ? 0 : 1)))
+  let tubes = TT_STEPS[0].tubes.map((x) => x.slice())
+  assert.deepEqual(fromCells(t.board.cells), tubes, 'start position')
+  tapSteps(t).forEach(([s, i], k) => {
+    const [a, b] = tapList(s)
+    const from = a.cell - 9, to = b.cell - 9
+    assert.ok(TT.canPour(tubes, from, to), `step ${i}: legal pour`)
+    const n = TT.pour(tubes, from, to)
+    assert.equal(n, 2, 'two layers move together')
+    assert.deepEqual(fromCells(boardAt(t, i, true).cells), tubes, `step ${i}: board equals the real tubes`)
+    assert.deepEqual(tubes, TT_STEPS[k].after)
+  })
+  assert.ok(TT.isSolved(tubes))
+  assert.ok(TT.solve(TT_STEPS[0].tubes.map((x) => x.slice())).length >= 3, 'no shorter solution than ours was found by the solver')
+})
+
+test('every game in the play catalog has a tutorial, and every tutorial belongs to a catalog game', async () => {
+  const { readFileSync } = await import('node:fs')
+  const catalog = JSON.parse(readFileSync(new URL('../../../shared/playCatalog.json', import.meta.url), 'utf8'))
+  const slugs = catalog.games.map((g) => g.slug).sort()
+  assert.deepEqual(Object.keys(TUTORIALS).sort(), slugs)
+  for (const [slug, tut] of Object.entries(TUTORIALS)) assert.equal(tut.slug, slug, `${slug}: key and slug agree`)
 })
