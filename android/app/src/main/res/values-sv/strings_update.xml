@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">En ny version är klar. Starta om för att slutföra uppdateringen.</string>
+    <string name="update_ready_restart">Starta om</string>
+    <string name="update_ready_later">Senare</string>
+</resources>

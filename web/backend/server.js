@@ -57,6 +57,8 @@ import { initializeDailyPuzzleSystem } from './services/dailyPuzzleCacheSetup.js
 import { firebaseStreakNotificationService } from './services/firebaseStreakNotificationService.js';
 import { remixDigestService } from './services/remixDigestService.js';
 import { startNewPlayerReminder } from './services/newPlayerReminder.js';
+import { createPushCampaignRouter } from './routes/pushCampaign.routes.js';
+import { mountUpdateNudge } from './routes/updateNudge.mount.js';
 import { admin as firebaseApp } from './config/firebaseAdmin.js';
 import { startForgeSessionSweeper, startForgeInvariantMonitor } from './services/forgeSessionService.js';
 import { supabase } from './config/database.js';
@@ -106,6 +108,10 @@ app.post('/api/payouts/webhook', express.raw({ type: 'application/json' }), asyn
 
 // Puzzle event ingest has its own 64kb parser; must come before the global 50mb parser.
 app.use('/api/puzzle-events', puzzleEventsRouter);
+
+// Update-nudge email links (unsubscribe, tracked update link, provider webhook). OFF unless UPDATE_NUDGE_ENABLED=true and
+// UPDATE_NUDGE_SECRET is set; nothing here sends mail (a send is an operator command, scripts/updateNudge.mjs).
+mountUpdateNudge({ app, supabase, report: reportFailure });
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
@@ -317,6 +323,8 @@ app.use('/api/auth', authLinkRoutes);
 app.use('/api/daily-puzzles', dailyPuzzlesRoutes);
 // Alias: the shipped Android and iOS apps post FCM tokens to /register-fcm-token. Same handler, validation and limiter as the /api/daily-puzzles route.
 app.post('/register-fcm-token', fcmTokenRegisterLimiter, registerFcmTokenHandler);
+// Staged push campaign tick, for an external scheduler. Closed without PUSH_CAMPAIGN_TICK_SECRET; sends nothing unless PUSH_CAMPAIGN_ENABLED=true (services/pushCampaign.js).
+app.use('/api/push-campaign', createPushCampaignRouter({ db: supabase, messaging: () => firebaseApp.messaging() }));
 app.use("/api/puzzles", puzzleRoutes);
 app.use("/api/puzzles", dailyPuzzlesBulkRoutes); // GET /api/puzzles/daily
 

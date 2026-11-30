@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">Yeni bir sürüm hazır. Güncellemeyi tamamlamak için yeniden başlatın.</string>
+    <string name="update_ready_restart">Yeniden başlat</string>
+    <string name="update_ready_later">Daha sonra</string>
+</resources>

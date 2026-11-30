@@ -2698,7 +2698,10 @@ fun BottomTabBar(
 }
 
 class HomeActivity : AppCompatActivity() {
-    // In your main activity where the tab switching code is
+    // Result of Google Play's update dialog (see InAppUpdate); the dialog only ever opens from Home after a puzzle ended.
+    private val updateLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult()) {
+        InAppUpdate.onFlowResult(it.resultCode)
+    }
 
     override fun onStart() {
         super.onStart()
@@ -2707,6 +2710,10 @@ class HomeActivity : AppCompatActivity() {
         PushRegistration.registerIfNewAccount(this)
     }
 
+    override fun onResume() {
+        super.onResume()
+        InAppUpdate.onHomeResumed(this, updateLauncher)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
