@@ -770,7 +770,138 @@ const tubeTint = {
   ],
 }
 
-export const TUTORIALS = { conduit, letterballoons: letterBalloons, codecracker: codeCracker, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+// ---- Quiz-style games (board kind 'quiz': a question and answers to tap, or a box to type in) ----
+// The prompt and caption can change per step (`prompt`, `caption` on a step). Right = green with a tick, wrong = red with a cross.
+const opt = (v, tone = '') => ({ v, tone })
+const quizRight = (right, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, i === right ? { tone: 'right' } : { tone: 'dim' }]))
+
+// Trivia (also Multiple Choice, Math, Odd One Out and the geography questions, which share its screen).
+// Fact: Mars is "frequently called the Red Planet" (NASA Science, https://science.nasa.gov/mars/facts/).
+const trivia = {
+  slug: 'trivia',
+  title: 'Trivia',
+  board: { kind: 'quiz', rows: 4, cols: 1, letters: true, timer: '0:30', caption: 'Question', prompt: 'Which planet is known as the Red Planet?', cells: [opt('Venus'), opt('Mars'), opt('Jupiter'), opt('Saturn')] },
+  steps: [
+    { say: 'Trivia asks one question with several answers. Read it, then tap the answer you think is right. The bar at the top is a countdown.', focus: [] },
+    { say: 'Which planet is known as the Red Planet? Tap Mars.', tap: { cell: 1, set: quizRight(1, 4), ok: 'A right answer turns green with a tick, so it is never colour alone.' } },
+    { say: 'You get one tap per question. A wrong tap turns red with a cross and the right answer shows in green, so you always see it. If the countdown ends first, the question counts as wrong. When a question has a hint, it appears under the question. Maths, multiple choice and geography questions use this same screen.' },
+  ],
+}
+
+// Math Expression and Number Sequence: type the answer, then Submit.
+const mathExpression = {
+  slug: 'mathexpression',
+  title: 'Math',
+  board: { kind: 'quiz', rows: 2, cols: 1, timer: '1:00', caption: 'Solve it', mono: true, prompt: '(3 + 4) × 6', cells: [opt('', 'field'), opt('Submit', 'action')].map((c, i) => (i === 0 ? { ...c, hint: 'Your answer...' } : c)) },
+  steps: [
+    { say: 'Math shows an expression to work out in your head. Type the answer in the box and press Submit. The bar at the top is a countdown.', focus: [0] },
+    { say: 'Brackets first: 3 + 4 is 7, and 7 × 6 is 42. Tap the box and type 42.', tap: { cell: 0, set: { 0: { v: '42', tone: 'typed' } }, ok: 'On a phone this opens the number keyboard.' } },
+    { say: 'Now press Submit.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'The answer turns green.' } },
+    { say: 'If you are wrong, or the countdown ends first, the screen shows "Answer:" and the right number. A lightbulb button appears when the puzzle has a hint. Spaces and punctuation in your answer are ignored.' },
+  ],
+}
+
+const numberSequence = {
+  slug: 'numbersequence',
+  title: 'Sequences',
+  board: { kind: 'quiz', rows: 2, cols: 1, timer: '1:00', caption: 'What comes next?', mono: true, prompt: '3   6   9   12   ?', cells: [{ v: '', tone: 'field', hint: 'Enter the next number...' }, opt('Submit', 'action')] },
+  steps: [
+    { say: 'Sequences shows a row of numbers that follow a pattern. Work out the pattern and type the number that comes next in the empty slot.', focus: [0] },
+    { say: 'Each number is 3 more than the one before: 3, 6, 9, 12, so next is 15. Tap the box and type 15.', tap: { cell: 0, set: { 0: { v: '15', tone: 'typed' } } } },
+    { say: 'Press Submit.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'Correct: the slot turns green.' } },
+    { say: 'Patterns can add, multiply, or switch between two rules. Look at the gaps between neighbours first. A wrong answer or the countdown ending shows the right number.' },
+  ],
+}
+
+// ---- Anagram: tap scrambled letters in order, then Check ----
+const agTile = (v) => ({ v, tone: 'key' })
+const agPlace = (slot, tile, ch) => ({ [slot]: { v: ch, tone: 'typed' }, [tile]: { v: '', tone: 'gap' } })
+const AG_TAPS = [[7, 'C'], [5, 'L'], [6, 'O'], [9, 'C'], [8, 'K']]
+const AG_SOLVED = Object.fromEntries(AG_TAPS.map(([, ch], k) => [k, { v: ch, tone: 'ok' }]))
+const anagram = {
+  slug: 'anagram',
+  title: 'Anagram',
+  board: {
+    kind: 'plain', rows: 2, cols: 5, extra: 1,
+    cells: [...Array.from({ length: 5 }, () => ({ v: '', tone: 'slot' })), ...['L', 'O', 'C', 'K', 'C'].map(agTile), { v: 'Check', tone: 'action' }],
+  },
+  steps: [
+    { say: 'Anagram gives you scrambled letters. Spell the word they make. A countdown runs while you play, and a clue can show above the letters. Here the clue is: it tells the time.', focus: [5, 6, 7, 8, 9] },
+    {
+      say: 'The word is CLOCK. Tap the letters in order: C, L, O, C, K.',
+      taps: { list: AG_TAPS.map(([tile, ch], k) => ({ cell: tile, set: agPlace(k, tile, ch) })), word: true, ok: 'Each tapped letter moves up into the answer row.' },
+    },
+    { say: 'Press Check.', tap: { cell: 10, set: { ...AG_SOLVED, 10: { v: 'Solved!', tone: 'ok' } }, ok: 'The word turns green.' } },
+    { say: 'Made a mistake? Tap a letter in the answer row to send it back. A wrong Check returns all the letters. Shuffle mixes the letters left, Clear returns them all, and the lightbulb shows the hint when the puzzle has one.' },
+  ],
+}
+
+// ---- Synonyms (Synonym Grouping): pick the words that mean the same, submit the group ----
+const sw = (v) => ({ v, tone: '' })
+const synonyms = {
+  slug: 'synonymgrouping',
+  title: 'Synonyms',
+  board: { kind: 'words', rows: 2, cols: 3, extra: 1, cells: [...['SAD', 'GLAD', 'GLOOMY', 'HAPPY', 'UNHAPPY', 'CHEERFUL'].map(sw), { v: 'Submit Group (3/3)', tone: 'action' }] },
+  steps: [
+    { say: 'Synonyms are words with the same meaning. Sort the words into groups of synonyms. The screen says how many words to pick: here "Select 3 words that belong together". A countdown runs while you play.', focus: [] },
+    {
+      say: 'HAPPY, GLAD and CHEERFUL mean the same. Tap those three.',
+      taps: { list: [3, 1, 5].map((c) => ({ cell: c, set: { [c]: { tone: 'sel' } } })), ok: 'Selected words are lighter. Tap one again to deselect it. The Submit button appears once you have picked the right number.' },
+    },
+    { say: 'Press Submit Group.', tap: { cell: 6, set: { 1: { tone: 'g1' }, 3: { tone: 'g1' }, 5: { tone: 'g1' } }, ok: 'A correct group is locked in and moves to the top. The counter shows how many groups are found.' } },
+    {
+      say: 'The rest are the other group: SAD, UNHAPPY and GLOOMY.',
+      taps: { list: [0, 4, 2].map((c) => ({ cell: c, set: { [c]: { tone: 'sel' } } })) },
+    },
+    { say: 'Submit it too.', tap: { cell: 6, set: { 0: { tone: 'g2' }, 4: { tone: 'g2' }, 2: { tone: 'g2' } }, ok: 'All groups found: the puzzle is solved.' } },
+    { say: 'A wrong group shakes and nothing is lost: change your picks and submit again. Start with the pair of words you are most sure about.' },
+  ],
+}
+
+// ---- Real or AI?: tap the real picture ----
+const realOrAi = {
+  slug: 'realorai',
+  title: 'Real or AI?',
+  board: { kind: 'quiz', rows: 2, cols: 1, timer: '0:30', caption: 'Real or AI?', prompt: 'Two pictures of the same subject. One is a real photo, one is made by AI. Tap the real one.', cells: [opt('Picture A'), opt('Picture B')] },
+  steps: [
+    { say: 'Real or AI? shows two pictures side by side. One is a real photo and the other was made by AI. Tap the one you think is real. A countdown runs. (The sample uses labels where the game shows pictures.)', focus: [] },
+    { say: 'Look at details like hands, text and textures. Tap Picture A.', tap: { cell: 0, set: { 0: { v: 'Picture A: REAL', tone: 'right' }, 1: { v: 'Picture B: AI', tone: 'dim' } }, ok: 'After your tap the game labels the pictures REAL and AI. A right answer is outlined in green.' } },
+    { say: 'You get one tap. A wrong tap is outlined in red and the real picture is outlined in green. Some puzzles show a single picture instead, with Real and AI buttons: judge it the same way. Tips from the puzzle may appear under the pictures.' },
+  ],
+}
+
+// ---- Memory Squares: memorise highlighted squares for about four seconds, then tap them from memory ----
+const mq = (tone) => ({ v: '', tone })
+const memorySquares = {
+  slug: 'memorysquares',
+  title: 'Grid Memory',
+  board: { kind: 'plain', rows: 3, cols: 3, extra: 1, cells: [...Array.from({ length: 9 }, (_, i) => mq([1, 4, 8].includes(i) ? 'lit' : '')), { v: 'Check (0/3)', tone: 'action' }] },
+  steps: [
+    { say: 'Grid Memory shows a pattern of yellow squares for about four seconds, then hides it. The screen says how many to remember. Here: remember the 3 highlighted squares.', focus: [1, 4, 8] },
+    {
+      say: 'Now the pattern is hidden. Tap the three squares that were yellow: top middle, centre and bottom right.',
+      apply: { 1: mq(''), 4: mq(''), 8: mq('') },
+      taps: { list: [1, 4, 8].map((c, k) => ({ cell: c, set: { [c]: mq('pick'), 9: { v: `Check (${k + 1}/3)`, tone: 'action' } } })), ok: 'Chosen squares turn blue. Tap one again to remove it, or press Clear to start over.' },
+    },
+    { say: 'Press Check.', tap: { cell: 9, set: { 1: mq('ok'), 4: mq('ok'), 8: mq('ok'), 9: { v: 'Perfect match!', tone: 'ok' } }, ok: 'Right squares turn green.' } },
+    { say: 'You must match the pattern exactly: every square, and no extra ones. When you check, any square you chose by mistake turns red and the ones you missed show in green. The countdown covers the recall.' },
+  ],
+}
+
+// ---- N-Back single (Memory Match): is this symbol the same as the one before? ----
+const nback = {
+  slug: 'memoryprevioussingle',
+  title: 'N-Back',
+  board: { kind: 'quiz', rows: 2, cols: 1, timer: '0:20', caption: 'Remember this one', mono: true, prompt: '●', cells: [opt('SAME'), opt('DIFFERENT')] },
+  steps: [
+    { say: 'Symbols appear one at a time. The first one is only to remember, for about two seconds. After that, for each new symbol say whether it is the SAME as the one just before it, or DIFFERENT. A countdown runs.', focus: [] },
+    { prompt: '▲', caption: 'Same as the one before?', say: 'A triangle after a circle: different. Tap DIFFERENT.', tap: { cell: 1, set: { 0: { tone: 'dim' }, 1: { tone: 'right' } }, ok: 'You get a tick or a cross after every answer, then the next symbol appears.' } },
+    { prompt: '▲', apply: { 0: { tone: '' }, 1: { tone: '' } }, say: 'Another triangle: the same as the one before. Tap SAME.', tap: { cell: 0, set: { 0: { tone: 'right' }, 1: { tone: 'dim' } } } },
+    { say: 'Always compare with the symbol just before, not with the first one. The sequence never changes. A symbol you do not answer counts as wrong, and you pass with at least 60 percent right.' },
+  ],
+}
+
+export const TUTORIALS = { trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
 
 export { CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, PX_SOL, LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
 

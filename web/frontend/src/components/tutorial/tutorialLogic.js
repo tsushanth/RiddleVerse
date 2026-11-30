@@ -45,14 +45,18 @@ export function progressOf(step, progress) {
 /** The board shown at a step with `progress` taps done in it. */
 export function boardAt(tutorial, stepIndex, progress) {
   let cells = tutorial.board.cells.map((c) => ({ ...c }))
+  let prompt = tutorial.board.prompt
+  let caption = tutorial.board.caption
   for (let i = 0; i <= stepIndex && i < tutorial.steps.length; i++) {
     const st = tutorial.steps[i]
+    if (st.prompt !== undefined) prompt = st.prompt // quiz boards: a step can show a different question or symbol
+    if (st.caption !== undefined) caption = st.caption
     if (st.apply) cells = applyPatch(cells, st.apply)
     const list = tapList(st)
     const done = i < stepIndex ? list.length : progressOf(st, progress)
     for (let k = 0; k < done; k++) cells = applyPatch(cells, list[k].set)
   }
-  return { ...tutorial.board, cells }
+  return prompt === undefined && caption === undefined ? { ...tutorial.board, cells } : { ...tutorial.board, cells, prompt, caption }
 }
 
 /** What a tap does at the current step: 'done' (the expected cell), 'wrong' (another cell) or 'ignore'. */

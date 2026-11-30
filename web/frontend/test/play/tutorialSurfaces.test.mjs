@@ -241,3 +241,41 @@ test('the open tutorial owns the keyboard: a capture listener keeps arrow keys, 
   assert.match(src, /e\.stopPropagation\(\)/)
   assert.match(src, /e\.key === 'Escape'/)
 })
+
+// ---- signed-in app games (not in the public catalog) ----
+const catalogSlugs = new Set(catalog.games.map((g) => g.slug))
+const rendererFile = (slug) => `src/components/puzzles/${R.renderers[slug].name}.jsx`
+
+test('every tutorial outside the public catalog is keyed by a PuzzleRenderer key, so every alias of that renderer finds it', () => {
+  for (const slug of TUTORIAL_SLUGS.filter((s) => !catalogSlugs.has(s))) {
+    assert.ok(R.renderers[slug], `${slug} is a renderer key`)
+    assert.ok(fs.existsSync(path.join(root, rendererFile(slug))), `${slug}: ${rendererFile(slug)} exists`)
+  }
+  assert.equal(tutorialSlugFor('math', R.typeMap), 'trivia')
+  assert.equal(tutorialSlugFor('oddoneout', R.typeMap), 'trivia')
+  assert.equal(tutorialSlugFor('geography_cities', R.typeMap), 'trivia')
+  assert.equal(tutorialSlugFor('multiplechoice', R.typeMap), 'trivia')
+  assert.equal(tutorialSlugFor('daily', R.typeMap), 'trivia')
+  assert.equal(tutorialSlugFor('synonyms', R.typeMap), 'synonymgrouping')
+  assert.equal(tutorialSlugFor('synonym', R.typeMap), 'synonymgrouping')
+  assert.equal(tutorialSlugFor('jumble', R.typeMap), 'anagram')
+  assert.equal(tutorialSlugFor('memorySquares', R.typeMap), 'memorysquares')
+  assert.equal(tutorialSlugFor('which_is_real', R.typeMap), 'realorai')
+  assert.equal(tutorialSlugFor('qa', R.typeMap), null, 'a game with no tutorial yet gets none')
+})
+
+test('a game whose screen runs a countdown is timed: it never opens the tutorial by itself, and its memorise or feedback delays pause', () => {
+  for (const slug of TUTORIAL_SLUGS.filter((s) => !catalogSlugs.has(s))) {
+    const code = read(rendererFile(slug))
+    assert.equal(/PuzzleTimer/.test(code), TIMED_SLUGS.has(slug), `${slug}: TIMED_SLUGS must match whether its screen uses PuzzleTimer`)
+    // a delay that moves the puzzle on by itself (a memorise phase, a feedback pause); reporting an answer late is harmless
+    const delays = (code.match(/setTimeout\(\(\) => (setPhase|dispatch)\(/g) || []).length
+    if (TIMED_SLUGS.has(slug) && delays) {
+      assert.match(code, /useTutorialOpen\(\)/, `${slug}: uses the tutorial state`)
+      const guarded = (code.match(/\|\| helpOpen\) return/g) || []).length
+      assert.ok(guarded >= delays, `${slug}: each of its ${delays} delays that hides or advances the puzzle must wait while the tutorial is open (found ${guarded})`)
+    }
+    assert.equal(firstVisitPlan({ surface: 'puzzle', slug, nav: human, storage: memory() }).open, !TIMED_SLUGS.has(slug), slug)
+  }
+  for (const slug of TIMED_SLUGS) assert.ok(TUTORIAL_SLUGS.includes(slug), `${slug} is a tutorial game`)
+})

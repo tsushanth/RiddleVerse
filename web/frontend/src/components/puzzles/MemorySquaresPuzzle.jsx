@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { Eye, EyeOff, Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
+import { useTutorialOpen } from '../../utils/tutorialPause.js'
 import { parseJsonField } from './puzzleUtils'
 
 function generatePuzzle(difficulty = 'medium') {
@@ -50,11 +51,13 @@ export default function MemorySquaresPuzzle({ puzzle, onAnswer }) {
   }, [p.puzzleId])
 
   // Auto-hide after viewing period
+  // The how-to-play tutorial pauses the memorise phase; it starts again from the full four seconds when it closes.
+  const helpOpen = useTutorialOpen()
   useEffect(() => {
-    if (phase !== 'memorize') return
+    if (phase !== 'memorize' || helpOpen) return
     const timer = setTimeout(() => setPhase('recall'), 4000)
     return () => clearTimeout(timer)
-  }, [phase])
+  }, [phase, helpOpen])
 
   const toggleCell = (index) => {
     if (submitted || phase === 'memorize') return
