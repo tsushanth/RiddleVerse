@@ -103,6 +103,11 @@ class ResultTelemetryTest {
         assertEquals(120, ResultScore.forEvent(reported = 120, isCorrect = true, sessionGain = 40))
     }
 
+    @Test fun theSmallestScoreAGameReportsIsStillItsOwn() {
+        assertEquals(1, ResultScore.forEvent(reported = 1, isCorrect = true, sessionGain = 40))
+        assertEquals(5, ResultScore.forEvent(reported = 5, isCorrect = false, sessionGain = 0))
+    }
+
     @Test fun aCorrectMultipleChoiceAnswerReportsTheScoreTheSessionAwarded() {
         assertEquals(140, ResultScore.forEvent(reported = 0, isCorrect = true, sessionGain = 140))
     }
@@ -114,6 +119,17 @@ class ResultTelemetryTest {
 
     @Test fun anImpossibleNegativeGainNeverReachesTheEvent() {
         assertEquals(0, ResultScore.forEvent(reported = 0, isCorrect = true, sessionGain = -5))
+    }
+
+    @Test fun detailGoesToTheMostRecentlyOpenedPuzzle() {
+        val t = tracker()
+        t.start("old", "sudoku", "easy")
+        t.start("new", "linkup", "easy")
+        t.noteDetail(mistakes = 4, hints = 1)
+        val n = t.finish("new", "linkup", "easy", true, 10)!!
+        val o = t.finish("old", "sudoku", "easy", true, 10)!!
+        assertEquals(4, n.mistakes)
+        assertNull(o.mistakes)
     }
 
     // ---- the flag ---------------------------------------------------------------------------------------------

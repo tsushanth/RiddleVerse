@@ -137,7 +137,7 @@ object PuzzleEvents {
      * open, each gets one `abandon` (and the queue is flushed at once). Without it, a puzzle left that way is never reported
      * if the system ends the process, which is what shows up as a start with no result.
      */
-    private fun scheduleBackgroundCheck() {
+    internal fun scheduleBackgroundCheck() {
         try {
             if (!resultTelemetry) return
             synchronized(this) {
@@ -224,6 +224,20 @@ object PuzzleEvents {
             return it.code
         }
     }
+
+    // ---- seams for unit tests (ResultTelemetryOffTest); the app never calls these ----
+
+    /** Installs [c] as the client and sets the result_telemetry switch, without the Application hook or the network. */
+    internal fun installForTest(c: PuzzleEventsClient, resultTelemetryOn: Boolean) { client = c; resultTelemetry = resultTelemetryOn }
+
+    /** Waits until everything queued on [io] so far has run. */
+    internal fun drainForTest() { io.submit { }.get(5, TimeUnit.SECONDS) }
+
+    /** Cancels a waiting background check, so a test does not leave a 45 second timer on the shared executor. */
+    internal fun cancelBackgroundCheckForTest() { synchronized(this) { backgroundCheck?.cancel(false); backgroundCheck = null } }
+
+    /** True while a background check is waiting to run. */
+    internal fun backgroundCheckPending(): Boolean = synchronized(this) { backgroundCheck?.isDone == false }
 
     private inline fun guarded(block: () -> Unit) { try { block() } catch (_: Throwable) { } }
 }
