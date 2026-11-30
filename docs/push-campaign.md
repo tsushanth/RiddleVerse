@@ -59,7 +59,7 @@ The text is never in the code.
 
 ## Applying the migrations (by hand, when the campaign is approved)
 
-`web/backend/supabase/migrations/20261129130000_push_campaigns.sql` (three tables and the outcome function) and
+`web/backend/supabase/migrations/20261129130050_push_campaigns.sql` (three tables and the outcome function) and
 `20261129130100_push_token_device_fields.sql` (install id and notification state on tokens). Each has a `.rollback.sql`. Apply them in
 either order: the campaign migration adds `install_id` itself (idempotently) because its outcome function reads it, and both files can be
 re-applied. The backend works without the new token columns; without the install id devices cannot be matched to opens, so opens and sessions are not measurable.

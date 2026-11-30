@@ -35,6 +35,8 @@ export const FUNNEL_STEPS = new Set([
     'daily_completed', 'streak_3', 'streak_7', 'reminder_enabled',
     'notif_permission_granted', 'notif_permission_denied', 'welcome_back_shown',
     'supporter_offer_shown', 'supporter_purchased',
+    // Optional Play in-app update prompt (Android, flag off by default).
+    'update_prompt_shown', 'update_accepted', 'update_completed',
 ]);
 export const MAX_DAYS_SINCE_INSTALL = 3650;
 export const PLATFORMS = new Set(['android', 'web']);
