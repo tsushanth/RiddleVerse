@@ -23,7 +23,8 @@ import {
     triggerAutoGenerationSafe,
     updatePuzzleLeaderboard
 } from '../services/puzzleService.js';
-import { getNextDailyPuzzle, hasDailyPuzzles, dailyContentLanguage } from '../services/dailyPuzzles.js';
+import { getNextDailyPuzzle, getDailyPool, hasDailyPuzzles, dailyContentLanguage } from '../services/dailyPuzzles.js';
+import { pickNextPuzzle, createDailyProgress } from '../services/nextPuzzle.js';
 import { requireNotificationAdmin } from '../middleware/notificationAuth.js';
 import { publicUserId } from '../utils/publicIdentity.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
@@ -31,6 +32,7 @@ import { requireAdminKey } from '../middleware/requireAdminKey.js';
 const router = express.Router();
 
 const ANONYMOUS_USER_ID = "anon_sequential_user";
+const nextPuzzleProgress = createDailyProgress(supabase);
 
 // RiddleVerse authentication middleware
 const authenticateRiddleVerse = (req, res, next) => {
@@ -101,9 +103,21 @@ router.get("/fetch-next-puzzle-ios/:puzzleType", authenticateRiddleVerse, riddle
         const puzzleType = req.params.puzzleType;
         const difficulty = normalizeDifficulty(req.query.difficulty || 'easy');
 
-        // ---- Try daily cache first (no Firebase, no Redis) ----
+        // ---- Types with a daily set (no Firebase, no Redis) ----
         const lang = req.contentLang || 'en';
         if (hasDailyPuzzles(puzzleType, difficulty, lang)) {
+            // Per player: today's set once, then the player's own regular queue (services/nextPuzzle.js). Never a puzzle they just had.
+            try {
+                const picked = await pickNextPuzzle({ userId, type: puzzleType, difficulty, lang }, {
+                    dailyPool: getDailyPool,
+                    progress: nextPuzzleProgress,
+                    sequential: (playerId, type, level) => (playerId ? fetchNextPuzzle(playerId, type, level) : fetchRandomPuzzle(type, level)),
+                });
+                if (picked) return res.json(picked);
+            } catch (e) {
+                console.error('Next puzzle: per-player pick failed, using the day rotation:', e.message);
+            }
+            // Last resort, only when Supabase could not answer: the old rotation. A repeat is better than an error.
             const contentLanguage = dailyContentLanguage(puzzleType, difficulty, lang);
             const puzzle = getNextDailyPuzzle(puzzleType, difficulty, lang);
             if (puzzle) {
