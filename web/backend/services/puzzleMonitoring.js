@@ -12,6 +12,12 @@ const NEW_WAVE = new Set(NEW_WAVE_TYPES);
 // web_play_telegram = a click on a "Play in Telegram" button (puzzle_type = the game slug, or 'index' / 'welcome' for the pages
 // without a game; channel = the surface label, which is also the /start payload suffix the bot records).
 export const WEB_PLAY_EVENT_TYPES = new Set(['web_play_view', 'web_play_start', 'web_play_complete', 'web_play_cta', 'web_play_telegram']);
+// "Challenge a friend" links on the web (frontend flag VITE_CHALLENGE_LINKS, off by default): a player shared a link, a page was opened
+// from one, the friend solved it. Same rules as the web_play_* events: web platform only, anonymous (never the signed-in uid),
+// whitelist only. puzzle_type = the game slug or 'daily'; channel = a short label (share|copy, link|stale, beat|tie|short).
+// The link's own values (time, seed, day number) are never sent. This allow-list MUST be deployed before a client sends them:
+// an unknown event type fails the whole batch with 400.
+export const WEB_CHALLENGE_EVENT_TYPES = new Set(['web_play_challenge_created', 'web_play_challenge_opened', 'web_play_challenge_completed']);
 export const WEB_PLAY_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 // Sharing and channel events (Android and web): who shared what through which channel, how deep links and the Telegram promos
 // perform. `channel` is a short [a-z0-9_] label (telegram, whatsapp, other, banner, result, settings, ...). share_open, the
@@ -21,7 +27,7 @@ export const WEB_PLAY_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 export const PUSH_EVENT_TYPES = new Set(['push_received', 'push_opened']);
 export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES]);
 const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES]); // may use the reserved puzzle_type 'app'
-export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
+export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...WEB_CHALLENGE_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
 const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
 // Install-funnel events (no puzzle): puzzle_type is the fixed placeholder 'app'; they carry funnelStep / daysSinceInstall only.
 // 'daily_solved' = one row per solved daily puzzle: days_since_install + score (= streak length after the solve).
@@ -64,7 +70,8 @@ export function validatePayload(body, now = Date.now()) {
         if (!EVENT_TYPES.has(e.type)) return null;
         if (typeof e.puzzleType !== 'string' || !PUZZLE_RE.test(e.puzzleType)) return null;
         const isFunnel = FUNNEL_EVENT_TYPES.has(e.type);
-        const isWebPlay = WEB_PLAY_EVENT_TYPES.has(e.type);
+        const isWebChallenge = WEB_CHALLENGE_EVENT_TYPES.has(e.type);
+        const isWebPlay = WEB_PLAY_EVENT_TYPES.has(e.type) || isWebChallenge;
         if (isWebPlay && body.platform !== 'web') return null;
         let funnelStep = null;
         let daysSinceInstall = null;
@@ -100,7 +107,7 @@ export function validatePayload(body, now = Date.now()) {
         if (isWebPlay) {
             // Whitelist only: nothing else the client sends is copied into the row.
             events.push({
-                ...(e.type === 'web_play_telegram' ? { channel: typeof e.channel === 'string' && CHANNEL_RE.test(e.channel) ? e.channel : null } : {}),
+                ...(e.type === 'web_play_telegram' || isWebChallenge ? { channel: typeof e.channel === 'string' && CHANNEL_RE.test(e.channel) ? e.channel : null } : {}),
                 event_ts: eventTs,
                 event_type: e.type,
                 puzzle_type: e.puzzleType,
@@ -166,7 +173,7 @@ export function toRows(v, userId, traffic = null) {
         // Only set when known, so inserts keep working before the traffic column exists.
         ...(traffic ? { traffic } : {}),
         // web_play_* rows are anonymous by design: never attach the signed-in uid.
-        user_id: e.event_type && WEB_PLAY_EVENT_TYPES.has(e.event_type) ? null : (userId || null),
+        user_id: e.event_type && (WEB_PLAY_EVENT_TYPES.has(e.event_type) || WEB_CHALLENGE_EVENT_TYPES.has(e.event_type)) ? null : (userId || null),
         install_id: v.installId,
         platform: v.platform,
         app_version: v.appVersion,
