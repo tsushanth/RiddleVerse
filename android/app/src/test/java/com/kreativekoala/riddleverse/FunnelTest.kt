@@ -36,13 +36,13 @@ class FunnelTest {
         assertFalse(s.shouldLog(""))
     }
 
-    @Test fun allEighteenStepsAreAllowListed() {
+    @Test fun allStepsAreAllowListed() {
         val s = state()
         val install = listOf("first_open", "welcome_shown", "auth_started", "auth_done", "guest_started",
             "onboarding_done", "home_shown", "first_puzzle_started", "first_puzzle_completed")
         val retention = listOf("daily_completed", "streak_3", "streak_7", "reminder_enabled",
             "notif_permission_granted", "notif_permission_denied", "welcome_back_shown",
-            "supporter_offer_shown", "supporter_purchased")
+            "supporter_offer_shown", "supporter_purchased", "update_prompt_shown", "update_accepted", "update_completed")
         assertEquals(install.toSet(), PuzzleEventsClient.INSTALL_STEPS)
         assertEquals(retention.toSet(), PuzzleEventsClient.RETENTION_STEPS)
         assertEquals((install + retention).toSet(), PuzzleEventsClient.FUNNEL_STEPS)

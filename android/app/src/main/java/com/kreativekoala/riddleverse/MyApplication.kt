@@ -52,6 +52,8 @@ class MyApplication : Application() {
         PuzzleEvents.init(this)
         Funnel.init(this)
         Retention.init(this)
+        // Play in-app update prompt: OFF unless the remote flag is on; its work runs on its own thread.
+        InAppUpdate.init(this)
 
         // FirebaseInitProvider has already initialised the default app before Application.onCreate, so this is a no-op
         // safety net, not the real init.

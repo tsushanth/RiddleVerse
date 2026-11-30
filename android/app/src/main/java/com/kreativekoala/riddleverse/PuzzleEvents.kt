@@ -98,6 +98,7 @@ object PuzzleEvents {
      * Continue (which is the only report for the other games); the second report of one result is dropped.
      */
     fun puzzleFinished(puzzle: Puzzle?, fallbackType: String?, success: Boolean, score: Int) = guarded {
+        InAppUpdate.noteGameEnded() // a calm moment for the optional update prompt, taken up when Home is back in front
         val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
         val event = tracker.finish(key, type, diff, success, score) ?: return@guarded
         emit(event.withPack(key))
