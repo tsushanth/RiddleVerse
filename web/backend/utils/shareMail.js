@@ -1,6 +1,7 @@
 // POST /share-riddle sends mail from our address on behalf of a caller the shipped apps do not authenticate. These keep it
 // to one invitation per request, with nothing of the caller's choosing in it beyond two short plain-text names.
 import rateLimit from 'express-rate-limit';
+import { limiterAddress } from '../services/clientAddress.js';
 
 const ADDRESS = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9-]+)+$/;
 
@@ -35,7 +36,7 @@ const limiter = (windowMs, max, keyGenerator) => rateLimit({
 export function shareLimiters() {
     const HOUR = 60 * 60 * 1000;
     return [
-        limiter(HOUR, 10, (req) => `ip:${req.ip}`),
+        limiter(HOUR, 10, (req) => `ip:${limiterAddress(req)}`),
         limiter(24 * HOUR, 3, (req) => `to:${String(req.body?.recipientEmail || '').trim().toLowerCase()}`),
         limiter(24 * HOUR, 100, () => 'all'),
     ];

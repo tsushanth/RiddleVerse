@@ -12,8 +12,14 @@
 //   GAME_CREATION_COST_ESTIMATES     JSON {kind: usd} overriding the per-request estimates      default below
 //   GAME_CREATION_REQUIRE_AUTH       'true' to reject requests without a valid bearer token     default off
 //   WRITE_RATE_PER_MINUTE            writes (POST/PUT/PATCH/DELETE) per IP per minute on the games/leaderboard/score routes  default 120
-// Counters are in memory per Fly machine and reset on restart, so the worst case is (running machines) x (daily budget).
+// Counters are in memory per Fly machine and reset on restart, so on their own the worst case is (running machines) x (daily budget).
+// A durable layer (services/durableLimits.js, Postgres) holds the same hourly limits and the daily budget across restarts and
+// machines: RATE_STORE_MODE=off|report|enforce (default report: logs what it would refuse), LLM_SPEND_DISABLED=1 kill switch.
+// The per-IP key is the player's address (services/clientAddress.js), not the proxy's.
 // The budget is an estimate (requests x configured cost per kind), not metered billing.
+
+import { limiterAddress } from '../services/clientAddress.js';
+import { createDurableLimits, spendDisabled, HOUR_MS as DURABLE_HOUR_MS, DAY_MS } from '../services/durableLimits.js';
 
 export const DEFAULT_COSTS = { generate: 0.8, remix: 0.8, tweak: 0.4, customize: 0.4, difficulty: 0.4, nextlevel: 0.4, save: 0 };
 const HOUR_MS = 60 * 60 * 1000;
@@ -79,7 +85,7 @@ class WindowCounter {
 }
 
 const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
-const clientIp = (req) => String(req.ip || req.socket?.remoteAddress || 'unknown');
+const clientIp = (req, env) => limiterAddress(req, env);
 
 function bearer(req) {
     const h = req.headers?.authorization;
@@ -92,7 +98,7 @@ async function defaultVerify(token) {
     return verifyToken(token);
 }
 
-export function createGameCreationGuard({ env = process.env, now = Date.now, verify = defaultVerify, log = console.warn } = {}) {
+export function createGameCreationGuard({ env = process.env, now = Date.now, verify = defaultVerify, log = console.warn, durable = createDurableLimits({ env, now }) } = {}) {
     const ipCounter = new WindowCounter(now, HOUR_MS);
     const keyCounter = new WindowCounter(now, HOUR_MS);
     let day = utcDay(now());
@@ -126,7 +132,7 @@ export function createGameCreationGuard({ env = process.env, now = Date.now, ver
         if (body.userId !== undefined && (typeof body.userId !== 'string' || body.userId.length > 128)) return reject(400, 'Invalid userId.', { code: 'missing_fields' });
         const installId = typeof req.headers?.['x-install-id'] === 'string' ? req.headers['x-install-id'].slice(0, 64) : '';
         const key = uid ? `uid:${uid}` : installId ? `install:${installId}` : body.userId ? `body:${String(body.userId).toLowerCase()}` : null;
-        const ip = clientIp(req);
+        const ip = clientIp(req, env);
         const cost = Number(cfg.costs[kind]) || 0;
 
         const today = utcDay(now());
@@ -151,6 +157,19 @@ export function createGameCreationGuard({ env = process.env, now = Date.now, ver
         }
 
         if (metered) {
+            if (spendDisabled(env)) return reject(503, 'Game creation is paused. Please try again later.', { code: 'creation_busy' }, { 'Retry-After': '600' });
+            const layers = [];
+            if (key) layers.push({ scope: 'gc:key', key, windowMs: DURABLE_HOUR_MS, limit: cfg.keyPerHour });
+            layers.push({ scope: 'gc:ip', key: ip, windowMs: DURABLE_HOUR_MS, limit: cfg.ipPerHour });
+            if (cost > 0) layers.push({ scope: 'gc:usd', key: 'all', windowMs: DAY_MS, limit: cfg.dailyBudgetUsd, cost });
+            const held = await durable.take(layers);
+            if (!held.ok) {
+                const headers = { 'Retry-After': String(held.retryAfter) };
+                if (held.reason === 'store') return reject(503, 'Game creation is temporarily unavailable. Please try again soon.', { code: 'creation_busy' }, headers);
+                if (held.scope === 'gc:usd') return reject(429, 'Game creation is very busy today. Please try again tomorrow.', { code: 'creation_busy' }, headers);
+                if (held.scope === 'gc:ip') return reject(429, 'Too many requests from your network. Please try again later.', { code: 'rate_limited' }, headers);
+                return reject(429, 'You have made several requests recently. Please try again in a while.', { code: 'rate_limited' }, headers);
+            }
             ipCounter.record(ip);
             if (key) keyCounter.record(key);
             spentUsd += cost;
@@ -166,7 +185,7 @@ export function createWriteRateLimit({ env = process.env, now = Date.now, log = 
     return function writeRateLimit(req, res, next) {
         if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) return next();
         const cfg = readConfig(env);
-        const ip = clientIp(req);
+        const ip = clientIp(req, env);
         const wait = counter.retryAfter(ip, cfg.writePerMinute);
         if (wait) {
             log('[WriteLimit] ip over limit');

@@ -217,11 +217,24 @@ test('registration records only a reminder opt-out, never an opt-in', async () =
 test('the alias is rate limited', async () => {
     reset();
     let limited = 0;
+    // Through Cloudflare: Fly-Client-IP is a Cloudflare edge, the player is CF-Connecting-IP.
+    const via = (player) => ({ 'content-type': 'application/json', 'fly-client-ip': '172.69.0.5', 'cf-connecting-ip': player });
     for (let i = 0; i < 130; i++) {
-        const r = await realFetch(base + '/register-fcm-token', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.77' }, body: '{}' });
+        const r = await realFetch(base + '/register-fcm-token', { method: 'POST', headers: via('203.0.113.77'), body: '{}' });
         if (r.status === 429) limited++;
     }
     assert.ok(limited > 0, 'expected a 429 after the per-address limit');
-    const other = await realFetch(base + '/register-fcm-token', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.78' }, body: '{}' });
+    const other = await realFetch(base + '/register-fcm-token', { method: 'POST', headers: via('203.0.113.78'), body: '{}' });
     assert.equal(other.status, 400); // a different client address is not affected
+});
+
+test('the alias limit cannot be dodged by sending CF-Connecting-IP on a direct call', async () => {
+    reset();
+    let limited = 0;
+    for (let i = 0; i < 130; i++) {
+        // not from Cloudflare: Fly-Client-IP is an ordinary address, so the rotating CF-Connecting-IP value is ignored
+        const r = await realFetch(base + '/register-fcm-token', { method: 'POST', headers: { 'content-type': 'application/json', 'fly-client-ip': '198.51.100.200', 'cf-connecting-ip': `198.18.0.${i % 250}` }, body: '{}' });
+        if (r.status === 429) limited++;
+    }
+    assert.ok(limited > 0, 'a rotating CF-Connecting-IP must not give a fresh bucket');
 });

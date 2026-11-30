@@ -1,5 +1,6 @@
 // coinService.js - Virtual currency service
 import { supabase } from '../config/database.js';
+import { limiterAddress } from './clientAddress.js';
 import { getDifficultyCost, MAX_DIFFICULTY_LEVEL } from './difficultyService.js';
 import { getPlayPurchaseVerifier, getPlayTokenVerifier, PLAY_ORDER_ID_RE } from './playPurchaseVerifier.js';
 import { claimToken, isPurchaseToken, tokenHash, UNAVAILABLE } from './playPurchases.js';
@@ -102,7 +103,7 @@ export function createPurchaseHandler(deps = {}) {
             const body = req.body && typeof req.body === 'object' ? req.body : {};
             const { userId, productId, transactionId, platform, purchaseToken } = body;
             const withToken = purchaseToken !== undefined && purchaseToken !== null && purchaseToken !== '';
-            const ip = String(req.ip || req.socket?.remoteAddress || 'unknown');
+            const ip = limiterAddress(req);
 
             if (!userId || !productId || !(transactionId || withToken) || !platform) {
                 return res.status(400).json({
