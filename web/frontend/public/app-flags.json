@@ -1,4 +1,5 @@
 {
   "supporter_offer": false,
-  "in_app_update": false
+  "in_app_update": false,
+  "install_referrer_read": false
 }

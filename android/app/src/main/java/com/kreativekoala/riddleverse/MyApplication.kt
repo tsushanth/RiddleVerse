@@ -52,6 +52,7 @@ class MyApplication : Application() {
         PuzzleEvents.init(this)
         Funnel.init(this)
         Retention.init(this)
+        com.kreativekoala.riddleverse.referrer.InstallReferrer.init(this) // flag-gated, default OFF
         // Play in-app update prompt: OFF unless the remote flag is on; its work runs on its own thread.
         InAppUpdate.init(this)
 

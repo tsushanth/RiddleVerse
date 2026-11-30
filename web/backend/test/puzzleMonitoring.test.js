@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import express from 'express';
 import cors from 'cors';
 import { createPuzzleMonitoringRouters } from '../routes/puzzleMonitoring.routes.js';
-import { validatePayload, createLimiter, buildAdminPuzzles, computeAlerts, NEW_WAVE_TYPES, FUNNEL_STEPS, WEB_PLAY_EVENT_TYPES } from '../services/puzzleMonitoring.js';
+import { validatePayload, createLimiter, buildAdminPuzzles, computeAlerts, NEW_WAVE_TYPES, FUNNEL_STEPS, WEB_PLAY_EVENT_TYPES, INSTALL_REFERRER_LABELS } from '../services/puzzleMonitoring.js';
 
 const NOW = 1_800_000_000_000;
 const good = () => ({ installId: 'abc', platform: 'web', events: [{ type: 'start', puzzleType: 'sudoku' }] });
@@ -379,4 +380,50 @@ test('web_play: ingest stores rows anonymously even when a bearer token is sent'
 test('web_play: does not change the puzzle summary starts/completes (counted by their own event types)', () => {
     const out = buildAdminPuzzles({ puzzles: [{ puzzleType: 'sudoku', starts: 3, completes: 1 }] }, { days: 7, platform: 'all' }, NOW);
     assert.equal(out.byPuzzle.find((p) => p.puzzleType === 'sudoku').starts, 3);
+});
+
+test('install_referrer: app-scoped channel event keeps only a label from the closed set', async () => {
+    const s = await boot();
+    const ok = (channel) => ({ installId: 'abc', platform: 'android', events: [{ type: 'install_referrer', puzzleType: 'app', channel }] });
+    const labels = ['organic', 'invite', 'share', 'web', 'ads', 'other', 'none'];
+    for (const label of labels) {
+        const r = await post(s.base, ok(label));
+        assert.equal(r.status, 202, label);
+    }
+    assert.deepEqual(s.client.inserted.map((r) => r.channel), labels);
+    assert.ok(s.client.inserted.every((r) => r.event_type === 'install_referrer' && r.puzzle_type === 'app'));
+    // anything that is not one of the labels is stored as 'other', never raw and never null (an invite code, a url or a
+    // free-form share channel such as "telegram" must not become a value of its own in the cohort view)
+    for (const bad of ['ref=AB12 https://x.example/?utm=1', 'telegram', 'Share', 'banner', '', 5, null]) {
+        await post(s.base, ok(bad));
+        assert.equal(s.client.inserted.at(-1).channel, 'other', String(bad));
+    }
+    // a real puzzle type is not accepted for this event: it is install-level
+    assert.equal((await post(s.base, { installId: 'abc', platform: 'android', events: [{ type: 'install_referrer', puzzleType: 'sudoku', channel: 'share' }] })).status, 400);
+    // web clients cannot report it
+    assert.equal((await post(s.base, { installId: 'abc', platform: 'web', events: [{ type: 'install_referrer', puzzleType: 'app', channel: 'share' }] })).status, 400);
+    s.close();
+});
+
+// The install-referrer label scheme is shared with the Android reader and the share-page link builder through one fixture
+// (test/fixtures/install-referrer-labels.json) and one doc (docs/install-referrer.md). These tests pin the server side of it.
+const referrerFixture = JSON.parse(fs.readFileSync(new URL('./fixtures/install-referrer-labels.json', import.meta.url), 'utf8'));
+
+test('install_referrer scheme: the server label set is exactly the shared fixture label set', () => {
+    assert.deepEqual([...INSTALL_REFERRER_LABELS].sort(), [...referrerFixture.labels].sort());
+    // every label some fixture case produces is a label the server accepts, and every label has a case
+    assert.deepEqual([...new Set(referrerFixture.cases.map((c) => c.label))].sort(), [...INSTALL_REFERRER_LABELS].sort());
+});
+
+test('install_referrer scheme: every fixture label passes validatePayload unchanged', () => {
+    for (const label of referrerFixture.labels) {
+        const r = validatePayload({ installId: 'abc', platform: 'android', events: [{ type: 'install_referrer', puzzleType: 'app', channel: label }] });
+        assert.equal(r.events[0].channel, label);
+    }
+});
+
+test('install_referrer scheme: docs/install-referrer.md names every label', () => {
+    const doc = fs.readFileSync(new URL('../../../docs/install-referrer.md', import.meta.url), 'utf8');
+    for (const label of referrerFixture.labels) assert.ok(doc.includes(`\`${label}\``), `doc mentions ${label}`);
+    assert.ok(doc.includes('install-referrer-labels.json'));
 });

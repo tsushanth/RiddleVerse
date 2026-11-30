@@ -127,6 +127,11 @@ object PuzzleEvents {
         emit(PuzzleEvent("telegram_cta", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = surface))
     }
 
+    /** Once per install (flag-gated): [source] is the `referrer_source` label from [com.kreativekoala.riddleverse.referrer.InstallReferrerParser]. */
+    fun installReferrer(source: String) = guarded {
+        emit(PuzzleEvent("install_referrer", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = source))
+    }
+
     /** Handled exception around puzzle generation. Pass only a short message, never user content. */
     fun error(puzzleType: String?, difficulty: String?, message: String?) = guarded {
         val sid = PuzzleEventsClient.newId()
