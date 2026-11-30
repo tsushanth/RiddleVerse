@@ -68,8 +68,7 @@ object PuzzleEvents {
         if (client != null) return
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         enabledFlag = prefs.getBoolean("enabled", true)
-        var id = prefs.getString("install_id", null)
-        if (id.isNullOrEmpty()) { id = UUID.randomUUID().toString(); prefs.edit().putString("install_id", id).apply() }
+        val id = readOrCreateInstallId(prefs)
         // Set on Firebase Test Lab devices, which also run Play's pre-launch checks: the server labels those events.
         val testLab = try { android.provider.Settings.System.getString(app.contentResolver, "firebase.test.lab") == "true" } catch (_: Throwable) { false }
         client = PuzzleEventsClient(
@@ -78,6 +77,23 @@ object PuzzleEvents {
             tokenProvider = { null }, // events are anonymous: no account id is attached (privacy)
             enabled = { enabledFlag }
         )
+    }
+
+    /**
+     * The anonymous install id every event carries, for the push token registration (second campaign switch only). Null when
+     * the analytics switch is off: the player who turned events off does not get an id sent anywhere. Reads preferences: call
+     * from a background thread.
+     */
+    fun installIdForPush(context: Context): String? = try {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean("enabled", true)) readOrCreateInstallId(prefs) else null
+    } catch (_: Throwable) { null }
+
+    @Synchronized
+    private fun readOrCreateInstallId(prefs: android.content.SharedPreferences): String {
+        var id = prefs.getString("install_id", null)
+        if (id.isNullOrEmpty()) { id = UUID.randomUUID().toString(); prefs.edit().putString("install_id", id).apply() }
+        return id
     }
 
     fun setEnabled(enabled: Boolean) {
@@ -120,6 +136,27 @@ object PuzzleEvents {
     /** The app was opened from a link: [target] = a puzzle type, or "app"; [channel] = the link's src (share, telegram, auth, ...). */
     fun deepLinkOpen(target: String?, channel: String) = guarded {
         emit(PuzzleEvent("deeplink_open", target ?: "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = channel))
+    }
+
+    /** Where the two push events go; replaced by tests. */
+    internal var pushSink: (PuzzleEvent) -> Unit = { emit(it) }
+
+    /**
+     * The player tapped a campaign push. [campaignId] is the push's campaign slug (null when absent or malformed). Nothing happens
+     * while the campaign flag is off.
+     */
+    fun pushOpened(context: Context, campaignId: String?) = guarded {
+        if (!PushCampaignFlag.isOn(context)) return@guarded
+        pushSink(PuzzleEvent("push_opened", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
+    }
+
+    /**
+     * A campaign push reached the running app (foreground only: in the background the system shows it without the app).
+     * Nothing happens while the campaign flag is off.
+     */
+    fun pushReceived(context: Context, campaignId: String?) = guarded {
+        if (!PushCampaignFlag.isOn(context)) return@guarded
+        pushSink(PuzzleEvent("push_received", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = campaignId))
     }
 
     /** A Telegram promo (banner, result card, daily card, settings row) was tapped. [surface] is the label of the place. */

@@ -55,7 +55,7 @@ class FCMTokenManager(private val context: Context) {
             }
 
             val token = task.result
-            Log.d(TAG, "FCM Token retrieved: ${token.take(20)}...")
+            Log.d(TAG, "FCM token retrieved")
 
             // Send token to server
             sendTokenToServer(token, force = false)
@@ -114,7 +114,7 @@ class FCMTokenManager(private val context: Context) {
                 FirebaseMessaging.getInstance().token.addOnCompleteListener { getTask ->
                     if (getTask.isSuccessful) {
                         val newToken = getTask.result
-                        Log.d(TAG, "New FCM token retrieved: ${newToken.take(20)}...")
+                        Log.d(TAG, "New FCM token retrieved")
                         sendTokenToServer(newToken, force = true)
                     } else {
                         Log.e(TAG, "Failed to get new FCM token", getTask.exception)

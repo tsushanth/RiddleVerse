@@ -2703,6 +2703,13 @@ class HomeActivity : AppCompatActivity() {
         InAppUpdate.onFlowResult(it.resultCode)
     }
 
+    override fun onStart() {
+        super.onStart()
+        // Staged push campaigns (flag push_campaign, off by default): while the flag is off this does nothing at all. When on, the
+        // token is sent again at most every 12 h per process, so the server's "last used" time of this device stays fresh.
+        PushCampaignFlag.onHomeStart(this)
+    }
+
     override fun onResume() {
         super.onResume()
         InAppUpdate.onHomeResumed(this, updateLauncher)

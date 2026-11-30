@@ -27,7 +27,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        Log.d(TAG, "New FCM token received: $token")
+        Log.d(TAG, "New FCM token received")
 
         PushRegistration.send(this, token)
     }
@@ -42,6 +42,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             "puzzle_ready" -> handlePuzzleReadyNotification(remoteMessage)
             "test" -> handleTestNotification(remoteMessage)
             DailyReminder.PUSH_TYPE -> handleDailyReminder(remoteMessage)
+            PushCampaign.TYPE -> handleCampaign(remoteMessage)
             else -> handleGenericNotification(remoteMessage)
         }
     }
@@ -112,6 +113,27 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             putExtra("type", DailyReminder.PUSH_TYPE)
         }
         showNotification(title = title, message = body, intent = intent, notificationId = 5)
+    }
+
+    /**
+     * A staged-campaign push received while the app is in the foreground (in the background the system shows it and the app
+     * only sees the tap). Counts push_received, then shows the notification; the tap carries the same keys as the system's.
+     * While the remote flag push_campaign is off (default) it is shown like any other generic push and nothing is counted.
+     */
+    private fun handleCampaign(remoteMessage: RemoteMessage) {
+        val open = PushCampaign.accept(
+            { PushCampaignFlag.isOn(this) },
+            remoteMessage.data[PushCampaign.KEY_TYPE], remoteMessage.data[PushCampaign.KEY_CAMPAIGN_ID], remoteMessage.data[PushCampaign.KEY_DEEP_LINK],
+        )
+        if (open == null) { handleGenericNotification(remoteMessage); return }
+        PuzzleEvents.pushReceived(this, open.campaignId)
+        val title = remoteMessage.notification?.title ?: return
+        val body = remoteMessage.notification?.body ?: return
+        val intent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            remoteMessage.data.forEach { (k, v) -> putExtra(k, v) }
+        }
+        showNotification(title = title, message = body, intent = intent, notificationId = 6)
     }
 
     private fun handleTestNotification(remoteMessage: RemoteMessage) {

@@ -100,6 +100,21 @@ class MainActivity : AppCompatActivity() {
             if (openPuzzleLink("daily")) return
         }
 
+        // A tap on a staged-campaign push (data keys arrive as extras): count it once, then open the screen it points at.
+        // Only while the remote flag push_campaign is on; otherwise the extras are ignored and the app opens as it always did.
+        val campaign = PushCampaign.accept(
+            { PushCampaignFlag.isOn(this) },
+            intent?.getStringExtra(PushCampaign.KEY_TYPE), intent?.getStringExtra(PushCampaign.KEY_CAMPAIGN_ID), intent?.getStringExtra(PushCampaign.KEY_DEEP_LINK),
+        )
+        if (campaign != null) {
+            if (savedInstanceState == null) PuzzleEvents.pushOpened(this, campaign.campaignId)
+            when (campaign.target) {
+                PushCampaign.Target.DAILY -> if (openPuzzleLink("daily")) return
+                PushCampaign.Target.NEWEST_GAME -> if (openNewestGame()) return
+                PushCampaign.Target.HOME -> Unit
+            }
+        }
+
         // Incoming links: a custom game, a built-in puzzle page (/play/<type>), or the Telegram bot's one-time /link code.
         // Parsing lives in DeepLinkRouter (unit tested). Every recognised link is counted once as deeplink_open.
         val deepLink = DeepLinkRouter.parse(intent?.data)
@@ -170,6 +185,29 @@ class MainActivity : AppCompatActivity() {
         }
         startActivities(arrayOf(home, next))
         finish()
+        return true
+    }
+
+    /**
+     * The newest community game, with Home underneath. Looks the game up first (a few seconds at most); if that fails the player
+     * lands on the normal start screen instead. False = not handled (a brand-new device sees the first-run screen first).
+     */
+    private fun openNewestGame(): Boolean {
+        val user = FirebaseAuth.getInstance().currentUser
+        if (user == null && !GuestPrefs.isStarted(this)) return false
+        setContent { RvActivityTheme { DeepLinkLoadingScreen() } }
+        CoroutineScope(Dispatchers.IO).launch {
+            val gameId = try {
+                val request = Request.Builder().url("$SERVER_URL/api/game-creation/browse?sort=newest&limit=1&offset=0").get().build()
+                httpClient.newCall(request).execute().use { if (it.isSuccessful) PushCampaign.firstGameId(it.body?.string()) else null }
+            } catch (e: Exception) { null }
+            runOnUiThread {
+                if (gameId == null) { navigateToDefaultScreen(); return@runOnUiThread }
+                startActivity(Intent(this@MainActivity, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                ChromeGameLauncher.launchGame(this@MainActivity, gameId, user?.uid)
+                finish()
+            }
+        }
         return true
     }
 
