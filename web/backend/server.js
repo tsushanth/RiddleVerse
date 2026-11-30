@@ -57,6 +57,7 @@ import { initializeDailyPuzzleSystem } from './services/dailyPuzzleCacheSetup.js
 import { firebaseStreakNotificationService } from './services/firebaseStreakNotificationService.js';
 import { remixDigestService } from './services/remixDigestService.js';
 import { startNewPlayerReminder } from './services/newPlayerReminder.js';
+import { createPushCampaignRouter } from './routes/pushCampaign.routes.js';
 import { mountUpdateNudge } from './routes/updateNudge.mount.js';
 import { admin as firebaseApp } from './config/firebaseAdmin.js';
 import { startForgeSessionSweeper, startForgeInvariantMonitor } from './services/forgeSessionService.js';
@@ -322,6 +323,8 @@ app.use('/api/auth', authLinkRoutes);
 app.use('/api/daily-puzzles', dailyPuzzlesRoutes);
 // Alias: the shipped Android and iOS apps post FCM tokens to /register-fcm-token. Same handler, validation and limiter as the /api/daily-puzzles route.
 app.post('/register-fcm-token', fcmTokenRegisterLimiter, registerFcmTokenHandler);
+// Staged push campaign tick, for an external scheduler. Closed without PUSH_CAMPAIGN_TICK_SECRET; sends nothing unless PUSH_CAMPAIGN_ENABLED=true (services/pushCampaign.js).
+app.use('/api/push-campaign', createPushCampaignRouter({ db: supabase, messaging: () => firebaseApp.messaging() }));
 app.use("/api/puzzles", puzzleRoutes);
 app.use("/api/puzzles", dailyPuzzlesBulkRoutes); // GET /api/puzzles/daily
 
