@@ -131,7 +131,7 @@ private fun DailyPuzzleRoot(day: Long, onClose: () -> Unit) {
                     val secs = ((SystemClock.elapsedRealtime() - (if (startedAt < 0) SystemClock.elapsedRealtime() else startedAt)) / 1000).toInt()
                     val record = DailyPuzzleStore.recordSolve(context, day, spec.type, secs)
                     AnalyticsManager.getInstance()?.track(
-                        AnalyticsEvent("daily_puzzle_solved", mapOf("number" to spec.number, "type" to spec.type, "seconds" to secs, "attempts" to record.result.attempts))
+                        AnalyticsEvent("daily_puzzle_solved", mapOf<String, Any>("number" to spec.number, "type" to spec.type, "seconds" to secs, "attempts" to record.result.attempts) + WinnableFirst.solveProps(context, spec.day))
                     )
                     if (record.firstSolve) Funnel.dailySolved(record.result.streak)
                     WinnableFirst.markWon(context, spec.type)

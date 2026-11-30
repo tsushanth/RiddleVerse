@@ -119,8 +119,27 @@ class WinnableFirstLogicTest {
         assertEquals("Medium", next.difficulty); assertTrue(next.newlyServed)
     }
 
+    @Test fun pinStoresOneValueSoItNeverGrows() {
+        val store = HashMap<String, String>()
+        val get = { k: String -> store[k] }
+        val put = { k: String, v: String -> store[k] = v }
+        for (day in 20_400L..20_430L) DailyDifficulty.pinned(day, armOn = true, hasWonGame = false, get = get, put = put)
+        assertEquals(1, store.size)
+        assertEquals("20430:Easy", store[DailyDifficulty.PIN_KEY])
+    }
+
+    @Test fun pinnedLevelOnlyAnswersForItsOwnDay() {
+        assertEquals("Easy", DailyDifficulty.pinnedLevel("7:Easy", 7))
+        assertEquals("Medium", DailyDifficulty.pinnedLevel("7:Medium", 7))
+        assertNull(DailyDifficulty.pinnedLevel("7:Easy", 8))
+        assertNull(DailyDifficulty.pinnedLevel("7:Hard", 7))
+        assertNull(DailyDifficulty.pinnedLevel("garbage", 7))
+        assertNull(DailyDifficulty.pinnedLevel("7:Easy:x", 7))
+        assertNull(DailyDifficulty.pinnedLevel(null, 7))
+    }
+
     @Test fun pinnedValueIgnoresGarbageInTheStore() {
-        val store = hashMapOf("daily_difficulty_5" to "Impossible")
+        val store = hashMapOf(DailyDifficulty.PIN_KEY to "5:Impossible")
         val r = DailyDifficulty.pinned(5, armOn = true, hasWonGame = false, get = { store[it] }, put = { k, v -> store[k] = v })
         assertEquals("Easy", r.difficulty)
     }
@@ -128,10 +147,12 @@ class WinnableFirstLogicTest {
     // ---- New row ----
 
     @Test fun newRowTodayLeadsWithGamesThatAreNotFinished() {
-        // Documents the problem: Crowns, Trail, Linkup, Riddles first, then Word Hive, Sudoku, Tube Tint, Pixel Logic ...
-        assertEquals(listOf("crowns", "trail", "linkup", "riddles"), newRowToday.take(4).map { it.type })
-        assertEquals(23, newRowToday.size)
-        assertTrue(newRowToday.take(6).count { FirstSessionStats.isBlocked(it.type) } >= 3)
+        // Documents the problem on a fixed list (the real catalog grows and must not break this test): the row as Home builds it
+        // today led with Crowns, Trail, Linkup, Riddles, then Word Hive, Sudoku, Tube Tint, Pixel Logic ...
+        val today = listOf("crowns", "trail", "linkup", "riddles", "wordhive", "sudoku", "tubetint", "pixellogic").map { g(it) }
+        assertTrue(today.take(6).count { FirstSessionStats.isBlocked(it.type) } >= 3)
+        assertFalse(FirstSessionPlan.newRow(today, early = true, armOn = true).any { FirstSessionStats.isBlocked(it.type) })
+        assertEquals("riddles", FirstSessionPlan.newRow(today, early = true, armOn = true).first().type)
     }
 
     @Test fun firstSessionNewRowIsShortAndNeverContainsABlockedGame() {
@@ -251,6 +272,47 @@ class WinnableFirstLogicTest {
     }
 
     // ---- event labels ----
+
+    // ---- what to keep of the fetched file ----
+
+    private fun body(p: Int?) = if (p == null) """{"supporter_offer": false}""" else """{"supporter_offer": false, "winnable_first_percent": $p}"""
+
+    @Test fun fileSayingTheBuildDefaultStoresNothing() {
+        assertEquals(CacheUpdate.None, WinnableRemote.cacheUpdate(body(0), cached = null, buildDefault = 0))
+        assertEquals(CacheUpdate.None, WinnableRemote.cacheUpdate(body(null), cached = null, buildDefault = 0))
+    }
+
+    @Test fun fileWithAnotherValueIsStoredOnceAndNotRewritten() {
+        assertEquals(CacheUpdate.Put(25), WinnableRemote.cacheUpdate(body(25), cached = null, buildDefault = 0))
+        assertEquals(CacheUpdate.Put(50), WinnableRemote.cacheUpdate(body(50), cached = 25, buildDefault = 0))
+        assertEquals(CacheUpdate.None, WinnableRemote.cacheUpdate(body(25), cached = 25, buildDefault = 0))
+    }
+
+    @Test fun fileBackToTheDefaultOrWithoutTheKeyClearsTheStoredValue() {
+        assertEquals(CacheUpdate.Clear, WinnableRemote.cacheUpdate(body(0), cached = 25, buildDefault = 0))
+        assertEquals(CacheUpdate.Clear, WinnableRemote.cacheUpdate(body(null), cached = 25, buildDefault = 0))
+    }
+
+    @Test fun failedFetchKeepsTheStoredValue() {
+        assertEquals(CacheUpdate.None, WinnableRemote.cacheUpdate(null, cached = 25, buildDefault = 0))
+    }
+
+    @Test fun fileCanSwitchOffABuildThatDefaultsOn() {
+        // build default 10, file says 0: 0 must be kept, because dropping it would bring the default of 10 back
+        assertEquals(CacheUpdate.Put(0), WinnableRemote.cacheUpdate(body(0), cached = null, buildDefault = 10))
+        assertEquals(CacheUpdate.Clear, WinnableRemote.cacheUpdate(body(10), cached = 0, buildDefault = 10))
+    }
+
+    @Test fun effectiveAfterTheUpdateIsAlwaysTheFilesValue() {
+        for (build in listOf(0, 10)) for (file in listOf(null, 0, 10, 40)) for (cached in listOf(null, 0, 10, 40)) {
+            val after = when (val u = WinnableRemote.cacheUpdate(body(file), cached, build)) {
+                CacheUpdate.None -> cached
+                CacheUpdate.Clear -> null
+                is CacheUpdate.Put -> u.percent
+            }
+            assertEquals("build=$build file=$file cached=$cached", file ?: build, WinnableRemote.effective(after, build))
+        }
+    }
 
     @Test fun labelsFitTheServerRule() {
         val re = Regex("^[a-z0-9_]{1,24}$")

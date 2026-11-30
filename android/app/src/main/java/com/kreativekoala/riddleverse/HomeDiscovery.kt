@@ -98,22 +98,17 @@ private fun RowHeader(title: String, subtitle: String? = null, badge: String? = 
 @Composable
 fun NewGamesRow(onPuzzleTypeSelected: (String) -> Unit) {
     val context = LocalContext.current
-    // Winnable first impressions (flag off = this row exactly as before): an early player in the group gets a short row that leads with a
-    // game people finish. While the flag can change the row, start empty so the row does not flash in its old order first.
-    val mayChange = BuildConfig.DEBUG || BuildConfig.WINNABLE_FIRST_PERCENT > 0
-    val games by produceState(initialValue = if (mayChange) emptyList<GameRef>() else DiscoveryCatalog.newGames(registryRefs())) {
-        value = withContext(Dispatchers.IO) {
-            val all = DiscoveryCatalog.newGames(registryRefs())
-            try {
-                if (!WinnableFirst.experimentActive(context)) return@withContext all
-                WinnableFirst.noteArm(context)
-                val early = WinnableFirst.isEarly(context)
-                val on = WinnableFirst.isOn(context)
-                val row = FirstSessionPlan.newRow(all, early, on)
-                if (early) WinnableFirst.noteNewRowLead(context, on, row.firstOrNull()?.type ?: all.firstOrNull()?.type)
-                row
-            } catch (_: Throwable) { all }
+    // Winnable first impressions. Flag off (percent 0 as last read at startup): exactly the row as before, built in place with
+    // no background work. Otherwise start empty and fill from IO, so the row does not flash in its old order first. The choice
+    // is made once per entry so the row cannot change shape mid-session when the file is fetched.
+    val experiment = remember { WinnableFirst.percentInMemory() > 0 }
+    val games = if (!experiment) {
+        remember { DiscoveryCatalog.newGames(registryRefs()) }
+    } else {
+        val state by produceState(initialValue = emptyList<GameRef>()) {
+            value = withContext(Dispatchers.IO) { WinnableFirst.newGamesRow(context, DiscoveryCatalog.newGames(registryRefs())) }
         }
+        state
     }
     if (games.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -136,9 +131,6 @@ fun NewGamesRow(onPuzzleTypeSelected: (String) -> Unit) {
     }
 }
 
-/** [measuredSource]: null = not measured; true = picks from the measured list; false = today's picks for the comparison group. */
-private class ForYouPicks(val picks: List<ForYouPick>, val measuredSource: Boolean?)
-
 /** "Picked for you": last played, similar games, easy wins; quick-win starters on a fresh install. */
 @Composable
 fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
@@ -151,7 +143,7 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
         owner.lifecycle.addObserver(obs)
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
-    val result by produceState(initialValue = ForYouPicks(emptyList(), null), resumes) {
+    val result by produceState(initialValue = WinnableFirst.ForYouPicks(emptyList(), null), resumes) {
         value = withContext(Dispatchers.IO) {
             val history = try {
                 UserStatsManager.getInstance(context).getAllUserStats().map { (type, s) ->
@@ -161,15 +153,8 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
                 emptyList()
             }
             val legacy = ForYouRanking.rank(history, registryRefs(), { PuzzleRecommendations.getRecommendationsFor(it) })
-            // Winnable first impressions: an early player in the group gets starter picks from games people finish; the
-            // comparison group keeps today's picks and is only counted. Flag off: always today's picks.
-            try {
-                if (!WinnableFirst.experimentActive(context) || !WinnableFirst.isEarly(context)) return@withContext ForYouPicks(legacy, null)
-                val measured = WinnableFirst.isOn(context)
-                val picks = if (measured) FirstSessionPlan.suggestions(registryRefs(), WinnableFirst.wonTypes(context)).ifEmpty { legacy } else legacy
-                WinnableFirst.noteSuggestion(context, measured, picks.firstOrNull()?.game?.type)
-                ForYouPicks(picks, measured)
-            } catch (_: Throwable) { ForYouPicks(legacy, null) }
+            // Winnable first impressions: flag off (or a player who is not early) returns `legacy` itself, untouched.
+            WinnableFirst.forYouPicks(context, legacy, registryRefs())
         }
     }
     val picks = result.picks

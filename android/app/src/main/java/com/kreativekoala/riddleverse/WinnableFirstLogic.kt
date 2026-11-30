@@ -107,6 +107,28 @@ object WinnableRemote {
 
     /** The cached file value if there is one, else the build default. */
     fun effective(remote: Int?, buildDefault: Int): Int = WinnableArm.clampPercent(remote ?: buildDefault)
+
+    /**
+     * What to do with the cached value after a fetch of the file ([body] null = the fetch failed). A value equal to the build
+     * default is not worth storing (the build default gives the same percent), so with the file at 0 and a build default of 0
+     * nothing is ever written. [effective] of the result is always the file's value, or the build default if the file has none.
+     */
+    fun cacheUpdate(body: String?, cached: Int?, buildDefault: Int): CacheUpdate {
+        if (body == null) return CacheUpdate.None
+        val v = parsePercent(body)
+        val want = if (v == null || v == WinnableArm.clampPercent(buildDefault)) null else v
+        return when {
+            want == cached -> CacheUpdate.None
+            want == null -> CacheUpdate.Clear
+            else -> CacheUpdate.Put(want)
+        }
+    }
+}
+
+sealed class CacheUpdate {
+    object None : CacheUpdate()
+    object Clear : CacheUpdate()
+    data class Put(val percent: Int) : CacheUpdate()
 }
 
 /** Staged exposure by a hash of the anonymous install id: the same install always lands in the same place. */
@@ -138,17 +160,25 @@ object DailyDifficulty {
     /** Easy for a game the player has never won, Medium after the first win (and for everyone while the flag is off). Never Hard. */
     fun pick(armOn: Boolean, hasWonGame: Boolean): String = if (armOn && !hasWonGame) EASY else MEDIUM
 
-    private fun key(day: Long) = "daily_difficulty_$day"
+    /** One stored value, "<day>:<level>": only today's level matters, so the store never grows. */
+    const val PIN_KEY = "daily_pin"
+
+    /** The level in a stored pin when it was made for [day]; null for another day or anything unexpected. */
+    fun pinnedLevel(stored: String?, day: Long): String? {
+        val parts = stored?.split(":") ?: return null
+        if (parts.size != 2 || parts[0] != day.toString()) return null
+        return parts[1].takeIf { it == EASY || it == MEDIUM }
+    }
 
     /**
      * The level served is decided once per day and kept, so a player who wins a game of the same type in between
      * reopens the same board, not a different one. [newlyServed] is true on the call that decided it.
      */
     fun pinned(day: Long, armOn: Boolean, hasWonGame: Boolean, get: (String) -> String?, put: (String, String) -> Unit): PinnedDifficulty {
-        val stored = get(key(day))?.takeIf { it == EASY || it == MEDIUM }
+        val stored = pinnedLevel(get(PIN_KEY), day)
         if (stored != null) return PinnedDifficulty(stored, false)
         val d = pick(armOn, hasWonGame)
-        put(key(day), d)
+        put(PIN_KEY, "$day:$d")
         return PinnedDifficulty(d, true)
     }
 }

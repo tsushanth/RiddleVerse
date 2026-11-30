@@ -82,6 +82,7 @@ object Retention {
     /** Registers a foreground hook: one "app opened" per process start. Never throws. */
     fun init(app: Application) {
         try {
+            io.execute { WinnableFirst.warm(app) } // read the first-impressions percent into memory (a read only; off = 0)
             app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
                 override fun onActivityCreated(a: Activity, b: Bundle?) {}
                 override fun onActivityStarted(a: Activity) {
@@ -116,7 +117,6 @@ object Retention {
             DailyReminder.onAppOpened(c)
             DailyReminder.schedule(c) // idempotent; keeps the alarm alive on devices that dropped it
             Thread { Supporter.refresh(c) }.start() // flag file + entitlement, off the main thread
-            Thread { WinnableFirst.refreshRemote(c) }.start() // the share of installs in the first-impressions group (off = 0)
         } catch (_: Throwable) {
         } finally {
             awayWritten?.countDown() // never leave the card waiting if anything above threw
