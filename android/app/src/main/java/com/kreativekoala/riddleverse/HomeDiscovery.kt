@@ -97,7 +97,19 @@ private fun RowHeader(title: String, subtitle: String? = null, badge: String? = 
 /** Horizontal row of the newest games, with generated card art and a one-line tagline each. */
 @Composable
 fun NewGamesRow(onPuzzleTypeSelected: (String) -> Unit) {
-    val games = remember { DiscoveryCatalog.newGames(registryRefs()) }
+    val context = LocalContext.current
+    // Winnable first impressions. Flag off (percent 0 as last read at startup): exactly the row as before, built in place with
+    // no background work. Otherwise start empty and fill from IO, so the row does not flash in its old order first. The choice
+    // is made once per entry so the row cannot change shape mid-session when the file is fetched.
+    val experiment = remember { WinnableFirst.percentInMemory() > 0 }
+    val games = if (!experiment) {
+        remember { DiscoveryCatalog.newGames(registryRefs()) }
+    } else {
+        val state by produceState(initialValue = emptyList<GameRef>()) {
+            value = withContext(Dispatchers.IO) { WinnableFirst.newGamesRow(context, DiscoveryCatalog.newGames(registryRefs())) }
+        }
+        state
+    }
     if (games.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         RowHeader(stringResource(R.string.home_new_title), stringResource(R.string.home_new_subtitle), stringResource(R.string.home_new_badge))
@@ -131,7 +143,7 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
         owner.lifecycle.addObserver(obs)
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
-    val picks by produceState(initialValue = emptyList<ForYouPick>(), resumes) {
+    val result by produceState(initialValue = WinnableFirst.ForYouPicks(emptyList(), null), resumes) {
         value = withContext(Dispatchers.IO) {
             val history = try {
                 UserStatsManager.getInstance(context).getAllUserStats().map { (type, s) ->
@@ -140,9 +152,12 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
             } catch (e: Exception) {
                 emptyList()
             }
-            ForYouRanking.rank(history, registryRefs(), { PuzzleRecommendations.getRecommendationsFor(it) })
+            val legacy = ForYouRanking.rank(history, registryRefs(), { PuzzleRecommendations.getRecommendationsFor(it) })
+            // Winnable first impressions: flag off (or a player who is not early) returns `legacy` itself, untouched.
+            WinnableFirst.forYouPicks(context, legacy, registryRefs())
         }
     }
+    val picks = result.picks
     if (picks.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         RowHeader(stringResource(R.string.home_foryou_title))
@@ -163,6 +178,7 @@ fun PickedForYouRow(onPuzzleTypeSelected: (String) -> Unit) {
                         width = 132.dp, artHeight = 84.dp, showNewPill = false
                     ) {
                         trackDiscoveryTap("for_you_" + p.reason.name.lowercase(), p.game.type)
+                        result.measuredSource?.let { WinnableFirst.suggestionTap(it, p.game.type) }
                         onPuzzleTypeSelected(p.game.type)
                     }
                 }

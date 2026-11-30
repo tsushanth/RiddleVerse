@@ -82,6 +82,7 @@ object Retention {
     /** Registers a foreground hook: one "app opened" per process start. Never throws. */
     fun init(app: Application) {
         try {
+            io.execute { WinnableFirst.warm(app) } // read the first-impressions percent into memory (a read only; off = 0)
             app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
                 override fun onActivityCreated(a: Activity, b: Bundle?) {}
                 override fun onActivityStarted(a: Activity) {

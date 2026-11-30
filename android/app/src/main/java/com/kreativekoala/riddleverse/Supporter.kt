@@ -109,6 +109,7 @@ object Supporter {
                 } catch (_: Throwable) { null }
                 // Failure keeps the last known value; the timestamp moves so a dead endpoint is not hammered.
                 if (body != null) p.edit().putBoolean(K_FLAG, SupporterRules.parseFlag(body)).apply()
+                WinnableFirst.applyFlagsBody(c, body) // same file, same fetch: the first-impressions percent (no request of its own)
                 p.edit().putLong(K_FLAG_AT, System.currentTimeMillis()).apply()
             }
             RevenueCatBootstrap.instance.getCustomerInfo(object : ReceiveCustomerInfoCallback {

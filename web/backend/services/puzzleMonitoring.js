@@ -16,8 +16,10 @@ export const WEB_PLAY_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 // Sharing and channel events (Android and web): who shared what through which channel, how deep links and the Telegram promos
 // perform. `channel` is a short [a-z0-9_] label (telegram, whatsapp, other, banner, result, settings, ...). share_open, the
 // server-side "someone opened a shared link" event, is written by the server itself and is NOT accepted from clients.
-export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta']);
-const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta']); // may use the reserved puzzle_type 'app'
+// 'winnable' = first-impressions measurement (Android, flagged): channel is a fixed label (arm_on, arm_off, daily_easy, sug_measured, ...),
+// puzzle_type is the game concerned or 'app' for the install-level labels. Nothing else from the client is copied into the row.
+export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta', 'winnable']);
+const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', 'winnable']); // may use the reserved puzzle_type 'app'
 export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
 const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
 // Install-funnel events (no puzzle): puzzle_type is the fixed placeholder 'app'; they carry funnelStep / daysSinceInstall only.
