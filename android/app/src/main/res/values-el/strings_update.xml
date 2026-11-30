@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">Η νέα έκδοση είναι έτοιμη. Κάντε επανεκκίνηση για να ολοκληρωθεί η ενημέρωση.</string>
+    <string name="update_ready_restart">Επανεκκίνηση</string>
+    <string name="update_ready_later">Αργότερα</string>
+</resources>
