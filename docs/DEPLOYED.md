@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## Today's puzzles rotate by date 2026-11-30 22:05 UTC (PR #159, main 79abfd7): quiz-web-frontend v81; Android 189 staged at 20% (unchanged)
+- v80 -> v81 with `flyctl deploy --remote-only` from `web/` of a clean detached checkout of origin/main 79abfd7 (web tree a924e20), image deployment-01M8Q7TVNP11T5N8XW1CATPQEY. No secrets, no migration. Only 3 web files changed since v80 (dailyPuzzleCache.js, a test, package.json). Rollback: `flyctl releases rollback 80 -a quiz-web-frontend`.
+- What changed for users: `GET /api/daily-puzzle-cache/todays-puzzles/:type` no longer returns the same five (the oldest) every day. The window is (UTC epoch day x 5) mod pool size, the same for every player on a date, moving at UTC midnight; pools of 5 or fewer are served whole. The app's first queue for a type changes each day. Server only: builds 188, 189 and older benefit. No Firestore reads or writes.
+- Checked live: trivia/medium count=50 gave a pool of 50; count=5 started at position 36, the formula's value for epoch day 20787, and was 5 consecutive pool entries. Redis and scheduler healthy.
+- Not verified: a device, a signed-in player, the app's first-queue behaviour after the change.
+
 ## Daily "Next puzzle" no longer replays the same set 2026-11-30 21:56 UTC (PR #155, main 6157ff1): quiz-web-frontend v80; Android 189 staged at 20% (unchanged)
 - v79 -> v80 with `flyctl deploy --remote-only` from `web/` of a clean detached checkout of origin/main 6157ff1 (web tree 7538f67), image deployment-01M8Q77Y10KQ557HJDT55EAFQX. No secrets set, no migration applied. Rollback: `flyctl releases rollback 79 -a quiz-web-frontend`.
 - What changed for users: `GET /fetch-next-puzzle-ios/:type` serves a signed-in player today's set once in order, then puzzles from their own regular queue (position kept in the existing `puzzle_progress` table under `daily:<type>`); guests share the anonymous queue, so consecutive presses differ. Server only, so builds 188, 189 and older benefit with no release. No Firestore reads or writes added.
