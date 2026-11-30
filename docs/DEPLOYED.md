@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## Guided tutorials for the remaining 17 games 2026-11-30 02:31 UTC (PRs #144 and #147, main b1384ba): quiz-web-frontend v79; Android 189 staged at 20% (unchanged)
+- v78 -> v79 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main b1384ba (web tree 9c3c1bf). No secrets or migrations. #145 and #146 were closed and replaced by #147 because #144 was squash-merged first.
+- What changed for users: all 23 /play games now have the 'Show me how to play' button and one-time guided sample-board tutorial (Sudoku, Binary Grid, Crowns, Slide Tiles, Word Guess, Word Ladder, Tile Merge, Safe Sweep, Pixel Logic, Piece Pack, Crate Shift, Conduit, Letter Balloons, Code Cracker, Riddles, Disc Tower, Tube Tint are new). Piece Pack and Crate Shift tutorials use tap instead of drag or arrow input.
+- Checked: 394 frontend tests pass, including replays of each scripted step on the game's own logic and a test that every catalog game has a tutorial. Live: /api/health 200; headless Chrome with Do Not Track on production, 13 tutorials (11 new plus Sudoku and Word Guess) auto-open on first visit, walk to the end, nudge on a wrong tap without changing the board, no page errors, no horizontal scroll at phone width.
+- Not verified: Safari, Firefox and real touch devices; no analytics for the tutorial yet.
+
 ## Guided tutorials for Word Hive, Linkup and Trail 2026-11-30 01:42 UTC (PR #142, main bbc95690): quiz-web-frontend v78; Android 189 staged at 20% (unchanged)
 - v77 -> v78 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main bbc95690 (web tree 605e00c), image deployment-01M8N1Q44115XF1HXRM9R9HDNR. No secrets or migrations changed. Rollback: `flyctl releases rollback 77 -a quiz-web-frontend`.
 - What changed for users: /play/wordhive, /play/linkup and /play/trail get the same 'Show me how to play' button and one-time guided tutorial as the three games from v77. The player now supports several taps in order (spell a word, pick four words and press Submit, draw a path) and three more board looks (a honeycomb, word tiles with Submit, a path grid with walls). Word Hive: RAIN and the pangram RETAINS; Linkup: colours, fruits, pets, shapes; Trail: a 3x3 line with a wall.
