@@ -27,7 +27,8 @@ export async function applyEvent({ db, row, type, bounceType, at, report = () =>
     } else if (type === 'email.complained') {
         await checked(where(db.from('update_nudge_ledger').update({ state: 'complained', complained_at: at })));
         await suppressHash(db, { hash: row.email_hash, reason: 'complaint', campaign: row.campaign_id, keyId, at });
-        await checked(db.from('update_nudge_campaigns').update({ state: 'halted', halted_reason: 'complaint', updated_at: at }).eq('campaign_id', row.campaign_id));
+        // a complaint halts the campaign (over any earlier halt) but never undoes a kill
+        await checked(db.from('update_nudge_campaigns').update({ state: 'halted', halted_reason: 'complaint', updated_at: at }).eq('campaign_id', row.campaign_id).neq('state', 'killed'));
         report('update_nudge', new Error('campaign halted: complaint'), { campaign: row.campaign_id });
     }
 }
@@ -38,23 +39,43 @@ export async function storeEvent(db, event) {
     if (res.error && res.error.code !== '23505') throw new Error('event write failed');
 }
 
+/** How long an event that matched no ledger row is kept waiting for its row. A mail is recorded within seconds, so a delivered event older than this is not ours. */
+export const UNMATCHED_KEEP_DAYS = 7;
+/** Bounce and complaint events can still matter (a mail recorded late through `reconcile`), so they wait longer. */
+export const UNMATCHED_KEEP_DAYS_SERIOUS = 60;
+const DAY_MS = 86400e3;
+const LOOKUP_CHUNK = 100;
+
 /**
  * Matches stored events that found no ledger row when they arrived (the mail was still being recorded) and applies them.
- * Returns how many were matched. Events that still match nothing stay for the next call.
+ * Returns how many were matched. Events that still match nothing stay for the next call, until they expire: a delivered
+ * event after UNMATCHED_KEEP_DAYS, a bounce or complaint after UNMATCHED_KEEP_DAYS_SERIOUS. Matched events are never
+ * deleted. Expired events are removed on a best-effort basis and are never read either way. Ledger lookups go in chunks.
  */
 export async function rematchPending({ db, at, report = () => {} }) {
-    const pending = await allRows((a, b) => db.from('update_nudge_webhook_events').select('*', COUNT).eq('matched', false).order('event_id', { ascending: true }).range(a, b), 'pending event');
+    const nowMs = Date.parse(at) || Date.now();
+    const keepDelivered = new Date(nowMs - UNMATCHED_KEEP_DAYS * DAY_MS).toISOString();
+    const keepSerious = new Date(nowMs - UNMATCHED_KEEP_DAYS_SERIOUS * DAY_MS).toISOString();
+    try {
+        await db.from('update_nudge_webhook_events').delete().eq('matched', false).eq('event_type', 'email.delivered').lte('received_at', keepDelivered);
+        await db.from('update_nudge_webhook_events').delete().eq('matched', false).lte('received_at', keepSerious);
+    } catch { /* expiry is housekeeping: a failure here must not stop a run */ }
+    const waiting = await allRows((a, b) => db.from('update_nudge_webhook_events').select('*', COUNT).eq('matched', false).gte('received_at', keepSerious).order('event_id', { ascending: true }).range(a, b), 'pending event');
+    const pending = waiting.filter((ev) => ev.email_id && isHandled(ev.event_type) && !(ev.event_type === 'email.delivered' && String(ev.received_at) < keepDelivered));
     let matched = 0;
-    for (const ev of pending) {
-        if (!ev.email_id || !isHandled(ev.event_type)) continue;
-        const found = await db.from('update_nudge_ledger').select('*').eq('provider_message_id', ev.email_id).limit(1);
+    for (let i = 0; i < pending.length; i += LOOKUP_CHUNK) {
+        const chunk = pending.slice(i, i + LOOKUP_CHUNK);
+        const found = await db.from('update_nudge_ledger').select('*').in('provider_message_id', [...new Set(chunk.map((ev) => ev.email_id))]);
         if (found.error) throw new Error('ledger read failed');
-        const row = found.data?.[0];
-        if (!row) continue;
-        await applyEvent({ db, row, type: ev.event_type, bounceType: ev.bounce_type, at, report });
-        const done = await db.from('update_nudge_webhook_events').update({ matched: true, campaign_id: row.campaign_id }).eq('event_id', ev.event_id);
-        if (done.error) throw new Error('event write failed');
-        matched++;
+        const byId = new Map((found.data || []).map((r) => [r.provider_message_id, r]));
+        for (const ev of chunk) {
+            const row = byId.get(ev.email_id);
+            if (!row) continue;
+            await applyEvent({ db, row, type: ev.event_type, bounceType: ev.bounce_type, at, report });
+            const done = await db.from('update_nudge_webhook_events').update({ matched: true, campaign_id: row.campaign_id }).eq('event_id', ev.event_id);
+            if (done.error) throw new Error('event write failed');
+            matched++;
+        }
     }
     return matched;
 }

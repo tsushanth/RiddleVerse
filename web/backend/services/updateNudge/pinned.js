@@ -14,9 +14,9 @@ const BODY = /^[\x09\x0a\x0d\x20-\x7e]*$/;    // printable ASCII plus tab and li
 export const isAsciiLine = (v) => typeof v === 'string' && LINE.test(v);
 export const isAsciiBody = (v) => typeof v === 'string' && BODY.test(v);
 
-/** The public base must be plain https on an allowed host: no port, credentials, path or query. */
+/** The public base must be plain, lower-case https on an allowed host: no port, credentials, path or query (config lower-cases and trims it first). */
 export function publicBaseOk(base) {
-    if (!isAsciiLine(base)) return false;
+    if (!isAsciiLine(base) || base !== base.toLowerCase() || base !== base.trim()) return false;
     let u;
     try { u = new URL(base); } catch { return false; }
     return u.protocol === 'https:' && ALLOWED_PUBLIC_HOSTS.includes(u.hostname) && !u.port && !u.username && !u.password && !u.search && !u.hash && u.pathname === '/' && !/[?#]/.test(base);

@@ -4,6 +4,7 @@
 import { verifyToken } from './tokens.js';
 import { playLink } from './template.js';
 import { verifySvix } from './resend.js';
+import { ALLOWED_FROM_ADDRESS } from './pinned.js';
 import { applyEvent, storeEvent, suppressHash, isHandled, SELFTEST } from './events.js';
 
 const page = (title, body) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head><body style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;line-height:1.5;color:#222;">${body}</body></html>`;
@@ -70,6 +71,9 @@ export function createHandlers({ db, keys, config, now = () => new Date(), repor
                 if (found.error) throw new Error('ledger read failed');
                 const row = found.data?.[0];
                 if (row) await applyEvent({ db, row, type: event.type, bounceType, at, report });
+                // Webhooks are account-wide: an event that names another sender and matches none of our mails is not ours, so it is not kept
+                const from = event.data?.from;
+                if (!row && typeof from === 'string' && from.trim() && !from.toLowerCase().includes(ALLOWED_FROM_ADDRESS)) return res.status(200).send('ok');
                 await storeEvent(db, { event_id: eventId, event_type: event.type, email_id: messageId.slice(0, 120), bounce_type: bounceType, campaign_id: row ? row.campaign_id : null, selftest: false, matched: Boolean(row), received_at: at });
             } catch (err) {
                 report('update_nudge_webhook', err, {});

@@ -1,8 +1,10 @@
 // Settles what a run could not record: mails the provider accepted whose ledger write failed (and halts that could not be
 // written), as kept in the fallback file. Each entry is written to the ledger and closed with a `reconciled` line. The
-// campaign is re-opened only if it was halted for exactly this reason and nothing is left unsettled.
+// campaign is re-opened only if it was halted for exactly this reason, nothing is left unsettled and no ledger row carries a
+// complaint. A kill or a halt that is already recorded is never overwritten or undone here.
 import { unreconciled, appendFallback } from './fallback.js';
 import { rematchPending } from './events.js';
+import { ledgerRows } from './campaign.js';
 
 const ok = (res) => !res.error && Array.isArray(res.data) && res.data.length === 1;
 
@@ -11,14 +13,20 @@ export async function reconcile({ db, config, now = new Date(), abandonSending =
     const campaignId = config.campaignId;
     const at = now.toISOString();
     const waves = new Set();
-    const out = { reconciled: 0, remaining: 0, sendingRows: 0, abandoned: 0, rehalted: 0, resumed: false };
+    const out = { reconciled: 0, remaining: 0, sendingRows: 0, abandoned: 0, rehalted: 0, resumed: false, resumeRefused: null };
 
     for (const e of unreconciled(file, campaignId)) {
         try {
             if (e.type === 'halt_unrecorded') {
-                const res = await db.from('update_nudge_campaigns').update({ state: 'halted', halted_reason: e.reason, updated_at: at }).eq('campaign_id', campaignId).select('campaign_id');
-                if (!ok(res)) continue;
-                out.rehalted++;
+                // only an active campaign is halted: an earlier kill or halt (a complaint, say) is already the stop, and stays
+                const res = await db.from('update_nudge_campaigns').update({ state: 'halted', halted_reason: e.reason, updated_at: at }).eq('campaign_id', campaignId).eq('state', 'active').select('campaign_id');
+                if (ok(res)) {
+                    out.rehalted++;
+                } else {
+                    const now = res.error ? null : await db.from('update_nudge_campaigns').select('state').eq('campaign_id', campaignId).limit(1);
+                    const state = now && !now.error ? now.data?.[0]?.state : null;
+                    if (state !== 'halted' && state !== 'killed') continue;
+                }
             } else {
                 const found = await db.from('update_nudge_ledger').select('*').eq('campaign_id', campaignId).eq('email_hash', e.hash).limit(1);
                 if (found.error) continue;
@@ -52,7 +60,12 @@ export async function reconcile({ db, config, now = new Date(), abandonSending =
 
     const camp = (await db.from('update_nudge_campaigns').select('*').eq('campaign_id', campaignId).limit(1)).data?.[0];
     if (camp && camp.state === 'halted' && camp.halted_reason === 'ledger_unconfirmed' && out.remaining === 0 && out.sendingRows === 0) {
-        const res = await db.from('update_nudge_campaigns').update({ state: 'active', halted_reason: null, updated_at: at }).eq('campaign_id', campaignId).select('campaign_id');
+        // a complaint anywhere in the campaign's ledger means this was never just a bookkeeping halt
+        try { if ((await ledgerRows(db, campaignId)).some((r) => r.state === 'complained' || r.complained_at)) out.resumeRefused = 'complaint'; } catch { out.resumeRefused = 'ledger_unreadable'; }
+    }
+    if (camp && camp.state === 'halted' && camp.halted_reason === 'ledger_unconfirmed' && out.remaining === 0 && out.sendingRows === 0 && !out.resumeRefused) {
+        // conditional on the state still being the one read: a kill or a complaint halt that lands now is not undone
+        const res = await db.from('update_nudge_campaigns').update({ state: 'active', halted_reason: null, updated_at: at }).eq('campaign_id', campaignId).eq('state', 'halted').eq('halted_reason', 'ledger_unconfirmed').select('campaign_id');
         out.resumed = ok(res);
         // The interrupted wave is closed as partial: its unsent remainder is not sent later, and the next wave's own checks still apply.
         if (out.resumed && waves.size) {

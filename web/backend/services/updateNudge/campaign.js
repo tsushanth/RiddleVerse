@@ -21,6 +21,7 @@ import { checkKeyring } from './keyring.js';
 const HOUR_MS = 3600 * 1000;
 const MIN_SAMPLE = 50;  // the bounce RATE is judged mid-run once this many mails are out
 const WRITE_TRIES = 3;
+export const MIN_WAVE_SHARE = 0.5;  // the next wave needs this share of the previous wave's cap to have been accepted (or an exhausted audience)
 export const SENT_STATES = new Set(['sent', 'bounced', 'complained']);
 const COUNT = { count: 'exact' };
 
@@ -77,8 +78,25 @@ async function confirmed(sleep, attempt) {
     return false;
 }
 
-async function setCampaignState(db, sleep, campaignId, state, reason, at) {
-    return confirmed(sleep, () => db.from('update_nudge_campaigns').update({ state, halted_reason: reason || null, updated_at: at }).eq('campaign_id', campaignId).select('campaign_id'));
+/**
+ * Halts the campaign, but only from `active`: a halt never overwrites a kill or an earlier halt (a complaint stays a
+ * complaint). Returns 'written' when this call halted it, 'already' when it was already halted or killed (that is a
+ * recorded stop too), or 'failed' when the database could not say.
+ */
+export async function haltCampaign(db, sleep, campaignId, reason, at) {
+    for (let n = 1; n <= WRITE_TRIES; n++) {
+        try {
+            const res = await db.from('update_nudge_campaigns').update({ state: 'halted', halted_reason: reason || null, updated_at: at }).eq('campaign_id', campaignId).eq('state', 'active').select('campaign_id');
+            if (!res.error && Array.isArray(res.data) && res.data.length === 1) return 'written';
+            if (!res.error && Array.isArray(res.data) && res.data.length === 0) {
+                const now = await db.from('update_nudge_campaigns').select('state').eq('campaign_id', campaignId).limit(1);
+                const state = now.error ? null : now.data?.[0]?.state;
+                if (state === 'halted' || state === 'killed') return 'already';
+            }
+        } catch { /* a failed write is retried, then reported by the caller */ }
+        if (n < WRITE_TRIES) await sleep(200 * n);
+    }
+    return 'failed';
 }
 
 /** Marks the campaign killed. Says plainly when there is no campaign row to mark. */
@@ -137,6 +155,8 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
         if (campaign.wave_progress?.[wave - 1]?.complete !== true || prev.some((r) => r.state === 'sending')) return { skipped: 'previous_wave_incomplete' };
         if (now.getTime() - Date.parse(last) < Math.max(config.settleHours, config.deliveryWaitHours) * HOUR_MS) return { skipped: 'previous_wave_settling' };
         previousWave = waveEvents(rows, wave - 1);
+        // a tiny or interrupted wave is not a sample: it must have taken at least half of its cap, unless the audience ran out
+        if (campaign.wave_progress?.[wave - 1]?.exhausted !== true && previousWave.accepted < Math.ceil(waveCap(wave - 1) * MIN_WAVE_SHARE)) return { skipped: 'previous_wave_too_small' };
         const decided = previousWave.delivered + previousWave.bounced;
         if (stopReason(summarize(rows), config.maxBounceRate, true) || (decided > 0 && previousWave.bounced / decided >= config.maxBounceRate)) return { skipped: 'previous_wave_not_clean' };
         if (previousWave.delivered < previousWave.accepted * config.minDeliveredShare) return { skipped: 'webhook_silent' };
@@ -151,6 +171,7 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
     let heldOut = 0;
     let unverified = 0;
     let scanned = 0;
+    let ranOut = false;
     for (let i = 0; i < candidates.length && toSend.length < want; i += 100) {
         const chunk = candidates.slice(i, i + 100);
         scanned += chunk.length;
@@ -167,6 +188,8 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
             }
         }
     }
+    // the draw ended because there was nobody left to ask, not because the wanted size was reached
+    if (toSend.length < want) ranOut = true;
 
     let sent = 0;
     let failedSoft = 0;
@@ -174,8 +197,8 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
     let stopped = null;
     const halt = async (reason) => {
         stopped = reason;
-        const written = await setCampaignState(db, sleep, config.campaignId, 'halted', reason, stamp());
-        if (!written) {
+        const written = await haltCampaign(db, sleep, config.campaignId, reason, stamp());
+        if (written === 'failed') {
             // the halt itself could not be recorded: the fallback file keeps later runs from sending
             try { appendFallback(config.fallbackFile, { type: 'halt_unrecorded', id: crypto.randomUUID(), campaign: config.campaignId, reason, wave, at: stamp() }); } catch { log('Update nudge: the halt could not be recorded anywhere'); }
         }
@@ -244,11 +267,11 @@ export async function runWave({ db, auth, mailer, keys, config, wave, size, now 
     if (!stopped) {
         // the wave ran to its end: the next wave may rely on it
         const fresh = await readCampaign();
-        const progress = { ...(fresh?.wave_progress || {}), [wave]: { complete: true, completed_at: stamp(), wanted: want, sent } };
+        const progress = { ...(fresh?.wave_progress || {}), [wave]: { complete: true, completed_at: stamp(), wanted: want, sent, exhausted: ranOut } };
         const marked = await confirmed(sleep, () => db.from('update_nudge_campaigns').update({ wave_progress: progress, updated_at: stamp() }).eq('campaign_id', config.campaignId).select('campaign_id'));
         if (!marked) await halt('ledger_unavailable');
     }
-    const summary = { wave, wanted: want, scanned, sent, failed: failedSoft, heldOut, skippedUnverified: unverified, stopped, audience: counts, previousWave };
+    const summary = { wave, wanted: want, exhausted: ranOut && !stopped, scanned, sent, failed: failedSoft, heldOut, skippedUnverified: unverified, stopped, audience: counts, previousWave };
     log(`Update nudge wave ${wave}: ${sent} sent, ${heldOut} held out, ${unverified} not verified, ${failedSoft} failed${stopped ? `, stopped: ${stopped}` : ''}`);
     return summary;
 }

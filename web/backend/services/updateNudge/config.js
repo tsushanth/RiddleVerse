@@ -64,7 +64,7 @@ export function nudgeConfig(env = process.env) {
         keyId,
         previousKeys: prev.previous,
         keyProblems,
-        publicBase: String(env.UPDATE_NUDGE_PUBLIC_BASE || 'https://puzzleverseai.com').replace(/\/+$/, ''),
+        publicBase: String(env.UPDATE_NUDGE_PUBLIC_BASE || 'https://puzzleverseai.com').trim().toLowerCase().replace(/\/+$/, ''),
         from: env.UPDATE_NUDGE_FROM || null,
         replyTo: env.UPDATE_NUDGE_REPLY_TO || null,
         postalAddress: env.UPDATE_NUDGE_POSTAL_ADDRESS || null,
