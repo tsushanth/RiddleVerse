@@ -8,6 +8,13 @@ const CAGE_TINTS = ['rgba(167,139,250,0.30)', 'rgba(56,189,248,0.28)', 'rgba(251
 // Linkup group colours: easiest to hardest.
 const GROUP_COLORS = { g1: ['#F5C542', '#3B2A00'], g2: ['#6BCF8A', '#0B3B2B'], g3: ['#6AA7FF', '#0B1F4A'], g4: ['#B27DFF', '#fff'] }
 const FOCUS = 'ring-4 ring-yellow-300 motion-safe:animate-pulse'
+// Tones used by the word, slide and ladder boards: [background, text colour].
+const TONES = {
+  right: ['#2DC98E', '#fff'], home: ['#2DC98E', '#fff'], near: ['#F5C542', '#3B2A00'], miss: ['#4B4A5E', '#fff'],
+  tile: ['#6C4CF1', '#fff'], gap: ['rgba(255,255,255,0.05)', '#fff'], typed: ['rgba(255,255,255,0.28)', '#fff'],
+  clue: ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.55)'], action: ['#8B5CF6', '#fff'],
+}
+const FEEDBACK = { right: 'green', near: 'yellow', miss: 'grey' }
 
 function ariaFor(board, i, interactive) {
   const c = board.cells[i]
@@ -17,8 +24,8 @@ function ariaFor(board, i, interactive) {
   let what = ''
   if (board.kind === 'lights') what = c.tone === 'on' ? ', light on' : ', light off'
   else if (board.kind === 'hive') what = `, letter ${c.v}${c.tone === 'center' || c.tone === 'selc' ? ', centre letter' : ''}`
-  else if (c.v) what = `, ${c.v}`
-  else what = ', empty'
+  else if (c.v) what = `, ${c.v}${FEEDBACK[c.tone] ? `, ${FEEDBACK[c.tone]}` : ''}`
+  else what = c.tone === 'gap' ? ', empty space' : ', empty'
   return `${pos}${what}${c.label ? `, cage ${c.label}` : ''}${interactive ? ', tap here' : ''}`
 }
 
@@ -39,6 +46,11 @@ function gridCellStyle(board, i, cageIds) {
     if (r < rows - 1 && wall(i + cols)) style.borderBottom = WALL
     if (r > 0 && wall(i - cols)) style.borderTop = WALL
     return style
+  }
+  const isExtra = i >= rows * cols
+  if (TONES[c.tone] && kind !== 'cages') {
+    const [bg, fg] = TONES[c.tone]
+    return { ...base, background: bg, color: fg, borderRadius: 8, ...(isExtra ? { aspectRatio: 'auto', minHeight: 44, fontSize: 16 } : null), ...(c.tone === 'clue' ? { outline: '2px dashed rgba(255,255,255,0.35)', outlineOffset: -2 } : null) }
   }
   const style = { ...base, background: c.tone === 'given' ? 'rgba(255,255,255,0.28)' : c.tone === 'new' ? 'rgba(45,201,142,0.35)' : 'rgba(255,255,255,0.10)', color: '#fff', borderRadius: 6 }
   if (kind === 'cages') {
@@ -134,6 +146,8 @@ function GridBoard({ board, focus, pending, onCell }) {
         const isFocus = focus.includes(i)
         const interactive = pending && isFocus
         const glyph = kind === 'lights' ? (c.tone === 'on' ? '●' : '○') : c.v
+        const glyphClass = c.tone === 'crown' ? 'text-3xl drop-shadow' : c.tone === 'x' ? 'text-2xl text-white/60' : ''
+        const extra = i >= rows * cols
         const dot = kind === 'trail' && c.v
         return (
           <button
@@ -141,13 +155,13 @@ function GridBoard({ board, focus, pending, onCell }) {
             onClick={() => onCell(i)}
             aria-label={ariaFor(board, i, interactive)}
             className={`relative flex items-center justify-center text-2xl font-extrabold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${isFocus ? FOCUS : ''}`}
-            style={{ ...gridCellStyle(board, i, cageIds), ...pos(r, col) }}
+            style={{ ...gridCellStyle(board, i, cageIds), ...pos(r, col), ...(extra ? { gridColumn: '1 / -1', gridRow: rows + 1 } : null) }}
           >
             {c.label ? <span className="absolute left-1.5 top-1 text-[14px] font-extrabold leading-none text-white" aria-hidden="true">{c.label}</span> : null}
             {dot ? (
               <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-black/40 text-lg">{glyph}</span>
             ) : (
-              <span aria-hidden="true">{glyph}</span>
+              <span aria-hidden="true" className={glyphClass}>{glyph}</span>
             )}
           </button>
         )
