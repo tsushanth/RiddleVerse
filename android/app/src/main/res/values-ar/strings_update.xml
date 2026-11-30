@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">نسخة جديدة جاهزة. أعد التشغيل لإكمال التحديث.</string>
+    <string name="update_ready_restart">إعادة التشغيل</string>
+    <string name="update_ready_later">لاحقًا</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Optional in-app update prompt (InAppUpdate.kt). Draft text. -->
+    <string name="update_ready_message">Une nouvelle version est prête. Redémarrez pour terminer la mise à jour.</string>
+    <string name="update_ready_restart">Redémarrer</string>
+    <string name="update_ready_later">Plus tard</string>
+</resources>
