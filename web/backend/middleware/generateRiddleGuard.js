@@ -8,8 +8,11 @@
 // Always on, regardless of auth: input size limits (400/413), per-IP and per-user hourly limits, and a global
 // daily cap on accepted generations (429).
 //
-// Counters are in memory, per Fly machine, and reset on restart. Worst case spend is therefore bounded by
-// (running machines) x (daily cap) per UTC day, not by the cap alone.
+// Counters are in memory, per Fly machine, and reset on restart. On their own, worst case spend is therefore bounded by
+// (running machines) x (daily cap) per UTC day, and by far more when machines stop and start. A second, durable layer
+// (services/durableLimits.js, Postgres) holds the same hourly and daily numbers across restarts and machines:
+//   RATE_STORE_MODE=off|report|enforce (default report: logs what it would refuse), LLM_SPEND_DISABLED=1 (kill switch).
+// The per-IP key is the player's address (services/clientAddress.js), not the proxy's.
 //
 // Env (all optional, defaults below):
 //   GENERATE_RIDDLE_REQUIRE_AUTH   'true' to reject requests without a valid bearer token (default off)
@@ -22,6 +25,9 @@ export const MAX_TOPIC_LEN = 100;
 export const MAX_FORMAT_LEN = 60;
 export const MAX_USERID_LEN = 128;
 export const MAX_NUM_PUZZLES = 10; // the apps cap at 10 (3 for image, 5 for music)
+
+import { limiterAddress } from '../services/clientAddress.js';
+import { createDurableLimits, spendDisabled, HOUR_MS as DURABLE_HOUR_MS, DAY_MS } from '../services/durableLimits.js';
 
 const HOUR_MS = 60 * 60 * 1000;
 const MAX_TRACKED_KEYS = 20000;
@@ -84,7 +90,7 @@ async function defaultVerify(token) {
     return verifyToken(token);
 }
 
-export function createGenerateRiddleGuard({ env = process.env, now = Date.now, verify = defaultVerify, onReject = null } = {}) {
+export function createGenerateRiddleGuard({ env = process.env, now = Date.now, verify = defaultVerify, onReject = null, durable = createDurableLimits({ env, now }) } = {}) {
     const ipLimiter = new HourlyLimiter(now);
     const userLimiter = new HourlyLimiter(now);
     let day = utcDay(now());
@@ -139,7 +145,7 @@ export function createGenerateRiddleGuard({ env = process.env, now = Date.now, v
         // 3. Rate limits. Missing-parameter requests fall through to the handler's own 400 and use no quota.
         if (!topic || !format || !numPuzzles || !userId) return next();
 
-        const ipKey = String(req.ip || req.socket?.remoteAddress || 'unknown');
+        const ipKey = limiterAddress(req, env);
         const userKey = verifiedUid ? `uid:${verifiedUid}` : `body:${String(userId).toLowerCase()}`;
 
         const today = utcDay(now());
@@ -153,6 +159,21 @@ export function createGenerateRiddleGuard({ env = process.env, now = Date.now, v
         if (ipWait) return reject(429, 'Too many puzzle requests from your network. Please try again later.', {}, { 'Retry-After': String(ipWait) });
         const userWait = userLimiter.retryAfter(userKey, limits.userPerHour);
         if (userWait) return reject(429, 'You have created several puzzles recently. Please try again in a while.', {}, { 'Retry-After': String(userWait) });
+
+        // Durable layer: the same limits, kept across restarts and machines. The kill switch needs no store.
+        if (spendDisabled(env)) return reject(503, 'Puzzle creation is paused. Please try again later.', {}, { 'Retry-After': '600' });
+        const held = await durable.take([
+            { scope: 'gen:user', key: userKey, windowMs: DURABLE_HOUR_MS, limit: limits.userPerHour },
+            { scope: 'gen:ip', key: ipKey, windowMs: DURABLE_HOUR_MS, limit: limits.ipPerHour },
+            { scope: 'gen:all', key: 'all', windowMs: DAY_MS, limit: limits.dailyCap },
+        ]);
+        if (!held.ok) {
+            const headers = { 'Retry-After': String(held.retryAfter) };
+            if (held.reason === 'store') return reject(503, 'Puzzle creation is temporarily unavailable. Please try again soon.', {}, headers);
+            if (held.scope === 'gen:all') return reject(429, 'Puzzle creation is very busy today. Please try again tomorrow.', {}, headers);
+            if (held.scope === 'gen:ip') return reject(429, 'Too many puzzle requests from your network. Please try again later.', {}, headers);
+            return reject(429, 'You have created several puzzles recently. Please try again in a while.', {}, headers);
+        }
 
         ipLimiter.record(ipKey);
         userLimiter.record(userKey);

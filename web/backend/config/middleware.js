@@ -1,4 +1,5 @@
 import rateLimit from 'express-rate-limit';
+import { limiterAddress } from '../services/clientAddress.js';
 import cors from 'cors';
 
 // General rate limiting for all endpoints
@@ -57,10 +58,8 @@ export const sendNotificationLimiter = rateLimit({
 export const fcmTokenRegisterLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 120,
-    keyGenerator: (req) => {
-        const cf = req.headers['cf-connecting-ip'];
-        return typeof cf === 'string' && cf.length > 0 && cf.length < 64 ? cf : req.ip;
-    },
+    // CF-Connecting-IP is only believed when the connection came from Cloudflare (a direct *.fly.dev call can send any value).
+    keyGenerator: (req) => limiterAddress(req),
     message: { error: 'Too many token registrations from this address, please try again later.' },
     standardHeaders: true,
     legacyHeaders: false,

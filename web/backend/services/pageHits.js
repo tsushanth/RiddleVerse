@@ -27,12 +27,14 @@ export function pageHitRow(req, meta) {
     };
 }
 
+import { limiterAddress } from './clientAddress.js';
+
 export function createPageHitRecorder({ getClient, limiter, log = console }) {
     return function record(req, meta) {
         try {
             const row = pageHitRow(req, meta);
             if (!row) return;
-            if (!limiter.take(`hit:${req.ip || 'x'}`, 1, 30, 60e3)) return;
+            if (!limiter.take(`hit:${limiterAddress(req) || 'x'}`, 1, 30, 60e3)) return;
             Promise.resolve().then(async () => {
                 const c = getClient();
                 if (!c) return;

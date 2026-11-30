@@ -7,6 +7,7 @@ import {
     validatePayload, createLimiter, toRows, buildAdminPuzzles, IP_LIMIT, INSTALL_LIMIT,
 } from '../services/puzzleMonitoring.js';
 import { clientAddress, trafficLabel } from '../services/trafficClass.js';
+import { limiterAddress } from '../services/clientAddress.js';
 
 const MAX_BODY = '64kb';
 
@@ -20,7 +21,7 @@ export function createPuzzleMonitoringRouters(deps = {}) {
     const ingest = express.Router();
     ingest.use(express.json({ limit: MAX_BODY }));
     ingest.post('/', async (req, res) => {
-        const ip = req.ip || 'unknown';
+        const ip = limiterAddress(req); // the player's address, not Cloudflare's: req.ip is shared by everyone behind one edge
         if (!d.limiter.take(`ip:${ip}`, 1, IP_LIMIT.limit, IP_LIMIT.windowMs)) {
             return res.status(429).json({ error: 'rate_limited' });
         }

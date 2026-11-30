@@ -2,6 +2,7 @@
 // Subscription endpoints. A purchase counts only after Google Play confirms its purchase token (services/playPurchases.js).
 
 import { supabase } from "../config/database.js";
+import { limiterAddress } from './clientAddress.js';
 import { verifiedCaller, callerOwnsEmail } from "../middleware/callerIdentity.js";
 import { createCounters, logAnomaly } from "./coinPurchasePolicy.js";
 import { applySubscription, isPurchaseToken, tokenHash } from "./playPurchases.js";
@@ -24,7 +25,7 @@ export function createSubscriptionPurchaseHandler(deps = {}) {
         let lockKey = null;
         try {
             const body = req.body && typeof req.body === 'object' ? req.body : {};
-            const ip = String(req.ip || req.socket?.remoteAddress || 'unknown');
+            const ip = limiterAddress(req);
             if (counters.ipOverLimit(ip, IP_REQUESTS_PER_HOUR)) {
                 res.setHeader('Retry-After', '3600');
                 return res.status(429).json({ success: false, error: 'Too many purchase requests. Please try again later.', retryable: true });
