@@ -1,5 +1,15 @@
 # Deployed releases (Play)
 
+## Continue on finished classic games 2026-11-30 00:15 UTC (PR #137, main 95b7a565): quiz-web-frontend v76; Android 189 not yet released
+- v75 -> v76 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main 95b7a565 (web tree bab613d), image deployment-01M8MWV1BR9T2AX3CCEEFEMTGN. No secrets or migrations changed. Rollback: `flyctl releases rollback 75 -a quiz-web-frontend`.
+- What changed for users: on the public /play pages, Continue on a finished classic game (Light Flip, Tile Merge, Slide Tiles, Safe Sweep, Disc Tower) now starts a fresh round; before, the finished board and its result dialog stayed on screen. The same deploy carries PR #136 (the three in-app update funnel step names are accepted by /api/puzzle-events; no client sends them yet, the Android flag is off).
+- Checked live: `/api/health` 200; headless Chrome with Do Not Track on /play/lightflip, solved with hints: before the deploy the dialog stayed after Continue pressed twice, after the deploy it closes and a fresh board appears (0 taps), no page errors. Frontend tests 362 of 362.
+- Not verified: Tile Merge, Slide Tiles, Safe Sweep and Disc Tower were not driven in a browser (the fix is one rule shared by all five, pinned by a test); no phone.
+
+## Play purchase verification secret applied 2026-11-29 23:29 UTC: quiz-web-frontend v75 (secret only, same image as v74)
+- `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` set with `flyctl secrets import --stage` then `flyctl secrets deploy` (rolling restart, image unchanged). Value is a separate key on the Play publisher service account; the Play read-only check returned 400/400/404 for coin-pack, subscription and order lookups with made-up ids (allowed in). Rollback: `flyctl secrets unset GOOGLE_PLAY_SERVICE_ACCOUNT_JSON -a quiz-web-frontend`, and revoke the key in Google Cloud.
+- Not verified: a real or test purchase.
+
 ## Firestore made optional, server half 2026-11-28 22:45 UTC (PR #118, main 6fc5f21): quiz-web-frontend v74; Android merged, NOT released
 - v73 -> v74 with `flyctl deploy --remote-only` from `web/` of a clean detached worktree of origin/main 6fc5f21 (web tree 467f48b), image deployment-01M8J59TTBA1XPWVFM7GX4ZC79. No secrets changed. Rollback: `flyctl releases rollback 73 -a quiz-web-frontend` (the table and the `batch:` rows in `puzzle_progress` can stay; after a rollback, batch paths restart from the older Firestore position).
 - Migration applied through the Supabase management API before the deploy: `20261128120000_firestore_usage_daily.sql` (table `firestore_usage_daily` and view `firestore_usage_summary`; row level security on, no privilege for anon, authenticated or public; rollback file next to it).
