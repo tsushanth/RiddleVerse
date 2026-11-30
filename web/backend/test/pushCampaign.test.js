@@ -469,3 +469,18 @@ test('no Firestore, no sendMulticast, no wording in the module', () => {
     assert.ok(/sendEachForMulticast/.test(src));
     assert.ok(!/Today's puzzle|New puzzle|Tap to play/i.test(src), 'notification wording lives in the approved campaign row only');
 });
+
+// ------------------------------------------------------------------ migrations (review 125, A1)
+test('migration order: the campaign migration works on a database without the device columns, whichever migration runs first', () => {
+    const dir = new URL('../supabase/migrations/', import.meta.url);
+    const files = fs.readdirSync(dir).filter((f) => /push_campaigns\.sql$|push_token_device_fields\.sql$/.test(f)).sort();
+    const campaigns = files.find((f) => f.endsWith('push_campaigns.sql'));
+    const device = files.find((f) => f.endsWith('push_token_device_fields.sql'));
+    const code = fs.readFileSync(new URL(campaigns, dir), 'utf8').split('\n').filter((l) => !l.trim().startsWith('--')).join('\n');
+    // A `language sql` function body is checked when it is created: a column it names must exist by then.
+    for (const col of ['install_id', 'notifications_enabled']) {
+        if (!new RegExp(`\\b${col}\\b`).test(code)) continue;
+        const addsItself = new RegExp(`add column if not exists ${col}\\b`, 'i').test(code);
+        assert.ok(addsItself || device < campaigns, `${campaigns} uses ${col} but neither adds it nor sorts after ${device}`);
+    }
+});

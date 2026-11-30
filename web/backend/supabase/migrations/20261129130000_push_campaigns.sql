@@ -9,7 +9,13 @@
 --
 -- Opens and sessions come from puzzle_events (event_type 'push_opened' with channel = campaign id, and 'app_open'),
 -- joined through the install id the app registers with its push token (user_notification_tokens.install_id).
+--
+-- Order does not matter: the outcome function below names user_notification_tokens.install_id, and a `language sql` function
+-- is checked when it is created, so this file adds that column itself (the same idempotent statement as
+-- 20261129130100_push_token_device_fields.sql). Apply the two files in either order, or re-apply either one.
 begin;
+
+alter table public.user_notification_tokens add column if not exists install_id text;
 
 create table if not exists public.push_campaigns (
     id text primary key check (id ~ '^[a-z0-9_]{1,24}$'),
