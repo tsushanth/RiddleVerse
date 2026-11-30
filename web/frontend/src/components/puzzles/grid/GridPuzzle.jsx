@@ -5,6 +5,7 @@ import GridErrorBoundary from './GridErrorBoundary'
 import { GRID_GAMES, buildSpec, normalizeDifficulty, randomSeed, rulesFor, seedFromPuzzle, symbolText } from './engine/factory.js'
 import { GridPlayState, STATUS, MAX_LIVES } from './engine/playState.js'
 import { trackPuzzleEvent, newSessionId } from '../../../utils/puzzleEvents'
+import { activeNow, isTutorialOpen } from '../../../utils/tutorialPause'
 
 const TIERS = ['easy', 'medium', 'hard']
 const SEEN_KEY = 'rv_grid_rules_seen'
@@ -57,7 +58,7 @@ function GridPlay({ spec, onAnswer, onNewPuzzle, daily = false }) { // web/daily
   const [revealed, setRevealed] = useState(false)
   const cellRefs = useRef([])
   const sessionId = useRef(newSessionId())
-  const startedAt = useRef(Date.now())
+  const startedAt = useRef(activeNow())
   const finished = useRef(false)
   const started = useRef(false)
   const mounted = useRef(false)
@@ -69,7 +70,7 @@ function GridPlay({ spec, onAnswer, onNewPuzzle, daily = false }) { // web/daily
       trackPuzzleEvent(type, spec.game, {
         difficulty: spec.difficulty,
         sessionId: sessionId.current,
-        durationMs: Date.now() - startedAt.current,
+        durationMs: activeNow() - startedAt.current,
         moves: st.moves,
         hintsUsed: st.hintsUsed,
         mistakes: st.mistakes,
@@ -96,7 +97,7 @@ function GridPlay({ spec, onAnswer, onNewPuzzle, daily = false }) { // web/daily
   // timer
   useEffect(() => {
     const id = setInterval(() => {
-      if (st.status === STATUS.PLAYING && !document.hidden) {
+      if (st.status === STATUS.PLAYING && !document.hidden && !isTutorialOpen()) {
         st.tick()
         bump()
       }

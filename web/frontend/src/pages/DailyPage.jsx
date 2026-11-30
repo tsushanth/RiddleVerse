@@ -5,7 +5,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Flame, Share2, Download, Timer } from 'lucide-react'
 import PlayShell, { PlayStoreButton } from '../components/play/PlayShell'
-import PuzzleRenderer from '../components/puzzles/PuzzleRenderer'
+import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
+import TutorialHelp from '../components/tutorial/TutorialHelp'
+import { useTutorialOpen } from '../utils/tutorialPause'
 import { getPlayGame } from '../utils/playCatalog'
 import { applyPageMeta } from '../utils/pageMeta'
 import { trackEvent } from '../services/firebase'
@@ -171,7 +173,8 @@ function Complete({ spec, game, saved, streak, now }) {
 function DailyGame({ spec, game, onSolved, streak }) {
   const [failed, setFailed] = useState(0)
   const [phase, setPhase] = useState('playing') // 'playing' | 'failed'
-  const elapsed = useActiveClock(phase === 'playing')
+  const helpOpen = useTutorialOpen() // the solve time (shared with friends) does not run while the tutorial is open
+  const elapsed = useActiveClock(phase === 'playing' && !helpOpen)
 
   const puzzle = useMemo(
     () => ({
@@ -205,6 +208,8 @@ function DailyGame({ spec, game, onSolved, streak }) {
       {streak > 0 && (
         <p className="inline-flex items-center gap-1.5 font-semibold text-orange-300"><Flame size={18} aria-hidden="true" /> {streak} day streak. Solve today to keep it.</p>
       )}
+      {/* The Daily is timed, so the tutorial never opens by itself here: the button pulses once on a first visit instead. */}
+      <TutorialHelp type={spec.type} surface="daily" typeMap={typeMap} />
       {phase === 'failed' ? (
         <div className="glass rounded-2xl p-5 text-center space-y-3" role="status">
           <p className="font-bold text-lg">Not this time</p>
