@@ -1,3 +1,4 @@
+import { validateGuided } from './guidedLogic.js'
 // Guided tutorials for the public /play pages. A tutorial is data: a small sample board and a list of steps.
 // A step either just explains, or asks the learner to tap highlighted cells. Each tap applies a patch (cell changes)
 // so the board shows what the rule does. No game rules live here: every state is scripted and the tests check the
@@ -5,10 +6,17 @@
 //
 // Board: { kind, rows, cols, cells: [{ v, tone, cage, label }], extra?, signsH?, signsV?, walls? }
 //   extra = number of cells after the rows*cols grid cells (for example a Submit button).
-// Step:  { say, focus?: number[], apply?: patch,
-//          tap?:  { cell, set, ok? }                         // one tap
-//          taps?: { list: [{ cell, set? }], ok?, word? } }   // several taps in order; word: spell the tapped letters
+// Step:  { say, focus?: number[], apply?: patch, explain?: true, pointer?: string | string[],
+//          tap?:  { cell, set, ok?, pointer? }                         // one tap
+//          taps?: { list: [{ cell, set?, pointer? }], ok?, word? } }   // several taps in order; word: spell the tapped letters
 // A patch is { [cellIndex]: partialCell }.
+//
+// The highlight rule (every tutorial, see README): at each moment exactly ONE control is lit, with a pointer label.
+//   - a tap step: the next cell to tap (label: the tap's `pointer`, else the step's `pointer` (a string for the first tap, or one
+//     string per tap), else a default made from the board: "Tap RED", "Press Submit", "Tap row 2, column 3").
+//   - any other step, or a tap step once all its taps are done: the Next button ("Press Next", "Press Play now").
+// `focus` on a step that is not asking for a tap is a "look here" region: those cells stay bright, the rest of the board is dimmed,
+// and nothing pulses. `explain: true` declares a step explanation-only (it must have no taps).
 
 export function cellCount(board) {
   return board.rows * board.cols + (board.extra || 0)
@@ -86,6 +94,52 @@ export function focusCells(tutorial, stepIndex, progress) {
   return step.focus || []
 }
 
+const plainLabel = (v) => String(v == null ? '' : v).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim()
+
+/** The pointer label when the data names none: made from the board cell. */
+export function defaultPointer(board, cell) {
+  const c = board.cells[cell] || {}
+  const n = board.rows * board.cols
+  const v = plainLabel(c.v)
+  if (cell >= n || c.tone === 'action') return v ? `Press ${v}` : 'Press this button'
+  if (c.tone === 'field') return 'Tap the answer box'
+  if (v && v.length <= 14 && /^[A-Za-z0-9 .'?-]+$/.test(v)) return `Tap ${v}`
+  if (board.rows > 1 && board.cols > 1) return `Tap row ${Math.floor(cell / board.cols) + 1}, column ${(cell % board.cols) + 1}`
+  return 'Tap this square'
+}
+
+/** The pointer label for tap number `k` (0-based) of a step. */
+export function pointerLabel(tutorial, stepIndex, k) {
+  const step = tutorial.steps[stepIndex]
+  const list = tapList(step)
+  if (!list[k]) return ''
+  if (list[k].pointer) return list[k].pointer
+  if (step.tap && step.tap.pointer) return step.tap.pointer
+  const sp = step.pointer
+  if (typeof sp === 'string') return sp // one label for every tap of the step
+  if (Array.isArray(sp) && sp[k]) return sp[k]
+  return defaultPointer(boardAt(tutorial, stepIndex, k), list[k].cell) // the board as it is when this tap comes (a button's label can change)
+}
+
+/**
+ * The one control to press now: { kind: 'cell', cell, label } while a tap is pending, otherwise { kind: 'next', label }.
+ * The same rule for every tutorial: there is always exactly one.
+ */
+export function targetAt(tutorial, stepIndex, progress) {
+  const step = tutorial.steps[stepIndex]
+  const list = tapList(step)
+  const p = progressOf(step, progress)
+  if (p < list.length) return { kind: 'cell', cell: list[p].cell, label: pointerLabel(tutorial, stepIndex, p) }
+  return { kind: 'next', label: step.nextLabel || (isLastStep(tutorial, stepIndex) ? 'Press Play now' : 'Press Next') }
+}
+
+/** Cells kept bright on a step that is not asking for a tap (the rest of the board is dimmed); [] means the whole board is bright. */
+export function lookCells(tutorial, stepIndex, progress) {
+  const step = tutorial.steps[stepIndex]
+  if (progressOf(step, progress) < tapList(step).length) return []
+  return step.focus || []
+}
+
 /** For word steps: the letters tapped so far, joined. */
 export function builtWord(tutorial, stepIndex, progress) {
   const step = tutorial.steps[stepIndex]
@@ -97,6 +151,7 @@ export function builtWord(tutorial, stepIndex, progress) {
 
 /** Structural checks used by the tests: every index in range, every tap target exists, text present. */
 export function validateTutorial(t) {
+  if (t.guided) return validateGuided(t)
   const problems = []
   const n = cellCount(t.board)
   if (!t.slug || !t.title) problems.push('slug and title are required')
@@ -111,6 +166,9 @@ export function validateTutorial(t) {
     for (const f of s.focus || []) if (!inRange(f)) problems.push(`step ${i}: focus ${f} out of range`)
     checkPatch(s.apply, `step ${i} apply`)
     if (s.tap && s.taps) problems.push(`step ${i}: use tap or taps, not both`)
+    if (s.explain && (s.tap || s.taps)) problems.push(`step ${i}: an explain step cannot ask for taps`)
+    if (Array.isArray(s.pointer) && s.pointer.length !== tapList(s).length) problems.push(`step ${i}: pointer list needs one label per tap`)
+    if (s.pointer !== undefined && !tapList(s).length) problems.push(`step ${i}: pointer on a step without taps`)
     const list = tapList(s)
     if (s.tap || s.taps) {
       if (!list.length) problems.push(`step ${i}: taps is empty`)

@@ -65,3 +65,18 @@ body {
 .animate-glow {
   animation: glow 2s ease-in-out infinite;
 }
+
+/* Word Hive: the outer letters pop in when shuffled (HiveBoard skips this class when the system asks for less motion). */
+@keyframes hive-shuffle {
+  0% { transform: scale(0.55) rotate(-25deg); opacity: 0.3; }
+  65% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.hive-shuffle {
+  animation: hive-shuffle 320ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hive-shuffle { animation: none; }
+}

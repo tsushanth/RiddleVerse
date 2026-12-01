@@ -4,7 +4,8 @@ import {
   stats, seedFor, difficultyOf, useGameSession, useMessage, Announcer, SrOnly, usePhysicalKeys, ActionButton, ResultCard, withWordGame,
 } from './WordPuzzleUi.jsx'
 
-function Peg({ color, size = 40, label, selected, onClick }) {
+// Peg and Feedback are exported so the guided tutorial draws the same pegs and clue dots as the game.
+export function Peg({ color, size = 40, label, selected, onClick }) {
   const filled = color >= 0
   const Tag = onClick ? 'button' : 'div'
   return (
@@ -19,14 +20,14 @@ function Peg({ color, size = 40, label, selected, onClick }) {
   )
 }
 
-function Feedback({ fb, positions, label }) {
+export function Feedback({ fb, positions, label, dot = 10 }) {
   const pegs = [...Array(fb.exact).fill('exact'), ...Array(fb.misplaced).fill('mis'), ...Array(positions - fb.exact - fb.misplaced).fill('none')]
   return (
     <div aria-label={`${label}: ${fb.exact} right colour and place, ${fb.misplaced} right colour wrong place`}
-      style={{ gridTemplateColumns: `repeat(${Math.ceil(positions / 2)}, 10px)` }}
+      style={{ gridTemplateColumns: `repeat(${Math.ceil(positions / 2)}, ${dot}px)` }}
       className="grid gap-0.5">
       {pegs.map((k, i) => (
-        <span key={i} aria-hidden="true" className={`w-2.5 h-2.5 rounded-full border ${
+        <span key={i} aria-hidden="true" style={{ width: dot, height: dot }} className={`rounded-full border ${
           k === 'exact' ? 'bg-black border-white' : k === 'mis' ? 'bg-white border-white' : 'border-white/30'}`} />
       ))}
     </div>

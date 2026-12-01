@@ -22,7 +22,78 @@ function Row({ word, prev, label, goal }) {
   )
 }
 
-function Ladder({ lists, puzzle, onAnswer }) {
+/** Padlock icon (inline SVG, decorative: the text label carries the meaning). */
+function LockIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor"
+      strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor" fillOpacity="0.25" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  )
+}
+
+/** Small arrow that points at the row the player should work on. */
+function PointerIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d="M12 20 4 9h16z" />
+    </svg>
+  )
+}
+
+/**
+ * Row 1 of the ladder: the fixed start word. It is a static, read-only display, not an input: no button, no tabindex,
+ * no handlers, so it never takes focus, clicks or key presses. The text label means it is not shown by style alone.
+ */
+export function LockedStartRow({ word }) {
+  const shown = word.toUpperCase()
+  return (
+    <div data-testid="ladder-start-row" data-locked="true" role="group" aria-disabled="true"
+      aria-label={`Start word, locked: ${shown}`} className="select-none cursor-default">
+      <p className="flex items-center justify-center gap-1.5 text-xs font-semibold text-white/80 mb-1">
+        <LockIcon /> <span>Start word (locked)</span>
+      </p>
+      <div className="flex gap-1.5 justify-center" aria-hidden="true">
+        {[...shown].map((c, i) => (
+          <div key={i} data-locked-tile="true"
+            className="w-12 h-12 flex items-center justify-center rounded-md border-2 border-transparent bg-black/35 text-xl font-extrabold text-white/85">
+            {c}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Text for the pointer above the row the player is editing. Row 1 is the locked start word, so editing starts at row 2. */
+export function activeRowLabel(steps) {
+  return steps === 0 ? 'Start here: change one letter' : `Row ${steps + 2}: change one letter`
+}
+
+/** The one row the player can change: highlighted with a ring AND a text pointer, so it is not colour-only. */
+export function EditableRow({ candidate, last, selected, onSelect, steps }) {
+  return (
+    <div data-testid="ladder-active-row" data-active="true">
+      <p className="flex items-center justify-center gap-1.5 text-xs font-bold text-yellow-200 mt-2 mb-2">
+        <PointerIcon /> <span>{activeRowLabel(steps)}</span>
+      </p>
+      <div className="flex gap-1.5 justify-center rounded-lg ring-2 ring-yellow-300 ring-offset-4 ring-offset-transparent w-fit mx-auto">
+        {[...candidate].map((c, i) => (
+          <button key={i} type="button" onClick={() => onSelect(i)}
+            aria-label={`Your word, row ${steps + 2}, letter ${i + 1}, ${c.toUpperCase()}${i === selected ? ', selected' : ''}. Press to change this letter`}
+            aria-pressed={i === selected}
+            className={`w-12 h-12 rounded-md border-2 text-xl font-extrabold text-white touch-manipulation ${
+              i === selected ? 'bg-purple-400/50 border-white' : c !== last[i] ? 'bg-white/10 border-amber-400' : 'bg-white/10 border-white/40'}`}>
+            {c.toUpperCase()}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function Ladder({ lists, puzzle, onAnswer }) {
   const difficulty = difficultyOf(puzzle)
   const p = useMemo(() => wl.generateWithFallback(lists, difficulty, seedFor(puzzle, 'wordladder')), [lists, puzzle, difficulty])
   const graph = useMemo(() => new wl.WordLadderGraph([...wl.poolFor(lists, p.length), ...p.solution]), [lists, p])
@@ -89,22 +160,16 @@ function Ladder({ lists, puzzle, onAnswer }) {
       <p className="text-white/70 text-sm text-center">
         Change one letter at a time to turn <b>{p.start.toUpperCase()}</b> into <b>{p.target.toUpperCase()}</b>
       </p>
+      {!over && (
+        <p data-testid="ladder-helper" className="text-white text-sm text-center font-semibold">
+          The first word is locked. Change one letter per row, starting with row 2.
+        </p>
+      )}
       <p className="text-white font-bold">Par {p.par} steps &nbsp; You: {steps}</p>
       <div className="space-y-1.5 w-full">
-        {chain.map((w, i) => <Row key={i} word={w} prev={chain[i - 1]} label={i === 0 ? 'Start word' : `Step ${i}`} goal={w === p.target} />)}
-        {!over && (
-          <div className="flex gap-1.5 justify-center">
-            {[...candidate].map((c, i) => (
-              <button key={i} type="button" onClick={() => setSelected(i)}
-                aria-label={`Your word, letter ${i + 1}, ${c.toUpperCase()}${i === selected ? ', selected' : ''}. Press to change this letter`}
-                aria-pressed={i === selected}
-                className={`w-12 h-12 rounded-md border-2 text-xl font-extrabold text-white touch-manipulation ${
-                  i === selected ? 'bg-purple-400/50 border-white' : c !== last[i] ? 'bg-white/10 border-amber-400' : 'bg-white/10 border-white/40'}`}>
-                {c.toUpperCase()}
-              </button>
-            ))}
-          </div>
-        )}
+        <LockedStartRow word={chain[0]} />
+        {chain.slice(1).map((w, j) => <Row key={j + 1} word={w} prev={chain[j]} label={`Step ${j + 1}`} goal={w === p.target} />)}
+        {!over && <EditableRow candidate={candidate} last={last} selected={selected} onSelect={setSelected} steps={steps} />}
         {gaveUp && !solved && (
           <div className="space-y-1.5 pt-2">
             <p className="text-white font-semibold text-center text-sm">One shortest path:</p>

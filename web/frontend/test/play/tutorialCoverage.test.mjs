@@ -15,7 +15,7 @@ const catalog = JSON.parse(fs.readFileSync(path.resolve(root, '..', 'shared', 'p
 
 // Games with no tutorial yet (batch 2 onwards). Do not add to this list: write the tutorial instead.
 const WITHOUT_TUTORIAL = [
-  'wordsnake', 'wordsearch', 'wordprefix', 'antonyms', 'crossword', 'sentencetransitions', 'cryptoword', 'contextswitch',
+  'wordsnake', 'wordsearch', 'wordprefix', 'antonyms', 'crossword', 'sentencetransitions', 'cryptoword',
   'progressivereveal', 'numbersum', 'mathcomparison', 'mathestimation', 'average',
   'discountprice', 'tipbubble', 'subscription', 'conversion', 'dualcard', 'memorystory', 'memoryretention', 'memorypreviouspair',
   'memorysequencing', 'uniqueobject', 'colortextmatching', 'imagepuzzle', 'colorshapematching', 'triangledotmemory', 'symmetry',
