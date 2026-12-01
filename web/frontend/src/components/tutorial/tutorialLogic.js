@@ -1,3 +1,4 @@
+import { validateGuided } from './guidedLogic.js'
 // Guided tutorials for the public /play pages. A tutorial is data: a small sample board and a list of steps.
 // A step either just explains, or asks the learner to tap highlighted cells. Each tap applies a patch (cell changes)
 // so the board shows what the rule does. No game rules live here: every state is scripted and the tests check the
@@ -97,6 +98,7 @@ export function builtWord(tutorial, stepIndex, progress) {
 
 /** Structural checks used by the tests: every index in range, every tap target exists, text present. */
 export function validateTutorial(t) {
+  if (t.guided) return validateGuided(t)
   const problems = []
   const n = cellCount(t.board)
   if (!t.slug || !t.title) problems.push('slug and title are required')

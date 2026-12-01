@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PIPE } from './tutorialData'
 import { pauseForTutorial } from '../../utils/tutorialPause.js'
@@ -267,7 +267,14 @@ function Board(props) {
  * Guided sample-board tutorial. onClose(completed) is called when the player closes it:
  * completed is true only when the learner reached the last step.
  */
+// A guided tutorial (practice board, one highlighted control at a time) has its own player; it loads on demand.
+const GuidedPlayer = lazy(() => import('./GuidedPlayer'))
 export default function TutorialPlayer({ tutorial, onClose }) {
+  if (tutorial.guided) return <Suspense fallback={null}><GuidedPlayer tutorial={tutorial} onClose={onClose} /></Suspense>
+  return <ClassicPlayer tutorial={tutorial} onClose={onClose} />
+}
+
+function ClassicPlayer({ tutorial, onClose }) {
   const [step, setStep] = useState(0)
   const [progress, setProgress] = useState(0)
   const [nudge, setNudge] = useState(false)
