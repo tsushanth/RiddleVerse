@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField } from './puzzleUtils'
+import { normalizeColorText } from './colorTextData'
 
 const colorMap = {
   red: '#ef4444',
@@ -20,15 +20,14 @@ const colorMap = {
 }
 
 export default function ColorTextMatchingPuzzle({ puzzle, onAnswer }) {
-  const parsed = parseJsonField(puzzle.question)
-  const answerParsed = parseJsonField(puzzle.answer)
-
-  const items = Array.isArray(parsed?.items) ? parsed.items : (Array.isArray(parsed) ? parsed : [])
-  const correctAnswers = Array.isArray(answerParsed?.answers) ? answerParsed.answers : (Array.isArray(answerParsed) ? answerParsed : [])
-  const isMultiMode = items.length > 0
+  // Ready rounds, a single question, or rounds built here when the puzzle has none (see colorTextData.js)
+  const data = normalizeColorText(puzzle)
+  const items = data.mode === 'multi' ? data.items : []
+  const correctAnswers = data.mode === 'multi' ? data.answers : []
+  const isMultiMode = data.mode === 'multi'
 
   const question = typeof puzzle.question === 'string' ? puzzle.question : ''
-  const options = puzzle.options || Object.keys(colorMap).slice(0, 4)
+  const options = data.mode === 'single' ? data.options : Object.keys(colorMap).slice(0, 4)
   const correctAnswer = (typeof puzzle.answer === 'string' ? puzzle.answer : '').toLowerCase().trim()
 
   // All hooks declared unconditionally
@@ -120,11 +119,11 @@ export default function ColorTextMatchingPuzzle({ puzzle, onAnswer }) {
 
   return (
     <div className="space-y-5">
-      <PuzzleTimer timerStr={puzzle.timer || '1:00'} onTimeUp={handleTimeUpMulti} paused={solved} />
+      <PuzzleTimer timerStr={data.timer} onTimeUp={handleTimeUpMulti} paused={solved} />
       <p className="text-white/50 text-xs uppercase tracking-widest font-semibold text-center">
         Color Match ({currentIndex + 1}/{items.length})
       </p>
-      <div className="bg-white/10 rounded-xl p-8 text-center border border-white/15">
+      <div className="bg-slate-900/85 rounded-xl p-8 text-center border border-white/15" data-testid="color-word">
         <p
           className="text-4xl font-black"
           style={{ color: colorMap[item?.displayColor?.toLowerCase()] || '#ffffff' }}
