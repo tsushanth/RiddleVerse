@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PIPE } from './tutorialData'
+import SharedHiveBoard from '../puzzles/word/HiveBoard.jsx'
 import { pauseForTutorial } from '../../utils/tutorialPause.js'
 import { boardAt, tapList, tapResult, canAdvance, focusCells, isLastStep, builtWord, okText, progressOf } from './tutorialLogic'
 
@@ -103,38 +104,12 @@ function gridCellStyle(board, i, cageIds) {
   return style
 }
 
-// Seven hexagons in rows of 2, 3 and 2; cell 3 is the centre.
+// The hive picture is shared with the real game (puzzles/word/HiveBoard.jsx); this only maps tutorial cells onto it.
 function HiveBoard({ board, focus, pending, onCell }) {
-  const rows = [[0, 1], [2, 3, 4], [5, 6]]
-  const hexStyle = (c) => {
-    const centre = c.tone === 'center' || c.tone === 'selc'
-    const selected = c.tone === 'sel' || c.tone === 'selc'
-    const bg = c.tone === 'selc' ? '#E08A00' : centre ? '#FFB020' : selected ? '#8B5CF6' : 'rgba(255,255,255,0.18)'
-    return { width: 78, height: 88, background: bg, color: centre ? '#3B2A00' : '#fff', clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }
-  }
-  return (
-    <div className="flex flex-col items-center py-1" role="group" aria-label="Sample hive">
-      {rows.map((row, ri) => (
-        <div key={ri} className="flex gap-1" style={{ marginTop: ri ? -18 : 0 }}>
-          {row.map((i) => {
-            const isFocus = focus.includes(i)
-            return (
-              <span key={i} className={isFocus ? 'motion-safe:animate-pulse' : ''} style={{ filter: isFocus ? 'drop-shadow(0 0 7px #fde047)' : undefined }}>
-                <button
-                  type="button" disabled={!pending} onClick={() => onCell(i)}
-                  aria-label={ariaFor(board, i, pending && isFocus)}
-                  className="flex items-center justify-center text-2xl font-extrabold focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150"
-                  style={hexStyle(board.cells[i])}
-                >
-                  <span aria-hidden="true">{board.cells[i].v}</span>
-                </button>
-              </span>
-            )
-          })}
-        </div>
-      ))}
-    </div>
-  )
+  const cells = board.cells.map((c, i) => ({
+    letter: c.v, centre: c.tone === 'center' || c.tone === 'selc', selected: c.tone === 'sel' || c.tone === 'selc', label: ariaFor(board, i, pending && focus.includes(i)),
+  }))
+  return <SharedHiveBoard cells={cells} focus={focus} disabled={!pending} onCell={onCell} label="Sample hive" />
 }
 
 function WordsBoard({ board, focus, pending, onCell }) {
