@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RotateCcw, Lightbulb } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { shuffle, fuzzyMatch } from './puzzleUtils'
+import { hintLadder } from './anagram/anagramLogic'
 
 export default function AnagramPuzzle({ puzzle, onAnswer }) {
   const answer = puzzle.answer || ''
-  const clue = puzzle.hint || puzzle.question || ''
 
   // Scrambled letters from the question field (or shuffle the answer)
   const scrambledSource = puzzle.question || shuffle(answer.split('')).join('')
@@ -15,7 +15,9 @@ export default function AnagramPuzzle({ puzzle, onAnswer }) {
   const [available, setAvailable] = useState([])
   const [selected, setSelected] = useState([])
   const [solved, setSolved] = useState(false)
-  const [showHint, setShowHint] = useState(false)
+  // How many rungs of the hint ladder are open. The ladder never contains the word (see anagram/anagramLogic.js).
+  const [hintLevel, setHintLevel] = useState(0)
+  const ladder = useMemo(() => hintLadder(answer, puzzle.hint), [answer, puzzle.hint])
   const [wrong, setWrong] = useState(false)
 
   useEffect(() => {
@@ -24,6 +26,7 @@ export default function AnagramPuzzle({ puzzle, onAnswer }) {
     setSelected([])
     setSolved(false)
     setWrong(false)
+    setHintLevel(0)
   }, [puzzle.puzzleId])
 
   const handleTapAvailable = (tile) => {
@@ -82,18 +85,20 @@ export default function AnagramPuzzle({ puzzle, onAnswer }) {
 
       <div className="space-y-2 text-center">
         <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">Unscramble the word</p>
-        {clue && clue !== puzzle.question && (
-          <p className="text-white/70 text-sm italic">{clue}</p>
-        )}
       </div>
 
-      {showHint && puzzle.hint && (
+      {hintLevel > 0 && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-yellow-500/20 rounded-xl p-3 border border-yellow-500/30 text-center"
+          role="status"
+          aria-live="polite"
+          data-testid="anagram-hints"
+          className="bg-yellow-500/20 rounded-xl p-3 border border-yellow-500/30 text-center space-y-1"
         >
-          <p className="text-yellow-100 text-sm">{puzzle.hint}</p>
+          {ladder.slice(0, hintLevel).map((text, i) => (
+            <p key={i} className="text-yellow-100 text-sm">{text}</p>
+          ))}
         </motion.div>
       )}
 
@@ -167,12 +172,14 @@ export default function AnagramPuzzle({ puzzle, onAnswer }) {
               Check
             </motion.button>
           )}
-          {puzzle.hint && !showHint && (
+          {hintLevel < ladder.length && (
             <button
-              onClick={() => setShowHint(true)}
+              onClick={() => setHintLevel((n) => Math.min(n + 1, ladder.length))}
+              aria-label={`Show hint ${hintLevel + 1} of ${ladder.length}`}
               className="flex items-center gap-2 bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-400 px-4 py-2.5 rounded-xl transition-colors text-sm"
             >
               <Lightbulb size={16} />
+              <span>Hint {hintLevel + 1}/{ladder.length}</span>
             </button>
           )}
         </div>

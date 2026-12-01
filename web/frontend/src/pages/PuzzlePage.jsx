@@ -176,6 +176,20 @@ export default function PuzzlePage() {
    */
   const loadNextPuzzle = useCallback(async () => {
     const diff = difficultyLabel(difficulty)
+
+    // Anagram: served from the bundled word bank through a no-repeat selector (shuffle bag per page session, the last
+    // words seen remembered across sessions). The server's day set is 10 puzzles with duplicate rows and its hints
+    // can contain the answer. If the bank cannot load, fall through to the server path below.
+    if (type === 'anagram' || type === 'jumble') {
+      try {
+        const { nextAnagramPuzzle } = await import('../components/puzzles/anagram/anagramSource.js')
+        const own = nextAnagramPuzzle(diff)
+        if (own) return own
+      } catch (err) {
+        console.warn('Anagram bank unavailable, using the server set:', err)
+      }
+    }
+
     const cached = getCachedDaily(type, diff)
 
     if (cached && cached.length > 0) {
