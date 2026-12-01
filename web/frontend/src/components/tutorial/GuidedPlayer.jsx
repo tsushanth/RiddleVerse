@@ -4,9 +4,10 @@ import { pauseForTutorial } from '../../utils/tutorialPause.js'
 import { actionsOf, actResult, canAdvance, isDoStep, isLastStep, progressOf, stateAt, targetAt } from './guidedLogic.js'
 import { Pointer, RichText } from './GuidedParts.jsx'
 import CrackerStage from './CrackerStage.jsx'
+import LinkupStage from './LinkupStage.jsx'
 
 // A guided tutorial names its practice board; a new game adds its stage here.
-const STAGES = { codecracker: CrackerStage }
+const STAGES = { codecracker: CrackerStage, linkup: LinkupStage }
 // How long the confirmation stays on screen before the tutorial moves on by itself after the last control of a step.
 export const AUTO_ADVANCE_MS = 1700
 
@@ -55,7 +56,7 @@ export default function GuidedPlayer({ tutorial, onClose }) {
   // Keyboard focus follows the highlight: the lit control on the board, or Next.
   useEffect(() => {
     const lit = dialog.current?.querySelector('[data-guided-target] button')
-    if (target.kind === 'action' && lit) lit.focus({ preventScroll: true })
+    if (target.kind === 'action' && lit) { lit.focus({ preventScroll: true }); lit.scrollIntoView?.({ block: 'nearest' }) } // the lit control must be on screen (and out from under the card)
     else if (target.kind === 'next') nextBtn.current?.focus({ preventScroll: true })
   }, [step, done]) // eslint-disable-line react-hooks/exhaustive-deps
 
