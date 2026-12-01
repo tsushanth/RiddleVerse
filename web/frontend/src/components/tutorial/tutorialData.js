@@ -1,5 +1,6 @@
 import { COLOR_NAMES, COLOR_SYMBOLS } from '../puzzles/word/lib/codeCrackerLogic.js'
 import { PRACTICE, init as ccInit, reduce as ccReduce } from './crackerModel.js'
+import { contextSwitch } from './contextTutorial.js'
 // Scripted sample boards for the guided tutorials. See tutorialLogic.js for the format.
 const on = { tone: 'on' }
 const off = { tone: 'off' }
@@ -932,7 +933,7 @@ const percentage = typedSum('percentage', 'Percentage', 'Percentage', 'What is 2
 const division = typedSum('division', 'Division', 'Division', '56 \u00f7 7 = ?', true, '8', 'Ask what times 7 makes 56: 7 \u00d7 8 = 56.', 'Division puzzles come out even, so the answer is a whole number.')
 const subtraction = typedSum('subtraction', 'Subtraction', 'Subtraction', '90 - 35 = ?', true, '55', 'Take 35 away from 90: 90 - 30 = 60, then 60 - 5 = 55.', 'Take the numbers away from the first one, left to right.')
 
-export const TUTORIALS = { percentage, division, subtraction, trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+export const TUTORIALS = { percentage, division, subtraction, trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, contextswitch: contextSwitch, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
 
 export { CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, PX_SOL, LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
 

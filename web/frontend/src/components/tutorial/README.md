@@ -31,3 +31,11 @@ state, scripted with the game's real rules) and steps. A step either explains or
 
 `guidedLogic.js` holds the pure functions and `validateGuided`; `test/play/tutorial.test.mjs` replays the scripted presses against the
 game's own rules. Texts name every colour together with its shape. Tutorial strings are English only (not in `shared/i18n`).
+
+Second guided tutorial: Context Switch (`contextTutorial.js`, `contextModel.js`, `ContextStage.jsx`; signed-in `/puzzle/contextswitch` only, it is not
+in the public catalog). Its practice board is the page itself (counters, Difficulty card, streak badge, round card): the round is the game's own
+`ContextSwitchBoard` (exported from `ContextSwitchPuzzle.jsx`, which the real game draws too), with the game's own `PuzzleTimer` and
+`DifficultySelector`; the result banner and Next Puzzle button repeat `PuzzlePage.jsx` markup and `test/play/tutorialContextSwitch.test.mjs`
+fails if the two drift. A stage may read extra step fields: `look` (regions kept bright) and, here, `show` (`'result'` or `'wrong'`, which
+card to draw). Parts that must not be pressed are dimmed and `inert`; the Tab loop skips `inert` content. The game is timed, so it is in
+`TIMED_SLUGS` (the tutorial button pulses on a first visit instead of opening over the clock).
