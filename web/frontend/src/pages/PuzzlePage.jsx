@@ -12,6 +12,7 @@ import ShareButton from '../components/ShareButton'
 import DifficultySelector from '../components/DifficultySelector'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
+import { readDailyCache, writeDailyCache } from '../utils/dailyCache'
 
 // Puzzle type display names
 const puzzleTypeNames = {
@@ -87,7 +88,6 @@ const STORED_AS = { cryptoword: 'crypto' }
 // ---------------------------------------------------------------------------
 // Daily puzzle helpers — localStorage-based progress tracking
 // ---------------------------------------------------------------------------
-const DAILY_CACHE_KEY = 'rv_daily_puzzles'
 const DAILY_PROGRESS_KEY = 'rv_daily_progress'
 
 function todayUTC() {
@@ -96,36 +96,6 @@ function todayUTC() {
 
 function difficultyLabel(level) {
   return level === 1 ? 'easy' : level === 2 ? 'medium' : 'hard'
-}
-
-/** Read today's cached puzzles for a type+difficulty from localStorage. */
-function getCachedDaily(type, difficulty) {
-  try {
-    const raw = localStorage.getItem(DAILY_CACHE_KEY)
-    if (!raw) return null
-    const cache = JSON.parse(raw)
-    if (cache.date !== todayUTC()) return null // stale
-    // a damaged cache (not a list of puzzle objects) is ignored so the page fetches a fresh set
-    const list = cache.puzzles?.[type]
-    return Array.isArray(list) && list.every((p) => p && typeof p === 'object') ? list : null
-  } catch {
-    return null
-  }
-}
-
-/** Store the server response for today in localStorage. */
-function storeDailyCache(date, puzzles) {
-  try {
-    const existing = JSON.parse(localStorage.getItem(DAILY_CACHE_KEY) || '{}')
-    if (existing.date !== date) {
-      // New day — replace entire cache
-      localStorage.setItem(DAILY_CACHE_KEY, JSON.stringify({ date, puzzles }))
-    } else {
-      // Same day — merge new types into existing cache
-      const merged = { ...existing.puzzles, ...puzzles }
-      localStorage.setItem(DAILY_CACHE_KEY, JSON.stringify({ date, puzzles: merged }))
-    }
-  } catch { /* quota exceeded — ignore, still works via server */ }
 }
 
 /** Get the current progress index for type+difficulty today. */
@@ -181,7 +151,7 @@ export default function PuzzlePage() {
    */
   const loadNextPuzzle = useCallback(async () => {
     const diff = difficultyLabel(difficulty)
-    const cached = getCachedDaily(type, diff)
+    const cached = readDailyCache(type, diff, todayUTC())
 
     if (cached && cached.length > 0) {
       const idx = getProgressIndex(type, diff) % cached.length
@@ -193,7 +163,7 @@ export default function PuzzlePage() {
     try {
       const res = await api.fetchDailyPuzzles([type], diff)
       if (res.success && res.puzzles?.[type]?.length > 0) {
-        storeDailyCache(res.date, res.puzzles)
+        writeDailyCache(res.date, res.puzzles, diff)
         const puzzles = res.puzzles[type]
         const idx = getProgressIndex(type, diff) % puzzles.length
         advanceProgress(type, diff)

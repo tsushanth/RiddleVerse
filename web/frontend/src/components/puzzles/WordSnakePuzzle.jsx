@@ -1,217 +1,256 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import PuzzleTimer from './PuzzleTimer'
+import { ModeToggle, WordList } from './WordSnakeList'
+import {
+  preparePuzzle, defaultTimer, resolveMode, saveMode, MODE_SHOW,
+  pressCell, enterCell, releaseGesture, checkSelection, nextCells, spell,
+  nextHintWord, startCellFor,
+} from './wordSnakeLogic'
+
+// Found words get a fill plus their list number in the corner, so a found word is never marked by colour alone.
+const PATH_COLORS = [
+  'bg-green-500/50', 'bg-blue-500/50', 'bg-purple-500/50',
+  'bg-yellow-500/50', 'bg-pink-500/50', 'bg-cyan-500/50',
+  'bg-orange-500/50', 'bg-teal-500/50',
+]
+
+const cellKey = (r, c) => `${r},${c}`
 
 export default function WordSnakePuzzle({ puzzle, onAnswer }) {
-  // Parse question JSON for grid + words
-  let qData = {}
-  try {
-    qData = typeof puzzle.question === 'string' ? JSON.parse(puzzle.question) : puzzle.question || {}
-  } catch { qData = {} }
-
-  const grid = qData.grid || []
-  const words = (qData.words || []).map(w => ({
-    ...w,
-    word: (w.word || '').toUpperCase(),
-    path: w.path || []
-  }))
-
+  const { grid, words, difficulty } = useMemo(() => preparePuzzle(puzzle), [puzzle])
   const rows = grid.length
   const cols = grid[0]?.length || 0
 
   const [selectedCells, setSelectedCells] = useState([])
   const [foundWords, setFoundWords] = useState([])
-  const [foundPaths, setFoundPaths] = useState([]) // array of {word, path, colorIdx}
-  const [isDragging, setIsDragging] = useState(false)
-  const [lastResult, setLastResult] = useState(null)
+  const [foundPaths, setFoundPaths] = useState([]) // { word, keys, idx }
+  const [status, setStatus] = useState(null) // { kind: 'found' | 'wrong', text }
   const [done, setDone] = useState(false)
+  const [mode, setMode] = useState(() => resolveMode(difficulty))
+  const [hintWord, setHintWord] = useState(null)
 
-  const pathColors = [
-    'bg-green-500/50', 'bg-blue-500/50', 'bg-purple-500/50',
-    'bg-yellow-500/50', 'bg-pink-500/50', 'bg-cyan-500/50'
-  ]
+  // Latest values for the pointer handlers, which fire between renders.
+  const selRef = useRef([])
+  const foundRef = useRef([])
+  const gesture = useRef({ active: false, moved: false, tapUndo: false })
+  const timers = useRef([])
+
+  const showWords = mode === MODE_SHOW
+
+  const updateSel = (sel) => { selRef.current = sel; setSelectedCells(sel) }
 
   useEffect(() => {
-    setSelectedCells([])
+    updateSel([])
+    foundRef.current = []
     setFoundWords([])
     setFoundPaths([])
+    setStatus(null)
     setDone(false)
-    setLastResult(null)
-  }, [puzzle.puzzleId])
+    setHintWord(null)
+    setMode(resolveMode(difficulty)) // a saved choice wins, otherwise Easy shows the words and the others do not
+    gesture.current = { active: false, moved: false, tapUndo: false }
+  }, [puzzle.puzzleId, difficulty])
 
-  const cellKey = (r, c) => `${r},${c}`
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  const isAdjacent = (cell, r, c) => {
-    return Math.abs(cell.row - r) <= 1 && Math.abs(cell.col - c) <= 1 && !(cell.row === r && cell.col === c)
+  const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)) }
+
+  const changeMode = (next) => {
+    setMode(next)
+    saveMode(next)
   }
 
-  const handleCellDown = (r, c) => {
+  const recordFound = (word, cells) => {
+    const idx = words.findIndex((w) => w.word === word)
+    const next = [...foundRef.current, word]
+    foundRef.current = next
+    setFoundWords(next)
+    setFoundPaths((prev) => [...prev, { word, keys: cells.map((c) => cellKey(c.row, c.col)), idx }])
+    setStatus({ kind: 'found', text: `Found ${word}` })
+    setHintWord((h) => (h === word ? null : h))
+    updateSel([])
+    if (next.length === words.length) {
+      setDone(true)
+      later(() => onAnswer(true, next.join(', ')), 800)
+    }
+  }
+
+  const evaluate = (sel, how) => {
+    const res = checkSelection(grid, sel, words, foundRef.current, how)
+    if (res.status === 'found') recordFound(res.word, sel)
+    else if (res.status === 'wrong') { setStatus({ kind: 'wrong', text: 'Not one of the words. Try again.' }); updateSel([]) }
+    else if (res.status === 'clear') updateSel([])
+  }
+
+  const finish = () => {
+    const g = gesture.current
+    if (!g.active) return
+    g.active = false
+    const r = releaseGesture(selRef.current, g)
+    updateSel(r.sel)
+    if (r.check !== 'none' && r.sel.length > 0) evaluate(r.sel, r.check)
+  }
+  const finishRef = useRef(finish)
+  finishRef.current = finish
+
+  // A release outside the grid still ends the gesture.
+  useEffect(() => {
+    const end = () => finishRef.current()
+    window.addEventListener('pointerup', end)
+    window.addEventListener('pointercancel', end)
+    return () => { window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end) }
+  }, [])
+
+  const handlePointerDown = (e, row, col) => {
+    if (done || (e.pointerType === 'mouse' && e.button !== 0)) return
+    e.preventDefault()
+    const r = pressCell(selRef.current, { row, col })
+    gesture.current = { active: true, moved: false, tapUndo: r.tapUndo }
+    setStatus(null)
+    updateSel(r.sel)
+  }
+
+  const handlePointerMove = (e) => {
+    if (!gesture.current.active || done) return
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-row][data-col]')
+    if (!el) return
+    const cell = { row: Number(el.dataset.row), col: Number(el.dataset.col) }
+    const next = enterCell(selRef.current, cell)
+    if (next !== selRef.current) { gesture.current.moved = true; updateSel(next) }
+  }
+
+  // Keyboard: Enter or Space on a letter acts as a tap. (A pointer click has detail > 0 and is already handled.)
+  const handleClick = (e, row, col) => {
+    if (e.detail !== 0 || done) return
+    const r = pressCell(selRef.current, { row, col })
+    const rel = releaseGesture(r.sel, { moved: false, tapUndo: r.tapUndo })
+    setStatus(null)
+    updateSel(rel.sel)
+    if (rel.check !== 'none' && rel.sel.length > 0) evaluate(rel.sel, rel.check)
+  }
+
+  const handleHint = () => {
     if (done) return
-    setIsDragging(true)
-    setSelectedCells([{ row: r, col: c }])
+    setHintWord(nextHintWord(words, foundRef.current, hintWord))
   }
 
-  const handleCellEnter = (r, c) => {
-    if (!isDragging || done) return
-    const last = selectedCells[selectedCells.length - 1]
-    if (!last) return
+  const hintCell = useMemo(() => {
+    const w = words.find((x) => x.word === hintWord)
+    return w ? startCellFor(grid, w) : null
+  }, [hintWord, words, grid])
 
-    // Check if going back
-    if (selectedCells.length >= 2) {
-      const prev = selectedCells[selectedCells.length - 2]
-      if (prev.row === r && prev.col === c) {
-        setSelectedCells(prev => prev.slice(0, -1))
-        return
-      }
-    }
+  const candidates = useMemo(() => nextCells(selectedCells, rows, cols), [selectedCells, rows, cols])
 
-    // Only adjacent and not already selected
-    if (isAdjacent(last, r, c) && !selectedCells.find(s => s.row === r && s.col === c)) {
-      setSelectedCells(prev => [...prev, { row: r, col: c }])
-    }
-  }
-
-  const handleCellUp = () => {
-    if (!isDragging) return
-    setIsDragging(false)
-
-    const selectedWord = selectedCells.map(c => grid[c.row]?.[c.col] || '').join('').toUpperCase()
-
-    // Check if it matches any target word
-    const match = words.find(w => w.word === selectedWord && !foundWords.includes(w.word))
-
-    if (match) {
-      setFoundWords(prev => [...prev, match.word])
-      setFoundPaths(prev => [...prev, {
-        word: match.word,
-        path: selectedCells.map(c => cellKey(c.row, c.col)),
-        colorIdx: prev.length % pathColors.length
-      }])
-      setLastResult('correct')
-
-      if (foundWords.length + 1 === words.length) {
-        setDone(true)
-        setTimeout(() => onAnswer(true, foundWords.join(', ')), 800)
-      }
-    } else if (selectedWord.length >= 3) {
-      setLastResult('wrong')
-    }
-
-    setSelectedCells([])
-    setTimeout(() => setLastResult(null), 1000)
-  }
-
-  const getCellBg = (r, c) => {
-    const key = cellKey(r, c)
-
-    // Check if in current selection
-    if (selectedCells.find(s => s.row === r && s.col === c)) {
-      return 'bg-green-500/60 scale-110'
-    }
-
-    // Check if in found path
-    for (const fp of foundPaths) {
-      if (fp.path.includes(key)) return pathColors[fp.colorIdx]
-    }
-
-    return 'bg-white/10'
-  }
-
-  const handleTimeUp = () => {
+  // Time up: unchanged scoring rule (finding any word counts), but the handler keeps one identity so the countdown is not restarted on every re-render.
+  const handleTimeUp = useCallback(() => {
     setDone(true)
-    onAnswer(foundWords.length > 0, foundWords.join(', '))
+    onAnswer(foundRef.current.length > 0, foundRef.current.join(', '))
+  }, [onAnswer])
+
+  const foundIdxAt = (r, c) => {
+    const key = cellKey(r, c)
+    return foundPaths.find((fp) => fp.keys.includes(key))
   }
+
+  const statusText = selectedCells.length > 0
+    ? `Spelling: ${spell(grid, selectedCells)}`
+    : status?.kind === 'found' ? `✓ ${status.text}`
+    : status?.kind === 'wrong' ? `✗ ${status.text}`
+    : 'Drag or tap touching letters to spell a word.'
+
+  const maxWidth = cols * 52 + (cols - 1) * 4
 
   return (
-    <div className="space-y-4">
-      <PuzzleTimer timerStr={puzzle.timer || '3:00'} onTimeUp={handleTimeUp} paused={done} />
-
-      <div className="text-center space-y-1">
-        <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">
-          Trace words on the grid
-        </p>
-        <p className="text-white/40 text-xs">Drag through adjacent letters to form words</p>
-      </div>
+    <div className="space-y-3">
+      <PuzzleTimer timerStr={puzzle.timer || defaultTimer(difficulty)} onTimeUp={handleTimeUp} paused={done} />
 
       {/* Grid */}
-      <div
-        className="flex justify-center"
-        onMouseUp={handleCellUp}
-        onTouchEnd={handleCellUp}
-        onMouseLeave={() => isDragging && handleCellUp()}
-      >
+      <div className="flex justify-center">
         <div
-          className="inline-grid gap-1"
-          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+          className="grid gap-1 w-full select-none"
+          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, maxWidth, touchAction: 'none' }}
+          onPointerMove={handlePointerMove}
+          role="group"
+          aria-label={`Word Snake grid, ${rows} by ${cols}`}
+          data-testid="wordsnake-grid"
         >
           {grid.map((row, r) =>
-            row.map((letter, c) => (
-              <motion.div
-                key={cellKey(r, c)}
-                onMouseDown={() => handleCellDown(r, c)}
-                onMouseEnter={() => handleCellEnter(r, c)}
-                onTouchStart={(e) => { e.preventDefault(); handleCellDown(r, c) }}
-                onTouchMove={(e) => {
-                  const touch = e.touches[0]
-                  const el = document.elementFromPoint(touch.clientX, touch.clientY)
-                  if (el?.dataset?.row && el?.dataset?.col) {
-                    handleCellEnter(parseInt(el.dataset.row), parseInt(el.dataset.col))
-                  }
-                }}
-                data-row={r}
-                data-col={c}
-                className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center text-lg font-bold text-white cursor-pointer select-none transition-all border border-white/10 ${getCellBg(r, c)}`}
-              >
-                {letter}
-              </motion.div>
-            ))
+            row.map((letter, c) => {
+              const here = { row: r, col: c }
+              const selIdx = selectedCells.findIndex((s) => s.row === r && s.col === c)
+              const fp = foundIdxAt(r, c)
+              const isHint = hintCell && hintCell.row === r && hintCell.col === c
+              const isCandidate = candidates.some((n) => n.row === r && n.col === c)
+              let bg = 'bg-white/10'
+              if (fp) bg = PATH_COLORS[fp.idx % PATH_COLORS.length]
+              if (selIdx >= 0) bg = 'bg-green-500/60'
+              return (
+                <button
+                  type="button"
+                  key={cellKey(r, c)}
+                  data-row={r}
+                  data-col={c}
+                  data-selected={selIdx >= 0 ? 'true' : undefined}
+                  data-found={fp ? 'true' : undefined}
+                  data-hint={isHint ? 'true' : undefined}
+                  aria-label={`Row ${r + 1}, column ${c + 1}, ${letter}${selIdx >= 0 ? `, selected ${selIdx + 1}` : ''}${fp ? ', part of a found word' : ''}${isHint ? ', a word starts here' : ''}`}
+                  aria-pressed={selIdx >= 0}
+                  onPointerDown={(e) => handlePointerDown(e, r, c)}
+                  onClick={(e) => handleClick(e, r, c)}
+                  className={`relative aspect-square min-w-0 rounded-lg flex items-center justify-center text-xl font-bold text-white cursor-pointer transition-colors border ${bg} ${
+                    selIdx >= 0 ? 'border-white ring-2 ring-white' : isHint ? 'border-yellow-300 ring-4 ring-yellow-300' : isCandidate ? 'border-dashed border-white/70' : fp ? 'border-white/60' : 'border-white/10'
+                  }`}
+                >
+                  {letter}
+                  {selIdx >= 0 && <span aria-hidden="true" className="absolute top-0.5 left-1 text-[10px] leading-none font-bold text-white/90">{selIdx + 1}</span>}
+                  {selIdx < 0 && fp && <span aria-hidden="true" className="absolute top-0.5 left-1 text-[10px] leading-none font-bold text-white/90">{fp.idx + 1}</span>}
+                  {isHint && selIdx < 0 && <span aria-hidden="true" className="absolute bottom-0.5 right-1 text-[10px] leading-none font-bold text-yellow-200">{'▶'}</span>}
+                </button>
+              )
+            })
           )}
         </div>
       </div>
 
-      {/* Feedback */}
-      <AnimatePresence>
-        {lastResult && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className={`text-center py-2 rounded-xl text-sm font-semibold ${
-              lastResult === 'correct' ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300'
-            }`}
-          >
-            {lastResult === 'correct' ? '✓ Found!' : 'Not a target word'}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Word clues */}
-      <div className="space-y-2">
-        <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">
-          Words to find ({foundWords.length}/{words.length})
+      {/* One status line (what you are spelling, or the result) with its two helpers */}
+      <div className="flex items-center gap-2 min-h-[44px]">
+        <p
+          role="status"
+          aria-live="polite"
+          className={`flex-1 min-w-0 text-sm font-semibold leading-snug ${
+            selectedCells.length === 0 && status?.kind === 'found' ? 'text-green-300' : selectedCells.length === 0 && status?.kind === 'wrong' ? 'text-red-300' : selectedCells.length > 0 ? 'text-white' : 'text-white/60'
+          }`}
+        >
+          {statusText}
         </p>
-        {words.map((w, i) => {
-          const isFound = foundWords.includes(w.word)
-          return (
-            <div
-              key={i}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg ${
-                isFound ? 'bg-green-500/20 border border-green-500/30' : 'bg-white/5 border border-white/10'
-              }`}
-            >
-              <span className={`text-lg ${isFound ? 'text-green-400' : 'text-white/30'}`}>
-                {isFound ? '✓' : '○'}
-              </span>
-              <span className={`text-sm font-medium ${isFound ? 'text-green-300' : 'text-white/60'}`}>
-                {w.clue || (isFound ? w.word : '???')}
-              </span>
-              {isFound && (
-                <span className="ml-auto text-green-400 font-bold text-sm">{w.word}</span>
-              )}
-            </div>
-          )
-        })}
+        <button
+          type="button"
+          onClick={() => { updateSel([]); setStatus(null) }}
+          disabled={selectedCells.length === 0}
+          className="min-h-[44px] px-3 rounded-lg border border-white/30 text-sm font-semibold text-white disabled:opacity-40"
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          onClick={handleHint}
+          aria-label="Hint: mark where a word starts"
+          disabled={done || foundWords.length === words.length}
+          className="min-h-[44px] px-3 rounded-lg border border-yellow-300/70 text-sm font-semibold text-yellow-100 disabled:opacity-40"
+        >
+          {'💡'} Hint
+        </button>
       </div>
+
+      {/* Words to find */}
+      <section aria-label="Words to find" className="space-y-2">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-white/70 text-xs uppercase tracking-widest font-semibold">Words to find</h2>
+          <span className="text-white/70 text-xs font-semibold" data-testid="wordsnake-count">{foundWords.length} of {words.length} found</span>
+        </div>
+        <ModeToggle mode={mode} onChange={changeMode} />
+        <WordList words={words} foundWords={foundWords} showWords={showWords} hintWord={hintWord} />
+      </section>
     </div>
   )
 }
