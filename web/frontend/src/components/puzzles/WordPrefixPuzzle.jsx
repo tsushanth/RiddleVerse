@@ -1,6 +1,13 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
+import DoneButton from './DoneButton'
+import { createRoundEnd, doneAction, shouldNudge, helperText, IDLE_NUDGE_MS } from './roundEnd'
+import { trackEvent } from '../../services/firebase'
+
+const DONE_SEEN_KEY = 'rv_wordprefix_done_used'
+const readDoneSeen = () => { try { return localStorage.getItem(DONE_SEEN_KEY) === '1' } catch { return false } }
+const writeDoneSeen = () => { try { localStorage.setItem(DONE_SEEN_KEY, '1') } catch { /* private mode: helper just keeps showing */ } }
 
 export default function WordPrefixPuzzle({ puzzle, onAnswer }) {
   // Parse answer data
@@ -23,28 +30,87 @@ export default function WordPrefixPuzzle({ puzzle, onAnswer }) {
   const [score, setScore] = useState(0)
   const [lastResult, setLastResult] = useState(null) // 'correct' | 'duplicate' | 'wrong' | 'not-prefix'
   const [done, setDone] = useState(false)
+  const [endedBy, setEndedBy] = useState(null) // 'timer' | 'done'
+  const [confirming, setConfirming] = useState(false) // zero-word "End anyway?" step
+  const [idle, setIdle] = useState(false) // no new word for IDLE_NUDGE_MS
+  const [doneSeen, setDoneSeen] = useState(readDoneSeen)
   const inputRef = useRef(null)
 
+  // The round ends once, whether the clock runs out or the player presses Done. Refs keep the end handler stable (so the
+  // timer's interval is not rebuilt on every keystroke) and always read the latest words.
+  const foundRef = useRef([])
+  const onAnswerRef = useRef(onAnswer)
+  onAnswerRef.current = onAnswer
+  const nudgedRef = useRef(false)
+  const roundRef = useRef(null)
+  if (!roundRef.current) {
+    roundRef.current = createRoundEnd(
+      (isCorrect, answer) => { setDone(true); onAnswerRef.current(isCorrect, answer) },
+      () => foundRef.current,
+    )
+  }
+
   useEffect(() => {
+    foundRef.current = []
+    roundRef.current.reset()
+    nudgedRef.current = false
     setFoundWords([])
     setScore(0)
     setInput('')
     setDone(false)
+    setEndedBy(null)
+    setConfirming(false)
+    setIdle(false)
     setLastResult(null)
   }, [puzzle.puzzleId])
 
+  // Idle nudge: after a word is found, start a clock; if no new word arrives in time the Done button pulses.
+  useEffect(() => {
+    setIdle(false)
+    if (done || foundWords.length === 0) return undefined
+    const t = setTimeout(() => setIdle(true), IDLE_NUDGE_MS)
+    return () => clearTimeout(t)
+  }, [foundWords.length, done, puzzle.puzzleId])
+
+  const endRound = useCallback((reason) => {
+    if (!roundRef.current.end(reason)) return
+    setEndedBy(reason)
+    setConfirming(false)
+    trackEvent('word_prefix_round_end', {
+      reason,
+      words: foundRef.current.length,
+      nudged: nudgedRef.current,
+    })
+  }, [])
+
+  const handleDone = () => {
+    const action = doneAction({ ended: roundRef.current.isEnded(), foundCount: foundRef.current.length })
+    if (action === 'ignore') return
+    writeDoneSeen()
+    setDoneSeen(true)
+    if (action === 'confirm') setConfirming(true)
+    else endRound('done')
+  }
+
+  const keepPlaying = () => {
+    setConfirming(false)
+    inputRef.current?.focus()
+  }
+
   const handleSubmit = (e) => {
     e?.preventDefault()
+    if (roundRef.current.isEnded()) return
     const guess = input.trim().toLowerCase()
     if (!guess) return
 
     if (!guess.startsWith(prefix)) {
       setLastResult('not-prefix')
-    } else if (foundWords.includes(guess)) {
+    } else if (foundRef.current.includes(guess)) {
       setLastResult('duplicate')
     } else {
       const match = allWords.find(w => w.word === guess)
       if (match) {
+        foundRef.current = [...foundRef.current, guess]
         setFoundWords(prev => [...prev, guess])
         setScore(prev => prev + (match.points || 10))
         setLastResult('correct')
@@ -57,10 +123,17 @@ export default function WordPrefixPuzzle({ puzzle, onAnswer }) {
     inputRef.current?.focus()
   }
 
-  const handleTimeUp = () => {
-    setDone(true)
-    onAnswer(foundWords.length > 0, foundWords.join(', '))
-  }
+  const handleTimeUp = useCallback(() => endRound('timer'), [endRound])
+
+  const allFound = allWords.length > 0 && foundWords.length >= allWords.length
+  const nudge = shouldNudge({
+    ended: done,
+    foundCount: foundWords.length,
+    totalWords: allWords.length,
+    idleMs: idle ? IDLE_NUDGE_MS : 0,
+  })
+  if (nudge) nudgedRef.current = true
+  const helper = done ? '' : helperText({ nudge, allFound, seenBefore: doneSeen })
 
   // Sort found words by points (highest first)
   const sortedFound = [...foundWords].sort((a, b) => {
@@ -71,7 +144,48 @@ export default function WordPrefixPuzzle({ puzzle, onAnswer }) {
 
   return (
     <div className="space-y-4">
-      <PuzzleTimer timerStr={`${Math.floor(timeLimit / 60)}:${String(timeLimit % 60).padStart(2, '0')}`} onTimeUp={handleTimeUp} paused={done} />
+      <div className="flex items-center gap-3">
+        <div className="flex-1 min-w-0">
+          <PuzzleTimer timerStr={`${Math.floor(timeLimit / 60)}:${String(timeLimit % 60).padStart(2, '0')}`} onTimeUp={handleTimeUp} paused={done} />
+        </div>
+        <DoneButton onClick={handleDone} disabled={done} nudge={nudge} describedBy="wp-done-helper" />
+      </div>
+      <p id="wp-done-helper" data-testid="done-helper" className={`text-center text-sm text-white/80 ${helper ? '' : 'sr-only'}`} aria-live="polite">
+        {helper}
+      </p>
+
+      {confirming && !done && (
+        <div
+          role="group"
+          aria-labelledby="wp-confirm-title"
+          data-testid="done-confirm"
+          onKeyDown={(e) => { if (e.key === 'Escape') keepPlaying() }}
+          className="rounded-xl border-2 border-white/30 bg-white/10 p-4 space-y-3 text-center"
+        >
+          <p id="wp-confirm-title" className="text-white font-semibold">
+            You haven't found any words. End anyway?
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <button
+              type="button"
+              autoFocus
+              onClick={keepPlaying}
+              data-testid="keep-playing"
+              className="flex-1 min-h-[44px] px-4 rounded-xl font-bold text-white bg-green-500 hover:bg-green-400 border-2 border-yellow-300 ring-4 ring-yellow-300/70 focus:outline-none"
+            >
+              Keep playing
+            </button>
+            <button
+              type="button"
+              onClick={() => endRound('done')}
+              data-testid="end-anyway"
+              className="flex-1 min-h-[44px] px-4 rounded-xl font-semibold text-white/80 bg-transparent hover:bg-white/10 border-2 border-white/30 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+            >
+              End anyway
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="text-center space-y-2">
         <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">
@@ -155,7 +269,7 @@ export default function WordPrefixPuzzle({ puzzle, onAnswer }) {
       {/* Done summary */}
       {done && (
         <div className="text-center bg-white/5 rounded-xl p-4 space-y-1">
-          <p className="text-white/60 text-sm">Time's up!</p>
+          <p className="text-white/60 text-sm">{endedBy === 'done' ? 'Round finished' : "Time's up!"}</p>
           <p className="text-2xl font-bold text-white">{foundWords.length} words / {score} points</p>
         </div>
       )}
