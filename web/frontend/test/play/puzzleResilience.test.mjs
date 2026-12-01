@@ -87,13 +87,34 @@ test('cryptoword: question and answer as JSON strings or objects, optional parts
 })
 
 test('cryptoword: no puzzle data (the empty puzzle the page falls back to) shows the fallback, not "Could not parse"', () => {
-  for (const [qq, aa] of [['', ''], [null, null], [{}, {}], ['[]', '[]'], ['no digits here', ''], [{ encrypted: { nested: true } }, '']]) {
+  for (const [qq, aa] of [['', ''], [null, null], [{}, {}], ['[]', '[]'], ['?! ...', ''], [{ encrypted: { nested: true } }, '']]) {
     assert.equal(CryptoData.parseCryptoword({ question: qq, answer: aa }).encryptedText, '')
     const html = render(Crypto, puzzle(qq, { puzzleType: 'cryptoword', answer: aa }))
     assert.match(html, />Reload</)
     assert.match(html, />Back to puzzles</)
     assert.doesNotMatch(html, /Could not parse/)
   }
+})
+
+test('cryptoword: the backend stores type crypto as the plain quote (question) and author (answer); the cipher is built here', () => {
+  const quote = 'Be the change you wish to see in 1984.'
+  const mk = (id) => ({ puzzleId: id, puzzleType: 'crypto', question: quote, answer: 'Mahatma Gandhi', hint: 'Quote by Gandhi' })
+  const r = CryptoData.parseCryptoword(mk('q1'))
+  assert.match(r.encryptedText, /\d/)
+  assert.doesNotMatch(r.encryptedText, /[A-Za-z]/)
+  assert.ok(!r.encryptedText.includes('1984'), 'digits of the quote are dropped, not turned into cells')
+  assert.ok(r.encryptedText.endsWith('.'), 'punctuation is kept')
+  assert.equal(Object.keys(r.mapping).length, 3)
+  // decoding the cipher with the answer mapping gives the quote back
+  const decoded = r.encryptedText.replace(/\d+/g, (n) => r.correctMapping[n]).replace(/-/g, '').replace(/ \/ /g, ' ')
+  assert.equal(decoded, 'BE THE CHANGE YOU WISH TO SEE IN .')
+  for (const [n, l] of Object.entries(r.mapping)) assert.equal(r.correctMapping[n], l)
+  assert.deepEqual(CryptoData.parseCryptoword(mk('q1')), r, 'same puzzle, same cipher on every load')
+  assert.notEqual(CryptoData.parseCryptoword(mk('q2')).encryptedText, r.encryptedText)
+  const html = strip(render(Crypto, puzzle(quote, { puzzleId: 'q1', puzzleType: 'crypto', answer: 'Mahatma Gandhi' })))
+  assert.match(html, /<input/)
+  assert.doesNotMatch(html, /Reload/)
+  assert.equal(CryptoData.parseCryptoword({ puzzleId: 'x', question: 'a1', answer: '' }).encryptedText, '', 'fewer than 3 letters is not a puzzle')
 })
 
 test('crossword: a grid or clues of the wrong type show the fallback or render, never throw', () => {
