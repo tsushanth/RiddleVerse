@@ -16,3 +16,18 @@ Never for automated browsers. One seen flag per game (`rv_tutorial_seen_<slug>`)
 
 While a tutorial is open the game is paused (`utils/tutorialPause.js`): countdowns and clocks stop, key presses stay in the tutorial,
 and every reported duration must be measured with `activeNow()` instead of `Date.now()` (a test scans for the old form).
+
+## Guided tutorials (practice board, one highlighted control at a time)
+
+Set `guided: true` on a tutorial (Code Cracker is the first) and `TutorialPlayer` hands it to `GuidedPlayer.jsx`. The tutorial is a
+`stage` (a practice board component registered in `GuidedPlayer.jsx`, drawn with the game's own parts), a `model` (`init`, `reduce`: pure
+state, scripted with the game's real rules) and steps. A step either explains or asks for presses:
+
+- explaining step (`say`, optional `look: [region]` to keep parts of the board bright): the one highlighted control is Next ("Press Next").
+- doing step (`do: [{ id, label }]`, `ok`): the one highlighted control is the next control in the list, with its `label` in a pointer bubble
+  ("Tap this Red peg"). Everything else on the board is dimmed and does nothing, Next is off, and a moment after the last press the
+  tutorial moves on by itself and shows `ok`.
+- The last step must explain; its highlight is "Press Play now". Show me completes a doing step for the player. Back and Close always work.
+
+`guidedLogic.js` holds the pure functions and `validateGuided`; `test/play/tutorial.test.mjs` replays the scripted presses against the
+game's own rules. Texts name every colour together with its shape. Tutorial strings are English only (not in `shared/i18n`).

@@ -1,3 +1,5 @@
+import { COLOR_NAMES, COLOR_SYMBOLS } from '../puzzles/word/lib/codeCrackerLogic.js'
+import { PRACTICE, init as ccInit, reduce as ccReduce } from './crackerModel.js'
 // Scripted sample boards for the guided tutorials. See tutorialLogic.js for the format.
 const on = { tone: 'on' }
 const off = { tone: 'off' }
@@ -640,35 +642,48 @@ const letterBalloons = {
   ],
 }
 
-// ---- Code Cracker: crack a four-colour code in three guesses (secret: Blue, Red, Yellow, Purple) ----
-const CC_SECRET = [1, 0, 3, 4]
+// ---- Code Cracker: a guided practice game (see guidedLogic.js). Secret: Blue, Red, Yellow, Purple; cracked in three tries ----
+// Every action names the control it uses by colour AND shape, and the highlight, the label and the text all name the same one.
+const CC_SECRET = PRACTICE.secret
 const CC_GUESSES = [[0, 1, 2, 3], [1, 0, 4, 3], [1, 0, 3, 4]]
-const CC_SYMBOLS = ['●', '▲', '■', '★', '◆', '✖']
-const ccRow = (r) => Object.fromEntries(CC_GUESSES[r].map((col, k) => [r * 5 + k, { v: CC_SYMBOLS[col], tone: `c${col}` }]))
-const ccPegs = (exact, near) => '●'.repeat(exact) + '○'.repeat(near)
-const crackerCells = Array.from({ length: 16 }, (_, i) => (i === 15 ? { v: 'Check', tone: 'action' } : i % 5 === 4 ? { v: '', tone: 'fb' } : { v: '', tone: 'slot' }))
+const CC_SYMBOLS = COLOR_SYMBOLS
+const ccName = (c) => `${COLOR_NAMES[c]} ${COLOR_SYMBOLS[c]}`
+const ccDo = (r) => [...CC_GUESSES[r].map((c) => ({ id: `pick:${c}`, label: `Tap this ${ccName(c)} peg` })), { id: 'check', label: 'Now press Check' }]
+const ccList = (r) => CC_GUESSES[r].map(ccName).join(', ')
 const codeCracker = {
   slug: 'codecracker',
   title: 'Code Cracker',
-  board: { kind: 'plain', rows: 3, cols: 5, extra: 1, cells: crackerCells },
+  guided: true,
+  stage: 'codecracker',
+  model: { init: ccInit, reduce: ccReduce },
   steps: [
-    { say: 'A secret code of four colours is hidden. Colours can repeat on the harder levels. After each guess you get clues: a black dot means a right colour in the right place, a white ring means a right colour in the wrong place.' },
     {
-      say: 'Make a first guess: Red, Blue, Green, Yellow. Press Check.',
-      apply: ccRow(0),
-      tap: { cell: 15, set: { 4: { v: ccPegs(0, 3), tone: 'fb' } }, ok: 'Three white rings: three of these colours are in the code, but none is in the right place.' },
+      say: `Goal: find the secret code of 4 pegs in 10 tries or fewer. Every colour has its own shape inside it, so colour is never the only clue: ${COLOR_NAMES.map((n, c) => ccName(c)).join(', ')}. These are the six pegs you build a guess from.`,
+      look: ['palette'],
     },
     {
-      say: 'Swap them around and try Purple instead of Green: Blue, Red, Purple, Yellow. Press Check.',
-      apply: ccRow(1),
-      tap: { cell: 15, set: { 9: { v: ccPegs(2, 2), tone: 'fb' } }, ok: 'Two black and two white add up to four: all four colours are right, and only their order is unknown.' },
+      say: `Make guess 1. Tap the pegs in this order: ${ccList(0)}. Then press Check.`,
+      do: ccDo(0),
+      ok: 'Guess 1 is checked. Look at the dots at the end of row 1.',
     },
     {
-      say: 'Pick a guess that agrees with every clue so far: Blue, Red, Yellow, Purple. Press Check.',
-      apply: ccRow(2),
-      tap: { cell: 15, set: { 14: { v: ccPegs(4, 0), tone: 'fb' } }, ok: 'Four black dots: code cracked in three tries.' },
+      say: 'Read the clue at the end of row 1. A black dot = right peg, right place. A white dot = right peg, wrong place. An empty ring = peg not in the code. Row 1 shows 3 white dots and 1 empty ring: three of your pegs are in the code, none in the right place. The dots never say which peg.',
+      look: ['row:0'],
     },
-    { say: 'Cracked! Use each clue to rule colours and places in or out, and choose guesses that could still be the answer. You get ten tries.' },
+    {
+      say: `Guess 2: swap Green \u25A0 for Purple \u25C6 and mix the order. Tap ${ccList(1)}. Then press Check.`,
+      do: ccDo(1),
+      ok: 'Guess 2 is checked.',
+    },
+    {
+      say: `Guess 2 shows 2 black dots and 2 white dots: all four pegs are in the code, two in the right place. Guess 3: keep Blue \u25B2 and Red \u25CF where they are and swap the last two. Tap ${ccList(2)}. Then press Check.`,
+      do: ccDo(2),
+      ok: 'Guess 3 is checked.',
+    },
+    {
+      say: 'Code cracked in 3 tries: 4 black dots means every peg is right and in the right place. In your own game, tap a peg to fill the next empty slot, press Check to score the row, and use Clear to empty it. The line above your board says how many pegs it has and whether a colour can repeat. Press Play now to start.',
+      look: ['board'],
+    },
   ],
 }
 

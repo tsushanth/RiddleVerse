@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TUTORIALS, getTutorial } from '../../src/components/tutorial/tutorialData.js'
+import { actionsOf, stateAt, targetAt, actResult, canAdvance as guidedCanAdvance } from '../../src/components/tutorial/guidedLogic.js'
+import { PRACTICE, isCracked } from '../../src/components/tutorial/crackerModel.js'
 import { boardAt, tapResult, canAdvance, focusCells, isLastStep, validateTutorial, tapList, builtWord, progressOf } from '../../src/components/tutorial/tutorialLogic.js'
 import { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, PX_SOL, CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
 
@@ -629,29 +631,108 @@ test('Letter Balloons: every guess matches the real game (hit fills the word, mi
   assert.equal(LB.score(g), 50 + 7 * 10)
 })
 
-test('Code Cracker: the pegs are the real feedback, the colours and symbols are the real ones, the third guess agrees with every clue', () => {
+test('Code Cracker (guided): every press replays against the real game rules, the third guess agrees with every clue and cracks the code', () => {
   const t = TUTORIALS.codecracker
+  assert.equal(t.guided, true)
   assert.deepEqual(CC_SYMBOLS, CC.COLOR_SYMBOLS, 'same symbol per colour as the game')
+  assert.deepEqual(CC_SECRET, [1, 0, 3, 4])
+  assert.equal(PRACTICE.tries, CC.config('medium').maxTries)
+  assert.equal(PRACTICE.positions, CC.config('medium').positions)
+  assert.equal(PRACTICE.colors, CC.config('medium').colors)
   const history = []
-  const pegsOf = (v) => ({ exact: [...v].filter((c) => c === '●').length, misplaced: [...v].filter((c) => c === '○').length })
-  tapSteps(t).forEach(([s, i], r) => {
-    const board = boardAt(t, i, true).cells
-    const guess = [0, 1, 2, 3].map((k) => board[r * 5 + k])
-    guess.forEach((c, k) => { assert.equal(c.v, CC.COLOR_SYMBOLS[CC_GUESSES[r][k]]); assert.equal(c.tone, `c${CC_GUESSES[r][k]}`) })
+  let seen = 0
+  t.steps.forEach((s, i) => {
+    if (!actionsOf(s).length) return
+    const r = seen++
+    const ids = actionsOf(s).map((a) => a.id)
+    assert.deepEqual(ids, [...CC_GUESSES[r].map((c) => `pick:${c}`), 'check'], `step ${i}: the presses are the guess, then Check`)
+    // half way through: the pegs tapped so far are on the practice row, nothing is scored yet
+    const half = stateAt(t, i, 2)
+    assert.deepEqual(half.current.slice(0, 2), CC_GUESSES[r].slice(0, 2))
+    assert.equal(half.guesses.length, r)
+    const done = stateAt(t, i, ids.length)
+    assert.equal(done.guesses.length, r + 1)
+    assert.deepEqual(done.guesses[r].pegs, CC_GUESSES[r])
     const fb = CC.feedback(CC_SECRET, CC_GUESSES[r])
-    assert.deepEqual(pegsOf(board[r * 5 + 4].v), fb, `guess ${r + 1}: pegs`)
+    assert.deepEqual(done.guesses[r].fb, fb, `guess ${r + 1}: clue dots are the real feedback`)
     if (r === 2) assert.ok(CC.consistent(CC_GUESSES[2], history), 'the winning guess agrees with every earlier clue')
     history.push([CC_GUESSES[r], fb])
   })
-  // after two guesses the clues leave a handful of codes, and the secret is one of them
+  assert.equal(seen, 3)
+  assert.ok(isCracked(stateAt(t, last(t), 0)), 'cracked by the last step')
+  assert.ok(!isCracked(stateAt(t, 3, 5)), 'not cracked after guess 2')
+  assert.deepEqual(CC.feedback(CC_SECRET, CC_GUESSES[0]), { exact: 0, misplaced: 3 })
+  assert.deepEqual(CC.feedback(CC_SECRET, CC_GUESSES[1]), { exact: 2, misplaced: 2 })
+  assert.deepEqual(CC.feedback(CC_SECRET, CC_GUESSES[2]), { exact: 4, misplaced: 0 })
+  // the numbers the text quotes are the real ones
+  const text = t.steps.map((s) => s.say)
+  assert.match(text[2], /3 white dots and 1 empty ring/)
+  assert.match(text[4], /2 black dots and 2 white dots/)
+  assert.match(text[5], /4 black dots/)
+  assert.match(text[0], /10 tries/)
+  // after two guesses a handful of codes remain and the secret is one of them (a sensible third guess exists)
   const left = []
   for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) for (let c = 0; c < 6; c++) for (let d = 0; d < 6; d++) if (CC.consistent([a, b, c, d], history.slice(0, 2))) left.push([a, b, c, d].join(''))
   assert.ok(left.includes(CC_SECRET.join('')) && left.length <= 4, 'few codes remain after two guesses')
-  assert.deepEqual(CC.feedback(CC_SECRET, CC_GUESSES[2]), { exact: 4, misplaced: 0 })
-  // the "all four colours are right" claim: exact + misplaced = 4 means the guess uses exactly the secret's colours
-  assert.equal(CC.feedback(CC_SECRET, CC_GUESSES[1]).exact + CC.feedback(CC_SECRET, CC_GUESSES[1]).misplaced, 4)
-  assert.ok(TUTORIALS.codecracker.steps[0].say.includes('ten') || TUTORIALS.codecracker.steps[4].say.includes('ten'))
-  assert.equal(CC.config('medium').maxTries, 10)
+})
+
+test('Code Cracker (guided): nothing is described by colour alone, and the highlight, the label and the text name the same control', () => {
+  const t = TUTORIALS.codecracker
+  const names = CC.COLOR_NAMES
+  const sym = CC.COLOR_SYMBOLS
+  t.steps.forEach((s, i) => {
+    // every colour name in a text or label is followed by its own shape
+    for (const m of [s.say, s.ok || '', ...actionsOf(s).map((a) => a.label)].join(' ').matchAll(new RegExp(`(${names.join('|')})(?! ${'[^ ]'})`, 'g'))) {
+      assert.fail(`step ${i}: "${m[0]}" is named without its shape`)
+    }
+    for (const a of actionsOf(s)) {
+      if (!a.id.startsWith('pick:')) continue
+      const c = Number(a.id.slice(5))
+      assert.equal(a.label, `Tap this ${names[c]} ${sym[c]} peg`, 'the label names the pressed colour and shape')
+      assert.ok(s.say.includes(`${names[c]} ${sym[c]}`), `step ${i}: the text names ${names[c]} ${sym[c]}`)
+    }
+    if (actionsOf(s).length) assert.equal(actionsOf(s).at(-1).label, 'Now press Check')
+  })
+  for (const [i, n] of names.entries()) assert.ok(t.steps[0].say.includes(`${n} ${sym[i]}`), `step 1 introduces ${n} ${sym[i]}`)
+  assert.match(t.steps[0].say, /own shape/)
+  // the clue legend uses the game's words for the dots
+  assert.match(t.steps[2].say, /black dot = right peg, right place/)
+  assert.match(t.steps[2].say, /white dot = right peg, wrong place/)
+  assert.match(t.steps[2].say, /empty ring = peg not in the code/)
+})
+
+test('guided flow: Next is off while a press is pending, only the lit control counts, the last press unlocks Next, the last step is an explanation', () => {
+  const t = TUTORIALS.codecracker
+  assert.deepEqual(validateTutorial(t), [])
+  assert.equal(t.steps.length, 6)
+  // explaining step: the highlight is Next
+  assert.deepEqual(targetAt(t, 0, 0), { kind: 'next', label: 'Press Next' })
+  assert.equal(guidedCanAdvance(t, 0, 0), true)
+  // doing step: the lit control is the next one in the list, Next is off
+  assert.deepEqual(targetAt(t, 1, 0), { kind: 'action', id: 'pick:0', label: 'Tap this Red \u25CF peg' })
+  assert.equal(guidedCanAdvance(t, 1, 0), false)
+  assert.equal(actResult(t, 1, 0, 'pick:0'), 'done')
+  assert.equal(actResult(t, 1, 0, 'pick:5'), 'wrong')
+  assert.equal(actResult(t, 1, 0, 'check'), 'wrong')
+  assert.equal(actResult(t, 0, 0, 'pick:0'), 'ignore', 'pressing the board on an explaining step does nothing')
+  assert.equal(actResult(t, 1, 5, 'pick:0'), 'ignore', 'nothing is pressable once the step is done')
+  assert.deepEqual(targetAt(t, 1, 4), { kind: 'action', id: 'check', label: 'Now press Check' })
+  assert.equal(guidedCanAdvance(t, 1, 4), false)
+  assert.equal(guidedCanAdvance(t, 1, 5), true)
+  assert.equal(targetAt(t, 1, 5).kind, 'wait')
+  // exactly one thing is lit at every moment of every step
+  t.steps.forEach((s, i) => {
+    for (let p = 0; p <= actionsOf(s).length; p++) assert.ok(['next', 'action', 'wait'].includes(targetAt(t, i, p).kind))
+  })
+  // the last step explains and its highlight is Play now
+  assert.equal(actionsOf(t.steps[last(t)]).length, 0)
+  assert.equal(targetAt(t, last(t), 0).label, 'Press Play now')
+  assert.equal(isLastStep(t, last(t)), true)
+  // validator catches broken data
+  const bad = { ...t, steps: t.steps.map((st, i) => (i === 1 ? { ...st, do: [{ id: 'pick:9', label: 'x' }, ...st.do.slice(1)] } : st)) }
+  assert.ok(validateTutorial(bad).some((p) => /changes nothing/.test(p)))
+  const bad2 = { ...t, steps: [...t.steps.slice(0, 5), { say: 'x', do: [{ id: 'check', label: 'y' }] }] }
+  assert.ok(validateTutorial(bad2).some((p) => /last step/.test(p)))
 })
 
 test('Riddles: stars follow the real rule (one per hint, never below one), the answer is accepted by the real matcher, the streak grows by one', () => {

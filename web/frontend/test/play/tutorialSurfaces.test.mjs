@@ -242,6 +242,20 @@ test('the open tutorial owns the keyboard: a capture listener keeps arrow keys, 
   assert.match(src, /e\.key === 'Escape'/)
 })
 
+test('the guided player (Code Cracker) pauses the game, owns the keyboard, and the classic player hands guided tutorials over to it', () => {
+  const g = read('src/components/tutorial/GuidedPlayer.jsx')
+  assert.match(g, /pauseForTutorial\(\)/)
+  assert.match(g, /addEventListener\('keydown', onKey, true\)/)
+  assert.match(g, /e\.stopPropagation\(\)/)
+  assert.match(g, /e\.key === 'Escape'/)
+  assert.match(read('src/components/tutorial/TutorialPlayer.jsx'), /if \(tutorial\.guided\) return/)
+  // the practice board is drawn with the game's own pegs and clue dots, so it cannot drift from the real look
+  const stage = read('src/components/tutorial/CrackerStage.jsx')
+  assert.match(stage, /import \{ Peg, Feedback \} from '\.\.\/puzzles\/word\/CodeCrackerPuzzle\.jsx'/)
+  assert.match(read('src/components/puzzles/word/CodeCrackerPuzzle.jsx'), /export function Peg/)
+  assert.match(read('src/components/puzzles/word/CodeCrackerPuzzle.jsx'), /export function Feedback/)
+})
+
 // ---- signed-in app games (not in the public catalog) ----
 const catalogSlugs = new Set(catalog.games.map((g) => g.slug))
 const rendererFile = (slug) => `src/components/puzzles/${R.renderers[slug].name}.jsx`
