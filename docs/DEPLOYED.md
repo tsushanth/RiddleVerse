@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## Android 189 raised from 20% to 50% 2026-12-01 00:55 UTC: versionCode 189 (production staged rollout)
+- Play production track read back after the change: 189 inProgress at userFraction 0.5, 188 completed, nothing halted. Raised through the Android Publisher edits API (only upward; 188 kept completed). 189 went to 20% on 2026-11-30 00:42 UTC (main 7b30d2ff).
+- Checked before raising: no Play error cluster on 189 in the last 4 days (188 shows 3 older single-user ANR clusters, last 2026-11-27); puzzle_events since the release: 4 installs on 189 (first_open 4, first_puzzle_started 4, first_puzzle_completed 1) against 18 on 188, no crash or error events beyond ordinary puzzle failures; a purchase-verify probe answered 400 purchase_not_verified (not 503) after the Play secret was set.
+- Not verified: the full purchase-verification log since the secret was applied (Fly keeps only the last few minutes of logs), the Firestore usage counters (last row 2026-11-30 09:45 UTC), Play crash and ANR rates (not published at this volume), a real purchase on 189. The Settings > Upgrade paywall crash is still open (fix in PR #149 for 190).
+- Next: 100% after about 24 hours if the same checks stay clean.
+
 ## Durable rate limits and player-address limiter 2026-11-30 22:47 UTC (PR #154, main fae3f0a): quiz-web-frontend v83; Android 189 staged at 20% (unchanged)
 - v82 -> v83 with `flyctl deploy --remote-only` from `web/` of a clean detached checkout of origin/main fae3f0a (web tree 5e328b2), image deployment-01M8QA5F0VD582WTX9F11ACQZG. No secrets set. Only #154 was undeployed since v82. Rollback: `flyctl releases rollback 82 -a quiz-web-frontend`.
 - Migration applied before the deploy through the Supabase MCP (project uujjodxicvifmiwlimob): `20261130140000_rate_counters.sql` without its begin/commit (table `rv_rate_counters`, functions `rv_rate_take` and `rv_purge_rate_counters`; recorded in the migration list as `20261130224509 rate_counters`). Read back: row level security on, 0 rows, no table or function privilege for anon or authenticated, execute for service_role only; `rv_rate_take` run inside a rolled-back block: first take allowed (used 1), second refused at limit 1; table still 0 rows after. Rollback file: `20261130140000_rate_counters.rollback.sql`.
