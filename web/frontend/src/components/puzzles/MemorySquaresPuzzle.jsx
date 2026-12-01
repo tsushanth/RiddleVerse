@@ -35,8 +35,12 @@ export default function MemorySquaresPuzzle({ puzzle, onAnswer }) {
 
   const parsed = parseJsonField(p.question)
   const answerParsed = parseJsonField(p.answer)
-  const gridSize = parsed?.gridSize || 4
-  const correctPattern = new Set(Array.isArray(answerParsed) ? answerParsed : (parsed?.pattern || []))
+  // The generator stores { matrix, size, positions: [[row, col], ...] } and answer [[row, col], ...]; this game uses
+  // gridSize and flat indices. Both are read here.
+  const gridSize = Number(parsed?.gridSize || parsed?.size) || 4
+  const toIndex = (v) => (Array.isArray(v) && v.length === 2 ? v[0] * gridSize + v[1] : v)
+  const rawPattern = Array.isArray(answerParsed) && answerParsed.length ? answerParsed : (parsed?.pattern || parsed?.positions || [])
+  const correctPattern = new Set((Array.isArray(rawPattern) ? rawPattern : []).map(toIndex).filter((n) => Number.isInteger(n) && n >= 0 && n < gridSize * gridSize))
 
   const [phase, setPhase] = useState('memorize') // 'memorize' | 'recall'
   const [userSelection, setUserSelection] = useState(new Set())
