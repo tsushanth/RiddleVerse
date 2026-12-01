@@ -7,26 +7,32 @@ function generatePuzzle(difficulty = 'medium') {
   const ops = ['+', '-', '*']
   const max = difficulty === 'easy' ? 50 : difficulty === 'hard' ? 500 : 200
 
-  // Build a multi-step expression
+  // Build a multi-step expression. The answer follows the usual order of operations (a * b binds tighter than + and -):
+  // the old running total evaluated left to right, so "5 + 3 * 2" showed 16 as the answer instead of 11.
   const parts = difficulty === 'easy' ? 2 : difficulty === 'hard' ? 4 : 3
   let expr = ''
-  let val = 0
+  let sum = 0 // finished terms
+  let sign = 1
+  let term = 0 // the term being built (products grow here)
 
   for (let i = 0; i < parts; i++) {
     const num = Math.floor(Math.random() * max) + 1
     if (i === 0) {
       expr = `${num}`
-      val = num
+      term = num
     } else {
       const op = ops[Math.floor(Math.random() * ops.length)]
       expr += ` ${op} ${num}`
-      switch (op) {
-        case '+': val += num; break
-        case '-': val -= num; break
-        case '*': val *= num; break
+      if (op === '*') {
+        term *= num
+      } else {
+        sum += sign * term
+        sign = op === '+' ? 1 : -1
+        term = num
       }
     }
   }
+  const val = sum + sign * term
 
   // Generate wrong options as nearby values
   const spread = Math.max(Math.abs(val) * 0.3, 10)
