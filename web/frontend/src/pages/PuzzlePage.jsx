@@ -82,6 +82,9 @@ Object.assign(puzzleTypeNames, { linkup: 'Linkup' })
 Object.assign(puzzleTypeNames, { pixellogic: 'Pixel Logic', tubetint: 'Tube Tint', piecepack: 'Piece Pack', crateshift: 'Crate Shift', conduit: 'Conduit' })
 Object.assign(puzzleTypeNames, { trail: 'Trail' }) // web/game-trail
 
+// Web puzzle type -> the type its puzzles are stored under, when the two differ (the daily set has none for the web name).
+const STORED_AS = { cryptoword: 'crypto' }
+
 // ---------------------------------------------------------------------------
 // Daily puzzle helpers — localStorage-based progress tracking
 // ---------------------------------------------------------------------------
@@ -173,6 +176,12 @@ export default function PuzzlePage() {
     // Final fallback — legacy single-puzzle endpoint
     const legacy = await api.fetchNextPuzzle(type)
     if (legacy.success && legacy.puzzleData) return legacy.puzzleData
+    // The web tile's name can differ from the type the puzzles are stored under (Cryptoword: the backend's type is 'crypto')
+    const stored = STORED_AS[type]
+    if (stored) {
+      const alt = await api.fetchNextPuzzle(stored)
+      if (alt.success && alt.puzzleData) return alt.puzzleData
+    }
     return null
   }, [type, difficulty])
 

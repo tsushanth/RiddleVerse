@@ -2,6 +2,7 @@ import TriviaPuzzle from './TriviaPuzzle'
 import QAPuzzle from './QAPuzzle'
 import AnagramPuzzle from './AnagramPuzzle'
 import WordSearchPuzzle from './WordSearchPuzzle'
+import { PuzzleErrorBoundary } from './PuzzleFallback'
 import CrosswordPuzzle from './CrosswordPuzzle'
 import CryptowordPuzzle from './CryptowordPuzzle'
 import SynonymGroupingPuzzle from './SynonymGroupingPuzzle'
@@ -242,13 +243,16 @@ function resolveRenderer(puzzleType, puzzle) {
 export default function PuzzleRenderer({ puzzleType, puzzle, onAnswer, onSubmitToServer, isChecking }) {
   const Component = resolveRenderer(puzzleType, puzzle)
 
+  // One bad puzzle must never blank the page: a render crash shows a message with Reload and Back to puzzles.
   return (
-    <Component
-      puzzle={puzzle}
-      onAnswer={onAnswer}
-      onSubmitToServer={onSubmitToServer}
-      isChecking={isChecking}
-    />
+    <PuzzleErrorBoundary puzzleType={puzzleType} resetKey={puzzle?.puzzleId}>
+      <Component
+        puzzle={puzzle}
+        onAnswer={onAnswer}
+        onSubmitToServer={onSubmitToServer}
+        isChecking={isChecking}
+      />
+    </PuzzleErrorBoundary>
   )
 }
 

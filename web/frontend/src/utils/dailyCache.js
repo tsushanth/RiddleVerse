@@ -18,7 +18,9 @@ export function readDailyCache(type, difficulty, today, storage) {
     if (!raw) return null
     const cache = JSON.parse(raw)
     if (cache.date !== today) return null
-    return cache.puzzles?.[dailyCacheKey(type, difficulty)] || null
+    // a damaged entry (not a list of puzzle objects) is ignored so the page fetches a fresh set
+    const list = cache.puzzles?.[dailyCacheKey(type, difficulty)]
+    return Array.isArray(list) && list.every((p) => p && typeof p === 'object') ? list : null
   } catch {
     return null
   }

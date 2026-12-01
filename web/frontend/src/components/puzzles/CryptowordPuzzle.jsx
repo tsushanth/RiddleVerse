@@ -1,18 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField } from './puzzleUtils'
+import { parseCryptoword } from './cryptowordData'
+import { PuzzleDataProblem } from './PuzzleFallback'
 
 export default function CryptowordPuzzle({ puzzle, onAnswer }) {
-  const parsed = parseJsonField(puzzle.question)
-
-  // The encrypted text has numbers representing letters
-  // e.g., "8-5-12-12-15" => "HELLO"
-  const encryptedText = parsed?.encrypted || parsed?.cipher || parsed?.text || puzzle.question || ''
-  const mapping = parsed?.mapping || parsed?.key || {} // partial hints { "1": "A", ... }
-
-  const answerParsed = parseJsonField(puzzle.answer)
-  const correctMapping = answerParsed?.mapping || answerParsed || {}
+  // question/answer may be JSON strings or objects; optional parts may be missing (see cryptowordData.js)
+  const { encryptedText, mapping, correctMapping } = parseCryptoword(puzzle)
 
   // Extract all unique numbers from the text
   const numbers = [...new Set(
@@ -23,7 +17,7 @@ export default function CryptowordPuzzle({ puzzle, onAnswer }) {
     const initial = {}
     // Pre-fill any provided hints
     Object.entries(mapping).forEach(([num, letter]) => {
-      initial[num] = letter.toUpperCase()
+      initial[num] = letter
     })
     return initial
   })
@@ -126,7 +120,7 @@ export default function CryptowordPuzzle({ puzzle, onAnswer }) {
   }
 
   if (!encryptedText) {
-    return <p className="text-white/50 text-center py-8">Could not parse cryptoword puzzle.</p>
+    return <PuzzleDataProblem puzzleType="cryptoword" puzzle={puzzle} detail="unreadable cryptoword data" />
   }
 
   return (

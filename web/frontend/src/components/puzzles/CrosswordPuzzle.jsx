@@ -2,14 +2,16 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
+import { PuzzleDataProblem } from './PuzzleFallback'
 
 export default function CrosswordPuzzle({ puzzle, onAnswer }) {
   const parsed = parseJsonField(puzzle.question)
 
   // Extract grid and clues from various JSON shapes
-  const matrix = parsed?.matrix || parsed?.grid || []
-  const acrossClues = parsed?.acrossClues || parsed?.across || parsed?.clues?.across || []
-  const downClues = parsed?.downClues || parsed?.down || parsed?.clues?.down || []
+  const asList = (v) => (Array.isArray(v) ? v : [])
+  const matrix = asList(parsed?.matrix || parsed?.grid)
+  const acrossClues = asList(parsed?.acrossClues || parsed?.across || parsed?.clues?.across)
+  const downClues = asList(parsed?.downClues || parsed?.down || parsed?.clues?.down)
 
   // Build cell map: which cells are fillable (not '#' or black)
   const rows = matrix.length
@@ -168,7 +170,7 @@ export default function CrosswordPuzzle({ puzzle, onAnswer }) {
   }
 
   if (!rows || !cols) {
-    return <p className="text-white/50 text-center py-8">Could not parse crossword grid.</p>
+    return <PuzzleDataProblem puzzleType="crossword" puzzle={puzzle} detail="unreadable crossword data" />
   }
 
   return (

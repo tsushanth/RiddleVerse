@@ -46,3 +46,10 @@ test('corrupt, missing or throwing storage never throws', () => {
   assert.doesNotThrow(() => writeDailyCache(T, { wordsnake: [{ puzzleId: 'x' }] }, 'easy', s))
   assert.deepEqual(readDailyCache('wordsnake', 'easy', T, s), [{ puzzleId: 'x' }])
 })
+
+test('a damaged entry (not a list of puzzle objects) is ignored', () => {
+  for (const bad of ['oops', 5, { a: 1 }, [1, 2], [null], ['x']]) {
+    const s = mem(); s._m.set(DAILY_CACHE_KEY, JSON.stringify({ date: T, puzzles: { [dailyCacheKey('wordsnake', 'easy')]: bad } }))
+    assert.equal(readDailyCache('wordsnake', 'easy', T, s), null, JSON.stringify(bad))
+  }
+})
