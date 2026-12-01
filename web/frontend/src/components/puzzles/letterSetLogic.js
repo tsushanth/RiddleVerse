@@ -95,26 +95,15 @@ export function judgeWord(raw, { letters, authored, dictionary, loading = false 
 }
 
 /**
- * Medal targets for the complete word set. The puzzle's authored targets are a share of its authored
- * list (generator: 15% / 35% / 60%); keep that share when the list grows so the medals do not get easier.
+ * Medal targets. Owner default (2026-12-01): the puzzle's authored absolute targets are used as given and are
+ * NOT raised when the complete word set is larger than the authored list (more words count now, so the medals
+ * are a little easier; that is intended). Only a puzzle with no authored targets gets the fixed defaults.
+ * `authoredTotal` and `total` are accepted for callers and ignored.
  */
-export function computeTargets({ authoredTargets, authoredTotal, total }) {
+export function computeTargets({ authoredTargets }) {
   const base = authoredTargets && Number.isFinite(authoredTargets.gold) ? authoredTargets : null
-  if (!base) return { ...DEFAULT_TARGETS } // puzzle shipped no medal targets: keep the old fixed defaults
-  const out = {}
-  for (const k of ['bronze', 'silver', 'gold']) {
-    let ratio = TARGET_RATIOS[k]
-    if (authoredTotal > 0 && Number.isFinite(base[k])) {
-      // Authored targets are ceil()ed shares; snap to the generator's share when they match it, so rounding
-      // does not compound (63 words, 10 -> would give 14 for 85 words instead of 13).
-      const canon = Math.max(TARGET_MINIMUMS[k], Math.ceil(authoredTotal * TARGET_RATIOS[k] - 1e-9))
-      if (Math.abs(base[k] - canon) > 1) ratio = base[k] / authoredTotal
-    }
-    out[k] = Math.max(TARGET_MINIMUMS[k], Math.ceil(total * ratio - 1e-9))
-  }
-  out.silver = Math.max(out.silver, out.bronze)
-  out.gold = Math.max(out.gold, out.silver)
-  return out
+  if (!base) return { ...DEFAULT_TARGETS }
+  return { bronze: base.bronze, silver: base.silver, gold: base.gold }
 }
 
 const parseLines = (raw) => {

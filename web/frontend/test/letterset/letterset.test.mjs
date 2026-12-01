@@ -148,21 +148,20 @@ test('dictionary files: lowercase letters only, no blocked words, extra file is 
   assert.deepEqual([...extra], [...extra].sort())
 })
 
-test('targets keep the authored share of the word list when the list grows', () => {
-  // authored: 40 words, targets 6 / 14 / 24 (15% / 35% / 60%); complete set: 80 words
-  assert.deepEqual(computeTargets({ authoredTargets: { bronze: 6, silver: 14, gold: 24 }, authoredTotal: 40, total: 80 }), { bronze: 12, silver: 28, gold: 48 })
-  // STRIPE: 63 authored words (10 / 23 / 38) grow to 85 complete words; ceil rounding must not compound
-  assert.deepEqual(computeTargets({ authoredTargets: { bronze: 10, silver: 23, gold: 38 }, authoredTotal: 63, total: 85 }), { bronze: 13, silver: 30, gold: 51 })
-  // targets that are not the generator's shares keep their own share
-  assert.deepEqual(computeTargets({ authoredTargets: { bronze: 4, silver: 10, gold: 30 }, authoredTotal: 40, total: 80 }), { bronze: 8, silver: 20, gold: 60 })
-  // unchanged when nothing was added
-  assert.deepEqual(computeTargets({ authoredTargets: { bronze: 6, silver: 14, gold: 24 }, authoredTotal: 40, total: 40 }), { bronze: 6, silver: 14, gold: 24 })
-  // no authored targets at all: the old fixed defaults
+test('authored medal targets are used as given (owner default: not raised when the word set grows)', () => {
+  // authored: 40 words, targets 6 / 14 / 24; the complete set has 80 words: targets stay 6 / 14 / 24
+  assert.deepEqual(computeTargets({ authoredTargets: { bronze: 6, silver: 14, gold: 24 }, authoredTotal: 40, total: 80 }), { bronze: 6, silver: 14, gold: 24 })
+  // STRIPE: 63 authored words (10 / 23 / 38) grow to 85 complete words: still 10 / 23 / 38
+  assert.deepEqual(computeTargets({ authoredTargets: { bronze: 10, silver: 23, gold: 38 }, authoredTotal: 63, total: 85 }), { bronze: 10, silver: 23, gold: 38 })
+  // targets that are not the generator's shares are kept as well
+  assert.deepEqual(computeTargets({ authoredTargets: { bronze: 4, silver: 10, gold: 30 }, authoredTotal: 40, total: 80 }), { bronze: 4, silver: 10, gold: 30 })
+  // no authored targets at all (or no gold): the old fixed defaults
   assert.deepEqual(computeTargets({ authoredTargets: null, authoredTotal: 40, total: 80 }), DEFAULT_TARGETS)
-  // monotonic and never below the minimums
-  const t = computeTargets({ authoredTargets: { bronze: 1, silver: 1, gold: 1 }, authoredTotal: 100, total: 10 })
-  assert.ok(t.bronze >= 1 && t.silver >= t.bronze && t.gold >= t.silver)
-  // targets never exceed the number of words that exist
+  assert.deepEqual(computeTargets({ authoredTargets: {}, authoredTotal: 40, total: 80 }), DEFAULT_TARGETS)
+  // the result is a copy, not the puzzle's own object
+  const src = { bronze: 6, silver: 14, gold: 24 }
+  assert.notStrictEqual(computeTargets({ authoredTargets: src, authoredTotal: 40, total: 80 }), src)
+  // authored targets never exceed the words that exist
   for (const p of fixture) {
     const authored = authoredMap(p.allWords)
     const all = buildValidWords({ letters: p.letters, authored, dictionary })
