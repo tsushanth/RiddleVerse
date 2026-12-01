@@ -2,7 +2,7 @@ import TriviaPuzzle from './TriviaPuzzle'
 import QAPuzzle from './QAPuzzle'
 import AnagramPuzzle from './AnagramPuzzle'
 import WordSearchPuzzle from './WordSearchPuzzle'
-import { PuzzleErrorBoundary } from './PuzzleFallback'
+import { PuzzleErrorBoundary, PuzzleDataProblem } from './PuzzleFallback'
 import CrosswordPuzzle from './CrosswordPuzzle'
 import CryptowordPuzzle from './CryptowordPuzzle'
 import SynonymGroupingPuzzle from './SynonymGroupingPuzzle'
@@ -240,8 +240,22 @@ function resolveRenderer(puzzleType, puzzle) {
   return QAPuzzle
 }
 
+// Games that only play what the server sends (no generator in the browser). When the page found no puzzle and falls back to an
+// empty one, they would show a timer over an empty board (or "null"): show the friendly fallback instead.
+const NEEDS_SERVER_DATA = new Set(['trivia', 'qa', 'anagram', 'antonymballoon', 'synonymgrouping', 'letterset', 'wordsnake', 'sentencetransitions', 'uniqueobject'])
+
+/** True for the page's empty fallback puzzle (no question, no answer, no options). */
+export function isEmptyPuzzle(puzzle) {
+  const blank = (v) => v === undefined || v === null || v === '' || v === '{}' || v === '[]' || (typeof v === 'object' && Object.keys(v).length === 0)
+  return !puzzle || (blank(puzzle.question) && blank(puzzle.answer) && (!Array.isArray(puzzle.options) || puzzle.options.length === 0))
+}
+
 export default function PuzzleRenderer({ puzzleType, puzzle, onAnswer, onSubmitToServer, isChecking }) {
   const Component = resolveRenderer(puzzleType, puzzle)
+  const canonical = typeMap[puzzleType]
+  if (canonical && NEEDS_SERVER_DATA.has(canonical) && isEmptyPuzzle(puzzle)) {
+    return <PuzzleDataProblem puzzleType={canonical} puzzle={puzzle} detail="no puzzle data from the server" />
+  }
 
   // One bad puzzle must never blank the page: a render crash shows a message with Reload and Back to puzzles.
   return (

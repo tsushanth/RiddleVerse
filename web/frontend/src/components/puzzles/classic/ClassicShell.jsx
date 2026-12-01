@@ -4,6 +4,8 @@ import { createPortal } from 'react-dom'
 import { trackPuzzleEvent } from '../../../utils/puzzleEvents'
 import { CLASSIC_NAMES, TIER_LABELS, TUTORIALS, tutorialSeen, markTutorialSeen } from './common'
 import { activeNow } from '../../../utils/tutorialPause'
+import { reportWebFailure } from '../../../utils/failureReporter'
+import { PuzzleFallbackHere } from '../PuzzleFallback'
 
 /** Tracks start / abandon / complete / fail for one mounted game. Returns stable event helpers. */
 export function useClassicSession(puzzleType, tier) {
@@ -59,19 +61,22 @@ export class ClassicErrorBoundary extends Component {
   }
   componentDidCatch(error) {
     trackPuzzleEvent('error', this.props.puzzleType, { errorMessage: error?.message || String(error) })
+    reportWebFailure(`puzzle-render:${this.props.puzzleType}`, error)
   }
   render() {
     if (this.state.error) {
       return (
-        <div role="alert" className="text-center space-y-3 py-6">
-          <p className="text-white font-semibold">Something went wrong with this puzzle.</p>
-          <button
-            onClick={() => this.setState((s) => ({ error: null, attempt: s.attempt + 1 }))}
-            className="min-h-[44px] px-5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-semibold"
-          >
-            Try again
-          </button>
-        </div>
+        <PuzzleFallbackHere
+          message="Something went wrong with this puzzle."
+          extra={
+            <button
+              onClick={() => this.setState((s) => ({ error: null, attempt: s.attempt + 1 }))}
+              className="min-h-[44px] px-5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-semibold"
+            >
+              Try again
+            </button>
+          }
+        />
       )
     }
     return <div key={this.state.attempt}>{this.props.children}</div>

@@ -1,7 +1,8 @@
 // web/game-linkup: registry module picked up by import.meta.glob in PuzzleRenderer.jsx.
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyWithRetry } from '../../../utils/lazyWithRetry'
 
-const LinkupPuzzle = lazy(() => import('./LinkupPuzzle.jsx'))
+const LinkupPuzzle = lazyWithRetry(() => import('./LinkupPuzzle.jsx'))
 
 export const linkupTypeNames = { linkup: 'Linkup' }
 export const linkupTypeMap = { linkup: 'linkup' }

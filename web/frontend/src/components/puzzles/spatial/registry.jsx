@@ -1,15 +1,16 @@
 // --- web spatial puzzles (feat/web-puzzles-spatial) ---
 // Registry consumed by PuzzleRenderer.jsx / PuzzlePage.jsx. Games are lazy-loaded so the main bundle is unchanged.
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyWithRetry } from '../../../utils/lazyWithRetry'
 import { SpatialErrorBoundary, Loading } from './SpatialShell.jsx'
 import { SPATIAL_NAMES, normDifficulty, seedOfPuzzle } from './engine/common.js'
 
 const games = {
-  pixellogic: lazy(() => import('./PixelLogicGame.jsx')),
-  tubetint: lazy(() => import('./TubeTintGame.jsx')),
-  piecepack: lazy(() => import('./PiecePackGame.jsx')),
-  crateshift: lazy(() => import('./CrateShiftGame.jsx')),
-  conduit: lazy(() => import('./ConduitGame.jsx')),
+  pixellogic: lazyWithRetry(() => import('./PixelLogicGame.jsx')),
+  tubetint: lazyWithRetry(() => import('./TubeTintGame.jsx')),
+  piecepack: lazyWithRetry(() => import('./PiecePackGame.jsx')),
+  crateshift: lazyWithRetry(() => import('./CrateShiftGame.jsx')),
+  conduit: lazyWithRetry(() => import('./ConduitGame.jsx')),
 }
 
 function makeRenderer(type) {

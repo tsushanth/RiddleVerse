@@ -1,10 +1,11 @@
 // --- web/game-trail ---
 // Registry for Trail, picked up by import.meta.glob in PuzzleRenderer.jsx. The game code is lazy-loaded so the main bundle is unchanged.
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyWithRetry } from '../../../utils/lazyWithRetry'
 import { SpatialErrorBoundary, Loading } from '../spatial/SpatialShell.jsx'
 import { normDifficulty, seedOfPuzzle } from '../spatial/engine/common.js'
 
-const TrailGame = lazy(() => import('./TrailGame.jsx'))
+const TrailGame = lazyWithRetry(() => import('./TrailGame.jsx'))
 
 function TrailPuzzle({ puzzle, onAnswer }) {
   const difficulty = normDifficulty(puzzle?.difficulty)

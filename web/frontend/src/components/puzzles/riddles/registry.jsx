@@ -1,8 +1,9 @@
 // --- web/game-riddles --- wiring for the Riddles game: one type key, one renderer. Game code (and the 93 KB riddle
 // bank) load lazily, so this module adds almost nothing to the main chunk.
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyWithRetry } from '../../../utils/lazyWithRetry'
 
-const RiddlePuzzle = lazy(() => import('./RiddlePuzzle'))
+const RiddlePuzzle = lazyWithRetry(() => import('./RiddlePuzzle'))
 
 function RiddlesRenderer({ puzzle, onAnswer }) {
   return (
