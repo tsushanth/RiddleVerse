@@ -1,14 +1,14 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField } from './puzzleUtils'
+import { normalizeWordSearch } from './wordSearchData'
+import { PuzzleDataProblem } from './PuzzleFallback'
 
 export default function WordSearchPuzzle({ puzzle, onAnswer }) {
-  const parsed = parseJsonField(puzzle.question)
-  const grid = parsed?.grid || parsed?.matrix || []
-  const wordsToFind = (parsed?.words || parsed?.wordList || []).map((w) =>
-    typeof w === 'string' ? w.toUpperCase() : w
-  )
+  // Reads every known payload shape (see wordSearchData.js); null when the puzzle cannot be played.
+  const data = useMemo(() => normalizeWordSearch(puzzle?.question), [puzzle?.question])
+  const grid = data?.grid || []
+  const wordsToFind = data?.words || []
 
   const [found, setFound] = useState([])
   const [selecting, setSelecting] = useState(false)
@@ -122,8 +122,8 @@ export default function WordSearchPuzzle({ puzzle, onAnswer }) {
     return {}
   }
 
-  if (!grid.length) {
-    return <p className="text-white/50 text-center py-8">Could not parse word search grid.</p>
+  if (!data) {
+    return <PuzzleDataProblem puzzleType="wordsearch" puzzle={puzzle} detail="unreadable word search data" />
   }
 
   return (
@@ -169,7 +169,7 @@ export default function WordSearchPuzzle({ puzzle, onAnswer }) {
                 }`}
                 style={getCellBgStyle(ri, ci)}
               >
-                {(cell || '').toUpperCase()}
+                {cell}
               </motion.div>
             ))
           )}
