@@ -1,6 +1,19 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
+import {
+  authoredMap, buildValidWords, computeTargets, DEFAULT_TARGETS, judgeWord, loadLetterSetDictionary, MIN_WORD, wordPoints,
+} from './letterSetLogic'
+
+// Feedback shown after Submit (the dictionary decides what counts; see letterSetLogic.js).
+const FEEDBACK = {
+  correct: { text: '✓ Found it!', tone: 'good' },
+  duplicate: { text: 'Already found!', tone: 'warn' },
+  short: { text: `Too short (${MIN_WORD}+ letters)`, tone: 'warn' },
+  letters: { text: "Uses a letter you don't have", tone: 'bad' },
+  notword: { text: 'Not a valid word', tone: 'bad' },
+  loading: { text: 'Loading the dictionary, try again in a moment', tone: 'warn' },
+}
 
 export default function LetterSetPuzzle({ puzzle, onAnswer }) {
   // Parse question JSON — handle multiple levels of nesting
@@ -35,13 +48,35 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
   const letters = qData.letters || (qData.letterSet || '').split('')
   const letterSet = qData.letterSet || letters.join('')
 
-  // Build valid word list from question data OR answer data
-  const qWords = (qData.allWords || []).map(w => typeof w === 'string' ? { word: w.toUpperCase(), points: 10 } : { ...w, word: (w.word || '').toUpperCase() })
-  const aWords = Array.isArray(aData.allWords) ? aData.allWords.map(w => typeof w === 'string' ? { word: w.toUpperCase(), points: 10 } : { ...w, word: (w.word || '').toUpperCase() }) : []
-  const allWords = qWords.length > 0 ? qWords : aWords
-  const validWordSet = new Set(allWords.map(w => w.word))
-  const targets = aData.targets || { bronze: 2, silver: 4, gold: 7 }
-  const totalWords = aData.totalWords || allWords.length
+  // Authored list (question data or answer data): supplies points, no longer decides what is a word.
+  const authored = useMemo(() => {
+    const q = authoredMap(qData.allWords)
+    return q.size > 0 ? q : authoredMap(aData.allWords)
+  }, [puzzle.puzzleId, puzzle.question, puzzle.answer]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Dictionary is fetched lazily, only when Letter Set mounts. If it cannot load, the authored list still works.
+  const [dictionary, setDictionary] = useState(null)
+  const [dictState, setDictState] = useState('loading') // loading | ready | failed
+  useEffect(() => {
+    let live = true
+    loadLetterSetDictionary()
+      .then((d) => { if (live) { setDictionary(d); setDictState('ready') } })
+      .catch(() => { if (live) setDictState('failed') })
+    return () => { live = false }
+  }, [])
+
+  const validWords = useMemo(
+    () => buildValidWords({ letters, authored, dictionary }),
+    [letters.join(''), authored, dictionary] // eslint-disable-line react-hooks/exhaustive-deps
+  )
+  const authoredTotal = authored.size || aData.totalWords || 0
+  const totalWords = dictionary ? validWords.size : (aData.totalWords || authored.size)
+  const targets = useMemo(
+    () => (dictionary
+      ? computeTargets({ authoredTargets: aData.targets, authoredTotal, total: validWords.size })
+      : (aData.targets || { ...DEFAULT_TARGETS })),
+    [dictionary, validWords] // eslint-disable-line react-hooks/exhaustive-deps
+  )
 
   const [input, setInput] = useState([])
   const [foundWords, setFoundWords] = useState([])
@@ -69,17 +104,19 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
 
   const handleSubmit = () => {
     const word = input.map(i => i.letter).join('').toUpperCase()
-    if (word.length < 2) return
+    if (word.length === 0) return
 
-    if (foundWords.includes(word)) {
-      setLastResult('duplicate')
-    } else if (validWordSet.has(word)) {
-      const match = allWords.find(w => w.word === word)
-      setFoundWords(prev => [...prev, word])
-      setScore(prev => prev + (match?.points || 10))
+    const verdict = judgeWord(
+      word,
+      { letters, authored, dictionary, loading: dictState === 'loading' },
+      foundWords
+    )
+    if (verdict.ok) {
+      setFoundWords(prev => [...prev, verdict.word])
+      setScore(prev => prev + verdict.points)
       setLastResult('correct')
     } else {
-      setLastResult('wrong')
+      setLastResult(verdict.reason)
     }
     setInput([])
     setTimeout(() => setLastResult(null), 1200)
@@ -155,14 +192,14 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className={`text-center py-2 rounded-xl text-sm font-semibold ${
-              lastResult === 'correct' ? 'bg-green-500/20 text-green-300' :
-              lastResult === 'duplicate' ? 'bg-yellow-500/20 text-yellow-300' :
+              FEEDBACK[lastResult]?.tone === 'good' ? 'bg-green-500/20 text-green-300' :
+              FEEDBACK[lastResult]?.tone === 'warn' ? 'bg-yellow-500/20 text-yellow-300' :
               'bg-red-500/20 text-red-300'
             }`}
+            role="status"
+            data-testid="letterset-feedback"
           >
-            {lastResult === 'correct' && '✓ Found it!'}
-            {lastResult === 'duplicate' && 'Already found!'}
-            {lastResult === 'wrong' && 'Not a valid word'}
+            {FEEDBACK[lastResult]?.text}
           </motion.div>
         )}
       </AnimatePresence>
@@ -180,7 +217,7 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
       {/* Found words */}
       <div className="flex flex-wrap gap-2">
         {foundWords.map((word) => {
-          const match = allWords.find(w => w.word === word)
+          const pts = validWords.get(word) ?? wordPoints(word)
           return (
             <motion.span
               key={word}
@@ -188,7 +225,7 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
               animate={{ opacity: 1, scale: 1 }}
               className="px-3 py-1.5 bg-purple-500/30 border border-purple-400/50 rounded-full text-sm text-purple-200 font-medium"
             >
-              {word} <span className="text-purple-400/70 text-xs">+{match?.points || 10}</span>
+              {word} <span className="text-purple-400/70 text-xs">+{pts}</span>
             </motion.span>
           )
         })}
