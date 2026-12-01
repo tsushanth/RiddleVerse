@@ -59,6 +59,7 @@ test('older shape renders too, with clues taken from the lists', () => {
   assert.match(html, /Pull-tab/)
 })
 
-test('unparseable data keeps the old fallback message', () => {
-  assert.match(render({ nothing: true }), /Could not parse crossword grid\./)
+test('unparseable data shows the friendly puzzle fallback (from #169)', () => {
+  assert.match(render({ nothing: true }), /This puzzle could not be loaded\./)
+  assert.match(render({ matrix: 'oops', acrossClues: 5 }), /This puzzle could not be loaded\./)
 })
