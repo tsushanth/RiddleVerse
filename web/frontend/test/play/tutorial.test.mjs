@@ -4,7 +4,7 @@ import { TUTORIALS, getTutorial } from '../../src/components/tutorial/tutorialDa
 import { actionsOf, stateAt, targetAt, actResult, canAdvance as guidedCanAdvance } from '../../src/components/tutorial/guidedLogic.js'
 import { PRACTICE, isCracked } from '../../src/components/tutorial/crackerModel.js'
 import { boardAt, tapResult, canAdvance, focusCells, isLastStep, validateTutorial, tapList, builtWord, progressOf } from '../../src/components/tutorial/tutorialLogic.js'
-import { LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, PX_SOL, CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
+import { TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, PX_SOL, CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback } from '../../src/components/tutorial/tutorialData.js'
 
 const last = (t) => t.steps.length - 1
 const finalBoard = (t) => boardAt(t, last(t), false)
@@ -170,33 +170,6 @@ test('Word Hive: every spelled word uses only hive letters, includes the centre 
   assert.equal(builtWord(t, i, 2), 'RA')
   assert.equal(builtWord(t, i, 0), '')
   assert.deepEqual(boardAt(t, i, true).cells.map((c) => c.tone), t.board.cells.map((c) => c.tone))
-})
-
-test('Linkup: 16 distinct words in four groups of four, each solved group is exactly one of them, and every word ends up solved', () => {
-  const t = TUTORIALS.linkup
-  const words = t.board.cells.slice(0, 16).map((c) => c.v)
-  assert.equal(new Set(words).size, 16)
-  const groups = Object.values(LINKUP_GROUPS)
-  assert.deepEqual(groups.flat().sort((a, b) => a - b), Array.from({ length: 16 }, (_, k) => k), 'groups partition the 16 words')
-  assert.ok(groups.every((g) => g.length === 4))
-  const names = Object.fromEntries(Object.entries(LINKUP_GROUPS).map(([k, g]) => [k, g.map((i) => words[i]).sort().join(',')]))
-  assert.equal(names.g1, 'BLUE,GREEN,PINK,RED')
-  assert.equal(names.g2, 'APPLE,LIME,PEAR,PLUM')
-  assert.equal(names.g3, 'BIRD,CAT,DOG,FISH')
-  assert.equal(names.g4, 'CIRCLE,HEART,SQUARE,STAR')
-  // each tapped step selects one whole group and then presses Submit (cell 16)
-  const picked = []
-  t.steps.forEach((s) => {
-    const list = tapList(s)
-    if (!list.length) return
-    assert.equal(list[list.length - 1].cell, 16, 'ends with Submit')
-    picked.push(list.slice(0, -1).map((tp) => tp.cell).sort((a, b) => a - b))
-  })
-  assert.deepEqual(picked, [LINKUP_GROUPS.g1, LINKUP_GROUPS.g2, LINKUP_GROUPS.g3].map((g) => [...g].sort((a, b) => a - b)))
-  const fb = finalBoard(t)
-  for (const [tone, g] of Object.entries(LINKUP_GROUPS)) for (const i of g) assert.equal(fb.cells[i].tone, tone, `word ${words[i]} solved as ${tone}`)
-  // the overlap the lesson points out: LIME also reads as a colour but the colours group is already full
-  assert.ok(LINKUP_GROUPS.g2.includes(words.indexOf('LIME')) && !LINKUP_GROUPS.g1.includes(words.indexOf('LIME')))
 })
 
 test('Trail: the drawn line is a continuous path over every square once, reaches the dots in order and never crosses the wall', () => {

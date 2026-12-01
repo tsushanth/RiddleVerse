@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PIPE } from './tutorialData'
 import { pauseForTutorial } from '../../utils/tutorialPause.js'
-import { boardAt, tapList, tapResult, canAdvance, focusCells, isLastStep, builtWord, okText, progressOf } from './tutorialLogic'
+import { boardAt, tapList, tapResult, canAdvance, targetAt, lookCells, isLastStep, builtWord, okText, progressOf } from './tutorialLogic'
+import { Pointer } from './GuidedParts.jsx'
 
 const CAGE_LINE = '3px solid rgba(255,255,255,0.95)'
 const THIN_LINE = '1px solid rgba(255,255,255,0.10)'
@@ -30,6 +31,8 @@ const TONES = {
 }
 // Spoken description for squares whose meaning is their colour or symbol.
 const ARIA_TONE = { lit: 'highlighted square', pick: 'chosen', ok: 'correct', bad: 'wrong', void: 'blank', bal: 'balloon', slot: 'empty letter slot', peg: 'peg', d1: 'small disc', d2: 'big disc', t0: 'red liquid', t1: 'blue liquid', hit: 'in the word', hid: 'hidden', flag: 'flagged', fill: 'filled', blk: 'filled', wall: 'wall', goal: 'target ring', crate: 'crate', done: 'crate on target', player: 'player' }
+// Feedback tiles carry a mark as well as a colour when the tutorial board asks for it (`marks: true`), as the real Word Guess tiles do.
+const MARKS = { right: '\u2713', near: '~', miss: '\u00d7' }
 const FEEDBACK = { right: 'green', near: 'yellow', miss: 'grey' }
 const COLOUR_NAMES = ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange']
 // Which sides a pipe glyph is open to, for the spoken label.
@@ -234,6 +237,7 @@ function GridBoard({ board, focus, pending, onCell }) {
             className={`relative flex items-center justify-center text-2xl font-extrabold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${isFocus ? FOCUS : ''}`}
             style={{ ...gridCellStyle(board, i, cageIds), ...pos(r, col), ...(extra ? { gridColumn: '1 / -1', gridRow: rows + 1 } : null) }}
           >
+            {board.marks && MARKS[c.tone] ? <span aria-hidden="true" className="absolute right-1 top-0.5 text-[10px] font-bold">{MARKS[c.tone]}</span> : null}
             {c.label ? <span className="absolute left-1.5 top-1 text-[14px] font-extrabold leading-none text-white" aria-hidden="true">{c.label}</span> : null}
             {dot ? (
               <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-black/40 text-lg">{glyph}</span>
@@ -255,7 +259,7 @@ function GridBoard({ board, focus, pending, onCell }) {
   )
 }
 
-function Board(props) {
+export function Board(props) {
   const kind = props.board.kind
   if (kind === 'hive') return <HiveBoard {...props} />
   if (kind === 'words') return <WordsBoard {...props} />
@@ -274,24 +278,64 @@ export default function TutorialPlayer({ tutorial, onClose }) {
   return <ClassicPlayer tutorial={tutorial} onClose={onClose} />
 }
 
+// Classes that dim the board's own buttons from outside, so no board component needs to know about the highlight rule:
+// the one lit button keeps `data-lit`, kept-bright regions on an explaining step keep `data-bright`.
+const DIM_WHEN_DOING = '[&_button:not([data-lit])]:opacity-70'
+const DIM_WHEN_LOOKING = '[&_button:not([data-bright])]:opacity-40'
+
+/**
+ * The classic tutorial: a small example board, a step text and one highlighted control at a time.
+ *  - a step that asks for a tap: the next cell to tap is lit (ring, pulse and a pointer label), every other cell is dimmed, Next is off
+ *  - any other step: Next is lit ("Press Next"); cells named by `focus` stay bright, the rest is dimmed, nothing pulses
+ * The board is an example: it is tagged as one, and only the lit cell counts (any other press shows a nudge).
+ */
 function ClassicPlayer({ tutorial, onClose }) {
   const [step, setStep] = useState(0)
   const [progress, setProgress] = useState(0)
   const [nudge, setNudge] = useState(false)
-  const primary = useRef(null)
+  const [spot, setSpot] = useState(null)
+  const nextBtn = useRef(null)
+  const boardBox = useRef(null)
   const s = tutorial.steps[step]
   const total = tapList(s).length
   const done = progressOf(s, progress)
   const board = boardAt(tutorial, step, progress)
-  const focus = focusCells(tutorial, step, progress)
   const pending = done < total
+  const target = targetAt(tutorial, step, progress)
+  const look = lookCells(tutorial, step, progress)
+  const lit = pending ? [target.cell] : []
   const last = isLastStep(tutorial, step)
   const isWord = !!(s.taps && s.taps.word)
   const built = builtWord(tutorial, step, progress)
   const feedback = !pending && total ? okText(s) : undefined
 
   const dialog = useRef(null)
-  useEffect(() => { primary.current?.focus() }, [step])
+  // Mark the lit cell and the kept-bright cells on the board's own buttons (cells are rendered in index order) and place the pointer.
+  useLayoutEffect(() => {
+    const box = boardBox.current
+    if (!box) return undefined
+    const place = () => {
+      const buttons = [...box.querySelectorAll('button')]
+      buttons.forEach((b) => { b.removeAttribute('data-lit'); b.removeAttribute('data-bright') })
+      look.forEach((i) => buttons[i]?.setAttribute('data-bright', '1'))
+      const el = pending ? buttons[target.cell] : null
+      if (!el) { setSpot(null); return }
+      el.setAttribute('data-lit', '1')
+      const a = box.getBoundingClientRect()
+      const r = el.getBoundingClientRect()
+      const next = { left: Math.round(r.left - a.left + r.width / 2), top: Math.round(r.top - a.top) }
+      setSpot((old) => (old && old.left === next.left && old.top === next.top ? old : next))
+    }
+    place()
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }) // eslint-disable-line react-hooks/exhaustive-deps
+  // Keyboard focus follows the highlight: the lit cell, or Next.
+  useEffect(() => {
+    const el = pending ? boardBox.current?.querySelectorAll('button')[target.cell] : nextBtn.current
+    el?.focus({ preventScroll: true })
+    if (pending) el?.scrollIntoView?.({ block: 'center' }) // the lit cell must be on screen, with room for its pointer above it
+  }, [step, done]) // eslint-disable-line react-hooks/exhaustive-deps
   // While open, the game underneath is paused: its clocks stop and its reported duration leaves this time out.
   useEffect(() => pauseForTutorial(), [])
   // Keys belong to the tutorial while it is open. A capture listener on window runs before the games' own window and
@@ -322,25 +366,38 @@ function ClassicPlayer({ tutorial, onClose }) {
   }
   const showMe = () => { setProgress(total); setNudge(false) }
   const btn = 'inline-flex items-center justify-center rounded-xl px-4 min-h-[44px] font-semibold focus:outline-none focus-visible:ring-4 focus-visible:ring-white'
+  const ghost = `${btn} border border-white/30 bg-transparent text-white/90 hover:bg-white/10`
+  const boardDim = pending ? DIM_WHEN_DOING : look.length ? DIM_WHEN_LOOKING : ''
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={`How to play ${tutorial.title}`}>
       <div ref={dialog} className="w-full max-w-md max-h-full overflow-y-auto rounded-2xl bg-gray-900 border border-white/20 p-5 space-y-4 text-white" data-tutorial={tutorial.slug}>
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-xl font-bold">How to play {tutorial.title}</h2>
-          <button type="button" onClick={() => onClose(last)} className={`${btn} !min-h-[36px] bg-white/10 hover:bg-white/20 px-3`} aria-label="Close tutorial">Close</button>
+          <button type="button" onClick={() => onClose(last)} className={`${ghost} !min-h-[36px] px-3`} aria-label="Close tutorial">Close</button>
         </div>
         {isWord ? (
           <div className="text-center text-2xl font-extrabold tracking-widest min-h-[36px]" aria-live="polite" data-testid="tutorial-word">
             {built || <span className="text-white/40 text-base font-semibold tracking-normal">Tap the letters to spell the word</span>}
           </div>
         ) : null}
-        <Board board={board} focus={focus} pending={pending} onCell={onCell} />
+        <div ref={boardBox} className="relative pt-9" data-testid="tutorial-board" data-mode={pending ? 'do' : 'read'}>
+          <div className={`transition-opacity [&_button]:cursor-default [&_button]:transition-opacity ${boardDim}`}>
+            <Board board={board} focus={lit} pending={pending} onCell={onCell} />
+          </div>
+          <p className="mt-2 text-center text-[11px] font-semibold uppercase tracking-wide text-white/60" data-testid="tutorial-example-tag">Example board: nothing here counts</p>
+          {spot ? (
+            <span aria-hidden="true" className="pointer-events-none absolute" style={{ left: spot.left, top: spot.top }} data-guided-target="cell">
+              <Pointer>{target.label}</Pointer>
+            </span>
+          ) : null}
+        </div>
         <div className="min-h-[96px] space-y-2" aria-live="polite">
           <p className="text-white/95 leading-snug" data-testid="tutorial-say">{s.say}</p>
+          <p className="sr-only" data-testid="tutorial-now">Now: {target.label}</p>
           {feedback ? <p className="text-green-300 text-sm" data-testid="tutorial-ok">{feedback}</p> : null}
           {total > 1 && pending ? <p className="text-white/60 text-xs">Tap {done + 1} of {total}</p> : null}
-          {nudge ? <p className="text-yellow-200 text-sm" role="status">Tap the glowing cell to continue, or press Show me.</p> : null}
+          {nudge ? <p className="text-yellow-200 text-sm" role="status" data-testid="tutorial-nudge">That one is not lit. {target.label}, or press Show me.</p> : null}
         </div>
         <div className="flex items-center justify-between text-xs text-white/70" aria-label={`Step ${step + 1} of ${tutorial.steps.length}`}>
           <span>Step {step + 1} of {tutorial.steps.length}</span>
@@ -348,19 +405,25 @@ function ClassicPlayer({ tutorial, onClose }) {
             {tutorial.steps.map((_, i) => <span key={i} className={`h-1.5 w-4 rounded-full ${i <= step ? 'bg-purple-400' : 'bg-white/20'}`} />)}
           </span>
         </div>
-        <div className="flex gap-2">
-          <button type="button" className={`${btn} bg-white/10 hover:bg-white/20`} disabled={step === 0} onClick={() => go(step - 1)}>Back</button>
-          {pending ? (
-            <button type="button" ref={primary} className={`${btn} flex-1 bg-white/15 hover:bg-white/25`} onClick={showMe}>Show me</button>
-          ) : null}
-          <button
-            type="button" ref={pending ? undefined : primary}
-            className={`${btn} flex-1 bg-purple-500 hover:bg-purple-600 disabled:opacity-40 disabled:cursor-not-allowed`}
-            disabled={!canAdvance(tutorial, step, progress)}
-            onClick={() => (last ? onClose(true) : go(step + 1))}
-          >
-            {last ? 'Play now' : 'Next'}
-          </button>
+        <div className="flex gap-2 pt-8">
+          <button type="button" className={ghost} disabled={step === 0} onClick={() => go(step - 1)}>Back</button>
+          {pending ? <button type="button" className={ghost} onClick={showMe}>Show me</button> : null}
+          <span className="relative flex flex-1">
+            {target.kind === 'next' ? (
+              <span className="pointer-events-none" data-guided-target="next">
+                <span aria-hidden="true" className="pointer-events-none absolute -inset-1.5 rounded-2xl ring-4 ring-yellow-300 motion-safe:animate-pulse" />
+                <Pointer>{target.label}</Pointer>
+              </span>
+            ) : null}
+            <button
+              type="button" ref={nextBtn} data-testid="tutorial-next"
+              className={`${btn} relative flex-1 bg-purple-600 text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-40`}
+              disabled={!canAdvance(tutorial, step, progress)}
+              onClick={() => (last ? onClose(true) : go(step + 1))}
+            >
+              {last ? 'Play now' : 'Next'}
+            </button>
+          </span>
         </div>
       </div>
     </div>,

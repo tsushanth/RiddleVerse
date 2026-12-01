@@ -42,7 +42,7 @@ const TIER_STYLE = {
   4: { background: '#5C6BC0', color: '#FFFFFF' },
 }
 
-function Banner({ group, missed }) {
+export function Banner({ group, missed }) {
   const label = `${L.tierName(group.tier)} group${missed ? ', not found' : ''}: ${group.title}. ${group.words.join(', ')}`
   return (
     <div role="group" aria-label={label} style={TIER_STYLE[group.tier]} className="rounded-lg px-3 py-2 text-center w-full">
@@ -55,7 +55,7 @@ function Banner({ group, missed }) {
   )
 }
 
-function Tile({ word, selected, hinted, disabled, onToggle }) {
+export function Tile({ word, selected, hinted, disabled, onToggle }) {
   const border = selected ? 'border-4 border-white' : hinted ? 'border-4 border-yellow-300' : 'border border-white/40'
   const fill = selected ? 'bg-white text-purple-900' : 'bg-white/15 text-white hover:bg-white/25'
   const size = word.length <= 6 ? 'text-sm sm:text-base' : word.length <= 8 ? 'text-xs sm:text-sm' : 'text-[11px] sm:text-xs'

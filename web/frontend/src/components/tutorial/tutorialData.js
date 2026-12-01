@@ -1,6 +1,7 @@
 import { COLOR_NAMES, COLOR_SYMBOLS } from '../puzzles/word/lib/codeCrackerLogic.js'
 import { PRACTICE, init as ccInit, reduce as ccReduce } from './crackerModel.js'
 import { contextSwitch } from './contextTutorial.js'
+import { PRACTICE_PUZZLE, init as luInit, reduce as luReduce } from './linkupModel.js'
 // Scripted sample boards for the guided tutorials. See tutorialLogic.js for the format.
 const on = { tone: 'on' }
 const off = { tone: 'off' }
@@ -18,9 +19,9 @@ const lightFlip = {
     cells: [on, on, off, on, off, on, off, on, on].map((c) => ({ ...c })),
   },
   steps: [
-    { say: 'Light Flip is a lights-out puzzle. The yellow lights are on. Your goal is to turn every light off.', focus: [0, 1, 3, 5, 7, 8] },
+    { say: 'Light Flip is a lights-out puzzle. The lights that are on show a filled dot (\u25CF, yellow); the ones that are off show an empty ring (\u25CB). Your goal is to turn every light off.', focus: [0, 1, 3, 5, 7, 8] },
     {
-      say: 'Tapping a light flips it and the lights directly above, below, left and right of it. Try the top-left corner.',
+      say: 'Tapping a light flips it and the lights directly above, below, left and right of it. Try the top-left corner light.',
       tap: { cell: 0, set: { 0: off, 1: off, 3: off }, ok: 'The corner flipped itself and the two lights next to it. Diagonals never flip.' },
     },
     {
@@ -131,7 +132,7 @@ const wordHive = {
   board: { kind: 'hive', rows: 1, cols: 7, cells: hiveBase },
   steps: [
     { say: 'Word Hive gives you seven letters around a hive. Build as many words as you can from them.', focus: [0, 1, 2, 3, 4, 5, 6] },
-    { say: 'Every word must include the centre letter, the gold one, and be at least four letters long.', focus: [3] },
+    { say: 'Every word must include the centre letter (the one in the middle of the hive, drawn in gold) and be at least four letters long.', focus: [3] },
     {
       say: 'Spell RAIN: tap R, A, I, N in that order.',
       taps: { list: spell([0, 3, 4, 5]), word: true, ok: 'RAIN works: four letters, and it uses the centre A.' },
@@ -145,37 +146,43 @@ const wordHive = {
   ],
 }
 
-// ---- Linkup: 16 words, four hidden groups of four (cells 0..15 are words, 16 is Submit) ----
-const wd = (v) => ({ v, tone: '' })
-const LINKUP_WORDS = ['RED', 'CAT', 'SQUARE', 'PEAR', 'BLUE', 'STAR', 'LIME', 'DOG', 'PLUM', 'GREEN', 'FISH', 'CIRCLE', 'HEART', 'PINK', 'BIRD', 'APPLE']
-const LINKUP_GROUPS = { g1: [0, 4, 9, 13], g2: [3, 6, 8, 15], g3: [1, 7, 10, 14], g4: [2, 5, 11, 12] }
-const pickGroup = (cells, tone) => [
-  ...cells.map((cell) => ({ cell, set: { [cell]: { tone: 'sel' } } })),
-  { cell: 16, set: Object.fromEntries(cells.map((c) => [c, { tone }])) },
-]
+// ---- Linkup: a guided practice game (see guidedLogic.js), drawn with the game's own tiles, banners and buttons ----
+// Four groups of four; every press is the game's real rule (linkupModel.js). One lit control per step: Next, a tile, or Submit.
+const LU_GROUPS = PRACTICE_PUZZLE.groups
+const luPresses = (g) => [...LU_GROUPS[g].words.map((w) => ({ id: `tile:${w}`, label: `Tap the ${w} tile` })), { id: 'submit', label: 'Now press Submit' }]
 const linkup = {
   slug: 'linkup',
   title: 'Linkup',
-  board: { kind: 'words', rows: 4, cols: 4, extra: 1, cells: [...LINKUP_WORDS.map(wd), { v: 'Submit', tone: 'action' }] },
+  guided: true,
+  stage: 'linkup',
+  model: { init: luInit, reduce: luReduce },
   steps: [
-    { say: 'Linkup hides four groups of four among 16 words. Each group shares a link, such as a category or a bit of wordplay.' },
     {
-      say: 'Start with the group you are surest of. RED, BLUE, GREEN and PINK are all colours: tap them, then press Submit.',
-      taps: { list: pickGroup(LINKUP_GROUPS.g1, 'g1'), ok: 'Correct! The group is revealed with its name and a colour for its difficulty.' },
-    },
-    { say: 'Watch for overlaps. LIME is a colour too, but the colours group already has its four, so LIME belongs somewhere else.', focus: [6] },
-    {
-      say: 'Fruits: PEAR, LIME, PLUM and APPLE. Tap them, then Submit.',
-      taps: { list: pickGroup(LINKUP_GROUPS.g2, 'g2'), ok: 'Correct! Solved groups come out of play and make the rest easier.' },
-    },
-    { say: 'A wrong set costs one of your four mistakes; on Easy and Medium you are told when you are one word away. Shuffle reorders the words left, and Hint marks a word from the easiest group still hidden.' },
-    {
-      say: 'Pets: CAT, DOG, FISH and BIRD. Tap them, then Submit.',
-      taps: { list: pickGroup(LINKUP_GROUPS.g3, 'g3'), ok: 'Correct! Only four words are left.' },
+      say: 'Goal: find the four hidden groups of four tiles. The tiles in a group share a link, for example "all are colours". Pick four tiles, then press Submit. You can make 4 mistakes: the dots after "Mistakes left" show how many you have.',
+      look: ['tiles', 'mistakes'],
     },
     {
-      say: 'The last four words can only be one group: shapes. Find all four groups before you run out of mistakes and you win.',
-      apply: Object.fromEntries(LINKUP_GROUPS.g4.map((c) => [c, { tone: 'g4' }])),
+      say: 'RED, BLUE, GREEN and PINK are all colours, so they are one group. Select those four tiles one at a time. Submit stays off until four tiles are selected.',
+      do: luPresses(0),
+      ok: 'Found it: Colours. A solved group moves to the top with its name and its difficulty (\u25CF Easy).',
+    },
+    {
+      say: 'Watch for overlaps. LIME is a colour too, but the colours group already has its four, so LIME must belong somewhere else. A wrong set costs one of your 4 mistakes; on Easy and Medium the game tells you when you are one tile away.',
+      look: ['tile:LIME', 'mistakes'],
+    },
+    {
+      say: 'PEAR, LIME, PLUM and APPLE are all fruit. Select them, then Submit.',
+      do: luPresses(1),
+      ok: 'Found it: Fruit. Solved groups leave the board, so there are fewer tiles to choose from.',
+    },
+    {
+      say: 'Eight tiles are left. CAT, DOG, FISH and BIRD are all pets. Select them, then Submit.',
+      do: luPresses(2),
+      ok: 'Found it: Pets. Only four tiles are left.',
+    },
+    {
+      say: 'The last four tiles, SQUARE, STAR, CIRCLE and HEART, can only be one group: shapes. Find all four groups before you run out of mistakes and you win. If you get stuck: Shuffle reorders the tiles, Clear unselects them, and Hint marks one tile of the easiest group still hidden (a few per puzzle). Press Play now to start.',
+      look: ['tiles', 'mistakes', 'tools'],
     },
   ],
 }
@@ -229,7 +236,7 @@ const sudoku = {
   board: { kind: 'cages', rows: 4, cols: 4, cells: Array.from({ length: 16 }, (_, i) => sd(i, SUDOKU_GIVENS[i])) },
   steps: [
     { say: 'Fill the grid with 1 to 4 so every row, every column and every 2×2 box holds each digit exactly once. (Full puzzles are 9×9; the idea is the same.)' },
-    { say: 'The boxes are the four tinted blocks. Start where the rules leave only one choice for a cell.', focus: [0, 3, 5, 8, 11, 14] },
+    { say: 'The boxes are the four 2\u00d72 blocks with thick outlines. Start where the rules leave only one choice for a cell.', focus: [0, 3, 5, 8, 11, 14] },
     {
       say: 'The top row has 1 and 4, so it needs 2 and 3. The third column already holds a 2 at the bottom, so this cell cannot be 2: it must be 3. Tap it.',
       tap: { cell: 2, set: { 2: fill('3'), 1: fill('2') }, ok: 'Which leaves 2 for the other empty cell in the row.' },
@@ -296,7 +303,7 @@ const binaryGrid = {
   ],
 }
 
-// ---- Crowns: 4x4, regions A purple, B blue, C yellow, D pink; one crown per row, column and region, none touching ----
+// ---- Crowns: 4x4, regions A top-left block, B large right region, C single square, D bottom strip; one crown per row, column and region, none touching ----
 // Regions: A A B B / A A B B / C B B B / D D D D.  Solution cells: 1, 7, 8, 14
 const REGIONS = ['A', 'A', 'B', 'B', 'A', 'A', 'B', 'B', 'C', 'B', 'B', 'B', 'D', 'D', 'D', 'D']
 const crown = { v: '♛', tone: 'crown' }
@@ -310,25 +317,25 @@ const crowns = {
   title: 'Crowns',
   board: { kind: 'cages', rows: 4, cols: 4, cells: REGIONS.map((cage) => ({ v: '', tone: '', cage })) },
   steps: [
-    { say: 'Place exactly one crown in each row, each column and each coloured region. No two crowns may touch, even diagonally.' },
-    { say: 'The four colours are the four regions. Look for a region where a crown can only go in one place.', focus: [8] },
+    { say: 'Place exactly one crown in each row, each column and each region (the four areas with thick outlines, each with its own tint). No two crowns may touch, even diagonally.' },
+    { say: 'The grid has four regions: the 2\u00d72 block at the top left, a large region on the right and middle, a single square in row 3, column 1, and the strip along the bottom row. Look for a region where a crown can only go in one place.', focus: [8] },
     {
-      say: 'The yellow region is a single square, so its crown must go there. Tap it once for an X, then tap it again for a crown.',
+      say: 'The single-square region (row 3, column 1) has only one place for its crown. Tap it once for an X, then tap it again for a crown.',
       ...twoTaps(8, xs([0, 4, 5, 9, 10, 11, 12, 13]), 'A crown rules out its row, its column, its neighbours and the rest of its region. An X means a crown cannot go there.'),
     },
     {
-      say: 'In the purple region only one square is left without an X. Tap it twice.',
+      say: 'In the 2\u00d72 block at the top left only one square is left without an X. Tap it twice.',
       ...twoTaps(1, xs([2, 3, 6])),
     },
     {
-      say: 'The blue region has one square left as well. Tap it twice.',
+      say: 'The large region on the right has one square left as well. Tap it twice.',
       ...twoTaps(7, xs([15])),
     },
     {
-      say: 'Only one square is free in the pink region: the last crown. Tap it twice.',
+      say: 'Only one square is free in the bottom-row strip: the last crown. Tap it twice.',
       ...twoTaps(14, {}, 'One crown in every row, column and region, and none touch.'),
     },
-    { say: 'Solved! Look for a colour that fits in only one row or column: its crown is there, which rules out the rest of that line. A third tap clears a square.' },
+    { say: 'Solved! Look for a region that fits in only one row or column: its crown is there, which rules out the rest of that line. A third tap clears a square.' },
   ],
 }
 
@@ -373,19 +380,19 @@ const wordGuess = {
   slug: 'wordguess',
   title: 'Word Guess',
   answer: WG_ANSWER,
-  board: { kind: 'plain', rows: 3, cols: 5, extra: 1, cells: [...Array.from({ length: 15 }, () => ({ v: '', tone: '' })), { v: 'Enter', tone: 'action' }] },
+  board: { kind: 'plain', rows: 3, cols: 5, extra: 1, marks: true, cells: [...Array.from({ length: 15 }, () => ({ v: '', tone: '' })), { v: 'Enter', tone: 'action' }] },
   steps: [
     { say: 'Find the hidden five-letter word in six tries. Type a word and press Enter, and the tiles tell you how close you were.' },
     {
       say: 'We typed STORE. Press Enter to submit it.',
       apply: typed(0, 'STORE'),
-      tap: { cell: 15, set: scored(0, 'STORE'), ok: 'Green: right letter, right place. Yellow: in the word, wrong place. Grey: not in the word.' },
+      tap: { cell: 15, set: scored(0, 'STORE'), ok: 'Each tile has a mark as well as a colour. \u2713 (green): right letter, right place. ~ (yellow): in the word, wrong place. \u00d7 (grey): not in the word.' },
     },
-    { say: 'Read the clues: E is green (it is the last letter), R is yellow (it is in the word, but not fourth), and S, T and O are grey, so they are not in the word at all.', focus: [3, 4] },
+    { say: 'Read the clues: E is \u2713 green (it is the last letter), R is ~ yellow (it is in the word, but not fourth), and S, T and O are \u00d7 grey, so they are not in the word at all.', focus: [3, 4] },
     {
-      say: 'Next guess: keep the green E, move the R to second place, and try letters we have not used. We typed BRAKE. Press Enter.',
+      say: 'Next guess: keep the E that was \u2713 green (last letter), move the R to second place, and try letters we have not used. We typed BRAKE. Press Enter.',
       apply: typed(1, 'BRAKE'),
-      tap: { cell: 15, set: scored(1, 'BRAKE'), ok: 'R, A and E are green. B and K are grey, so they are not in the word either.' },
+      tap: { cell: 15, set: scored(1, 'BRAKE'), ok: 'R, A and E are \u2713 green. B and K are \u00d7 grey, so they are not in the word either.' },
     },
     {
       say: 'R, A and E are in place. Fill the gaps with letters we have not ruled out: CRANE. Press Enter.',
@@ -420,11 +427,11 @@ const wordLadder = {
   board: { kind: 'plain', rows: 5, cols: 4, cells: ladderCells },
   steps: [
     { say: 'Turn COLD into WARM by changing exactly one letter at a time. Every step must be a real word, and you cannot reuse a word. The faint word at the bottom is the target.', focus: [16, 17, 18, 19] },
-    ladderStep(1, 2, 'Change one letter of COLD: L to R makes CORD. Tap the letter that changes.', 'CORD is a word, one letter away from COLD.'),
-    ladderStep(2, 0, 'Now C to W: WORD. Tap the letter that changes.', 'Each step changes exactly one letter.'),
-    ladderStep(3, 1, 'O to A makes WARD, which is one step from the target. Tap the letter that changes.'),
+    ladderStep(1, 2, 'Change one letter of COLD: L to R makes CORD. The third letter is the one that changes, so the lit square is where it goes.', 'CORD is a word, one letter away from COLD.'),
+    ladderStep(2, 0, 'Now C to W: WORD. The first letter changes, so the lit square is where it goes.', 'Each step changes exactly one letter.'),
+    ladderStep(3, 1, 'O to A makes WARD, which is one step from the target. The second letter changes.'),
     {
-      say: 'Last step: D to M makes WARM. Tap the letter that changes.',
+      say: 'Last step: D to M makes WARM. The last letter changes.',
       tap: { cell: 19, set: Object.fromEntries([16, 17, 18, 19].map((i) => [i, { tone: 'right' }])), ok: 'Four steps, which matches the par number: the best possible score.' },
     },
     { say: 'Finishing at or close to the par number of steps scores best. Work from both ends: think about which words are one letter away from the target.' },
@@ -445,7 +452,7 @@ const tileMerge = {
   steps: [
     { say: 'Slide every tile in one direction with a swipe, the arrow keys or the arrow buttons. When two tiles with the same number touch, they merge into one with double the value. Reach the goal tile before you run out of moves.' },
     {
-      say: 'Two 2s are side by side. Swipe left: every tile slides to the left edge and the 2s merge into a 4.',
+      say: 'Two 2s are side by side. Swipe left: every tile slides to the left edge and the 2s merge into a 4. (Here a button stands in for the swipe.)',
       taps: {
         list: [{ cell: 16, set: { 0: nt(4), 1: E0, 6: E0, 4: nt(4), 10: E0, 8: nt(4), 15: nt(2) } }],
         ok: '2 + 2 = 4. After each move a new tile (a 2, sometimes a 4) appears in an empty square.',
@@ -453,7 +460,7 @@ const tileMerge = {
     },
     { say: 'Now there are three 4s stacked in the left column. What happens if we swipe up?', apply: { 16: swipeBtn('Swipe up ↑') }, focus: [0, 4, 8] },
     {
-      say: 'Swipe up.',
+      say: 'Swipe up. The three 4s are stacked in one column, so tiles that touch with the same number will merge.',
       taps: {
         list: [{ cell: 16, set: { 0: nt(8), 4: nt(4), 8: E0, 3: nt(2), 15: E0, 10: nt(2) } }],
         ok: 'Only the first pair merged: a tile merges once per swipe, so the third 4 slid up and waits for a partner.',
@@ -482,9 +489,9 @@ const safeSweep = {
         ok: 'A square with no mines around it opens its neighbours for you, so a whole area appeared.',
       },
     },
-    { say: 'Look at the glowing 1. Of the squares around it, only one is still hidden (also glowing), so that square has to be the mine.', focus: [10, 5] },
+    { say: 'Look at the 1 in row 3, column 3 (kept bright). Of the squares around it, only one is still hidden (row 2, column 2), so that square has to be the mine.', focus: [10, 5] },
     {
-      say: 'Mark it with a flag. First turn on flag mode.',
+      say: 'Mark it with a flag. First turn on flag mode with the Flag mode button.',
       taps: {
         list: [{ cell: 16, set: { 16: flagBtn(true) } }, { cell: 5, set: { 5: flag } }],
         ok: 'In flag mode a tap places a flag instead of opening a square. On a phone you can also long-press.',
@@ -570,7 +577,7 @@ const piecePack = {
 // ---- Crate Shift: 5x3, push both crates onto the rings. Tap the square the player walks into (the game uses arrows or swipes) ----
 const csPlayer = { v: '☺', tone: 'player' }
 const csCrate = { v: '▣', tone: 'crate' }
-const csDone = { v: '▣', tone: 'done' }
+const csDone = { v: '\u2713', tone: 'done' }
 const csGoal = { v: '◎', tone: 'goal' }
 const csWall = { v: '', tone: 'wall' }
 const csEmpty = { v: '', tone: '' }
@@ -582,9 +589,9 @@ const crateShift = {
     cells: [csEmpty, csEmpty, csEmpty, csEmpty, csEmpty, csPlayer, csCrate, csEmpty, csGoal, csEmpty, csWall, csEmpty, csEmpty, csCrate, csGoal],
   },
   steps: [
-    { say: 'Push every crate onto a ring. You can only push, never pull, and only one crate at a time. In the game you use the arrow buttons, swipes or arrow keys; here, tap the glowing square next to the player.', focus: [5, 6, 8] },
+    { say: 'Push every crate onto a ring. You can only push, never pull, and only one crate at a time. In the game you use the arrow buttons, swipes or arrow keys; here, tap the lit square the player walks into.', focus: [5, 6, 8] },
     { say: 'Walking into a crate pushes it one square. Tap the square where the crate is.', tap: { cell: 6, set: { 5: csEmpty, 6: csPlayer, 7: csCrate } } },
-    { say: 'Once more: the crate goes onto the ring.', tap: { cell: 7, set: { 6: csEmpty, 7: csPlayer, 8: csDone }, ok: 'A crate on a ring turns green.' } },
+    { say: 'Once more: the crate goes onto the ring.', tap: { cell: 7, set: { 6: csEmpty, 7: csPlayer, 8: csDone }, ok: 'A crate on a ring turns green and shows a tick.' } },
     { say: 'The second crate needs a push to the right, so get to its left side first. Step down.', tap: { cell: 12, set: { 7: csEmpty, 12: csPlayer } } },
     { say: 'Now push it onto the last ring.', tap: { cell: 13, set: { 12: csEmpty, 13: csPlayer, 14: csDone }, ok: 'Both crates are home in four moves.' } },
     { say: 'Solved! Think before you push: a crate pushed into a corner can never be moved again. Undo is there for mistakes.' },
@@ -603,14 +610,14 @@ const conduit = {
     cells: [pipe(6, 'src'), pipe(14, 'pwr'), pipe(3, 'pipe'), pipe(5, 'pwr'), pipe(10, 'pipe'), pipe(5, 'pipe'), pipe(1, 'lampon'), pipe(1, 'lamp'), pipe(8, 'lamp')],
   },
   steps: [
-    { say: 'Rotate the pipe tiles so power flows from the blue source to every lamp, with no open pipe ends left over. Tap a tile to turn it a quarter turn clockwise.', focus: [0] },
-    { say: 'Power spreads along connected pipes and lights them yellow. It already reaches part of the board, but it stops at the top right corner, which points the wrong way.', focus: [1, 2] },
+    { say: 'Rotate the pipe tiles so power flows from the source (the pipe with the large round end, top left) to every lamp (the tiles with a ring in the middle), with no open pipe ends left over. Tapping a tile turns it a quarter turn clockwise.', focus: [0] },
+    { say: 'Power spreads along connected pipes: powered pipes are drawn in yellow, and a lit lamp is filled in. Power already reaches part of the board, but it stops at the top right corner, which points the wrong way.', focus: [1, 2] },
     {
       say: 'Tap the top right corner. It needs two taps to point down and left.',
       taps: { list: [{ cell: 2, set: { 2: pipe(6, 'pipe') } }, { cell: 2, set: { 2: pipe(12, 'pwr'), 5: pipe(5, 'pwr') } }], ok: 'Connected: power flows down the right side.' },
     },
     { say: 'The middle tile lies sideways, so it does not join the pipe above it. Tap it once.', tap: { cell: 4, set: { 4: pipe(5, 'pwr'), 7: pipe(1, 'lampon') }, ok: 'The lamp below it is lit.' } },
-    { say: 'One lamp is still dark: it faces the wrong way. Tap it once.', tap: { cell: 8, set: { 8: pipe(1, 'lampon') }, ok: 'Every lamp is lit and no pipe has an open end.' } },
+    { say: 'One lamp is still dark (its ring is empty): it faces the wrong way. Tap it once.', tap: { cell: 8, set: { 8: pipe(1, 'lampon') }, ok: 'Every lamp is lit and no pipe has an open end.' } },
     { say: 'Solved! A pipe end may never point off the edge of the board, so start with the tiles along the edges and work inwards.' },
   ],
 }
@@ -712,7 +719,7 @@ const riddles = {
       apply: { 10: { v: 'Check', tone: 'action' } },
     },
     {
-      say: 'Press Check.',
+      say: 'The answer CLOCK is typed in. Check compares it with the real answer.',
       tap: { cell: 10, set: { 4: rdLabel('1'), 5: { v: 'C', tone: 'right' }, 6: { v: 'L', tone: 'right' }, 7: { v: 'O', tone: 'right' }, 8: { v: 'C', tone: 'right' }, 9: { v: 'K', tone: 'right' } }, ok: 'Correct! Your streak counts answers in a row: skipping or revealing a riddle resets it.' },
     },
     { say: 'Solved with two stars. A wrong answer just says "Not quite", so try again or take a hint. Using fewer hints means more stars.' },
@@ -769,17 +776,17 @@ const tubeTint = {
   title: 'Tube Tint',
   board: { kind: 'plain', rows: 4, cols: 3, extra: 1, cells: [...tubeCells(TT_STEPS[0].tubes), ttStatus('Tap a tube to pour from it')] },
   steps: [
-    { say: 'Pour the coloured liquid between tubes until every tube holds only one colour. Each tube holds four layers.', focus: [9, 10, 11] },
+    { say: 'Pour the liquid between tubes until every tube holds only one kind. Red layers show a circle \u25CF and blue layers a triangle \u25B2, so you can tell them apart without colour. Each tube holds four layers.', focus: [9, 10, 11] },
     {
       say: 'Pour the left tube into the empty one. Tap the left tube, then the empty tube on the right. The whole top colour moves together.',
       taps: { list: [{ cell: 9, set: { 12: ttStatus('Pour from tube 1 into...') } }, { cell: 11, set: { ...tubeSet(TT_STEPS[0].tubes, TT_STEPS[0].after), 12: ttStatus('Poured two blue layers') } }] },
     },
     {
-      say: 'You can pour onto the same colour, or into an empty tube. The middle tube has red on top, and the left tube now shows red: pour it there.',
+      say: 'You can pour onto the same colour, or into an empty tube. The middle tube has red \u25CF on top, and the left tube now shows red \u25CF too: pour it there.',
       taps: { list: [{ cell: 10, set: { 12: ttStatus('Pour from tube 2 into...') } }, { cell: 9, set: { ...tubeSet(TT_STEPS[1].tubes, TT_STEPS[1].after), 12: ttStatus('Poured two red layers') } }] },
     },
     {
-      say: 'Finish with the blue layers in the middle tube: pour them onto the right tube.',
+      say: 'Finish with the blue \u25B2 layers in the middle tube: pour them onto the right tube, which holds blue \u25B2.',
       taps: { list: [{ cell: 10, set: { 12: ttStatus('Pour from tube 2 into...') } }, { cell: 11, set: { ...tubeSet(TT_STEPS[2].tubes, TT_STEPS[2].after), 12: ttStatus('Every tube is one colour') } }], ok: 'Each tube holds a single colour: solved in three pours.' },
     },
     { say: 'Solved! You cannot pour onto a different colour or into a full tube. Keep one tube empty as long as you can, and undo any pour that boxes you in.' },
@@ -811,8 +818,8 @@ const mathExpression = {
   board: { kind: 'quiz', rows: 2, cols: 1, timer: '1:00', caption: 'Solve it', mono: true, prompt: '(3 + 4) × 6', cells: [opt('', 'field'), opt('Submit', 'action')].map((c, i) => (i === 0 ? { ...c, hint: 'Your answer...' } : c)) },
   steps: [
     { say: 'Math shows an expression to work out in your head. Type the answer in the box and press Submit. The bar at the top is a countdown.', focus: [0] },
-    { say: 'Brackets first: 3 + 4 is 7, and 7 × 6 is 42. Tap the box and type 42.', tap: { cell: 0, set: { 0: { v: '42', tone: 'typed' } }, ok: 'On a phone this opens the number keyboard.' } },
-    { say: 'Now press Submit.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'The answer turns green.' } },
+    { say: 'Brackets first: 3 + 4 is 7, and 7 × 6 is 42. Tap the box and type 42.', tap: { cell: 0, set: { 0: { v: '42', tone: 'typed' } }, ok: 'On a phone this opens the number keyboard.', pointer: 'Tap the answer box to type 42' } },
+    { say: 'The answer is typed in. Submit sends it in to be checked.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'The answer turns green and gets a tick.' } },
     { say: 'If you are wrong, or the countdown ends first, the screen shows "Answer:" and the right number. A lightbulb button appears when the puzzle has a hint. Spaces and punctuation in your answer are ignored.' },
   ],
 }
@@ -823,8 +830,8 @@ const numberSequence = {
   board: { kind: 'quiz', rows: 2, cols: 1, timer: '1:00', caption: 'What comes next?', mono: true, prompt: '3   6   9   12   ?', cells: [{ v: '', tone: 'field', hint: 'Enter the next number...' }, opt('Submit', 'action')] },
   steps: [
     { say: 'Sequences shows a row of numbers that follow a pattern. Work out the pattern and type the number that comes next in the empty slot.', focus: [0] },
-    { say: 'Each number is 3 more than the one before: 3, 6, 9, 12, so next is 15. Tap the box and type 15.', tap: { cell: 0, set: { 0: { v: '15', tone: 'typed' } } } },
-    { say: 'Press Submit.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'Correct: the slot turns green.' } },
+    { say: 'Each number is 3 more than the one before: 3, 6, 9, 12, so next is 15. Tap the box and type 15.', tap: { cell: 0, set: { 0: { v: '15', tone: 'typed' } }, pointer: 'Tap the answer box to type 15' } },
+    { say: 'The number is typed in. Submit sends it in to be checked.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'Correct: the slot turns green, gets a tick and the button says Correct!' } },
     { say: 'Patterns can add, multiply, or switch between two rules. Look at the gaps between neighbours first. A wrong answer or the countdown ending shows the right number.' },
   ],
 }
@@ -847,7 +854,7 @@ const anagram = {
       say: 'The word is CLOCK. Tap the letters in order: C, L, O, C, K.',
       taps: { list: AG_TAPS.map(([tile, ch], k) => ({ cell: tile, set: agPlace(k, tile, ch) })), word: true, ok: 'Each tapped letter moves up into the answer row.' },
     },
-    { say: 'Press Check.', tap: { cell: 10, set: { ...AG_SOLVED, 10: { v: 'Solved!', tone: 'ok' } }, ok: 'The word turns green.' } },
+    { say: 'The word is spelled out. Check tests whether it is the right word.', tap: { cell: 10, set: { ...AG_SOLVED, 10: { v: 'Solved!', tone: 'ok' } }, ok: 'The word turns green and the button says Solved!' } },
     { say: 'Made a mistake? Tap a letter in the answer row to send it back. A wrong Check returns all the letters. Shuffle mixes the letters left, Clear returns them all, and the lightbulb shows the hint when the puzzle has one.' },
   ],
 }
@@ -864,12 +871,12 @@ const synonyms = {
       say: 'HAPPY, GLAD and CHEERFUL mean the same. Tap those three.',
       taps: { list: [3, 1, 5].map((c) => ({ cell: c, set: { [c]: { tone: 'sel' } } })), ok: 'Selected words are lighter. Tap one again to deselect it. The Submit button appears once you have picked the right number.' },
     },
-    { say: 'Press Submit Group.', tap: { cell: 6, set: { 1: { tone: 'g1' }, 3: { tone: 'g1' }, 5: { tone: 'g1' } }, ok: 'A correct group is locked in and moves to the top. The counter shows how many groups are found.' } },
+    { say: 'The three words are chosen. Submit Group locks them in as one group.', tap: { cell: 6, set: { 1: { tone: 'g1' }, 3: { tone: 'g1' }, 5: { tone: 'g1' } }, ok: 'A correct group is locked in and moves to the top. The counter shows how many groups are found.' } },
     {
       say: 'The rest are the other group: SAD, UNHAPPY and GLOOMY.',
       taps: { list: [0, 4, 2].map((c) => ({ cell: c, set: { [c]: { tone: 'sel' } } })) },
     },
-    { say: 'Submit it too.', tap: { cell: 6, set: { 0: { tone: 'g2' }, 4: { tone: 'g2' }, 2: { tone: 'g2' } }, ok: 'All groups found: the puzzle is solved.' } },
+    { say: 'Those three are chosen as well. Submit this group too.', tap: { cell: 6, set: { 0: { tone: 'g2' }, 4: { tone: 'g2' }, 2: { tone: 'g2' } }, ok: 'All groups found: the puzzle is solved.' } },
     { say: 'A wrong group shakes and nothing is lost: change your picks and submit again. Start with the pair of words you are most sure about.' },
   ],
 }
@@ -882,7 +889,7 @@ const realOrAi = {
   steps: [
     { say: 'Real or AI? shows two pictures side by side. One is a real photo and the other was made by AI. Tap the one you think is real. A countdown runs. (The sample uses labels where the game shows pictures.)', focus: [] },
     { say: 'Look at details like hands, text and textures. Tap Picture A.', tap: { cell: 0, set: { 0: { v: 'Picture A: REAL', tone: 'right' }, 1: { v: 'Picture B: AI', tone: 'dim' } }, ok: 'After your tap the game labels the pictures REAL and AI. A right answer is outlined in green.' } },
-    { say: 'You get one tap. A wrong tap is outlined in red and the real picture is outlined in green. Some puzzles show a single picture instead, with Real and AI buttons: judge it the same way. Tips from the puzzle may appear under the pictures.' },
+    { say: 'You get one tap. A wrong tap is outlined in red and the real picture is outlined in green; each picture also carries a label, REAL or AI. Some puzzles show a single picture instead, with Real and AI buttons: judge it the same way. Tips from the puzzle may appear under the pictures.' },
   ],
 }
 
@@ -893,13 +900,13 @@ const memorySquares = {
   title: 'Grid Memory',
   board: { kind: 'plain', rows: 3, cols: 3, extra: 1, cells: [...Array.from({ length: 9 }, (_, i) => mq([1, 4, 8].includes(i) ? 'lit' : '')), { v: 'Check (0/3)', tone: 'action' }] },
   steps: [
-    { say: 'Grid Memory shows a pattern of yellow squares for about four seconds, then hides it. The screen says how many to remember. Here: remember the 3 highlighted squares.', focus: [1, 4, 8] },
+    { say: 'Grid Memory lights up a pattern of squares (yellow in the game) for about four seconds, then hides it. The screen says how many to remember. Here: remember the 3 lit squares (top middle, centre and bottom right).', focus: [1, 4, 8] },
     {
-      say: 'Now the pattern is hidden. Tap the three squares that were yellow: top middle, centre and bottom right.',
+      say: 'Now the pattern is hidden. Tap the three squares that were lit: top middle, centre and bottom right.',
       apply: { 1: mq(''), 4: mq(''), 8: mq('') },
-      taps: { list: [1, 4, 8].map((c, k) => ({ cell: c, set: { [c]: mq('pick'), 9: { v: `Check (${k + 1}/3)`, tone: 'action' } } })), ok: 'Chosen squares turn blue. Tap one again to remove it, or press Clear to start over.' },
+      taps: { list: [1, 4, 8].map((c, k) => ({ cell: c, set: { [c]: mq('pick'), 9: { v: `Check (${k + 1}/3)`, tone: 'action' } } })), ok: 'Chosen squares are marked (blue) and the Check counter goes up. Tap one again to remove it, or press Clear to start over.' },
     },
-    { say: 'Press Check.', tap: { cell: 9, set: { 1: mq('ok'), 4: mq('ok'), 8: mq('ok'), 9: { v: 'Perfect match!', tone: 'ok' } }, ok: 'Right squares turn green.' } },
+    { say: 'All three squares are chosen. Check compares them with the pattern.', tap: { cell: 9, set: { 1: mq('ok'), 4: mq('ok'), 8: mq('ok'), 9: { v: 'Perfect match!', tone: 'ok' } }, ok: 'Right squares turn green and the button says Perfect match!' } },
     { say: 'You must match the pattern exactly: every square, and no extra ones. When you check, any square you chose by mistake turns red and the ones you missed show in green. The countdown covers the recall.' },
   ],
 }
@@ -924,8 +931,8 @@ const typedSum = (slug, title, caption, prompt, mono, typed, working, extra) => 
   board: { kind: 'quiz', rows: 2, cols: 1, timer: '0:25', caption, mono, prompt, cells: [{ v: '', tone: 'field', hint: 'Your answer...' }, opt('Submit', 'action')] },
   steps: [
     { say: `${title} shows one question. Work it out in your head, type the answer and press Submit. The bar at the top is a countdown.`, focus: [0] },
-    { say: `${working} Tap the box and type ${typed}.`, tap: { cell: 0, set: { 0: { v: typed, tone: 'typed' } }, ok: 'On a phone this opens the number keyboard.' } },
-    { say: 'Now press Submit.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'The answer turns green.' } },
+    { say: `${working} Tap the box and type ${typed}.`, tap: { cell: 0, set: { 0: { v: typed, tone: 'typed' } }, ok: 'On a phone this opens the number keyboard.', pointer: `Tap the answer box to type ${typed}` } },
+    { say: 'The answer is typed in. Submit sends it in to be checked.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'The answer turns green and gets a tick.' } },
     { say: `If you are wrong, or the countdown ends first, the screen shows "Answer:" and the right number. ${extra}` },
   ],
 })
@@ -935,7 +942,35 @@ const subtraction = typedSum('subtraction', 'Subtraction', 'Subtraction', '90 - 
 
 export const TUTORIALS = { percentage, division, subtraction, trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, contextswitch: contextSwitch, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
 
-export { CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, PX_SOL, LINKUP_GROUPS, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
+// ---- Pointer labels: the name of the one lit control, for tap steps where the label made from the board ("Tap RED", "Press Enter",
+// "Tap row 2, column 3") would not say what to press. { slug: { stepIndex: 'label for every tap' | ['label for tap 1', 'label for tap 2', ...] } }.
+// Written to read the same as the step text. See tutorialLogic.js (pointerLabel).
+const POINTERS = {
+  lightflip: { 1: 'Tap the top-left light', 2: 'Tap the bottom-right light' },
+  cagemath: { 2: 'Tap the top-right cell', 3: 'Tap the bottom-left cell', 4: 'Tap the centre cell', 5: 'Tap the left cell of the middle row', 6: 'Tap the top-left cell', 7: 'Tap the middle-right cell' },
+  signgrid: { 2: 'Tap the top-right cell', 3: 'Tap the middle-right cell', 4: 'Tap the middle-left cell', 5: 'Tap the top-left cell', 6: 'Tap the bottom-left cell' },
+  trail: {
+    2: ['Tap dot 1', 'Tap the square to its right', 'Tap the square to its right'],
+    3: ['Tap the square below', 'Tap dot 2, to the left'],
+    4: ['Tap the square to the left', 'Tap the square below', 'Tap the square to the right', 'Tap dot 3, to the right'],
+  },
+  crowns: Object.fromEntries([2, 3, 4, 5].map((i) => [i, ['Tap once for an X', 'Tap again for a crown']])),
+  wordladder: { 1: 'Tap the lit square: L becomes R', 2: 'Tap the lit square: C becomes W', 3: 'Tap the lit square: O becomes A', 4: 'Tap the lit square: D becomes M' },
+  safesweep: { 3: ['Press Flag mode', 'Tap row 2, column 2'], 4: ['Press Flag mode to turn it off', 'Tap row 1, column 2', 'Tap row 2, column 1'] },
+  pixellogic: { 1: 'Tap this square', 2: 'Tap this square', 3: 'Tap this square', 4: 'Tap this square' },
+  piecepack: { 2: ['Tap the 3-bar piece', 'Tap the gap in the bottom row'] },
+  crateshift: { 1: 'Tap the crate to push it right', 2: 'Tap the crate to push it onto the ring', 3: 'Tap the square below the player', 4: 'Tap the crate to push it onto the ring' },
+  conduit: { 2: ['Tap the top-right corner', 'Tap it again'], 3: 'Tap the middle tile', 4: 'Tap the dark lamp, bottom right' },
+  riddles: { 2: 'Tap this letter slot' },
+  disctower: { 1: ['Tap the left peg', 'Tap the middle peg'], 2: ['Tap the left peg', 'Tap the right peg'], 3: ['Tap the middle peg', 'Tap the right peg'] },
+  tubetint: { 1: ['Tap the left tube', 'Tap the empty tube on the right'], 2: ['Tap the middle tube', 'Tap the left tube'], 3: ['Tap the middle tube', 'Tap the right tube'] },
+  memorysquares: { 1: ['Tap the top middle square', 'Tap the centre square', 'Tap the bottom right square'] },
+}
+for (const [slug, steps] of Object.entries(POINTERS)) {
+  for (const [i, label] of Object.entries(steps)) TUTORIALS[slug].steps[Number(i)].pointer = label
+}
+
+export { CONDUIT_START, PIPE, LB_WORD, CC_SECRET, CC_GUESSES, CC_SYMBOLS, TT_STEPS, RD_ANSWER, PX_SOL, TRAIL_PATH, SUDOKU_GIVENS, BIN_GIVENS, REGIONS, WG_GUESSES, WG_ANSWER, LADDER, wgFeedback }
 
 export function getTutorial(slug) {
   return TUTORIALS[String(slug || '').toLowerCase()] || null
