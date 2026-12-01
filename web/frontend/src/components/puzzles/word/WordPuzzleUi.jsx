@@ -5,6 +5,7 @@ import { createStats } from './lib/stats.js'
 import { hashSeed, normalizeDifficulty } from './lib/prng.js'
 import { trackPuzzleEvent, newSessionId } from '../../../utils/puzzleEvents.js'
 import { reportWebFailure } from '../../../utils/failureReporter.js'
+import { PuzzleFallbackHere } from '../PuzzleFallback.jsx'
 import { activeNow } from '../../../utils/tutorialPause'
 
 export const stats = createStats()
@@ -99,11 +100,13 @@ export class WordPuzzleBoundary extends React.Component {
   render() {
     if (this.state.err) {
       return (
-        <div role="alert" className="text-center space-y-3 py-6">
-          <p className="text-red-300">Something went wrong with this puzzle.</p>
-          <button className="min-h-[44px] px-5 rounded-xl bg-white/20 text-white"
-            onClick={() => this.setState({ err: null, n: this.state.n + 1 })}>Try again</button>
-        </div>
+        <PuzzleFallbackHere
+          message="Something went wrong with this puzzle."
+          extra={
+            <button className="min-h-[44px] px-5 rounded-xl bg-white/20 text-white font-semibold"
+              onClick={() => this.setState({ err: null, n: this.state.n + 1 })}>Try again</button>
+          }
+        />
       )
     }
     return <React.Fragment key={this.state.n}>{this.props.children}</React.Fragment>

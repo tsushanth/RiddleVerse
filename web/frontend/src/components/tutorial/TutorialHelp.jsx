@@ -1,8 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { lazyWithRetry } from '../../utils/lazyWithRetry'
 import { markTutorialSeen } from '../../utils/tutorialSeen.js'
 import { firstVisitPlan, tutorialSlugFor } from './tutorialMap'
 
-const TutorialModal = lazy(() => import('./TutorialModal'))
+const TutorialModal = lazyWithRetry(() => import('./TutorialModal'))
 
 /**
  * The "Show me how to play" control for one puzzle, used on every surface that plays a game (public play page, Daily,

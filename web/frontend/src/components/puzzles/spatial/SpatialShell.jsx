@@ -5,6 +5,8 @@ import { Lightbulb, Undo2, RotateCcw, SkipForward, Star, HelpCircle } from 'luci
 import { trackPuzzleEvent, newSessionId, flushPuzzleEvents } from '../../../utils/puzzleEvents'
 import { SPATIAL_NAMES, SPATIAL_RULES, SPATIAL_TIPS } from './engine/common.js'
 import { activeNow } from '../../../utils/tutorialPause'
+import { reportWebFailure } from '../../../utils/failureReporter'
+import { PuzzleFallbackHere } from '../PuzzleFallback'
 
 /** Distinct hues. Every colour also has a glyph so the game never relies on colour alone. */
 export const PALETTE = [
@@ -62,19 +64,23 @@ export class SpatialErrorBoundary extends Component {
   componentDidCatch(error) {
     trackPuzzleEvent('error', this.props.puzzleType, { errorMessage: error?.message || String(error) })
     flushPuzzleEvents()
+    reportWebFailure(`puzzle-render:${this.props.puzzleType}`, error)
   }
   render() {
     if (!this.state.error) return this.props.children
     return (
-      <div role="alert" className="text-center py-8 space-y-3">
-        <p className="text-red-300">Something went wrong with this puzzle.</p>
-        <button
-          className="min-h-[48px] px-5 rounded-xl bg-white/20 hover:bg-white/30 text-white"
-          onClick={() => this.props.onFail?.()}
-        >
-          Skip puzzle
-        </button>
-      </div>
+      <PuzzleFallbackHere
+        message="Something went wrong with this puzzle."
+        extra={
+          <button
+            type="button"
+            className="min-h-[44px] px-5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-semibold"
+            onClick={() => this.props.onFail?.()}
+          >
+            Skip puzzle
+          </button>
+        }
+      />
     )
   }
 }

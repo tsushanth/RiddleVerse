@@ -1,5 +1,6 @@
 import { parseTelegramContext, slugFromContext } from './utils/telegramPlay'
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyWithRetry } from './utils/lazyWithRetry'
 import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import { GameProvider } from './context/GameContext'
@@ -20,9 +21,9 @@ import LoadingSpinner from './components/LoadingSpinner'
 import AdminPage from './pages/AdminPage'
 // The public /play pages (shell, catalog, analytics, daily) load on demand: they are only needed on /play*, and keeping them
 // out of the shared bundle holds the main chunk within its size budget.
-const PlayIndexPage = lazy(() => import('./pages/PlayIndexPage'))
-const PlayGamePage = lazy(() => import('./pages/PlayGamePage'))
-const DailyPage = lazy(() => import('./pages/DailyPage'))
+const PlayIndexPage = lazyWithRetry(() => import('./pages/PlayIndexPage'))
+const PlayGamePage = lazyWithRetry(() => import('./pages/PlayGamePage'))
+const DailyPage = lazyWithRetry(() => import('./pages/DailyPage'))
 
 // Protected route wrapper
 function ProtectedRoute({ children }) {

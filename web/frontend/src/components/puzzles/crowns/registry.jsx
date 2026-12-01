@@ -1,11 +1,12 @@
 // web/game-crowns
 // Registry for the Crowns family, found by PuzzleRenderer's import.meta.glob. The game (React + SVG) is lazy-loaded so
 // the main bundle only pays for this small module; the engine ships inside the same lazy chunk.
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyWithRetry } from '../../../utils/lazyWithRetry'
 import { normDifficulty, seedOfPuzzle } from '../spatial/engine/common.js'
 import { SpatialErrorBoundary, Loading } from '../spatial/SpatialShell.jsx'
 
-const CrownsGame = lazy(() => import('./CrownsGame.jsx'))
+const CrownsGame = lazyWithRetry(() => import('./CrownsGame.jsx'))
 
 function CrownsPuzzle({ puzzle, onAnswer }) {
   const difficulty = normDifficulty(puzzle?.difficulty)

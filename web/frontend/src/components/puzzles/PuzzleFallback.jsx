@@ -10,7 +10,7 @@ export function backToPuzzlesHref(pathname) {
  * What a player sees instead of a blank page when a puzzle cannot be shown. Plain anchor and button (no router, no state)
  * so it still works when something above it is what broke.
  */
-export function PuzzleFallbackView({ message = 'This puzzle could not be shown.', backHref = '/', onReload }) {
+export function PuzzleFallbackView({ message = 'This puzzle could not be shown.', backHref = '/', onReload, extra = null }) {
   const reload = onReload || (() => window.location.reload())
   return (
     <div role="alert" className="text-center space-y-4 py-8" data-testid="puzzle-fallback">
@@ -30,9 +30,16 @@ export function PuzzleFallbackView({ message = 'This puzzle could not be shown.'
         >
           Back to puzzles
         </a>
+        {extra}
       </div>
     </div>
   )
+}
+
+/** The fallback with the back link chosen from the current page (used by the per-family boundaries). */
+export function PuzzleFallbackHere({ message, extra }) {
+  const path = typeof window !== 'undefined' ? window.location.pathname : '/'
+  return <PuzzleFallbackView message={message} backHref={backToPuzzlesHref(path)} extra={extra} />
 }
 
 /** A puzzle whose data this game cannot read (missing, empty or an unknown shape): show the fallback and report it once. */

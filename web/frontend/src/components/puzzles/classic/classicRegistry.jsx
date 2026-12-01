@@ -1,15 +1,16 @@
 // --- web classic puzzles (feat/web-puzzles-classic) --- wiring data: renderer + type-map entries, names, home category
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyWithRetry } from '../../../utils/lazyWithRetry'
 import { Merge, Grid3X3, Lightbulb, Flag, Layers } from 'lucide-react'
 import { ClassicErrorBoundary } from './ClassicShell'
 import { CLASSIC_NAMES, CLASSIC_TYPES } from './common'
 
 const LAZY = {
-  tilemerge: lazy(() => import('./TileMergePuzzle')),
-  slidetiles: lazy(() => import('./SlideTilesPuzzle')),
-  lightflip: lazy(() => import('./LightFlipPuzzle')),
-  safesweep: lazy(() => import('./SafeSweepPuzzle')),
-  disctower: lazy(() => import('./DiscTowerPuzzle')),
+  tilemerge: lazyWithRetry(() => import('./TileMergePuzzle')),
+  slidetiles: lazyWithRetry(() => import('./SlideTilesPuzzle')),
+  lightflip: lazyWithRetry(() => import('./LightFlipPuzzle')),
+  safesweep: lazyWithRetry(() => import('./SafeSweepPuzzle')),
+  disctower: lazyWithRetry(() => import('./DiscTowerPuzzle')),
 }
 
 function make(type) {
