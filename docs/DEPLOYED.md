@@ -1,5 +1,10 @@
 # Deployed releases (Play)
 
+## Android 190 staged at 20% in production 2026-12-03: versionCode 190 (production inProgress 0.2, 189 completed)
+- Same AAB as the internal entry below (main 7052210, tag play/RiddleVerse-190.0-190, sha256 2afead1a56a852b0dd3d07ae3d5d2f4d272ddaa978495ca87c4ae9ae00583d60). Staged through the Android Publisher edits API after re-reading that production held only 189 completed; read back: 190 inProgress 0.2, 189 completed.
+- Phone check first (Pixel 9 Pro): an upload-key-signed release APK of the same `android/` tree installed in place over 189 (nothing uninstalled or cleared), cold start to Home, 0 crash or ANR, RatingKit initialised. The rating path on the completion screen was checked on an emulator only (internal entry below).
+- Not verified: the Play review card, a puzzle played by hand on 190, the Daily result screen, the Play-signed build. Raising past 20% is a manual step (RiddleVerse is manual only in release-approvals). Rollback: halt the rollout; 189 stays completed.
+
 ## Android 190 on the INTERNAL track only 2026-12-03: versionCode 190 (production still 189 completed)
 - What changed (PR #184): the Play review ask moved from the puzzle screen (which closes itself) to the completion screen and the Daily Puzzle result, about 1.5 s after resume, not while an ad, account nudge or reminder offer is up; a set ended by a failed fetch no longer counts; `rating_*` events to Firebase Analytics. Thresholds unchanged. Needs RatingKit-Android c7509a0.
 - Built with `:app:bundleRelease` from main 7052210 (`android/` tree equals origin/main), tag play/RiddleVerse-190.0-190. AAB sha256 2afead1a56a852b0dd3d07ae3d5d2f4d272ddaa978495ca87c4ae9ae00583d60, upload-key signature, minify off, no READ_MEDIA permission, targetSdk 36, minSdk 26. Read back from Play: internal 190 completed; production 189, beta 174, alpha 188 untouched.
