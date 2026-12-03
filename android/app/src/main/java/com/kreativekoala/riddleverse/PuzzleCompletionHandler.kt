@@ -152,6 +152,10 @@ class PuzzleCompletionHandler(
             },
             onError = { error ->
                 Log.e(TAG, "❌ Failed to fetch next AI puzzle: $error")
+                // The set ends early because of us: not a success to ask about, and a reason to stay quiet.
+                viewModel.endedByFetchError = true
+                AppStartup.ensureRatingKit()
+                com.kreativekoala.ratingkit.RatingKit.reportError()
                 onComplete()
             },
             onNoMorePuzzles = {

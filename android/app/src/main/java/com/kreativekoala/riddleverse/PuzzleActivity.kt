@@ -108,7 +108,6 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import okio.IOException
 import org.json.JSONObject
-import com.kreativekoala.ratingkit.RatingKit
 
 
 
@@ -189,6 +188,7 @@ class PuzzleActivity : AppCompatActivity() {
                             // Was a random 1..10, so a brand-new player was told "Streak: 5 Days" and the share text claimed it.
                             // Real value: days-in-a-row the app was used (never below 1: they are playing today).
                             putExtra("streakDays", DailyStreakManager.getDailyData(context).currentStreak.coerceAtLeast(1))
+                            putExtra(RatingMoments.EXTRA_CUT_SHORT, viewModel.endedByFetchError)
 
                             // 🚀 FIXED: Add session statistics and puzzle type
                             try {
@@ -303,9 +303,6 @@ class PuzzleActivity : AppCompatActivity() {
                             val sourceGroupId = getIntent().getStringExtra("sourceGroupId")
                             val currentPuzzleNumber = getIntent().getIntExtra("currentPuzzleNumber", 0)
                             Log.d("PuzzleActivity", "🎉 Puzzle completed, showing completion screen, source group id: $sourceGroupId puzzle count $currentPuzzleNumber")
-
-                            AppStartup.ensureRatingKit()
-                            RatingKit.trackAction(this@PuzzleActivity)
 
                             if (sourceGroupId != null && currentPuzzleNumber >= 5) {
                                 Log.d("PuzzleActivity", "🎯 Group puzzle completed: $currentPuzzleNumber/5 puzzles done")

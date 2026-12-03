@@ -101,6 +101,9 @@ fun DailyResultScreen(record: DailySolveRecord, onDone: () -> Unit) {
     val share = remember(result) { DailyPuzzleStore.shareResultOf(context, result) }
     val card = remember(share) { DailyShareCard.render(context, share) }
     val now = rememberNowMillis()
+    // Read before ReminderOfferCard counts itself as shown.
+    val reminderOffered = remember { Retention.shouldOfferReminder(context) }
+    AskForRatingWhenSettled { !reminderOffered }
 
     Column(
         Modifier.fillMaxSize().background(RvCanvas).statusBarsPadding().navigationBarsPadding()
