@@ -569,8 +569,6 @@ struct HomeView: View {
     @State var sessionStats: [SessionStatistics] = []
     @State var isInActiveSession = false
     @State var keepCurrentViewWhileFetchingNext = false
-    @State public var showRatingDialog = false
-    @State var hasShownRatingThisSession = false
     @State var showLimitDialog = false
     @State var currentLimitInfo: LimitInfo?
     @State var showUpgradeFlow = false
@@ -1855,7 +1853,12 @@ struct HomeView: View {
                                     isShowingAchievements = true
                                 }
                             },
-                            onRateApp: { showRatingDialog = true },
+                            onRateApp: {
+                                // A Settings row may only open the store listing: Apple's own prompt is requested by RatingKit.
+                                if let url = URL(string: "https://apps.apple.com/app/id6746389183?action=write-review") {
+                                    UIApplication.shared.open(url)
+                                }
+                            },
                             onUpgradeSubscription: {
                                 upgradeFlowTier = .premium
                             },
@@ -1879,11 +1882,6 @@ struct HomeView: View {
                     .padding(.horizontal)
                 }.sheet(isPresented: $showNotificationSettings) {
                     NotificationSettingsView()
-                }.sheet(isPresented: $showRatingDialog) {  // Add this sheet
-                    AggressiveRatingDialog(
-                        onDismiss: { showRatingDialog = false },
-                        onCompleted: { showRatingDialog = false }
-                    )
                 }.sheet(item: $upgradeFlowTier) { tier in
                     RemotePaywallView(
                         context: .limitReached,
@@ -4238,11 +4236,6 @@ struct HomeView: View {
                     }
                 )
             }
-        }.sheet(isPresented: $showRatingDialog) {
-            AggressiveRatingDialog(
-                onDismiss: { showRatingDialog = false },
-                onCompleted: { showRatingDialog = false }
-            )
         }.fullScreenCover(isPresented: $showFreeLimitPaywall) {
             RemotePaywallView(
                 context: .limitReached,
@@ -4300,10 +4293,6 @@ struct HomeView: View {
         }.onAppear {
             PuzzleQueueManager.shared.removeDuplicatesFromAllQueues()
             handleDailyStreakOnAppOpen()
-            if !hasShownRatingThisSession {
-                checkAndShowRatingPromptImmediately()
-                hasShownRatingThisSession = true
-            }
             // App-open paywall for non-premium users
             checkAppOpenPaywall()
         }.onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("CoinEarned"))) { notification in
