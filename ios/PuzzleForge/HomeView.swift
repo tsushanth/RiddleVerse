@@ -1853,12 +1853,7 @@ struct HomeView: View {
                                     isShowingAchievements = true
                                 }
                             },
-                            onRateApp: {
-                                // A Settings row may only open the store listing: Apple's own prompt is requested by RatingKit.
-                                if let url = URL(string: "https://apps.apple.com/app/id6746389183?action=write-review") {
-                                    UIApplication.shared.open(url)
-                                }
-                            },
+                            onRateApp: openAppStoreReviewPage,
                             onUpgradeSubscription: {
                                 upgradeFlowTier = .premium
                             },
@@ -4676,4 +4671,10 @@ private func calculateCryptoTimeLimit(for text: String, difficulty: String) -> I
     
     let calculatedTime = Int(Double(wordCount * baseTimePerWord + letterCount * 2) * difficultyMultiplier)
     return max(calculatedTime, 180) // Minimum 3 minutes
+}
+
+/// The "Rate RiddleVerse" Settings row may only open the store listing: Apple's own prompt is requested by RatingKit.
+private func openAppStoreReviewPage() {
+    guard let url = URL(string: "https://apps.apple.com/app/id6746389183?action=write-review") else { return }
+    UIApplication.shared.open(url)
 }
