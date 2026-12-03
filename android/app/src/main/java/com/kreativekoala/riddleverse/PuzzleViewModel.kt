@@ -32,6 +32,9 @@ class PuzzleViewModel : ViewModel() {
     private var _currentPuzzleNumber = 1  // For AI-generated puzzles
     private var _isCustomPuzzleFlow = false  // Determines which flow to use
 
+    /** The set ended because the next puzzle could not be fetched (see [RatingMoments]). */
+    var endedByFetchError = false
+
     private var _totalScore = mutableIntStateOf(0)
     val totalScore: Int get() = _totalScore.intValue
 

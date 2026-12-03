@@ -152,6 +152,15 @@ class DailyCompletionActivity : AppCompatActivity() {
         val solved = completionType is CompletionType.Success && (sessionStats?.correctAnswers ?: 0) > 0
         offerReminder = solved && Retention.shouldOfferReminder(this)
 
+        if (savedInstanceState == null && RatingMoments.countsAsSuccess(
+                isResult = completionType is CompletionType.Success,
+                correctAnswers = sessionStats?.correctAnswers ?: 0,
+                cutShort = intent.getBooleanExtra(RatingMoments.EXTRA_CUT_SHORT, false),
+            )
+        ) {
+            RatingMoments.recordSolve(this)
+        }
+
         if (savedInstanceState == null && completionType is CompletionType.Success) {
             if (solved && intent.getBooleanExtra(FirstRun.EXTRA_IS_FIRST_RUN_PUZZLE, false)) Funnel.log(FunnelStep.FIRST_PUZZLE_COMPLETED)
             if (GuestGate.isGuest()) {
@@ -227,6 +236,8 @@ class DailyCompletionActivity : AppCompatActivity() {
                     showAdBeforeNavigation = ::showAdBeforeNavigation,
                     offerReminder = offerReminder
                 )
+                // The Play review ask: only on a result with nothing else asking for the player's attention.
+                AskForRatingWhenSettled { !isShowingAd && !guestPromptDue && !offerReminder }
                 // Gentle account nudge, a moment after the result is on screen. Always dismissible.
                 var promptVisible by rememberSaveable { mutableStateOf(false) }
                 LaunchedEffect(Unit) {

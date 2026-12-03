@@ -79,6 +79,10 @@ object AppStartup {
         }
         ratingKit = OnceInit("RatingKit") {
             com.kreativekoala.ratingkit.RatingKit.init(application, appId = "riddleverse")
+            // Counters, reasons and timings only: tells us whether the review ask is ever reached.
+            com.kreativekoala.ratingkit.RatingKit.setEventListener { e ->
+                AnalyticsManager.getInstance()?.track(AnalyticsEvent(e.analyticsName, e.analyticsParams))
+            }
         }
         tikTok = OnceInit("TikTok") { TikTokHelper.initialize(application) }
 
