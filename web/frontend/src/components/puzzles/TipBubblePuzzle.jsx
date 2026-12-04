@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Receipt } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField, fuzzyMatch } from './puzzleUtils'
+import { parseJsonField } from './puzzleUtils'
+import { numericMatch } from './storedShapes'
 
 function generatePuzzle(difficulty = 'medium') {
   const bills = difficulty === 'easy'
@@ -60,7 +61,7 @@ export default function TipBubblePuzzle({ puzzle, onAnswer }) {
     if (!input.trim() || submitted) return
     setSubmitted(true)
     const userAns = input.trim().replace(/^\$/, '')
-    const correct = fuzzyMatch(userAns, correctAnswer.replace(/^\$/, ''))
+    const correct = numericMatch(userAns, correctAnswer.replace(/^\$/, ''))
     setIsCorrect(correct)
     setTimeout(() => onAnswer(correct, userAns), 800)
   }
