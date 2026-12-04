@@ -271,7 +271,7 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
         SpatialResultDialog(
             success = true, title = "Trail complete!",
             detail = "Every square covered with one line. Score $s",
-            stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) },
+            stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }, resultScore = s,
             secondaryLabel = stringResource(R.string.play_again),
             onSecondary = {
                 scope.launch { win.snapTo(0f) }

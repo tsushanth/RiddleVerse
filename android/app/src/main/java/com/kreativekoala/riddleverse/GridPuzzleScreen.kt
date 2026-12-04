@@ -206,6 +206,11 @@ fun GridPuzzleContent(
 
     if (state.status != GridStatus.PLAYING && !finished) {
         val won = state.status == GridStatus.WON
+        val report = LocalWordResult.current
+        LaunchedEffect(Unit) {
+            PuzzleEvents.noteDetail(mistakes = state.mistakes, hints = state.hintsUsed)
+            report(won, if (won) state.score() else 0)
+        }
         AlertDialog(
             // Back = Continue; tapping outside is ignored.
             onDismissRequest = { finished = true; onGameComplete(won, if (won) state.score() else 0) },
