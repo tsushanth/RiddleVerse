@@ -1,0 +1,18 @@
+{
+  "locale": "fr-FR",
+  "status": "machine_draft",
+  "note": "Machine draft, needs a native read before approval. Title kept as currently live in the repo mirror.",
+  "title": "RiddleVerse",
+  "short_description": "300 énigmes avec indices, puzzle du jour et 70+ jeux. Gratuit, sans compte.",
+  "full_description": "300 énigmes avec indices, un nouveau puzzle chaque jour, et plus de 70 jeux de mots, de calcul, de mémoire et de logique. Jouez gratuitement, sans compte.\n\nLes énigmes et les puzzles de mots sont en anglais.\n\nÉNIGMES\n• 300 énigmes classiques en facile, moyen et difficile\n• Bloqué ? Prenez un indice. Chaque indice coûte une étoile, jamais d'argent\n• Saisissez votre réponse, passez une énigme ou affichez la réponse\n• Partagez une énigme avec un ami sans dévoiler la réponse\n• Fonctionne hors ligne\n\nPUZZLE DU JOUR\n• Un nouveau puzzle chaque jour, le même pour tout le monde, qui change à minuit UTC\n• Gardez une série quotidienne et gagnez des gels de série qui la sauvent si vous manquez un jour\n• Partagez avec vos amis une carte de résultat qui ne montre jamais la réponse\n• Rappel quotidien facultatif : une seule notification par jour, uniquement si vous n'avez pas encore résolu le puzzle, et vous pouvez la désactiver dans les Réglages\n\nJEUX DE RÉFLEXION\n• Mots : Anagram, Word Guess, Word Ladder, Word Hive et Linkup\n• Calcul et mémoire : puzzles de calcul, Memory Squares et plus encore\n• Logique : Sudoku, Crowns, Trail, Binary Grid et plus encore\n• Puzzles visuels, y compris des scènes d'objets cachés\n• Plus de 70 types de puzzles au total, dont beaucoup fonctionnent sans connexion internet\n\nCRÉER UN JEU À PARTIR D'UNE PHRASE\n• Décrivez un jeu avec vos propres mots, en tapant ou à la voix, et l'IA en crée une version jouable\n• Pour créer un jeu, il faut être connecté à un compte et à internet, et cela prend quelques minutes\n• Parcourez et jouez aux jeux créés par la communauté dans Explore\n\nCOMPÉTITION\n• Classements, plus des points et des niveaux pour chaque puzzle résolu\n\nJOUER SANS COMPTE\n• Lancez-vous directement en invité. Connectez-vous plus tard pour conserver votre progression\n\nPREMIUM (FACULTATIF)\n• Supprime les publicités et débloque la création de jeux illimitée\n• Le prix s'affiche dans Google Play avant de vous abonner, et vous pouvez résilier à tout moment dans Google Play\n• La version gratuite est financée par la publicité",
+  "screenshot_captions": [
+    "300 énigmes, de facile à difficile",
+    "Remettez les lettres en ordre",
+    "Des puzzles de calcul rapides",
+    "Montez l'échelle des mots",
+    "Entraînez votre mémoire",
+    "Un nouveau puzzle par jour pour tous",
+    "Bloqué ? Un indice coûte une étoile",
+    "Décrivez un jeu, l'IA le crée"
+  ]
+}
