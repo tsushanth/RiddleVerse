@@ -91,7 +91,7 @@ works as before and the event writer pauses quietly. The bot's `/start` payload 
 
 - Worker (`game-worker/server.js`): logs the Claude CLI's `result` figures (cost, input / output / cache tokens, duration, turns) per generation and keeps per-UTC-day totals at `GET /usage` (needs `x-worker-secret`). Takes effect when the worker is redeployed on the Hetzner box (`pm2 restart vibecoder-worker`); the CLI broker account may not report a real dollar cost, so treat `costUsd` as indicative.
 - Backend: one alert when 3 forge sessions fail in a row (`forge.consecutive_failures`, once per streak, re-armed by a success), alongside the existing 3 hour dead-man and 24 hour rate rules.
-- Transport: the backend calls the worker on a Hetzner IP over plain `http://`. HTTPS needs a hostname and certificate on that box (for example a Cloudflare tunnel or Caddy), which is infrastructure this change does not create. The backend now logs a warning at boot while `GAME_WORKER_URL` is plain http. Once the worker has an https URL: `flyctl secrets set GAME_WORKER_URL=https://... -a quiz-web-frontend`.
+- Transport: since 2026-12-04 the backend calls the build worker over HTTPS (`GAME_WORKER_URL=https://vb-build.kreativekoala.llc/game`, Caddy in front of port 3456; see docs/DEPLOYED.md). The screenshot service on port 3465 is still plain HTTP. The backend logs a warning at boot if `GAME_WORKER_URL` goes back to plain http.
 - Found, not changed: both the backend (`GAME_WORKER_SECRET`) and the worker (`WORKER_SECRET`) fall back to the string `game-worker-secret-2024`, which is public in this repo. If either side runs on that default, rotate it (set a new random value on both and restart).
 
 ## Not verified here (needs a device or the live bot)
