@@ -4,6 +4,12 @@ import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -89,7 +95,27 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
         (ctx.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager)?.isTouchExplorationEnabled == true
     }
 
-    fun changed() { tick++; saved.value = game.encode(); hintCells = IntArray(0); message = "" }
+    // trail_first_run_hint flag (off): a ghost finger draws the first steps and the board keeps clear of the edge-swipe back gesture.
+    // The hint teaches dragging, so it is not shown under TalkBack (see TrailFirstRun.shouldShow); with the flag off nothing is read.
+    val helpFlag = remember { PrefsFlagStore.isOn(ctx, GameFixFlags.Flag.TRAIL_FIRST_RUN_HINT) }
+    var helpActive by remember {
+        mutableStateOf(TrailFirstRun.shouldShow(helpFlag, screenReader) { ctx.getSharedPreferences("trail_first_run", Context.MODE_PRIVATE).getBoolean("done", false) })
+    }
+    val edgeGuard = TrailFirstRun.edgeGuard(helpFlag, screenReader)
+    val ghost = remember(p) { if (helpActive) TrailFirstRun.ghostPath(p) else IntArray(0) }
+    val ghostPhase = if (helpActive) {
+        rememberInfiniteTransition(label = "trail-ghost").animateFloat(
+            0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart), label = "trail-ghost-phase"
+        ).value
+    } else 0f
+
+    fun changed() {
+        tick++; saved.value = game.encode(); hintCells = IntArray(0); message = ""
+        if (helpActive && TrailFirstRun.isDone(game.length)) {
+            helpActive = false
+            try { ctx.getSharedPreferences("trail_first_run", Context.MODE_PRIVATE).edit().putBoolean("done", true).apply() } catch (_: Throwable) { }
+        }
+    }
     LaunchedEffect(tick) { if (!done && game.solved()) done = true }
     LaunchedEffect(done) {
         if (done) { win.animateTo(1f, tween(1400)); showResult = true }
@@ -131,7 +157,8 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
         }
     ) {
         Text(
-            "Dot ${minOf(game.dotsVisited + 1, game.totalDots)} of ${game.totalDots} next" + (if (message.isBlank()) "" else "  |  $message"),
+            "Dot ${minOf(game.dotsVisited + 1, game.totalDots)} of ${game.totalDots} next" +
+                (if (message.isBlank() && helpActive) "  |  ${TrailFirstRun.INSTRUCTION}" else if (message.isBlank()) "" else "  |  $message"),
             fontSize = 12.sp, color = scheme.onSurfaceVariant, maxLines = 2,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
         )
@@ -148,7 +175,8 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
                     Modifier
                         .fillMaxSize()
                         .semantics { contentDescription = desc }
-                        .pointerInput(p, done, screenReader) {
+                        .then(if (edgeGuard) Modifier.systemGestureExclusion() else Modifier)
+                        .pointerInput(p, done, screenReader, helpActive) {
                             if (done || screenReader) return@pointerInput
                             awaitEachGesture {
                                 val down = awaitFirstDown(requireUnconsumed = false)
@@ -173,8 +201,10 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
                                         if (game.advanceTo(c)) any = true
                                     }
                                     last = pos
-                                    if (any) changed()
+                                    if (any) { moved = true; changed() }
                                 }
+                                // a tap that moved nothing: say how the line is drawn (only while the help is on)
+                                TrailFirstRun.tapHelp(helpActive, moved).let { if (it.isNotEmpty()) message = it }
                             }
                         }
                 ) {
@@ -205,6 +235,15 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
                         hintCells.forEach { c -> val o = center(c); hp.lineTo(o.x, o.y) }
                         drawPath(hp, colHint.copy(alpha = 0.55f), style = Stroke(cell * 0.14f, cap = StrokeCap.Round, join = StrokeJoin.Round))
                         hintCells.forEach { c -> drawCircle(colHint, cell * 0.13f, center(c)) }
+                    }
+                    // first-run help: a glowing path and a ghost finger walking it from dot 1
+                    if (helpActive && ghost.size > 1) {
+                        val gp = Path()
+                        ghost.forEachIndexed { k, c -> val o = center(c); if (k == 0) gp.moveTo(o.x, o.y) else gp.lineTo(o.x, o.y) }
+                        drawPath(gp, colHint.copy(alpha = 0.35f), style = Stroke(cell * 0.3f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        val (gx, gy) = TrailFirstRun.pointAt(ghost, p.n, ghostPhase)
+                        drawCircle(Color.White.copy(alpha = 0.9f), cell * 0.2f, Offset(gx * cell, gy * cell))
+                        drawCircle(colHint, cell * 0.2f, Offset(gx * cell, gy * cell), style = Stroke(cell * 0.05f))
                     }
                     // walls
                     val wallW = cell * 0.11f
