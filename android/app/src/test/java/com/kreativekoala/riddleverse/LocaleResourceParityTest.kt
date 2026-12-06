@@ -95,7 +95,7 @@ class LocaleResourceParityTest {
             doc.getElementsByTagName("locale").item(it).attributes.getNamedItem("android:name").nodeValue.lowercase()
         }.toSet()
         fun tag(dir: String): String = when (val q = dir.removePrefix("values-")) {
-            "in" -> "id"; else -> q.replace("-r", "-").lowercase()
+            "in" -> "id"; "iw" -> "he"; else -> q.replace("-r", "-").lowercase()
         }
         // values-b+zh+Hant is the script fallback (Macau and other Hant regions, same strings as zh-rTW): it is not a picker entry.
         val shipped = localeDirs.filter { it.name != "values-b+zh+Hant" }.map { tag(it.name) }.toSet() + "en"
