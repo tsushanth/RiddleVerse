@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">RiddleVerse</string>
     <string name="default_web_client_id" translatable="false">719851629523-oorgsaiq57ecs8jdpjtmk3bs8eg7fcul.apps.googleusercontent.com</string>
     <string name="app_id" translatable="false">1:719851629523:android:9075a087f0cbcc6a129d26</string>
@@ -447,4 +447,11 @@
     <string name="guest_save_yes">Save my progress</string>
     <string name="guest_save_not_now">Not now</string>
     <string name="guest_save_never">Don\'t ask again</string>
+
+    <!-- "More from us" (cross-promotion of our other apps, server-driven and OFF until the owner turns it on).
+         Only these neutral labels live in the app; every promo text comes from the server file.
+         PENDING TRANSLATION: English only for now, see PENDING_TRANSLATION_KEYS in LocaleResourceParityTest. -->
+    <string name="promo_more_from_us" tools:ignore="MissingTranslation">More from us</string>
+    <string name="promo_dismiss" tools:ignore="MissingTranslation">Dismiss</string>
+    <string name="promo_open_failed" tools:ignore="MissingTranslation">Could not open Google Play</string>
 </resources>
