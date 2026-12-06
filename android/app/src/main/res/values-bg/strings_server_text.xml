@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Създаване на играта ви</string>
+    <string name="gen_phase_validate">Проверка на качеството на играта</string>
+    <string name="gen_phase_fix">Поправяне на проблеми</string>
+    <string name="gen_phase_polish">Подобряване на геймплея</string>
+    <string name="gen_phase_verify">Окончателна проверка</string>
+    <string name="gen_phase_package">Пакетиране на играта</string>
+    <string name="gen_status_prepare">Подготовка на играта ви</string>
+    <string name="gen_status_build_level">Създаване на следващото ниво</string>
+    <string name="gen_status_apply_changes">Прилагане на промените ви</string>
+    <string name="gen_status_no_issues">Не са открити проблеми</string>
+    <string name="gen_status_more_fixes">Нужни са още поправки</string>
+    <string name="gen_status_runtime_test">Тестване на играта</string>
+    <string name="gen_status_fix_runtime">Поправяне на грешките, открити при тестването</string>
+    <string name="gen_status_reverify">Повторна проверка</string>
+    <string name="gen_status_save_changes">Запазване на промените ви</string>
+    <string name="gen_detail_creating_files">Създаване на файловете на играта по вашето описание</string>
+    <string name="gen_detail_running_checks">Изпълнение на автоматични проверки на качеството</string>
+    <string name="gen_detail_found_issues">Проблеми за решаване: %1$d</string>
+    <string name="gen_detail_critical_remaining">Оставащи критични проблеми: %1$d</string>
+    <string name="gen_detail_passed_checks">Играта премина всички проверки на качеството</string>
+    <string name="gen_detail_improving_feel">Подобряване на усещането и цялостността на играта</string>
+    <string name="gen_detail_ensuring_works">Проверка дали всичко работи</string>
+    <string name="gen_detail_testing_browser">Тестване на играта в браузър без интерфейс</string>
+    <string name="gen_detail_fixing_test_issues">Поправяне на проблемите, открити при тестването</string>
+    <string name="gen_detail_checking_fixes">Проверка дали поправките са проработили</string>
+    <string name="gen_detail_creating_bundle">Създаване на пакета за изтегляне</string>
+    <string name="gen_detail_committing">Запазване в историята на версиите</string>
+    <string name="gen_detail_cloning">Клониране на хранилището на играта</string>
+    <string name="gen_err_description_required">Моля, опишете играта си.</string>
+    <string name="gen_err_description_too_long">Описанието трябва да е под 500 знака.</string>
+    <string name="gen_err_free_limit">Използвахте всички безплатни генерирания. Абонирайте се, за да продължите да създавате игри.</string>
+    <string name="gen_err_hourly_limit">Използвахте всички безплатни генерирания за този час.</string>
+    <string name="gen_err_insufficient_coins">Нямате достатъчно монети.</string>
+    <string name="gen_err_build_unavailable">Сървърът за създаване е недостъпен или зает. Моля, опитайте отново.</string>
+    <string name="gen_err_connection_lost">Връзката със сървъра за създаване прекъсна. Моля, опитайте отново.</string>
+    <string name="gen_err_build_stopped">Сървърът за създаване спря, преди играта ви да е готова. Моля, опитайте отново.</string>
+    <string name="gen_err_timeout">Времето за генериране на играта изтече. Опитайте с по-проста идея.</string>
+    <string name="gen_err_generation_failed">Играта не можа да бъде генерирана. Моля, опитайте отново.</string>
+    <string name="gen_err_server">Нещо се обърка от наша страна. Моля, опитайте отново.</string>
+    <string name="gen_err_not_found">Играта не е намерена.</string>
+    <string name="gen_err_not_creator">Само създателят на играта може да направи това.</string>
+    <string name="gen_err_invalid_request">Тази заявка е невалидна. Моля, опитайте отново.</string>
+    <string name="gen_err_variant_busy">Това ниво вече съществува или се създава.</string>
+    <string name="gen_err_quota">Създаването на игри е натоварено до краен предел в момента. Моля, опитайте отново по-късно.</string>
+    <string name="gen_err_rate_limited">Твърде много заявки. Моля, опитайте отново след малко.</string>
+    <string name="gen_err_busy_today">Създаването на игри е много натоварено днес. Моля, опитайте отново утре.</string>
+    <string name="gen_err_no_files">Не са създадени файлове на играта. Опитайте с друго описание.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string-array name="puzzle_formats">
+        <item>બહુવિકલ્પી</item>
+        <item>એનાગ્રામ</item>
+        <item>ક્રોસવર્ડ</item>
+        <item>શબ્દ શોધ</item>
+    </string-array>
+</resources>

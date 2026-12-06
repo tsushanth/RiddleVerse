@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">גרסת תצוגה מקדימה</string>
+    <string name="auth_title_sign_in">התחברות</string>
+    <string name="auth_title_create">יצירת חשבון</string>
+    <string name="auth_email_hint">אימייל</string>
+    <string name="auth_password_hint">סיסמה</string>
+    <string name="auth_show_password">הצגת סיסמה</string>
+    <string name="auth_sign_in">התחברות</string>
+    <string name="auth_create">יצירת חשבון</string>
+    <string name="auth_toggle_to_create">חדשים כאן? יצירת חשבון</string>
+    <string name="auth_toggle_to_sign_in">כבר יש לכם חשבון? התחברות</string>
+    <string name="auth_or">או</string>
+    <string name="auth_loading">טוען</string>
+    <string name="auth_google_config_error">התחברות עם Google אינה זמינה בגרסה זו. אפשר להתחבר באמצעות אימייל וסיסמה.</string>
+    <string name="auth_confirm_email">החשבון נוצר. בדקו את האימייל לאישור החשבון ואז התחברו.</string>
+</resources>

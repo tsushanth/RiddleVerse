@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">కొత్త వెర్షన్ సిద్ధంగా ఉంది. అప్‌డేట్ పూర్తి చేయడానికి రీస్టార్ట్ చేయండి.</string>
+    <string name="update_ready_restart">రీస్టార్ట్</string>
+    <string name="update_ready_later">తర్వాత</string>
+</resources>

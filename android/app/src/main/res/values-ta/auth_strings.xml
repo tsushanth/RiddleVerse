@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">முன்னோட்டப் பதிப்பு</string>
+    <string name="auth_title_sign_in">உள்நுழையவும்</string>
+    <string name="auth_title_create">கணக்கை உருவாக்கவும்</string>
+    <string name="auth_email_hint">மின்னஞ்சல்</string>
+    <string name="auth_password_hint">கடவுச்சொல்</string>
+    <string name="auth_show_password">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="auth_sign_in">உள்நுழை</string>
+    <string name="auth_create">கணக்கை உருவாக்கு</string>
+    <string name="auth_toggle_to_create">புதியவரா? கணக்கை உருவாக்குங்கள்</string>
+    <string name="auth_toggle_to_sign_in">ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையுங்கள்</string>
+    <string name="auth_or">அல்லது</string>
+    <string name="auth_loading">ஏற்றுகிறது</string>
+    <string name="auth_google_config_error">இந்தப் பதிப்பில் Google உள்நுழைவு கிடைக்காது. அதற்குப் பதிலாக உங்கள் மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் உள்நுழையவும்.</string>
+    <string name="auth_confirm_email">கணக்கு உருவாக்கப்பட்டது. உறுதிப்படுத்த உங்கள் மின்னஞ்சலைப் பார்த்து, பிறகு உள்நுழையவும்.</string>
+</resources>

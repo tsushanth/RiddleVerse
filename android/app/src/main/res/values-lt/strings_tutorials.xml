@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Užpildykite kiekvieną tuščią langelį taip, kad kiekvienoje eilutėje, kiekviename stulpelyje ir kiekviename kvadrate kiekvienas skaitmuo pasitaikytų lygiai vieną kartą. Pieštuko įrankiu užsirašykite galimus skaitmenis. Kiekvienas galvosūkis turi tik vieną sprendinį.</string>
+    <string name="tut_grid_binary_rules">Užpildykite kiekvieną langelį 0 arba 1. Eilutėje ar stulpelyje greta negali būti daugiau nei du vienodi skaitmenys, kiekvienoje eilutėje ir stulpelyje yra tiek pat 0, kiek 1, ir jokios dvi eilutės (ar du stulpeliai) nėra vienodos.</string>
+    <string name="tut_grid_cagemath_rules">Užpildykite lentelę skaitmenimis taip, kad jokioje eilutėje ar stulpelyje jie nesikartotų. Skaičius ir ženklas narvelio kampe nurodo tikslą: narvelio skaitmenis sudėjus, atėmus, sudauginus ar padalijus turi gautis šis skaičius. Narvelis tik su skaičiumi yra vienas langelis. Skaitmenys narvelyje gali kartotis, jei yra skirtingose eilutėse ir stulpeliuose.</string>
+    <string name="tut_grid_signgrid_rules">Užpildykite lentelę taip, kad jokioje eilutėje ar stulpelyje skaitmenys nesikartotų. Ženklas tarp dviejų langelių rodo į mažesnįjį: langelyje siaurajame gale yra mažesnis skaitmuo.</string>
+    <string name="tut_grid_sudoku_tip">Bakstelėkite langelį, tada skaitmenį. Įjunkite pieštuką, kad pažymėtumėte galimus variantus; po 3 klaidų galvosūkis baigiasi.</string>
+    <string name="tut_grid_binary_tip">Jei greta yra du vienetai, abiejuose galuose esantys langeliai turi būti 0.</string>
+    <string name="tut_grid_cagemath_tip">Pradėkite nuo vieno langelio narvelių ir didelių sandaugų, tada eilutėmis ir stulpeliais susiaurinkite likusius variantus.</string>
+    <string name="tut_grid_signgrid_tip">Didžiausias skaitmuo niekada negali būti siaurajame ženklo gale.</string>
+    <string name="tut_purchasing_instruction">Kiekvienas galvosūkis rodo prenumeratą: kiek mokate ir kaip dažnai. Apskaičiuokite, kiek tai kainuoja per metus, ir bakstelėkite atitinkamą sumą. Pavyzdys: 10 per mėnesį yra 10 × 12 = 120 per metus.</string>
+    <string name="tut_purchasing_tip">Kasdien × 365, kas savaitę × 52, kas mėnesį × 12, kas ketvirtį × 4. Užuominos padeda, bet sumažina jūsų rezultatą.</string>
+    <string name="starter_instruction">Bakstelėkite skaičių, kad užpildytumėte paryškintą langelį. Kiekvienoje eilutėje, stulpelyje ir mažame kvadrate turi būti 1, 2, 3 ir 4.</string>
+</resources>

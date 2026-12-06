@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Gåde</string>
+    <string name="riddle_stars_desc">%1$d af %2$d stjerner</string>
+    <string name="riddle_streak">Stime: %1$d</string>
+    <string name="riddle_streak_desc">Rigtige svar i træk: %1$d</string>
+    <string name="riddle_hint_button">Hint %1$d af %2$d</string>
+    <string name="riddle_hint_button_none">Ikke flere hints</string>
+    <string name="riddle_hint_desc">Vis hint %1$d af %2$d. Hvert hint trækker én stjerne fra din score.</string>
+    <string name="riddle_hint_none_desc">Alle hints vises</string>
+    <string name="riddle_hint_line">Hint %1$d: %2$s</string>
+    <string name="riddle_skip">Spring over</string>
+    <string name="riddle_skip_desc">Spring denne gåde over</string>
+    <string name="riddle_reveal">Afslør</string>
+    <string name="riddle_reveal_desc">Afslør svaret</string>
+    <string name="riddle_your_answer">Dit svar</string>
+    <string name="riddle_check">Tjek</string>
+    <string name="riddle_check_desc">Tjek dit svar</string>
+    <string name="riddle_wrong">Ikke helt. Prøv igen, eller tag et hint.</string>
+    <string name="riddle_empty">Skriv først et svar.</string>
+    <string name="riddle_correct">Rigtigt! Svaret er %1$s.</string>
+    <string name="riddle_revealed">Svaret er %1$s.</string>
+    <string name="riddle_stars_result">Optjente stjerner: %1$d af %2$d (brugte hints: %3$d)</string>
+    <string name="riddle_next">Næste gåde</string>
+    <string name="riddle_share">Del gåde</string>
+    <string name="riddle_share_desc">Del denne gåde med en ven</string>
+    <string name="riddle_share_text">Kan du løse denne gåde?\n\n%1$s\n\nSpil flere gåder i RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Afslør svaret?</string>
+    <string name="riddle_confirm_reveal_body">Denne gåde tæller som uløst, og din stime nulstilles.</string>
+    <string name="riddle_confirm_skip_title">Spring denne gåde over?</string>
+    <string name="riddle_confirm_skip_body">Din stime nulstilles.</string>
+    <string name="riddle_confirm_yes">Ja</string>
+    <string name="riddle_confirm_no">Annuller</string>
+    <string name="riddle_tier_easy">Let</string>
+    <string name="riddle_tier_medium">Mellem</string>
+    <string name="riddle_tier_hard">Svær</string>
+    <string name="riddle_tier_desc">Sværhedsgrad: %1$s</string>
+</resources>

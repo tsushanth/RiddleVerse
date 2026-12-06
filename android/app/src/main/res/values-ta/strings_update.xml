@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">புதிய பதிப்பு தயாராக உள்ளது. புதுப்பிப்பை முடிக்க மறுதொடக்கம் செய்யவும்.</string>
+    <string name="update_ready_restart">மறுதொடக்கம்</string>
+    <string name="update_ready_later">பிறகு</string>
+</resources>

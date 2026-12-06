@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">ಪೂರ್ವವೀಕ್ಷಣೆ ಆವೃತ್ತಿ</string>
+    <string name="auth_title_sign_in">ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="auth_title_create">ಖಾತೆ ರಚಿಸಿ</string>
+    <string name="auth_email_hint">ಇಮೇಲ್</string>
+    <string name="auth_password_hint">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="auth_show_password">ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ</string>
+    <string name="auth_sign_in">ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="auth_create">ಖಾತೆ ರಚಿಸಿ</string>
+    <string name="auth_toggle_to_create">ಹೊಸಬರೇ? ಖಾತೆ ರಚಿಸಿ</string>
+    <string name="auth_toggle_to_sign_in">ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="auth_or">ಅಥವಾ</string>
+    <string name="auth_loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ</string>
+    <string name="auth_google_config_error">ಈ ಆವೃತ್ತಿಯಲ್ಲಿ Google ಸೈನ್-ಇನ್ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಬದಲಿಗೆ ನಿಮ್ಮ ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+    <string name="auth_confirm_email">ಖಾತೆ ರಚಿಸಲಾಗಿದೆ. ದೃಢೀಕರಿಸಲು ನಿಮ್ಮ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ, ನಂತರ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+</resources>

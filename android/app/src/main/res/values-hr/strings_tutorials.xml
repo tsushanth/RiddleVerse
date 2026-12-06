@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Popunite svako prazno polje tako da svaki redak, svaki stupac i svaki okvir sadrži svaku znamenku točno jednom. Olovkom zabilježite moguće znamenke. Svaka zagonetka ima točno jedno rješenje.</string>
+    <string name="tut_grid_binary_rules">Popunite svako polje s 0 ili 1. Ne smiju se dodirivati više od dvije iste znamenke u retku ili stupcu, svaki redak i stupac ima jednako 0 i 1, a nikoja dva retka (ili dva stupca) nisu identična.</string>
+    <string name="tut_grid_cagemath_rules">Popunite mrežu znamenkama tako da se nijedna ne ponavlja u retku ili stupcu. Broj i znak u kutu kaveza daju cilj: znamenke kaveza moraju se zbrajati, oduzimati, množiti ili dijeliti do tog broja. Kavez samo s brojem je jedno polje. Znamenke se mogu ponavljati unutar kaveza ako su u različitim recima i stupcima.</string>
+    <string name="tut_grid_signgrid_rules">Popunite mrežu tako da se nijedna znamenka ne ponavlja u retku ili stupcu. Znak između dvaju polja pokazuje na manje: polje na uskom kraju sadrži manju znamenku.</string>
+    <string name="tut_grid_sudoku_tip">Dodirnite polje, pa znamenku. Uključite olovku za bilježenje mogućnosti; 3 pogreške završavaju zagonetku.</string>
+    <string name="tut_grid_binary_tip">Ako su dvije jedinice jedna do druge, polja na oba kraja moraju biti 0.</string>
+    <string name="tut_grid_cagemath_tip">Počnite s kavezima od jednog polja i velikim umnošcima, zatim retke i stupce iskoristite za sužavanje ostatka.</string>
+    <string name="tut_grid_signgrid_tip">Najveća znamenka nikada ne može biti na uskom kraju znaka.</string>
+    <string name="tut_purchasing_instruction">Svaka zagonetka prikazuje pretplatu: koliko plaćate i koliko često. Izračunajte koliko košta godišnje i dodirnite odgovarajući ukupni iznos. Primjer: 10 mjesečno je 10 × 12 = 120 godišnje.</string>
+    <string name="tut_purchasing_tip">Dnevno × 365, tjedno × 52, mjesečno × 12, tromjesečno × 4. Nagovještaji pomažu, ali smanjuju vaš rezultat.</string>
+    <string name="starter_instruction">Dodirnite broj da popunite označeno polje. Svaki redak, stupac i mali okvir treba sadržavati 1, 2, 3 i 4.</string>
+</resources>

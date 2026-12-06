@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Izpolnite vsako prazno polje tako, da vsaka vrstica, vsak stolpec in vsak kvadrat vsebuje vsako števko natanko enkrat. S svinčnikom si zapišite možne števke. Vsaka uganka ima natanko eno rešitev.</string>
+    <string name="tut_grid_binary_rules">Vsako polje izpolnite z 0 ali 1. V vrstici ali stolpcu se ne smeta dotikati več kot dve enaki števki, vsaka vrstica in vsak stolpec imata enako število ničel in enic, nobeni dve vrstici (ali dva stolpca) pa nista enaki.</string>
+    <string name="tut_grid_cagemath_rules">Mrežo izpolnite s števkami tako, da se nobena ne ponovi v vrstici ali stolpcu. Število in znak v kotu bloka določata cilj: števke v bloku morajo s seštevanjem, odštevanjem, množenjem ali deljenjem dati to število. Blok samo s številom je eno polje. Števke se lahko v bloku ponovijo, če so v različnih vrsticah in stolpcih.</string>
+    <string name="tut_grid_signgrid_rules">Mrežo izpolnite tako, da se nobena števka ne ponovi v vrstici ali stolpcu. Znak med dvema poljema kaže na manjšo: polje na ožjem koncu vsebuje manjšo števko.</string>
+    <string name="tut_grid_sudoku_tip">Tapnite polje, nato števko. Vklopite svinčnik za beleženje možnih števk; po 3 napakah se uganka konča.</string>
+    <string name="tut_grid_binary_tip">Če sta dve enici ena ob drugi, morata biti polji na obeh straneh 0.</string>
+    <string name="tut_grid_cagemath_tip">Začnite z bloki z enim poljem in velikimi produkti, nato s pomočjo vrstic in stolpcev zožite preostalo.</string>
+    <string name="tut_grid_signgrid_tip">Največja števka nikoli ne more biti na ožjem koncu znaka.</string>
+    <string name="tut_purchasing_instruction">Vsaka uganka prikaže naročnino: koliko plačate in kako pogosto. Izračunajte, koliko stane v enem letu, in tapnite ustrezen znesek. Primer: 10 na mesec je 10 × 12 = 120 na leto.</string>
+    <string name="tut_purchasing_tip">Dnevno × 365, tedensko × 52, mesečno × 12, četrtletno × 4. Namigi pomagajo, vendar znižajo vaš rezultat.</string>
+    <string name="starter_instruction">Tapnite število, da izpolnite označeno polje. Vsaka vrstica, vsak stolpec in vsak majhen kvadrat mora vsebovati 1, 2, 3 in 4.</string>
+</resources>

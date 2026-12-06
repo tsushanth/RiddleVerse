@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string-array name="puzzle_formats">
+        <item>ശരിയുത്തരം തിരഞ്ഞെടുക്കുക</item>
+        <item>അനഗ്രാം</item>
+        <item>ക്രോസ്‌വേഡ്</item>
+        <item>വേഡ് സെർച്ച്</item>
+    </string-array>
+</resources>

@@ -86,8 +86,14 @@ class GameServerTextTest {
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File(resDir, "xml/locales_config.xml"))
         val nodes = doc.getElementsByTagName("locale")
         val codes = (0 until nodes.length).map { (nodes.item(it) as org.w3c.dom.Element).getAttribute("android:name") }
-        assertEquals(32, codes.size)
+        assertEquals(50, codes.size)
+        // Wave 1 (Dec 2026) added UI-only languages: the backend does not know them yet, so server text stays English.
+        val uiOnly = setOf("he", "da", "nb", "bg", "hr", "sk", "sl", "sr", "lt", "lv", "ca", "ta", "te", "mr", "gu", "kn", "ml", "sw")
         for (tag in codes) {
+            if (tag in uiOnly) {
+                assertEquals(tag, "en", ContentLanguage.codeFor(Locale.forLanguageTag(tag).language))
+                continue
+            }
             val locale = Locale.forLanguageTag(tag)
             val language = locale.language
             // Java reports Indonesian as "in" on older runtimes; the server code is "id". Simplified Chinese is "zh",

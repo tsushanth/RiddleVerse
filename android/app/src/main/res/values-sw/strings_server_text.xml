@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Tunatengeneza mchezo wako</string>
+    <string name="gen_phase_validate">Tunakagua ubora wa mchezo</string>
+    <string name="gen_phase_fix">Tunarekebisha matatizo</string>
+    <string name="gen_phase_polish">Tunaboresha uchezaji</string>
+    <string name="gen_phase_verify">Uhakiki wa mwisho</string>
+    <string name="gen_phase_package">Tunaandaa kifurushi cha mchezo</string>
+    <string name="gen_status_prepare">Tunaandaa mchezo wako</string>
+    <string name="gen_status_build_level">Tunatengeneza kiwango kinachofuata</string>
+    <string name="gen_status_apply_changes">Tunatumia mabadiliko yako</string>
+    <string name="gen_status_no_issues">Hakuna matatizo yaliyopatikana</string>
+    <string name="gen_status_more_fixes">Marekebisho zaidi yanahitajika</string>
+    <string name="gen_status_runtime_test">Tunajaribu mchezo</string>
+    <string name="gen_status_fix_runtime">Tunarekebisha hitilafu zilizopatikana kwenye majaribio</string>
+    <string name="gen_status_reverify">Tunakagua tena</string>
+    <string name="gen_status_save_changes">Tunahifadhi mabadiliko yako</string>
+    <string name="gen_detail_creating_files">Tunaunda faili za mchezo kutoka kwenye maelezo yako</string>
+    <string name="gen_detail_running_checks">Tunafanya ukaguzi wa ubora wa kiotomatiki</string>
+    <string name="gen_detail_found_issues">Matatizo ya kutatua: %1$d</string>
+    <string name="gen_detail_critical_remaining">Matatizo makubwa yaliyobaki: %1$d</string>
+    <string name="gen_detail_passed_checks">Mchezo umefaulu ukaguzi wote wa ubora</string>
+    <string name="gen_detail_improving_feel">Tunaboresha hisia na ukamilifu wa mchezo</string>
+    <string name="gen_detail_ensuring_works">Tunahakikisha kila kitu kinafanya kazi</string>
+    <string name="gen_detail_testing_browser">Tunajaribu mchezo kwenye kivinjari kisicho na kiolesura</string>
+    <string name="gen_detail_fixing_test_issues">Tunarekebisha matatizo yaliyopatikana wakati wa majaribio</string>
+    <string name="gen_detail_checking_fixes">Tunakagua kama marekebisho yamefanikiwa</string>
+    <string name="gen_detail_creating_bundle">Tunaunda kifurushi kinachoweza kupakuliwa</string>
+    <string name="gen_detail_committing">Tunahifadhi kwenye historia ya matoleo</string>
+    <string name="gen_detail_cloning">Tunanakili hazina ya mchezo</string>
+    <string name="gen_err_description_required">Tafadhali eleza mchezo wako.</string>
+    <string name="gen_err_description_too_long">Maelezo lazima yawe chini ya herufi 500.</string>
+    <string name="gen_err_free_limit">Umetumia uundaji wako wote wa bila malipo. Jiunge na usajili ili uendelee kutengeneza michezo.</string>
+    <string name="gen_err_hourly_limit">Umetumia uundaji wako wote wa bila malipo kwa saa hii.</string>
+    <string name="gen_err_insufficient_coins">Huna sarafu za kutosha.</string>
+    <string name="gen_err_build_unavailable">Seva ya ujenzi haipatikani au ina shughuli nyingi. Tafadhali jaribu tena.</string>
+    <string name="gen_err_connection_lost">Muunganisho na seva ya ujenzi umekatika. Tafadhali jaribu tena.</string>
+    <string name="gen_err_build_stopped">Seva ya ujenzi ilisimama kabla mchezo wako haujakamilika. Tafadhali jaribu tena.</string>
+    <string name="gen_err_timeout">Uundaji wa mchezo umechukua muda mrefu sana. Jaribu wazo rahisi zaidi.</string>
+    <string name="gen_err_generation_failed">Imeshindikana kuunda mchezo. Tafadhali jaribu tena.</string>
+    <string name="gen_err_server">Kuna hitilafu upande wetu. Tafadhali jaribu tena.</string>
+    <string name="gen_err_not_found">Mchezo haukupatikana.</string>
+    <string name="gen_err_not_creator">Ni muundaji wa mchezo pekee anayeweza kufanya hili.</string>
+    <string name="gen_err_invalid_request">Ombi hilo si sahihi. Tafadhali jaribu tena.</string>
+    <string name="gen_err_variant_busy">Kiwango hiki tayari kipo au kinatengenezwa.</string>
+    <string name="gen_err_quota">Uundaji wa michezo umefikia kikomo kwa sasa. Tafadhali jaribu tena baadaye.</string>
+    <string name="gen_err_rate_limited">Maombi ni mengi mno. Tafadhali jaribu tena baada ya muda.</string>
+    <string name="gen_err_busy_today">Uundaji wa michezo una shughuli nyingi sana leo. Tafadhali jaribu tena kesho.</string>
+    <string name="gen_err_no_files">Hakuna faili za mchezo zilizoundwa. Jaribu maelezo tofauti.</string>
+</resources>

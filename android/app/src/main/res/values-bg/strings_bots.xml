@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Играйте с приятели в Telegram</string>
+    <string name="tg_result_body">Предизвикайте чат и сравнете резултатите в класация на живо. Приятелите ви не е нужно да инсталират нищо.</string>
+    <string name="tg_result_cta">Отвори бота</string>
+    <string name="tg_daily_title">Получавайте дневния пъзел в Telegram</string>
+    <string name="tg_daily_body">Ботът публикува днешния пъзел и може да ви напомня всеки ден.</string>
+    <string name="tg_daily_cta">Настрой</string>
+    <string name="tg_settings_title">Бот за Telegram</string>
+    <string name="tg_settings_subtitle">Игра с приятели, дневен пъзел, класации на групи</string>
+    <string name="tg_connect_title">Свързване на Telegram</string>
+    <string name="tg_connect_subtitle">Един профил в приложението и в бота</string>
+    <string name="tg_link_confirm_title">Да свържем ли Telegram?</string>
+    <string name="tg_link_confirm_body">Да свържем ли Telegram профила, изпратил ви тази връзка, с вашия профил в RiddleVerse?</string>
+    <string name="tg_link_confirm_yes">Свържи</string>
+    <string name="tg_link_confirm_no">Отказ</string>
+    <string name="tg_link_success">Telegram е свързан</string>
+    <string name="tg_link_failed">Тази връзка е изтекла или вече е използвана. Изпратете /link на бота за нова.</string>
+    <string name="share_play_link_message">Играй %1$s в RiddleVerse и подобри резултата ми: %2$s</string>
+</resources>

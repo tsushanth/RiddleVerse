@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Igrajte s prijateljima na Telegramu</string>
+    <string name="tg_result_body">Izazovite chat i usporedite rezultate na ljestvici uživo. Vaši prijatelji ne moraju ništa instalirati.</string>
+    <string name="tg_result_cta">Otvori bota</string>
+    <string name="tg_daily_title">Primajte dnevnu zagonetku na Telegramu</string>
+    <string name="tg_daily_body">Bot objavljuje današnju zagonetku i može vas podsjećati svaki dan.</string>
+    <string name="tg_daily_cta">Postavi</string>
+    <string name="tg_settings_title">Telegram bot</string>
+    <string name="tg_settings_subtitle">Igra s prijateljima, dnevna zagonetka, ljestvice grupa</string>
+    <string name="tg_connect_title">Poveži Telegram</string>
+    <string name="tg_connect_subtitle">Koristite jedan račun u aplikaciji i botu</string>
+    <string name="tg_link_confirm_title">Povezati Telegram?</string>
+    <string name="tg_link_confirm_body">Povezati Telegram račun koji vam je poslao ovu poveznicu s vašim RiddleVerse računom?</string>
+    <string name="tg_link_confirm_yes">Poveži</string>
+    <string name="tg_link_confirm_no">Odustani</string>
+    <string name="tg_link_success">Telegram je povezan</string>
+    <string name="tg_link_failed">Ova je poveznica istekla ili je već iskorištena. Pošaljite /link botu za novu.</string>
+    <string name="share_play_link_message">Igraj %1$s na RiddleVerseu i pobijedi moj rezultat: %2$s</string>
+</resources>

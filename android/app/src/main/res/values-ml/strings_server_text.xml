@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">നിങ്ങളുടെ ഗെയിം നിർമ്മിക്കുന്നു</string>
+    <string name="gen_phase_validate">ഗെയിമിന്റെ നിലവാരം പരിശോധിക്കുന്നു</string>
+    <string name="gen_phase_fix">പ്രശ്നങ്ങൾ പരിഹരിക്കുന്നു</string>
+    <string name="gen_phase_polish">ഗെയിംപ്ലേ മിനുക്കുന്നു</string>
+    <string name="gen_phase_verify">അന്തിമ പരിശോധന</string>
+    <string name="gen_phase_package">ഗെയിം പാക്കേജ് ചെയ്യുന്നു</string>
+    <string name="gen_status_prepare">നിങ്ങളുടെ ഗെയിം ഒരുക്കുന്നു</string>
+    <string name="gen_status_build_level">അടുത്ത ലെവൽ നിർമ്മിക്കുന്നു</string>
+    <string name="gen_status_apply_changes">നിങ്ങളുടെ മാറ്റങ്ങൾ പ്രയോഗിക്കുന്നു</string>
+    <string name="gen_status_no_issues">പ്രശ്നങ്ങളൊന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="gen_status_more_fixes">കൂടുതൽ പരിഹാരങ്ങൾ ആവശ്യമാണ്</string>
+    <string name="gen_status_runtime_test">ഗെയിം പരീക്ഷിക്കുന്നു</string>
+    <string name="gen_status_fix_runtime">പരീക്ഷണത്തിൽ കണ്ടെത്തിയ പിശകുകൾ പരിഹരിക്കുന്നു</string>
+    <string name="gen_status_reverify">വീണ്ടും പരിശോധിക്കുന്നു</string>
+    <string name="gen_status_save_changes">നിങ്ങളുടെ മാറ്റങ്ങൾ സേവ് ചെയ്യുന്നു</string>
+    <string name="gen_detail_creating_files">നിങ്ങളുടെ വിവരണത്തിൽ നിന്ന് ഗെയിം ഫയലുകൾ സൃഷ്ടിക്കുന്നു</string>
+    <string name="gen_detail_running_checks">ഓട്ടോമേറ്റഡ് നിലവാര പരിശോധനകൾ നടത്തുന്നു</string>
+    <string name="gen_detail_found_issues">പരിഹരിക്കേണ്ട പ്രശ്നങ്ങൾ: %1$d</string>
+    <string name="gen_detail_critical_remaining">ശേഷിക്കുന്ന ഗുരുതര പ്രശ്നങ്ങൾ: %1$d</string>
+    <string name="gen_detail_passed_checks">ഗെയിം എല്ലാ നിലവാര പരിശോധനകളും വിജയിച്ചു</string>
+    <string name="gen_detail_improving_feel">ഗെയിമിന്റെ അനുഭവവും പൂർണ്ണതയും മെച്ചപ്പെടുത്തുന്നു</string>
+    <string name="gen_detail_ensuring_works">എല്ലാം ശരിയായി പ്രവർത്തിക്കുന്നുവെന്ന് ഉറപ്പാക്കുന്നു</string>
+    <string name="gen_detail_testing_browser">ഹെഡ്‌ലെസ് ബ്രൗസറിൽ ഗെയിം പരീക്ഷിക്കുന്നു</string>
+    <string name="gen_detail_fixing_test_issues">പരീക്ഷണത്തിൽ കണ്ടെത്തിയ പ്രശ്നങ്ങൾ പരിഹരിക്കുന്നു</string>
+    <string name="gen_detail_checking_fixes">പരിഹാരങ്ങൾ ഫലിച്ചോ എന്ന് പരിശോധിക്കുന്നു</string>
+    <string name="gen_detail_creating_bundle">ഡൗൺലോഡ് ചെയ്യാവുന്ന ബണ്ടിൽ സൃഷ്ടിക്കുന്നു</string>
+    <string name="gen_detail_committing">വേർഷൻ ഹിസ്റ്ററിയിലേക്ക് സേവ് ചെയ്യുന്നു</string>
+    <string name="gen_detail_cloning">ഗെയിം റിപ്പോസിറ്ററി ക്ലോൺ ചെയ്യുന്നു</string>
+    <string name="gen_err_description_required">ദയവായി നിങ്ങളുടെ ഗെയിം വിവരിക്കുക.</string>
+    <string name="gen_err_description_too_long">വിവരണം 500 അക്ഷരങ്ങളിൽ കുറവായിരിക്കണം.</string>
+    <string name="gen_err_free_limit">നിങ്ങളുടെ സൗജന്യ ജനറേഷനുകൾ എല്ലാം ഉപയോഗിച്ചു. ഗെയിമുകൾ സൃഷ്ടിക്കുന്നത് തുടരാൻ സബ്സ്ക്രൈബ് ചെയ്യുക.</string>
+    <string name="gen_err_hourly_limit">ഈ മണിക്കൂറിലെ നിങ്ങളുടെ സൗജന്യ ജനറേഷനുകൾ എല്ലാം ഉപയോഗിച്ചു.</string>
+    <string name="gen_err_insufficient_coins">നിങ്ങളുടെ പക്കൽ ആവശ്യത്തിന് കോയിനുകൾ ഇല്ല.</string>
+    <string name="gen_err_build_unavailable">ബിൽഡ് സെർവർ ലഭ്യമല്ല അല്ലെങ്കിൽ തിരക്കിലാണ്. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_connection_lost">ബിൽഡ് സെർവറുമായുള്ള കണക്ഷൻ നഷ്ടപ്പെട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_build_stopped">നിങ്ങളുടെ ഗെയിം തയ്യാറാകുന്നതിന് മുമ്പ് ബിൽഡ് സെർവർ നിലച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_timeout">ഗെയിം ജനറേഷൻ സമയപരിധി കഴിഞ്ഞു. ലളിതമായ ഒരു ആശയം പരീക്ഷിക്കുക.</string>
+    <string name="gen_err_generation_failed">ഗെയിം ജനറേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_server">ഞങ്ങളുടെ ഭാഗത്ത് എന്തോ പിഴവ് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_not_found">ഗെയിം കണ്ടെത്തിയില്ല.</string>
+    <string name="gen_err_not_creator">ഗെയിമിന്റെ സ്രഷ്ടാവിന് മാത്രമേ ഇത് ചെയ്യാനാകൂ.</string>
+    <string name="gen_err_invalid_request">ആ അഭ്യർത്ഥന സാധുവല്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_variant_busy">ഈ ലെവൽ ഇതിനകം നിലവിലുണ്ട് അല്ലെങ്കിൽ നിർമ്മിച്ചുകൊണ്ടിരിക്കുന്നു.</string>
+    <string name="gen_err_quota">ഗെയിം നിർമ്മാണം ഇപ്പോൾ പരമാവധി ശേഷിയിലാണ്. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_rate_limited">വളരെയധികം അഭ്യർത്ഥനകൾ. ദയവായി കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_busy_today">ഇന്ന് ഗെയിം നിർമ്മാണത്തിന് വളരെ തിരക്കാണ്. ദയവായി നാളെ വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="gen_err_no_files">ഗെയിം ഫയലുകളൊന്നും സൃഷ്ടിച്ചില്ല. മറ്റൊരു വിവരണം പരീക്ഷിക്കുക.</string>
+</resources>

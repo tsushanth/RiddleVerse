@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Bygger dit spil</string>
+    <string name="gen_phase_validate">Kontrollerer spillets kvalitet</string>
+    <string name="gen_phase_fix">Retter problemer</string>
+    <string name="gen_phase_polish">Finpudser gameplayet</string>
+    <string name="gen_phase_verify">Endelig kontrol</string>
+    <string name="gen_phase_package">Pakker spillet</string>
+    <string name="gen_status_prepare">Gør dit spil klar</string>
+    <string name="gen_status_build_level">Bygger næste bane</string>
+    <string name="gen_status_apply_changes">Anvender dine ændringer</string>
+    <string name="gen_status_no_issues">Ingen problemer fundet</string>
+    <string name="gen_status_more_fixes">Flere rettelser er nødvendige</string>
+    <string name="gen_status_runtime_test">Tester spillet</string>
+    <string name="gen_status_fix_runtime">Retter fejl fundet under test</string>
+    <string name="gen_status_reverify">Kontrollerer igen</string>
+    <string name="gen_status_save_changes">Gemmer dine ændringer</string>
+    <string name="gen_detail_creating_files">Opretter spilfiler ud fra din beskrivelse</string>
+    <string name="gen_detail_running_checks">Kører automatiske kvalitetstjek</string>
+    <string name="gen_detail_found_issues">Problemer, der skal løses: %1$d</string>
+    <string name="gen_detail_critical_remaining">Kritiske problemer tilbage: %1$d</string>
+    <string name="gen_detail_passed_checks">Spillet bestod alle kvalitetstjek</string>
+    <string name="gen_detail_improving_feel">Forbedrer spiloplevelsen og fuldstændigheden</string>
+    <string name="gen_detail_ensuring_works">Sikrer, at alt virker</string>
+    <string name="gen_detail_testing_browser">Tester spillet i en headless browser</string>
+    <string name="gen_detail_fixing_test_issues">Retter problemer fundet under testen</string>
+    <string name="gen_detail_checking_fixes">Kontrollerer, at rettelserne virkede</string>
+    <string name="gen_detail_creating_bundle">Opretter pakken til download</string>
+    <string name="gen_detail_committing">Gemmer i versionshistorikken</string>
+    <string name="gen_detail_cloning">Kloner spillets repository</string>
+    <string name="gen_err_description_required">Beskriv dit spil.</string>
+    <string name="gen_err_description_too_long">Beskrivelsen skal være på under 500 tegn.</string>
+    <string name="gen_err_free_limit">Du har brugt alle dine gratis genereringer. Abonner for at fortsætte med at oprette spil.</string>
+    <string name="gen_err_hourly_limit">Du har brugt alle dine gratis genereringer i denne time.</string>
+    <string name="gen_err_insufficient_coins">Du har ikke nok mønter.</string>
+    <string name="gen_err_build_unavailable">Byggeserveren er utilgængelig eller optaget. Prøv igen.</string>
+    <string name="gen_err_connection_lost">Forbindelsen til byggeserveren blev afbrudt. Prøv igen.</string>
+    <string name="gen_err_build_stopped">Byggeserveren stoppede, før dit spil var klart. Prøv igen.</string>
+    <string name="gen_err_timeout">Spilgenereringen fik timeout. Prøv en enklere idé.</string>
+    <string name="gen_err_generation_failed">Spillet kunne ikke genereres. Prøv igen.</string>
+    <string name="gen_err_server">Noget gik galt hos os. Prøv igen.</string>
+    <string name="gen_err_not_found">Spillet blev ikke fundet.</string>
+    <string name="gen_err_not_creator">Kun spillets opretter kan gøre dette.</string>
+    <string name="gen_err_invalid_request">Anmodningen er ugyldig. Prøv igen.</string>
+    <string name="gen_err_variant_busy">Denne bane findes allerede eller er ved at blive bygget.</string>
+    <string name="gen_err_quota">Spilbygningen er ved kapacitetsgrænsen lige nu. Prøv igen senere.</string>
+    <string name="gen_err_rate_limited">For mange anmodninger. Prøv igen om lidt.</string>
+    <string name="gen_err_busy_today">Der er meget travlt med at oprette spil i dag. Prøv igen i morgen.</string>
+    <string name="gen_err_no_files">Der blev ikke oprettet nogen spilfiler. Prøv en anden beskrivelse.</string>
+</resources>

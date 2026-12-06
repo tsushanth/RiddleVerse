@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Ukážková verzia</string>
+    <string name="auth_title_sign_in">Prihlásenie</string>
+    <string name="auth_title_create">Vytvoriť účet</string>
+    <string name="auth_email_hint">E-mail</string>
+    <string name="auth_password_hint">Heslo</string>
+    <string name="auth_show_password">Zobraziť heslo</string>
+    <string name="auth_sign_in">Prihlásiť sa</string>
+    <string name="auth_create">Vytvoriť účet</string>
+    <string name="auth_toggle_to_create">Ste tu nový? Vytvorte si účet</string>
+    <string name="auth_toggle_to_sign_in">Už máte účet? Prihláste sa</string>
+    <string name="auth_or">alebo</string>
+    <string name="auth_loading">Načítava sa</string>
+    <string name="auth_google_config_error">Prihlásenie cez Google nie je v tejto verzii dostupné. Prihláste sa prosím pomocou e-mailu a hesla.</string>
+    <string name="auth_confirm_email">Účet bol vytvorený. Potvrďte ho cez e-mail a potom sa prihláste.</string>
+</resources>

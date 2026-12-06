@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">உங்கள் விளையாட்டை உருவாக்குகிறது</string>
+    <string name="gen_phase_validate">விளையாட்டின் தரத்தைச் சரிபார்க்கிறது</string>
+    <string name="gen_phase_fix">சிக்கல்களைச் சரிசெய்கிறது</string>
+    <string name="gen_phase_polish">விளையாட்டை மேம்படுத்துகிறது</string>
+    <string name="gen_phase_verify">இறுதிச் சரிபார்ப்பு</string>
+    <string name="gen_phase_package">விளையாட்டைத் தொகுக்கிறது</string>
+    <string name="gen_status_prepare">உங்கள் விளையாட்டைத் தயார் செய்கிறது</string>
+    <string name="gen_status_build_level">அடுத்த நிலையை உருவாக்குகிறது</string>
+    <string name="gen_status_apply_changes">உங்கள் மாற்றங்களைப் பயன்படுத்துகிறது</string>
+    <string name="gen_status_no_issues">சிக்கல்கள் எதுவும் இல்லை</string>
+    <string name="gen_status_more_fixes">மேலும் திருத்தங்கள் தேவை</string>
+    <string name="gen_status_runtime_test">விளையாட்டைச் சோதிக்கிறது</string>
+    <string name="gen_status_fix_runtime">சோதனையில் கண்ட பிழைகளைச் சரிசெய்கிறது</string>
+    <string name="gen_status_reverify">மீண்டும் சரிபார்க்கிறது</string>
+    <string name="gen_status_save_changes">உங்கள் மாற்றங்களைச் சேமிக்கிறது</string>
+    <string name="gen_detail_creating_files">உங்கள் விளக்கத்திலிருந்து விளையாட்டுக் கோப்புகளை உருவாக்குகிறது</string>
+    <string name="gen_detail_running_checks">தானியங்கி தரச் சோதனைகளை இயக்குகிறது</string>
+    <string name="gen_detail_found_issues">சரிசெய்ய வேண்டிய சிக்கல்கள்: %1$d</string>
+    <string name="gen_detail_critical_remaining">மீதமுள்ள முக்கியமான சிக்கல்கள்: %1$d</string>
+    <string name="gen_detail_passed_checks">விளையாட்டு அனைத்துத் தரச் சோதனைகளிலும் தேர்ச்சி பெற்றது</string>
+    <string name="gen_detail_improving_feel">விளையாட்டு அனுபவத்தையும் முழுமையையும் மேம்படுத்துகிறது</string>
+    <string name="gen_detail_ensuring_works">அனைத்தும் சரியாகச் செயல்படுவதை உறுதிசெய்கிறது</string>
+    <string name="gen_detail_testing_browser">ஹெட்லெஸ் உலாவியில் விளையாட்டைச் சோதிக்கிறது</string>
+    <string name="gen_detail_fixing_test_issues">சோதனையின் போது கண்ட சிக்கல்களைச் சரிசெய்கிறது</string>
+    <string name="gen_detail_checking_fixes">திருத்தங்கள் வேலை செய்தனவா எனச் சரிபார்க்கிறது</string>
+    <string name="gen_detail_creating_bundle">பதிவிறக்கக்கூடிய தொகுப்பை உருவாக்குகிறது</string>
+    <string name="gen_detail_committing">பதிப்பு வரலாற்றில் சேமிக்கிறது</string>
+    <string name="gen_detail_cloning">விளையாட்டுக் களஞ்சியத்தை நகலெடுக்கிறது</string>
+    <string name="gen_err_description_required">உங்கள் விளையாட்டை விவரிக்கவும்.</string>
+    <string name="gen_err_description_too_long">விளக்கம் 500 எழுத்துகளுக்குள் இருக்க வேண்டும்.</string>
+    <string name="gen_err_free_limit">உங்கள் இலவச உருவாக்கங்கள் அனைத்தையும் பயன்படுத்திவிட்டீர்கள். தொடர்ந்து விளையாட்டுகளை உருவாக்க சந்தா செலுத்துங்கள்.</string>
+    <string name="gen_err_hourly_limit">இந்த மணி நேரத்திற்கான இலவச உருவாக்கங்கள் அனைத்தையும் பயன்படுத்திவிட்டீர்கள்.</string>
+    <string name="gen_err_insufficient_coins">உங்களிடம் போதுமான நாணயங்கள் இல்லை.</string>
+    <string name="gen_err_build_unavailable">உருவாக்கும் சேவையகம் கிடைக்கவில்லை அல்லது பிஸியாக உள்ளது. மீண்டும் முயலவும்.</string>
+    <string name="gen_err_connection_lost">உருவாக்கும் சேவையகத்துடனான இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் முயலவும்.</string>
+    <string name="gen_err_build_stopped">உங்கள் விளையாட்டு தயாராகும் முன் உருவாக்கும் சேவையகம் நின்றுவிட்டது. மீண்டும் முயலவும்.</string>
+    <string name="gen_err_timeout">விளையாட்டு உருவாக்கம் நேரம் முடிந்தது. எளிமையான யோசனையை முயலவும்.</string>
+    <string name="gen_err_generation_failed">விளையாட்டை உருவாக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="gen_err_server">எங்கள் பக்கத்தில் ஏதோ தவறு ஏற்பட்டது. மீண்டும் முயலவும்.</string>
+    <string name="gen_err_not_found">விளையாட்டு கிடைக்கவில்லை.</string>
+    <string name="gen_err_not_creator">விளையாட்டை உருவாக்கியவர் மட்டுமே இதைச் செய்ய முடியும்.</string>
+    <string name="gen_err_invalid_request">அந்தக் கோரிக்கை செல்லாது. மீண்டும் முயலவும்.</string>
+    <string name="gen_err_variant_busy">இந்த நிலை ஏற்கனவே உள்ளது அல்லது உருவாக்கப்பட்டு வருகிறது.</string>
+    <string name="gen_err_quota">விளையாட்டு உருவாக்கம் இப்போது முழு திறனில் உள்ளது. பிறகு மீண்டும் முயலவும்.</string>
+    <string name="gen_err_rate_limited">அதிகமான கோரிக்கைகள். சிறிது நேரம் கழித்து மீண்டும் முயலவும்.</string>
+    <string name="gen_err_busy_today">இன்று விளையாட்டு உருவாக்கம் மிகவும் பிஸியாக உள்ளது. நாளை மீண்டும் முயலவும்.</string>
+    <string name="gen_err_no_files">விளையாட்டுக் கோப்புகள் எதுவும் உருவாக்கப்படவில்லை. வேறு விளக்கத்தை முயலவும்.</string>
+</resources>

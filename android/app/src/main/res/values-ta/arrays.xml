@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string-array name="puzzle_formats">
+        <item>பல தேர்வு வினா</item>
+        <item>அனகிராம்</item>
+        <item>குறுக்கெழுத்துப் புதிர்</item>
+        <item>சொல் தேடல்</item>
+    </string-array>
+</resources>

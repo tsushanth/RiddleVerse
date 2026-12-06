@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Vyplňte každé prázdne políčko tak, aby každý riadok, každý stĺpec a každý štvorec obsahoval každú číslicu práve raz. Na poznačenie možných číslic použite ceruzku. Každá hádanka má práve jedno riešenie.</string>
+    <string name="tut_grid_binary_rules">Vyplňte každé políčko číslom 0 alebo 1. V riadku ani stĺpci sa nesmú dotýkať viac ako dve rovnaké číslice, každý riadok a stĺpec má rovnako veľa núl ako jednotiek a žiadne dva riadky (ani dva stĺpce) nie sú rovnaké.</string>
+    <string name="tut_grid_cagemath_rules">Vyplňte mriežku číslicami tak, aby sa žiadna neopakovala v riadku ani v stĺpci. Číslo a znamienko v rohu klietky určujú cieľ: číslice v klietke sa musia sčítaním, odčítaním, násobením alebo delením rovnať tomuto číslu. Klietka iba s číslom je jedno políčko. Číslice sa v klietke môžu opakovať, ak sú v rôznych riadkoch a stĺpcoch.</string>
+    <string name="tut_grid_signgrid_rules">Vyplňte mriežku tak, aby sa žiadna číslica neopakovala v riadku ani v stĺpci. Znamienko medzi dvoma políčkami ukazuje na menšie z nich: políčko pri užšom konci obsahuje menšiu číslicu.</string>
+    <string name="tut_grid_sudoku_tip">Ťuknite na políčko a potom na číslicu. Zapnite ceruzku na poznačenie možností; po 3 chybách hádanka končí.</string>
+    <string name="tut_grid_binary_tip">Ak sú dve jednotky vedľa seba, políčka na oboch stranách musia byť 0.</string>
+    <string name="tut_grid_cagemath_tip">Začnite klietkami s jedným políčkom a veľkými súčinmi, potom pomocou riadkov a stĺpcov zúžte zvyšok.</string>
+    <string name="tut_grid_signgrid_tip">Najväčšia číslica nikdy nemôže byť pri užšom konci znamienka.</string>
+    <string name="tut_purchasing_instruction">Každá hádanka zobrazuje predplatné: koľko platíte a ako často. Vypočítajte, koľko stojí za jeden rok, a ťuknite na zodpovedajúci súčet. Príklad: 10 mesačne je 10 × 12 = 120 ročne.</string>
+    <string name="tut_purchasing_tip">Denne × 365, týždenne × 52, mesačne × 12, štvrťročne × 4. Nápovedy pomáhajú, ale znižujú vaše skóre.</string>
+    <string name="starter_instruction">Ťuknutím na číslo vyplníte zvýraznené políčko. Každý riadok, stĺpec a malý štvorec musí obsahovať 1, 2, 3 a 4.</string>
+</resources>

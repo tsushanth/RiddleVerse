@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Hádanka</string>
+    <string name="riddle_stars_desc">%1$d z %2$d hviezdičiek</string>
+    <string name="riddle_streak">Séria: %1$d</string>
+    <string name="riddle_streak_desc">Správne odpovede v rade: %1$d</string>
+    <string name="riddle_hint_button">Nápoveda %1$d z %2$d</string>
+    <string name="riddle_hint_button_none">Žiadne ďalšie nápovedy</string>
+    <string name="riddle_hint_desc">Zobraziť nápovedu %1$d z %2$d. Každá nápoveda vám odoberie jednu hviezdičku zo skóre.</string>
+    <string name="riddle_hint_none_desc">Všetky nápovedy sú zobrazené</string>
+    <string name="riddle_hint_line">Nápoveda %1$d: %2$s</string>
+    <string name="riddle_skip">Preskočiť</string>
+    <string name="riddle_skip_desc">Preskočiť túto hádanku</string>
+    <string name="riddle_reveal">Odhaliť</string>
+    <string name="riddle_reveal_desc">Odhaliť odpoveď</string>
+    <string name="riddle_your_answer">Vaša odpoveď</string>
+    <string name="riddle_check">Skontrolovať</string>
+    <string name="riddle_check_desc">Skontrolovať vašu odpoveď</string>
+    <string name="riddle_wrong">Takmer. Skúste to znova alebo použite nápovedu.</string>
+    <string name="riddle_empty">Najprv zadajte odpoveď.</string>
+    <string name="riddle_correct">Správne! Odpoveď je %1$s.</string>
+    <string name="riddle_revealed">Odpoveď je %1$s.</string>
+    <string name="riddle_stars_result">Získané hviezdičky: %1$d z %2$d (použité nápovedy: %3$d)</string>
+    <string name="riddle_next">Ďalšia hádanka</string>
+    <string name="riddle_share">Zdieľať hádanku</string>
+    <string name="riddle_share_desc">Zdieľať túto hádanku s priateľom</string>
+    <string name="riddle_share_text">Dokážete vyriešiť túto hádanku?\n\n%1$s\n\nĎalšie hádanky nájdete v RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Odhaliť odpoveď?</string>
+    <string name="riddle_confirm_reveal_body">Táto hádanka sa započíta ako nevyriešená a vaša séria sa vynuluje.</string>
+    <string name="riddle_confirm_skip_title">Preskočiť túto hádanku?</string>
+    <string name="riddle_confirm_skip_body">Vaša séria sa vynuluje.</string>
+    <string name="riddle_confirm_yes">Áno</string>
+    <string name="riddle_confirm_no">Zrušiť</string>
+    <string name="riddle_tier_easy">Ľahká</string>
+    <string name="riddle_tier_medium">Stredná</string>
+    <string name="riddle_tier_hard">Ťažká</string>
+    <string name="riddle_tier_desc">Obtiažnosť: %1$s</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Izrada vaše igre</string>
+    <string name="gen_phase_validate">Provjera kvalitete igre</string>
+    <string name="gen_phase_fix">Ispravljanje problema</string>
+    <string name="gen_phase_polish">Doterivanje igranja</string>
+    <string name="gen_phase_verify">Završna provjera</string>
+    <string name="gen_phase_package">Pakiranje igre</string>
+    <string name="gen_status_prepare">Priprema vaše igre</string>
+    <string name="gen_status_build_level">Izrada sljedeće razine</string>
+    <string name="gen_status_apply_changes">Primjena vaših promjena</string>
+    <string name="gen_status_no_issues">Nema pronađenih problema</string>
+    <string name="gen_status_more_fixes">Potrebno je još ispravaka</string>
+    <string name="gen_status_runtime_test">Testiranje igre</string>
+    <string name="gen_status_fix_runtime">Ispravljanje pogrešaka pronađenih pri testiranju</string>
+    <string name="gen_status_reverify">Ponovna provjera</string>
+    <string name="gen_status_save_changes">Spremanje vaših promjena</string>
+    <string name="gen_detail_creating_files">Izrada datoteka igre prema vašem opisu</string>
+    <string name="gen_detail_running_checks">Pokretanje automatskih provjera kvalitete</string>
+    <string name="gen_detail_found_issues">Problema za rješavanje: %1$d</string>
+    <string name="gen_detail_critical_remaining">Preostalo kritičnih problema: %1$d</string>
+    <string name="gen_detail_passed_checks">Igra je prošla sve provjere kvalitete</string>
+    <string name="gen_detail_improving_feel">Poboljšanje dojma igre i cjelovitosti</string>
+    <string name="gen_detail_ensuring_works">Provjera da sve radi</string>
+    <string name="gen_detail_testing_browser">Testiranje igre u headless pregledniku</string>
+    <string name="gen_detail_fixing_test_issues">Ispravljanje problema pronađenih pri testiranju</string>
+    <string name="gen_detail_checking_fixes">Provjera jesu li ispravci uspjeli</string>
+    <string name="gen_detail_creating_bundle">Izrada paketa za preuzimanje</string>
+    <string name="gen_detail_committing">Spremanje u povijest verzija</string>
+    <string name="gen_detail_cloning">Kloniranje repozitorija igre</string>
+    <string name="gen_err_description_required">Opišite svoju igru.</string>
+    <string name="gen_err_description_too_long">Opis mora imati manje od 500 znakova.</string>
+    <string name="gen_err_free_limit">Iskoristili ste sva besplatna generiranja. Pretplatite se da biste nastavili stvarati igre.</string>
+    <string name="gen_err_hourly_limit">Iskoristili ste sva besplatna generiranja za ovaj sat.</string>
+    <string name="gen_err_insufficient_coins">Nemate dovoljno novčića.</string>
+    <string name="gen_err_build_unavailable">Poslužitelj za izradu nije dostupan ili je zauzet. Pokušajte ponovno.</string>
+    <string name="gen_err_connection_lost">Veza s poslužiteljem za izradu je prekinuta. Pokušajte ponovno.</string>
+    <string name="gen_err_build_stopped">Poslužitelj za izradu zaustavio se prije nego što je vaša igra bila gotova. Pokušajte ponovno.</string>
+    <string name="gen_err_timeout">Isteklo je vrijeme za generiranje igre. Pokušajte s jednostavnijom idejom.</string>
+    <string name="gen_err_generation_failed">Igru nije moguće generirati. Pokušajte ponovno.</string>
+    <string name="gen_err_server">Nešto je pošlo po zlu s naše strane. Pokušajte ponovno.</string>
+    <string name="gen_err_not_found">Igra nije pronađena.</string>
+    <string name="gen_err_not_creator">To može učiniti samo autor igre.</string>
+    <string name="gen_err_invalid_request">Zahtjev nije valjan. Pokušajte ponovno.</string>
+    <string name="gen_err_variant_busy">Ova razina već postoji ili se upravo izrađuje.</string>
+    <string name="gen_err_quota">Izrada igara trenutačno je preopterećena. Pokušajte ponovno kasnije.</string>
+    <string name="gen_err_rate_limited">Previše zahtjeva. Pokušajte ponovno za neko vrijeme.</string>
+    <string name="gen_err_busy_today">Izrada igara danas je jako zauzeta. Pokušajte ponovno sutra.</string>
+    <string name="gen_err_no_files">Nisu stvorene datoteke igre. Pokušajte s drugačijim opisom.</string>
+</resources>

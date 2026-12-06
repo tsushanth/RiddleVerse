@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Nauja versija paruošta. Paleiskite iš naujo, kad baigtumėte atnaujinimą.</string>
+    <string name="update_ready_restart">Paleisti iš naujo</string>
+    <string name="update_ready_later">Vėliau</string>
+</resources>

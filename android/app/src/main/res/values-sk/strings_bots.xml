@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Hrajte s priateľmi na Telegrame</string>
+    <string name="tg_result_body">Vyzvite chat a porovnajte skóre v živom rebríčku. Vaši priatelia nemusia nič inštalovať.</string>
+    <string name="tg_result_cta">Otvoriť bota</string>
+    <string name="tg_daily_title">Získajte dennú hádanku na Telegrame</string>
+    <string name="tg_daily_body">Bot zverejní dnešnú hádanku a môže vám ju pripomínať každý deň.</string>
+    <string name="tg_daily_cta">Nastaviť</string>
+    <string name="tg_settings_title">Telegram bot</string>
+    <string name="tg_settings_subtitle">Hra s priateľmi, denná hádanka, skupinové rebríčky</string>
+    <string name="tg_connect_title">Pripojiť Telegram</string>
+    <string name="tg_connect_subtitle">Používajte jeden účet v aplikácii aj v bote</string>
+    <string name="tg_link_confirm_title">Pripojiť Telegram?</string>
+    <string name="tg_link_confirm_body">Chcete pripojiť účet Telegram, ktorý vám poslal tento odkaz, k vášmu účtu RiddleVerse?</string>
+    <string name="tg_link_confirm_yes">Pripojiť</string>
+    <string name="tg_link_confirm_no">Zrušiť</string>
+    <string name="tg_link_success">Telegram je pripojený</string>
+    <string name="tg_link_failed">Platnosť tohto odkazu vypršala alebo už bol použitý. Pošlite botovi /link a získate nový.</string>
+    <string name="share_play_link_message">Zahraj si %1$s v RiddleVerse a prekonaj moje skóre: %2$s</string>
+</resources>

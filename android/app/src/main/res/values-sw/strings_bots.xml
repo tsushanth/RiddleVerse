@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Cheza na marafiki kwenye Telegram</string>
+    <string name="tg_result_body">Changamsha gumzo na mlinganishe alama kwenye ubao wa wanaoongoza wa moja kwa moja. Marafiki zako hawahitaji kusakinisha chochote.</string>
+    <string name="tg_result_cta">Fungua bot</string>
+    <string name="tg_daily_title">Pata fumbo la kila siku kwenye Telegram</string>
+    <string name="tg_daily_body">Bot huchapisha fumbo la leo na inaweza kukukumbusha kila siku.</string>
+    <string name="tg_daily_cta">Weka mipangilio</string>
+    <string name="tg_settings_title">Bot ya Telegram</string>
+    <string name="tg_settings_subtitle">Cheza na marafiki, fumbo la kila siku, mbao za wanaoongoza za vikundi</string>
+    <string name="tg_connect_title">Unganisha Telegram</string>
+    <string name="tg_connect_subtitle">Tumia akaunti moja kwenye programu na bot</string>
+    <string name="tg_link_confirm_title">Kuunganisha Telegram?</string>
+    <string name="tg_link_confirm_body">Unganisha akaunti ya Telegram iliyokutumia kiungo hiki na akaunti yako ya RiddleVerse?</string>
+    <string name="tg_link_confirm_yes">Unganisha</string>
+    <string name="tg_link_confirm_no">Ghairi</string>
+    <string name="tg_link_success">Telegram imeunganishwa</string>
+    <string name="tg_link_failed">Kiungo hiki kimeisha muda wake au kilishatumika. Tuma /link kwa bot ili upate kipya.</string>
+    <string name="share_play_link_message">Cheza %1$s kwenye RiddleVerse ushinde alama zangu: %2$s</string>
+</resources>

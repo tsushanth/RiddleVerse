@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegram இல் நண்பர்களுடன் விளையாடுங்கள்</string>
+    <string name="tg_result_body">ஒரு அரட்டைக்குச் சவால் விடுத்து, நேரடி தரவரிசையில் மதிப்பெண்களை ஒப்பிடுங்கள். உங்கள் நண்பர்கள் எதையும் நிறுவ வேண்டியதில்லை.</string>
+    <string name="tg_result_cta">போட்டைத் திறக்கவும்</string>
+    <string name="tg_daily_title">Telegram இல் தினசரி புதிரைப் பெறுங்கள்</string>
+    <string name="tg_daily_body">போட் இன்றைய புதிரைப் பதிவிடும், தினமும் உங்களுக்கு நினைவூட்டவும் செய்யும்.</string>
+    <string name="tg_daily_cta">அமைக்கவும்</string>
+    <string name="tg_settings_title">Telegram போட்</string>
+    <string name="tg_settings_subtitle">நண்பர்களுடன் விளையாட்டு, தினசரி புதிர், குழு தரவரிசைகள்</string>
+    <string name="tg_connect_title">Telegram ஐ இணைக்கவும்</string>
+    <string name="tg_connect_subtitle">ஆப்ஸிலும் போட்டிலும் ஒரே கணக்கைப் பயன்படுத்துங்கள்</string>
+    <string name="tg_link_confirm_title">Telegram ஐ இணைக்கவா?</string>
+    <string name="tg_link_confirm_body">இந்த இணைப்பை உங்களுக்கு அனுப்பிய Telegram கணக்கை உங்கள் RiddleVerse கணக்குடன் இணைக்கவா?</string>
+    <string name="tg_link_confirm_yes">இணை</string>
+    <string name="tg_link_confirm_no">ரத்துசெய்</string>
+    <string name="tg_link_success">Telegram இணைக்கப்பட்டது</string>
+    <string name="tg_link_failed">இந்த இணைப்பு காலாவதியாகிவிட்டது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. புதிய இணைப்புக்கு போட்டுக்கு /link அனுப்புங்கள்.</string>
+    <string name="share_play_link_message">RiddleVerse-இல் %1$s விளையாடி என் மதிப்பெண்ணை முறியடியுங்கள்: %2$s</string>
+</resources>

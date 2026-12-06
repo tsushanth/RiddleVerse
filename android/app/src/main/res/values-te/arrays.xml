@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string-array name="puzzle_formats">
+        <item>బహుళ ఎంపిక</item>
+        <item>అనాగ్రామ్</item>
+        <item>గళ్ల నుడికట్టు</item>
+        <item>పదాల శోధన</item>
+    </string-array>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Creant el teu joc</string>
+    <string name="gen_phase_validate">Comprovant la qualitat del joc</string>
+    <string name="gen_phase_fix">Corregint problemes</string>
+    <string name="gen_phase_polish">Polint la jugabilitat</string>
+    <string name="gen_phase_verify">Verificació final</string>
+    <string name="gen_phase_package">Empaquetant el joc</string>
+    <string name="gen_status_prepare">Preparant el teu joc</string>
+    <string name="gen_status_build_level">Creant el nivell següent</string>
+    <string name="gen_status_apply_changes">Aplicant els teus canvis</string>
+    <string name="gen_status_no_issues">No s\'ha trobat cap problema</string>
+    <string name="gen_status_more_fixes">Calen més correccions</string>
+    <string name="gen_status_runtime_test">Provant el joc</string>
+    <string name="gen_status_fix_runtime">Corregint els errors trobats a la prova</string>
+    <string name="gen_status_reverify">Tornant a comprovar</string>
+    <string name="gen_status_save_changes">Desant els teus canvis</string>
+    <string name="gen_detail_creating_files">Creant els fitxers del joc a partir de la teva descripció</string>
+    <string name="gen_detail_running_checks">Executant comprovacions de qualitat automàtiques</string>
+    <string name="gen_detail_found_issues">Problemes per resoldre: %1$d</string>
+    <string name="gen_detail_critical_remaining">Problemes crítics pendents: %1$d</string>
+    <string name="gen_detail_passed_checks">El joc ha superat totes les comprovacions de qualitat</string>
+    <string name="gen_detail_improving_feel">Millorant la sensació de joc i la completesa</string>
+    <string name="gen_detail_ensuring_works">Assegurant que tot funciona</string>
+    <string name="gen_detail_testing_browser">Provant el joc en un navegador sense interfície</string>
+    <string name="gen_detail_fixing_test_issues">Corregint els problemes trobats durant la prova</string>
+    <string name="gen_detail_checking_fixes">Comprovant que les correccions han funcionat</string>
+    <string name="gen_detail_creating_bundle">Creant el paquet descarregable</string>
+    <string name="gen_detail_committing">Desant a l\'historial de versions</string>
+    <string name="gen_detail_cloning">Clonant el repositori del joc</string>
+    <string name="gen_err_description_required">Descriu el teu joc, si us plau.</string>
+    <string name="gen_err_description_too_long">La descripció ha de tenir menys de 500 caràcters.</string>
+    <string name="gen_err_free_limit">Has utilitzat totes les generacions gratuïtes. Subscriu-te per continuar creant jocs.</string>
+    <string name="gen_err_hourly_limit">Has utilitzat totes les generacions gratuïtes d\'aquesta hora.</string>
+    <string name="gen_err_insufficient_coins">No tens prou monedes.</string>
+    <string name="gen_err_build_unavailable">El servidor de creació no està disponible o està ocupat. Torna-ho a provar.</string>
+    <string name="gen_err_connection_lost">S\'ha perdut la connexió amb el servidor de creació. Torna-ho a provar.</string>
+    <string name="gen_err_build_stopped">El servidor de creació s\'ha aturat abans que el teu joc estigués llest. Torna-ho a provar.</string>
+    <string name="gen_err_timeout">S\'ha esgotat el temps de generació del joc. Prova una idea més senzilla.</string>
+    <string name="gen_err_generation_failed">No s\'ha pogut generar el joc. Torna-ho a provar.</string>
+    <string name="gen_err_server">Alguna cosa ha anat malament per part nostra. Torna-ho a provar.</string>
+    <string name="gen_err_not_found">No s\'ha trobat el joc.</string>
+    <string name="gen_err_not_creator">Només el creador del joc pot fer això.</string>
+    <string name="gen_err_invalid_request">Aquesta sol·licitud no és vàlida. Torna-ho a provar.</string>
+    <string name="gen_err_variant_busy">Aquest nivell ja existeix o s\'està creant.</string>
+    <string name="gen_err_quota">La creació de jocs està al límit de capacitat ara mateix. Torna-ho a provar més tard.</string>
+    <string name="gen_err_rate_limited">Massa sol·licituds. Torna-ho a provar d\'aquí una estona.</string>
+    <string name="gen_err_busy_today">La creació de jocs té molta demanda avui. Torna-ho a provar demà.</string>
+    <string name="gen_err_no_files">No s\'ha creat cap fitxer de joc. Prova una descripció diferent.</string>
+</resources>

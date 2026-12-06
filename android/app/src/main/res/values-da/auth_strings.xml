@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Forhåndsversion</string>
+    <string name="auth_title_sign_in">Log ind</string>
+    <string name="auth_title_create">Opret konto</string>
+    <string name="auth_email_hint">Mail</string>
+    <string name="auth_password_hint">Adgangskode</string>
+    <string name="auth_show_password">Vis adgangskode</string>
+    <string name="auth_sign_in">Log ind</string>
+    <string name="auth_create">Opret konto</string>
+    <string name="auth_toggle_to_create">Ny her? Opret en konto</string>
+    <string name="auth_toggle_to_sign_in">Har du allerede en konto? Log ind</string>
+    <string name="auth_or">eller</string>
+    <string name="auth_loading">Indlæser</string>
+    <string name="auth_google_config_error">Log ind med Google er ikke tilgængeligt i denne version. Log i stedet ind med din mail og adgangskode.</string>
+    <string name="auth_confirm_email">Kontoen er oprettet. Tjek din mail for at bekræfte den, og log derefter ind.</string>
+</resources>

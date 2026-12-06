@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">మీ గేమ్‌ను తయారు చేస్తున్నాం</string>
+    <string name="gen_phase_validate">గేమ్ నాణ్యతను తనిఖీ చేస్తున్నాం</string>
+    <string name="gen_phase_fix">సమస్యలను సరిచేస్తున్నాం</string>
+    <string name="gen_phase_polish">గేమ్‌ప్లేను మెరుగుపరుస్తున్నాం</string>
+    <string name="gen_phase_verify">తుది ధృవీకరణ</string>
+    <string name="gen_phase_package">గేమ్‌ను ప్యాకేజ్ చేస్తున్నాం</string>
+    <string name="gen_status_prepare">మీ గేమ్‌ను సిద్ధం చేస్తున్నాం</string>
+    <string name="gen_status_build_level">తదుపరి స్థాయిని తయారు చేస్తున్నాం</string>
+    <string name="gen_status_apply_changes">మీ మార్పులను వర్తింపజేస్తున్నాం</string>
+    <string name="gen_status_no_issues">ఎలాంటి సమస్యలు కనబడలేదు</string>
+    <string name="gen_status_more_fixes">మరిన్ని సవరణలు అవసరం</string>
+    <string name="gen_status_runtime_test">గేమ్‌ను పరీక్షిస్తున్నాం</string>
+    <string name="gen_status_fix_runtime">పరీక్షలో కనబడిన లోపాలను సరిచేస్తున్నాం</string>
+    <string name="gen_status_reverify">మళ్లీ తనిఖీ చేస్తున్నాం</string>
+    <string name="gen_status_save_changes">మీ మార్పులను సేవ్ చేస్తున్నాం</string>
+    <string name="gen_detail_creating_files">మీ వివరణ ఆధారంగా గేమ్ ఫైల్స్‌ను సృష్టిస్తున్నాం</string>
+    <string name="gen_detail_running_checks">ఆటోమేటెడ్ నాణ్యత తనిఖీలను అమలు చేస్తున్నాం</string>
+    <string name="gen_detail_found_issues">పరిష్కరించాల్సిన సమస్యలు: %1$d</string>
+    <string name="gen_detail_critical_remaining">మిగిలి ఉన్న కీలక సమస్యలు: %1$d</string>
+    <string name="gen_detail_passed_checks">గేమ్ అన్ని నాణ్యత తనిఖీలను దాటింది</string>
+    <string name="gen_detail_improving_feel">గేమ్ అనుభూతిని, సంపూర్ణతను మెరుగుపరుస్తున్నాం</string>
+    <string name="gen_detail_ensuring_works">అన్నీ సరిగ్గా పనిచేస్తున్నాయో లేదో చూస్తున్నాం</string>
+    <string name="gen_detail_testing_browser">హెడ్‌లెస్ బ్రౌజర్‌లో గేమ్‌ను పరీక్షిస్తున్నాం</string>
+    <string name="gen_detail_fixing_test_issues">పరీక్షలో కనబడిన సమస్యలను సరిచేస్తున్నాం</string>
+    <string name="gen_detail_checking_fixes">సవరణలు పనిచేశాయో లేదో తనిఖీ చేస్తున్నాం</string>
+    <string name="gen_detail_creating_bundle">డౌన్‌లోడ్ చేయదగిన బండిల్‌ను సృష్టిస్తున్నాం</string>
+    <string name="gen_detail_committing">వెర్షన్ చరిత్రలో సేవ్ చేస్తున్నాం</string>
+    <string name="gen_detail_cloning">గేమ్ రిపాజిటరీని క్లోన్ చేస్తున్నాం</string>
+    <string name="gen_err_description_required">దయచేసి మీ గేమ్ గురించి వివరించండి.</string>
+    <string name="gen_err_description_too_long">వివరణ 500 అక్షరాల కంటే తక్కువ ఉండాలి.</string>
+    <string name="gen_err_free_limit">మీ ఉచిత జనరేషన్లన్నీ ఉపయోగించారు. గేమ్‌లు సృష్టించడం కొనసాగించడానికి సబ్‌స్క్రైబ్ చేయండి.</string>
+    <string name="gen_err_hourly_limit">ఈ గంటకు మీ ఉచిత జనరేషన్లన్నీ ఉపయోగించారు.</string>
+    <string name="gen_err_insufficient_coins">మీ వద్ద తగినన్ని కాయిన్లు లేవు.</string>
+    <string name="gen_err_build_unavailable">బిల్డ్ సర్వర్ అందుబాటులో లేదు లేదా బిజీగా ఉంది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_connection_lost">బిల్డ్ సర్వర్‌తో కనెక్షన్ తెగిపోయింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_build_stopped">మీ గేమ్ సిద్ధం కాకముందే బిల్డ్ సర్వర్ ఆగిపోయింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_timeout">గేమ్ జనరేషన్ సమయం ముగిసింది. సరళమైన ఆలోచనను ప్రయత్నించండి.</string>
+    <string name="gen_err_generation_failed">గేమ్‌ను రూపొందించలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_server">మా వైపు ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_not_found">గేమ్ కనబడలేదు.</string>
+    <string name="gen_err_not_creator">గేమ్ సృష్టికర్త మాత్రమే దీన్ని చేయగలరు.</string>
+    <string name="gen_err_invalid_request">ఆ అభ్యర్థన చెల్లదు. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_variant_busy">ఈ స్థాయి ఇప్పటికే ఉంది లేదా తయారవుతోంది.</string>
+    <string name="gen_err_quota">గేమ్ తయారీ ప్రస్తుతం పూర్తి సామర్థ్యంలో ఉంది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_rate_limited">చాలా ఎక్కువ అభ్యర్థనలు. దయచేసి కొంత సేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_busy_today">ఈ రోజు గేమ్ సృష్టి చాలా బిజీగా ఉంది. దయచేసి రేపు మళ్లీ ప్రయత్నించండి.</string>
+    <string name="gen_err_no_files">గేమ్ ఫైల్స్ ఏవీ సృష్టించబడలేదు. వేరే వివరణను ప్రయత్నించండి.</string>
+</resources>

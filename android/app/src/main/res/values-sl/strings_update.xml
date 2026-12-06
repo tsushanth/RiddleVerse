@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Nova različica je pripravljena. Znova zaženite za dokončanje posodobitve.</string>
+    <string name="update_ready_restart">Znova zaženi</string>
+    <string name="update_ready_later">Pozneje</string>
+</resources>

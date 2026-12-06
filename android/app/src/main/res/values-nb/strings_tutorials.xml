@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Fyll alle tomme ruter slik at hver rad, hver kolonne og hver boks inneholder hvert siffer nøyaktig én gang. Bruk blyantverktøyet til å notere mulige sifre. Hvert puslespill har nøyaktig én løsning.</string>
+    <string name="tut_grid_binary_rules">Fyll hver rute med 0 eller 1. Ikke mer enn to like sifre kan stå ved siden av hverandre i en rad eller kolonne, hver rad og kolonne har like mange 0-er som 1-ere, og ingen to rader (eller to kolonner) er like.</string>
+    <string name="tut_grid_cagemath_rules">Fyll rutenettet med sifre slik at ingen gjentas i noen rad eller kolonne. Tallet og tegnet i hjørnet av en bur gir målet: sifrene i buret må kunne legges sammen, trekkes fra, ganges eller deles til dette tallet. Et bur med bare et tall er én enkelt rute. Sifre kan gjentas i et bur hvis de står i ulike rader og kolonner.</string>
+    <string name="tut_grid_signgrid_rules">Fyll rutenettet slik at ingen sifre gjentas i noen rad eller kolonne. Et tegn mellom to ruter peker mot den minste: ruten ved den smale enden har det minste sifferet.</string>
+    <string name="tut_grid_sudoku_tip">Trykk på en rute, og deretter på et siffer. Slå på blyanten for å notere mulige sifre. Tre feil avslutter puslespillet.</string>
+    <string name="tut_grid_binary_tip">Hvis to 1-ere står side om side, må rutene på begge sider være 0.</string>
+    <string name="tut_grid_cagemath_tip">Begynn med bur med én rute og store produkter, og bruk deretter rader og kolonner for å begrense resten.</string>
+    <string name="tut_grid_signgrid_tip">Det største sifferet kan aldri stå ved den smale enden av et tegn.</string>
+    <string name="tut_purchasing_instruction">Hvert puslespill viser et abonnement: hva du betaler og hvor ofte. Regn ut hva det koster på ett år, og trykk på riktig sum. Eksempel: 10 i måneden er 10 × 12 = 120 i året.</string>
+    <string name="tut_purchasing_tip">Daglig × 365, ukentlig × 52, månedlig × 12, kvartalsvis × 4. Hint hjelper, men de senker poengsummen din.</string>
+    <string name="starter_instruction">Trykk på et tall for å fylle den markerte ruten. Hver rad, kolonne og liten boks må ha 1, 2, 3 og 4.</string>
+</resources>

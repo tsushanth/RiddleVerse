@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Spēlē ar draugiem Telegram</string>
+    <string name="tg_result_body">Izaicini čatu un salīdziniet rezultātus tiešraides līderu tabulā. Taviem draugiem nekas nav jāinstalē.</string>
+    <string name="tg_result_cta">Atvērt botu</string>
+    <string name="tg_daily_title">Saņem dienas mīklu Telegram</string>
+    <string name="tg_daily_body">Bots publicē šodienas mīklu un var tev atgādināt katru dienu.</string>
+    <string name="tg_daily_cta">Iestatīt</string>
+    <string name="tg_settings_title">Telegram bots</string>
+    <string name="tg_settings_subtitle">Spēlē ar draugiem, dienas mīkla, grupu līderu tabulas</string>
+    <string name="tg_connect_title">Savienot Telegram</string>
+    <string name="tg_connect_subtitle">Izmanto vienu kontu lietotnē un botā</string>
+    <string name="tg_link_confirm_title">Savienot Telegram?</string>
+    <string name="tg_link_confirm_body">Savienot Telegram kontu, kas tev atsūtīja šo saiti, ar tavu RiddleVerse kontu?</string>
+    <string name="tg_link_confirm_yes">Savienot</string>
+    <string name="tg_link_confirm_no">Atcelt</string>
+    <string name="tg_link_success">Telegram savienots</string>
+    <string name="tg_link_failed">Šīs saites derīguma termiņš ir beidzies, vai arī tā jau ir izmantota. Nosūtiet botam /link, lai saņemtu jaunu.</string>
+    <string name="share_play_link_message">Spēlē %1$s lietotnē RiddleVerse un pārspēj manu rezultātu: %2$s</string>
+</resources>

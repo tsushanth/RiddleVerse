@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Omple totes les caselles buides de manera que cada fila, cada columna i cada requadre continguin tots els dígits exactament una vegada. Fes servir el llapis per anotar dígits candidats. Cada trencaclosques té una única solució.</string>
+    <string name="tut_grid_binary_rules">Omple cada casella amb 0 o 1. No pot haver-hi més de dos dígits iguals consecutius en una fila o columna, cada fila i columna té tants 0 com 1, i no hi pot haver dues files (ni dues columnes) idèntiques.</string>
+    <string name="tut_grid_cagemath_rules">Omple la graella amb dígits sense que se\'n repeteixi cap en cap fila ni columna. El número i el signe a la cantonada d\'una gàbia indiquen l\'objectiu: els dígits de la gàbia han de sumar, restar, multiplicar o dividir fins a aquest valor. Una gàbia amb només un número és una sola casella. Els dígits es poden repetir dins d\'una gàbia si són en files i columnes diferents.</string>
+    <string name="tut_grid_signgrid_rules">Omple la graella de manera que cap dígit es repeteixi en cap fila ni columna. Un signe entre dues caselles assenyala la més petita: la casella de l\'extrem estret conté el dígit més petit.</string>
+    <string name="tut_grid_sudoku_tip">Toca una casella i després un dígit. Activa el llapis per anotar candidats; 3 errors acaben el trencaclosques.</string>
+    <string name="tut_grid_binary_tip">Si dos 1 estan un al costat de l\'altre, les caselles dels dos extrems han de ser 0.</string>
+    <string name="tut_grid_cagemath_tip">Comença per les gàbies d\'una sola casella i els productes grans, i després fes servir files i columnes per reduir la resta.</string>
+    <string name="tut_grid_signgrid_tip">El dígit més gran mai no pot estar a l\'extrem estret d\'un signe.</string>
+    <string name="tut_purchasing_instruction">Cada trencaclosques mostra una subscripció: què pagues i cada quan. Calcula quant costa en un any i toca el total corresponent. Exemple: 10 al mes són 10 × 12 = 120 a l\'any.</string>
+    <string name="tut_purchasing_tip">Diari × 365, setmanal × 52, mensual × 12, trimestral × 4. Les pistes ajuden, però redueixen la puntuació.</string>
+    <string name="starter_instruction">Toca un número per omplir la casella ressaltada. Cada fila, columna i requadre petit necessita l\'1, el 2, el 3 i el 4.</string>
+</resources>

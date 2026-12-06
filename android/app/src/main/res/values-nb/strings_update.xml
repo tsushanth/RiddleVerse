@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">En ny versjon er klar. Start på nytt for å fullføre oppdateringen.</string>
+    <string name="update_ready_restart">Start på nytt</string>
+    <string name="update_ready_later">Senere</string>
+</resources>

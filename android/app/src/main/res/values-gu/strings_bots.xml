@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegram પર મિત્રો સાથે રમો</string>
+    <string name="tg_result_body">કોઈ ચેટને પડકાર આપો અને લાઇવ લીડરબોર્ડ પર સ્કોરની સરખામણી કરો. તમારા મિત્રોએ કંઈ ઇન્સ્ટૉલ કરવાની જરૂર નથી.</string>
+    <string name="tg_result_cta">બૉટ ખોલો</string>
+    <string name="tg_daily_title">Telegram પર દૈનિક પઝલ મેળવો</string>
+    <string name="tg_daily_body">બૉટ આજની પઝલ પોસ્ટ કરે છે અને દરરોજ તમને યાદ અપાવી શકે છે.</string>
+    <string name="tg_daily_cta">સેટ અપ કરો</string>
+    <string name="tg_settings_title">Telegram બૉટ</string>
+    <string name="tg_settings_subtitle">મિત્રો સાથે રમો, દૈનિક પઝલ, ગ્રુપ લીડરબોર્ડ</string>
+    <string name="tg_connect_title">Telegram કનેક્ટ કરો</string>
+    <string name="tg_connect_subtitle">એપ અને બૉટમાં એક જ એકાઉન્ટ વાપરો</string>
+    <string name="tg_link_confirm_title">Telegram કનેક્ટ કરવું છે?</string>
+    <string name="tg_link_confirm_body">આ લિંક મોકલનાર Telegram એકાઉન્ટને તમારા RiddleVerse એકાઉન્ટ સાથે કનેક્ટ કરવું છે?</string>
+    <string name="tg_link_confirm_yes">કનેક્ટ કરો</string>
+    <string name="tg_link_confirm_no">રદ કરો</string>
+    <string name="tg_link_success">Telegram કનેક્ટ થયું</string>
+    <string name="tg_link_failed">આ લિંકની મુદત પૂરી થઈ ગઈ છે અથવા તે પહેલેથી વપરાઈ ગઈ છે. નવી લિંક માટે બોટને /link મોકલો.</string>
+    <string name="share_play_link_message">RiddleVerse પર %1$s રમો અને મારો સ્કોર હરાવો: %2$s</string>
+</resources>

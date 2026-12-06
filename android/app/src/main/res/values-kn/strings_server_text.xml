@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">ನಿಮ್ಮ ಆಟವನ್ನು ನಿರ್ಮಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_phase_validate">ಆಟದ ಗುಣಮಟ್ಟ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_phase_fix">ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_phase_polish">ಆಟದ ಅನುಭವವನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_phase_verify">ಅಂತಿಮ ಪರಿಶೀಲನೆ</string>
+    <string name="gen_phase_package">ಆಟವನ್ನು ಪ್ಯಾಕೇಜ್ ಮಾಡಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_status_prepare">ನಿಮ್ಮ ಆಟವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_status_build_level">ಮುಂದಿನ ಹಂತವನ್ನು ನಿರ್ಮಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_status_apply_changes">ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_status_no_issues">ಯಾವುದೇ ಸಮಸ್ಯೆ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="gen_status_more_fixes">ಇನ್ನಷ್ಟು ಸರಿಪಡಿಸುವಿಕೆ ಅಗತ್ಯವಿದೆ</string>
+    <string name="gen_status_runtime_test">ಆಟವನ್ನು ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_status_fix_runtime">ಪರೀಕ್ಷೆಯಲ್ಲಿ ಕಂಡುಬಂದ ದೋಷಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_status_reverify">ಮತ್ತೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_status_save_changes">ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_creating_files">ನಿಮ್ಮ ವಿವರಣೆಯಿಂದ ಆಟದ ಫೈಲ್‌ಗಳನ್ನು ರಚಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_running_checks">ಸ್ವಯಂಚಾಲಿತ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆಗಳನ್ನು ನಡೆಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_found_issues">ಪರಿಹರಿಸಬೇಕಾದ ಸಮಸ್ಯೆಗಳು: %1$d</string>
+    <string name="gen_detail_critical_remaining">ಉಳಿದಿರುವ ಗಂಭೀರ ಸಮಸ್ಯೆಗಳು: %1$d</string>
+    <string name="gen_detail_passed_checks">ಆಟವು ಎಲ್ಲಾ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆಗಳನ್ನು ಪಾಸ್ ಮಾಡಿದೆ</string>
+    <string name="gen_detail_improving_feel">ಆಟದ ಅನುಭವ ಮತ್ತು ಸಂಪೂರ್ಣತೆಯನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_ensuring_works">ಎಲ್ಲವೂ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_testing_browser">ಹೆಡ್‌ಲೆಸ್ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಆಟವನ್ನು ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_fixing_test_issues">ಪರೀಕ್ಷೆಯ ವೇಳೆ ಕಂಡುಬಂದ ಸಮಸ್ಯೆಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_checking_fixes">ಸರಿಪಡಿಸುವಿಕೆಗಳು ಕೆಲಸ ಮಾಡಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_creating_bundle">ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ ಬಂಡಲ್ ರಚಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_committing">ಆವೃತ್ತಿ ಇತಿಹಾಸಕ್ಕೆ ಉಳಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_detail_cloning">ಆಟದ ರೆಪೊಸಿಟರಿಯನ್ನು ಕ್ಲೋನ್ ಮಾಡಲಾಗುತ್ತಿದೆ</string>
+    <string name="gen_err_description_required">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಆಟವನ್ನು ವಿವರಿಸಿ.</string>
+    <string name="gen_err_description_too_long">ವಿವರಣೆ 500 ಅಕ್ಷರಗಳಿಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.</string>
+    <string name="gen_err_free_limit">ನಿಮ್ಮ ಎಲ್ಲಾ ಉಚಿತ ಜನರೇಶನ್‌ಗಳನ್ನು ಬಳಸಿದ್ದೀರಿ. ಆಟಗಳನ್ನು ರಚಿಸುವುದನ್ನು ಮುಂದುವರಿಸಲು ಚಂದಾದಾರರಾಗಿ.</string>
+    <string name="gen_err_hourly_limit">ಈ ಗಂಟೆಯ ನಿಮ್ಮ ಎಲ್ಲಾ ಉಚಿತ ಜನರೇಶನ್‌ಗಳನ್ನು ಬಳಸಿದ್ದೀರಿ.</string>
+    <string name="gen_err_insufficient_coins">ನಿಮ್ಮ ಬಳಿ ಸಾಕಷ್ಟು ನಾಣ್ಯಗಳಿಲ್ಲ.</string>
+    <string name="gen_err_build_unavailable">ಬಿಲ್ಡ್ ಸರ್ವರ್ ಲಭ್ಯವಿಲ್ಲ ಅಥವಾ ಬ್ಯುಸಿಯಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_connection_lost">ಬಿಲ್ಡ್ ಸರ್ವರ್‌ನೊಂದಿಗಿನ ಸಂಪರ್ಕ ಕಡಿದುಹೋಯಿತು. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_build_stopped">ನಿಮ್ಮ ಆಟ ಸಿದ್ಧವಾಗುವ ಮೊದಲೇ ಬಿಲ್ಡ್ ಸರ್ವರ್ ನಿಂತುಹೋಯಿತು. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_timeout">ಆಟದ ರಚನೆಯ ಸಮಯ ಮೀರಿದೆ. ಸರಳವಾದ ಕಲ್ಪನೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_generation_failed">ಆಟವನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_server">ನಮ್ಮ ಕಡೆಯಿಂದ ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_not_found">ಆಟ ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="gen_err_not_creator">ಆಟದ ರಚನೆಕಾರರು ಮಾತ್ರ ಇದನ್ನು ಮಾಡಬಹುದು.</string>
+    <string name="gen_err_invalid_request">ಆ ವಿನಂತಿ ಮಾನ್ಯವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_variant_busy">ಈ ಹಂತ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ ಅಥವಾ ನಿರ್ಮಾಣವಾಗುತ್ತಿದೆ.</string>
+    <string name="gen_err_quota">ಆಟ ನಿರ್ಮಾಣ ಈಗ ಪೂರ್ಣ ಸಾಮರ್ಥ್ಯದಲ್ಲಿದೆ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_rate_limited">ತುಂಬಾ ವಿನಂತಿಗಳು. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_busy_today">ಇಂದು ಆಟ ರಚನೆ ತುಂಬಾ ಬ್ಯುಸಿಯಾಗಿದೆ. ದಯವಿಟ್ಟು ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="gen_err_no_files">ಯಾವುದೇ ಆಟದ ಫೈಲ್‌ಗಳನ್ನು ರಚಿಸಲಾಗಿಲ್ಲ. ಬೇರೆ ವಿವರಣೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>
