@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Probna verzija</string>
+    <string name="auth_title_sign_in">Prijava</string>
+    <string name="auth_title_create">Izradi račun</string>
+    <string name="auth_email_hint">E-pošta</string>
+    <string name="auth_password_hint">Lozinka</string>
+    <string name="auth_show_password">Prikaži lozinku</string>
+    <string name="auth_sign_in">Prijavi se</string>
+    <string name="auth_create">Izradi račun</string>
+    <string name="auth_toggle_to_create">Novi ste ovdje? Izradite račun</string>
+    <string name="auth_toggle_to_sign_in">Već imate račun? Prijavite se</string>
+    <string name="auth_or">ili</string>
+    <string name="auth_loading">Učitavanje</string>
+    <string name="auth_google_config_error">Prijava putem Googlea nije dostupna u ovoj verziji. Umjesto toga prijavite se e-poštom i lozinkom.</string>
+    <string name="auth_confirm_email">Račun je izrađen. Provjerite e-poštu radi potvrde, a zatim se prijavite.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Налична е нова версия. Рестартирайте, за да завърши обновяването.</string>
+    <string name="update_ready_restart">Рестартиране</string>
+    <string name="update_ready_later">По-късно</string>
+</resources>

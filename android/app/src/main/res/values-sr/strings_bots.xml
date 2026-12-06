@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Играјте са пријатељима на Telegram-у</string>
+    <string name="tg_result_body">Изазовите ћаскање и упоредите резултате на ранг листи уживо. Вашим пријатељима није потребно да инсталирају ништа.</string>
+    <string name="tg_result_cta">Отвори бота</string>
+    <string name="tg_daily_title">Добијајте дневну загонетку на Telegram-у</string>
+    <string name="tg_daily_body">Бот објављује данашњу загонетку и може вас подсећати сваког дана.</string>
+    <string name="tg_daily_cta">Подеси</string>
+    <string name="tg_settings_title">Telegram бот</string>
+    <string name="tg_settings_subtitle">Игра с пријатељима, дневна загонетка, ранг листе група</string>
+    <string name="tg_connect_title">Повежи Telegram</string>
+    <string name="tg_connect_subtitle">Користите један налог у апликацији и боту</string>
+    <string name="tg_link_confirm_title">Повезати Telegram?</string>
+    <string name="tg_link_confirm_body">Повезати Telegram налог који вам је послао овај линк са вашим RiddleVerse налогом?</string>
+    <string name="tg_link_confirm_yes">Повежи</string>
+    <string name="tg_link_confirm_no">Откажи</string>
+    <string name="tg_link_success">Telegram је повезан</string>
+    <string name="tg_link_failed">Ова веза је истекла или је већ искоришћена. Пошаљите /link боту да добијете нову.</string>
+    <string name="share_play_link_message">Играјте %1$s на RiddleVerse и победите мој резултат: %2$s</string>
+</resources>

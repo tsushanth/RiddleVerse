@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">കടങ്കഥ</string>
+    <string name="riddle_stars_desc">%2$d നക്ഷത്രങ്ങളിൽ %1$d</string>
+    <string name="riddle_streak">തുടർച്ച: %1$d</string>
+    <string name="riddle_streak_desc">തുടർച്ചയായ ശരിയുത്തരങ്ങൾ: %1$d</string>
+    <string name="riddle_hint_button">സൂചന %1$d / %2$d</string>
+    <string name="riddle_hint_button_none">കൂടുതൽ സൂചനകളില്ല</string>
+    <string name="riddle_hint_desc">സൂചന %1$d / %2$d കാണിക്കുക. ഓരോ സൂചനയും നിങ്ങളുടെ സ്കോറിൽ നിന്ന് ഒരു നക്ഷത്രം കുറയ്ക്കും.</string>
+    <string name="riddle_hint_none_desc">എല്ലാ സൂചനകളും കാണിച്ചു</string>
+    <string name="riddle_hint_line">സൂചന %1$d: %2$s</string>
+    <string name="riddle_skip">ഒഴിവാക്കുക</string>
+    <string name="riddle_skip_desc">ഈ കടങ്കഥ ഒഴിവാക്കുക</string>
+    <string name="riddle_reveal">വെളിപ്പെടുത്തുക</string>
+    <string name="riddle_reveal_desc">ഉത്തരം വെളിപ്പെടുത്തുക</string>
+    <string name="riddle_your_answer">നിങ്ങളുടെ ഉത്തരം</string>
+    <string name="riddle_check">പരിശോധിക്കുക</string>
+    <string name="riddle_check_desc">നിങ്ങളുടെ ഉത്തരം പരിശോധിക്കുക</string>
+    <string name="riddle_wrong">ശരിയായില്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ ഒരു സൂചന എടുക്കുക.</string>
+    <string name="riddle_empty">ആദ്യം ഒരു ഉത്തരം ടൈപ്പ് ചെയ്യുക.</string>
+    <string name="riddle_correct">ശരിയാണ്! ഉത്തരം %1$s ആണ്.</string>
+    <string name="riddle_revealed">ഉത്തരം %1$s ആണ്.</string>
+    <string name="riddle_stars_result">നേടിയ നക്ഷത്രങ്ങൾ: %2$d ൽ %1$d (ഉപയോഗിച്ച സൂചനകൾ: %3$d)</string>
+    <string name="riddle_next">അടുത്ത കടങ്കഥ</string>
+    <string name="riddle_share">കടങ്കഥ പങ്കിടുക</string>
+    <string name="riddle_share_desc">ഈ കടങ്കഥ ഒരു സുഹൃത്തുമായി പങ്കിടുക</string>
+    <string name="riddle_share_text">ഈ കടങ്കഥ നിങ്ങൾക്ക് പരിഹരിക്കാനാകുമോ?\n\n%1$s\n\nRiddleVerse-ൽ കൂടുതൽ കടങ്കഥകൾ കളിക്കൂ: %2$s</string>
+    <string name="riddle_confirm_reveal_title">ഉത്തരം വെളിപ്പെടുത്തണോ?</string>
+    <string name="riddle_confirm_reveal_body">ഈ കടങ്കഥ പരിഹരിക്കാത്തതായി കണക്കാക്കും, നിങ്ങളുടെ തുടർച്ച പുനഃസജ്ജമാകും.</string>
+    <string name="riddle_confirm_skip_title">ഈ കടങ്കഥ ഒഴിവാക്കണോ?</string>
+    <string name="riddle_confirm_skip_body">നിങ്ങളുടെ തുടർച്ച പുനഃസജ്ജമാകും.</string>
+    <string name="riddle_confirm_yes">അതെ</string>
+    <string name="riddle_confirm_no">റദ്ദാക്കുക</string>
+    <string name="riddle_tier_easy">എളുപ്പം</string>
+    <string name="riddle_tier_medium">ഇടത്തരം</string>
+    <string name="riddle_tier_hard">कठിനം</string>
+    <string name="riddle_tier_desc">ബുദ്ധിമുട്ട്: %1$s</string>
+</resources>

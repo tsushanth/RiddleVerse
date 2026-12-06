@@ -184,12 +184,15 @@ class HomeDiscoveryLogicTest {
         assertEquals("sv", AppLanguages.supportedTagFor("sv"))
         assertEquals("fa", AppLanguages.supportedTagFor("fa", country = "IR"))
         assertEquals("ur", AppLanguages.supportedTagFor("ur"))
-        assertNull(AppLanguages.supportedTagFor("sw"))
+        assertEquals("sw", AppLanguages.supportedTagFor("sw"))
+        assertEquals("he", AppLanguages.supportedTagFor("iw"))
+        assertEquals("nb", AppLanguages.supportedTagFor("no"))
+        assertNull(AppLanguages.supportedTagFor("zz"))
     }
 
     @Test fun languageListMatchesTwentyShippedLocales() {
-        assertEquals(32, AppLanguages.ALL.size)   // English + the 31 translated locales
-        assertEquals(32, AppLanguages.ALL.map { it.tag }.toSet().size)
+        assertEquals(50, AppLanguages.ALL.size)   // English + the 49 translated locales
+        assertEquals(50, AppLanguages.ALL.map { it.tag }.toSet().size)
         assertNotNull(AppLanguages.byTag("ar"))
     }
 }

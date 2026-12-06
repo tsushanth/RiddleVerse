@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Spil med venner på Telegram</string>
+    <string name="tg_result_body">Udfordr en chat, og sammenlign scorer på en live rangliste. Dine venner behøver ikke installere noget.</string>
+    <string name="tg_result_cta">Åbn botten</string>
+    <string name="tg_daily_title">Få dagens opgave på Telegram</string>
+    <string name="tg_daily_body">Botten sender dagens opgave og kan minde dig om den hver dag.</string>
+    <string name="tg_daily_cta">Konfigurer</string>
+    <string name="tg_settings_title">Telegram-bot</string>
+    <string name="tg_settings_subtitle">Spil med venner, dagens opgave, grupperanglister</string>
+    <string name="tg_connect_title">Forbind Telegram</string>
+    <string name="tg_connect_subtitle">Brug én konto i appen og i botten</string>
+    <string name="tg_link_confirm_title">Forbind Telegram?</string>
+    <string name="tg_link_confirm_body">Vil du forbinde den Telegram-konto, der sendte dig dette link, med din RiddleVerse-konto?</string>
+    <string name="tg_link_confirm_yes">Forbind</string>
+    <string name="tg_link_confirm_no">Annuller</string>
+    <string name="tg_link_success">Telegram er forbundet</string>
+    <string name="tg_link_failed">Dette link er udløbet eller er allerede brugt. Send /link til botten for at få et nyt.</string>
+    <string name="share_play_link_message">Spil %1$s på RiddleVerse og slå min score: %2$s</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">חידה</string>
+    <string name="riddle_stars_desc">%1$d מתוך %2$d כוכבים</string>
+    <string name="riddle_streak">רצף: %1$d</string>
+    <string name="riddle_streak_desc">תשובות נכונות ברצף: %1$d</string>
+    <string name="riddle_hint_button">רמז %1$d מתוך %2$d</string>
+    <string name="riddle_hint_button_none">אין עוד רמזים</string>
+    <string name="riddle_hint_desc">הצגת רמז %1$d מתוך %2$d. כל רמז מוריד כוכב אחד מהניקוד שלכם.</string>
+    <string name="riddle_hint_none_desc">כל הרמזים מוצגים</string>
+    <string name="riddle_hint_line">רמז %1$d: %2$s</string>
+    <string name="riddle_skip">דילוג</string>
+    <string name="riddle_skip_desc">דילוג על החידה הזו</string>
+    <string name="riddle_reveal">חשיפה</string>
+    <string name="riddle_reveal_desc">חשיפת התשובה</string>
+    <string name="riddle_your_answer">התשובה שלכם</string>
+    <string name="riddle_check">בדיקה</string>
+    <string name="riddle_check_desc">בדיקת התשובה שלכם</string>
+    <string name="riddle_wrong">לא בדיוק. נסו שוב או קחו רמז.</string>
+    <string name="riddle_empty">הקלידו תשובה קודם.</string>
+    <string name="riddle_correct">נכון! התשובה היא %1$s.</string>
+    <string name="riddle_revealed">התשובה היא %1$s.</string>
+    <string name="riddle_stars_result">כוכבים שהרווחתם: %1$d מתוך %2$d (רמזים שנוצלו: %3$d)</string>
+    <string name="riddle_next">החידה הבאה</string>
+    <string name="riddle_share">שיתוף החידה</string>
+    <string name="riddle_share_desc">שיתוף החידה הזו עם חבר</string>
+    <string name="riddle_share_text">מצליחים לפתור את החידה הזו?\n\n%1$s\n\nעוד חידות ב-RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">לחשוף את התשובה?</string>
+    <string name="riddle_confirm_reveal_body">החידה הזו תיחשב כלא פתורה והרצף שלכם יתאפס.</string>
+    <string name="riddle_confirm_skip_title">לדלג על החידה הזו?</string>
+    <string name="riddle_confirm_skip_body">הרצף שלכם יתאפס.</string>
+    <string name="riddle_confirm_yes">כן</string>
+    <string name="riddle_confirm_no">ביטול</string>
+    <string name="riddle_tier_easy">קל</string>
+    <string name="riddle_tier_medium">בינוני</string>
+    <string name="riddle_tier_hard">קשה</string>
+    <string name="riddle_tier_desc">רמת קושי: %1$s</string>
+</resources>

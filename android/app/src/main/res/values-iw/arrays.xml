@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string-array name="puzzle_formats">
+        <item>בחירה מרובה</item>
+        <item>אנגרמה</item>
+        <item>תשבץ</item>
+        <item>תפזורת</item>
+    </string-array>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Jaza kila kisanduku tupu ili kila safu mlalo, kila safu wima na kila boksi liwe na kila tarakimu mara moja tu. Tumia penseli kuandika tarakimu zinazowezekana. Kila fumbo lina suluhisho moja tu.</string>
+    <string name="tut_grid_binary_rules">Jaza kila kisanduku kwa 0 au 1. Tarakimu zinazofanana zisizidi mbili zikiwa pamoja katika safu mlalo au wima, kila safu mlalo na wima ina 0 na 1 kwa idadi sawa, na hakuna safu mlalo mbili (wala safu wima mbili) zinazofanana.</string>
+    <string name="tut_grid_cagemath_rules">Jaza gridi kwa tarakimu ili hakuna inayojirudia katika safu mlalo au wima yoyote. Nambari na alama kwenye kona ya ngome ndizo lengo: tarakimu za ngome lazima zijumlishwe, zitolewe, zizidishwe au zigawanywe kufikia lengo hilo. Ngome yenye nambari tu ni kisanduku kimoja. Tarakimu zinaweza kurudiwa ndani ya ngome ikiwa ziko katika safu mlalo na wima tofauti.</string>
+    <string name="tut_grid_signgrid_rules">Jaza gridi ili hakuna tarakimu inayojirudia katika safu mlalo au wima yoyote. Alama kati ya visanduku viwili inaelekeza kwenye kidogo zaidi: kisanduku kilicho upande mwembamba kina tarakimu ndogo zaidi.</string>
+    <string name="tut_grid_sudoku_tip">Gusa kisanduku, kisha tarakimu. Washa penseli kuandika tarakimu zinazowezekana; makosa 3 humaliza fumbo.</string>
+    <string name="tut_grid_binary_tip">Ikiwa 1 mbili ziko kando kwa kando, visanduku vya pande zote mbili lazima viwe 0.</string>
+    <string name="tut_grid_cagemath_tip">Anza na ngome za kisanduku kimoja na zidisho kubwa, kisha tumia safu mlalo na wima kupunguza zilizobaki.</string>
+    <string name="tut_grid_signgrid_tip">Tarakimu kubwa zaidi haiwezi kamwe kuwa upande mwembamba wa alama.</string>
+    <string name="tut_purchasing_instruction">Kila fumbo linaonyesha usajili: unacholipa na mara ngapi. Kokotoa gharama yake kwa mwaka mmoja kisha ugonge jumla inayolingana. Mfano: 10 kwa mwezi ni 10 × 12 = 120 kwa mwaka.</string>
+    <string name="tut_purchasing_tip">Kila siku × 365, kila wiki × 52, kila mwezi × 12, kila robo mwaka × 4. Vidokezo husaidia, lakini hupunguza alama zako.</string>
+    <string name="starter_instruction">Gusa nambari ili kujaza kisanduku kilichoangaziwa. Kila safu mlalo, safu wima na boksi dogo linahitaji 1, 2, 3 na 4.</string>
+</resources>

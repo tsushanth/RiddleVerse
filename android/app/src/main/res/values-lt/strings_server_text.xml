@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Kuriame jūsų žaidimą</string>
+    <string name="gen_phase_validate">Tikriname žaidimo kokybę</string>
+    <string name="gen_phase_fix">Taisome problemas</string>
+    <string name="gen_phase_polish">Tobuliname žaidimo eigą</string>
+    <string name="gen_phase_verify">Galutinis patikrinimas</string>
+    <string name="gen_phase_package">Pakuojame žaidimą</string>
+    <string name="gen_status_prepare">Ruošiame jūsų žaidimą</string>
+    <string name="gen_status_build_level">Kuriame kitą lygį</string>
+    <string name="gen_status_apply_changes">Taikome jūsų pakeitimus</string>
+    <string name="gen_status_no_issues">Problemų nerasta</string>
+    <string name="gen_status_more_fixes">Reikia daugiau pataisymų</string>
+    <string name="gen_status_runtime_test">Testuojame žaidimą</string>
+    <string name="gen_status_fix_runtime">Taisome testavimo metu rastas klaidas</string>
+    <string name="gen_status_reverify">Tikriname dar kartą</string>
+    <string name="gen_status_save_changes">Išsaugome jūsų pakeitimus</string>
+    <string name="gen_detail_creating_files">Kuriame žaidimo failus pagal jūsų aprašymą</string>
+    <string name="gen_detail_running_checks">Vykdome automatinius kokybės patikrinimus</string>
+    <string name="gen_detail_found_issues">Problemų, kurias reikia išspręsti: %1$d</string>
+    <string name="gen_detail_critical_remaining">Likusių kritinių problemų: %1$d</string>
+    <string name="gen_detail_passed_checks">Žaidimas išlaikė visus kokybės patikrinimus</string>
+    <string name="gen_detail_improving_feel">Geriname žaidimo pojūtį ir išbaigtumą</string>
+    <string name="gen_detail_ensuring_works">Įsitikiname, kad viskas veikia</string>
+    <string name="gen_detail_testing_browser">Testuojame žaidimą be sąsajos veikiančioje naršyklėje</string>
+    <string name="gen_detail_fixing_test_issues">Taisome testavimo metu rastas problemas</string>
+    <string name="gen_detail_checking_fixes">Tikriname, ar pataisymai suveikė</string>
+    <string name="gen_detail_creating_bundle">Kuriame atsisiunčiamą paketą</string>
+    <string name="gen_detail_committing">Išsaugome versijų istorijoje</string>
+    <string name="gen_detail_cloning">Klonuojame žaidimo saugyklą</string>
+    <string name="gen_err_description_required">Aprašykite savo žaidimą.</string>
+    <string name="gen_err_description_too_long">Aprašymas turi būti trumpesnis nei 500 simbolių.</string>
+    <string name="gen_err_free_limit">Išnaudojote visus nemokamus generavimus. Prenumeruokite, kad galėtumėte toliau kurti žaidimus.</string>
+    <string name="gen_err_hourly_limit">Šią valandą išnaudojote visus nemokamus generavimus.</string>
+    <string name="gen_err_insufficient_coins">Neturite pakankamai monetų.</string>
+    <string name="gen_err_build_unavailable">Kūrimo serveris nepasiekiamas arba užimtas. Bandykite dar kartą.</string>
+    <string name="gen_err_connection_lost">Ryšys su kūrimo serveriu nutrūko. Bandykite dar kartą.</string>
+    <string name="gen_err_build_stopped">Kūrimo serveris sustojo, kol žaidimas dar nebuvo paruoštas. Bandykite dar kartą.</string>
+    <string name="gen_err_timeout">Žaidimo generavimas užtruko per ilgai. Išbandykite paprastesnę idėją.</string>
+    <string name="gen_err_generation_failed">Nepavyko sugeneruoti žaidimo. Bandykite dar kartą.</string>
+    <string name="gen_err_server">Mūsų pusėje įvyko klaida. Bandykite dar kartą.</string>
+    <string name="gen_err_not_found">Žaidimas nerastas.</string>
+    <string name="gen_err_not_creator">Tai gali atlikti tik žaidimo kūrėjas.</string>
+    <string name="gen_err_invalid_request">Ši užklausa netinkama. Bandykite dar kartą.</string>
+    <string name="gen_err_variant_busy">Šis lygis jau egzistuoja arba kuriamas.</string>
+    <string name="gen_err_quota">Žaidimų kūrimas šiuo metu pasiekė maksimalią apkrovą. Bandykite vėliau.</string>
+    <string name="gen_err_rate_limited">Per daug užklausų. Bandykite dar kartą šiek tiek vėliau.</string>
+    <string name="gen_err_busy_today">Žaidimų kūrimas šiandien labai apkrautas. Bandykite rytoj.</string>
+    <string name="gen_err_no_files">Nesukurta jokių žaidimo failų. Išbandykite kitą aprašymą.</string>
+</resources>

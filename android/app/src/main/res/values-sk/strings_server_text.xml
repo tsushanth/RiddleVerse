@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Vytvárame vašu hru</string>
+    <string name="gen_phase_validate">Kontrola kvality hry</string>
+    <string name="gen_phase_fix">Oprava problémov</string>
+    <string name="gen_phase_polish">Vylepšovanie hrateľnosti</string>
+    <string name="gen_phase_verify">Záverné overenie</string>
+    <string name="gen_phase_package">Balenie hry</string>
+    <string name="gen_status_prepare">Pripravujeme vašu hru</string>
+    <string name="gen_status_build_level">Vytvárame ďalšiu úroveň</string>
+    <string name="gen_status_apply_changes">Použivame vaše zmeny</string>
+    <string name="gen_status_no_issues">Nenašli sa žiadne problémy</string>
+    <string name="gen_status_more_fixes">Potrebné sú ďalšie opravy</string>
+    <string name="gen_status_runtime_test">Testovanie hry</string>
+    <string name="gen_status_fix_runtime">Oprava chýb zistených pri testovaní</string>
+    <string name="gen_status_reverify">Opätovná kontrola</string>
+    <string name="gen_status_save_changes">Ukladáme vaše zmeny</string>
+    <string name="gen_detail_creating_files">Vytváranie herných súborov podľa vášho popisu</string>
+    <string name="gen_detail_running_checks">Spúšťanie automatických kontrol kvality</string>
+    <string name="gen_detail_found_issues">Problémy na vyriešenie: %1$d</string>
+    <string name="gen_detail_critical_remaining">Zostávajúce kritické problémy: %1$d</string>
+    <string name="gen_detail_passed_checks">Hra prešla všetkými kontrolami kvality</string>
+    <string name="gen_detail_improving_feel">Vylepšovanie herného pocitu a úplnosti</string>
+    <string name="gen_detail_ensuring_works">Overujeme, či všetko funguje</string>
+    <string name="gen_detail_testing_browser">Testovanie hry v bezhlavom prehliadači</string>
+    <string name="gen_detail_fixing_test_issues">Oprava problémov zistených pri testovaní</string>
+    <string name="gen_detail_checking_fixes">Kontrola, či opravy zabrali</string>
+    <string name="gen_detail_creating_bundle">Vytváranie balíka na stiahnutie</string>
+    <string name="gen_detail_committing">Ukladanie do histórie verzií</string>
+    <string name="gen_detail_cloning">Klonovanie repozitára hry</string>
+    <string name="gen_err_description_required">Opíšte svoju hru.</string>
+    <string name="gen_err_description_too_long">Popis musí mať menej ako 500 znakov.</string>
+    <string name="gen_err_free_limit">Využili ste všetky bezplatné generovania. Ak chcete pokračovať vo vytváraní hier, predplaťte si.</string>
+    <string name="gen_err_hourly_limit">V tejto hodine ste využili všetky bezplatné generovania.</string>
+    <string name="gen_err_insufficient_coins">Nemáte dostatok mincí.</string>
+    <string name="gen_err_build_unavailable">Server na vytváranie hier je nedostupný alebo vyťažený. Skúste to znova.</string>
+    <string name="gen_err_connection_lost">Spojenie so serverom na vytváranie hier sa prerušilo. Skúste to znova.</string>
+    <string name="gen_err_build_stopped">Server na vytváranie hier sa zastavil skôr, než bola vaša hra hotová. Skúste to znova.</string>
+    <string name="gen_err_timeout">Generovanie hry vypršalo. Skúste jednoduchší nápad.</string>
+    <string name="gen_err_generation_failed">Hru sa nepodarilo vygenerovať. Skúste to znova.</string>
+    <string name="gen_err_server">Na našej strane sa vyskytla chyba. Skúste to znova.</string>
+    <string name="gen_err_not_found">Hra sa nenašla.</string>
+    <string name="gen_err_not_creator">Toto môže urobiť iba tvorca hry.</string>
+    <string name="gen_err_invalid_request">Táto požiadavka nie je platná. Skúste to znova.</string>
+    <string name="gen_err_variant_busy">Táto úroveň už existuje alebo sa vytvára.</string>
+    <string name="gen_err_quota">Vytváranie hier je momentálne preťažené. Skúste to neskôr.</string>
+    <string name="gen_err_rate_limited">Príliš veľa požiadaviek. Skúste to znova o chvíľu.</string>
+    <string name="gen_err_busy_today">Vytváranie hier je dnes veľmi vyťažené. Skúste to znova zajtra.</string>
+    <string name="gen_err_no_files">Nevytvorili sa žiadne herné súbory. Skúste iný popis.</string>
+</resources>

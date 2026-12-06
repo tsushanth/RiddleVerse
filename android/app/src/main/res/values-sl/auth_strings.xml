@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Predogledna različica</string>
+    <string name="auth_title_sign_in">Prijava</string>
+    <string name="auth_title_create">Ustvari račun</string>
+    <string name="auth_email_hint">E-pošta</string>
+    <string name="auth_password_hint">Geslo</string>
+    <string name="auth_show_password">Pokaži geslo</string>
+    <string name="auth_sign_in">Prijava</string>
+    <string name="auth_create">Ustvari račun</string>
+    <string name="auth_toggle_to_create">Ste novi? Ustvarite račun</string>
+    <string name="auth_toggle_to_sign_in">Že imate račun? Prijavite se</string>
+    <string name="auth_or">ali</string>
+    <string name="auth_loading">Nalaganje</string>
+    <string name="auth_google_config_error">Prijava z Googlom v tej različici ni na voljo. Namesto tega se prijavite z e-pošto in geslom.</string>
+    <string name="auth_confirm_email">Račun je ustvarjen. Preverite e-pošto in ga potrdite, nato se prijavite.</string>
+</resources>

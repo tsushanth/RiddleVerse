@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Гатанка</string>
+    <string name="riddle_stars_desc">%1$d от %2$d звезди</string>
+    <string name="riddle_streak">Серия: %1$d</string>
+    <string name="riddle_streak_desc">Верни отговора поред: %1$d</string>
+    <string name="riddle_hint_button">Подсказка %1$d от %2$d</string>
+    <string name="riddle_hint_button_none">Няма повече подсказки</string>
+    <string name="riddle_hint_desc">Покажи подсказка %1$d от %2$d. Всяка подсказка отнема една звезда от резултата ви.</string>
+    <string name="riddle_hint_none_desc">Всички подсказки са показани</string>
+    <string name="riddle_hint_line">Подсказка %1$d: %2$s</string>
+    <string name="riddle_skip">Пропусни</string>
+    <string name="riddle_skip_desc">Пропусни тази гатанка</string>
+    <string name="riddle_reveal">Покажи</string>
+    <string name="riddle_reveal_desc">Покажи отговора</string>
+    <string name="riddle_your_answer">Вашият отговор</string>
+    <string name="riddle_check">Провери</string>
+    <string name="riddle_check_desc">Проверете отговора си</string>
+    <string name="riddle_wrong">Не съвсем. Опитайте отново или вземете подсказка.</string>
+    <string name="riddle_empty">Първо въведете отговор.</string>
+    <string name="riddle_correct">Вярно! Отговорът е %1$s.</string>
+    <string name="riddle_revealed">Отговорът е %1$s.</string>
+    <string name="riddle_stars_result">Спечелени звезди: %1$d от %2$d (използвани подсказки: %3$d)</string>
+    <string name="riddle_next">Следваща гатанка</string>
+    <string name="riddle_share">Сподели гатанката</string>
+    <string name="riddle_share_desc">Сподели тази гатанка с приятел</string>
+    <string name="riddle_share_text">Можете ли да решите тази гатанка?\n\n%1$s\n\nИграйте още гатанки в RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Да се покаже ли отговорът?</string>
+    <string name="riddle_confirm_reveal_body">Тази гатанка ще се счете за нерешена и серията ви ще бъде нулирана.</string>
+    <string name="riddle_confirm_skip_title">Да се пропусне ли тази гатанка?</string>
+    <string name="riddle_confirm_skip_body">Серията ви ще бъде нулирана.</string>
+    <string name="riddle_confirm_yes">Да</string>
+    <string name="riddle_confirm_no">Отказ</string>
+    <string name="riddle_tier_easy">Лесно</string>
+    <string name="riddle_tier_medium">Средно</string>
+    <string name="riddle_tier_hard">Трудно</string>
+    <string name="riddle_tier_desc">Трудност: %1$s</string>
+</resources>

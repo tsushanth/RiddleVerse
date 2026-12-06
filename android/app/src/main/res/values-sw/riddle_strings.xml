@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Kitendawili</string>
+    <string name="riddle_stars_desc">Nyota %1$d kati ya %2$d</string>
+    <string name="riddle_streak">Mfululizo: %1$d</string>
+    <string name="riddle_streak_desc">Majibu sahihi mfululizo: %1$d</string>
+    <string name="riddle_hint_button">Kidokezo %1$d kati ya %2$d</string>
+    <string name="riddle_hint_button_none">Hakuna vidokezo zaidi</string>
+    <string name="riddle_hint_desc">Onyesha kidokezo %1$d kati ya %2$d. Kila kidokezo huondoa nyota moja kwenye alama zako.</string>
+    <string name="riddle_hint_none_desc">Vidokezo vyote vimeonyeshwa</string>
+    <string name="riddle_hint_line">Kidokezo %1$d: %2$s</string>
+    <string name="riddle_skip">Ruka</string>
+    <string name="riddle_skip_desc">Ruka kitendawili hiki</string>
+    <string name="riddle_reveal">Onyesha</string>
+    <string name="riddle_reveal_desc">Onyesha jibu</string>
+    <string name="riddle_your_answer">Jibu lako</string>
+    <string name="riddle_check">Hakiki</string>
+    <string name="riddle_check_desc">Hakiki jibu lako</string>
+    <string name="riddle_wrong">Bado kidogo. Jaribu tena au chukua kidokezo.</string>
+    <string name="riddle_empty">Andika jibu kwanza.</string>
+    <string name="riddle_correct">Sahihi! Jibu ni %1$s.</string>
+    <string name="riddle_revealed">Jibu ni %1$s.</string>
+    <string name="riddle_stars_result">Nyota ulizopata: %1$d kati ya %2$d (vidokezo vilivyotumika: %3$d)</string>
+    <string name="riddle_next">Kitendawili kinachofuata</string>
+    <string name="riddle_share">Shiriki kitendawili</string>
+    <string name="riddle_share_desc">Shiriki kitendawili hiki na rafiki</string>
+    <string name="riddle_share_text">Unaweza kutegua kitendawili hiki?\n\n%1$s\n\nCheza vitendawili zaidi katika RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Onyesha jibu?</string>
+    <string name="riddle_confirm_reveal_body">Kitendawili hiki kitahesabiwa kama hakijategulewa na mfululizo wako utaanza upya.</string>
+    <string name="riddle_confirm_skip_title">Ruka kitendawili hiki?</string>
+    <string name="riddle_confirm_skip_body">Mfululizo wako utaanza upya.</string>
+    <string name="riddle_confirm_yes">Ndiyo</string>
+    <string name="riddle_confirm_no">Ghairi</string>
+    <string name="riddle_tier_easy">Rahisi</string>
+    <string name="riddle_tier_medium">Wastani</string>
+    <string name="riddle_tier_hard">Ngumu</string>
+    <string name="riddle_tier_desc">Ugumu: %1$s</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Прављење ваше игре</string>
+    <string name="gen_phase_validate">Провера квалитета игре</string>
+    <string name="gen_phase_fix">Исправљање проблема</string>
+    <string name="gen_phase_polish">Дорада играња</string>
+    <string name="gen_phase_verify">Завршна провера</string>
+    <string name="gen_phase_package">Паковање игре</string>
+    <string name="gen_status_prepare">Припрема ваше игре</string>
+    <string name="gen_status_build_level">Прављење следећег нивоа</string>
+    <string name="gen_status_apply_changes">Примена ваших измена</string>
+    <string name="gen_status_no_issues">Нису пронађени проблеми</string>
+    <string name="gen_status_more_fixes">Потребно је још исправки</string>
+    <string name="gen_status_runtime_test">Тестирање игре</string>
+    <string name="gen_status_fix_runtime">Исправљање грешака пронађених при тестирању</string>
+    <string name="gen_status_reverify">Поновна провера</string>
+    <string name="gen_status_save_changes">Чување ваших измена</string>
+    <string name="gen_detail_creating_files">Стварање датотека игре на основу вашег описа</string>
+    <string name="gen_detail_running_checks">Покретање аутоматских провера квалитета</string>
+    <string name="gen_detail_found_issues">Проблеми за решавање: %1$d</string>
+    <string name="gen_detail_critical_remaining">Преостали критични проблеми: %1$d</string>
+    <string name="gen_detail_passed_checks">Игра је прошла све провере квалитета</string>
+    <string name="gen_detail_improving_feel">Побољшање осећаја игре и њене комплетности</string>
+    <string name="gen_detail_ensuring_works">Провера да све ради</string>
+    <string name="gen_detail_testing_browser">Тестирање игре у headless прегледачу</string>
+    <string name="gen_detail_fixing_test_issues">Исправљање проблема пронађених током тестирања</string>
+    <string name="gen_detail_checking_fixes">Провера да ли су исправке успеле</string>
+    <string name="gen_detail_creating_bundle">Прављење пакета за преузимање</string>
+    <string name="gen_detail_committing">Чување у историју верзија</string>
+    <string name="gen_detail_cloning">Клонирање репозиторијума игре</string>
+    <string name="gen_err_description_required">Опишите своју игру.</string>
+    <string name="gen_err_description_too_long">Опис мора имати мање од 500 знакова.</string>
+    <string name="gen_err_free_limit">Искористили сте сва бесплатна генерисања. Претплатите се да бисте наставили да правите игре.</string>
+    <string name="gen_err_hourly_limit">Искористили сте сва бесплатна генерисања у овом сату.</string>
+    <string name="gen_err_insufficient_coins">Немате довољно новчића.</string>
+    <string name="gen_err_build_unavailable">Сервер за прављење је недоступан или заузет. Покушајте поново.</string>
+    <string name="gen_err_connection_lost">Веза са сервером за прављење је прекинута. Покушајте поново.</string>
+    <string name="gen_err_build_stopped">Сервер за прављење је стао пре него што је ваша игра била готова. Покушајте поново.</string>
+    <string name="gen_err_timeout">Истекло је време за прављење игре. Покушајте са једноставнијом идејом.</string>
+    <string name="gen_err_generation_failed">Игру није било могуће направити. Покушајте поново.</string>
+    <string name="gen_err_server">Нешто је пошло наопако на нашој страни. Покушајте поново.</string>
+    <string name="gen_err_not_found">Игра није пронађена.</string>
+    <string name="gen_err_not_creator">Ово може да уради само творац игре.</string>
+    <string name="gen_err_invalid_request">Тај захтев није исправан. Покушајте поново.</string>
+    <string name="gen_err_variant_busy">Овај ниво већ постоји или се прави.</string>
+    <string name="gen_err_quota">Прављење игара је тренутно пренатрпано. Покушајте поново касније.</string>
+    <string name="gen_err_rate_limited">Превише захтева. Покушајте поново након неког времена.</string>
+    <string name="gen_err_busy_today">Прављење игара је данас веома заузето. Покушајте поново сутра.</string>
+    <string name="gen_err_no_files">Нису направљене датотеке игре. Покушајте са другачијим описом.</string>
+</resources>

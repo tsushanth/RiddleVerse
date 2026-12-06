@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Peržiūros versija</string>
+    <string name="auth_title_sign_in">Prisijungimas</string>
+    <string name="auth_title_create">Susikurkite paskyrą</string>
+    <string name="auth_email_hint">El. paštas</string>
+    <string name="auth_password_hint">Slaptažodis</string>
+    <string name="auth_show_password">Rodyti slaptažodį</string>
+    <string name="auth_sign_in">Prisijungti</string>
+    <string name="auth_create">Sukurti paskyrą</string>
+    <string name="auth_toggle_to_create">Naujas vartotojas? Sukurkite paskyrą</string>
+    <string name="auth_toggle_to_sign_in">Jau turite paskyrą? Prisijunkite</string>
+    <string name="auth_or">arba</string>
+    <string name="auth_loading">Įkeliama</string>
+    <string name="auth_google_config_error">Prisijungimas per Google šioje versijoje nepasiekiamas. Prisijunkite naudodami el. paštą ir slaptažodį.</string>
+    <string name="auth_confirm_email">Paskyra sukurta. Patikrinkite el. paštą, patvirtinkite paskyrą ir prisijunkite.</string>
+</resources>

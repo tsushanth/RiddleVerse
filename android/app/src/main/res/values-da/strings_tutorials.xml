@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Udfyld hvert tomt felt, så hver række, hver kolonne og hver boks indeholder hvert ciffer præcis én gang. Brug blyantværktøjet til at notere mulige cifre. Hvert puslespil har præcis én løsning.</string>
+    <string name="tut_grid_binary_rules">Udfyld hvert felt med 0 eller 1. Der må ikke stå mere end to ens cifre ved siden af hinanden i en række eller kolonne, hver række og kolonne har lige så mange 0\'er som 1\'er, og ingen to rækker (eller to kolonner) er ens.</string>
+    <string name="tut_grid_cagemath_rules">Udfyld gitteret med cifre, så ingen gentages i nogen række eller kolonne. Tallet og tegnet i et burs hjørne angiver målet: burets cifre skal kunne lægges sammen, trækkes fra, ganges eller divideres til det. Et bur med kun et tal er ét enkelt felt. Cifre må gentages i et bur, hvis de står i forskellige rækker og kolonner.</string>
+    <string name="tut_grid_signgrid_rules">Udfyld gitteret, så intet ciffer gentages i nogen række eller kolonne. Et tegn mellem to felter peger mod det mindste: feltet ved den smalle ende indeholder det mindste ciffer.</string>
+    <string name="tut_grid_sudoku_tip">Tryk på et felt og derefter på et ciffer. Slå blyanten til for at notere mulige cifre; 3 fejl afslutter puslespillet.</string>
+    <string name="tut_grid_binary_tip">Hvis to 1\'er står side om side, skal felterne i begge ender være 0.</string>
+    <string name="tut_grid_cagemath_tip">Start med bure med ét felt og store produkter, og brug derefter rækker og kolonner til at indsnævre resten.</string>
+    <string name="tut_grid_signgrid_tip">Det største ciffer kan aldrig stå ved den smalle ende af et tegn.</string>
+    <string name="tut_purchasing_instruction">Hvert puslespil viser et abonnement: hvad du betaler, og hvor ofte. Regn ud, hvad det koster på ét år, og tryk på det rigtige beløb. Eksempel: 10 om måneden er 10 × 12 = 120 om året.</string>
+    <string name="tut_purchasing_tip">Dagligt × 365, ugentligt × 52, månedligt × 12, kvartalsvis × 4. Hints hjælper, men de sænker din score.</string>
+    <string name="starter_instruction">Tryk på et tal for at udfylde det markerede felt. Hver række, kolonne og lille boks skal have 1, 2, 3 og 4.</string>
+</resources>

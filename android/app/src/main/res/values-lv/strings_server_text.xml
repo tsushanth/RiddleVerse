@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Veidojam jūsu spēli</string>
+    <string name="gen_phase_validate">Pārbaudām spēles kvalitāti</string>
+    <string name="gen_phase_fix">Labojam problēmas</string>
+    <string name="gen_phase_polish">Pilnveidojam spēles gaitu</string>
+    <string name="gen_phase_verify">Gala pārbaude</string>
+    <string name="gen_phase_package">Iepakojam spēli</string>
+    <string name="gen_status_prepare">Sagatavojam jūsu spēli</string>
+    <string name="gen_status_build_level">Veidojam nākamo līmeni</string>
+    <string name="gen_status_apply_changes">Piemērojam jūsu izmaiņas</string>
+    <string name="gen_status_no_issues">Problēmas netika atrastas</string>
+    <string name="gen_status_more_fixes">Nepieciešami vēl labojumi</string>
+    <string name="gen_status_runtime_test">Testējam spēli</string>
+    <string name="gen_status_fix_runtime">Labojam testēšanā atrastās kļūdas</string>
+    <string name="gen_status_reverify">Pārbaudām vēlreiz</string>
+    <string name="gen_status_save_changes">Saglabājam jūsu izmaiņas</string>
+    <string name="gen_detail_creating_files">Veidojam spēles failus pēc jūsu apraksta</string>
+    <string name="gen_detail_running_checks">Veicam automātiskās kvalitātes pārbaudes</string>
+    <string name="gen_detail_found_issues">Risināmās problēmas: %1$d</string>
+    <string name="gen_detail_critical_remaining">Atlikušās kritiskās problēmas: %1$d</string>
+    <string name="gen_detail_passed_checks">Spēle izturēja visas kvalitātes pārbaudes</string>
+    <string name="gen_detail_improving_feel">Uzlabojam spēles sajūtu un pilnīgumu</string>
+    <string name="gen_detail_ensuring_works">Pārliecināmies, ka viss darbojas</string>
+    <string name="gen_detail_testing_browser">Testējam spēli bezgalvas pārlūkā</string>
+    <string name="gen_detail_fixing_test_issues">Labojam testēšanā atrastās problēmas</string>
+    <string name="gen_detail_checking_fixes">Pārbaudām, vai labojumi palīdzēja</string>
+    <string name="gen_detail_creating_bundle">Veidojam lejupielādējamo pakotni</string>
+    <string name="gen_detail_committing">Saglabājam versiju vēsturē</string>
+    <string name="gen_detail_cloning">Klonējam spēles repozitoriju</string>
+    <string name="gen_err_description_required">Lūdzu, aprakstiet savu spēli.</string>
+    <string name="gen_err_description_too_long">Aprakstam jābūt īsākam par 500 rakstzīmēm.</string>
+    <string name="gen_err_free_limit">Jūs esat izmantojis visus bezmaksas ģenerējumus. Abonējiet, lai turpinātu veidot spēles.</string>
+    <string name="gen_err_hourly_limit">Jūs esat izmantojis visus bezmaksas ģenerējumus šajā stundā.</string>
+    <string name="gen_err_insufficient_coins">Jums nepietiek monētu.</string>
+    <string name="gen_err_build_unavailable">Veidošanas serveris nav pieejams vai ir aizņemts. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="gen_err_connection_lost">Savienojums ar veidošanas serveri tika pārtraukts. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="gen_err_build_stopped">Veidošanas serveris apstājās, pirms jūsu spēle bija gatava. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="gen_err_timeout">Spēles ģenerēšana pārsniedza laika limitu. Izmēģiniet vienkāršāku ideju.</string>
+    <string name="gen_err_generation_failed">Neizdevās ģenerēt spēli. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="gen_err_server">Mūsu pusē radās kļūda. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="gen_err_not_found">Spēle nav atrasta.</string>
+    <string name="gen_err_not_creator">To var darīt tikai spēles veidotājs.</string>
+    <string name="gen_err_invalid_request">Šis pieprasījums nav derīgs. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="gen_err_variant_busy">Šis līmenis jau pastāv vai tiek veidots.</string>
+    <string name="gen_err_quota">Spēļu veidošana šobrīd ir pilnībā noslogota. Lūdzu, mēģiniet vēlāk.</string>
+    <string name="gen_err_rate_limited">Pārāk daudz pieprasījumu. Lūdzu, mēģiniet vēlreiz pēc kāda laika.</string>
+    <string name="gen_err_busy_today">Spēļu veidošana šodien ir ļoti noslogota. Lūdzu, mēģiniet vēlreiz rīt.</string>
+    <string name="gen_err_no_files">Spēles faili netika izveidoti. Izmēģiniet citu aprakstu.</string>
+</resources>

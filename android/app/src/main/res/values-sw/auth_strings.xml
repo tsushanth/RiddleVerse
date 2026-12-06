@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Toleo la majaribio</string>
+    <string name="auth_title_sign_in">Ingia</string>
+    <string name="auth_title_create">Fungua akaunti</string>
+    <string name="auth_email_hint">Barua pepe</string>
+    <string name="auth_password_hint">Nenosiri</string>
+    <string name="auth_show_password">Onyesha nenosiri</string>
+    <string name="auth_sign_in">Ingia</string>
+    <string name="auth_create">Fungua akaunti</string>
+    <string name="auth_toggle_to_create">Mgeni hapa? Fungua akaunti</string>
+    <string name="auth_toggle_to_sign_in">Una akaunti tayari? Ingia</string>
+    <string name="auth_or">au</string>
+    <string name="auth_loading">Inapakia</string>
+    <string name="auth_google_config_error">Kuingia kwa Google hakupatikani katika toleo hili. Tafadhali ingia kwa barua pepe na nenosiri lako badala yake.</string>
+    <string name="auth_confirm_email">Akaunti imefunguliwa. Angalia barua pepe yako ili kuithibitisha, kisha ingia.</string>
+</resources>

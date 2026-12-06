@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Pirmsizlaides versija</string>
+    <string name="auth_title_sign_in">Pierakstīties</string>
+    <string name="auth_title_create">Izveidot kontu</string>
+    <string name="auth_email_hint">E-pasts</string>
+    <string name="auth_password_hint">Parole</string>
+    <string name="auth_show_password">Rādīt paroli</string>
+    <string name="auth_sign_in">Pierakstīties</string>
+    <string name="auth_create">Izveidot kontu</string>
+    <string name="auth_toggle_to_create">Esat jauns? Izveidojiet kontu</string>
+    <string name="auth_toggle_to_sign_in">Jau ir konts? Pierakstieties</string>
+    <string name="auth_or">vai</string>
+    <string name="auth_loading">Notiek ielāde</string>
+    <string name="auth_google_config_error">Pierakstīšanās ar Google šajā versijā nav pieejama. Lūdzu, pierakstieties, izmantojot e-pastu un paroli.</string>
+    <string name="auth_confirm_email">Konts izveidots. Pārbaudiet savu e-pastu, lai to apstiprinātu, un pēc tam pierakstieties.</string>
+</resources>

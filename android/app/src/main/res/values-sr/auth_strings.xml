@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Пробна верзија</string>
+    <string name="auth_title_sign_in">Пријава</string>
+    <string name="auth_title_create">Прављење налога</string>
+    <string name="auth_email_hint">Имејл</string>
+    <string name="auth_password_hint">Лозинка</string>
+    <string name="auth_show_password">Прикажи лозинку</string>
+    <string name="auth_sign_in">Пријави се</string>
+    <string name="auth_create">Направи налог</string>
+    <string name="auth_toggle_to_create">Нисте са нама? Направите налог</string>
+    <string name="auth_toggle_to_sign_in">Већ имате налог? Пријавите се</string>
+    <string name="auth_or">или</string>
+    <string name="auth_loading">Учитавање</string>
+    <string name="auth_google_config_error">Пријава преко Google-а није доступна у овој верзији. Пријавите се помоћу имејла и лозинке.</string>
+    <string name="auth_confirm_email">Налог је направљен. Потврдите га преко имејла, па се пријавите.</string>
+</resources>

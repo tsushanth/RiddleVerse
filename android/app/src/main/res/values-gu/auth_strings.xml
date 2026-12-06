@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">પ્રિવ્યૂ બિલ્ડ</string>
+    <string name="auth_title_sign_in">સાઇન ઇન કરો</string>
+    <string name="auth_title_create">એકાઉન્ટ બનાવો</string>
+    <string name="auth_email_hint">ઇમેઇલ</string>
+    <string name="auth_password_hint">પાસવર્ડ</string>
+    <string name="auth_show_password">પાસવર્ડ બતાવો</string>
+    <string name="auth_sign_in">સાઇન ઇન કરો</string>
+    <string name="auth_create">એકાઉન્ટ બનાવો</string>
+    <string name="auth_toggle_to_create">નવા છો? એકાઉન્ટ બનાવો</string>
+    <string name="auth_toggle_to_sign_in">પહેલેથી એકાઉન્ટ છે? સાઇન ઇન કરો</string>
+    <string name="auth_or">અથવા</string>
+    <string name="auth_loading">લોડ થઈ રહ્યું છે</string>
+    <string name="auth_google_config_error">આ બિલ્ડમાં Google સાઇન-ઇન ઉપલબ્ધ નથી. કૃપા કરીને તેના બદલે તમારા ઇમેઇલ અને પાસવર્ડથી સાઇન ઇન કરો.</string>
+    <string name="auth_confirm_email">એકાઉન્ટ બની ગયું છે. તેને પુષ્ટિ કરવા માટે તમારો ઇમેઇલ તપાસો, પછી સાઇન ઇન કરો.</string>
+</resources>

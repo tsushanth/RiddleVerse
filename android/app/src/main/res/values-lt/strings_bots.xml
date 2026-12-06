@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Žaiskite su draugais per Telegram</string>
+    <string name="tg_result_body">Mesk iššūkį pokalbiui ir palygink rezultatus tiesioginėje lyderių lentelėje. Jūsų draugams nieko diegti nereikia.</string>
+    <string name="tg_result_cta">Atidaryti botą</string>
+    <string name="tg_daily_title">Gaukite dienos galvosūkį per Telegram</string>
+    <string name="tg_daily_body">Botas paskelbia šiandienos galvosūkį ir gali jums priminti kiekvieną dieną.</string>
+    <string name="tg_daily_cta">Nustatyti</string>
+    <string name="tg_settings_title">Telegram botas</string>
+    <string name="tg_settings_subtitle">Žaidimas su draugais, dienos galvosūkis, grupių lyderių lentelės</string>
+    <string name="tg_connect_title">Prijungti Telegram</string>
+    <string name="tg_connect_subtitle">Naudokite vieną paskyrą programoje ir bote</string>
+    <string name="tg_link_confirm_title">Prijungti Telegram?</string>
+    <string name="tg_link_confirm_body">Prijungti Telegram paskyrą, iš kurios gavote šią nuorodą, prie savo RiddleVerse paskyros?</string>
+    <string name="tg_link_confirm_yes">Prijungti</string>
+    <string name="tg_link_confirm_no">Atšaukti</string>
+    <string name="tg_link_success">Telegram prijungtas</string>
+    <string name="tg_link_failed">Ši nuoroda nebegalioja arba jau buvo panaudota. Nusiųskite botui /link, kad gautumėte naują.</string>
+    <string name="share_play_link_message">Žaiskite %1$s per RiddleVerse ir pagerinkite mano rezultatą: %2$s</string>
+</resources>

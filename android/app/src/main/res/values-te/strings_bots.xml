@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegramలో స్నేహితులతో ఆడండి</string>
+    <string name="tg_result_body">ఒక చాట్‌కు సవాలు విసిరి, లైవ్ లీడర్‌బోర్డ్‌లో స్కోర్లను పోల్చండి. మీ స్నేహితులు ఏమీ ఇన్‌స్టాల్ చేయాల్సిన అవసరం లేదు.</string>
+    <string name="tg_result_cta">బాట్‌ను తెరవండి</string>
+    <string name="tg_daily_title">రోజువారీ పజిల్‌ను Telegramలో పొందండి</string>
+    <string name="tg_daily_body">ఈ రోజు పజిల్‌ను బాట్ పోస్ట్ చేస్తుంది, ప్రతిరోజూ గుర్తు కూడా చేయగలదు.</string>
+    <string name="tg_daily_cta">సెటప్ చేయండి</string>
+    <string name="tg_settings_title">Telegram బాట్</string>
+    <string name="tg_settings_subtitle">స్నేహితులతో ఆడండి, రోజువారీ పజిల్, గ్రూప్ లీడర్‌బోర్డ్‌లు</string>
+    <string name="tg_connect_title">Telegramను కనెక్ట్ చేయండి</string>
+    <string name="tg_connect_subtitle">యాప్‌లో, బాట్‌లో ఒకే ఖాతాను ఉపయోగించండి</string>
+    <string name="tg_link_confirm_title">Telegramను కనెక్ట్ చేయాలా?</string>
+    <string name="tg_link_confirm_body">ఈ లింక్‌ను మీకు పంపిన Telegram ఖాతాను మీ RiddleVerse ఖాతాకు కనెక్ట్ చేయాలా?</string>
+    <string name="tg_link_confirm_yes">కనెక్ట్ చేయండి</string>
+    <string name="tg_link_confirm_no">రద్దు చేయండి</string>
+    <string name="tg_link_success">Telegram కనెక్ట్ అయింది</string>
+    <string name="tg_link_failed">ఈ లింక్ గడువు ముగిసింది లేదా ఇప్పటికే ఉపయోగించబడింది. కొత్తది కోసం బాట్‌కు /link పంపండి.</string>
+    <string name="share_play_link_message">RiddleVerse లో %1$s ఆడి నా స్కోర్‌ను అధిగమించండి: %2$s</string>
+</resources>

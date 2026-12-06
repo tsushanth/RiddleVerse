@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">בונים את המשחק שלכם</string>
+    <string name="gen_phase_validate">בודקים את איכות המשחק</string>
+    <string name="gen_phase_fix">מתקנים בעיות</string>
+    <string name="gen_phase_polish">משפרים את המשחיקות</string>
+    <string name="gen_phase_verify">אימות סופי</string>
+    <string name="gen_phase_package">אורזים את המשחק</string>
+    <string name="gen_status_prepare">מכינים את המשחק שלכם</string>
+    <string name="gen_status_build_level">בונים את השלב הבא</string>
+    <string name="gen_status_apply_changes">מחילים את השינויים שלכם</string>
+    <string name="gen_status_no_issues">לא נמצאו בעיות</string>
+    <string name="gen_status_more_fixes">נדרשים עוד תיקונים</string>
+    <string name="gen_status_runtime_test">בודקים את המשחק</string>
+    <string name="gen_status_fix_runtime">מתקנים שגיאות שנמצאו בבדיקה</string>
+    <string name="gen_status_reverify">בודקים שוב</string>
+    <string name="gen_status_save_changes">שומרים את השינויים שלכם</string>
+    <string name="gen_detail_creating_files">יוצרים קובצי משחק לפי התיאור שלכם</string>
+    <string name="gen_detail_running_checks">מריצים בדיקות איכות אוטומטיות</string>
+    <string name="gen_detail_found_issues">בעיות לפתרון: %1$d</string>
+    <string name="gen_detail_critical_remaining">בעיות קריטיות שנותרו: %1$d</string>
+    <string name="gen_detail_passed_checks">המשחק עבר את כל בדיקות האיכות</string>
+    <string name="gen_detail_improving_feel">משפרים את תחושת המשחק ואת שלמותו</string>
+    <string name="gen_detail_ensuring_works">מוודאים שהכול עובד</string>
+    <string name="gen_detail_testing_browser">בודקים את המשחק בדפדפן ללא ממשק</string>
+    <string name="gen_detail_fixing_test_issues">מתקנים בעיות שנמצאו בזמן הבדיקה</string>
+    <string name="gen_detail_checking_fixes">בודקים שהתיקונים עבדו</string>
+    <string name="gen_detail_creating_bundle">יוצרים את החבילה להורדה</string>
+    <string name="gen_detail_committing">שומרים בהיסטוריית הגרסאות</string>
+    <string name="gen_detail_cloning">משכפלים את מאגר המשחק</string>
+    <string name="gen_err_description_required">נא לתאר את המשחק שלכם.</string>
+    <string name="gen_err_description_too_long">התיאור חייב להיות קצר מ-500 תווים.</string>
+    <string name="gen_err_free_limit">ניצלתם את כל היצירות החינמיות שלכם. הירשמו כמנויים כדי להמשיך ליצור משחקים.</string>
+    <string name="gen_err_hourly_limit">ניצלתם את כל היצירות החינמיות שלכם לשעה זו.</string>
+    <string name="gen_err_insufficient_coins">אין לכם מספיק מטבעות.</string>
+    <string name="gen_err_build_unavailable">שרת הבנייה אינו זמין או עמוס. נא לנסות שוב.</string>
+    <string name="gen_err_connection_lost">החיבור לשרת הבנייה אבד. נא לנסות שוב.</string>
+    <string name="gen_err_build_stopped">שרת הבנייה נעצר לפני שהמשחק שלכם היה מוכן. נא לנסות שוב.</string>
+    <string name="gen_err_timeout">יצירת המשחק חרגה מהזמן המותר. נסו רעיון פשוט יותר.</string>
+    <string name="gen_err_generation_failed">לא ניתן היה ליצור את המשחק. נא לנסות שוב.</string>
+    <string name="gen_err_server">משהו השתבש מצידנו. נא לנסות שוב.</string>
+    <string name="gen_err_not_found">המשחק לא נמצא.</string>
+    <string name="gen_err_not_creator">רק יוצר המשחק יכול לבצע פעולה זו.</string>
+    <string name="gen_err_invalid_request">הבקשה אינה תקינה. נא לנסות שוב.</string>
+    <string name="gen_err_variant_busy">השלב הזה כבר קיים או שהוא נבנה כעת.</string>
+    <string name="gen_err_quota">בניית המשחקים עמוסה כרגע. נא לנסות שוב מאוחר יותר.</string>
+    <string name="gen_err_rate_limited">יותר מדי בקשות. נא לנסות שוב בעוד זמן מה.</string>
+    <string name="gen_err_busy_today">יצירת המשחקים עמוסה מאוד היום. נא לנסות שוב מחר.</string>
+    <string name="gen_err_no_files">לא נוצרו קובצי משחק. נסו תיאור אחר.</string>
+</resources>

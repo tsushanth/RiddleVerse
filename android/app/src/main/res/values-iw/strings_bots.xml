@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">שחקו עם חברים ב-Telegram</string>
+    <string name="tg_result_body">אתגרו קבוצת צ\'אט והשוו ניקוד בלוח מובילים חי. החברים שלכם לא צריכים להתקין כלום.</string>
+    <string name="tg_result_cta">פתיחת הבוט</string>
+    <string name="tg_daily_title">קבלו את החידה היומית ב-Telegram</string>
+    <string name="tg_daily_body">הבוט מפרסם את החידה של היום ויכול להזכיר לכם בכל יום.</string>
+    <string name="tg_daily_cta">הגדרה</string>
+    <string name="tg_settings_title">בוט Telegram</string>
+    <string name="tg_settings_subtitle">משחק עם חברים, חידה יומית, לוחות מובילים לקבוצות</string>
+    <string name="tg_connect_title">חיבור Telegram</string>
+    <string name="tg_connect_subtitle">חשבון אחד באפליקציה ובבוט</string>
+    <string name="tg_link_confirm_title">לחבר את Telegram?</string>
+    <string name="tg_link_confirm_body">לחבר את חשבון ה-Telegram ששלח לכם את הקישור הזה לחשבון RiddleVerse שלכם?</string>
+    <string name="tg_link_confirm_yes">חיבור</string>
+    <string name="tg_link_confirm_no">ביטול</string>
+    <string name="tg_link_success">Telegram מחובר</string>
+    <string name="tg_link_failed">הקישור הזה פג תוקף או שכבר נעשה בו שימוש. שלחו /link לבוט כדי לקבל קישור חדש.</string>
+    <string name="share_play_link_message">שחקו ב-%1$s ב-RiddleVerse ונסו לנצח את התוצאה שלי: %2$s</string>
+</resources>

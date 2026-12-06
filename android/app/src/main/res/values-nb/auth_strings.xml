@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Forhåndsversjon</string>
+    <string name="auth_title_sign_in">Logg inn</string>
+    <string name="auth_title_create">Opprett konto</string>
+    <string name="auth_email_hint">E-post</string>
+    <string name="auth_password_hint">Passord</string>
+    <string name="auth_show_password">Vis passord</string>
+    <string name="auth_sign_in">Logg inn</string>
+    <string name="auth_create">Opprett konto</string>
+    <string name="auth_toggle_to_create">Ny her? Opprett en konto</string>
+    <string name="auth_toggle_to_sign_in">Har du allerede en konto? Logg inn</string>
+    <string name="auth_or">eller</string>
+    <string name="auth_loading">Laster</string>
+    <string name="auth_google_config_error">Google-pålogging er ikke tilgjengelig i denne versjonen. Logg inn med e-post og passord i stedet.</string>
+    <string name="auth_confirm_email">Kontoen er opprettet. Sjekk e-posten din for å bekrefte den, og logg deretter inn.</string>
+</resources>

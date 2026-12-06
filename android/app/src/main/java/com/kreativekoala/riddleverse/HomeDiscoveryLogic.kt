@@ -186,7 +186,7 @@ object AppLanguages {
     private const val TAG_ZH_HK = "zh-HK"
 
 
-    /** English (the default resources) plus the 31 translated locales. Keep in sync with xml/locales_config.xml. */
+    /** English (the default resources) plus the 49 translated locales. Keep in sync with xml/locales_config.xml. */
     val ALL: List<AppLanguage> = listOf(
         AppLanguage("en", "English"),
         AppLanguage("es", "Español"),
@@ -219,7 +219,25 @@ object AppLanguages {
         AppLanguage("uk", "Українська"),
         AppLanguage("fa", "فارسی"),
         AppLanguage("ur", "اردو"),
-        AppLanguage("bn", "বাংলা")
+        AppLanguage("bn", "বাংলা"),
+        AppLanguage("he", "עברית"),
+        AppLanguage("da", "Dansk"),
+        AppLanguage("nb", "Norsk bokmål"),
+        AppLanguage("bg", "Български"),
+        AppLanguage("hr", "Hrvatski"),
+        AppLanguage("sk", "Slovenčina"),
+        AppLanguage("sl", "Slovenščina"),
+        AppLanguage("sr", "Српски"),
+        AppLanguage("lt", "Lietuvių"),
+        AppLanguage("lv", "Latviešu"),
+        AppLanguage("ca", "Català"),
+        AppLanguage("ta", "தமிழ்"),
+        AppLanguage("te", "తెలుగు"),
+        AppLanguage("mr", "मराठी"),
+        AppLanguage("gu", "ગુજરાતી"),
+        AppLanguage("kn", "ಕನ್ನಡ"),
+        AppLanguage("ml", "മലയാളം"),
+        AppLanguage("sw", "Kiswahili")
     )
 
     /** Languages written right to left. */
@@ -233,6 +251,8 @@ object AppLanguages {
     fun supportedTagFor(language: String, script: String = "", country: String = ""): String? {
         val lang = when (language.lowercase()) {
             "in" -> "id"
+            "iw" -> "he"
+            "no" -> "nb"
             "fil" -> "tl"
             else -> language.lowercase()
         }

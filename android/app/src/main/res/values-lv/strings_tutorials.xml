@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Aizpildiet visas tukšās rūtiņas tā, lai katrā rindā, katrā kolonnā un katrā blokā katrs cipars būtu tieši vienu reizi. Izmantojiet zīmuļa rīku, lai pierakstītu iespējamos ciparus. Katrai mīklai ir tieši viens risinājums.</string>
+    <string name="tut_grid_binary_rules">Aizpildiet katru rūtiņu ar 0 vai 1. Rindā vai kolonnā nedrīkst blakus atrasties vairāk par diviem vienādiem cipariem, katrā rindā un kolonnā ir vienāds skaits nulles un vieninieku, un nekādas divas rindas (vai divas kolonnas) nedrīkst būt identiskas.</string>
+    <string name="tut_grid_cagemath_rules">Aizpildiet režģi ar cipariem tā, lai neviens neatkārtotos nevienā rindā vai kolonnā. Skaitlis un zīme būra stūrī norāda mērķi: būra cipariem jāsniedz šis rezultāts, tos saskaitot, atņemot, reizinot vai dalot. Būris tikai ar skaitli ir viena rūtiņa. Cipari būrī drīkst atkārtoties, ja tie atrodas dažādās rindās un kolonnās.</string>
+    <string name="tut_grid_signgrid_rules">Aizpildiet režģi tā, lai neviens cipars neatkārtotos nevienā rindā vai kolonnā. Zīme starp divām rūtiņām norāda uz mazāko: rūtiņā šaurajā galā ir mazākais cipars.</string>
+    <string name="tut_grid_sudoku_tip">Pieskarieties rūtiņai, tad ciparam. Ieslēdziet zīmuli, lai atzīmētu iespējamos ciparus; 3 kļūdas beidz mīklu.</string>
+    <string name="tut_grid_binary_tip">Ja blakus ir divi vieninieki, rūtiņām abos galos jābūt 0.</string>
+    <string name="tut_grid_cagemath_tip">Sāciet ar viena lauciņa būriem un lieliem reizinājumiem, tad ar rindām un kolonnām sašauriniet pārējo.</string>
+    <string name="tut_grid_signgrid_tip">Lielākais cipars nekad nevar atrasties zīmes šaurajā galā.</string>
+    <string name="tut_purchasing_instruction">Katra mīkla rāda abonementu: cik maksājat un cik bieži. Aprēķiniet, cik tas izmaksā gadā, un pieskarieties atbilstošajai kopsummai. Piemērs: 10 mēnesī ir 10 × 12 = 120 gadā.</string>
+    <string name="tut_purchasing_tip">Dienā × 365, nedēļā × 52, mēnesī × 12, ceturksnī × 4. Mājieni palīdz, bet samazina jūsu rezultātu.</string>
+    <string name="starter_instruction">Pieskarieties skaitlim, lai aizpildītu iezīmēto rūtiņu. Katrā rindā, kolonnā un mazajā blokā jābūt 1, 2, 3 un 4.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Juga amb amics a Telegram</string>
+    <string name="tg_result_body">Repta un xat i compareu puntuacions en una classificació en directe. Els teus amics no necessiten instal·lar res.</string>
+    <string name="tg_result_cta">Obre el bot</string>
+    <string name="tg_daily_title">Rep el trencaclosques diari a Telegram</string>
+    <string name="tg_daily_body">El bot publica el trencaclosques d\'avui i et pot enviar un recordatori cada dia.</string>
+    <string name="tg_daily_cta">Configura-ho</string>
+    <string name="tg_settings_title">Bot de Telegram</string>
+    <string name="tg_settings_subtitle">Juga amb amics, trencaclosques diari, classificacions de grup</string>
+    <string name="tg_connect_title">Connecta Telegram</string>
+    <string name="tg_connect_subtitle">Fes servir un sol compte a l\'aplicació i al bot</string>
+    <string name="tg_link_confirm_title">Vols connectar Telegram?</string>
+    <string name="tg_link_confirm_body">Vols connectar el compte de Telegram que t\'ha enviat aquest enllaç al teu compte de RiddleVerse?</string>
+    <string name="tg_link_confirm_yes">Connecta</string>
+    <string name="tg_link_confirm_no">Cancel·la</string>
+    <string name="tg_link_success">Telegram connectat</string>
+    <string name="tg_link_failed">Aquest enllaç ha caducat o ja s\'ha utilitzat. Envia /link al bot per obtenir-ne un de nou.</string>
+    <string name="share_play_link_message">Juga a %1$s a RiddleVerse i supera la meva puntuació: %2$s</string>
+</resources>

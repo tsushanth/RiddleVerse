@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Endevinalla</string>
+    <string name="riddle_stars_desc">%1$d de %2$d estrelles</string>
+    <string name="riddle_streak">Ratxa: %1$d</string>
+    <string name="riddle_streak_desc">Respostes correctes seguides: %1$d</string>
+    <string name="riddle_hint_button">Pista %1$d de %2$d</string>
+    <string name="riddle_hint_button_none">No hi ha més pistes</string>
+    <string name="riddle_hint_desc">Mostra la pista %1$d de %2$d. Cada pista et treu una estrella de la puntuació.</string>
+    <string name="riddle_hint_none_desc">Es mostren totes les pistes</string>
+    <string name="riddle_hint_line">Pista %1$d: %2$s</string>
+    <string name="riddle_skip">Omet</string>
+    <string name="riddle_skip_desc">Omet aquesta endevinalla</string>
+    <string name="riddle_reveal">Mostra</string>
+    <string name="riddle_reveal_desc">Mostra la resposta</string>
+    <string name="riddle_your_answer">La teva resposta</string>
+    <string name="riddle_check">Comprova</string>
+    <string name="riddle_check_desc">Comprova la teva resposta</string>
+    <string name="riddle_wrong">No és ben bé això. Torna-ho a provar o demana una pista.</string>
+    <string name="riddle_empty">Escriu primer una resposta.</string>
+    <string name="riddle_correct">Correcte! La resposta és %1$s.</string>
+    <string name="riddle_revealed">La resposta és %1$s.</string>
+    <string name="riddle_stars_result">Estrelles obtingudes: %1$d de %2$d (pistes usades: %3$d)</string>
+    <string name="riddle_next">Següent endevinalla</string>
+    <string name="riddle_share">Comparteix l\'endevinalla</string>
+    <string name="riddle_share_desc">Comparteix aquesta endevinalla amb un amic</string>
+    <string name="riddle_share_text">Pots resoldre aquesta endevinalla?\n\n%1$s\n\nJuga a més endevinalles a RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Vols mostrar la resposta?</string>
+    <string name="riddle_confirm_reveal_body">Aquesta endevinalla es comptarà com a no resolta i la ratxa es reiniciarà.</string>
+    <string name="riddle_confirm_skip_title">Vols ometre aquesta endevinalla?</string>
+    <string name="riddle_confirm_skip_body">La ratxa es reiniciarà.</string>
+    <string name="riddle_confirm_yes">Sí</string>
+    <string name="riddle_confirm_no">Cancel·la</string>
+    <string name="riddle_tier_easy">Fàcil</string>
+    <string name="riddle_tier_medium">Mitjà</string>
+    <string name="riddle_tier_hard">Difícil</string>
+    <string name="riddle_tier_desc">Dificultat: %1$s</string>
+</resources>

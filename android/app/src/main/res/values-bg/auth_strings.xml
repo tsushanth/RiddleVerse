@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Предварителна версия</string>
+    <string name="auth_title_sign_in">Вход</string>
+    <string name="auth_title_create">Създаване на акаунт</string>
+    <string name="auth_email_hint">Имейл</string>
+    <string name="auth_password_hint">Парола</string>
+    <string name="auth_show_password">Показване на паролата</string>
+    <string name="auth_sign_in">Вход</string>
+    <string name="auth_create">Създаване на акаунт</string>
+    <string name="auth_toggle_to_create">Нов ли сте? Създайте акаунт</string>
+    <string name="auth_toggle_to_sign_in">Вече имате акаунт? Влезте</string>
+    <string name="auth_or">или</string>
+    <string name="auth_loading">Зареждане</string>
+    <string name="auth_google_config_error">Входът с Google не е наличен в тази версия. Моля, влезте с имейл и парола.</string>
+    <string name="auth_confirm_email">Акаунтът е създаден. Проверете имейла си, за да го потвърдите, и след това влезте.</string>
+</resources>

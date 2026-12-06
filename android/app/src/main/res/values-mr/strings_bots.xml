@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegram वर मित्रांसोबत खेळा</string>
+    <string name="tg_result_body">एखाद्या चॅटला आव्हान द्या आणि लाइव्ह लीडरबोर्डवर स्कोअरची तुलना करा. तुमच्या मित्रांना काहीही इन्स्टॉल करावे लागत नाही.</string>
+    <string name="tg_result_cta">बॉट उघडा</string>
+    <string name="tg_daily_title">दैनिक कोडे Telegram वर मिळवा</string>
+    <string name="tg_daily_body">बॉट आजचे कोडे पोस्ट करतो आणि तुम्हाला रोज आठवणही करू शकतो.</string>
+    <string name="tg_daily_cta">सेट करा</string>
+    <string name="tg_settings_title">Telegram बॉट</string>
+    <string name="tg_settings_subtitle">मित्रांसोबत खेळा, दैनिक कोडे, ग्रुप लीडरबोर्ड</string>
+    <string name="tg_connect_title">Telegram कनेक्ट करा</string>
+    <string name="tg_connect_subtitle">अॅप आणि बॉटमध्ये एकच खाते वापरा</string>
+    <string name="tg_link_confirm_title">Telegram कनेक्ट करायचे?</string>
+    <string name="tg_link_confirm_body">ज्या Telegram खात्यावरून तुम्हाला ही लिंक पाठवली गेली ते तुमच्या RiddleVerse खात्याशी कनेक्ट करायचे?</string>
+    <string name="tg_link_confirm_yes">कनेक्ट करा</string>
+    <string name="tg_link_confirm_no">रद्द करा</string>
+    <string name="tg_link_success">Telegram कनेक्ट झाले</string>
+    <string name="tg_link_failed">ही लिंक कालबाह्य झाली आहे किंवा आधीच वापरली गेली आहे. नवीन लिंकसाठी बॉटला /link पाठवा.</string>
+    <string name="share_play_link_message">RiddleVerse वर %1$s खेळा आणि माझा स्कोअर मोडा: %2$s</string>
+</resources>
