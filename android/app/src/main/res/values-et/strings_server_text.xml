@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Sinu mängu loomine</string>
+    <string name="gen_phase_validate">Mängu kvaliteedi kontrollimine</string>
+    <string name="gen_phase_fix">Probleemide parandamine</string>
+    <string name="gen_phase_polish">Mängukogemuse lihvimine</string>
+    <string name="gen_phase_verify">Lõplik kontroll</string>
+    <string name="gen_phase_package">Mängu pakendamine</string>
+    <string name="gen_status_prepare">Sinu mängu ettevalmistamine</string>
+    <string name="gen_status_build_level">Järgmise taseme loomine</string>
+    <string name="gen_status_apply_changes">Sinu muudatuste rakendamine</string>
+    <string name="gen_status_no_issues">Probleeme ei leitud</string>
+    <string name="gen_status_more_fixes">Vaja on veel parandusi</string>
+    <string name="gen_status_runtime_test">Mängu testimine</string>
+    <string name="gen_status_fix_runtime">Testimisel leitud vigade parandamine</string>
+    <string name="gen_status_reverify">Uuesti kontrollimine</string>
+    <string name="gen_status_save_changes">Sinu muudatuste salvestamine</string>
+    <string name="gen_detail_creating_files">Mängufailide loomine sinu kirjelduse põhjal</string>
+    <string name="gen_detail_running_checks">Automaatsete kvaliteedikontrollide käivitamine</string>
+    <string name="gen_detail_found_issues">Lahendada tuleb probleeme: %1$d</string>
+    <string name="gen_detail_critical_remaining">Kriitilisi probleeme on veel: %1$d</string>
+    <string name="gen_detail_passed_checks">Mäng läbis kõik kvaliteedikontrollid</string>
+    <string name="gen_detail_improving_feel">Mängutunnetuse ja terviklikkuse parandamine</string>
+    <string name="gen_detail_ensuring_works">Kontrollimine, et kõik töötab</string>
+    <string name="gen_detail_testing_browser">Mängu testimine peata brauseris</string>
+    <string name="gen_detail_fixing_test_issues">Testimisel leitud probleemide parandamine</string>
+    <string name="gen_detail_checking_fixes">Kontrollimine, kas parandused toimisid</string>
+    <string name="gen_detail_creating_bundle">Allalaaditava paketi loomine</string>
+    <string name="gen_detail_committing">Versiooniajalukku salvestamine</string>
+    <string name="gen_detail_cloning">Mängu hoidla kloonimine</string>
+    <string name="gen_err_description_required">Palun kirjelda oma mängu.</string>
+    <string name="gen_err_description_too_long">Kirjeldus peab olema lühem kui 500 tähemärki.</string>
+    <string name="gen_err_free_limit">Oled kasutanud kõik oma tasuta loomiskorrad. Telli tellimus, et mänge edasi luua.</string>
+    <string name="gen_err_hourly_limit">Oled sel tunnil kasutanud kõik oma tasuta loomiskorrad.</string>
+    <string name="gen_err_insufficient_coins">Sul ei ole piisavalt münte.</string>
+    <string name="gen_err_build_unavailable">Ehitusserver ei ole saadaval või on hõivatud. Palun proovi uuesti.</string>
+    <string name="gen_err_connection_lost">Ühendus ehitusserveriga katkes. Palun proovi uuesti.</string>
+    <string name="gen_err_build_stopped">Ehitusserver peatus enne, kui sinu mäng valmis sai. Palun proovi uuesti.</string>
+    <string name="gen_err_timeout">Mängu loomine aegus. Proovi lihtsamat ideed.</string>
+    <string name="gen_err_generation_failed">Mängu loomine ebaõnnestus. Palun proovi uuesti.</string>
+    <string name="gen_err_server">Meie poolel läks midagi valesti. Palun proovi uuesti.</string>
+    <string name="gen_err_not_found">Mängu ei leitud.</string>
+    <string name="gen_err_not_creator">Seda saab teha ainult mängu looja.</string>
+    <string name="gen_err_invalid_request">See päring ei kehti. Palun proovi uuesti.</string>
+    <string name="gen_err_variant_busy">See tase on juba olemas või selle loomine on pooleli.</string>
+    <string name="gen_err_quota">Mängude loomine on praegu täisvõimsusel. Palun proovi hiljem uuesti.</string>
+    <string name="gen_err_rate_limited">Liiga palju päringuid. Palun proovi mõne aja pärast uuesti.</string>
+    <string name="gen_err_busy_today">Mängude loomine on täna väga hõivatud. Palun proovi homme uuesti.</string>
+    <string name="gen_err_no_files">Mängufaile ei loodud. Proovi teistsugust kirjeldust.</string>
+</resources>

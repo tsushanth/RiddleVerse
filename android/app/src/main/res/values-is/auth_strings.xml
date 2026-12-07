@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Forskoðunarútgáfa</string>
+    <string name="auth_title_sign_in">Skrá inn</string>
+    <string name="auth_title_create">Stofna aðgang</string>
+    <string name="auth_email_hint">Netfang</string>
+    <string name="auth_password_hint">Lykilorð</string>
+    <string name="auth_show_password">Sýna lykilorð</string>
+    <string name="auth_sign_in">Skrá inn</string>
+    <string name="auth_create">Stofna aðgang</string>
+    <string name="auth_toggle_to_create">Ný(r) hér? Stofnaðu aðgang</string>
+    <string name="auth_toggle_to_sign_in">Ertu með aðgang? Skráðu þig inn</string>
+    <string name="auth_or">eða</string>
+    <string name="auth_loading">Hleð</string>
+    <string name="auth_google_config_error">Innskráning með Google er ekki í boði í þessari útgáfu. Skráðu þig inn með netfangi og lykilorði í staðinn.</string>
+    <string name="auth_confirm_email">Aðgangur stofnaður. Athugaðu tölvupóstinn þinn til að staðfesta hann og skráðu þig svo inn.</string>
+</resources>

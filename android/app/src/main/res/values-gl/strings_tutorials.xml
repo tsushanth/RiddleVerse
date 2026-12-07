@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Enche cada cela baleira de modo que cada fila, cada columna e cada caixa conteña todos os díxitos exactamente unha vez. Usa o lapis para anotar díxitos candidatos. Cada crebacabezas ten unha única solución.</string>
+    <string name="tut_grid_binary_rules">Enche cada cela con 0 ou 1. Non poden tocarse máis de dous díxitos iguais nunha fila ou columna, cada fila e columna ten tantos 0 como 1, e non pode haber dúas filas (nin dúas columnas) idénticas.</string>
+    <string name="tut_grid_cagemath_rules">Enche a grella con díxitos sen que ningún se repita en ningunha fila nin columna. O número e o signo na esquina dunha gaiola indican o obxectivo: os díxitos da gaiola deben sumar, restar, multiplicar ou dividir ata dar ese valor. Unha gaiola só cun número é unha única cela. Os díxitos poden repetirse dentro dunha gaiola se están en filas e columnas distintas.</string>
+    <string name="tut_grid_signgrid_rules">Enche a grella sen repetir ningún díxito en ningunha fila nin columna. Un signo entre dúas celas apunta á menor: a cela do extremo estreito contén o díxito menor.</string>
+    <string name="tut_grid_sudoku_tip">Toca unha cela e despois un díxito. Activa o lapis para anotar candidatos; con 3 erros remata o crebacabezas.</string>
+    <string name="tut_grid_binary_tip">Se dous 1 están xuntos, as celas de ambos os extremos deben ser 0.</string>
+    <string name="tut_grid_cagemath_tip">Comeza polas gaiolas dunha soa cela e os produtos grandes, e despois usa as filas e columnas para reducir o resto.</string>
+    <string name="tut_grid_signgrid_tip">O díxito máis grande nunca pode estar no extremo estreito dun signo.</string>
+    <string name="tut_purchasing_instruction">Cada crebacabezas mostra unha subscrición: canto pagas e con que frecuencia. Calcula canto custa nun ano e toca o total correspondente. Exemplo: 10 ao mes son 10 × 12 = 120 ao ano.</string>
+    <string name="tut_purchasing_tip">Diario × 365, semanal × 52, mensual × 12, trimestral × 4. As pistas axudan, pero baixan a túa puntuación.</string>
+    <string name="starter_instruction">Toca un número para encher a cela marcada. Cada fila, columna e caixa pequena precisa o 1, o 2, o 3 e o 4.</string>
+</resources>

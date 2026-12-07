@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">ඔබේ ක්‍රීඩාව සාදමින්</string>
+    <string name="gen_phase_validate">ක්‍රීඩාවේ ගුණාත්මකභාවය පරීක්ෂා කරමින්</string>
+    <string name="gen_phase_fix">ගැටලු නිරාකරණය කරමින්</string>
+    <string name="gen_phase_polish">ක්‍රීඩා අත්දැකීම වැඩිදියුණු කරමින්</string>
+    <string name="gen_phase_verify">අවසාන තහවුරු කිරීම</string>
+    <string name="gen_phase_package">ක්‍රීඩාව ඇසුරුම් කරමින්</string>
+    <string name="gen_status_prepare">ඔබේ ක්‍රීඩාව සූදානම් කරමින්</string>
+    <string name="gen_status_build_level">ඊළඟ මට්ටම සාදමින්</string>
+    <string name="gen_status_apply_changes">ඔබේ වෙනස්කම් යොදමින්</string>
+    <string name="gen_status_no_issues">ගැටලු කිසිවක් හමු නොවීය</string>
+    <string name="gen_status_more_fixes">තවත් නිවැරදි කිරීම් අවශ්‍යයි</string>
+    <string name="gen_status_runtime_test">ක්‍රීඩාව පරීක්ෂා කරමින්</string>
+    <string name="gen_status_fix_runtime">පරීක්ෂාවේදී හමු වූ දෝෂ නිවැරදි කරමින්</string>
+    <string name="gen_status_reverify">නැවත පරීක්ෂා කරමින්</string>
+    <string name="gen_status_save_changes">ඔබේ වෙනස්කම් සුරකිමින්</string>
+    <string name="gen_detail_creating_files">ඔබේ විස්තරයෙන් ක්‍රීඩා ගොනු සාදමින්</string>
+    <string name="gen_detail_running_checks">ස්වයංක්‍රීය ගුණාත්මක පරීක්ෂා ක්‍රියාත්මක කරමින්</string>
+    <string name="gen_detail_found_issues">විසඳිය යුතු ගැටලු: %1$d</string>
+    <string name="gen_detail_critical_remaining">ඉතිරි බරපතල ගැටලු: %1$d</string>
+    <string name="gen_detail_passed_checks">ක්‍රීඩාව සියලු ගුණාත්මක පරීක්ෂා සමත් විය</string>
+    <string name="gen_detail_improving_feel">ක්‍රීඩා අත්දැකීම සහ සම්පූර්ණත්වය වැඩිදියුණු කරමින්</string>
+    <string name="gen_detail_ensuring_works">සියල්ල නිසි ලෙස ක්‍රියා කරන බව තහවුරු කරමින්</string>
+    <string name="gen_detail_testing_browser">හෙඩ්ලස් බ්‍රවුසරයක ක්‍රීඩාව පරීක්ෂා කරමින්</string>
+    <string name="gen_detail_fixing_test_issues">පරීක්ෂාවේදී හමු වූ ගැටලු නිවැරදි කරමින්</string>
+    <string name="gen_detail_checking_fixes">නිවැරදි කිරීම් සාර්ථක දැයි පරීක්ෂා කරමින්</string>
+    <string name="gen_detail_creating_bundle">බාගත කළ හැකි පැකේජය සාදමින්</string>
+    <string name="gen_detail_committing">අනුවාද ඉතිහාසයට සුරකිමින්</string>
+    <string name="gen_detail_cloning">ක්‍රීඩා ගබඩාව ක්ලෝන් කරමින්</string>
+    <string name="gen_err_description_required">කරුණාකර ඔබේ ක්‍රීඩාව විස්තර කරන්න.</string>
+    <string name="gen_err_description_too_long">විස්තරය අක්ෂර 500 ට අඩු විය යුතුයි.</string>
+    <string name="gen_err_free_limit">ඔබ ඔබේ නොමිලේ ලැබෙන සියලු සෑදීම් භාවිත කර ඇත. ක්‍රීඩා සෑදීම දිගටම කරගෙන යාමට දායක වන්න.</string>
+    <string name="gen_err_hourly_limit">ඔබ මෙම පැයේ නොමිලේ ලැබෙන සියලු සෑදීම් භාවිත කර ඇත.</string>
+    <string name="gen_err_insufficient_coins">ඔබ සතුව ප්‍රමාණවත් කාසි නොමැත.</string>
+    <string name="gen_err_build_unavailable">නිර්මාණ සේවාදායකය නොමැත, නැතහොත් කාර්යබහුලයි. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_connection_lost">නිර්මාණ සේවාදායකය සමග සම්බන්ධතාව බිඳ වැටුණි. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_build_stopped">ඔබේ ක්‍රීඩාව සූදානම් වීමට පෙර නිර්මාණ සේවාදායකය නතර විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_timeout">ක්‍රීඩාව සෑදීම කල් ඉකුත් විය. සරල අදහසක් උත්සාහ කරන්න.</string>
+    <string name="gen_err_generation_failed">ක්‍රීඩාව සෑදිය නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_server">අපගේ පැත්තෙන් යම් දෝෂයක් සිදු විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_not_found">ක්‍රීඩාව හමු නොවීය.</string>
+    <string name="gen_err_not_creator">මෙය කළ හැක්කේ ක්‍රීඩාවේ නිර්මාතෘට පමණි.</string>
+    <string name="gen_err_invalid_request">එම ඉල්ලීම වලංගු නැත. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_variant_busy">මෙම මට්ටම දැනටමත් පවතී, නැතහොත් සාදමින් පවතී.</string>
+    <string name="gen_err_quota">ක්‍රීඩා නිර්මාණය දැන් ධාරිතාවේ උපරිමයේ පවතී. කරුණාකර පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_rate_limited">ඉල්ලීම් වැඩියි. කරුණාකර ටික වේලාවකින් නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_busy_today">අද ක්‍රීඩා සෑදීම ඉතා කාර්යබහුලයි. කරුණාකර හෙට නැවත උත්සාහ කරන්න.</string>
+    <string name="gen_err_no_files">ක්‍රීඩා ගොනු කිසිවක් සාදා නැත. වෙනස් විස්තරයක් උත්සාහ කරන්න.</string>
+</resources>

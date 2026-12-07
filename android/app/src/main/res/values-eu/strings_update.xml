@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Bertsio berri bat prest dago. Berrabiarazi eguneratzea amaitzeko.</string>
+    <string name="update_ready_restart">Berrabiarazi</string>
+    <string name="update_ready_later">Geroago</string>
+</resources>

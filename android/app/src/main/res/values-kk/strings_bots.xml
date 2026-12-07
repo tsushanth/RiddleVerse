@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegram-да достармен ойнаңыз</string>
+    <string name="tg_result_body">Чатқа сынақ тастап, нәтижелерді тікелей көшбасшылар тақтасында салыстырыңыз. Достарыңызға ештеңе орнатудың қажеті жоқ.</string>
+    <string name="tg_result_cta">Ботты ашу</string>
+    <string name="tg_daily_title">Күнделікті жұмбақты Telegram-да алыңыз</string>
+    <string name="tg_daily_body">Бот бүгінгі жұмбақты жариялайды және күн сайын еске сала алады.</string>
+    <string name="tg_daily_cta">Баптау</string>
+    <string name="tg_settings_title">Telegram боты</string>
+    <string name="tg_settings_subtitle">Достармен ойнау, күнделікті жұмбақ, топтық көшбасшылар тақталары</string>
+    <string name="tg_connect_title">Telegram қосу</string>
+    <string name="tg_connect_subtitle">Қолданбада да, ботта да бір аккаунтты пайдаланыңыз</string>
+    <string name="tg_link_confirm_title">Telegram қосылсын ба?</string>
+    <string name="tg_link_confirm_body">Осы сілтемені жіберген Telegram аккаунтын RiddleVerse аккаунтыңызға қосасыз ба?</string>
+    <string name="tg_link_confirm_yes">Қосу</string>
+    <string name="tg_link_confirm_no">Бас тарту</string>
+    <string name="tg_link_success">Telegram қосылды</string>
+    <string name="tg_link_failed">Бұл сілтеменің мерзімі аяқталған немесе ол бұрын қолданылған. Жаңасын алу үшін ботқа /link жіберіңіз.</string>
+    <string name="share_play_link_message">RiddleVerse-те %1$s ойнап, менің нәтижемнен асып көріңіз: %2$s</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Creando o teu xogo</string>
+    <string name="gen_phase_validate">Comprobando a calidade do xogo</string>
+    <string name="gen_phase_fix">Corrixindo problemas</string>
+    <string name="gen_phase_polish">Puliendo a xogabilidade</string>
+    <string name="gen_phase_verify">Verificación final</string>
+    <string name="gen_phase_package">Empaquetando o xogo</string>
+    <string name="gen_status_prepare">Preparando o teu xogo</string>
+    <string name="gen_status_build_level">Creando o seguinte nivel</string>
+    <string name="gen_status_apply_changes">Aplicando os teus cambios</string>
+    <string name="gen_status_no_issues">Non se atoparon problemas</string>
+    <string name="gen_status_more_fixes">Faltan máis correccións</string>
+    <string name="gen_status_runtime_test">Probando o xogo</string>
+    <string name="gen_status_fix_runtime">Corrixindo os erros atopados na proba</string>
+    <string name="gen_status_reverify">Comprobando de novo</string>
+    <string name="gen_status_save_changes">Gardando os teus cambios</string>
+    <string name="gen_detail_creating_files">Creando os ficheiros do xogo a partir da túa descrición</string>
+    <string name="gen_detail_running_checks">Executando comprobacións de calidade automáticas</string>
+    <string name="gen_detail_found_issues">Problemas por resolver: %1$d</string>
+    <string name="gen_detail_critical_remaining">Problemas críticos pendentes: %1$d</string>
+    <string name="gen_detail_passed_checks">O xogo superou todas as comprobacións de calidade</string>
+    <string name="gen_detail_improving_feel">Mellorando a sensación de xogo e que estea completo</string>
+    <string name="gen_detail_ensuring_works">Asegurando que todo funcione</string>
+    <string name="gen_detail_testing_browser">Probando o xogo nun navegador sen interface</string>
+    <string name="gen_detail_fixing_test_issues">Corrixindo os problemas atopados durante a proba</string>
+    <string name="gen_detail_checking_fixes">Comprobando que as correccións funcionaron</string>
+    <string name="gen_detail_creating_bundle">Creando o paquete descargable</string>
+    <string name="gen_detail_committing">Gardando no historial de versións</string>
+    <string name="gen_detail_cloning">Clonando o repositorio do xogo</string>
+    <string name="gen_err_description_required">Describe o teu xogo, por favor.</string>
+    <string name="gen_err_description_too_long">A descrición debe ter menos de 500 caracteres.</string>
+    <string name="gen_err_free_limit">Utilizaches todas as túas xeracións gratuítas. Subscríbete para seguir creando xogos.</string>
+    <string name="gen_err_hourly_limit">Utilizaches todas as túas xeracións gratuítas desta hora.</string>
+    <string name="gen_err_insufficient_coins">Non tes moedas suficientes.</string>
+    <string name="gen_err_build_unavailable">O servidor de creación non está dispoñible ou está ocupado. Téntao de novo.</string>
+    <string name="gen_err_connection_lost">Perdeuse a conexión co servidor de creación. Téntao de novo.</string>
+    <string name="gen_err_build_stopped">O servidor de creación detívose antes de que o teu xogo estivese listo. Téntao de novo.</string>
+    <string name="gen_err_timeout">A xeración do xogo esgotou o tempo. Proba cunha idea máis sinxela.</string>
+    <string name="gen_err_generation_failed">Non se puido xerar o xogo. Téntao de novo.</string>
+    <string name="gen_err_server">Algo saíu mal pola nosa parte. Téntao de novo.</string>
+    <string name="gen_err_not_found">Non se atopou o xogo.</string>
+    <string name="gen_err_not_creator">Só o creador do xogo pode facer isto.</string>
+    <string name="gen_err_invalid_request">Esa solicitude non é válida. Téntao de novo.</string>
+    <string name="gen_err_variant_busy">Este nivel xa existe ou está a crearse.</string>
+    <string name="gen_err_quota">A creación de xogos está ao límite agora mesmo. Téntao de novo máis tarde.</string>
+    <string name="gen_err_rate_limited">Demasiadas solicitudes. Téntao de novo dentro dun tempo.</string>
+    <string name="gen_err_busy_today">A creación de xogos ten moita demanda hoxe. Téntao de novo mañá.</string>
+    <string name="gen_err_no_files">Non se creou ningún ficheiro do xogo. Proba cunha descrición diferente.</string>
+</resources>

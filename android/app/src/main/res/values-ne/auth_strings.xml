@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">प्रिभ्यू संस्करण</string>
+    <string name="auth_title_sign_in">साइन इन गर्नुहोस्</string>
+    <string name="auth_title_create">खाता बनाउनुहोस्</string>
+    <string name="auth_email_hint">इमेल</string>
+    <string name="auth_password_hint">पासवर्ड</string>
+    <string name="auth_show_password">पासवर्ड देखाउनुहोस्</string>
+    <string name="auth_sign_in">साइन इन गर्नुहोस्</string>
+    <string name="auth_create">खाता बनाउनुहोस्</string>
+    <string name="auth_toggle_to_create">नयाँ हुनुहुन्छ? खाता बनाउनुहोस्</string>
+    <string name="auth_toggle_to_sign_in">पहिले नै खाता छ? साइन इन गर्नुहोस्</string>
+    <string name="auth_or">वा</string>
+    <string name="auth_loading">लोड हुँदैछ</string>
+    <string name="auth_google_config_error">यो संस्करणमा Google साइन इन उपलब्ध छैन। कृपया इमेल र पासवर्डले साइन इन गर्नुहोस्।</string>
+    <string name="auth_confirm_email">खाता बनाइयो। पुष्टि गर्न आफ्नो इमेल जाँच गर्नुहोस्, त्यसपछि साइन इन गर्नुहोस्।</string>
+</resources>

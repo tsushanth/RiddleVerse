@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Jokatu lagunekin Telegramen</string>
+    <string name="tg_result_body">Erronka egin txat bati eta alderatu puntuazioak zuzeneko sailkapen batean. Zure lagunek ez dute ezer instalatu behar.</string>
+    <string name="tg_result_cta">Ireki bota</string>
+    <string name="tg_daily_title">Jaso eguneko puzzlea Telegramen</string>
+    <string name="tg_daily_body">Botak gaurko puzzlea argitaratzen du eta egunero gogorarazi diezazuke.</string>
+    <string name="tg_daily_cta">Konfiguratu</string>
+    <string name="tg_settings_title">Telegram bota</string>
+    <string name="tg_settings_subtitle">Jokatu lagunekin, eguneko puzzlea, taldeen sailkapenak</string>
+    <string name="tg_connect_title">Konektatu Telegram</string>
+    <string name="tg_connect_subtitle">Erabili kontu bat aplikazioan eta botean</string>
+    <string name="tg_link_confirm_title">Telegram konektatu?</string>
+    <string name="tg_link_confirm_body">Esteka hau bidali dizun Telegram kontua zure RiddleVerse kontuarekin konektatu nahi duzu?</string>
+    <string name="tg_link_confirm_yes">Konektatu</string>
+    <string name="tg_link_confirm_no">Utzi</string>
+    <string name="tg_link_success">Telegram konektatuta</string>
+    <string name="tg_link_failed">Esteka hau iraungi da edo lehendik erabilita dago. Bidali /link botari berri bat lortzeko.</string>
+    <string name="share_play_link_message">Jokatu %1$s RiddleVerse-en eta gainditu nire puntuazioa: %2$s</string>
+</resources>

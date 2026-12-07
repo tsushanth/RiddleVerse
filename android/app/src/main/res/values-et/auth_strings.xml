@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Eelversioon</string>
+    <string name="auth_title_sign_in">Logi sisse</string>
+    <string name="auth_title_create">Loo konto</string>
+    <string name="auth_email_hint">E-post</string>
+    <string name="auth_password_hint">Parool</string>
+    <string name="auth_show_password">Näita parooli</string>
+    <string name="auth_sign_in">Logi sisse</string>
+    <string name="auth_create">Loo konto</string>
+    <string name="auth_toggle_to_create">Oled uus? Loo konto</string>
+    <string name="auth_toggle_to_sign_in">Konto juba olemas? Logi sisse</string>
+    <string name="auth_or">või</string>
+    <string name="auth_loading">Laadimine</string>
+    <string name="auth_google_config_error">Google\'i sisselogimine pole selles versioonis saadaval. Palun logi selle asemel sisse e-posti ja parooliga.</string>
+    <string name="auth_confirm_email">Konto on loodud. Kinnita see oma e-posti kaudu ja logi seejärel sisse.</string>
+</resources>

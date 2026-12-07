@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Hai unha nova versión lista. Reinicia para rematar a actualización.</string>
+    <string name="update_ready_restart">Reiniciar</string>
+    <string name="update_ready_later">Máis tarde</string>
+</resources>

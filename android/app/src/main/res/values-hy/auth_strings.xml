@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Նախնական տարբերակ</string>
+    <string name="auth_title_sign_in">Մուտք</string>
+    <string name="auth_title_create">Ստեղծել հաշիվ</string>
+    <string name="auth_email_hint">Էլ. փոստ</string>
+    <string name="auth_password_hint">Գաղտնաբառ</string>
+    <string name="auth_show_password">Ցուցադրել գաղտնաբառը</string>
+    <string name="auth_sign_in">Մուտք գործել</string>
+    <string name="auth_create">Ստեղծել հաշիվ</string>
+    <string name="auth_toggle_to_create">Առաջին անգա՞մ եք այստեղ։ Ստեղծեք հաշիվ</string>
+    <string name="auth_toggle_to_sign_in">Արդեն ունե՞ք հաշիվ։ Մուտք գործեք</string>
+    <string name="auth_or">կամ</string>
+    <string name="auth_loading">Բեռնվում է</string>
+    <string name="auth_google_config_error">Google-ով մուտքն այս տարբերակում հասանելի չէ։ Խնդրում ենք մուտք գործել էլ. փոստով և գաղտնաբառով։</string>
+    <string name="auth_confirm_email">Հաշիվը ստեղծվեց։ Հաստատեք այն էլ. փոստով, ապա մուտք գործեք։</string>
+</resources>

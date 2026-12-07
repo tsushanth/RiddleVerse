@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Bou tans jou speletjie</string>
+    <string name="gen_phase_validate">Ggehalte van speletjie word nagegaan</string>
+    <string name="gen_phase_fix">Los probleme op</string>
+    <string name="gen_phase_polish">Verfyn speelervaring</string>
+    <string name="gen_phase_verify">Finale verifiëring</string>
+    <string name="gen_phase_package">Verpak speletjie</string>
+    <string name="gen_status_prepare">Berei jou speletjie voor</string>
+    <string name="gen_status_build_level">Bou die volgende vlak</string>
+    <string name="gen_status_apply_changes">Pas jou veranderinge toe</string>
+    <string name="gen_status_no_issues">Geen probleme gevind nie</string>
+    <string name="gen_status_more_fixes">Meer regstellings nodig</string>
+    <string name="gen_status_runtime_test">Toets die speletjie</string>
+    <string name="gen_status_fix_runtime">Los foute op wat tydens toetsing gevind is</string>
+    <string name="gen_status_reverify">Kyk weer na</string>
+    <string name="gen_status_save_changes">Stoor jou veranderinge</string>
+    <string name="gen_detail_creating_files">Skep speletjielêers uit jou beskrywing</string>
+    <string name="gen_detail_running_checks">Voer outomatiese gehaltekontroles uit</string>
+    <string name="gen_detail_found_issues">Probleme om op te los: %1$d</string>
+    <string name="gen_detail_critical_remaining">Kritieke probleme oor: %1$d</string>
+    <string name="gen_detail_passed_checks">Die speletjie het alle gehaltekontroles geslaag</string>
+    <string name="gen_detail_improving_feel">Verbeter speelgevoel en volledigheid</string>
+    <string name="gen_detail_ensuring_works">Maak seker alles werk</string>
+    <string name="gen_detail_testing_browser">Toets die speletjie in \'n headless-blaaier</string>
+    <string name="gen_detail_fixing_test_issues">Los probleme op wat tydens toetsing gevind is</string>
+    <string name="gen_detail_checking_fixes">Kyk of die regstellings gewerk het</string>
+    <string name="gen_detail_creating_bundle">Skep die aflaaibare bundel</string>
+    <string name="gen_detail_committing">Stoor in weergawegeskiedenis</string>
+    <string name="gen_detail_cloning">Kloon die speletjie-bewaarplek</string>
+    <string name="gen_err_description_required">Beskryf asseblief jou speletjie.</string>
+    <string name="gen_err_description_too_long">Die beskrywing moet minder as 500 karakters wees.</string>
+    <string name="gen_err_free_limit">Jy het al jou gratis generasies gebruik. Teken in om speletjies te bly skep.</string>
+    <string name="gen_err_hourly_limit">Jy het al jou gratis generasies vir hierdie uur gebruik.</string>
+    <string name="gen_err_insufficient_coins">Jy het nie genoeg munte nie.</string>
+    <string name="gen_err_build_unavailable">Die bouer-bediener is onbeskikbaar of besig. Probeer asseblief weer.</string>
+    <string name="gen_err_connection_lost">Die verbinding met die bouer-bediener is verbreek. Probeer asseblief weer.</string>
+    <string name="gen_err_build_stopped">Die bouer-bediener het gestop voordat jou speletjie gereed was. Probeer asseblief weer.</string>
+    <string name="gen_err_timeout">Speletjie-generering het uitgetel. Probeer \'n eenvoudiger idee.</string>
+    <string name="gen_err_generation_failed">Kon nie die speletjie genereer nie. Probeer asseblief weer.</string>
+    <string name="gen_err_server">Iets het aan ons kant verkeerd gegaan. Probeer asseblief weer.</string>
+    <string name="gen_err_not_found">Speletjie nie gevind nie.</string>
+    <string name="gen_err_not_creator">Slegs die speletjie se skepper kan dit doen.</string>
+    <string name="gen_err_invalid_request">Daardie versoek is ongeldig. Probeer asseblief weer.</string>
+    <string name="gen_err_variant_busy">Hierdie vlak bestaan reeds of word tans gebou.</string>
+    <string name="gen_err_quota">Speletjiebou is tans op kapasiteit. Probeer asseblief later weer.</string>
+    <string name="gen_err_rate_limited">Te veel versoeke. Probeer asseblief oor \'n rukkie weer.</string>
+    <string name="gen_err_busy_today">Speletjieskepping is vandag baie besig. Probeer asseblief môre weer.</string>
+    <string name="gen_err_no_files">Geen speletjielêers is geskep nie. Probeer \'n ander beskrywing.</string>
+</resources>

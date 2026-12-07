@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Прадваральная зборка</string>
+    <string name="auth_title_sign_in">Увайсці</string>
+    <string name="auth_title_create">Стварыць уліковы запіс</string>
+    <string name="auth_email_hint">Эл. пошта</string>
+    <string name="auth_password_hint">Пароль</string>
+    <string name="auth_show_password">Паказаць пароль</string>
+    <string name="auth_sign_in">Увайсці</string>
+    <string name="auth_create">Стварыць уліковы запіс</string>
+    <string name="auth_toggle_to_create">Упершыню тут? Стварыце ўліковы запіс</string>
+    <string name="auth_toggle_to_sign_in">Ужо ёсць уліковы запіс? Увайдзіце</string>
+    <string name="auth_or">або</string>
+    <string name="auth_loading">Загрузка</string>
+    <string name="auth_google_config_error">Уваход праз Google недаступны ў гэтай зборцы. Увайдзіце з дапамогай эл. пошты і пароля.</string>
+    <string name="auth_confirm_email">Уліковы запіс створаны. Праверце пошту, каб пацвердзіць яго, а потым увайдзіце.</string>
+</resources>

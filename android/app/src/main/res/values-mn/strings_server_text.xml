@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Таны тоглоомыг бүтээж байна</string>
+    <string name="gen_phase_validate">Тоглоомын чанарыг шалгаж байна</string>
+    <string name="gen_phase_fix">Алдааг засаж байна</string>
+    <string name="gen_phase_polish">Тоглоомын явцыг сайжруулж байна</string>
+    <string name="gen_phase_verify">Эцсийн баталгаажуулалт</string>
+    <string name="gen_phase_package">Тоглоомыг багцалж байна</string>
+    <string name="gen_status_prepare">Таны тоглоомыг бэлтгэж байна</string>
+    <string name="gen_status_build_level">Дараагийн түвшнийг бүтээж байна</string>
+    <string name="gen_status_apply_changes">Таны өөрчлөлтийг хэрэгжүүлж байна</string>
+    <string name="gen_status_no_issues">Алдаа олдсонгүй</string>
+    <string name="gen_status_more_fixes">Нэмэлт засвар шаардлагатай</string>
+    <string name="gen_status_runtime_test">Тоглоомыг турших явц</string>
+    <string name="gen_status_fix_runtime">Туршилтаар илэрсэн алдааг засаж байна</string>
+    <string name="gen_status_reverify">Дахин шалгаж байна</string>
+    <string name="gen_status_save_changes">Таны өөрчлөлтийг хадгалж байна</string>
+    <string name="gen_detail_creating_files">Таны тайлбараас тоглоомын файлуудыг үүсгэж байна</string>
+    <string name="gen_detail_running_checks">Чанарын автомат шалгалтыг ажиллуулж байна</string>
+    <string name="gen_detail_found_issues">Засах асуудал: %1$d</string>
+    <string name="gen_detail_critical_remaining">Үлдсэн ноцтой асуудал: %1$d</string>
+    <string name="gen_detail_passed_checks">Тоглоом чанарын бүх шалгалтыг давлаа</string>
+    <string name="gen_detail_improving_feel">Тоглоомын мэдрэмж болон бүрэн байдлыг сайжруулж байна</string>
+    <string name="gen_detail_ensuring_works">Бүх зүйл ажиллаж байгааг шалгаж байна</string>
+    <string name="gen_detail_testing_browser">Тоглоомыг headless хөтөч дээр турших явц</string>
+    <string name="gen_detail_fixing_test_issues">Туршилтаар илэрсэн асуудлыг засаж байна</string>
+    <string name="gen_detail_checking_fixes">Засвар үр дүнтэй болсныг шалгаж байна</string>
+    <string name="gen_detail_creating_bundle">Татаж авах багцыг үүсгэж байна</string>
+    <string name="gen_detail_committing">Хувилбарын түүхэнд хадгалж байна</string>
+    <string name="gen_detail_cloning">Тоглоомын репозиторийг хуулж байна</string>
+    <string name="gen_err_description_required">Тоглоомоо тайлбарлана уу.</string>
+    <string name="gen_err_description_too_long">Тайлбар 500 тэмдэгтээс бага байх ёстой.</string>
+    <string name="gen_err_free_limit">Та үнэгүй үүсгэх эрхээ бүгдийг ашиглажээ. Тоглоом үргэлжлүүлэн бүтээхийн тулд захиалга авна уу.</string>
+    <string name="gen_err_hourly_limit">Та энэ цагийн үнэгүй үүсгэх эрхээ бүгдийг ашиглажээ.</string>
+    <string name="gen_err_insufficient_coins">Таны зоос хүрэлцэхгүй байна.</string>
+    <string name="gen_err_build_unavailable">Бүтээх сервер ашиглах боломжгүй эсвэл завгүй байна. Дахин оролдоно уу.</string>
+    <string name="gen_err_connection_lost">Бүтээх серверийн холболт тасарлаа. Дахин оролдоно уу.</string>
+    <string name="gen_err_build_stopped">Таны тоглоом бэлэн болохоос өмнө бүтээх сервер зогслоо. Дахин оролдоно уу.</string>
+    <string name="gen_err_timeout">Тоглоом үүсгэх хугацаа дууслаа. Илүү энгийн санаа туршиж үзнэ үү.</string>
+    <string name="gen_err_generation_failed">Тоглоомыг үүсгэж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="gen_err_server">Манай талд алдаа гарлаа. Дахин оролдоно уу.</string>
+    <string name="gen_err_not_found">Тоглоом олдсонгүй.</string>
+    <string name="gen_err_not_creator">Үүнийг зөвхөн тоглоомын эзэн хийх боломжтой.</string>
+    <string name="gen_err_invalid_request">Энэ хүсэлт буруу байна. Дахин оролдоно уу.</string>
+    <string name="gen_err_variant_busy">Энэ түвшин аль хэдийн байгаа эсвэл бүтээгдэж байна.</string>
+    <string name="gen_err_quota">Тоглоом бүтээх хүчин чадал одоогоор дүүрсэн байна. Дараа дахин оролдоно уу.</string>
+    <string name="gen_err_rate_limited">Хэт олон хүсэлт илгээлээ. Түр хүлээгээд дахин оролдоно уу.</string>
+    <string name="gen_err_busy_today">Өнөөдөр тоглоом бүтээх хүсэлт маш их байна. Маргааш дахин оролдоно уу.</string>
+    <string name="gen_err_no_files">Тоглоомын файл үүссэнгүй. Өөр тайлбар туршиж үзнэ үү.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Nova verzija je spremna. Ponovo pokrenite aplikaciju da završite ažuriranje.</string>
+    <string name="update_ready_restart">Ponovo pokreni</string>
+    <string name="update_ready_later">Kasnije</string>
+</resources>

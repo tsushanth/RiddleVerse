@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Найзуудтайгаа Telegram дээр тоглоорой</string>
+    <string name="tg_result_body">Чатыг сорьж, оноогоо шууд тэргүүлэгчдийн жагсаалтаар харьцуулаарай. Таны найзууд юу ч суулгах шаардлагагүй.</string>
+    <string name="tg_result_cta">Ботыг нээх</string>
+    <string name="tg_daily_title">Өдрийн оньсогыг Telegram дээр аваарай</string>
+    <string name="tg_daily_body">Бот өнөөдрийн оньсогыг нийтэлж, өдөр бүр сануулж чадна.</string>
+    <string name="tg_daily_cta">Тохируулах</string>
+    <string name="tg_settings_title">Telegram бот</string>
+    <string name="tg_settings_subtitle">Найзуудтайгаа тоглох, өдрийн оньсого, группийн тэргүүлэгчдийн жагсаалт</string>
+    <string name="tg_connect_title">Telegram холбох</string>
+    <string name="tg_connect_subtitle">Апп болон бот дээр нэг бүртгэл ашиглах</string>
+    <string name="tg_link_confirm_title">Telegram холбох уу?</string>
+    <string name="tg_link_confirm_body">Танд энэ холбоосыг илгээсэн Telegram бүртгэлийг RiddleVerse бүртгэлтэйгээ холбох уу?</string>
+    <string name="tg_link_confirm_yes">Холбох</string>
+    <string name="tg_link_confirm_no">Цуцлах</string>
+    <string name="tg_link_success">Telegram холбогдлоо</string>
+    <string name="tg_link_failed">Энэ холбоосын хугацаа дууссан эсвэл аль хэдийн ашиглагдсан байна. Шинэ холбоос авахын тулд бот руу /link гэж илгээнэ үү.</string>
+    <string name="share_play_link_message">RiddleVerse дээр %1$s тоглоод миний оноог ний: %2$s</string>
+</resources>

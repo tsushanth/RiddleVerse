@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">წინასწარი ვერსია</string>
+    <string name="auth_title_sign_in">შესვლა</string>
+    <string name="auth_title_create">ანგარიშის შექმნა</string>
+    <string name="auth_email_hint">ელფოსტა</string>
+    <string name="auth_password_hint">პაროლი</string>
+    <string name="auth_show_password">პაროლის ჩვენება</string>
+    <string name="auth_sign_in">შესვლა</string>
+    <string name="auth_create">ანგარიშის შექმნა</string>
+    <string name="auth_toggle_to_create">ახალი ხართ? შექმენით ანგარიში</string>
+    <string name="auth_toggle_to_sign_in">უკვე გაქვთ ანგარიში? შედით</string>
+    <string name="auth_or">ან</string>
+    <string name="auth_loading">იტვირთება</string>
+    <string name="auth_google_config_error">Google-ით შესვლა ამ ვერსიაში მიუწვდომელია. გთხოვთ, ამის ნაცვლად შედით ელფოსტითა და პაროლით.</string>
+    <string name="auth_confirm_email">ანგარიში შეიქმნა. დაადასტურეთ ელფოსტაზე და შემდეგ შედით.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Алдын ала қарау нұсқасы</string>
+    <string name="auth_title_sign_in">Кіру</string>
+    <string name="auth_title_create">Тіркелгі жасау</string>
+    <string name="auth_email_hint">Электрондық пошта</string>
+    <string name="auth_password_hint">Құпия сөз</string>
+    <string name="auth_show_password">Құпия сөзді көрсету</string>
+    <string name="auth_sign_in">Кіру</string>
+    <string name="auth_create">Тіркелгі жасау</string>
+    <string name="auth_toggle_to_create">Жаңадансыз ба? Тіркелгі жасаңыз</string>
+    <string name="auth_toggle_to_sign_in">Тіркелгіңіз бар ма? Кіру</string>
+    <string name="auth_or">немесе</string>
+    <string name="auth_loading">Жүктелуде</string>
+    <string name="auth_google_config_error">Google арқылы кіру бұл нұсқада қолжетімсіз. Орнына электрондық пошта мен құпия сөзіңізбен кіріңіз.</string>
+    <string name="auth_confirm_email">Тіркелгі жасалды. Оны растау үшін электрондық поштаңызды тексеріп, содан кейін кіріңіз.</string>
+</resources>

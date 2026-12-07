@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Xoga con amizades en Telegram</string>
+    <string name="tg_result_body">Desafía un chat e compara puntuacións nunha clasificación en directo. As túas amizades non necesitan instalar nada.</string>
+    <string name="tg_result_cta">Abrir o bot</string>
+    <string name="tg_daily_title">Recibe o crebacabezas diario en Telegram</string>
+    <string name="tg_daily_body">O bot publica o crebacabezas de hoxe e pode lembrarcho cada día.</string>
+    <string name="tg_daily_cta">Configurar</string>
+    <string name="tg_settings_title">Bot de Telegram</string>
+    <string name="tg_settings_subtitle">Xoga con amizades, crebacabezas diario, clasificacións de grupo</string>
+    <string name="tg_connect_title">Conectar Telegram</string>
+    <string name="tg_connect_subtitle">Usa a mesma conta na app e no bot</string>
+    <string name="tg_link_confirm_title">Conectar Telegram?</string>
+    <string name="tg_link_confirm_body">Queres conectar á túa conta de RiddleVerse a conta de Telegram que che enviou esta ligazón?</string>
+    <string name="tg_link_confirm_yes">Conectar</string>
+    <string name="tg_link_confirm_no">Cancelar</string>
+    <string name="tg_link_success">Telegram conectado</string>
+    <string name="tg_link_failed">Esta ligazón caducou ou xa se usou. Envíalle /link ao bot para obter unha nova.</string>
+    <string name="share_play_link_message">Xoga a %1$s en RiddleVerse e supera a miña puntuación: %2$s</string>
+</resources>

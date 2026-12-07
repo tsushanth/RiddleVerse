@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Spilaðu með vinum á Telegram</string>
+    <string name="tg_result_body">Skoraðu á spjall og berðu saman stig á lifandi stigatöflu. Vinir þínir þurfa ekki að setja neitt upp.</string>
+    <string name="tg_result_cta">Opna vélmennið</string>
+    <string name="tg_daily_title">Fáðu daglegu þrautina á Telegram</string>
+    <string name="tg_daily_body">Vélmennið birtir þraut dagsins og getur minnt þig á hana á hverjum degi.</string>
+    <string name="tg_daily_cta">Setja upp</string>
+    <string name="tg_settings_title">Telegram-vélmenni</string>
+    <string name="tg_settings_subtitle">Spilaðu með vinum, dagleg þraut, stigatöflur hópa</string>
+    <string name="tg_connect_title">Tengja Telegram</string>
+    <string name="tg_connect_subtitle">Notaðu einn aðgang í forritinu og vélmenninu</string>
+    <string name="tg_link_confirm_title">Tengja Telegram?</string>
+    <string name="tg_link_confirm_body">Tengja Telegram-aðganginn sem sendi þér þennan tengil við RiddleVerse-aðganginn þinn?</string>
+    <string name="tg_link_confirm_yes">Tengja</string>
+    <string name="tg_link_confirm_no">Hætta við</string>
+    <string name="tg_link_success">Telegram tengt</string>
+    <string name="tg_link_failed">Þessi tengill er útrunninn eða hefur þegar verið notaður. Sendu /link til vélmennisins til að fá nýjan.</string>
+    <string name="share_play_link_message">Spilaðu %1$s í RiddleVerse og sláðu stigametið mitt: %2$s</string>
+</resources>

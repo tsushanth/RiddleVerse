@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Жаңа нұсқа дайын. Жаңартуды аяқтау үшін қайта іске қосыңыз.</string>
+    <string name="update_ready_restart">Қайта іске қосу</string>
+    <string name="update_ready_later">Кейінірек</string>
+</resources>

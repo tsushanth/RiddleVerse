@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">पहेली</string>
+    <string name="riddle_stars_desc">%2$d मध्ये %1$d तारा</string>
+    <string name="riddle_streak">लगातार: %1$d</string>
+    <string name="riddle_streak_desc">लगातार सही उत्तर: %1$d</string>
+    <string name="riddle_hint_button">सङ्केत %1$d / %2$d</string>
+    <string name="riddle_hint_button_none">थप सङ्केत छैन</string>
+    <string name="riddle_hint_desc">%2$d मध्ये %1$d औं सङ्केत देखाउनुहोस्। प्रत्येक सङ्केतले तपाईंको स्कोरबाट एउटा तारा घटाउँछ।</string>
+    <string name="riddle_hint_none_desc">सबै सङ्केत देखाइएका छन्</string>
+    <string name="riddle_hint_line">सङ्केत %1$d: %2$s</string>
+    <string name="riddle_skip">छोड्नुहोस्</string>
+    <string name="riddle_skip_desc">यो पहेली छोड्नुहोस्</string>
+    <string name="riddle_reveal">देखाउनुहोस्</string>
+    <string name="riddle_reveal_desc">उत्तर देखाउनुहोस्</string>
+    <string name="riddle_your_answer">तपाईंको उत्तर</string>
+    <string name="riddle_check">जाँच्नुहोस्</string>
+    <string name="riddle_check_desc">आफ्नो उत्तर जाँच्नुहोस्</string>
+    <string name="riddle_wrong">ठ्याक्कै मिलेन। फेरि प्रयास गर्नुहोस् वा सङ्केत लिनुहोस्।</string>
+    <string name="riddle_empty">पहिले उत्तर लेख्नुहोस्।</string>
+    <string name="riddle_correct">सही! उत्तर %1$s हो।</string>
+    <string name="riddle_revealed">उत्तर %1$s हो।</string>
+    <string name="riddle_stars_result">कमाइएका तारा: %2$d मध्ये %1$d (प्रयोग गरिएका सङ्केत: %3$d)</string>
+    <string name="riddle_next">अर्को पहेली</string>
+    <string name="riddle_share">पहेली सेयर गर्नुहोस्</string>
+    <string name="riddle_share_desc">यो पहेली साथीसँग सेयर गर्नुहोस्</string>
+    <string name="riddle_share_text">के तपाईं यो पहेली हल गर्न सक्नुहुन्छ?\n\n%1$s\n\nRiddleVerse मा थप पहेली खेल्नुहोस्: %2$s</string>
+    <string name="riddle_confirm_reveal_title">उत्तर देखाउने?</string>
+    <string name="riddle_confirm_reveal_body">यो पहेली हल नभएको मानिनेछ र तपाईंको लगातार सिलसिला रिसेट हुनेछ।</string>
+    <string name="riddle_confirm_skip_title">यो पहेली छोड्ने?</string>
+    <string name="riddle_confirm_skip_body">तपाईंको लगातार सिलसिला रिसेट हुनेछ।</string>
+    <string name="riddle_confirm_yes">हो</string>
+    <string name="riddle_confirm_no">रद्द गर्नुहोस्</string>
+    <string name="riddle_tier_easy">सजिलो</string>
+    <string name="riddle_tier_medium">मध्यम</string>
+    <string name="riddle_tier_hard">गाह्रो</string>
+    <string name="riddle_tier_desc">कठिनाइ: %1$s</string>
+</resources>

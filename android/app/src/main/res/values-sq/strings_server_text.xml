@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Po ndërtohet loja jote</string>
+    <string name="gen_phase_validate">Po kontrollohet cilësia e lojës</string>
+    <string name="gen_phase_fix">Po rregullohen problemet</string>
+    <string name="gen_phase_polish">Po përsoset lojrimi</string>
+    <string name="gen_phase_verify">Verifikimi përfundimtar</string>
+    <string name="gen_phase_package">Po paketohet loja</string>
+    <string name="gen_status_prepare">Po përgatitet loja jote</string>
+    <string name="gen_status_build_level">Po ndërtohet niveli tjetër</string>
+    <string name="gen_status_apply_changes">Po zbatohen ndryshimet e tua</string>
+    <string name="gen_status_no_issues">Nuk u gjetën probleme</string>
+    <string name="gen_status_more_fixes">Nevojiten më shumë rregullime</string>
+    <string name="gen_status_runtime_test">Po testohet loja</string>
+    <string name="gen_status_fix_runtime">Po rregullohen gabimet e gjetura gjatë testimit</string>
+    <string name="gen_status_reverify">Po kontrollohet përsëri</string>
+    <string name="gen_status_save_changes">Po ruhen ndryshimet e tua</string>
+    <string name="gen_detail_creating_files">Po krijohen skedarët e lojës nga përshkrimi yt</string>
+    <string name="gen_detail_running_checks">Po ekzekutohen kontrolle automatike të cilësisë</string>
+    <string name="gen_detail_found_issues">Probleme për t\'u zgjidhur: %1$d</string>
+    <string name="gen_detail_critical_remaining">Probleme kritike të mbetura: %1$d</string>
+    <string name="gen_detail_passed_checks">Loja kaloi të gjitha kontrollet e cilësisë</string>
+    <string name="gen_detail_improving_feel">Po përmirësohet ndjesia dhe plotësia e lojës</string>
+    <string name="gen_detail_ensuring_works">Po sigurohemi që gjithçka funksionon</string>
+    <string name="gen_detail_testing_browser">Po testohet loja në një shfletues pa ndërfaqe (headless)</string>
+    <string name="gen_detail_fixing_test_issues">Po rregullohen problemet e gjetura gjatë testimit</string>
+    <string name="gen_detail_checking_fixes">Po kontrollohet nëse rregullimet funksionuan</string>
+    <string name="gen_detail_creating_bundle">Po krijohet paketa e shkarkueshme</string>
+    <string name="gen_detail_committing">Po ruhet në historikun e versioneve</string>
+    <string name="gen_detail_cloning">Po klonohet depoja e lojës</string>
+    <string name="gen_err_description_required">Ju lutem përshkruani lojën tuaj.</string>
+    <string name="gen_err_description_too_long">Përshkrimi duhet të ketë më pak se 500 karaktere.</string>
+    <string name="gen_err_free_limit">I keni përdorur të gjitha gjenerimet falas. Abonohuni për të vazhduar krijimin e lojërave.</string>
+    <string name="gen_err_hourly_limit">I keni përdorur të gjitha gjenerimet falas për këtë orë.</string>
+    <string name="gen_err_insufficient_coins">Nuk keni monedha të mjaftueshme.</string>
+    <string name="gen_err_build_unavailable">Serveri i ndërtimit nuk është i disponueshëm ose është i zënë. Ju lutem provoni përsëri.</string>
+    <string name="gen_err_connection_lost">Lidhja me serverin e ndërtimit u ndërpre. Ju lutem provoni përsëri.</string>
+    <string name="gen_err_build_stopped">Serveri i ndërtimit u ndal para se loja juaj të ishte gati. Ju lutem provoni përsëri.</string>
+    <string name="gen_err_timeout">Gjenerimi i lojës skadoi. Provoni një ide më të thjeshtë.</string>
+    <string name="gen_err_generation_failed">Loja nuk u gjenerua dot. Ju lutem provoni përsëri.</string>
+    <string name="gen_err_server">Diçka shkoi keq nga ana jonë. Ju lutem provoni përsëri.</string>
+    <string name="gen_err_not_found">Loja nuk u gjet.</string>
+    <string name="gen_err_not_creator">Vetëm krijuesi i lojës mund ta bëjë këtë.</string>
+    <string name="gen_err_invalid_request">Kërkesa nuk është e vlefshme. Ju lutem provoni përsëri.</string>
+    <string name="gen_err_variant_busy">Ky nivel ekziston tashmë ose po ndërtohet.</string>
+    <string name="gen_err_quota">Ndërtimi i lojërave është në kapacitet maksimal tani. Ju lutem provoni më vonë.</string>
+    <string name="gen_err_rate_limited">Shumë kërkesa. Ju lutem provoni përsëri pas pak.</string>
+    <string name="gen_err_busy_today">Krijimi i lojërave është shumë i ngarkuar sot. Ju lutem provoni përsëri nesër.</string>
+    <string name="gen_err_no_files">Nuk u krijua asnjë skedar loje. Provoni një përshkrim tjetër.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">ਇੱਕ ਨਵਾਂ ਵਰਜ਼ਨ ਤਿਆਰ ਹੈ। ਅੱਪਡੇਟ ਪੂਰਾ ਕਰਨ ਲਈ ਮੁੜ ਚਾਲੂ ਕਰੋ।</string>
+    <string name="update_ready_restart">ਮੁੜ ਚਾਲੂ ਕਰੋ</string>
+    <string name="update_ready_later">ਬਾਅਦ ਵਿੱਚ</string>
+</resources>

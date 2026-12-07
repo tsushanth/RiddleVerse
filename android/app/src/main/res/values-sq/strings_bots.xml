@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Luani me miqtë në Telegram</string>
+    <string name="tg_result_body">Sfidoni një bisedë dhe krahasoni pikët në një klasifikim të drejtpërdrejtë. Miqtë tuaj nuk kanë nevojë të instalojnë asgjë.</string>
+    <string name="tg_result_cta">Hap botin</string>
+    <string name="tg_daily_title">Merrni enigmën ditore në Telegram</string>
+    <string name="tg_daily_body">Boti publikon enigmën e sotme dhe mund t\'ju kujtojë çdo ditë.</string>
+    <string name="tg_daily_cta">Konfiguro</string>
+    <string name="tg_settings_title">Boti i Telegram</string>
+    <string name="tg_settings_subtitle">Luani me miqtë, enigma ditore, klasifikime grupesh</string>
+    <string name="tg_connect_title">Lidh Telegram</string>
+    <string name="tg_connect_subtitle">Përdorni një llogari në aplikacion dhe te boti</string>
+    <string name="tg_link_confirm_title">Të lidhet Telegram?</string>
+    <string name="tg_link_confirm_body">Të lidhet llogaria e Telegram që ju dërgoi këtë lidhje me llogarinë tuaj RiddleVerse?</string>
+    <string name="tg_link_confirm_yes">Lidh</string>
+    <string name="tg_link_confirm_no">Anulo</string>
+    <string name="tg_link_success">Telegram u lidh</string>
+    <string name="tg_link_failed">Kjo lidhje ka skaduar ose është përdorur tashmë. Dërgoji botit /link për një të re.</string>
+    <string name="share_play_link_message">Luaj %1$s në RiddleVerse dhe thyej rezultatin tim: %2$s</string>
+</resources>

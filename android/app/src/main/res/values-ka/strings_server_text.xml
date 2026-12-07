@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">თქვენი თამაშის შექმნა</string>
+    <string name="gen_phase_validate">თამაშის ხარისხის შემოწმება</string>
+    <string name="gen_phase_fix">პრობლემების გასწორება</string>
+    <string name="gen_phase_polish">გეიმფლეის დახვეწა</string>
+    <string name="gen_phase_verify">საბოლოო შემოწმება</string>
+    <string name="gen_phase_package">თამაშის შეფუთვა</string>
+    <string name="gen_status_prepare">თქვენი თამაშის მომზადება</string>
+    <string name="gen_status_build_level">შემდეგი დონის შექმნა</string>
+    <string name="gen_status_apply_changes">თქვენი ცვლილებების გამოყენება</string>
+    <string name="gen_status_no_issues">პრობლემები ვერ მოიძებნა</string>
+    <string name="gen_status_more_fixes">საჭიროა დამატებითი შესწორებები</string>
+    <string name="gen_status_runtime_test">თამაშის ტესტირება</string>
+    <string name="gen_status_fix_runtime">ტესტირებისას აღმოჩენილი შეცდომების გასწორება</string>
+    <string name="gen_status_reverify">ხელახალი შემოწმება</string>
+    <string name="gen_status_save_changes">თქვენი ცვლილებების შენახვა</string>
+    <string name="gen_detail_creating_files">თამაშის ფაილების შექმნა თქვენი აღწერის მიხედვით</string>
+    <string name="gen_detail_running_checks">ხარისხის ავტომატური შემოწმებების გაშვება</string>
+    <string name="gen_detail_found_issues">გასასწორებელი პრობლემები: %1$d</string>
+    <string name="gen_detail_critical_remaining">დარჩენილი კრიტიკული პრობლემები: %1$d</string>
+    <string name="gen_detail_passed_checks">თამაშმა ხარისხის ყველა შემოწმება წარმატებით გაიარა</string>
+    <string name="gen_detail_improving_feel">თამაშის შეგრძნებისა და სისრულის გაუმჯობესება</string>
+    <string name="gen_detail_ensuring_works">ყველაფრის გამართული მუშაობის უზრუნველყოფა</string>
+    <string name="gen_detail_testing_browser">თამაშის ტესტირება უინტერფეისო ბრაუზერში</string>
+    <string name="gen_detail_fixing_test_issues">ტესტირებისას აღმოჩენილი პრობლემების გასწორება</string>
+    <string name="gen_detail_checking_fixes">შესწორებების შემოწმება</string>
+    <string name="gen_detail_creating_bundle">ჩამოსატვირთი ფაილის შექმნა</string>
+    <string name="gen_detail_committing">ვერსიების ისტორიაში შენახვა</string>
+    <string name="gen_detail_cloning">თამაშის რეპოზიტორიის კლონირება</string>
+    <string name="gen_err_description_required">გთხოვთ, აღწერეთ თქვენი თამაში.</string>
+    <string name="gen_err_description_too_long">აღწერა 500 სიმბოლოზე მოკლე უნდა იყოს.</string>
+    <string name="gen_err_free_limit">უფასო გენერაციები ამოგეწურათ. გამოიწერეთ, რომ თამაშების შექმნა გააგრძელოთ.</string>
+    <string name="gen_err_hourly_limit">ამ საათის უფასო გენერაციები ამოგეწურათ.</string>
+    <string name="gen_err_insufficient_coins">მონეტები არ გყოფნით.</string>
+    <string name="gen_err_build_unavailable">შექმნის სერვერი მიუწვდომელია ან დატვირთულია. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="gen_err_connection_lost">შექმნის სერვერთან კავშირი გაწყდა. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="gen_err_build_stopped">შექმნის სერვერი გაჩერდა, სანამ თქვენი თამაში მზად იქნებოდა. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="gen_err_timeout">თამაშის გენერაციამ დრო გადააჭარბა. სცადეთ უფრო მარტივი იდეა.</string>
+    <string name="gen_err_generation_failed">თამაშის გენერაცია ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="gen_err_server">ჩვენს მხარეს რაღაც შეფერხდა. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="gen_err_not_found">თამაში ვერ მოიძებნა.</string>
+    <string name="gen_err_not_creator">ამის გაკეთება მხოლოდ თამაშის ავტორს შეუძლია.</string>
+    <string name="gen_err_invalid_request">ეს მოთხოვნა არასწორია. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="gen_err_variant_busy">ეს დონე უკვე არსებობს ან იქმნება.</string>
+    <string name="gen_err_quota">თამაშების შექმნა ახლა სრულ დატვირთვაზეა. გთხოვთ, სცადოთ მოგვიანებით.</string>
+    <string name="gen_err_rate_limited">ძალიან ბევრი მოთხოვნაა. გთხოვთ, სცადოთ ცოტა ხანში.</string>
+    <string name="gen_err_busy_today">თამაშების შექმნა დღეს ძალიან დატვირთულია. გთხოვთ, სცადოთ ხვალ.</string>
+    <string name="gen_err_no_files">თამაშის ფაილები არ შექმნილა. სცადეთ სხვა აღწერა.</string>
+</resources>

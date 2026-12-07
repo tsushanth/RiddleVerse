@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegram-da dostlarla oynayın</string>
+    <string name="tg_result_body">Söhbəti çağırışa dəvət edin və xalları canlı liderlər cədvəlində müqayisə edin. Dostlarınızın heç nə quraşdırması lazım deyil.</string>
+    <string name="tg_result_cta">Botu aç</string>
+    <string name="tg_daily_title">Gündəlik tapmacanı Telegram-da alın</string>
+    <string name="tg_daily_body">Bot bugünkü tapmacanı göndərir və hər gün sizə xatırlada bilər.</string>
+    <string name="tg_daily_cta">Quraşdır</string>
+    <string name="tg_settings_title">Telegram botu</string>
+    <string name="tg_settings_subtitle">Dostlarla oyun, gündəlik tapmaca, qrup liderlər cədvəlləri</string>
+    <string name="tg_connect_title">Telegram-ı qoş</string>
+    <string name="tg_connect_subtitle">Tətbiqdə və botda eyni hesabdan istifadə edin</string>
+    <string name="tg_link_confirm_title">Telegram qoşulsun?</string>
+    <string name="tg_link_confirm_body">Bu linki sizə göndərən Telegram hesabı RiddleVerse hesabınıza qoşulsun?</string>
+    <string name="tg_link_confirm_yes">Qoş</string>
+    <string name="tg_link_confirm_no">Ləğv et</string>
+    <string name="tg_link_success">Telegram qoşuldu</string>
+    <string name="tg_link_failed">Bu bağlantının vaxtı bitib və ya artıq istifadə olunub. Yenisi üçün bota /link göndərin.</string>
+    <string name="share_play_link_message">RiddleVerse-də %1$s oyununu oynayın və xalımı keçin: %2$s</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Asmakizuna</string>
+    <string name="riddle_stars_desc">%1$d / %2$d izar</string>
+    <string name="riddle_streak">Boladan: %1$d</string>
+    <string name="riddle_streak_desc">Segidako erantzun zuzenak: %1$d</string>
+    <string name="riddle_hint_button">%1$d. aholkua / %2$d</string>
+    <string name="riddle_hint_button_none">Aholku gehiagorik ez</string>
+    <string name="riddle_hint_desc">Erakutsi %1$d. aholkua (guztira %2$d). Aholku bakoitzak izar bat kentzen dizu puntuaziotik.</string>
+    <string name="riddle_hint_none_desc">Aholku guztiak erakutsi dira</string>
+    <string name="riddle_hint_line">%1$d. aholkua: %2$s</string>
+    <string name="riddle_skip">Saltatu</string>
+    <string name="riddle_skip_desc">Saltatu asmakizun hau</string>
+    <string name="riddle_reveal">Erakutsi</string>
+    <string name="riddle_reveal_desc">Erakutsi erantzuna</string>
+    <string name="riddle_your_answer">Zure erantzuna</string>
+    <string name="riddle_check">Egiaztatu</string>
+    <string name="riddle_check_desc">Egiaztatu zure erantzuna</string>
+    <string name="riddle_wrong">Ez da hori. Saiatu berriro edo erabili aholku bat.</string>
+    <string name="riddle_empty">Idatzi lehenengo erantzun bat.</string>
+    <string name="riddle_correct">Zuzena! Erantzuna hau da: %1$s.</string>
+    <string name="riddle_revealed">Erantzuna hau da: %1$s.</string>
+    <string name="riddle_stars_result">Irabazitako izarrak: %1$d / %2$d (erabilitako aholkuak: %3$d)</string>
+    <string name="riddle_next">Hurrengo asmakizuna</string>
+    <string name="riddle_share">Partekatu asmakizuna</string>
+    <string name="riddle_share_desc">Partekatu asmakizun hau lagun batekin</string>
+    <string name="riddle_share_text">Asmatuko duzu asmakizun hau?\n\n%1$s\n\nJolastu asmakizun gehiagorekin RiddleVerse-n: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Erantzuna erakutsi nahi duzu?</string>
+    <string name="riddle_confirm_reveal_body">Asmakizun hau ebatzi gabetzat joko da eta zure boladak berrabiaraziko da.</string>
+    <string name="riddle_confirm_skip_title">Asmakizun hau saltatu nahi duzu?</string>
+    <string name="riddle_confirm_skip_body">Zure boladak berrabiaraziko da.</string>
+    <string name="riddle_confirm_yes">Bai</string>
+    <string name="riddle_confirm_no">Utzi</string>
+    <string name="riddle_tier_easy">Erraza</string>
+    <string name="riddle_tier_medium">Ertaina</string>
+    <string name="riddle_tier_hard">Zaila</string>
+    <string name="riddle_tier_desc">Zailtasuna: %1$s</string>
+</resources>

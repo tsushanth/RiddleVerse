@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">පෙරදසුන් අනුවාදය</string>
+    <string name="auth_title_sign_in">පිවිසෙන්න</string>
+    <string name="auth_title_create">ගිණුමක් සාදන්න</string>
+    <string name="auth_email_hint">විද්‍යුත් තැපෑල</string>
+    <string name="auth_password_hint">මුරපදය</string>
+    <string name="auth_show_password">මුරපදය පෙන්වන්න</string>
+    <string name="auth_sign_in">පිවිසෙන්න</string>
+    <string name="auth_create">ගිණුමක් සාදන්න</string>
+    <string name="auth_toggle_to_create">අලුත්ද? ගිණුමක් සාදන්න</string>
+    <string name="auth_toggle_to_sign_in">දැනටමත් ගිණුමක් තිබේද? පිවිසෙන්න</string>
+    <string name="auth_or">හෝ</string>
+    <string name="auth_loading">පූරණය වෙමින්</string>
+    <string name="auth_google_config_error">මෙම අනුවාදයේ Google මගින් පිවිසීම ලබා ගත නොහැක. කරුණාකර ඒ වෙනුවට ඔබගේ විද්‍යුත් තැපෑල සහ මුරපදය මගින් පිවිසෙන්න.</string>
+    <string name="auth_confirm_email">ගිණුම සාදන ලදී. එය තහවුරු කිරීමට ඔබගේ විද්‍යුත් තැපෑල පරීක්ෂා කර, ඉන්පසු පිවිසෙන්න.</string>
+</resources>

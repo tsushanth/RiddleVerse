@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Leikurinn þinn er smíðaður</string>
+    <string name="gen_phase_validate">Gæði leiksins athuguð</string>
+    <string name="gen_phase_fix">Lagfæri vandamál</string>
+    <string name="gen_phase_polish">Fínpússa spilunina</string>
+    <string name="gen_phase_verify">Lokastaðfesting</string>
+    <string name="gen_phase_package">Pakka leiknum</string>
+    <string name="gen_status_prepare">Undirbý leikinn þinn</string>
+    <string name="gen_status_build_level">Smíða næsta borð</string>
+    <string name="gen_status_apply_changes">Set breytingarnar þínar inn</string>
+    <string name="gen_status_no_issues">Engin vandamál fundust</string>
+    <string name="gen_status_more_fixes">Frekari lagfæringa er þörf</string>
+    <string name="gen_status_runtime_test">Prófa leikinn</string>
+    <string name="gen_status_fix_runtime">Lagfæri villur sem fundust í prófun</string>
+    <string name="gen_status_reverify">Athuga aftur</string>
+    <string name="gen_status_save_changes">Vista breytingarnar þínar</string>
+    <string name="gen_detail_creating_files">Bý til leikskrár út frá lýsingunni þinni</string>
+    <string name="gen_detail_running_checks">Keyri sjálfvirkar gæðaathuganir</string>
+    <string name="gen_detail_found_issues">Vandamál til úrlausnar: %1$d</string>
+    <string name="gen_detail_critical_remaining">Alvarleg vandamál eftir: %1$d</string>
+    <string name="gen_detail_passed_checks">Leikurinn stóðst allar gæðaathuganir</string>
+    <string name="gen_detail_improving_feel">Bæti upplifun og heildarsvip leiksins</string>
+    <string name="gen_detail_ensuring_works">Ganga úr skugga um að allt virki</string>
+    <string name="gen_detail_testing_browser">Prófa leikinn í vafra án viðmóts</string>
+    <string name="gen_detail_fixing_test_issues">Lagfæri vandamál sem fundust í prófun</string>
+    <string name="gen_detail_checking_fixes">Athuga hvort lagfæringarnar virkuðu</string>
+    <string name="gen_detail_creating_bundle">Bý til niðurhalanlegan pakka</string>
+    <string name="gen_detail_committing">Vista í útgáfusögu</string>
+    <string name="gen_detail_cloning">Afrita leikjageymsluna</string>
+    <string name="gen_err_description_required">Lýstu leiknum þínum.</string>
+    <string name="gen_err_description_too_long">Lýsingin má ekki vera lengri en 500 stafir.</string>
+    <string name="gen_err_free_limit">Þú hefur notað allar ókeypis útgáfur þínar. Gerðu áskrift til að halda áfram að búa til leiki.</string>
+    <string name="gen_err_hourly_limit">Þú hefur notað allar ókeypis útgáfur þínar þessa klukkustund.</string>
+    <string name="gen_err_insufficient_coins">Þú átt ekki nóg af myntum.</string>
+    <string name="gen_err_build_unavailable">Smíðaþjónninn er ekki tiltækur eða upptekinn. Reyndu aftur.</string>
+    <string name="gen_err_connection_lost">Tengingin við smíðaþjóninn rofnaði. Reyndu aftur.</string>
+    <string name="gen_err_build_stopped">Smíðaþjónninn stöðvaðist áður en leikurinn var tilbúinn. Reyndu aftur.</string>
+    <string name="gen_err_timeout">Gerð leiksins rann út á tíma. Prófaðu einfaldari hugmynd.</string>
+    <string name="gen_err_generation_failed">Ekki tókst að búa til leikinn. Reyndu aftur.</string>
+    <string name="gen_err_server">Eitthvað fór úrskeiðis hjá okkur. Reyndu aftur.</string>
+    <string name="gen_err_not_found">Leikur fannst ekki.</string>
+    <string name="gen_err_not_creator">Aðeins höfundur leiksins getur gert þetta.</string>
+    <string name="gen_err_invalid_request">Þessi beiðni er ógild. Reyndu aftur.</string>
+    <string name="gen_err_variant_busy">Þetta borð er þegar til eða er í smíðum.</string>
+    <string name="gen_err_quota">Leikjasmíði er í hámarksálagi núna. Reyndu aftur síðar.</string>
+    <string name="gen_err_rate_limited">Of margar beiðnir. Reyndu aftur eftir smástund.</string>
+    <string name="gen_err_busy_today">Mjög mikið er að gera í leikjagerð í dag. Reyndu aftur á morgun.</string>
+    <string name="gen_err_no_files">Engar leikskrár voru búnar til. Prófaðu aðra lýsingu.</string>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Խաղը ստեղծվում է</string>
+    <string name="gen_phase_validate">Խաղի որակի ստուգում</string>
+    <string name="gen_phase_fix">Խնդիրների շտկում</string>
+    <string name="gen_phase_polish">Խաղախաղի հղկում</string>
+    <string name="gen_phase_verify">Վերջնական ստուգում</string>
+    <string name="gen_phase_package">Խաղի փաթեթավորում</string>
+    <string name="gen_status_prepare">Խաղը պատրաստվում է</string>
+    <string name="gen_status_build_level">Հաջորդ մակարդակը ստեղծվում է</string>
+    <string name="gen_status_apply_changes">Փոփոխությունները կիրառվում են</string>
+    <string name="gen_status_no_issues">Խնդիրներ չեն գտնվել</string>
+    <string name="gen_status_more_fixes">Անհրաժեշտ են լրացուցիչ շտկումներ</string>
+    <string name="gen_status_runtime_test">Խաղի փորձարկում</string>
+    <string name="gen_status_fix_runtime">Փորձարկման ժամանակ հայտնաբերված սխալների շտկում</string>
+    <string name="gen_status_reverify">Կրկին ստուգում</string>
+    <string name="gen_status_save_changes">Փոփոխությունները պահվում են</string>
+    <string name="gen_detail_creating_files">Խաղի ֆայլերը ստեղծվում են ձեր նկարագրության հիման վրա</string>
+    <string name="gen_detail_running_checks">Որակի ավտոմատ ստուգումների գործարկում</string>
+    <string name="gen_detail_found_issues">Լուծման ենթակա խնդիրներ՝ %1$d</string>
+    <string name="gen_detail_critical_remaining">Մնացած կրիտիկական խնդիրներ՝ %1$d</string>
+    <string name="gen_detail_passed_checks">Խաղն անցել է որակի բոլոր ստուգումները</string>
+    <string name="gen_detail_improving_feel">Խաղի զգացողության և ամբողջականության բարելավում</string>
+    <string name="gen_detail_ensuring_works">Համոզվում ենք, որ ամեն ինչ աշխատում է</string>
+    <string name="gen_detail_testing_browser">Խաղի փորձարկում headless բրաուզերում</string>
+    <string name="gen_detail_fixing_test_issues">Փորձարկման ժամանակ հայտնաբերված խնդիրների շտկում</string>
+    <string name="gen_detail_checking_fixes">Ստուգում ենք, որ շտկումները աշխատել են</string>
+    <string name="gen_detail_creating_bundle">Ներբեռնվող փաթեթի ստեղծում</string>
+    <string name="gen_detail_committing">Պահպանում տարբերակների պատմության մեջ</string>
+    <string name="gen_detail_cloning">Խաղի պահոցի կլոնավորում</string>
+    <string name="gen_err_description_required">Խնդրում ենք նկարագրել ձեր խաղը։</string>
+    <string name="gen_err_description_too_long">Նկարագրությունը պետք է լինի 500 նիշից պակաս։</string>
+    <string name="gen_err_free_limit">Դուք օգտագործել եք բոլոր անվճար ստեղծումները։ Բաժանորդագրվեք՝ խաղեր ստեղծելը շարունակելու համար։</string>
+    <string name="gen_err_hourly_limit">Դուք օգտագործել եք այս ժամվա բոլոր անվճար ստեղծումները։</string>
+    <string name="gen_err_insufficient_coins">Ձեզ մոտ բավարար մետաղադրամներ չկան։</string>
+    <string name="gen_err_build_unavailable">Կառուցման սերվերը հասանելի չէ կամ զբաղված է։ Խնդրում ենք նորից փորձել։</string>
+    <string name="gen_err_connection_lost">Կապը կառուցման սերվերի հետ խզվել է։ Խնդրում ենք նորից փորձել։</string>
+    <string name="gen_err_build_stopped">Կառուցման սերվերը կանգ առավ նախքան ձեր խաղի պատրաստ լինելը։ Խնդրում ենք նորից փորձել։</string>
+    <string name="gen_err_timeout">Խաղի ստեղծման ժամանակը սպառվեց։ Փորձեք ավելի պարզ գաղափար։</string>
+    <string name="gen_err_generation_failed">Չհաջողվեց ստեղծել խաղը։ Խնդրում ենք նորից փորձել։</string>
+    <string name="gen_err_server">Մեր կողմից ինչ-որ բան այնպես չգնաց։ Խնդրում ենք նորից փորձել։</string>
+    <string name="gen_err_not_found">Խաղը չի գտնվել։</string>
+    <string name="gen_err_not_creator">Սա կարող է անել միայն խաղի ստեղծողը։</string>
+    <string name="gen_err_invalid_request">Այս հարցումը վավեր չէ։ Խնդրում ենք նորից փորձել։</string>
+    <string name="gen_err_variant_busy">Այս մակարդակն արդեն գոյություն ունի կամ ստեղծվում է։</string>
+    <string name="gen_err_quota">Խաղերի ստեղծումն այս պահին առավելագույն ծանրաբեռնվածության մեջ է։ Խնդրում ենք փորձել ավելի ուշ։</string>
+    <string name="gen_err_rate_limited">Չափից շատ հարցումներ։ Խնդրում ենք փորձել որոշ ժամանակ անց։</string>
+    <string name="gen_err_busy_today">Խաղերի ստեղծումն այսօր շատ ծանրաբեռնված է։ Խնդրում ենք փորձել վաղը։</string>
+    <string name="gen_err_no_files">Խաղի ֆայլեր չեն ստեղծվել։ Փորձեք այլ նկարագրություն։</string>
+</resources>

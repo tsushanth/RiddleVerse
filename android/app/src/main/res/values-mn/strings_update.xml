@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Шинэ хувилбар бэлэн боллоо. Шинэчлэлтийг дуусгахын тулд дахин эхлүүлнэ үү.</string>
+    <string name="update_ready_restart">Дахин эхлүүлэх</string>
+    <string name="update_ready_later">Дараа</string>
+</resources>
