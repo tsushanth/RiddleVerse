@@ -34,6 +34,6 @@
     <string name="riddle_confirm_no">റദ്ദാക്കുക</string>
     <string name="riddle_tier_easy">എളുപ്പം</string>
     <string name="riddle_tier_medium">ഇടത്തരം</string>
-    <string name="riddle_tier_hard">कठിനം</string>
+    <string name="riddle_tier_hard">കഠിനം</string>
     <string name="riddle_tier_desc">ബുദ്ധിമുട്ട്: %1$s</string>
 </resources>

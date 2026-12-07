@@ -145,7 +145,7 @@
     <string name="game_error">ක්‍රීඩා දෝෂය</string>
     <string name="quiz_categories">ප්‍රශ්නාවලි ප්‍රවර්ග</string>
     <string name="subscription">දායකත්වය</string>
-    <string name="current_tier">වත්මන් ස්તරය</string>
+    <string name="current_tier">වත්මන් මට්ටම</string>
     <string name="active_streaks">සක්‍රිය අඛණ්ඩ ජය පෙළ</string>
     <string name="time_label">වේලාව</string>
     <string name="badges">ලාංඡන</string>
@@ -181,7 +181,7 @@
     <string name="creating_your_game">ඔබේ ක්‍රීඩාව සාදමින්</string>
     <string name="this_may_take_2_5_minutes">මෙයට මිනිත්තු 2–5ක් ගත විය හැක…</string>
     <string name="notify_me_when_done">අවසන් වූ විට දන්වන්න</string>
-    <string name="community_games">సමුදාය ක්‍රීඩා</string>
+    <string name="community_games">ප්‍රජා ක්‍රීඩා</string>
     <string name="refresh">නැවුම් කරන්න</string>
     <string name="my_games">මගේ ක්‍රීඩා</string>
     <string name="draft">කෙටුම්පත</string>
@@ -334,7 +334,7 @@
     <string name="reminder_on_note">මතක් කිරීම සක්‍රියයි. ඔබට වේලාව වෙනස් කිරීමට හෝ ක්‍රියාවිරහිත කිරීමට සැකසුම් වෙත යා හැක.</string>
     <string name="reminder_later_note">කමක් නැත. ඔබට පසුව සැකසුම් තුළ මතක් කිරීම සක්‍රිය කළ හැක.</string>
     <string name="reminder_offer_title">හෙට ප්‍රහේලිකාව සඳහා මතක් කිරීමක් ලබා ගන්නවාද?</string>
-    <string name="reminder_offer_body">දිනකට එක් දැනුම්දීමක්, ඔබ තවම එය විසඳා නොමැති නම් පමණි, එබැවින් ඔබේ අඛණ්ඩ මාලාව පවත්වාගැනීම පහසුය. එහි বিজ্ঞාපන නැත. ඔබට ඕනෑම වේලාවක සැකසුම් තුළ එය ක්‍රියාවිරහිත කළ හැක.</string>
+    <string name="reminder_offer_body">දිනකට එක් දැනුම්දීමක්, ඔබ තවම එය විසඳා නොමැති නම් පමණි, එබැවින් ඔබේ අඛණ්ඩ මාලාව පවත්වාගැනීම පහසුය. එහි දැන්වීම් නැත. ඔබට ඕනෑම වේලාවක සැකසුම් තුළ එය ක්‍රියාවිරහිත කළ හැක.</string>
     <string name="reminder_offer_yes">මට මතක් කරන්න</string>
     <string name="reminder_offer_no">දැන් නොවේ</string>
     <string name="daily_settings_title">දෛනික ප්‍රහේලිකාව</string>

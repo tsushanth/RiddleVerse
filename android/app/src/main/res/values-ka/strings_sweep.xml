@@ -124,7 +124,7 @@
     <string name="cat_lightflip_title">განათების გადართვა</string>
     <string name="cat_lightflip_subtitle">ჩააქრეთ ყველა შუქი რაც შეიძლება ნაკლები შეხებით</string>
     <string name="cat_safesweep_title">უსაფრთხო გასუფთავება</string>
-    <string name="cat_safesweep_subtitle">იპოვეთ naάღმ ნაღმები და გახსენით ყველა უსაფრთხო უჯრა</string>
+    <string name="cat_safesweep_subtitle">იპოვეთ ნაღმები და გახსენით ყველა უსაფრთხო უჯრა</string>
     <string name="cat_disctower_title">დისკოების კოშკი</string>
     <string name="cat_disctower_subtitle">გადაიტანეთ დისკოების დასტა შორეულ ძელზე</string>
     <string name="cat_dualcard_title">ორმაგი ბარათის ლოგიკა</string>
