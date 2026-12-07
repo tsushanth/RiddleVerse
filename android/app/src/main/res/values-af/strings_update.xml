@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">\'n Nuwe weergawe is gereed. Herbegin om die opdatering te voltooi.</string>
+    <string name="update_ready_restart">Herbegin</string>
+    <string name="update_ready_later">Later</string>
+</resources>

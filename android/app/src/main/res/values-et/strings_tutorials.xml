@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Täida kõik tühjad lahtrid nii, et iga rida, veerg ja ruut sisaldaks iga numbrit täpselt ühe korra. Kandidaatnumbrite märkimiseks kasuta pliiatsit. Igal mõistatusel on täpselt üks lahendus.</string>
+    <string name="tut_grid_binary_rules">Täida iga lahter numbriga 0 või 1. Reas või veerus ei tohi kõrvuti olla üle kahe sama numbri, igas reas ja veerus on nulle sama palju kui ühtesid ning kaks rida (või kaks veergu) ei tohi olla identsed.</string>
+    <string name="tut_grid_cagemath_rules">Täida ruudustik numbritega nii, et ükski ei kordu üheski reas ega veerus. Rühma nurgas olev arv ja märk annavad sihtväärtuse: rühma numbrid peavad sellega liitmisel, lahutamisel, korrutamisel või jagamisel kokku sobima. Ainult arvuga rühm on üks lahter. Numbrid võivad rühmas korduda, kui nad on eri ridades ja veergudes.</string>
+    <string name="tut_grid_signgrid_rules">Täida ruudustik nii, et ükski number ei kordu üheski reas ega veerus. Kahe lahtri vahel olev märk osutab väiksemale: kitsas ots on lahtri poole, kus on väiksem number.</string>
+    <string name="tut_grid_sudoku_tip">Puuduta lahtrit ja siis numbrit. Kandidaatide märkimiseks lülita sisse pliiats; 3 viga lõpetab mõistatuse.</string>
+    <string name="tut_grid_binary_tip">Kui kaks 1-t on kõrvuti, peavad mõlemal pool olevad lahtrid olema 0.</string>
+    <string name="tut_grid_cagemath_tip">Alusta ühelahtrilistest rühmadest ja suurtest korrutistest, seejärel kitsenda ridade ja veergude abil ülejäänud.</string>
+    <string name="tut_grid_signgrid_tip">Suurim number ei saa kunagi olla märgi kitsas otsas.</string>
+    <string name="tut_purchasing_instruction">Iga mõistatus näitab tellimust: mida maksad ja kui sageli. Arvuta, kui palju see maksab aastas, ja puuduta sobivat kogusummat. Näide: 10 kuus on 10 × 12 = 120 aastas.</string>
+    <string name="tut_purchasing_tip">Päevas × 365, nädalas × 52, kuus × 12, kvartalis × 4. Vihjed aitavad, kuid vähendavad tulemust.</string>
+    <string name="starter_instruction">Puuduta numbrit, et täita esiletõstetud ruut. Igas reas, veerus ja väikeses ruudus peavad olema 1, 2, 3 ja 4.</string>
+</resources>

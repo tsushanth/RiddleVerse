@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Version paraprak</string>
+    <string name="auth_title_sign_in">Hyni</string>
+    <string name="auth_title_create">Krijoni llogari</string>
+    <string name="auth_email_hint">Email</string>
+    <string name="auth_password_hint">Fjalëkalimi</string>
+    <string name="auth_show_password">Shfaq fjalëkalimin</string>
+    <string name="auth_sign_in">Hyni</string>
+    <string name="auth_create">Krijoni llogari</string>
+    <string name="auth_toggle_to_create">I ri këtu? Krijoni një llogari</string>
+    <string name="auth_toggle_to_sign_in">Keni tashmë një llogari? Hyni</string>
+    <string name="auth_or">ose</string>
+    <string name="auth_loading">Po ngarkohet</string>
+    <string name="auth_google_config_error">Hyrja me Google nuk është e disponueshme në këtë version. Ju lutemi hyni me email-in dhe fjalëkalimin tuaj.</string>
+    <string name="auth_confirm_email">Llogaria u krijua. Kontrolloni email-in për ta konfirmuar, pastaj hyni.</string>
+</resources>

@@ -186,7 +186,7 @@ object AppLanguages {
     private const val TAG_ZH_HK = "zh-HK"
 
 
-    /** English (the default resources) plus the 49 translated locales. Keep in sync with xml/locales_config.xml. */
+    /** English (the default resources) plus the 66 translated locales. Keep in sync with xml/locales_config.xml. */
     val ALL: List<AppLanguage> = listOf(
         AppLanguage("en", "English"),
         AppLanguage("es", "Español"),
@@ -237,7 +237,24 @@ object AppLanguages {
         AppLanguage("gu", "ગુજરાતી"),
         AppLanguage("kn", "ಕನ್ನಡ"),
         AppLanguage("ml", "മലയാളം"),
-        AppLanguage("sw", "Kiswahili")
+        AppLanguage("sw", "Kiswahili"),
+        AppLanguage("af", "Afrikaans"),
+        AppLanguage("az", "Azərbaycan"),
+        AppLanguage("be", "Беларуская"),
+        AppLanguage("bs", "Bosanski"),
+        AppLanguage("et", "Eesti"),
+        AppLanguage("eu", "Euskara"),
+        AppLanguage("gl", "Galego"),
+        AppLanguage("hy", "Հայերեն"),
+        AppLanguage("is", "Íslenska"),
+        AppLanguage("ka", "ქართული"),
+        AppLanguage("kk", "Қазақша"),
+        AppLanguage("mk", "Македонски"),
+        AppLanguage("mn", "Монгол"),
+        AppLanguage("ne", "नेपाली"),
+        AppLanguage("pa", "ਪੰਜਾਬੀ"),
+        AppLanguage("si", "සිංහල"),
+        AppLanguage("sq", "Shqip")
     )
 
     /** Languages written right to left. */

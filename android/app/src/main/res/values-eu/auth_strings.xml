@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Aurrebista-bertsioa</string>
+    <string name="auth_title_sign_in">Hasi saioa</string>
+    <string name="auth_title_create">Sortu kontua</string>
+    <string name="auth_email_hint">Posta elektronikoa</string>
+    <string name="auth_password_hint">Pasahitza</string>
+    <string name="auth_show_password">Erakutsi pasahitza</string>
+    <string name="auth_sign_in">Hasi saioa</string>
+    <string name="auth_create">Sortu kontua</string>
+    <string name="auth_toggle_to_create">Berria zara? Sortu kontu bat</string>
+    <string name="auth_toggle_to_sign_in">Baduzu kontua? Hasi saioa</string>
+    <string name="auth_or">edo</string>
+    <string name="auth_loading">Kargatzen</string>
+    <string name="auth_google_config_error">Google bidezko saio-hasiera ez dago erabilgarri bertsio honetan. Hasi saioa zure posta elektronikoarekin eta pasahitzarekin.</string>
+    <string name="auth_confirm_email">Kontua sortu da. Begiratu zure posta elektronikoa kontua berresteko, eta gero hasi saioa.</string>
+</resources>

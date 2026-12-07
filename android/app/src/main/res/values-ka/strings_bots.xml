@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">ითამაშეთ მეგობრებთან Telegram-ში</string>
+    <string name="tg_result_body">გამოიწვიეთ ჩატი და შეადარეთ ქულები ცოცხალ ლიდერბორდზე. თქვენს მეგობრებს არაფრის ინსტალაცია არ სჭირდებათ.</string>
+    <string name="tg_result_cta">ბოტის გახსნა</string>
+    <string name="tg_daily_title">მიიღეთ ყოველდღიური თავსატეხი Telegram-ში</string>
+    <string name="tg_daily_body">ბოტი აქვეყნებს დღევანდელ თავსატეხს და ყოველდღე შეგახსენებთ.</string>
+    <string name="tg_daily_cta">გამართვა</string>
+    <string name="tg_settings_title">Telegram ბოტი</string>
+    <string name="tg_settings_subtitle">ითამაშეთ მეგობრებთან, ყოველდღიური თავსატეხი, ჯგუფის ლიდერბორდები</string>
+    <string name="tg_connect_title">Telegram-ის დაკავშირება</string>
+    <string name="tg_connect_subtitle">გამოიყენეთ ერთი ანგარიში აპსა და ბოტში</string>
+    <string name="tg_link_confirm_title">დავაკავშიროთ Telegram?</string>
+    <string name="tg_link_confirm_body">დავაკავშიროთ Telegram-ის ანგარიში, რომელმაც ეს ბმული გამოგიგზავნათ, თქვენს RiddleVerse ანგარიშს?</string>
+    <string name="tg_link_confirm_yes">დაკავშირება</string>
+    <string name="tg_link_confirm_no">გაუქმება</string>
+    <string name="tg_link_success">Telegram დაკავშირებულია</string>
+    <string name="tg_link_failed">ეს ბმული ვადაგასულია ან უკვე გამოყენებულია. ახალი ბმულისთვის გაუგზავნეთ ბოტს /link.</string>
+    <string name="share_play_link_message">ითამაშეთ %1$s RiddleVerse-ში და გადააჭარბეთ ჩემს ქულას: %2$s</string>
+</resources>

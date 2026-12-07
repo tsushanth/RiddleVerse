@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Ойыныңыз жасалуда</string>
+    <string name="gen_phase_validate">Ойын сапасы тексерілуде</string>
+    <string name="gen_phase_fix">Ақаулар түзетілуде</string>
+    <string name="gen_phase_polish">Ойын процесі жетілдірілуде</string>
+    <string name="gen_phase_verify">Соңғы тексеру</string>
+    <string name="gen_phase_package">Ойын жинақталуда</string>
+    <string name="gen_status_prepare">Ойыныңыз дайындалуда</string>
+    <string name="gen_status_build_level">Келесі деңгей жасалуда</string>
+    <string name="gen_status_apply_changes">Өзгерістеріңіз қолданылуда</string>
+    <string name="gen_status_no_issues">Ақау табылмады</string>
+    <string name="gen_status_more_fixes">Қосымша түзетулер қажет</string>
+    <string name="gen_status_runtime_test">Ойын сыналуда</string>
+    <string name="gen_status_fix_runtime">Сынақта табылған қателер түзетілуде</string>
+    <string name="gen_status_reverify">Қайта тексерілуде</string>
+    <string name="gen_status_save_changes">Өзгерістеріңіз сақталуда</string>
+    <string name="gen_detail_creating_files">Сипаттамаңыз бойынша ойын файлдары жасалуда</string>
+    <string name="gen_detail_running_checks">Автоматты сапа тексерулері жүргізілуде</string>
+    <string name="gen_detail_found_issues">Шешілетін ақаулар: %1$d</string>
+    <string name="gen_detail_critical_remaining">Қалған маңызды ақаулар: %1$d</string>
+    <string name="gen_detail_passed_checks">Ойын барлық сапа тексерулерінен өтті</string>
+    <string name="gen_detail_improving_feel">Ойын сезімі мен толықтығы жақсартылуда</string>
+    <string name="gen_detail_ensuring_works">Барлығының жұмыс істейтініне көз жеткізілуде</string>
+    <string name="gen_detail_testing_browser">Ойын headless браузерде сыналуда</string>
+    <string name="gen_detail_fixing_test_issues">Сынақ кезінде табылған ақаулар түзетілуде</string>
+    <string name="gen_detail_checking_fixes">Түзетулердің жұмыс істегені тексерілуде</string>
+    <string name="gen_detail_creating_bundle">Жүктелетін жинақ жасалуда</string>
+    <string name="gen_detail_committing">Нұсқалар тарихына сақталуда</string>
+    <string name="gen_detail_cloning">Ойын репозиторийі клондалуда</string>
+    <string name="gen_err_description_required">Ойыныңызды сипаттаңыз.</string>
+    <string name="gen_err_description_too_long">Сипаттама 500 таңбадан аспауы керек.</string>
+    <string name="gen_err_free_limit">Тегін генерацияларыңыздың барлығын пайдаландыңыз. Ойын жасауды жалғастыру үшін жазылыңыз.</string>
+    <string name="gen_err_hourly_limit">Осы сағаттағы тегін генерацияларыңыздың барлығын пайдаландыңыз.</string>
+    <string name="gen_err_insufficient_coins">Тиындарыңыз жеткіліксіз.</string>
+    <string name="gen_err_build_unavailable">Жасау сервері қолжетімсіз немесе бос емес. Қайталап көріңіз.</string>
+    <string name="gen_err_connection_lost">Жасау серверімен байланыс үзілді. Қайталап көріңіз.</string>
+    <string name="gen_err_build_stopped">Жасау сервері ойыныңыз дайын болғанға дейін тоқтады. Қайталап көріңіз.</string>
+    <string name="gen_err_timeout">Ойынды жасау уақыты асып кетті. Қарапайымырақ идеяны байқап көріңіз.</string>
+    <string name="gen_err_generation_failed">Ойынды жасау мүмкін болмады. Қайталап көріңіз.</string>
+    <string name="gen_err_server">Біздің тарапта бір нәрсе дұрыс болмады. Қайталап көріңіз.</string>
+    <string name="gen_err_not_found">Ойын табылмады.</string>
+    <string name="gen_err_not_creator">Мұны тек ойынның авторы ғана жасай алады.</string>
+    <string name="gen_err_invalid_request">Бұл сұраныс жарамсыз. Қайталап көріңіз.</string>
+    <string name="gen_err_variant_busy">Бұл деңгей бұрыннан бар немесе жасалып жатыр.</string>
+    <string name="gen_err_quota">Ойын жасау қазір шектен тыс жүктелген. Кейінірек қайталап көріңіз.</string>
+    <string name="gen_err_rate_limited">Сұраныстар тым көп. Біраздан кейін қайталап көріңіз.</string>
+    <string name="gen_err_busy_today">Ойын жасау бүгін өте жүктелген. Ертең қайталап көріңіз.</string>
+    <string name="gen_err_no_files">Ойын файлдары жасалмады. Басқа сипаттаманы байқап көріңіз.</string>
+</resources>

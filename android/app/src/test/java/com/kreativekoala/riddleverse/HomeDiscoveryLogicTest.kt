@@ -191,8 +191,8 @@ class HomeDiscoveryLogicTest {
     }
 
     @Test fun languageListMatchesTwentyShippedLocales() {
-        assertEquals(50, AppLanguages.ALL.size)   // English + the 49 translated locales
-        assertEquals(50, AppLanguages.ALL.map { it.tag }.toSet().size)
+        assertEquals(67, AppLanguages.ALL.size)   // English + the 66 translated locales
+        assertEquals(67, AppLanguages.ALL.map { it.tag }.toSet().size)
         assertNotNull(AppLanguages.byTag("ar"))
     }
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegram \'ਤੇ ਦੋਸਤਾਂ ਨਾਲ ਖੇਡੋ</string>
+    <string name="tg_result_body">ਕਿਸੇ ਚੈਟ ਨੂੰ ਚੁਣੌਤੀ ਦਿਓ ਅਤੇ ਲਾਈਵ ਲੀਡਰਬੋਰਡ \'ਤੇ ਸਕੋਰਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ। ਤੁਹਾਡੇ ਦੋਸਤਾਂ ਨੂੰ ਕੁਝ ਵੀ ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।</string>
+    <string name="tg_result_cta">ਬੋਟ ਖੋਲ੍ਹੋ</string>
+    <string name="tg_daily_title">Telegram \'ਤੇ ਰੋਜ਼ਾਨਾ ਪਹੇਲੀ ਪਾਓ</string>
+    <string name="tg_daily_body">ਬੋਟ ਅੱਜ ਦੀ ਪਹੇਲੀ ਪੋਸਟ ਕਰਦਾ ਹੈ ਅਤੇ ਹਰ ਰੋਜ਼ ਤੁਹਾਨੂੰ ਯਾਦ ਕਰਵਾ ਸਕਦਾ ਹੈ।</string>
+    <string name="tg_daily_cta">ਸੈੱਟ ਅੱਪ ਕਰੋ</string>
+    <string name="tg_settings_title">Telegram ਬੋਟ</string>
+    <string name="tg_settings_subtitle">ਦੋਸਤਾਂ ਨਾਲ ਖੇਡੋ, ਰੋਜ਼ਾਨਾ ਪਹੇਲੀ, ਗਰੁੱਪ ਲੀਡਰਬੋਰਡ</string>
+    <string name="tg_connect_title">Telegram ਜੋੜੋ</string>
+    <string name="tg_connect_subtitle">ਐਪ ਅਤੇ ਬੋਟ ਵਿੱਚ ਇੱਕੋ ਖਾਤਾ ਵਰਤੋ</string>
+    <string name="tg_link_confirm_title">Telegram ਜੋੜਨਾ ਹੈ?</string>
+    <string name="tg_link_confirm_body">ਜਿਸ Telegram ਖਾਤੇ ਨੇ ਤੁਹਾਨੂੰ ਇਹ ਲਿੰਕ ਭੇਜਿਆ ਹੈ, ਉਸਨੂੰ ਆਪਣੇ RiddleVerse ਖਾਤੇ ਨਾਲ ਜੋੜਨਾ ਹੈ?</string>
+    <string name="tg_link_confirm_yes">ਜੋੜੋ</string>
+    <string name="tg_link_confirm_no">ਰੱਦ ਕਰੋ</string>
+    <string name="tg_link_success">Telegram ਜੁੜ ਗਿਆ</string>
+    <string name="tg_link_failed">ਇਹ ਲਿੰਕ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ ਹੈ ਜਾਂ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। ਨਵਾਂ ਲਿੰਕ ਲੈਣ ਲਈ ਬੋਟ ਨੂੰ /link ਭੇਜੋ।</string>
+    <string name="share_play_link_message">RiddleVerse \'ਤੇ %1$s ਖੇਡੋ ਅਤੇ ਮੇਰਾ ਸਕੋਰ ਹਰਾਓ: %2$s</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">ਪ੍ਰੀਵਿਊ ਬਿਲਡ</string>
+    <string name="auth_title_sign_in">ਸਾਈਨ ਇਨ ਕਰੋ</string>
+    <string name="auth_title_create">ਖਾਤਾ ਬਣਾਓ</string>
+    <string name="auth_email_hint">ਈਮੇਲ</string>
+    <string name="auth_password_hint">ਪਾਸਵਰਡ</string>
+    <string name="auth_show_password">ਪਾਸਵਰਡ ਦਿਖਾਓ</string>
+    <string name="auth_sign_in">ਸਾਈਨ ਇਨ ਕਰੋ</string>
+    <string name="auth_create">ਖਾਤਾ ਬਣਾਓ</string>
+    <string name="auth_toggle_to_create">ਨਵੇਂ ਹੋ? ਖਾਤਾ ਬਣਾਓ</string>
+    <string name="auth_toggle_to_sign_in">ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ? ਸਾਈਨ ਇਨ ਕਰੋ</string>
+    <string name="auth_or">ਜਾਂ</string>
+    <string name="auth_loading">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="auth_google_config_error">ਇਸ ਬਿਲਡ ਵਿੱਚ Google ਸਾਈਨ-ਇਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਦੀ ਬਜਾਏ ਆਪਣੀ ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
+    <string name="auth_confirm_email">ਖਾਤਾ ਬਣ ਗਿਆ ਹੈ। ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਆਪਣੀ ਈਮੇਲ ਦੇਖੋ, ਫਿਰ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string-array name="puzzle_formats">
+        <item>Повеќекратен избор</item>
+        <item>Анаграм</item>
+        <item>Крстозбор</item>
+        <item>Барање зборови</item>
+    </string-array>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">तपाईंको खेल बनाइँदै छ</string>
+    <string name="gen_phase_validate">खेलको गुणस्तर जाँचिँदै छ</string>
+    <string name="gen_phase_fix">समस्या सच्याइँदै छ</string>
+    <string name="gen_phase_polish">गेमप्ले सुधारिँदै छ</string>
+    <string name="gen_phase_verify">अन्तिम जाँच</string>
+    <string name="gen_phase_package">खेल प्याकेज गरिँदै छ</string>
+    <string name="gen_status_prepare">तपाईंको खेल तयार पारिँदै छ</string>
+    <string name="gen_status_build_level">अर्को तह बनाइँदै छ</string>
+    <string name="gen_status_apply_changes">तपाईंका परिवर्तनहरू लागू गरिँदै छ</string>
+    <string name="gen_status_no_issues">कुनै समस्या फेला परेन</string>
+    <string name="gen_status_more_fixes">थप सुधार आवश्यक छ</string>
+    <string name="gen_status_runtime_test">खेलको परीक्षण गरिँदै छ</string>
+    <string name="gen_status_fix_runtime">परीक्षणमा फेला परेका त्रुटिहरू सच्याइँदै छ</string>
+    <string name="gen_status_reverify">फेरि जाँच गरिँदै छ</string>
+    <string name="gen_status_save_changes">तपाईंका परिवर्तनहरू सुरक्षित गरिँदै छ</string>
+    <string name="gen_detail_creating_files">तपाईंको विवरणबाट खेलका फाइलहरू बनाइँदै छ</string>
+    <string name="gen_detail_running_checks">स्वचालित गुणस्तर जाँच चलाइँदै छ</string>
+    <string name="gen_detail_found_issues">समाधान गर्नुपर्ने समस्याहरू: %1$d</string>
+    <string name="gen_detail_critical_remaining">बाँकी गम्भीर समस्याहरू: %1$d</string>
+    <string name="gen_detail_passed_checks">खेलले सबै गुणस्तर जाँच पास गर्‍यो</string>
+    <string name="gen_detail_improving_feel">खेलको अनुभव र पूर्णता सुधारिँदै छ</string>
+    <string name="gen_detail_ensuring_works">सबै कुरा ठीकसँग चल्छ भनी सुनिश्चित गरिँदै छ</string>
+    <string name="gen_detail_testing_browser">हेडलेस ब्राउजरमा खेलको परीक्षण गरिँदै छ</string>
+    <string name="gen_detail_fixing_test_issues">परीक्षणका क्रममा फेला परेका समस्या सच्याइँदै छ</string>
+    <string name="gen_detail_checking_fixes">सुधारहरूले काम गरे नगरेको जाँचिँदै छ</string>
+    <string name="gen_detail_creating_bundle">डाउनलोड गर्न मिल्ने बन्डल बनाइँदै छ</string>
+    <string name="gen_detail_committing">भर्सन इतिहासमा सुरक्षित गरिँदै छ</string>
+    <string name="gen_detail_cloning">खेलको रिपोजिटरी क्लोन गरिँदै छ</string>
+    <string name="gen_err_description_required">कृपया आफ्नो खेलको वर्णन गर्नुहोस्।</string>
+    <string name="gen_err_description_too_long">विवरण 500 अक्षरभन्दा कम हुनुपर्छ।</string>
+    <string name="gen_err_free_limit">तपाईंले आफ्ना सबै निःशुल्क निर्माणहरू प्रयोग गरिसक्नुभएको छ। खेलहरू बनाउन जारी राख्न सदस्यता लिनुहोस्।</string>
+    <string name="gen_err_hourly_limit">तपाईंले यो घण्टाका सबै निःशुल्क निर्माणहरू प्रयोग गरिसक्नुभएको छ।</string>
+    <string name="gen_err_insufficient_coins">तपाईंसँग पर्याप्त सिक्का छैनन्।</string>
+    <string name="gen_err_build_unavailable">बिल्ड सर्भर उपलब्ध छैन वा व्यस्त छ। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_connection_lost">बिल्ड सर्भरसँगको जडान टुट्यो। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_build_stopped">तपाईंको खेल तयार हुनुअघि नै बिल्ड सर्भर रोकियो। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_timeout">खेल बनाउँदा धेरै समय लाग्यो। सरल विचार प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_generation_failed">खेल बनाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_server">हाम्रो तर्फबाट केही गडबड भयो। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_not_found">खेल फेला परेन।</string>
+    <string name="gen_err_not_creator">खेलका निर्माताले मात्र यो गर्न सक्छन्।</string>
+    <string name="gen_err_invalid_request">त्यो अनुरोध मान्य छैन। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_variant_busy">यो तह पहिले नै छ वा बनाइँदै छ।</string>
+    <string name="gen_err_quota">खेल निर्माण अहिले क्षमताको सीमामा छ। कृपया पछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_rate_limited">धेरै अनुरोधहरू आए। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_busy_today">आज खेल निर्माण धेरै व्यस्त छ। कृपया भोलि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="gen_err_no_files">कुनै खेल फाइल बनेन। फरक विवरण प्रयास गर्नुहोस्।</string>
+</resources>

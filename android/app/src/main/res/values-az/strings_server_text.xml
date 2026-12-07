@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Oyununuz hazırlanır</string>
+    <string name="gen_phase_validate">Oyunun keyfiyyəti yoxlanılır</string>
+    <string name="gen_phase_fix">Problemlər düzəldilir</string>
+    <string name="gen_phase_polish">Oyun prosesi təkmilləşdirilir</string>
+    <string name="gen_phase_verify">Yekun yoxlama</string>
+    <string name="gen_phase_package">Oyun paketlənir</string>
+    <string name="gen_status_prepare">Oyununuz hazırlanır</string>
+    <string name="gen_status_build_level">Növbəti səviyyə hazırlanır</string>
+    <string name="gen_status_apply_changes">Dəyişikliklər tətbiq olunur</string>
+    <string name="gen_status_no_issues">Problem tapılmadı</string>
+    <string name="gen_status_more_fixes">Daha çox düzəliş lazımdır</string>
+    <string name="gen_status_runtime_test">Oyun sınaqdan keçirilir</string>
+    <string name="gen_status_fix_runtime">Sınaqda tapılan xətalar düzəldilir</string>
+    <string name="gen_status_reverify">Yenidən yoxlanılır</string>
+    <string name="gen_status_save_changes">Dəyişikliklər yadda saxlanılır</string>
+    <string name="gen_detail_creating_files">Təsviriniz əsasında oyun faylları yaradılır</string>
+    <string name="gen_detail_running_checks">Avtomatik keyfiyyət yoxlamaları aparılır</string>
+    <string name="gen_detail_found_issues">Həll edilməli problemlər: %1$d</string>
+    <string name="gen_detail_critical_remaining">Qalan kritik problemlər: %1$d</string>
+    <string name="gen_detail_passed_checks">Oyun bütün keyfiyyət yoxlamalarından keçdi</string>
+    <string name="gen_detail_improving_feel">Oyun hissi və tamlığı yaxşılaşdırılır</string>
+    <string name="gen_detail_ensuring_works">Hər şeyin işlədiyinə əmin olunur</string>
+    <string name="gen_detail_testing_browser">Oyun başsız brauzerdə sınaqdan keçirilir</string>
+    <string name="gen_detail_fixing_test_issues">Sınaq zamanı tapılan problemlər düzəldilir</string>
+    <string name="gen_detail_checking_fixes">Düzəlişlərin işlədiyi yoxlanılır</string>
+    <string name="gen_detail_creating_bundle">Yüklənə bilən paket yaradılır</string>
+    <string name="gen_detail_committing">Versiya tarixçəsinə yadda saxlanılır</string>
+    <string name="gen_detail_cloning">Oyun deposu klonlanır</string>
+    <string name="gen_err_description_required">Zəhmət olmasa, oyununuzu təsvir edin.</string>
+    <string name="gen_err_description_too_long">Təsvir 500 simvoldan az olmalıdır.</string>
+    <string name="gen_err_free_limit">Pulsuz yaratma hüquqlarınızın hamısını istifadə etmisiniz. Oyun yaratmağa davam etmək üçün abunə olun.</string>
+    <string name="gen_err_hourly_limit">Bu saat üçün pulsuz yaratma hüquqlarınızın hamısını istifadə etmisiniz.</string>
+    <string name="gen_err_insufficient_coins">Kifayət qədər sikkəniz yoxdur.</string>
+    <string name="gen_err_build_unavailable">Hazırlama serveri əlçatan deyil və ya məşğuldur. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="gen_err_connection_lost">Hazırlama serveri ilə bağlantı kəsildi. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="gen_err_build_stopped">Hazırlama serveri oyununuz hazır olmamış dayandı. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="gen_err_timeout">Oyunun yaradılması vaxt aşımına uğradı. Daha sadə ideya sınayın.</string>
+    <string name="gen_err_generation_failed">Oyunu yaratmaq mümkün olmadı. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="gen_err_server">Bizim tərəfdə nəsə xəta baş verdi. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="gen_err_not_found">Oyun tapılmadı.</string>
+    <string name="gen_err_not_creator">Bunu yalnız oyunun yaradıcısı edə bilər.</string>
+    <string name="gen_err_invalid_request">Bu sorğu yanlışdır. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="gen_err_variant_busy">Bu səviyyə artıq mövcuddur və ya hazırlanır.</string>
+    <string name="gen_err_quota">Oyun hazırlama hazırda tam gücü ilə işləyir. Zəhmət olmasa, sonra yenidən cəhd edin.</string>
+    <string name="gen_err_rate_limited">Çox sayda sorğu göndərildi. Zəhmət olmasa, bir az sonra yenidən cəhd edin.</string>
+    <string name="gen_err_busy_today">Oyun yaratma bu gün çox məşğuldur. Zəhmət olmasa, sabah yenidən cəhd edin.</string>
+    <string name="gen_err_no_files">Heç bir oyun faylı yaradılmadı. Başqa təsvir sınayın.</string>
+</resources>

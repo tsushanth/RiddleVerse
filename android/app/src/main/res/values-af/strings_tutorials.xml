@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Vul elke leë blokkie sodat elke ry, elke kolom en elke blok elke syfer presies een keer bevat. Gebruik die potloodnutsding om kandidaatsyfers neer te skryf. Elke raaisel het presies een oplossing.</string>
+    <string name="tut_grid_binary_rules">Vul elke blokkie met 0 of 1. Nie meer as twee dieselfde syfers mag langs mekaar in \'n ry of kolom wees nie, elke ry en kolom het ewe baie 0e as 1e, en geen twee rye (of twee kolomme) is identies nie.</string>
+    <string name="tut_grid_cagemath_rules">Vul die rooster met syfers sodat geen een in enige ry of kolom herhaal nie. Die getal en teken in \'n hok se hoek gee die teiken: die hok se syfers moet optel, aftrek, vermenigvuldig of deel tot daardie getal. \'n Hok met net \'n getal is \'n enkele blokkie. Syfers mag binne \'n hok herhaal as hulle in verskillende rye en kolomme is.</string>
+    <string name="tut_grid_signgrid_rules">Vul die rooster sodat geen syfer in enige ry of kolom herhaal nie. \'n Teken tussen twee blokkies wys na die kleinste een: die blokkie by die nou punt bevat die kleiner syfer.</string>
+    <string name="tut_grid_sudoku_tip">Tik op \'n blokkie, dan op \'n syfer. Skakel die potlood aan om kandidate neer te skryf; 3 foute beëindig die raaisel.</string>
+    <string name="tut_grid_binary_tip">As twee 1e langs mekaar sit, moet die blokkies aan albei kante 0 wees.</string>
+    <string name="tut_grid_cagemath_tip">Begin met enkelblokkie-hokke en groot produkte, en gebruik dan rye en kolomme om die res te beperk.</string>
+    <string name="tut_grid_signgrid_tip">Die grootste syfer kan nooit by die nou punt van \'n teken sit nie.</string>
+    <string name="tut_purchasing_instruction">Elke raaisel wys \'n intekening: wat jy betaal en hoe gereeld. Bereken wat dit in een jaar kos en tik op die ooreenstemmende totaal. Voorbeeld: 10 per maand is 10 × 12 = 120 per jaar.</string>
+    <string name="tut_purchasing_tip">Daagliks × 365, weekliks × 52, maandeliks × 12, kwartaalliks × 4. Wenke help, maar verlaag jou telling.</string>
+    <string name="starter_instruction">Tik op \'n getal om die gemerkte blokkie te vul. Elke ry, kolom en klein blok het 1, 2, 3 en 4 nodig.</string>
+</resources>

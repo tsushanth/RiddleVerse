@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Voorskou-weergawe</string>
+    <string name="auth_title_sign_in">Meld aan</string>
+    <string name="auth_title_create">Skep rekening</string>
+    <string name="auth_email_hint">E-pos</string>
+    <string name="auth_password_hint">Wagwoord</string>
+    <string name="auth_show_password">Wys wagwoord</string>
+    <string name="auth_sign_in">Meld aan</string>
+    <string name="auth_create">Skep rekening</string>
+    <string name="auth_toggle_to_create">Nuut hier? Skep \'n rekening</string>
+    <string name="auth_toggle_to_sign_in">Het jy reeds \'n rekening? Meld aan</string>
+    <string name="auth_or">of</string>
+    <string name="auth_loading">Laai tans</string>
+    <string name="auth_google_config_error">Google-aanmelding is nie in hierdie weergawe beskikbaar nie. Meld asseblief eerder met jou e-pos en wagwoord aan.</string>
+    <string name="auth_confirm_email">Rekening geskep. Kyk in jou e-pos om dit te bevestig en meld dan aan.</string>
+</resources>

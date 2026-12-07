@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Mõistatus</string>
+    <string name="riddle_stars_desc">%1$d/%2$d tärni</string>
+    <string name="riddle_streak">Seeria: %1$d</string>
+    <string name="riddle_streak_desc">Õigeid vastuseid järjest: %1$d</string>
+    <string name="riddle_hint_button">Vihje %1$d/%2$d</string>
+    <string name="riddle_hint_button_none">Vihjeid pole enam</string>
+    <string name="riddle_hint_desc">Näita vihjet %1$d/%2$d. Iga vihje võtab sinu tulemusest ühe tärni maha.</string>
+    <string name="riddle_hint_none_desc">Kõik vihjed on näidatud</string>
+    <string name="riddle_hint_line">Vihje %1$d: %2$s</string>
+    <string name="riddle_skip">Jäta vahele</string>
+    <string name="riddle_skip_desc">Jäta see mõistatus vahele</string>
+    <string name="riddle_reveal">Näita vastust</string>
+    <string name="riddle_reveal_desc">Näita vastust</string>
+    <string name="riddle_your_answer">Sinu vastus</string>
+    <string name="riddle_check">Kontrolli</string>
+    <string name="riddle_check_desc">Kontrolli oma vastust</string>
+    <string name="riddle_wrong">Päris see ei ole. Proovi uuesti või võta vihje.</string>
+    <string name="riddle_empty">Sisesta esmalt vastus.</string>
+    <string name="riddle_correct">Õige! Vastus on %1$s.</string>
+    <string name="riddle_revealed">Vastus on %1$s.</string>
+    <string name="riddle_stars_result">Teenitud tärne: %1$d/%2$d (kasutatud vihjeid: %3$d)</string>
+    <string name="riddle_next">Järgmine mõistatus</string>
+    <string name="riddle_share">Jaga mõistatust</string>
+    <string name="riddle_share_desc">Jaga seda mõistatust sõbraga</string>
+    <string name="riddle_share_text">Kas oskad selle mõistatuse lahendada?\n\n%1$s\n\nMängi rohkem mõistatusi rakenduses RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Kas näidata vastus?</string>
+    <string name="riddle_confirm_reveal_body">See mõistatus loetakse lahendamata jäetuks ja sinu seeria nullitakse.</string>
+    <string name="riddle_confirm_skip_title">Kas jätta see mõistatus vahele?</string>
+    <string name="riddle_confirm_skip_body">Sinu seeria nullitakse.</string>
+    <string name="riddle_confirm_yes">Jah</string>
+    <string name="riddle_confirm_no">Tühista</string>
+    <string name="riddle_tier_easy">Lihtne</string>
+    <string name="riddle_tier_medium">Keskmine</string>
+    <string name="riddle_tier_hard">Raske</string>
+    <string name="riddle_tier_desc">Raskusaste: %1$s</string>
+</resources>

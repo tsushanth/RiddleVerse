@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Një version i ri është gati. Rinise aplikacionin për ta përfunduar përditësimin.</string>
+    <string name="update_ready_restart">Rinis</string>
+    <string name="update_ready_later">Më vonë</string>
+</resources>

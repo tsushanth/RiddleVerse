@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Versión de prueba</string>
+    <string name="auth_title_sign_in">Iniciar sesión</string>
+    <string name="auth_title_create">Crear conta</string>
+    <string name="auth_email_hint">Correo electrónico</string>
+    <string name="auth_password_hint">Contrasinal</string>
+    <string name="auth_show_password">Amosar o contrasinal</string>
+    <string name="auth_sign_in">Iniciar sesión</string>
+    <string name="auth_create">Crear conta</string>
+    <string name="auth_toggle_to_create">Es novo? Crea unha conta</string>
+    <string name="auth_toggle_to_sign_in">Xa tes unha conta? Inicia sesión</string>
+    <string name="auth_or">ou</string>
+    <string name="auth_loading">Cargando</string>
+    <string name="auth_google_config_error">O inicio de sesión con Google non está dispoñible nesta versión. Inicia sesión co teu correo electrónico e contrasinal.</string>
+    <string name="auth_confirm_email">Conta creada. Revisa o teu correo electrónico para confirmala e despois inicia sesión.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Гуляйце з сябрамі ў Telegram</string>
+    <string name="tg_result_body">Кіньце выклік чату і параўнайце вынікі ў табліцы лідараў у рэальным часе. Вашым сябрам нічога не трэба ўсталёўваць.</string>
+    <string name="tg_result_cta">Адкрыць бота</string>
+    <string name="tg_daily_title">Атрымлівайце штодзённую галаваломку ў Telegram</string>
+    <string name="tg_daily_body">Бот публікуе сённяшнюю галаваломку і можа нагадваць вам кожны дзень.</string>
+    <string name="tg_daily_cta">Наладзіць</string>
+    <string name="tg_settings_title">Бот Telegram</string>
+    <string name="tg_settings_subtitle">Гульня з сябрамі, штодзённая галаваломка, табліцы лідараў у групах</string>
+    <string name="tg_connect_title">Падключыць Telegram</string>
+    <string name="tg_connect_subtitle">Адзін уліковы запіс у праграме і ў бота</string>
+    <string name="tg_link_confirm_title">Падключыць Telegram?</string>
+    <string name="tg_link_confirm_body">Падключыць уліковы запіс Telegram, які адправіў вам гэтую спасылку, да вашага ўліковага запісу RiddleVerse?</string>
+    <string name="tg_link_confirm_yes">Падключыць</string>
+    <string name="tg_link_confirm_no">Скасаваць</string>
+    <string name="tg_link_success">Telegram падключаны</string>
+    <string name="tg_link_failed">Гэтая спасылка пратэрмінавана або ўжо выкарыстана. Адпраўце боту /link, каб атрымаць новую.</string>
+    <string name="share_play_link_message">Згуляйце ў %1$s у RiddleVerse і пераўзыдзіце мой вынік: %2$s</string>
+</resources>

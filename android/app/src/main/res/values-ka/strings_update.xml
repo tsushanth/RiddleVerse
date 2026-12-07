@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">ახალი ვერსია მზადაა. განახლების დასასრულებლად გადატვირთეთ.</string>
+    <string name="update_ready_restart">გადატვირთვა</string>
+    <string name="update_ready_later">მოგვიანებით</string>
+</resources>

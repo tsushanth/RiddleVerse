@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Ön baxış versiyası</string>
+    <string name="auth_title_sign_in">Daxil ol</string>
+    <string name="auth_title_create">Hesab yarat</string>
+    <string name="auth_email_hint">E-poçt</string>
+    <string name="auth_password_hint">Parol</string>
+    <string name="auth_show_password">Parolu göstər</string>
+    <string name="auth_sign_in">Daxil ol</string>
+    <string name="auth_create">Hesab yarat</string>
+    <string name="auth_toggle_to_create">Yenisiniz? Hesab yaradın</string>
+    <string name="auth_toggle_to_sign_in">Artıq hesabınız var? Daxil olun</string>
+    <string name="auth_or">və ya</string>
+    <string name="auth_loading">Yüklənir</string>
+    <string name="auth_google_config_error">Google ilə daxil olmaq bu versiyada mövcud deyil. Lütfən, bunun əvəzinə e-poçt və parolla daxil olun.</string>
+    <string name="auth_confirm_email">Hesab yaradıldı. Təsdiqləmək üçün e-poçtunuzu yoxlayın, sonra daxil olun.</string>
+</resources>

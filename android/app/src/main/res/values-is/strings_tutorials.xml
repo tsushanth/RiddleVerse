@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Fylltu í alla tóma reiti þannig að hver röð, hver dálkur og hver kassi innihaldi hvern tölustaf nákvæmlega einu sinni. Notaðu blýantinn til að skrifa niður mögulega tölustafi. Hver þraut hefur nákvæmlega eina lausn.</string>
+    <string name="tut_grid_binary_rules">Fylltu hvern reit með 0 eða 1. Aldrei mega fleiri en tveir eins tölustafir standa hlið við hlið í röð eða dálki, hver röð og hver dálkur hefur jafnmargar 0 og 1, og engar tvær raðir (eða tveir dálkar) mega vera eins.</string>
+    <string name="tut_grid_cagemath_rules">Fylltu töfluna með tölustöfum þannig að enginn endurtaki sig í neinni röð eða dálki. Talan og táknið í horni búrsins gefa markgildið: tölustafir búrsins verða að leggjast saman, dragast frá, margfaldast eða deilast í það. Búr með aðeins tölu er einn reitur. Tölustafir mega endurtaka sig innan búrs ef þeir eru í mismunandi röðum og dálkum.</string>
+    <string name="tut_grid_signgrid_rules">Fylltu töfluna þannig að enginn tölustafur endurtaki sig í neinni röð eða dálki. Tákn milli tveggja reita bendir á þann minni: reiturinn við mjóa endann geymir minni tölustafinn.</string>
+    <string name="tut_grid_sudoku_tip">Ýttu á reit og síðan á tölustaf. Kveiktu á blýantinum til að skrá mögulega tölustafi; 3 mistök enda þrautinni.</string>
+    <string name="tut_grid_binary_tip">Ef tveir 1-tölustafir standa hlið við hlið verða reitirnir á báðum endum að vera 0.</string>
+    <string name="tut_grid_cagemath_tip">Byrjaðu á búrum með einum reit og stórum margfeldum og notaðu síðan raðir og dálka til að þrengja restina.</string>
+    <string name="tut_grid_signgrid_tip">Stærsti tölustafurinn getur aldrei verið við mjóa endann á tákni.</string>
+    <string name="tut_purchasing_instruction">Hver þraut sýnir áskrift: hvað þú borgar og hversu oft. Reiknaðu hvað hún kostar á einu ári og ýttu á samsvarandi heildarupphæð. Dæmi: 10 á mánuði er 10 × 12 = 120 á ári.</string>
+    <string name="tut_purchasing_tip">Daglega × 365, vikulega × 52, mánaðarlega × 12, ársfjórðungslega × 4. Vísbendingar hjálpa en lækka stigin þín.</string>
+    <string name="starter_instruction">Ýttu á tölu til að fylla í merkta reitinn. Hver röð, dálkur og lítill kassi þarf að innihalda 1, 2, 3 og 4.</string>
+</resources>

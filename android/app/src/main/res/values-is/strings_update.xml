@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">Ný útgáfa er tilbúin. Endurræstu til að ljúka uppfærslunni.</string>
+    <string name="update_ready_restart">Endurræsa</string>
+    <string name="update_ready_later">Síðar</string>
+</resources>

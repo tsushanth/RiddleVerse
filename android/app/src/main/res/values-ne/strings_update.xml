@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">नयाँ संस्करण तयार छ। अपडेट पूरा गर्न रिस्टार्ट गर्नुहोस्।</string>
+    <string name="update_ready_restart">रिस्टार्ट गर्नुहोस्</string>
+    <string name="update_ready_later">पछि</string>
+</resources>

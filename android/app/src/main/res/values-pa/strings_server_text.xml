@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">ਤੁਹਾਡੀ ਗੇਮ ਬਣਾਈ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_phase_validate">ਗੇਮ ਦੀ ਗੁਣਵੱਤਾ ਜਾਂਚੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_phase_fix">ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="gen_phase_polish">ਗੇਮਪਲੇ ਨੂੰ ਸੰਵਾਰਿਆ ਜਾ ਰਿਹਾ ਹੈ</string>
+    <string name="gen_phase_verify">ਅੰਤਿਮ ਪੁਸ਼ਟੀ</string>
+    <string name="gen_phase_package">ਗੇਮ ਪੈਕੇਜ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_status_prepare">ਤੁਹਾਡੀ ਗੇਮ ਤਿਆਰ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_status_build_level">ਅਗਲਾ ਲੈਵਲ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ</string>
+    <string name="gen_status_apply_changes">ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="gen_status_no_issues">ਕੋਈ ਸਮੱਸਿਆ ਨਹੀਂ ਮਿਲੀ</string>
+    <string name="gen_status_more_fixes">ਹੋਰ ਸੁਧਾਰਾਂ ਦੀ ਲੋੜ ਹੈ</string>
+    <string name="gen_status_runtime_test">ਗੇਮ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_status_fix_runtime">ਜਾਂਚ ਵਿੱਚ ਮਿਲੀਆਂ ਗਲਤੀਆਂ ਠੀਕ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="gen_status_reverify">ਦੁਬਾਰਾ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_status_save_changes">ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="gen_detail_creating_files">ਤੁਹਾਡੇ ਵਰਣਨ ਤੋਂ ਗੇਮ ਫਾਈਲਾਂ ਬਣਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="gen_detail_running_checks">ਆਟੋਮੈਟਿਕ ਗੁਣਵੱਤਾ ਜਾਂਚਾਂ ਚਲਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="gen_detail_found_issues">ਹੱਲ ਕਰਨ ਵਾਲੀਆਂ ਸਮੱਸਿਆਵਾਂ: %1$d</string>
+    <string name="gen_detail_critical_remaining">ਬਾਕੀ ਗੰਭੀਰ ਸਮੱਸਿਆਵਾਂ: %1$d</string>
+    <string name="gen_detail_passed_checks">ਗੇਮ ਸਾਰੀਆਂ ਗੁਣਵੱਤਾ ਜਾਂਚਾਂ ਵਿੱਚ ਪਾਸ ਹੋ ਗਈ</string>
+    <string name="gen_detail_improving_feel">ਗੇਮ ਦੇ ਅਨੁਭਵ ਅਤੇ ਸੰਪੂਰਨਤਾ ਨੂੰ ਬਿਹਤਰ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ</string>
+    <string name="gen_detail_ensuring_works">ਯਕੀਨੀ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ ਕਿ ਸਭ ਕੁਝ ਠੀਕ ਚੱਲੇ</string>
+    <string name="gen_detail_testing_browser">ਹੈੱਡਲੈੱਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਗੇਮ ਦੀ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_detail_fixing_test_issues">ਜਾਂਚ ਦੌਰਾਨ ਮਿਲੀਆਂ ਸਮੱਸਿਆਵਾਂ ਠੀਕ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
+    <string name="gen_detail_checking_fixes">ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ ਕਿ ਸੁਧਾਰ ਕੰਮ ਕੀਤੇ ਜਾਂ ਨਹੀਂ</string>
+    <string name="gen_detail_creating_bundle">ਡਾਊਨਲੋਡ ਕਰਨ ਯੋਗ ਬੰਡਲ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ</string>
+    <string name="gen_detail_committing">ਵਰਜ਼ਨ ਇਤਿਹਾਸ ਵਿੱਚ ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ</string>
+    <string name="gen_detail_cloning">ਗੇਮ ਰਿਪੋਜ਼ਟਰੀ ਕਲੋਨ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
+    <string name="gen_err_description_required">ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਗੇਮ ਦਾ ਵਰਣਨ ਕਰੋ।</string>
+    <string name="gen_err_description_too_long">ਵਰਣਨ 500 ਅੱਖਰਾਂ ਤੋਂ ਘੱਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</string>
+    <string name="gen_err_free_limit">ਤੁਸੀਂ ਆਪਣੀਆਂ ਸਾਰੀਆਂ ਮੁਫ਼ਤ ਜਨਰੇਸ਼ਨਾਂ ਵਰਤ ਲਈਆਂ ਹਨ। ਗੇਮਾਂ ਬਣਾਉਂਦੇ ਰਹਿਣ ਲਈ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ।</string>
+    <string name="gen_err_hourly_limit">ਤੁਸੀਂ ਇਸ ਘੰਟੇ ਦੀਆਂ ਸਾਰੀਆਂ ਮੁਫ਼ਤ ਜਨਰੇਸ਼ਨਾਂ ਵਰਤ ਲਈਆਂ ਹਨ।</string>
+    <string name="gen_err_insufficient_coins">ਤੁਹਾਡੇ ਕੋਲ ਲੋੜੀਂਦੇ ਸਿੱਕੇ ਨਹੀਂ ਹਨ।</string>
+    <string name="gen_err_build_unavailable">ਬਿਲਡ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ ਜਾਂ ਰੁੱਝਿਆ ਹੋਇਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_connection_lost">ਬਿਲਡ ਸਰਵਰ ਨਾਲ ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_build_stopped">ਤੁਹਾਡੀ ਗੇਮ ਤਿਆਰ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਬਿਲਡ ਸਰਵਰ ਬੰਦ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_timeout">ਗੇਮ ਬਣਾਉਣ ਦਾ ਸਮਾਂ ਸਮਾਪਤ ਹੋ ਗਿਆ। ਕੋਈ ਸਰਲ ਵਿਚਾਰ ਅਜ਼ਮਾਓ।</string>
+    <string name="gen_err_generation_failed">ਗੇਮ ਨਹੀਂ ਬਣਾਈ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_server">ਸਾਡੇ ਵੱਲੋਂ ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_not_found">ਗੇਮ ਨਹੀਂ ਮਿਲੀ।</string>
+    <string name="gen_err_not_creator">ਇਹ ਸਿਰਫ਼ ਗੇਮ ਦਾ ਨਿਰਮਾਤਾ ਹੀ ਕਰ ਸਕਦਾ ਹੈ।</string>
+    <string name="gen_err_invalid_request">ਇਹ ਬੇਨਤੀ ਵੈਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_variant_busy">ਇਹ ਲੈਵਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ ਜਾਂ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।</string>
+    <string name="gen_err_quota">ਗੇਮ ਬਣਾਉਣ ਦੀ ਸਮਰੱਥਾ ਇਸ ਵੇਲੇ ਪੂਰੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_rate_limited">ਬਹੁਤ ਜ਼ਿਆਦਾ ਬੇਨਤੀਆਂ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_busy_today">ਅੱਜ ਗੇਮ ਬਣਾਉਣ ਵਿੱਚ ਬਹੁਤ ਭੀੜ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="gen_err_no_files">ਕੋਈ ਗੇਮ ਫਾਈਲ ਨਹੀਂ ਬਣੀ। ਕੋਈ ਹੋਰ ਵਰਣਨ ਅਜ਼ਮਾਓ।</string>
+</resources>

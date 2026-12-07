@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">გამოცანა</string>
+    <string name="riddle_stars_desc">%1$d ვარსკვლავი %2$d-დან</string>
+    <string name="riddle_streak">სერია: %1$d</string>
+    <string name="riddle_streak_desc">სწორი პასუხები ზედიზედ: %1$d</string>
+    <string name="riddle_hint_button">მინიშნება %1$d / %2$d</string>
+    <string name="riddle_hint_button_none">მინიშნებები აღარ არის</string>
+    <string name="riddle_hint_desc">მინიშნების ჩვენება: %1$d / %2$d. თითოეული მინიშნება ქულას ერთი ვარსკვლავით ამცირებს.</string>
+    <string name="riddle_hint_none_desc">ყველა მინიშნება ნაჩვენებია</string>
+    <string name="riddle_hint_line">მინიშნება %1$d: %2$s</string>
+    <string name="riddle_skip">გამოტოვება</string>
+    <string name="riddle_skip_desc">ამ გამოცანის გამოტოვება</string>
+    <string name="riddle_reveal">ჩვენება</string>
+    <string name="riddle_reveal_desc">პასუხის ჩვენება</string>
+    <string name="riddle_your_answer">თქვენი პასუხი</string>
+    <string name="riddle_check">შემოწმება</string>
+    <string name="riddle_check_desc">თქვენი პასუხის შემოწმება</string>
+    <string name="riddle_wrong">არც ისე. სცადეთ ხელახლა ან გამოიყენეთ მინიშნება.</string>
+    <string name="riddle_empty">ჯერ პასუხი ჩაწერეთ.</string>
+    <string name="riddle_correct">სწორია! პასუხია %1$s.</string>
+    <string name="riddle_revealed">პასუხია %1$s.</string>
+    <string name="riddle_stars_result">მოგებული ვარსკვლავები: %1$d %2$d-დან (გამოყენებული მინიშნებები: %3$d)</string>
+    <string name="riddle_next">შემდეგი გამოცანა</string>
+    <string name="riddle_share">გამოცანის გაზიარება</string>
+    <string name="riddle_share_desc">გაუზიარეთ ეს გამოცანა მეგობარს</string>
+    <string name="riddle_share_text">შეგიძლიათ ამ გამოცანის ამოხსნა?\n\n%1$s\n\nითამაშეთ მეტი გამოცანა RiddleVerse-ში: %2$s</string>
+    <string name="riddle_confirm_reveal_title">პასუხის ჩვენება?</string>
+    <string name="riddle_confirm_reveal_body">ეს გამოცანა ამოუხსნელად ჩაითვლება და თქვენი სერია განულდება.</string>
+    <string name="riddle_confirm_skip_title">ამ გამოცანის გამოტოვება?</string>
+    <string name="riddle_confirm_skip_body">თქვენი სერია განულდება.</string>
+    <string name="riddle_confirm_yes">დიახ</string>
+    <string name="riddle_confirm_no">გაუქმება</string>
+    <string name="riddle_tier_easy">მარტივი</string>
+    <string name="riddle_tier_medium">საშუალო</string>
+    <string name="riddle_tier_hard">რთული</string>
+    <string name="riddle_tier_desc">სირთულე: %1$s</string>
+</resources>

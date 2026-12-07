@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Урьдчилсан хувилбар</string>
+    <string name="auth_title_sign_in">Нэвтрэх</string>
+    <string name="auth_title_create">Бүртгэл үүсгэх</string>
+    <string name="auth_email_hint">И-мэйл</string>
+    <string name="auth_password_hint">Нууц үг</string>
+    <string name="auth_show_password">Нууц үг харуулах</string>
+    <string name="auth_sign_in">Нэвтрэх</string>
+    <string name="auth_create">Бүртгэл үүсгэх</string>
+    <string name="auth_toggle_to_create">Шинэ хэрэглэгч үү? Бүртгэл үүсгэх</string>
+    <string name="auth_toggle_to_sign_in">Бүртгэлтэй юу? Нэвтрэх</string>
+    <string name="auth_or">эсвэл</string>
+    <string name="auth_loading">Ачаалж байна</string>
+    <string name="auth_google_config_error">Энэ хувилбарт Google-ээр нэвтрэх боломжгүй байна. Оронд нь и-мэйл болон нууц үгээрээ нэвтэрнэ үү.</string>
+    <string name="auth_confirm_email">Бүртгэл үүслээ. И-мэйлээ шалгаж баталгаажуулаад, дараа нь нэвтэрнэ үү.</string>
+</resources>

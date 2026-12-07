@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_preview_hint">Преглед верзија</string>
+    <string name="auth_title_sign_in">Најава</string>
+    <string name="auth_title_create">Создај профил</string>
+    <string name="auth_email_hint">Е-пошта</string>
+    <string name="auth_password_hint">Лозинка</string>
+    <string name="auth_show_password">Прикажи лозинка</string>
+    <string name="auth_sign_in">Најави се</string>
+    <string name="auth_create">Создај профил</string>
+    <string name="auth_toggle_to_create">Нов сте? Создајте профил</string>
+    <string name="auth_toggle_to_sign_in">Веќе имате профил? Најавете се</string>
+    <string name="auth_or">или</string>
+    <string name="auth_loading">Се вчитува</string>
+    <string name="auth_google_config_error">Најавата преку Google не е достапна во оваа верзија. Најавете се со вашата е-пошта и лозинка.</string>
+    <string name="auth_confirm_email">Профилот е создаден. Проверете ја вашата е-пошта за да го потврдите, па најавете се.</string>
+</resources>

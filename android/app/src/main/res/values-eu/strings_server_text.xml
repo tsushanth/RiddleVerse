@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="gen_phase_generate">Zure jokoa eraikitzen</string>
+    <string name="gen_phase_validate">Jokoaren kalitatea egiaztatzen</string>
+    <string name="gen_phase_fix">Arazoak konpontzen</string>
+    <string name="gen_phase_polish">Jokagarritasuna fintzen</string>
+    <string name="gen_phase_verify">Azken egiaztapena</string>
+    <string name="gen_phase_package">Jokoa paketatzen</string>
+    <string name="gen_status_prepare">Zure jokoa prestatzen</string>
+    <string name="gen_status_build_level">Hurrengo maila eraikitzen</string>
+    <string name="gen_status_apply_changes">Zure aldaketak aplikatzen</string>
+    <string name="gen_status_no_issues">Ez da arazorik aurkitu</string>
+    <string name="gen_status_more_fixes">Konponketa gehiago behar dira</string>
+    <string name="gen_status_runtime_test">Jokoa probatzen</string>
+    <string name="gen_status_fix_runtime">Probetan aurkitutako akatsak konpontzen</string>
+    <string name="gen_status_reverify">Berriro egiaztatzen</string>
+    <string name="gen_status_save_changes">Zure aldaketak gordetzen</string>
+    <string name="gen_detail_creating_files">Jokoaren fitxategiak zure deskribapenetik sortzen</string>
+    <string name="gen_detail_running_checks">Kalitate-egiaztapen automatikoak egiten</string>
+    <string name="gen_detail_found_issues">Konpondu beharreko arazoak: %1$d</string>
+    <string name="gen_detail_critical_remaining">Geratzen diren arazo kritikoak: %1$d</string>
+    <string name="gen_detail_passed_checks">Jokoak kalitate-egiaztapen guztiak gainditu ditu</string>
+    <string name="gen_detail_improving_feel">Jokoaren sentsazioa eta osotasuna hobetzen</string>
+    <string name="gen_detail_ensuring_works">Dena ondo dabilela ziurtatzen</string>
+    <string name="gen_detail_testing_browser">Jokoa nabigatzaile headless batean probatzen</string>
+    <string name="gen_detail_fixing_test_issues">Probetan aurkitutako arazoak konpontzen</string>
+    <string name="gen_detail_checking_fixes">Konponketek funtzionatu dutela egiaztatzen</string>
+    <string name="gen_detail_creating_bundle">Deskarga daitekeen paketea sortzen</string>
+    <string name="gen_detail_committing">Bertsio-historialean gordetzen</string>
+    <string name="gen_detail_cloning">Jokoaren biltegia klonatzen</string>
+    <string name="gen_err_description_required">Mesedez, deskribatu zure jokoa.</string>
+    <string name="gen_err_description_too_long">Deskribapenak 500 karaktere baino gutxiago izan behar ditu.</string>
+    <string name="gen_err_free_limit">Doako sorrera guztiak erabili dituzu. Harpidetu jokoak sortzen jarraitzeko.</string>
+    <string name="gen_err_hourly_limit">Ordu honetako doako sorrera guztiak erabili dituzu.</string>
+    <string name="gen_err_insufficient_coins">Ez duzu txanpon nahikorik.</string>
+    <string name="gen_err_build_unavailable">Eraikuntza-zerbitzaria ez dago erabilgarri edo lanpetuta dago. Saiatu berriro.</string>
+    <string name="gen_err_connection_lost">Eraikuntza-zerbitzariarekiko konexioa galdu da. Saiatu berriro.</string>
+    <string name="gen_err_build_stopped">Eraikuntza-zerbitzaria gelditu egin da zure jokoa prest egon aurretik. Saiatu berriro.</string>
+    <string name="gen_err_timeout">Jokoaren sorrerak denbora-muga gainditu du. Saiatu ideia sinpleago batekin.</string>
+    <string name="gen_err_generation_failed">Ezin izan da jokoa sortu. Saiatu berriro.</string>
+    <string name="gen_err_server">Zerbait gaizki atera da gure aldean. Saiatu berriro.</string>
+    <string name="gen_err_not_found">Ez da jokoa aurkitu.</string>
+    <string name="gen_err_not_creator">Jokoaren sortzaileak bakarrik egin dezake hau.</string>
+    <string name="gen_err_invalid_request">Eskaera hori ez da baliozkoa. Saiatu berriro.</string>
+    <string name="gen_err_variant_busy">Maila hau lehendik existitzen da edo eraikitzen ari da.</string>
+    <string name="gen_err_quota">Jokoen eraikuntza gaitasun-mugan dago orain. Saiatu berriro geroago.</string>
+    <string name="gen_err_rate_limited">Eskaera gehiegi. Saiatu berriro pixka baten buruan.</string>
+    <string name="gen_err_busy_today">Jokoen sorrera oso lanpetuta dago gaur. Saiatu berriro bihar.</string>
+    <string name="gen_err_no_files">Ez da jokoaren fitxategirik sortu. Saiatu beste deskribapen batekin.</string>
+</resources>

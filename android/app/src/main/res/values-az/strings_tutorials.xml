@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Hər sətir, hər sütun və hər blok bütün rəqəmləri tam bir dəfə ehtiva etsin deyə bütün boş xanaları doldurun. Namizəd rəqəmləri qeyd etmək üçün qələm alətindən istifadə edin. Hər tapmacanın yalnız bir həlli var.</string>
+    <string name="tut_grid_binary_rules">Hər xananı 0 və ya 1 ilə doldurun. Sətirdə və ya sütunda ikidən çox eyni rəqəm yan-yana ola bilməz, hər sətirdə və sütunda 0-ların sayı 1-lərin sayına bərabərdir və heç bir iki sətir (və ya iki sütun) eyni deyil.</string>
+    <string name="tut_grid_cagemath_rules">Heç bir sətir və ya sütunda rəqəm təkrarlanmasın deyə şəbəkəni rəqəmlərlə doldurun. Qəfəsin küncündəki ədəd və işarə hədəfi göstərir: qəfəsin rəqəmləri toplanaraq, çıxılaraq, vurularaq və ya bölünərək həmin ədədi verməlidir. Yalnız ədəd olan qəfəs tək xanadır. Rəqəmlər fərqli sətir və sütunlarda olarsa, qəfəs daxilində təkrarlana bilər.</string>
+    <string name="tut_grid_signgrid_rules">Şəbəkəni elə doldurun ki, heç bir sətir və ya sütunda rəqəm təkrarlanmasın. İki xana arasındakı işarə kiçik olana yönəlir: dar ucdakı xanada kiçik rəqəm durur.</string>
+    <string name="tut_grid_sudoku_tip">Xanaya, sonra rəqəmə toxunun. Namizədləri qeyd etmək üçün qələmi aktiv edin; 3 səhv tapmacanı bitirir.</string>
+    <string name="tut_grid_binary_tip">İki 1 yan-yana durursa, hər iki tərəfdəki xanalar 0 olmalıdır.</string>
+    <string name="tut_grid_cagemath_tip">Tək xanalı qəfəslərdən və böyük hasillərdən başlayın, sonra qalanını daraltmaq üçün sətir və sütunlardan istifadə edin.</string>
+    <string name="tut_grid_signgrid_tip">Ən böyük rəqəm heç vaxt işarənin dar ucunda dura bilməz.</string>
+    <string name="tut_purchasing_instruction">Hər tapmaca bir abunəliyi göstərir: nə qədər və nə qədər tez-tez ödəyirsiniz. Onun bir illik dəyərini hesablayın və uyğun cəmə toxunun. Nümunə: ayda 10 ildə 10 × 12 = 120 edir.</string>
+    <string name="tut_purchasing_tip">Gündəlik × 365, həftəlik × 52, aylıq × 12, rüblük × 4. İpucular kömək edir, amma xalınızı azaldır.</string>
+    <string name="starter_instruction">Vurğulanmış xananı doldurmaq üçün rəqəmə toxunun. Hər sətir, sütun və kiçik blok 1, 2, 3 və 4 rəqəmlərini ehtiva etməlidir.</string>
+</resources>

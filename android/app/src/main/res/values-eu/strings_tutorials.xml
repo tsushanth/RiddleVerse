@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Bete gelaxka huts guztiak, errenkada, zutabe eta koadro bakoitzak zifra bakoitza behin eta soilik behin izan dezan. Erabili arkatza hautagai diren zifrak idazteko. Igarkizun guztiek soluzio bakarra dute.</string>
+    <string name="tut_grid_binary_rules">Bete gelaxka guztiak 0 edo 1 batekin. Errenkada edo zutabe batean ezin dira bi zifra berdin baino gehiago elkarren ondoan egon, errenkada eta zutabe bakoitzak 0 adina 1 ditu, eta ez dago bi errenkada (edo bi zutabe) berdinik.</string>
+    <string name="tut_grid_cagemath_rules">Bete sareta zifrekin, errenkada edo zutabe batean zifrarik errepikatu gabe. Kaiolaren izkinako zenbakiak eta ikurrak helburua adierazten dute: kaiolako zifrek batuz, kenduz, biderkatuz edo zatituz emaitza hori eman behar dute. Zenbaki bakarra duen kaiola gelaxka bakarra da. Zifrak kaiola barruan errepika daitezke errenkada eta zutabe desberdinetan badaude.</string>
+    <string name="tut_grid_signgrid_rules">Bete sareta, errenkada edo zutabe batean zifrarik errepikatu gabe. Bi gelaxken arteko ikurrak txikiena adierazten du: mutur estuan dagoen gelaxkak du zifra txikiena.</string>
+    <string name="tut_grid_sudoku_tip">Ukitu gelaxka bat eta gero zifra bat. Aktibatu arkatza hautagaiak apuntatzeko; 3 akatsek igarkizuna amaitzen dute.</string>
+    <string name="tut_grid_binary_tip">Bi 1 elkarren ondoan badaude, bi muturretako gelaxkak 0 izan behar dira.</string>
+    <string name="tut_grid_cagemath_tip">Hasi gelaxka bakarreko kaiolekin eta biderkadura handiekin, eta erabili errenkadak eta zutabeak gainerakoak mugatzeko.</string>
+    <string name="tut_grid_signgrid_tip">Zifrarik handiena ezin da inoiz ikur baten mutur estuan egon.</string>
+    <string name="tut_purchasing_instruction">Igarkizun bakoitzak harpidetza bat erakusten du: zenbat ordaintzen duzun eta noiz behin. Kalkulatu zenbat kostatzen den urtebetean eta ukitu dagokion guztizkoa. Adibidea: hilean 10 = 10 × 12 = 120 urtean.</string>
+    <string name="tut_purchasing_tip">Egunekoa × 365, astekoa × 52, hilekoa × 12, hiruhilekoa × 4. Aholkuek lagunduko dute, baina zure puntuazioa jaisten dute.</string>
+    <string name="starter_instruction">Ukitu zenbaki bat nabarmendutako laukia betetzeko. Errenkada, zutabe eta koadro txiki bakoitzak 1, 2, 3 eta 4 behar ditu.</string>
+</resources>

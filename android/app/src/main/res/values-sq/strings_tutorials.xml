@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tut_grid_sudoku_rules">Plotëso çdo qelizë boshe që çdo rresht, çdo kolonë dhe çdo kuti të përmbajë çdo shifër saktësisht një herë. Përdor lapsin për të shënuar shifrat e mundshme. Çdo enigmë ka saktësisht një zgjidhje.</string>
+    <string name="tut_grid_binary_rules">Plotëso çdo qelizë me 0 ose 1. Jo më shumë se dy shifra të njëjta mund të ndodhen pranë njëra-tjetrës në një rresht ose kolonë, çdo rresht dhe kolonë ka aq 0 sa 1, dhe asnjë dy rreshta (ose dy kolona) nuk janë identikë.</string>
+    <string name="tut_grid_cagemath_rules">Plotëso rrjetën me shifra që asnjëra të mos përsëritet në asnjë rresht ose kolonë. Numri dhe shenja në këndin e një kafazi jep objektivin: shifrat e kafazit duhet ta japin atë me mbledhje, zbritje, shumëzim ose pjesëtim. Një kafaz me vetëm një numër është një qelizë e vetme. Shifrat mund të përsëriten brenda një kafazi nëse janë në rreshta dhe kolona të ndryshme.</string>
+    <string name="tut_grid_signgrid_rules">Plotëso rrjetën që asnjë shifër të mos përsëritet në asnjë rresht ose kolonë. Një shenjë mes dy qelizave tregon drejt më të voglës: qeliza në skajin e ngushtë mban shifrën më të vogël.</string>
+    <string name="tut_grid_sudoku_tip">Prek një qelizë, pastaj një shifër. Aktivizo lapsin për të shënuar shifrat e mundshme; me 3 gabime enigma përfundon.</string>
+    <string name="tut_grid_binary_tip">Nëse dy 1-sha janë krah për krah, qelizat në të dy skajet duhet të jenë 0.</string>
+    <string name="tut_grid_cagemath_tip">Fillo me kafazet me një qelizë dhe produktet e mëdha, pastaj përdor rreshtat dhe kolonat për të ngushtuar pjesën tjetër.</string>
+    <string name="tut_grid_signgrid_tip">Shifra më e madhe nuk mund të ndodhet kurrë në skajin e ngushtë të një shenje.</string>
+    <string name="tut_purchasing_instruction">Çdo enigmë shfaq një abonim: çfarë paguan dhe sa shpesh. Llogarit sa kushton në një vit dhe prek totalin që përputhet. Shembull: 10 në muaj është 10 × 12 = 120 në vit.</string>
+    <string name="tut_purchasing_tip">Ditore × 365, javore × 52, mujore × 12, tremujore × 4. Këshillat ndihmojnë, por ulin rezultatin tënd.</string>
+    <string name="starter_instruction">Prek një numër për të plotësuar katrorin e theksuar. Çdo rresht, kolonë dhe kuti e vogël ka nevojë për 1, 2, 3 dhe 4.</string>
+</resources>

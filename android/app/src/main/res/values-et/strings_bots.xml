@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Mängige sõpradega Telegramis</string>
+    <string name="tg_result_body">Esitage vestlusele väljakutse ja võrrelge tulemusi reaalajas edetabelis. Teie sõbrad ei pea midagi installima.</string>
+    <string name="tg_result_cta">Ava robot</string>
+    <string name="tg_daily_title">Saage päevane mõistatus Telegramis</string>
+    <string name="tg_daily_body">Robot postitab tänase mõistatuse ja võib teile iga päev meelde tuletada.</string>
+    <string name="tg_daily_cta">Seadista</string>
+    <string name="tg_settings_title">Telegrami robot</string>
+    <string name="tg_settings_subtitle">Mäng sõpradega, päevane mõistatus, grupi edetabelid</string>
+    <string name="tg_connect_title">Ühenda Telegram</string>
+    <string name="tg_connect_subtitle">Kasutage ühte kontot nii rakenduses kui ka robotis</string>
+    <string name="tg_link_confirm_title">Kas ühendada Telegram?</string>
+    <string name="tg_link_confirm_body">Kas ühendada Telegrami konto, mis saatis teile selle lingi, teie RiddleVerse\'i kontoga?</string>
+    <string name="tg_link_confirm_yes">Ühenda</string>
+    <string name="tg_link_confirm_no">Tühista</string>
+    <string name="tg_link_success">Telegram on ühendatud</string>
+    <string name="tg_link_failed">See link on aegunud või juba kasutatud. Saada botile uue lingi saamiseks käsk /link.</string>
+    <string name="share_play_link_message">Mängi %1$s RiddleVerse\'is ja löö mu skoor: %2$s</string>
+</resources>

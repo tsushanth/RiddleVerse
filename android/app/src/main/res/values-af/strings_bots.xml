@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Speel saam met vriende op Telegram</string>
+    <string name="tg_result_body">Daag \'n geselsie uit en vergelyk tellings op \'n regstreekse ranglys. Jou vriende hoef niks te installeer nie.</string>
+    <string name="tg_result_cta">Maak die bot oop</string>
+    <string name="tg_daily_title">Kry die daaglikse raaisel op Telegram</string>
+    <string name="tg_daily_body">Die bot plaas vandag se raaisel en kan jou elke dag herinner.</string>
+    <string name="tg_daily_cta">Stel dit op</string>
+    <string name="tg_settings_title">Telegram-bot</string>
+    <string name="tg_settings_subtitle">Speel saam met vriende, daaglikse raaisel, groepranglyste</string>
+    <string name="tg_connect_title">Koppel Telegram</string>
+    <string name="tg_connect_subtitle">Gebruik een rekening in die app en die bot</string>
+    <string name="tg_link_confirm_title">Koppel Telegram?</string>
+    <string name="tg_link_confirm_body">Koppel die Telegram-rekening wat hierdie skakel aan jou gestuur het aan jou RiddleVerse-rekening?</string>
+    <string name="tg_link_confirm_yes">Koppel</string>
+    <string name="tg_link_confirm_no">Kanselleer</string>
+    <string name="tg_link_success">Telegram gekoppel</string>
+    <string name="tg_link_failed">Hierdie skakel het verval of is reeds gebruik. Stuur /link na die bot vir \'n nuwe een.</string>
+    <string name="share_play_link_message">Speel %1$s op RiddleVerse en klop my telling: %2$s</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Загатка</string>
+    <string name="riddle_stars_desc">%1$d од %2$d starsвезди</string>
+    <string name="riddle_streak">Серија: %1$d</string>
+    <string name="riddle_streak_desc">Точни одговори по ред: %1$d</string>
+    <string name="riddle_hint_button">Навестување %1$d од %2$d</string>
+    <string name="riddle_hint_button_none">Нема повеќе навестувања</string>
+    <string name="riddle_hint_desc">Прикажи навестување %1$d од %2$d. Секое навестување одзема една starsвезда од вашиот резултат.</string>
+    <string name="riddle_hint_none_desc">Сите навестувања се прикажани</string>
+    <string name="riddle_hint_line">Навестување %1$d: %2$s</string>
+    <string name="riddle_skip">Прескокни</string>
+    <string name="riddle_skip_desc">Прескокни ја оваа загатка</string>
+    <string name="riddle_reveal">Откриј</string>
+    <string name="riddle_reveal_desc">Откриј го одговорот</string>
+    <string name="riddle_your_answer">Вашиот одговор</string>
+    <string name="riddle_check">Провери</string>
+    <string name="riddle_check_desc">Проверете го вашиот одговор</string>
+    <string name="riddle_wrong">Не баш. Обидете се повторно или земете навестување.</string>
+    <string name="riddle_empty">Прво напишете одговор.</string>
+    <string name="riddle_correct">Точно! Одговорот е %1$s.</string>
+    <string name="riddle_revealed">Одговорот е %1$s.</string>
+    <string name="riddle_stars_result">Освоени starsвезди: %1$d од %2$d (искористени навестувања: %3$d)</string>
+    <string name="riddle_next">Следна загатка</string>
+    <string name="riddle_share">Сподели загатка</string>
+    <string name="riddle_share_desc">Споделете ја оваа загатка со пријател</string>
+    <string name="riddle_share_text">Можете ли да ја решите оваа загатка?\n\n%1$s\n\nИграјте повеќе загатки во RiddleVerse: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Да се открие одговорот?</string>
+    <string name="riddle_confirm_reveal_body">Оваа загатка ќе се смета за нерешена и вашата серија ќе се врати на почеток.</string>
+    <string name="riddle_confirm_skip_title">Да се прескокне оваа загатка?</string>
+    <string name="riddle_confirm_skip_body">Вашата серија ќе се врати на почеток.</string>
+    <string name="riddle_confirm_yes">Да</string>
+    <string name="riddle_confirm_no">Откажи</string>
+    <string name="riddle_tier_easy">Лесно</string>
+    <string name="riddle_tier_medium">Средно</string>
+    <string name="riddle_tier_hard">Тешко</string>
+    <string name="riddle_tier_desc">Тежина: %1$s</string>
+</resources>

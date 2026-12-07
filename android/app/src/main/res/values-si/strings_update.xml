@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="update_ready_message">නව අනුවාදයක් සූදානම්. යාවත්කාලීන කිරීම අවසන් කිරීමට යළි අරඹන්න.</string>
+    <string name="update_ready_restart">යළි අරඹන්න</string>
+    <string name="update_ready_later">පසුව</string>
+</resources>

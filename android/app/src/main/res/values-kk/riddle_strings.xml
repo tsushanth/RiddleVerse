@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">Жұмбақ</string>
+    <string name="riddle_stars_desc">%2$d жұлдыздың %1$d-і</string>
+    <string name="riddle_streak">Қатар: %1$d</string>
+    <string name="riddle_streak_desc">Қатарынан дұрыс жауаптар: %1$d</string>
+    <string name="riddle_hint_button">Кеңес %1$d/%2$d</string>
+    <string name="riddle_hint_button_none">Кеңес қалмады</string>
+    <string name="riddle_hint_desc">%2$d кеңестің %1$d-ін көрсету. Әр кеңес ұпайыңыздан бір жұлдызды алып тастайды.</string>
+    <string name="riddle_hint_none_desc">Барлық кеңестер көрсетілді</string>
+    <string name="riddle_hint_line">Кеңес %1$d: %2$s</string>
+    <string name="riddle_skip">Өткізу</string>
+    <string name="riddle_skip_desc">Бұл жұмбақты өткізу</string>
+    <string name="riddle_reveal">Көрсету</string>
+    <string name="riddle_reveal_desc">Жауабын көрсету</string>
+    <string name="riddle_your_answer">Сіздің жауабыңыз</string>
+    <string name="riddle_check">Тексеру</string>
+    <string name="riddle_check_desc">Жауабыңызды тексеру</string>
+    <string name="riddle_wrong">Дәл емес. Қайталап көріңіз немесе кеңес алыңыз.</string>
+    <string name="riddle_empty">Алдымен жауап енгізіңіз.</string>
+    <string name="riddle_correct">Дұрыс! Жауабы: %1$s.</string>
+    <string name="riddle_revealed">Жауабы: %1$s.</string>
+    <string name="riddle_stars_result">Алынған жұлдыздар: %1$d/%2$d (қолданылған кеңестер: %3$d)</string>
+    <string name="riddle_next">Келесі жұмбақ</string>
+    <string name="riddle_share">Жұмбақты бөлісу</string>
+    <string name="riddle_share_desc">Бұл жұмбақты досыңызбен бөлісу</string>
+    <string name="riddle_share_text">Осы жұмбақты шеше аласыз ба?\n\n%1$s\n\nRiddleVerse қолданбасында көбірек жұмбақ ойнаңыз: %2$s</string>
+    <string name="riddle_confirm_reveal_title">Жауабын көрсету керек пе?</string>
+    <string name="riddle_confirm_reveal_body">Бұл жұмбақ шешілмеген болып саналады және қатарыңыз нөлден басталады.</string>
+    <string name="riddle_confirm_skip_title">Бұл жұмбақты өткізу керек пе?</string>
+    <string name="riddle_confirm_skip_body">Қатарыңыз нөлден басталады.</string>
+    <string name="riddle_confirm_yes">Иә</string>
+    <string name="riddle_confirm_no">Бас тарту</string>
+    <string name="riddle_tier_easy">Оңай</string>
+    <string name="riddle_tier_medium">Орташа</string>
+    <string name="riddle_tier_hard">Қиын</string>
+    <string name="riddle_tier_desc">Күрделілігі: %1$s</string>
+</resources>

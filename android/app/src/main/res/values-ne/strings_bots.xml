@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Telegram मा साथीहरूसँग खेल्नुहोस्</string>
+    <string name="tg_result_body">च्याटलाई च्यालेन्ज गर्नुहोस् र लाइभ लिडरबोर्डमा स्कोर तुलना गर्नुहोस्। तपाईंका साथीहरूले केही इन्स्टल गर्नु पर्दैन।</string>
+    <string name="tg_result_cta">बोट खोल्नुहोस्</string>
+    <string name="tg_daily_title">Telegram मा दैनिक पजल पाउनुहोस्</string>
+    <string name="tg_daily_body">बोटले आजको पजल पोस्ट गर्छ र हरेक दिन तपाईंलाई सम्झाउन सक्छ।</string>
+    <string name="tg_daily_cta">सेट अप गर्नुहोस्</string>
+    <string name="tg_settings_title">Telegram बोट</string>
+    <string name="tg_settings_subtitle">साथीहरूसँग खेल्नुहोस्, दैनिक पजल, समूह लिडरबोर्ड</string>
+    <string name="tg_connect_title">Telegram जोड्नुहोस्</string>
+    <string name="tg_connect_subtitle">एप र बोटमा एउटै खाता प्रयोग गर्नुहोस्</string>
+    <string name="tg_link_confirm_title">Telegram जोड्ने?</string>
+    <string name="tg_link_confirm_body">तपाईंलाई यो लिङ्क पठाउने Telegram खातालाई आफ्नो RiddleVerse खातासँग जोड्ने?</string>
+    <string name="tg_link_confirm_yes">जोड्नुहोस्</string>
+    <string name="tg_link_confirm_no">रद्द गर्नुहोस्</string>
+    <string name="tg_link_success">Telegram जोडियो</string>
+    <string name="tg_link_failed">यो लिंकको म्याद सकिएको छ वा पहिले नै प्रयोग गरिसकिएको छ। नयाँ लिंकका लागि बोटलाई /link पठाउनुहोस्।</string>
+    <string name="share_play_link_message">RiddleVerse मा %1$s खेल्नुहोस् र मेरो स्कोर जित्नुहोस्: %2$s</string>
+</resources>

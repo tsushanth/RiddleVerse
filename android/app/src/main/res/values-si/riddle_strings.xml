@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="riddle_title">ප්‍රහේලිකාව</string>
+    <string name="riddle_stars_desc">තරු %2$d න් %1$d</string>
+    <string name="riddle_streak">අඛණ්ඩව: %1$d</string>
+    <string name="riddle_streak_desc">අඛණ්ඩව නිවැරදි පිළිතුරු: %1$d</string>
+    <string name="riddle_hint_button">ඉඟිය %1$d / %2$d</string>
+    <string name="riddle_hint_button_none">තවත් ඉඟි නැත</string>
+    <string name="riddle_hint_desc">ඉඟිය %1$d / %2$d පෙන්වන්න. සෑම ඉඟියක්ම ඔබගේ ලකුණුවලින් තරුවක් අඩු කරයි.</string>
+    <string name="riddle_hint_none_desc">සියලුම ඉඟි පෙන්වා ඇත</string>
+    <string name="riddle_hint_line">ඉඟිය %1$d: %2$s</string>
+    <string name="riddle_skip">මඟ හරින්න</string>
+    <string name="riddle_skip_desc">මෙම ප්‍රහේලිකාව මඟ හරින්න</string>
+    <string name="riddle_reveal">හෙළි කරන්න</string>
+    <string name="riddle_reveal_desc">පිළිතුර හෙළි කරන්න</string>
+    <string name="riddle_your_answer">ඔබගේ පිළිතුර</string>
+    <string name="riddle_check">පරීක්ෂා කරන්න</string>
+    <string name="riddle_check_desc">ඔබගේ පිළිතුර පරීක්ෂා කරන්න</string>
+    <string name="riddle_wrong">හරියටම නොවේ. නැවත උත්සාහ කරන්න, නැතහොත් ඉඟියක් ගන්න.</string>
+    <string name="riddle_empty">මුලින්ම පිළිතුරක් ටයිප් කරන්න.</string>
+    <string name="riddle_correct">නිවැරදියි! පිළිතුර %1$s වේ.</string>
+    <string name="riddle_revealed">පිළිතුර %1$s වේ.</string>
+    <string name="riddle_stars_result">ලැබූ තරු: %2$d න් %1$d (භාවිත කළ ඉඟි: %3$d)</string>
+    <string name="riddle_next">මීළඟ ප්‍රහේලිකාව</string>
+    <string name="riddle_share">ප්‍රහේලිකාව බෙදාගන්න</string>
+    <string name="riddle_share_desc">මෙම ප්‍රහේලිකාව මිතුරෙකු සමඟ බෙදාගන්න</string>
+    <string name="riddle_share_text">ඔබට මෙම ප්‍රහේලිකාව විසඳිය හැකිද?\n\n%1$s\n\nRiddleVerse හි තවත් ප්‍රහේලිකා සෙල්ලම් කරන්න: %2$s</string>
+    <string name="riddle_confirm_reveal_title">පිළිතුර හෙළි කරන්නද?</string>
+    <string name="riddle_confirm_reveal_body">මෙම ප්‍රහේලිකාව නොවිසඳූ එකක් ලෙස ගණන් ගන්නා අතර ඔබගේ අඛණ්ඩ ගණන යළි සකසනු ඇත.</string>
+    <string name="riddle_confirm_skip_title">මෙම ප්‍රහේලිකාව මඟ හරින්නද?</string>
+    <string name="riddle_confirm_skip_body">ඔබගේ අඛණ්ඩ ගණන යළි සකසනු ඇත.</string>
+    <string name="riddle_confirm_yes">ඔව්</string>
+    <string name="riddle_confirm_no">අවලංගු කරන්න</string>
+    <string name="riddle_tier_easy">පහසු</string>
+    <string name="riddle_tier_medium">මධ්‍යම</string>
+    <string name="riddle_tier_hard">අමාරු</string>
+    <string name="riddle_tier_desc">දුෂ්කරතාව: %1$s</string>
+</resources>

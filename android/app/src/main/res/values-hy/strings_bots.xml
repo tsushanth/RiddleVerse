@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="tg_result_title">Խաղացեք ընկերների հետ Telegram-ում</string>
+    <string name="tg_result_body">Մարտահրավեր նետեք զրույցին և համեմատեք միավորները կենդանի առաջատարների աղյուսակում։ Ձեր ընկերները ոչինչ տեղադրելու կարիք չունեն։</string>
+    <string name="tg_result_cta">Բացել բոտը</string>
+    <string name="tg_daily_title">Ստացեք օրական հանելուկը Telegram-ում</string>
+    <string name="tg_daily_body">Բոտը տեղադրում է այսօրվա հանելուկը և կարող է ամեն օր հիշեցնել։</string>
+    <string name="tg_daily_cta">Կարգավորել</string>
+    <string name="tg_settings_title">Telegram բոտ</string>
+    <string name="tg_settings_subtitle">Խաղ ընկերների հետ, օրական հանելուկ, խմբերի առաջատարների աղյուսակներ</string>
+    <string name="tg_connect_title">Միացնել Telegram-ը</string>
+    <string name="tg_connect_subtitle">Օգտագործեք մեկ հաշիվ հավելվածում և բոտում</string>
+    <string name="tg_link_confirm_title">Միացնե՞լ Telegram-ը</string>
+    <string name="tg_link_confirm_body">Միացնե՞լ այս հղումն ուղարկած Telegram հաշիվը ձեր RiddleVerse հաշվին։</string>
+    <string name="tg_link_confirm_yes">Միացնել</string>
+    <string name="tg_link_confirm_no">Չեղարկել</string>
+    <string name="tg_link_success">Telegram-ը կապակցված է</string>
+    <string name="tg_link_failed">Այս հղումն ժամկետանց է կամ արդեն օգտագործվել է։ Նոր հղման համար ուղարկեք /link բոտին։</string>
+    <string name="share_play_link_message">Խաղացեք %1$s RiddleVerse-ում և գերազանցեք իմ արդյունքը՝ %2$s</string>
+</resources>
