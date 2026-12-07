@@ -80,7 +80,7 @@ object DailyPuzzleStore {
             putInt(K_TOTAL, 0)
             putInt(K_FREEZES, migrated.freezes)
             putBoolean(K_MIGRATED, true)
-        }.commit()
+        }.apply() // apply(): may run on the main thread; see recordSolve for why that is enough.
     }
 
     fun streakState(c: Context): DailySolveStreak {
@@ -150,6 +150,9 @@ object DailyPuzzleStore {
         val attempts = failedAttempts(c, day) + 1
         val result = DailySolveResult(day, type, seconds.coerceAtLeast(0), attempts, outcome.streak)
         val s = outcome.state
+        // apply(), not commit(): this runs on the main thread at the solve moment, and a blocking disk write there
+        // caused ANRs on slow storage. apply() updates the in-memory prefs map at once, so resultFor/streakState
+        // (and the idempotency check above, under @Synchronized) see the new values immediately.
         prefs(c).edit().apply {
             putInt(K_CURRENT, s.current)
             putInt(K_BEST, s.best)
@@ -161,7 +164,7 @@ object DailyPuzzleStore {
             putInt(K_RES_SECS, result.seconds)
             putInt(K_RES_TRIES, attempts)
             putInt(K_RES_STREAK, outcome.streak)
-        }.commit()
+        }.apply()
         // Same reward table and same local coin ledger the open-streak used, now paid only for solving.
         val reward = DailyStreakManager.calculateStreakReward(outcome.streak)
         DailyStreakManager.addCoins(c, reward.coins)
