@@ -223,7 +223,7 @@
     <string name="cat_wordladder_benefit_2">නම්‍යශීලී චින්තනය වැඩිදියුණු කරන්න.</string>
     <string name="cat_letterballoons_benefit_1">අක්ෂර වින්‍යාසය මතක තබාගැනීම වැඩිදියුණු කරන්න.</string>
     <string name="cat_letterballoons_benefit_2">අකුරු බුද්ධිමත්ව අනුමාන කිරීම පුහුණු කරන්න.</string>
-    <string name="cat_wordhive_benefit_2">වචන රටා වඩා വേഗයෙන් හඳුනාගන්න.</string>
+    <string name="cat_wordhive_benefit_2">වචන රටා වඩා වේගයෙන් හඳුනාගන්න.</string>
     <string name="cat_linkup_benefit_1">සැඟවුණු ප්‍රවර්ග හඳුනාගන්න.</string>
     <string name="cat_linkup_benefit_2">රැවටිලිකාර නොමඟ යවන ඉඟිවලට නොරැවටෙන්න.</string>
     <string name="cat_codecracker_benefit_1">අනුමාන තර්කනය පුහුණු කරන්න.</string>
@@ -1124,7 +1124,7 @@
     <string name="stats_xp_to_unlock">අගුළු හැරීමට XP %1$d ක් අවශ්‍යයි</string>
     <string name="stats_badge_collection">ලාංඡන එකතුව</string>
     <string name="stats_badges_unlocked_count">%1$d/%2$d අගුළු හැර ඇත</string>
-    <string name="stats_recently_unlocked">මෑතකදී අගුළු හැරියవ</string>
+    <string name="stats_recently_unlocked">මෑතකදී අගුළු හැරිය</string>
     <string name="stats_in_progress">සිදුවෙමින් පවතී</string>
     <string name="stats_unlocked">අගුළු හැර ඇත</string>
     <string name="stats_total_earned">මුළු උපයාගැනීම</string>
@@ -1155,7 +1155,7 @@
     <string name="stats_streak_enc_2">නියමයි! ඔබ පුරුද්දක් ගොඩනඟමින් සිටී! 💪</string>
     <string name="stats_streak_enc_3">දින තුනක් ශක්තිමත්ව! දිගටම කරගෙන යන්න! 🎯</string>
     <string name="stats_streak_enc_7">සතියක් සම්පූර්ණයි! ඔබ දිළිසෙමින් සිටී! 🔥</string>
-    <string name="stats_streak_enc_14">සති දෙකක්! अසාමාන्य කැපවීමක්! 🏆</string>
+    <string name="stats_streak_enc_14">සති දෙකක්! අපූරු කැපවීමක්! 🏆</string>
     <string name="stats_streak_enc_30">මාසයක්! ඔබ ශූරයෙක්! 👑</string>
     <string name="stats_streak_enc_2_6">ගමන් වේගය පවත්වාගන්න! 🌟</string>
     <string name="stats_streak_enc_8_13">ඔබ අපූරු අඛණ්ඩ දින පෙළක් ගොඩනඟමින් සිටී! ⭐</string>
@@ -1389,7 +1389,7 @@
     <string name="done_above_average">📈 සාමාන්‍යයට වඩා ඉහළ</string>
     <string name="done_difficulty_updated">දුෂ්කරතාව යාවත්කාලීන විය!</string>
     <string name="done_performance_analysis">කාර්ය සාධන විශ්ලේෂණය</string>
-    <string name="done_arrow_cd">அம්බුව</string>
+    <string name="done_arrow_cd">ඊතලය</string>
     <string name="done_level_change">මට්ටම %1$d → %2$d</string>
     <string name="done_current_difficulty">වත්මන් දුෂ්කරතාව: %1$s</string>
     <string name="done_high_confidence_adjustment">ඉහළ විශ්වාසයකින් කළ සකස් කිරීම</string>
@@ -1650,7 +1650,7 @@
     <string name="xa_memory_squares_perfect">නියමයි! ඔබ කොටු %1$s ම මතක තබාගත්තා!\n\nනිරවද්‍යතාව: 100%%\nඅඛණ්ඩ පෙළ: %2$s</string>
     <string name="xa_minus_pts_value">-ලකුණු %1$s</string>
     <string name="xa_mistakes_value">වැරදි: %1$s</string>
-    <string name="xa_moves_best_possible">চાල්: %1$s (හැකි හොඳම %2$s)</string>
+    <string name="xa_moves_best_possible">චලන: %1$s (හොඳම හැකි %2$s)</string>
     <string name="xa_moves_value">nයවීම්: %1$s</string>
     <string name="xa_new_best">නව හොඳම ප්‍රතිඵලය!</string>
     <string name="xa_no_hearts_remaining">හදවත් ඉතිරි නැත</string>
@@ -1727,7 +1727,7 @@
     <string name="xb_tutorial_video_step_2">සැකසුම් වලින් ඔබ කැමති දුෂ්කරතාව සකසන්න, නැතහොත් එක් එක් ප්‍රහේලිකාවට අනුව වෙනස් කරන්න</string>
     <string name="xb_tutorial_video_step_3">විවිධත්වය සඳහා වෙනස් ක්‍රීඩා ක්‍රම තෝරන්න - ප්‍රශ්න සහ පිළිතුරු &amp; බහුවරණ, වචන ගැළපීම, ආදිය.</string>
     <string name="xb_tutorial_video_step_4">නිවැරදි පිළිතුරු සඳහා ලකුණු ලබා ගෙන ප්‍රමුඛ ලැයිස්තුවේ ඉහළට නගින්න</string>
-    <string name="xb_tutorial_video_step_5">ඔබේ ප්‍රගතිය සහ સාර්ථකත්වයන් උපකරණ පුවරුවෙන් නරඹන්න</string>
+    <string name="xb_tutorial_video_step_5">උපකරණ පුවරුවෙන් ඔබගේ ප්‍රගතිය සහ ජයග්‍රහණ නිරීක්ෂණය කරන්න</string>
     <string name="xb_tutorial_video_step_6">අභිරුචි ප්‍රහේලිකා සාදා ප්‍රජාව සමඟ බෙදා ගන්න</string>
     <string name="xb_challenge_of">අභියෝගය %1$d / %2$d</string>
     <string name="xb_video_error">වීඩියෝ දෝෂයකි</string>
