@@ -185,9 +185,32 @@ object DailyReminder {
     }
 }
 
+/**
+ * Runs [work] off the main thread for a receiver (the alarm often cold-starts the process, and the work reads prefs from disk).
+ * Own thread rather than AppStartup's queue so the reminder does not wait behind the SDK inits. Always finishes the result.
+ */
+internal fun BroadcastReceiver.runAsync(work: () -> Unit) {
+    val result = goAsync()
+    try {
+        ReceiverExecutor.executor.execute {
+            try { work() } catch (t: Throwable) { android.util.Log.w("DailyReminder", "receiver work failed: ${t.javaClass.simpleName}") }
+            finally { result.finish() }
+        }
+    } catch (t: Throwable) {
+        result.finish()
+    }
+}
+
+private object ReceiverExecutor {
+    val executor: java.util.concurrent.Executor =
+        java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "rv-reminder").apply { isDaemon = true } }
+}
+
 class DailyReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        if (intent?.action == ACTION) DailyReminder.fire(context)
+        if (intent?.action != ACTION) return
+        val app = context.applicationContext
+        runAsync { DailyReminder.fire(app) }
     }
     companion object { const val ACTION = "com.kreativekoala.riddleverse.DAILY_REMINDER" }
 }
@@ -196,8 +219,10 @@ class DailyReminderReceiver : BroadcastReceiver() {
 class DailyReminderBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         when (intent?.action) {
-            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIMEZONE_CHANGED ->
-                DailyReminder.schedule(context)
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIMEZONE_CHANGED -> {
+                val app = context.applicationContext
+                runAsync { DailyReminder.schedule(app) }
+            }
         }
     }
 }
