@@ -691,10 +691,10 @@ fun difficultyAfterGame(current: DifficultyLevel, success: Boolean, correctAnswe
 
 fun getPreviousDifficulty(currentDifficulty: DifficultyLevel): String {
     return when (currentDifficulty.index) {
-        4 -> "Hard"
-        3 -> "Medium"
-        2 -> "Easy"
-        else -> "Beginner" // Never below Beginner
+        4 -> "Hard" // i18n-ok: stored level id, not shown
+        3 -> "Medium" // i18n-ok
+        2 -> "Easy" // i18n-ok
+        else -> "Beginner" // i18n-ok: never below Beginner
     }
 }
 
