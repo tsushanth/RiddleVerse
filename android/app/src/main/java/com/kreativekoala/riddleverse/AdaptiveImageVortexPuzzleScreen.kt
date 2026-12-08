@@ -2,6 +2,7 @@
 package com.kreativekoala.riddleverse
 
 import com.kreativekoala.riddleverse.ui.theme.*
+import android.content.Context
 import android.util.Log
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.Icons
@@ -24,6 +25,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -85,9 +87,11 @@ fun AdaptiveImageVortexPuzzleScreen(
     var currentDifficultyLevel by remember { mutableStateOf(getDifficultyFromString(difficulty)) }
     var showDifficultyChanged by remember { mutableStateOf(false) }
 
+    val context = LocalContext.current
+
     // Load user's saved difficulty on start
     LaunchedEffect(Unit) {
-        val savedDifficulty = loadUserImageVortexDifficulty()
+        val savedDifficulty = loadUserImageVortexDifficulty(context)
         if (savedDifficulty != currentDifficultyLevel.name) {
             currentDifficultyLevel = getDifficultyFromString(savedDifficulty)
             Log.d(TAG, "🎯 Loaded saved difficulty: ${currentDifficultyLevel.name}")
@@ -165,15 +169,12 @@ fun AdaptiveImageVortexPuzzleScreen(
         Log.d(TAG, "🎮 Game ended: success=$success, finalScore=$totalScore")
         gameComplete = true
 
-        // Save difficulty progression
-        if (success && correctAnswers >= config.sequenceLength * 0.8) {
-            // Consider advancing difficulty
-            val nextDifficulty = getNextDifficulty(currentDifficultyLevel)
-            if (nextDifficulty != currentDifficultyLevel.name) {
-                saveUserImageVortexDifficulty(nextDifficulty)
-                showDifficultyChanged = SHOW_ADAPTATION_NOTICES
-                Log.d(TAG, "📈 Difficulty advanced to: $nextDifficulty")
-            }
+        // Save difficulty progression: up after a strong win, one step down after a lost game
+        val nextDifficulty = difficultyAfterGame(currentDifficultyLevel, success, correctAnswers, config.sequenceLength)
+        if (nextDifficulty != currentDifficultyLevel.name) {
+            saveUserImageVortexDifficulty(context, nextDifficulty)
+            showDifficultyChanged = SHOW_ADAPTATION_NOTICES
+            Log.d(TAG, "Difficulty changed to: $nextDifficulty")
         }
 
         onSubmitAnswer(success)
@@ -657,15 +658,44 @@ fun getDifficultyFromString(difficultyName: String): DifficultyLevel {
     }
 }
 
-// PLACEHOLDER: You'll need to implement these based on your storage system
-fun loadUserImageVortexDifficulty(): String {
-    // TODO: Load from SharedPreferences or user profile
-    return "Beginner" // Default to beginner
+// Per-device Image Vortex difficulty, kept in a private SharedPreferences file (failures are swallowed).
+private const val IMAGE_VORTEX_PREFS = "image_vortex_prefs"
+private const val IMAGE_VORTEX_DIFFICULTY_KEY = "difficulty"
+
+fun loadUserImageVortexDifficulty(context: Context): String = try {
+    context.getSharedPreferences(IMAGE_VORTEX_PREFS, Context.MODE_PRIVATE)
+        .getString(IMAGE_VORTEX_DIFFICULTY_KEY, null) ?: "Beginner"
+} catch (e: Exception) {
+    "Beginner" // Default to beginner
 }
 
-fun saveUserImageVortexDifficulty(difficulty: String) {
-    // TODO: Save to SharedPreferences or user profile
+fun saveUserImageVortexDifficulty(context: Context, difficulty: String) {
     Log.d("ImageVortex", "💾 Saving difficulty: $difficulty")
+    try {
+        context.getSharedPreferences(IMAGE_VORTEX_PREFS, Context.MODE_PRIVATE)
+            .edit().putString(IMAGE_VORTEX_DIFFICULTY_KEY, difficulty).apply()
+    } catch (e: Exception) {
+        Log.w("ImageVortex", "Could not save difficulty", e)
+    }
+}
+
+/**
+ * Level saved after a finished game: one step up after a win with at least 80% correct,
+ * one step down after a lost game, otherwise unchanged.
+ */
+fun difficultyAfterGame(current: DifficultyLevel, success: Boolean, correctAnswers: Int, sequenceLength: Int): String = when {
+    success && correctAnswers >= sequenceLength * 0.8 -> getNextDifficulty(current)
+    !success -> getPreviousDifficulty(current)
+    else -> current.name
+}
+
+fun getPreviousDifficulty(currentDifficulty: DifficultyLevel): String {
+    return when (currentDifficulty.index) {
+        4 -> "Hard" // i18n-ok: stored level id, not shown
+        3 -> "Medium" // i18n-ok
+        2 -> "Easy" // i18n-ok
+        else -> "Beginner" // i18n-ok: never below Beginner
+    }
 }
 
 fun getNextDifficulty(currentDifficulty: DifficultyLevel): String {
