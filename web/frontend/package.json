@@ -10,14 +10,15 @@
     "test": "node --test test/grid/ test/classic/ test/word/ test/spatial/ test/registry/ test/scoring/ test/play/ test/riddles/ test/linkup/ test/daily/ test/legal/ test/dualcard/ test/letterset/ test/crossword/ test/anagram/"
   },
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^6.20.0",
-    "firebase": "^10.7.0",
     "@tanstack/react-query": "^5.8.0",
+    "clsx": "^2.0.0",
+    "firebase": "^10.7.0",
     "framer-motion": "^10.16.0",
     "lucide-react": "^0.294.0",
-    "clsx": "^2.0.0"
+    "posthog-js": "^1.458.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.37",
