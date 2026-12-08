@@ -169,15 +169,12 @@ fun AdaptiveImageVortexPuzzleScreen(
         Log.d(TAG, "🎮 Game ended: success=$success, finalScore=$totalScore")
         gameComplete = true
 
-        // Save difficulty progression
-        if (success && correctAnswers >= config.sequenceLength * 0.8) {
-            // Consider advancing difficulty
-            val nextDifficulty = getNextDifficulty(currentDifficultyLevel)
-            if (nextDifficulty != currentDifficultyLevel.name) {
-                saveUserImageVortexDifficulty(context, nextDifficulty)
-                showDifficultyChanged = SHOW_ADAPTATION_NOTICES
-                Log.d(TAG, "📈 Difficulty advanced to: $nextDifficulty")
-            }
+        // Save difficulty progression: up after a strong win, one step down after a lost game
+        val nextDifficulty = difficultyAfterGame(currentDifficultyLevel, success, correctAnswers, config.sequenceLength)
+        if (nextDifficulty != currentDifficultyLevel.name) {
+            saveUserImageVortexDifficulty(context, nextDifficulty)
+            showDifficultyChanged = SHOW_ADAPTATION_NOTICES
+            Log.d(TAG, "Difficulty changed to: $nextDifficulty")
         }
 
         onSubmitAnswer(success)
@@ -679,6 +676,25 @@ fun saveUserImageVortexDifficulty(context: Context, difficulty: String) {
             .edit().putString(IMAGE_VORTEX_DIFFICULTY_KEY, difficulty).apply()
     } catch (e: Exception) {
         Log.w("ImageVortex", "Could not save difficulty", e)
+    }
+}
+
+/**
+ * Level saved after a finished game: one step up after a win with at least 80% correct,
+ * one step down after a lost game, otherwise unchanged.
+ */
+fun difficultyAfterGame(current: DifficultyLevel, success: Boolean, correctAnswers: Int, sequenceLength: Int): String = when {
+    success && correctAnswers >= sequenceLength * 0.8 -> getNextDifficulty(current)
+    !success -> getPreviousDifficulty(current)
+    else -> current.name
+}
+
+fun getPreviousDifficulty(currentDifficulty: DifficultyLevel): String {
+    return when (currentDifficulty.index) {
+        4 -> "Hard"
+        3 -> "Medium"
+        2 -> "Easy"
+        else -> "Beginner" // Never below Beginner
     }
 }
 
