@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Eye, ChevronRight, Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
+import { gradeLinkingAnswers } from './storedShapes'
 
 /**
  * MemoryPreviousPairPuzzle — DB type "memorypreviouspair"
@@ -65,12 +66,7 @@ export default function MemoryPreviousPairPuzzle({ puzzle, onAnswer }) {
       setSubmitted(true)
       setShowResults(true)
 
-      let correct = 0
-      newAnswers.forEach((ans, i) => {
-        if (String(ans) === String(correctAnswers[i])) correct++
-      })
-
-      const passed = correct >= Math.ceil(correctAnswers.length * 0.5)
+      const { correct, passed } = gradeLinkingAnswers(newAnswers, correctAnswers)
       setTimeout(() => onAnswer(passed, `${correct}/${correctAnswers.length}`), 1000)
     }
   }

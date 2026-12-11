@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField, fuzzyMatch } from './puzzleUtils'
+import { parseJsonField } from './puzzleUtils'
+import { numericMatch } from './storedShapes'
 
 function generatePuzzle(difficulty = 'medium') {
   const percents = difficulty === 'easy'
@@ -50,7 +51,7 @@ export default function PercentagePuzzle({ puzzle, onAnswer }) {
     e.preventDefault()
     if (!input.trim() || submitted) return
     setSubmitted(true)
-    const correct = fuzzyMatch(input.trim(), correctAnswer)
+    const correct = numericMatch(input.trim(), correctAnswer)
     setIsCorrect(correct)
     setTimeout(() => onAnswer(correct, input.trim()), 800)
   }
