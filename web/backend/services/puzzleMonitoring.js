@@ -19,8 +19,11 @@ export const WEB_PLAY_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 // Push telemetry (Android only, app level): push_received (a push reached the running app) and push_opened (the player tapped
 // it). `channel` carries the campaign id, the same short slug the send log uses; nothing else the client sends is stored.
 export const PUSH_EVENT_TYPES = new Set(['push_received', 'push_opened']);
-export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES]);
-const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES]); // may use the reserved puzzle_type 'app'
+// House promo of our other apps (Android only, app level, puzzle_type 'app'): promo_shown / promo_tap / promo_dismiss.
+// `channel` is `<promo id>_<surface>` (e.g. vb1_result, vb1_settings). Nothing else the client sends is stored.
+export const PROMO_EVENT_TYPES = new Set(['promo_shown', 'promo_tap', 'promo_dismiss']);
+export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES, ...PROMO_EVENT_TYPES]);
+const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES, ...PROMO_EVENT_TYPES]); // may use the reserved puzzle_type 'app'
 export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
 const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
 // Install-funnel events (no puzzle): puzzle_type is the fixed placeholder 'app'; they carry funnelStep / daysSinceInstall only.
@@ -83,7 +86,7 @@ export function validatePayload(body, now = Date.now()) {
             return null; // 'app' is reserved for funnel events; keep it out of puzzle stats
         }
         const isChannel = CHANNEL_EVENT_TYPES.has(e.type);
-        if (PUSH_EVENT_TYPES.has(e.type) && (e.puzzleType !== APP_PUZZLE_TYPE || body.platform !== 'android')) return null;
+        if ((PUSH_EVENT_TYPES.has(e.type) || PROMO_EVENT_TYPES.has(e.type)) && (e.puzzleType !== APP_PUZZLE_TYPE || body.platform !== 'android')) return null;
         if (isChannel && e.type === 'telegram_cta' && e.puzzleType !== APP_PUZZLE_TYPE) return null;
         let eventTs = null;
         if (typeof e.ts === 'number' && Number.isFinite(e.ts)) {

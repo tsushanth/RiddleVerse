@@ -112,3 +112,18 @@ test('page hits: the Telegram Mini App WebView is counted, the TelegramBot link-
     assert.equal(pageHitRow(webview, game).channel, 'telegram');
     assert.equal(pageHitRow(req({ headers: { 'user-agent': 'TelegramBot (like TwitterBot)' }, query: q }), game), null);
 });
+
+test('promo_shown / promo_tap / promo_dismiss: Android only, puzzle_type app, channel label kept only if [a-z0-9_]{1,24}', () => {
+    const v = validatePayload(body([
+        { type: 'promo_shown', puzzleType: 'app', channel: 'vb1_result' },
+        { type: 'promo_tap', puzzleType: 'app', channel: 'vb1_settings' },
+        { type: 'promo_dismiss', puzzleType: 'app', channel: 'Bad Label' },
+    ]), NOW);
+    assert.ok(v);
+    assert.deepEqual(v.events.map((e) => [e.event_type, e.puzzle_type, e.channel]), [
+        ['promo_shown', 'app', 'vb1_result'], ['promo_tap', 'app', 'vb1_settings'], ['promo_dismiss', 'app', null],
+    ]);
+    // not accepted from the web, nor with a real puzzle type
+    assert.equal(validatePayload(body([{ type: 'promo_shown', puzzleType: 'app', channel: 'vb1_result' }], 'web'), NOW), null);
+    assert.equal(validatePayload(body([{ type: 'promo_tap', puzzleType: 'sudoku', channel: 'vb1_result' }]), NOW), null);
+});

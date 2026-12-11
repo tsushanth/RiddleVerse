@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "enabled": false,
+  "min_app_version": 192,
+  "max_age_days": 7,
+  "global": {
+    "min_sessions": 4,
+    "min_days_since_install": 3,
+    "max_cards_per_day": 1,
+    "dismiss_limit_before_backoff": 2,
+    "global_dismiss_backoff_days": 60
+  },
+  "promos": []
+}

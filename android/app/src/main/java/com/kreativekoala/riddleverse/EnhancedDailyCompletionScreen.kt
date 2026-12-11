@@ -285,7 +285,8 @@ fun DailyCompletionScreen(
     showAdBeforeNavigation: ((() -> Unit) -> Unit)? = null,
     isGroupCompletion: Boolean,
     sourceGroupName: String?,
-    offerReminder: Boolean = false
+    offerReminder: Boolean = false,
+    crossPromoAllowed: Boolean = false
 ) {
     val context = LocalContext.current
     val gameGenVM: GameGenerationViewModel = viewModel()
@@ -352,7 +353,8 @@ fun DailyCompletionScreen(
                         showAdBeforeNavigation?.invoke { onReturnHome() }
                             ?: onReturnHome()
                     },
-                    offerReminder = offerReminder
+                    offerReminder = offerReminder,
+                    crossPromoAllowed = crossPromoAllowed
                 )
             }
 
@@ -654,7 +656,8 @@ fun EnhancedSuccessContentWithRanking(
     onStartPuzzle: (String, String) -> Unit = { _, _ -> },
     onCreateRemix: () -> Unit = {},
     onReturnHome: () -> Unit,
-    offerReminder: Boolean = false
+    offerReminder: Boolean = false,
+    crossPromoAllowed: Boolean = false
 ) {
     val context = LocalContext.current
     val totalUserScore = remember { UserScoreStore.load(context) }
@@ -961,6 +964,11 @@ fun EnhancedSuccessContentWithRanking(
             // Play with friends on Telegram (hidden for a while once the player has opened the bot)
             if (celebrationStage >= 3) {
                 TelegramPlayCard(variant = TelegramCardVariant.RESULT, puzzleType = puzzleType)
+            }
+
+            // "More from us": last on the screen, off unless the server config is on (see CrossPromoRules.kt)
+            if (celebrationStage >= 3) {
+                CrossPromoResultCard(allowed = crossPromoAllowed)
             }
 
             Spacer(modifier = Modifier.height(24.dp))

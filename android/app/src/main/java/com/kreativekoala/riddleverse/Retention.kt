@@ -116,6 +116,7 @@ object Retention {
             DailyReminder.onAppOpened(c)
             DailyReminder.schedule(c) // idempotent; keeps the alarm alive on devices that dropped it
             Thread { Supporter.refresh(c) }.start() // flag file + entitlement, off the main thread
+            CrossPromo.onForeground(c) // session count + "More from us" config refresh (already on this background thread)
         } catch (_: Throwable) {
         } finally {
             awayWritten?.countDown() // never leave the card waiting if anything above threw

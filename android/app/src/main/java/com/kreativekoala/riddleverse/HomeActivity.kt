@@ -1622,6 +1622,9 @@ fun SettingsTab(
 ) {
     // Anonymous / identity-less users count as guests (Guest label + sign-in button), not as signed in.
     val isSignedIn = remember { mutableStateOf(!isGuestProfile(FirebaseAuth.getInstance().currentUser)) }
+    // "More from us": empty (no section at all) unless the server config is on and every rule holds.
+    val settingsContext = LocalContext.current
+    val moreFromUs = remember { CrossPromo.settingsCards(settingsContext) }
 
     Column(
         modifier = Modifier
@@ -1670,6 +1673,12 @@ fun SettingsTab(
                     onNavigateToLeaderboard = onNavigateToLeaderboard,
                     onNavigateToAchievements = onNavigateToAchievements
                 )
+            }
+
+            if (moreFromUs.isNotEmpty()) {
+                item {
+                    MoreFromUsSection(moreFromUs)
+                }
             }
 
             item {
