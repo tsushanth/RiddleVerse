@@ -47,7 +47,11 @@ fun LinkupScreen(
     val puzzle = remember(data) { LinkupPuzzle.fromJson(data) }
     val profile = remember(data) { LinkupRules.profile(data.optString("difficulty", "Medium")) }
 
-    var enc by rememberSaveable(puzzleJson) { mutableStateOf(LinkupState().encode()) }
+    // linkup_gentle_start flag (off): until the first win, the easiest group is already found when the game opens.
+    val gentle = remember(puzzleJson) {
+        LinkupRules.useGentleOpening(PrefsFlagStore.isOn(context, GameFixFlags.Flag.LINKUP_GENTLE_START), stats.snapshot("linkup").won)
+    }
+    var enc by rememberSaveable(puzzleJson) { mutableStateOf(LinkupRules.openingState(puzzle, gentle).encode()) }
     var reported by rememberSaveable(puzzleJson) { mutableStateOf(false) }
     var recorded by rememberSaveable(puzzleJson) { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
@@ -167,9 +171,14 @@ private fun LinkupTile(word: String, selected: Boolean, hinted: Boolean, modifie
         contentAlignment = Alignment.Center
     ) {
         CappedFontScale(1.0f) {
+            // A long word on a narrow phone used to be cut off at the tile edge: shrink until it fits, down to 10 sp, then wrap.
+            var shrink by remember(word) { mutableStateOf(1f) }
+            val wrap = LinkupTileText.wraps(word.length, shrink)
             Text(
-                word, color = text, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
-                fontSize = when { word.length <= 6 -> 15.sp; word.length <= 8 -> 13.sp; else -> 11.sp },
+                word, color = text, fontWeight = FontWeight.Bold,
+                maxLines = if (wrap) LinkupTileText.MAX_LINES_WHEN_WRAPPING else 1, softWrap = wrap, textAlign = TextAlign.Center,
+                fontSize = LinkupTileText.sp(word.length, shrink).sp,
+                onTextLayout = { shrink = LinkupTileText.nextShrink(word.length, shrink, it.didOverflowWidth) },
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
             if (selected) Text("✓", color = text, fontSize = 12.sp, fontWeight = FontWeight.Bold,
