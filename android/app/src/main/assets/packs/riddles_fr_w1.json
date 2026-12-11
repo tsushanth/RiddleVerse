@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "pack": "riddles_fr_w1",
+  "lang": "fr",
+  "kind": "riddles",
+  "source": "Devinettes originales ecrites pour ce pack (aucune collection tierce copiee). Premier jet par un modele de langage, a relire par un francophone natif avant le deploiement.",
+  "review": "native French review pending.",
+  "match": {"fillers": ["le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "c", "ce", "cest", "est", "ca", "il", "elle", "je", "pense"], "splitApostrophe": true, "typoMinLen": 5},
+  "riddles": [
+    {"id": "frw1-e001", "tier": "easy", "q": "Je sors du four tout chaud et croustillant. Le boulanger me prépare tous les matins. Qui suis-je ?", "a": "pain", "alt": ["baguette"], "hints": ["On me mange avec du beurre ou de la confiture.", "On me coupe en tranches ou on me rompt.", "Il a 4 lettres et il commence par P."], "why": "Le pain est fait avec de la farine, de l'eau et de la levure."},
+    {"id": "frw1-e002", "tier": "easy", "q": "Je contiens ton thé ou ton café, et j'ai une anse pour ne pas te brûler les doigts. Qui suis-je ?", "a": "tasse", "alt": [], "hints": ["On me pose sur une soucoupe.", "Le matin, on me remplit d'une boisson chaude.", "Il a 5 lettres et il commence par T."], "why": "Une tasse sert à boire des boissons chaudes."},
+    {"id": "frw1-e003", "tier": "easy", "q": "On me met sur la tête quand il fait soleil, et on me retire pour dire bonjour. Qui suis-je ?", "a": "chapeau", "alt": [], "hints": ["Je me porte sur les cheveux.", "Un magicien en sort des lapins.", "Il a 7 lettres et il commence par C."], "why": "Un chapeau protège la tête du soleil ou du froid."},
+    {"id": "frw1-e004", "tier": "easy", "q": "Je sens bon, j'ai des pétales de toutes les couleurs, et l'abeille vient me rendre visite. Qui suis-je ?", "a": "fleur", "alt": [], "hints": ["On m'offre en bouquet.", "Je pousse dans le jardin au printemps.", "Il a 5 lettres et il commence par F."], "why": "Une fleur attire les abeilles pour fabriquer des graines."},
+    {"id": "frw1-m001", "tier": "medium", "q": "Je porte des charges bien plus lourdes que moi et je vis dans une grande famille sous terre. Qui suis-je ?", "a": "fourmi", "alt": [], "hints": ["Je suis très petite.", "Je marche en file avec mes sœurs.", "Il a 6 lettres et il commence par F."], "why": "La fourmi peut porter des poids bien plus lourds qu'elle."},
+    {"id": "frw1-m002", "tier": "medium", "q": "Je vole sans moteur, retenu par une ficelle, et j'aime le vent. Qui suis-je ?", "a": "cerf-volant", "alt": [], "hints": ["On me fait voler sur la plage.", "J'ai une longue queue et des couleurs vives.", "Il a 10 lettres et il commence par C."], "why": "Un cerf-volant monte dans le ciel quand le vent le porte."},
+    {"id": "frw1-m003", "tier": "medium", "q": "Je pose deux verres sur ton nez pour que tu voies mieux. Qui suis-je ?", "a": "lunettes", "alt": [], "hints": ["J'ai deux branches qui passent derrière les oreilles.", "On m'essuie souvent avec un chiffon.", "Il a 8 lettres et il commence par L."], "why": "Les lunettes corrigent la vue."},
+    {"id": "frw1-m004", "tier": "medium", "q": "Je monte et je descends sans jamais marcher, et on appuie sur des boutons pour me parler. Qui suis-je ?", "a": "ascenseur", "alt": [], "hints": ["On me trouve dans les grands immeubles.", "Je m'arrête à chaque étage.", "Il a 9 lettres et il commence par A."], "why": "Un ascenseur transporte les gens d'un étage à l'autre."},
+    {"id": "frw1-m005", "tier": "medium", "q": "Je compte les jours, les semaines et les mois, et on m'accroche au mur. Qui suis-je ?", "a": "calendrier", "alt": [], "hints": ["On me regarde pour connaître la date.", "Chaque année, il faut en changer.", "Il a 10 lettres et il commence par C."], "why": "Un calendrier indique les jours de l'année."},
+    {"id": "frw1-h001", "tier": "hard", "q": "Je suis un moment du passé gardé dans ta tête, et je peux te faire sourire ou pleurer. Qui suis-je ?", "a": "souvenir", "alt": [], "hints": ["On me garde parfois dans un album de photos.", "Je viens quand on pense à hier.", "Il a 8 lettres et il commence par S."], "why": "Un souvenir est une image du passé gardée dans la mémoire."}
+  ]
+}

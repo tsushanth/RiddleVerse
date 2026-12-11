@@ -23,6 +23,10 @@ export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'tele
 const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES]); // may use the reserved puzzle_type 'app'
 export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
 const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
+// Content packs (assets/packs in the Android app): puzzle result events may carry the id of the pack the puzzle came from, so starts and
+// finishes of new content can be compared with the old. A short fixed id such as starter10_en or riddles_fr_w1, never a user id.
+export const CONTENT_PACK_EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon']);
+const CONTENT_PACK_RE = /^[a-z0-9_]{1,32}$/;
 // Install-funnel events (no puzzle): puzzle_type is the fixed placeholder 'app'; they carry funnelStep / daysSinceInstall only.
 // 'daily_solved' = one row per solved daily puzzle: days_since_install + score (= streak length after the solve).
 export const FUNNEL_EVENT_TYPES = new Set(['funnel', 'app_open', 'daily_solved']);
@@ -132,6 +136,8 @@ export function validatePayload(body, now = Date.now()) {
             hints_used: int(e.hintsUsed),
             mistakes: int(e.mistakes),
             error_message: str(e.errorMessage, 300),
+            // Only set the key when there is a value, so rows without a pack never reference a column that may not exist yet.
+            ...(CONTENT_PACK_EVENT_TYPES.has(e.type) && typeof e.contentPackId === 'string' && CONTENT_PACK_RE.test(e.contentPackId) ? { content_pack_id: e.contentPackId } : {}),
         });
     }
     return { installId, platform: body.platform, appVersion: str(body.appVersion, 32), testLab: body.testLab === true, events };

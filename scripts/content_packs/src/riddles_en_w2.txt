@@ -1,0 +1,18 @@
+#pack riddles_en_w2
+#prefix ren2
+#lang en
+#kind riddles
+#weeks 2
+#source Original riddles written for this pack (no third-party riddle collection used).
+#review English: authored and read by the project; no native review needed.
+#match {"typoMinLen": 5}
+easy | Bees make me. I am golden, sweet and sticky, and bears love to steal me. What am I? | honey | | You can stir me into hot tea. | I come out of a hive. | Honey is made by bees from the nectar of flowers.
+easy | I have a handle and I carry water or sand, but I have no lid. What am I? | bucket | pail | Kids take me to the beach. | You can fill me at a tap. | A bucket is an open container with a handle for carrying things.
+easy | I live in your pocket and I keep your money and cards safe. What am I? | wallet | purse | I am usually made of leather. | You open me when you pay. | A wallet is a small folded case for cash and cards.
+medium | I was once a home for a sea creature. Hold me to your ear and you can hear the ocean. What am I? | shell | seashell | I wash up on the beach. | Hermit crabs move into me. | A shell is the hard outer home of animals like snails, crabs and clams.
+medium | I hang between two trees, and I rock you gently while you nap. What am I? | hammock | | You might find me in a garden or on a beach. | I am a bed made of rope or cloth. | A hammock is a hanging bed that swings.
+medium | I cook your dinner in minutes without any fire, and I go beep when I am done. What am I? | microwave | microwave oven | I sit on the kitchen counter. | You press a button and I hum and spin your plate. | A microwave heats food with invisible waves.
+medium | I start life in a pond with a tail and no legs. Later I grow legs and lose my tail. What am I? | tadpole | | I swim in the water and I am small and dark. | I will grow up to be a frog. | A tadpole is a baby frog that changes shape as it grows.
+medium | I munch leaves all day, wrap myself up, and later wake up with wings. What am I? | caterpillar | | I have many tiny legs and I crawl. | I will become a butterfly. | A caterpillar changes inside a cocoon and comes out as a butterfly or moth.
+hard | I grow inside a closed shell, layer upon layer, around a tiny grain of sand. What am I? | pearl | | I am round and shiny and I am worn as jewellery. | An oyster makes me. | An oyster covers a grain of sand with layers until it becomes a pearl.
+hard | I visit you when your eyes are closed. You can fly in me, but I vanish when you wake. What am I? | dream | | I happen while you sleep. | Sometimes I am sweet and sometimes I am scary. | A dream is the story your mind tells while you sleep.

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "pack": "ladders_en_w1",
+  "lang": "en",
+  "kind": "ladders",
+  "source": "Easy 3-letter word ladders chosen from the game's own word list; every step and the shortest path (par) are checked by the validator.",
+  "review": "English: authored and read by the project; no native review needed.",
+  "ladders": [
+    {"id": "len1-l01", "tier": "easy", "start": "ham", "target": "map", "par": 3, "length": 3, "solution": ["ham", "hat", "mat", "map"]},
+    {"id": "len1-l02", "tier": "easy", "start": "bus", "target": "fan", "par": 3, "length": 3, "solution": ["bus", "bun", "fun", "fan"]},
+    {"id": "len1-l03", "tier": "easy", "start": "cap", "target": "dot", "par": 3, "length": 3, "solution": ["cap", "cop", "cot", "dot"]},
+    {"id": "len1-l04", "tier": "easy", "start": "hat", "target": "log", "par": 3, "length": 3, "solution": ["hat", "hot", "hog", "log"]},
+    {"id": "len1-l05", "tier": "easy", "start": "hot", "target": "rug", "par": 3, "length": 3, "solution": ["hot", "hut", "hug", "rug"]},
+    {"id": "len1-l06", "tier": "easy", "start": "bud", "target": "fig", "par": 3, "length": 3, "solution": ["bud", "bug", "big", "fig"]},
+    {"id": "len1-l07", "tier": "easy", "start": "men", "target": "pot", "par": 3, "length": 3, "solution": ["men", "pen", "pet", "pot"]},
+    {"id": "len1-l08", "tier": "easy", "start": "cub", "target": "top", "par": 3, "length": 3, "solution": ["cub", "cup", "cop", "top"]},
+    {"id": "len1-l09", "tier": "easy", "start": "pad", "target": "peg", "par": 3, "length": 3, "solution": ["pad", "pan", "pen", "peg"]},
+    {"id": "len1-l10", "tier": "easy", "start": "fat", "target": "kid", "par": 3, "length": 3, "solution": ["fat", "fit", "kit", "kid"]}
+  ]
+}
