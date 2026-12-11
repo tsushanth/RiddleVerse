@@ -572,11 +572,18 @@ fun TrendingSection(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(availableTrending) { trending ->
+                // A play count (and the rank that goes with it) is shown only when it was really measured and is large
+                // enough to mean something; otherwise the card shows the game's own one-line description.
+                val shownCount = TrendingCounts.displayable(trending.recentStarts)
                 PuzzleCard(
                     puzzleType = trending.puzzleType,
-                    subtitle = context.resources.getQuantityString(R.plurals.cat_foryou_rank_recent_plays, trending.recentStarts, trending.rank, trending.recentStarts),
+                    subtitle = if (shownCount != null) {
+                        context.resources.getQuantityString(R.plurals.cat_foryou_rank_recent_plays, shownCount, trending.rank, shownCount)
+                    } else {
+                        getQuizCategoryForType(trending.puzzleType)?.subtitleText().orEmpty()
+                    },
                     backgroundColor = RvSuccessEdge,
-                    showRankBadge = true,
+                    showRankBadge = shownCount != null,
                     rank = trending.rank,
                     onClick = { onPuzzleSelected(trending.puzzleType) }
                 )
@@ -1161,13 +1168,6 @@ fun PuzzleGroupCard(
 }
 
 // Data Classes (keep existing ones)
-data class TrendingPuzzle(
-    val puzzleType: String,
-    val rank: Int,
-    val recentStarts: Int,
-    val growthRate: Float
-)
-
 data class RecommendedPuzzle(
     val puzzleType: String,
     // English source text and fallback: when [reasonRes] is set the UI shows that string instead
@@ -1212,15 +1212,8 @@ suspend fun getUserTopFavorites(userStatsManager: UserStatsManager): List<UserFa
 
 suspend fun getGlobalTrending(): List<TrendingPuzzle> {
     return withContext(Dispatchers.IO) {
-        // Mix of offline and server types - prioritize offline for reliability
-        listOf(
-            TrendingPuzzle("realorai", 1, 300, 0.20f),
-            TrendingPuzzle("memorysquares", 2, 593, 0.15f),  // offline
-            TrendingPuzzle("math", 3, 450, 0.23f),
-            TrendingPuzzle("colormatching", 4, 380, 0.18f),  // offline
-            TrendingPuzzle("anagram", 5, 320, 0.12f),
-            TrendingPuzzle("triangledotmemory", 6, 285, 0.10f)  // offline
-        )
+        // No measured per-game counts exist in the app, so none are shown (see TrendingCounts).
+        TrendingCounts.build()
     }
 }
 
