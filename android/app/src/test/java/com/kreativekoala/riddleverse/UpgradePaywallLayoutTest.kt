@@ -1,11 +1,17 @@
 package com.kreativekoala.riddleverse
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -91,6 +97,26 @@ class UpgradePaywallLayoutTest : LayoutMatrixBase() {
     @Test fun inPaywallWindow_nowOrNever() = renderedInWindow(PrimaryTemplate.NOW_OR_NEVER)
     @Test fun inPaywallWindow_trialGate() = renderedInWindow(PrimaryTemplate.TRIAL_GATE)
     @Test fun inPaywallWindow_freeTrialFunnel() = renderedInWindow(PrimaryTemplate.FREE_TRIAL_FUNNEL)
+
+    /**
+     * The bug: the paywall's last button sat under the 3-button navigation bar. With a navigation bar inset of 48dp the
+     * window content must end 48dp above the bottom of the screen (and a 24dp side inset narrows it from the left).
+     */
+    @Test fun paywallWindowContentStaysClearOfTheNavigationBar() {
+        render {
+            Box(Modifier.fillMaxSize().testTag("screen")) {
+                PaywallWindowContent(insets = WindowInsets(left = 24.dp, bottom = 48.dp)) {
+                    Box(Modifier.fillMaxSize().testTag("content"))
+                }
+            }
+        }
+        compose.waitForIdle()
+        val screen = compose.onNodeWithTag("screen").getUnclippedBoundsInRoot()
+        val content = compose.onNodeWithTag("content").getUnclippedBoundsInRoot()
+        assertEquals(screen.bottom - 48.dp, content.bottom)
+        assertEquals(screen.left + 24.dp, content.left)
+        assertEquals(screen.top, content.top)
+    }
 
     @Test fun unavailableDialogOffersRetryAndClose() {
         var retried = 0
