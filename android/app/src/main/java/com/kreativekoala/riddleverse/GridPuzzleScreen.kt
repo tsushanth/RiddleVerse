@@ -101,10 +101,14 @@ fun GridPuzzleScreen(
     onBack: () -> Unit,
     starter: Boolean = false
 ) {
-    val spec by produceState<GridSpec?>(null, game, difficulty, seed) {
+    // grid_logic_solvable flag (off): boards that never need a guess. Read here, not passed in, so the caller (the wrapper) is
+    // exactly what it is on main and does not collide with the result-telemetry change that wraps the same call.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val humanSolvable = remember { PrefsFlagStore.isOn(context, GameFixFlags.Flag.GRID_LOGIC_SOLVABLE) }
+    val spec by produceState<GridSpec?>(null, game, difficulty, seed, humanSolvable) {
         value = withContext(Dispatchers.Default) {
             try {
-                if (starter) StarterPuzzle.spec(seed) else GridPuzzleFactory.build(game, difficulty, seed)
+                if (starter) StarterPuzzle.spec(seed) else GridPuzzleFactory.build(game, difficulty, seed, humanSolvable)
             } catch (e: Exception) {
                 PuzzleEvents.error(game.key, difficulty, "grid generation failed: ${e.javaClass.simpleName}")
                 throw e
