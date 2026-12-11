@@ -260,7 +260,8 @@ class MyApplication : Application() {
             }
 
             val token = task.result
-            Log.d(TAG, "FCM Token: $token")
+            if (BuildConfig.DEBUG) Log.d(TAG, "FCM Token: $token")
+            else Log.d(TAG, "FCM token fetched")
         }
     }
 }

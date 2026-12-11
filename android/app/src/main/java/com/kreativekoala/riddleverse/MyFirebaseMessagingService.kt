@@ -27,7 +27,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        Log.d(TAG, "New FCM token received: $token")
+        if (BuildConfig.DEBUG) Log.d(TAG, "New FCM token received: $token")
+        else Log.d(TAG, "New FCM token received")
 
         PushRegistration.send(this, token)
     }
