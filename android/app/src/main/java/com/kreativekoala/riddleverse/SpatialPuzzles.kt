@@ -145,7 +145,7 @@ fun SpatialPuzzleScreenWrapper(
             onBack = onBack
         )
     }
-    key(currentPuzzle.puzzleId) {
+    key(currentPuzzle.puzzleId) { ProvideResultReport(currentPuzzle, viewModel.screenType.typeName) {
         when (viewModel.screenType) {
             PuzzleScreenType.PIXEL_LOGIC_SCREEN -> PixelLogicScreen(args)
             PuzzleScreenType.TUBE_TINT_SCREEN -> TubeTintScreen(args)
@@ -164,5 +164,5 @@ fun SpatialPuzzleScreenWrapper(
                 else -> ConduitScreen(args)
             }
         }
-    }
+    } }
 }

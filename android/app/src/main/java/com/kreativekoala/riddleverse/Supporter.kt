@@ -107,6 +107,7 @@ object Supporter {
                         if (it.isSuccessful) it.body?.string() else null
                     }
                 } catch (_: Throwable) { null }
+                GameFixRemote.applyFlagsBody(c, body) // same file, same fetch: the game-fix percents (no request of its own)
                 // Failure keeps the last known value; the timestamp moves so a dead endpoint is not hammered.
                 if (body != null) p.edit().putBoolean(K_FLAG, SupporterRules.parseFlag(body)).apply()
                 p.edit().putLong(K_FLAG_AT, System.currentTimeMillis()).apply()

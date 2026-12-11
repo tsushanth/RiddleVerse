@@ -164,6 +164,7 @@ fun SafeSweepScreen(tier: Int, level: String, onBack: () -> Unit, onFinish: (Boo
                 if (newBest) add("New best!")
             },
             onContinue = { if (!reported) { reported = true; onFinish(won, score) } },
+            resultScore = score,
         )
     }
 }
