@@ -201,13 +201,37 @@ fun SubscriptionUpgradeDialog(
  */
 @Composable
 internal fun PaywallWindow(onDismissRequest: () -> Unit, content: @Composable () -> Unit) {
+    // Read the insets here, from the activity's window: inside the dialog's own window they are all 0 (verified on a
+    // Samsung S22 with 3-button navigation), so a navigationBarsPadding() inside the dialog does nothing.
+    val insets = PaywallWindowInsets
     Dialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)
     ) {
-        Box(Modifier.fillMaxSize().background(RvCanvas)) { content() }
+        PaywallWindowContent(insets = insets, content = content)
     }
 }
+
+/**
+ * The paywall's window is edge-to-edge (targetSdk 36), so it extends under the navigation bar. PaywallKit's templates
+ * only pad for the status bar, which left the last button ("NO THANKS") under the 3-button navigation bar where a tap
+ * went to Home. Keep the content clear of the navigation bar (bottom on 3-button/gesture nav, the side in landscape)
+ * and of a side display cutout. The strip behind the bar is the paywall's own dark background, not white.
+ * The insets must come from the activity window (see [PaywallWindow]); the dialog window itself reports none.
+ */
+internal val PaywallWindowInsets: WindowInsets
+    @Composable get() = WindowInsets.navigationBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
+
+@Composable
+internal fun PaywallWindowContent(
+    insets: WindowInsets,
+    content: @Composable () -> Unit
+) {
+    Box(Modifier.fillMaxSize().background(PaywallBarStripColor).windowInsetsPadding(insets)) { content() }
+}
+
+/** Matches PaywallTheme's default dark background that nearly all PaywallKit templates draw. */
+private val PaywallBarStripColor = Color(0xFF0A0A0F)
 
 @Composable
 internal fun PaywallUnavailableDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
