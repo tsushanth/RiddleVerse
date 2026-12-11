@@ -28,6 +28,7 @@ class MyApplication : Application() {
     companion object {
         private const val TAG = "MyApplication"
         const val NOTIFICATION_CHANNEL_ID = "puzzle_notifications"
+        private const val TEST_CHANNEL_ID = "test_notifications" // i18n-ok
     }
 
     override fun onCreate() {
@@ -222,7 +223,8 @@ class MyApplication : Application() {
 
     private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channels = listOf(
+            val debug = com.kreativekoala.riddleverse.BuildConfig.DEBUG
+            val channels = listOfNotNull(
                 NotificationChannel(
                     NOTIFICATION_CHANNEL_ID,
                     DailyReminder.localized(this@MyApplication).getString(R.string.xb_channel_daily_puzzles_name),
@@ -233,18 +235,21 @@ class MyApplication : Application() {
                     enableVibration(true)
                     setShowBadge(true)
                 },
-                NotificationChannel(
-                    "test_notifications",
+                // Debug-only: release players should not see the English test channel.
+                if (debug) NotificationChannel(
+                    TEST_CHANNEL_ID,
                     "Test Notifications",
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
                     description = "Test notifications"
                     enableLights(true)
                     enableVibration(true)
-                }
+                } else null
             )
 
             val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            // Older releases created the test channel on every install; remove it on upgrade.
+            if (!debug) notificationManager.deleteNotificationChannel(TEST_CHANNEL_ID)
             channels.forEach { channel ->
                 notificationManager.createNotificationChannel(channel)
                 Log.d(TAG, "Created notification channel: ${channel.id}")
