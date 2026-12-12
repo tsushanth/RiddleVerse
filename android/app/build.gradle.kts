@@ -24,8 +24,8 @@ android {
         applicationId = "com.kreativekoala.riddleverse"
         minSdk = 26
         targetSdk = 36
-        versionCode = 196
-        versionName = "196.0"
+        versionCode = 197
+        versionName = "197.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // API base URL for sharing games
@@ -195,6 +195,8 @@ dependencies {
     implementation("com.revenuecat.purchases:purchases:10.0.0")
     implementation("com.revenuecat.purchases:purchases-ui:10.0.0")
     implementation(project(":paywallkit"))
+    // Optional translated paywall strings (headline, buttons, footer) for the languages RiddleVerse ships.
+    implementation(project(":paywallkit-translations"))
     implementation(project(":crosspromokit"))
     implementation(project(":ratingkit"))
     implementation("com.github.tiktok:tiktok-business-android-sdk:1.6.0")
