@@ -32,6 +32,8 @@ rootProject.name = "RiddleVerse"
 include(":app")
 include(":paywallkit")
 project(":paywallkit").projectDir = file("../../PaywallKit-Android/paywallkit")
+include(":paywallkit-translations")
+project(":paywallkit-translations").projectDir = file("../../PaywallKit-Android/paywallkit-translations")
 include(":ratingkit")
 project(":ratingkit").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/RatingKit-Android/ratingkit")
 
