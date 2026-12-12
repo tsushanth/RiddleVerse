@@ -148,6 +148,10 @@ class SubscriptionManager private constructor(
     var availablePackages by mutableStateOf<List<Package>>(emptyList())
         private set
 
+    /** True once the last offerings request has answered (with packages, none, or an error). */
+    var offeringsLoadFinished by mutableStateOf(false)
+        private set
+
 
     companion object {
         @Volatile
@@ -171,8 +175,10 @@ class SubscriptionManager private constructor(
     // MARK: - Public Methods
 
     fun loadProducts() {
+        offeringsLoadFinished = false
         RevenueCatBootstrap.whenReady { it.getOfferings(object : ReceiveOfferingsCallback {
             override fun onReceived(offerings: Offerings) {
+                offeringsLoadFinished = true
                 val current = offerings.current
                 if (current != null) {
                     availablePackages = current.availablePackages
@@ -186,6 +192,7 @@ class SubscriptionManager private constructor(
             }
 
             override fun onError(error: PurchasesError) {
+                offeringsLoadFinished = true
                 Log.e(TAG, "Failed to load offerings: ${error.message}")
             }
         }) }

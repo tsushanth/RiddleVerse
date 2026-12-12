@@ -22,6 +22,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.delay
 import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.Offering
 import com.revenuecat.purchases.Purchases
@@ -86,18 +89,40 @@ fun SubscriptionUpgradeDialog(
         }
     }
 
-    if (packages.isEmpty()) {
-        androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
-            Box(
-                modifier = Modifier
-                    .background(RvCanvas, RoundedCornerShape(24.dp))
-                    .padding(48.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = RvViolet)
+    // Packages can legitimately never arrive (offline, no current offering, store unavailable): show a
+    // retry state instead of spinning forever.
+    var loadTimedOut by remember { mutableStateOf(false) }
+    var loadAttempt by remember { mutableIntStateOf(0) }
+    LaunchedEffect(loadAttempt) {
+        loadTimedOut = false
+        delay(PAYWALL_LOAD_TIMEOUT_MS)
+        loadTimedOut = true
+    }
+    when (paywallLoadState(packages.size, subscriptionManager.offeringsLoadFinished, loadTimedOut)) {
+        PaywallLoad.LOADING -> {
+            Dialog(onDismissRequest = onDismiss) {
+                Box(
+                    modifier = Modifier
+                        .background(RvCanvas, RoundedCornerShape(24.dp))
+                        .padding(48.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = RvViolet)
+                }
             }
+            return
         }
-        return
+        PaywallLoad.UNAVAILABLE -> {
+            PaywallUnavailableDialog(
+                onRetry = {
+                    subscriptionManager.loadProducts()
+                    loadAttempt++
+                },
+                onDismiss = onDismiss
+            )
+            return
+        }
+        PaywallLoad.READY -> Unit
     }
 
     val paywallProducts = packages.map { pkg ->
@@ -118,43 +143,118 @@ fun SubscriptionUpgradeDialog(
 
     // PaywallView reads ExperimentManager (initialised on the startup thread): make sure it is, whatever the timing.
     AppStartup.ensureExperimentManager()
-    PaywallView(
-        appId = "riddleverse",
-        appName = "RiddleVerse",
-        features = listOf(
-            PaywallFeature("\u2728", stringResource(R.string.home_paywall_unlimited_title), stringResource(R.string.home_paywall_unlimited_desc)),
-            PaywallFeature("\uD83C\uDFAF", stringResource(R.string.home_paywall_play_all_title), stringResource(R.string.home_paywall_play_all_desc)),
-            PaywallFeature("\u26A1", stringResource(R.string.home_paywall_speed_title), stringResource(R.string.home_paywall_speed_desc)),
-            PaywallFeature("\uD83D\uDCB0", stringResource(R.string.home_paywall_share_title), stringResource(R.string.home_paywall_share_desc)),
-            PaywallFeature("\uD83C\uDFC6", stringResource(R.string.home_paywall_leaderboards_title), stringResource(R.string.home_paywall_leaderboards_desc))
-        ),
-        products = paywallProducts,
-        theme = PaywallTheme(accent = RvViolet, accent2 = RvSky),
-        showWinback = true,
-        isDismissible = true,
-        onPurchase = { productId ->
-            val pkg = packages.firstOrNull { it.product.id == productId }
-            if (pkg != null && activity != null) {
-                subscriptionManager.purchasePackage(activity, pkg)
-            }
-        },
-        onRestore = { subscriptionManager.restorePurchases() },
-        onRedeemCode = {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            try { activity?.startActivity(intent) } catch (_: Exception) {}
-        },
-        onDismiss = {
-            analyticsManager?.track(
-                AnalyticsEvent.subscriptionDialogDismissed(
-                    targetTier = targetTier.value,
-                    dismissReason = "user_close",
-                    timeOnDialog = 0L
-                )
+    PaywallWindow(onDismissRequest = {
+        analyticsManager?.track(
+            AnalyticsEvent.subscriptionDialogDismissed(
+                targetTier = targetTier.value,
+                dismissReason = "back",
+                timeOnDialog = 0L
             )
-            onDismiss()
+        )
+        onDismiss()
+    }) {
+        PaywallView(
+            appId = "riddleverse",
+            appName = "RiddleVerse",
+            features = listOf(
+                PaywallFeature("\u2728", stringResource(R.string.home_paywall_unlimited_title), stringResource(R.string.home_paywall_unlimited_desc)),
+                PaywallFeature("\uD83C\uDFAF", stringResource(R.string.home_paywall_play_all_title), stringResource(R.string.home_paywall_play_all_desc)),
+                PaywallFeature("\u26A1", stringResource(R.string.home_paywall_speed_title), stringResource(R.string.home_paywall_speed_desc)),
+                PaywallFeature("\uD83D\uDCB0", stringResource(R.string.home_paywall_share_title), stringResource(R.string.home_paywall_share_desc)),
+                PaywallFeature("\uD83C\uDFC6", stringResource(R.string.home_paywall_leaderboards_title), stringResource(R.string.home_paywall_leaderboards_desc))
+            ),
+            products = paywallProducts,
+            theme = PaywallTheme(accent = RvViolet, accent2 = RvSky),
+            showWinback = true,
+            isDismissible = true,
+            onPurchase = { productId ->
+                val pkg = packages.firstOrNull { it.product.id == productId }
+                if (pkg != null && activity != null) {
+                    subscriptionManager.purchasePackage(activity, pkg)
+                }
+            },
+            onRestore = { subscriptionManager.restorePurchases() },
+            onRedeemCode = {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                try { activity?.startActivity(intent) } catch (_: Exception) {}
+            },
+            onDismiss = {
+                analyticsManager?.track(
+                    AnalyticsEvent.subscriptionDialogDismissed(
+                        targetTier = targetTier.value,
+                        dismissReason = "user_close",
+                        timeOnDialog = 0L
+                    )
+                )
+                onDismiss()
+            }
+        )
+    }
+}
+
+/**
+ * Hosts a PaywallKit paywall in its own full-screen window. PaywallKit templates scroll vertically, so composing one
+ * inline inside a scrolling parent (the Settings tab) measures it with unbounded height and crashes with
+ * "Vertically scrollable component was measured with an infinity maximum height constraints". A dialog window always
+ * hands its content bounded, screen-sized constraints, wherever the caller sits in the tree.
+ */
+@Composable
+internal fun PaywallWindow(onDismissRequest: () -> Unit, content: @Composable () -> Unit) {
+    // Read the insets here, from the activity's window: inside the dialog's own window they are all 0 (verified on a
+    // Samsung S22 with 3-button navigation), so a navigationBarsPadding() inside the dialog does nothing.
+    val insets = PaywallWindowInsets
+    Dialog(
+        onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)
+    ) {
+        PaywallWindowContent(insets = insets, content = content)
+    }
+}
+
+/**
+ * The paywall's window is edge-to-edge (targetSdk 36), so it extends under the navigation bar. PaywallKit's templates
+ * only pad for the status bar, which left the last button ("NO THANKS") under the 3-button navigation bar where a tap
+ * went to Home. Keep the content clear of the navigation bar (bottom on 3-button/gesture nav, the side in landscape)
+ * and of a side display cutout. The strip behind the bar is the paywall's own dark background, not white.
+ * The insets must come from the activity window (see [PaywallWindow]); the dialog window itself reports none.
+ */
+internal val PaywallWindowInsets: WindowInsets
+    @Composable get() = WindowInsets.navigationBars.union(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
+
+@Composable
+internal fun PaywallWindowContent(
+    insets: WindowInsets,
+    content: @Composable () -> Unit
+) {
+    Box(Modifier.fillMaxSize().background(PaywallBarStripColor).windowInsetsPadding(insets)) { content() }
+}
+
+/** Matches PaywallTheme's default dark background that nearly all PaywallKit templates draw. */
+private val PaywallBarStripColor = Color(0xFF0A0A0F)
+
+@Composable
+internal fun PaywallUnavailableDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
+    Dialog(onDismissRequest = onDismiss) {
+        Box(
+            modifier = Modifier
+                .background(RvCanvas, RoundedCornerShape(24.dp))
+                .padding(32.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.create_err_unreachable), color = RvInk, fontSize = 15.sp)
+                Spacer(modifier = Modifier.height(16.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) }
+                    Button(
+                        onClick = onRetry,
+                        colors = ButtonDefaults.buttonColors(containerColor = RvViolet)
+                    ) { Text(stringResource(R.string.try_again)) }
+                }
+            }
         }
-    )
+    }
 }
 
 // MARK: - Subscription Status Bar
