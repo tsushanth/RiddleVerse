@@ -264,8 +264,7 @@ class MyApplication : Application() {
                 return@addOnCompleteListener
             }
 
-            if (BuildConfig.DEBUG) Log.d(TAG, "FCM Token: ${task.result}")
-            else Log.d(TAG, "FCM token fetched")
+            Log.d(TAG, "FCM token fetched")
         }
     }
 }
