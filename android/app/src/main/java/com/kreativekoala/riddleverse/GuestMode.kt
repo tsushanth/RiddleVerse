@@ -200,7 +200,8 @@ object GuestGate {
      */
     const val SIGN_IN_TO_CREATE = "Sign in to create games. It is free and takes under a minute."
 
-    @StringRes const val SIGN_IN_TO_CREATE_RES = R.string.onb_gate_sign_in_to_create
+    // Not `const`: resource ids are not compile-time constants, and a const one compiles into a call to a getter that does not exist.
+    @StringRes val SIGN_IN_TO_CREATE_RES: Int = R.string.onb_gate_sign_in_to_create
 
     fun isGuest(): Boolean = GuestRules.isGuest(FirebaseAuth.getInstance().currentUser)
 
