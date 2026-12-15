@@ -85,4 +85,13 @@ class FirstRunPlanTest {
     @Test fun screenTypeIsKnownToThePuzzleScreen() {
         assertTrue(PuzzleScreenType.values().any { it.typeName == FirstRunPlan.SCREEN_TYPE })
     }
+
+    /**
+     * Resource ids are not compile-time constants here. A `const val` holding one compiles, but its readers call a getter that
+     * does not exist, so a guest tapping Create (and anyone shown an error there) crashed with NoSuchMethodError.
+     */
+    @Test
+    fun theSignInToCreateTextCanBeReadAtRunTime() {
+        assertEquals(R.string.onb_gate_sign_in_to_create, GuestGate.SIGN_IN_TO_CREATE_RES)
+    }
 }
