@@ -1,4 +1,5 @@
 import { verifyToken } from '../auth/verifyIdentity.js';
+import { personOf } from '../utils/userFailures.js';
 import { hasNotificationAdminKey } from './notificationAuth.js';
 
 function bearerToken(req) {
@@ -26,6 +27,7 @@ export async function verifiedCaller(req, verify = verifyToken) {
             ? Boolean(raw.email_confirmed_at || raw.confirmed_at)
             : raw.email_verified === true;
         const email = vouched && typeof raw.email === 'string' ? raw.email.trim().toLowerCase() : null;
+        req.personRef = personOf({ id: String(identity.uid), email: raw.email }); // for utils/personalFailures.js only
         return { uid: String(identity.uid), provider: identity.provider, email };
     } catch {
         return null;

@@ -8,14 +8,14 @@ const KEY = process.env.FAILURE_REPORTER_KEY || 'afr_2380403b6807a34c833fa412468
 const APP_VERSION = process.env.FLY_IMAGE_REF || process.env.K_REVISION || process.env.npm_package_version || 'unknown';
 const DISABLED = process.env.FAILURE_REPORTER_DISABLED === '1' || process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'development' || !!process.env.NODE_TEST_CONTEXT;
 
-async function post(kind, flow, err, context, timeoutMs) {
+async function post(kind, flow, err, context, timeoutMs, userRef) {
   if (DISABLED) return;
   try {
     const e = err instanceof Error ? err : new Error(String(err));
     await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Report-Key': KEY },
-      body: JSON.stringify({ kind, platform: 'backend', version: APP_VERSION, flow, message: e.message || e.name, stack: e.stack ?? '', context }),
+      body: JSON.stringify({ kind, platform: 'backend', version: APP_VERSION, flow, message: e.message || e.name, stack: e.stack ?? '', context, ...(userRef ? { user: { ref: userRef } } : {}) }),
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch { /* reporting must never cause a failure of its own */ }
@@ -43,6 +43,11 @@ export async function reportUsage(items) {
 /** A background job or flow failed (worker, queue, cron). */
 export function reportFailure(flow, err, context = {}) {
   void post('failure', flow, err, context, 5000);
+}
+
+/** A person's action we refused, or one that worked after failing (userFailures.js). The reporter stores these and never mails them one by one. */
+export function reportUserFailure(r) {
+  void post(r.kind, r.flow, Object.assign(new Error(r.message), { stack: '' }), r.context, 5000, r.userRef);
 }
 
 /** Process is about to die: await this before process.exit so the email actually goes out. */
