@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## Android 199.0 (199) 2026-12-15: 20% of Google Play production
+- Released to 20% at about 22:43 UTC after the owner's yes. 198 stays at 100% for everyone else. Read back from Play: production 199 in progress at 0.2, 198 completed.
+- Fixes a crash for people who are not signed in: Games, Create, Generate Game closed the app (`NoSuchMethodError getSIGN_IN_TO_CREATE_RES`, #226). Repeated on a Galaxy S22 with 198; with 199 and the same taps the app asks the person to sign in.
+- The three crash reports on record came from emulators, so the number of real people affected is unknown.
+- Next: the owner is asked again before it goes above 20%.
+
 ## Android 199.0 (199) on the INTERNAL track only 2026-12-15: versionCode 199 (198 plus the fix for the crash when a signed-out person taps Create); production 198 untouched
 - Uploaded 2026-12-15 to the INTERNAL track only, `completed`, replacing 193 there. Production was NOT touched. Read back from Play right after the commit: internal 199 `completed`, production 198 `completed`. Alpha (188) and beta (174) were read before the upload, not after. Release note (en-US): "Fixed a crash when you tap Create without being signed in. You now see a message with a sign-in button."
 - Contents since 198: only #226 (one line of app code and one test) and the version bump #228. `GuestGate.SIGN_IN_TO_CREATE_RES` was a `const val` holding a resource id; Kotlin 2.3.10 compiled its readers into calls to a getter that did not exist (`NoSuchMethodError`). The published bundles of 194 to 198 all have the fault. Only emulator crash reports were received (3, on 2026-12-12).
