@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## Backend: which signed-in player's action keeps failing 2026-12-15 23:16 UTC (PR #227, main 166b5e1): quiz-web-frontend v91; Android unchanged
+- v90 -> v91 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main 166b5e1 (web tree 9a75656), image deployment-01M9XZM4ER9MYW3E42K22WHBX4. The live image before was v87's (deployment-01M8SP0HY7059XE9QQ8PH3FAM1, main 8ba2f3e; v88 to v90 were setting changes); `git log 8ba2f3e..166b5e1 -- web` held only #227, so nothing else shipped. No secret, migration or flag.
+- `REPORT_USER_REF` is not set, so a refused action is reported without an account id. Set it only after puzzleverseai.com/privacy says error reports carry an account identifier and names Cloudflare as a recipient, and after the Play data safety form lists User IDs for Analytics.
+- Verified: `/api/health` 200, machine 48ee322a775408 passing on v91 (e820222a77e068 auto-stopped); `server.js`, `middleware/callerIdentity.js`, `utils/personalFailures.js`, `utils/userFailures.js`, `utils/failureReporter.js` in `/backend` hash equal to main; from the machine `reportUserFailure` sent one synthetic refusal (flow `e2e-verify-1215 quiz-web-frontend`), stored by the reporter under `riddleverse`, kind `refusal`, outcome `recorded` (not mailed), then deleted. `test/personalFailures.test.js` 3 of 3 pass locally. Not run: the full backend suite (`writeRouteAuth.test.js` cannot load here: sharp 0.32 has no prebuilt binary for this Mac; there is no CI); a real signed-in refusal.
+- Rollback: `flyctl deploy -a quiz-web-frontend --image registry.fly.io/quiz-web-frontend:deployment-01M8SP0HY7059XE9QQ8PH3FAM1`, then revert #227 on main.
+
 ## Android 199.0 (199) 2026-12-15: 20% of Google Play production
 - Released to 20% at about 22:43 UTC after the owner's yes. 198 stays at 100% for everyone else. Read back from Play: production 199 in progress at 0.2, 198 completed.
 - Fixes a crash for people who are not signed in: Games, Create, Generate Game closed the app (`NoSuchMethodError getSIGN_IN_TO_CREATE_RES`, #226). Repeated on a Galaxy S22 with 198; with 199 and the same taps the app asks the person to sign in.
