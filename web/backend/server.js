@@ -65,6 +65,7 @@ import { supabase } from './config/database.js';
 import { startSubscriptionSweep } from './services/playPurchases.js';
 import { createDeepHealthHandler, buildChecks as buildDeepChecks } from './services/deepHealth.js';
 import { wordFrequencyManager } from './services/wordFrequencyManager.js';
+import { personalFailures } from './utils/personalFailures.js';
 import { errorHandler, reportUnhandled5xx } from './middleware/errorHandler.js';
 import { firestoreFeature } from './middleware/firestoreFeature.js';
 import firestoreUsageRoutes from './routes/firestoreUsage.routes.js';
@@ -97,6 +98,7 @@ let healthCheckInProgress = false;
 const HEALTH_CHECK_CACHE_DURATION = 5 * 60 * 1000;
 
 const app = express();
+app.use(personalFailures.express()); // per player: refused and failing actions, and the success after them
 app.use(reportUnhandled5xx); // every 5xx that no one reported (handlers that catch and answer 500 themselves)
 app.set('trust proxy', 1);
 app.use(cors());
