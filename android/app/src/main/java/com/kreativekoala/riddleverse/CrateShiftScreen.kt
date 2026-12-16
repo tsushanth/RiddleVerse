@@ -72,7 +72,7 @@ private fun CrateShiftBoard(args: SpatialArgs, level: CrateLevel) {
     val colPlayer = scheme.primary
 
     SpatialGameShell(
-        title = "Crate Shift",
+        title = stringResource(R.string.cat_crateshift_title),
         args = args,
         status = "Moves ${game.moves}",
         controls = {

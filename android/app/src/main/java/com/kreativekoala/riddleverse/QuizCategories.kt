@@ -256,10 +256,26 @@ object CatalogText {
     /** The two BENEFITS bullets of a new-wave game, or null. */
     fun benefitRes(type: String): List<Int>? = BENEFITS[type.lowercase()]
 
-    /** Name of a skill-area filter in the app language; falls back to the raw filter key. */
+    /**
+     * Name of a skill-area filter in the app language; falls back to the raw filter key. The "English" filter is
+     * the language's name in the app language ("Englisch", "Ingles", "英語"), not the endonym the language picker uses.
+     */
     fun filterName(context: Context, filter: String): String {
+        if (filter == ENGLISH_FILTER) {
+            val locales = context.resources.configuration.locales
+            if (!locales.isEmpty) return languageDisplayName("en", locales[0])
+        }
         val res = filterRes(filter)
         return if (res != 0) context.getString(res) else filter
+    }
+
+    const val ENGLISH_FILTER = "English"
+
+    /** Pure: the name of the language [languageTag] in [inLocale], capitalised for a label. Falls back to [languageTag]. */
+    fun languageDisplayName(languageTag: String, inLocale: java.util.Locale): String {
+        val name = java.util.Locale.forLanguageTag(languageTag).getDisplayLanguage(inLocale)
+        if (name.isBlank()) return languageTag
+        return name.replaceFirstChar { if (it.isLowerCase()) it.titlecase(inLocale) else it.toString() }
     }
 }
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- needs native review (machine translation) -->
-    <string name="auth_preview_hint">Preview build</string>
+    <string name="auth_preview_hint">Bersyong pang-preview</string>
     <string name="auth_title_sign_in">Mag-sign in</string>
     <string name="auth_title_create">Gumawa ng account</string>
     <string name="auth_email_hint">Email</string>

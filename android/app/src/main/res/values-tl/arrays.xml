@@ -2,9 +2,9 @@
 <resources>
     <!-- needs native review (machine translation) -->
     <string-array name="puzzle_formats">
-        <item>Multiple Choice</item>
-        <item>Anagram</item>
-        <item>Crossword</item>
-        <item>Word Search</item>
+        <item>Maramihang Pagpipilian</item>
+        <item>Anagrama</item>
+        <item>Krosword</item>
+        <item>Paghahanap ng Salita</item>
     </string-array>
 </resources>

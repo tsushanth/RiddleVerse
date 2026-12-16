@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">파이프를 돌려 모든 전구에 전기를 연결하세요</string>
     <string name="cat_trail_title">트레일</string>
     <string name="cat_trail_subtitle">모든 칸을 지나는 선을 한 번에 그리세요</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">왕관</string>
     <string name="cat_crowns_subtitle">각 행, 열, 색마다 왕관 하나씩</string>
     <string name="cat_riddles_title">수수께끼</string>
     <string name="cat_riddles_subtitle">힌트, 연속 기록, 공유 기능이 있는 클래식 수수께끼</string>

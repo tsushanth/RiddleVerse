@@ -77,7 +77,7 @@ private fun TubeTintBoard(args: SpatialArgs, puzzle: TubeTintPuzzle) {
     }
 
     SpatialGameShell(
-        title = "Tube Tint",
+        title = stringResource(R.string.cat_tubetint_title),
         args = args,
         status = "Moves ${game.moves}",
         controls = {

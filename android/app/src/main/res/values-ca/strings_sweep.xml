@@ -166,7 +166,7 @@
     <string name="cat_conduit_subtitle">Gira les canonades per encendre totes les llànties</string>
     <string name="cat_trail_title">Traç</string>
     <string name="cat_trail_subtitle">Dibuixa una línia que passi per cada quadrat</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">Corones</string>
     <string name="cat_crowns_subtitle">Una corona per fila, columna i color</string>
     <string name="cat_riddles_title">Endevinalles</string>
     <string name="cat_riddles_subtitle">Endevinalles clàssiques amb pistes, ratxes i opció de compartir</string>

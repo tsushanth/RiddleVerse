@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">Vrid rören så att varje lampa får ström</string>
     <string name="cat_trail_title">Stig</string>
     <string name="cat_trail_subtitle">Dra en linje genom varje ruta</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">Kronor</string>
     <string name="cat_crowns_subtitle">En krona per rad, kolumn och färg</string>
     <string name="cat_riddles_title">Gåtor</string>
     <string name="cat_riddles_subtitle">Klassiska gåtor med ledtrådar, sviter och delning</string>

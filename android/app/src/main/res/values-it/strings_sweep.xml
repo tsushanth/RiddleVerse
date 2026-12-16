@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">Ruota i tubi per alimentare ogni lampada</string>
     <string name="cat_trail_title">Percorso</string>
     <string name="cat_trail_subtitle">Traccia una linea che passi per ogni casella</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">Corone</string>
     <string name="cat_crowns_subtitle">Una corona per riga, colonna e colore</string>
     <string name="cat_riddles_title">Indovinelli</string>
     <string name="cat_riddles_subtitle">Indovinelli classici con suggerimenti, serie e condivisione</string>

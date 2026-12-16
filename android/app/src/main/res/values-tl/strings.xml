@@ -138,7 +138,7 @@
     <string name="clear_all">I-clear Lahat</string>
     <string name="check">Suriin</string>
     <string name="go_back">Bumalik</string>
-    <string name="home">Home</string>
+    <string name="home">Tahanan</string>
     <string name="upgrade">Mag-upgrade</string>
     <string name="manage">Pamahalaan</string>
     <string name="got_it">Nakuha ko!</string>
@@ -185,7 +185,7 @@
     <!-- Home Screen -->
     <string name="game_error">Error sa Laro</string>
     <string name="quiz_categories">Mga Kategorya ng Quiz</string>
-    <string name="subscription">Subscription</string>
+    <string name="subscription">Subskripsyon</string>
     <string name="current_tier">Kasalukuyang Antas</string>
     <string name="active_streaks">Mga Aktibong Sunod-sunod</string>
     <string name="time_label">Oras</string>
@@ -230,7 +230,7 @@
     <!-- Game Browse -->
     <string name="community_games">Mga Laro ng Komunidad</string>
     <string name="my_games">Mga Laro Ko</string>
-    <string name="draft">Draft</string>
+    <string name="draft">Burador</string>
     <string name="generating_harder_challenge">Gumagawa ng Mas Mahirap na Hamon</string>
     <string name="did_this_game_work">Gumana ba ang larong ito?</string>
     <string name="whats_wrong">Ano ang mali?</string>
@@ -270,13 +270,13 @@
     <string name="copy_to_clipboard">Kopyahin sa Clipboard</string>
     <string name="puzzle_completed">Tapos na ang Palaisipan!</string>
     <string name="achievement_unlocked">Na-unlock ang Achievement!</string>
-    <string name="level_up">Level Up!</string>
+    <string name="level_up">Umakyat ng Antas!</string>
     <string name="recipient_email">Email ng Tatanggap</string>
     <string name="recipient_name">Pangalan ng Tatanggap</string>
     <string name="copied_to_clipboard">Nakopya sa clipboard!</string>
 
     <!-- Leaderboard (Extended) -->
-    <string name="leaderboard">Leaderboard</string>
+    <string name="leaderboard">Talaan ng mga Nangunguna</string>
     <string name="your_performance">Iyong Performance</string>
     <string name="other_top_players">Ibang Nangungunang Manlalaro</string>
     <string name="puzzle_statistics">Mga Estadistika ng Palaisipan</string>
@@ -285,7 +285,7 @@
     <string name="records">Mga Rekord</string>
     <string name="no_players_yet">Wala Pang mga Manlalaro</string>
     <string name="rank_label">Ranggo</string>
-    <string name="percentile_label">Percentile</string>
+    <string name="percentile_label">Persentil</string>
     <string name="total_players">Kabuuang Manlalaro</string>
     <string name="avg_score">Ave. Puntos</string>
     <string name="fastest_time">Pinakamabilis na Oras</string>
@@ -337,7 +337,7 @@
 
     <!-- Tutorial -->
     <string name="tutorial">Tutorial</string>
-    <string name="tutorial_mode">Tutorial Mode</string>
+    <string name="tutorial_mode">Mode ng Tutorial</string>
     <string name="got_it_lets_play">Nakuha ko! Maglaro Tayo</string>
 
     <!-- Preferred Topics -->
@@ -414,7 +414,7 @@
     <string name="daily_result_card_cd">Ang iyong card ng resulta na puwedeng ibahagi. Hindi nito ipinapakita ang sagot.</string>
     <string name="daily_result_share_image">Ibahagi ang image card</string>
     <string name="daily_result_share_text">Ibahagi bilang text</string>
-    <string name="welcome_back_title">Welcome back</string>
+    <string name="welcome_back_title">Maligayang pagbabalik</string>
     <string name="welcome_back_msg_streak">%1$d araw kang nawala at buhay pa rin ang iyong %2$d-araw na streak. Handa na ang palaisipan ngayon #%3$d.</string>
     <string name="welcome_back_msg_best">%1$d araw na ang lumipas. Ang pinakamahaba mong streak ay %2$d araw, at magandang araw ngayon para magsimula ng bago ang palaisipan ngayon #%3$d.</string>
     <string name="welcome_back_msg_plain">%1$d araw na ang lumipas. Handa na ang palaisipan ngayon #%2$d, pareho para sa lahat.</string>

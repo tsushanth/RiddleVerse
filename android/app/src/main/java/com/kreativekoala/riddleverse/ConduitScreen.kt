@@ -71,7 +71,7 @@ private fun ConduitBoard(args: SpatialArgs, puzzle: ConduitPuzzle) {
     val colHint = scheme.tertiary
 
     SpatialGameShell(
-        title = "Conduit",
+        title = stringResource(R.string.cat_conduit_title),
         args = args,
         status = "Powered $poweredCount/${n * n}",
         controls = {

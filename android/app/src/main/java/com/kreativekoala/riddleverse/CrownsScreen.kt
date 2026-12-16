@@ -125,7 +125,7 @@ private fun CrownsBoard(args: SpatialArgs, puzzle: CrownsPuzzle) {
     }
 
     SpatialGameShell(
-        title = "Crowns",
+        title = stringResource(R.string.cat_crowns_title),
         args = args,
         status = "$crowns/$n",
         controls = {

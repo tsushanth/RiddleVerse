@@ -66,7 +66,7 @@ fun PiecePackScreen(args: SpatialArgs) {
     LaunchedEffect(tick) { if (game.status != PiecePackStatus.PLAYING) done = true }
 
     SpatialGameShell(
-        title = "Piece Pack",
+        title = stringResource(R.string.cat_piecepack_title),
         args = args,
         status = "${game.linesCleared}/${cfg.targetLines} lines",
         controls = {

@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">Gira las tuberías para encender todas las lámparas</string>
     <string name="cat_trail_title">Sendero</string>
     <string name="cat_trail_subtitle">Dibuja una línea que pase por todas las casillas</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">Coronas</string>
     <string name="cat_crowns_subtitle">Una corona por fila, columna y color</string>
     <string name="cat_riddles_title">Acertijos</string>
     <string name="cat_riddles_subtitle">Acertijos clásicos con pistas, rachas y para compartir</string>

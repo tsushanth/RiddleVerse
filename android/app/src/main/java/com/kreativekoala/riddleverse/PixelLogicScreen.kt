@@ -104,7 +104,7 @@ private fun PixelLogicBoard(args: SpatialArgs, puzzle: NonogramPuzzle) {
     }
 
     SpatialGameShell(
-        title = "Pixel Logic",
+        title = stringResource(R.string.cat_pixellogic_title),
         args = args,
         status = "$filled/$target",
         controls = {
