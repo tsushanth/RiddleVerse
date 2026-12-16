@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Matopeli", "prompt": "Klassinen matopeli neonhohteella. Käänny pyyhkäisemällä. Vauhti kiihtyy 5 pisteen välein. Seinään tai omaan häntään törmääminen päättää pelin." },
+  "brick": { "label": "Tiilenmurskaus", "prompt": "Pompauta palloa mailalla ja riko värikkäitä tiiliä. Liikuta mailaa vetämällä. Tehosteet: leveämpi maila ja monta palloa. 3 elämää." },
+  "memory": { "label": "Muistipeli", "prompt": "Etsi 6 korttiparia 3x4-ruudukosta. Käännä kaksi korttia kerrallaan napauttamalla. Näytä siirrot ja aika." },
+  "whack": { "label": "Myyränlyönti", "prompt": "Emoji-myyriä pomppaa esiin 3x3-ruudukossa. Napauta niitä saadaksesi pisteitä. Kultaiset myyrät antavat lisäpisteitä. 30 sekuntia aikaa." },
+  "space": { "label": "Avaruuden valloittajat", "prompt": "Vedä aluksesi ja ammu napauttamalla. Avaruusolennot liikkuvat alaspäin ja ampuvat takaisin. Jokainen aalto on edellistä vaikeampi." },
+  "trivia": { "label": "Tiedevisa", "prompt": "10 tiedekysymystä, joissa kussakin 4 vastausvaihtoehtoa. 15 sekuntia kysymystä kohden. Mitä nopeammin vastaat, sitä enemmän pisteitä." },
+  "bubble": { "label": "Kuplien ammunta", "prompt": "Tähtää ja ammu värikkäitä kuplia napauttamalla. Yhdistä vähintään 3 samanväristä, niin ne poksahtavat. Peli päättyy, kun kuplat yltävät alas asti." },
+  "flappy": { "label": "Lentävä lintu", "prompt": "Napauta, niin lintu räpyttää siipiään ja lentää putkien välistä. 1 piste jokaisesta raosta. Putkeen tai maahan osuminen päättää pelin." },
+  "runner": { "label": "Loputon juoksu", "prompt": "Hyppää esteiden yli napauttamalla ja liu'u pyyhkäisemällä alas. Kerää kolikoita matkalla. Vauhti kiihtyy koko ajan, ja yksi törmäys päättää juoksun." },
+  "merge": { "label": "Numeroiden yhdistys", "prompt": "Liu'uta laattoja 4x4-ruudukossa pyyhkäisemällä. Samat numerot yhdistyvät. Voitat, kun saat 2048:n. Peli päättyy, kun siirtoja ei ole jäljellä." },
+  "catcher": { "label": "Hedelmäsieppari", "prompt": "Vedä koria ja ota kiinni putoavat hedelmät, mutta väistä pommeja. Hedelmät putoavat nopeammin 10 pisteen välein. 3 ohi mennyttä hedelmää päättää pelin." },
+  "maze": { "label": "Pakene sokkelosta", "prompt": "Pyyhkäise ja vieritä kuula sokkelon läpi uloskäynnille ennen kuin aika loppuu. Jokaisessa tasossa sokkelo on suurempi. Tähdet antavat lisäaikaa." }
+}

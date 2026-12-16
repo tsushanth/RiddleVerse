@@ -686,8 +686,8 @@
     <string name="create_idea_brick_prompt">Tiilenmurtajapeli värikkäillä tiilillä. Vedä mailaa pomputtaaksesi palloa. Lisäkyvyt: leveämpi maila, monipallo. 3 elämää.</string>
     <string name="create_idea_memory_label">Muistikortit</string>
     <string name="create_idea_memory_prompt">Muistikorttipeli, jossa on 6 paria 3x4-ruudukossa. Käännä kortteja napauttamalla ja etsi parit. Seuraa siirtoja ja aikaa.</string>
-    <string name="create_idea_whack_label">Hauku myyrää</string>
-    <string name="create_idea_whack_prompt">Hauku myyrää -peli emoji-hahmoilla 3x3-ruudukossa. Napauta myyriä pisteiden saamiseksi. Kultaiset myyrät = bonus. 30 sekunnin ajastin.</string>
+    <string name="create_idea_whack_label">Myyränlyönti</string>
+    <string name="create_idea_whack_prompt">Myyränlyöntipeli emoji-hahmoilla 3x3-ruudukossa. Napauta myyriä pisteiden saamiseksi. Kultaiset myyrät = bonus. 30 sekunnin ajastin.</string>
     <string name="create_idea_space_label">Avaruushyökkääjät</string>
     <string name="create_idea_space_prompt">Avaruushyökkääjät - vedä avaruusalusta, ammu napauttamalla. Muukalaiset laskeutuvat ja ampuvat takaisin. Aaltojärjestelmä vaikeutuu.</string>
     <string name="create_idea_trivia_label">Tietovisa</string>

@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Wąż", "prompt": "Klasyczna gra w węża z neonową poświatą. Przesuń palcem, aby skręcić. Co 5 punktów prędkość rośnie. Uderzenie w ścianę lub we własny ogon kończy grę." },
+  "brick": { "label": "Rozbijanie cegieł", "prompt": "Odbijaj piłkę paletką, aby rozbijać kolorowe cegły. Przeciągnij, aby przesunąć paletkę. Bonusy: szersza paletka i wiele piłek. 3 życia." },
+  "memory": { "label": "Gra w pary", "prompt": "Znajdź 6 par kart na siatce 3x4. Dotknij, aby odkryć dwie karty naraz. Pokazuj liczbę ruchów i czas." },
+  "whack": { "label": "Walnij kreta", "prompt": "Krety emoji wyskakują na siatce 3x3. Dotykaj ich, aby zdobywać punkty. Złote krety dają bonus. 30 sekund gry." },
+  "space": { "label": "Kosmiczni najeźdźcy", "prompt": "Przeciągaj statek i dotknij, aby strzelać. Kosmici schodzą w dół i odpowiadają ogniem. Każda fala jest trudniejsza od poprzedniej." },
+  "trivia": { "label": "Quiz naukowy", "prompt": "10 pytań z nauki, każde z 4 odpowiedziami. 15 sekund na pytanie. Im szybsza odpowiedź, tym więcej punktów." },
+  "bubble": { "label": "Strzelanie bańkami", "prompt": "Celuj i dotknij, aby wystrzelić kolorowe bańki. Połącz 3 lub więcej w jednym kolorze, aby pękły. Gra kończy się, gdy bańki dotrą na dół." },
+  "flappy": { "label": "Latający ptak", "prompt": "Dotykaj, aby machać skrzydłami i przeprowadzić ptaka przez szczeliny między rurami. 1 punkt za szczelinę. Dotknięcie rury lub ziemi kończy grę." },
+  "runner": { "label": "Niekończący się bieg", "prompt": "Dotknij, aby przeskoczyć przeszkody, i przesuń w dół, aby się ślizgać. Zbieraj monety po drodze. Bieg ciągle przyspiesza, a jedno zderzenie go kończy." },
+  "merge": { "label": "Łączenie liczb", "prompt": "Przesuwaj kafelki na siatce 4x4. Równe liczby łączą się w jedną. Dojdź do 2048, aby wygrać. Gra kończy się, gdy nie ma już ruchów." },
+  "catcher": { "label": "Łapanie owoców", "prompt": "Przeciągaj koszyk, aby łapać spadające owoce, i omijaj bomby. Co 10 punktów owoce spadają szybciej. 3 przegapione owoce kończą grę." },
+  "maze": { "label": "Ucieczka z labiryntu", "prompt": "Przesuwaj palcem, aby poprowadzić kulkę przez labirynt do wyjścia, zanim skończy się czas. Każdy poziom ma większy labirynt. Gwiazdki dają dodatkowy czas." }
+}

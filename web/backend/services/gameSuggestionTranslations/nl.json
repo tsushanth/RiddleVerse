@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Slangenspel", "prompt": "Een klassiek slangenspel met neongloed. Veeg om af te slaan. Elke 5 punten gaat het sneller. Een muur of je eigen staart raken betekent game over." },
+  "brick": { "label": "Blokkenbreker", "prompt": "Kaats een bal met een batje om gekleurde blokken kapot te maken. Sleep om het batje te bewegen. Power-ups: breder batje en meerdere ballen. 3 levens." },
+  "memory": { "label": "Memory", "prompt": "Vind 6 paren kaarten in een raster van 3x4. Tik om twee kaarten tegelijk om te draaien. Toon het aantal zetten en de tijd." },
+  "whack": { "label": "Mollen meppen", "prompt": "Emoji-mollen duiken op in een raster van 3x3. Tik erop om te scoren. Gouden mollen geven bonuspunten. 30 seconden speeltijd." },
+  "space": { "label": "Ruimte-invasie", "prompt": "Sleep je ruimteschip en tik om te schieten. Aliens komen naar beneden en schieten terug. Elke golf is moeilijker dan de vorige." },
+  "trivia": { "label": "Wetenschapsquiz", "prompt": "10 wetenschapsvragen met elk 4 antwoorden. 15 seconden per vraag. Hoe sneller je antwoordt, hoe meer punten." },
+  "bubble": { "label": "Bellen schieten", "prompt": "Richt en tik om gekleurde bellen te schieten. Zet er 3 of meer van dezelfde kleur bij elkaar om ze te laten knallen. Het spel stopt als de bellen de bodem raken." },
+  "flappy": { "label": "Fladdervogel", "prompt": "Tik om te fladderen en vlieg een vogel door de openingen tussen buizen. 1 punt per opening. Een buis of de grond raken betekent game over." },
+  "runner": { "label": "Eindeloos rennen", "prompt": "Tik om over obstakels te springen en veeg omlaag om te glijden. Verzamel onderweg munten. Het tempo blijft stijgen en één botsing is het einde." },
+  "merge": { "label": "Getallen samenvoegen", "prompt": "Veeg om tegels over een raster van 4x4 te schuiven. Gelijke getallen smelten samen. Haal 2048 om te winnen. Geen zetten meer betekent game over." },
+  "catcher": { "label": "Fruit vangen", "prompt": "Sleep een mand om vallend fruit te vangen en ontwijk de bommen. Elke 10 punten valt het fruit sneller. 3 keer fruit missen betekent game over." },
+  "maze": { "label": "Ontsnap uit het doolhof", "prompt": "Veeg om een balletje door het doolhof naar de uitgang te rollen voordat de tijd op is. Elk level heeft een groter doolhof. Sterren geven extra tijd." }
+}

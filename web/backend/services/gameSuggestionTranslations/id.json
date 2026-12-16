@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Permainan ular", "prompt": "Permainan ular klasik dengan cahaya neon. Geser untuk berbelok. Kecepatan naik setiap 5 poin. Menabrak dinding atau ekor sendiri mengakhiri permainan." },
+  "brick": { "label": "Pemecah bata", "prompt": "Pantulkan bola dengan papan untuk memecahkan bata warna-warni. Seret untuk menggerakkan papan. Power-up: papan lebih lebar dan banyak bola. 3 nyawa." },
+  "memory": { "label": "Kartu memori", "prompt": "Temukan 6 pasang kartu di kisi 3x4. Ketuk untuk membuka dua kartu sekaligus. Tampilkan jumlah langkah dan waktu." },
+  "whack": { "label": "Pukul tikus tanah", "prompt": "Tikus tanah emoji muncul di kisi 3x3. Ketuk mereka untuk mencetak poin. Tikus emas memberi poin bonus. Waktu 30 detik." },
+  "space": { "label": "Penyerbu angkasa", "prompt": "Seret pesawatmu dan ketuk untuk menembak. Alien turun dan membalas tembakan. Setiap gelombang lebih sulit dari sebelumnya." },
+  "trivia": { "label": "Kuis sains", "prompt": "10 pertanyaan sains, masing-masing dengan 4 jawaban. 15 detik per pertanyaan. Makin cepat menjawab, makin banyak poin." },
+  "bubble": { "label": "Tembak gelembung", "prompt": "Bidik dan ketuk untuk menembakkan gelembung berwarna. Kumpulkan 3 atau lebih yang sewarna agar pecah. Permainan berakhir saat gelembung mencapai dasar." },
+  "flappy": { "label": "Burung terbang", "prompt": "Ketuk agar burung mengepakkan sayap dan terbang melewati celah di antara pipa. 1 poin per celah. Menyentuh pipa atau tanah mengakhiri permainan." },
+  "runner": { "label": "Lari tanpa henti", "prompt": "Ketuk untuk melompati rintangan dan geser ke bawah untuk meluncur. Kumpulkan koin di jalan. Larinya makin cepat, dan sekali menabrak langsung selesai." },
+  "merge": { "label": "Gabung angka", "prompt": "Geser untuk memindahkan ubin di kisi 4x4. Angka yang sama bergabung jadi satu. Capai 2048 untuk menang. Permainan berakhir saat tidak ada langkah lagi." },
+  "catcher": { "label": "Tangkap buah", "prompt": "Seret keranjang untuk menangkap buah yang jatuh dan hindari bom. Buah jatuh lebih cepat setiap 10 poin. 3 buah terlewat mengakhiri permainan." },
+  "maze": { "label": "Kabur dari labirin", "prompt": "Geser untuk menggulirkan bola melewati labirin ke pintu keluar sebelum waktu habis. Setiap level labirinnya makin besar. Bintang menambah waktu." }
+}

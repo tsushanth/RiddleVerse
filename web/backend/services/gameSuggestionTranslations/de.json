@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Snake", "prompt": "Klassisches Snake mit Neonglühen. Wische, um abzubiegen. Alle 5 Punkte wird es schneller. Wand oder eigener Schwanz beenden das Spiel." },
+  "brick": { "label": "Mauerbrecher", "prompt": "Lass einen Ball vom Schläger abprallen und zerschlage bunte Steine. Ziehe, um den Schläger zu bewegen. Extras: breiterer Schläger und Mehrfachball. 3 Leben." },
+  "memory": { "label": "Memory", "prompt": "Finde 6 Kartenpaare in einem 3x4-Raster. Tippe, um zwei Karten aufzudecken. Züge und Zeit werden angezeigt." },
+  "whack": { "label": "Hau den Maulwurf", "prompt": "Emoji-Maulwürfe tauchen in einem 3x3-Raster auf. Tippe sie an, um zu punkten. Goldene Maulwürfe geben Bonuspunkte. 30 Sekunden Zeit." },
+  "space": { "label": "Weltraum-Invasion", "prompt": "Ziehe dein Raumschiff und tippe, um zu schießen. Aliens rücken vor und schießen zurück. Jede Welle ist schwerer als die letzte." },
+  "trivia": { "label": "Wissensquiz", "prompt": "10 Wissenschaftsfragen mit je 4 Antworten. 15 Sekunden pro Frage. Schnelle Antworten bringen mehr Punkte." },
+  "bubble": { "label": "Blasen schießen", "prompt": "Ziele und tippe, um bunte Blasen zu schießen. Drei oder mehr gleiche Farben platzen. Erreichen die Blasen den Boden, ist das Spiel vorbei." },
+  "flappy": { "label": "Flattervogel", "prompt": "Tippe, um zu flattern, und lenke einen Vogel durch die Lücken zwischen Rohren. 1 Punkt pro Lücke. Wer ein Rohr oder den Boden berührt, verliert." },
+  "runner": { "label": "Endlos-Lauf", "prompt": "Tippe, um über Hindernisse zu springen, und wische nach unten, um zu rutschen. Sammle unterwegs Münzen. Das Tempo steigt ständig, ein Treffer beendet den Lauf." },
+  "merge": { "label": "Zahlen verschmelzen", "prompt": "Wische, um Kacheln in einem 4x4-Raster zu schieben. Gleiche Zahlen verschmelzen. Erreiche 2048, um zu gewinnen. Ohne möglichen Zug ist das Spiel vorbei." },
+  "catcher": { "label": "Obstfänger", "prompt": "Ziehe einen Korb, um fallendes Obst zu fangen, und weiche den Bomben aus. Alle 10 Punkte fällt es schneller. 3 verpasste Früchte beenden das Spiel." },
+  "maze": { "label": "Labyrinth-Flucht", "prompt": "Wische, um eine Kugel vor Ablauf der Zeit durch ein Labyrinth zum Ausgang zu rollen. Jedes Level hat ein größeres Labyrinth. Sterne geben Bonuszeit." }
+}

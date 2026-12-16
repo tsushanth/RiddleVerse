@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Rắn săn mồi", "prompt": "Trò rắn săn mồi cổ điển với ánh neon. Vuốt để rẽ. Cứ mỗi 5 điểm tốc độ lại tăng. Đâm vào tường hoặc đuôi mình là thua." },
+  "brick": { "label": "Phá gạch", "prompt": "Đỡ bóng bằng thanh chắn để phá những viên gạch nhiều màu. Kéo để di chuyển thanh chắn. Vật phẩm: thanh chắn rộng hơn và nhiều bóng. 3 mạng." },
+  "memory": { "label": "Lật thẻ trí nhớ", "prompt": "Tìm 6 cặp thẻ trên lưới 3x4. Chạm để lật hai thẻ mỗi lượt. Hiển thị số lượt và thời gian." },
+  "whack": { "label": "Đập chuột chũi", "prompt": "Chuột chũi emoji trồi lên trên lưới 3x3. Chạm vào chúng để ghi điểm. Chuột chũi vàng cho điểm thưởng. Chơi trong 30 giây." },
+  "space": { "label": "Bắn quái vật không gian", "prompt": "Kéo phi thuyền và chạm để bắn. Người ngoài hành tinh tiến xuống và bắn trả. Mỗi đợt khó hơn đợt trước." },
+  "trivia": { "label": "Đố vui khoa học", "prompt": "10 câu hỏi khoa học, mỗi câu 4 đáp án. 15 giây cho mỗi câu. Trả lời càng nhanh càng được nhiều điểm." },
+  "bubble": { "label": "Bắn bong bóng", "prompt": "Ngắm rồi chạm để bắn bong bóng màu. Gom 3 quả cùng màu trở lên để chúng vỡ. Trò chơi kết thúc khi bong bóng chạm đáy." },
+  "flappy": { "label": "Chim bay", "prompt": "Chạm để chim vỗ cánh bay qua khe giữa các ống. Mỗi khe được 1 điểm. Chạm ống hoặc mặt đất là thua." },
+  "runner": { "label": "Chạy bất tận", "prompt": "Chạm để nhảy qua chướng ngại và vuốt xuống để trượt. Nhặt xu dọc đường. Tốc độ ngày càng nhanh và chỉ một lần va chạm là hết." },
+  "merge": { "label": "Ghép số", "prompt": "Vuốt để trượt các ô trên lưới 4x4. Hai số giống nhau gộp thành một. Đạt 2048 để thắng. Hết nước đi là thua." },
+  "catcher": { "label": "Hứng trái cây", "prompt": "Kéo giỏ để hứng trái cây rơi xuống và tránh bom. Cứ 10 điểm trái cây rơi nhanh hơn. Để rơi 3 quả là thua." },
+  "maze": { "label": "Thoát khỏi mê cung", "prompt": "Vuốt để lăn viên bi qua mê cung tới lối ra trước khi hết giờ. Mỗi màn mê cung lại lớn hơn. Ngôi sao cho thêm thời gian." }
+}

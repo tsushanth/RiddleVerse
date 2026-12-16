@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Larong ahas", "prompt": "Klasikong larong ahas na may neon na kinang. Mag-swipe para lumiko. Bumibilis ito kada 5 puntos. Tapos ang laro kapag bumangga sa pader o sa sariling buntot." },
+  "brick": { "label": "Basag-laryo", "prompt": "Patalbugin ang bola sa paddle para basagin ang makukulay na laryo. I-drag para igalaw ang paddle. Mga power-up: mas malapad na paddle at maraming bola. 3 buhay." },
+  "memory": { "label": "Pagtapatin ang baraha", "prompt": "Hanapin ang 6 na pares ng baraha sa 3x4 na grid. I-tap para buksan ang dalawang baraha nang sabay. Ipakita ang bilang ng galaw at ang oras." },
+  "whack": { "label": "Hampasin ang nunal", "prompt": "Sumusulpot ang mga emoji na nunal sa 3x3 na grid. I-tap sila para makapuntos. May dagdag na puntos ang gintong nunal. 30 segundo ang laro." },
+  "space": { "label": "Labanan sa kalawakan", "prompt": "I-drag ang iyong sasakyang pangkalawakan at i-tap para bumaril. Bumababa ang mga alien at gumaganti ng putok. Mas mahirap ang bawat bagong alon." },
+  "trivia": { "label": "Pagsusulit sa agham", "prompt": "10 tanong tungkol sa agham, may 4 na pagpipilian bawat isa. 15 segundo bawat tanong. Kapag mas mabilis ang sagot, mas malaki ang puntos." },
+  "bubble": { "label": "Pumutok ng bula", "prompt": "Umasinta at i-tap para magpatama ng makukulay na bula. Pagtabihin ang 3 o higit pang magkakulay para pumutok sila. Tapos ang laro kapag umabot sa ibaba ang mga bula." },
+  "flappy": { "label": "Lipad ng ibon", "prompt": "I-tap para pumagaspas at palusutin ang ibon sa pagitan ng mga tubo. 1 puntos bawat nalusutan. Tapos ang laro kapag tumama sa tubo o sa lupa." },
+  "runner": { "label": "Takbong walang tigil", "prompt": "I-tap para tumalon sa mga harang at mag-swipe pababa para dumausdos. Mangolekta ng barya sa daan. Palaging bumibilis ang takbo, at isang bangga lang ay tapos na." },
+  "merge": { "label": "Pagsamahin ang numero", "prompt": "Mag-swipe para ilipat ang mga tile sa 4x4 na grid. Nagsasama ang magkaparehong numero. Abutin ang 2048 para manalo. Tapos ang laro kapag wala nang magagawang galaw." },
+  "catcher": { "label": "Saluhin ang prutas", "prompt": "I-drag ang basket para saluhin ang nahuhulog na prutas at iwasan ang mga bomba. Bumibilis ang bagsak kada 10 puntos. Tapos ang laro kapag 3 prutas ang hindi nasalo." },
+  "maze": { "label": "Takas sa laberinto", "prompt": "Mag-swipe para igulong ang bola sa laberinto papunta sa labasan bago maubos ang oras. Mas malaki ang laberinto sa bawat level. May dagdag na oras ang mga bituin." }
+}

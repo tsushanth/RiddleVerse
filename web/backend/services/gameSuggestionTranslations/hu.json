@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Kígyós játék", "prompt": "Klasszikus kígyós játék neonfényekkel. Csúsztass a forduláshoz. 5 pontonként gyorsul. Ha falnak vagy a saját farkadnak ütközöl, vége a játéknak." },
+  "brick": { "label": "Téglatörő", "prompt": "Pattintsd vissza a labdát az ütővel, és törd szét a színes téglákat. Húzással mozgasd az ütőt. Bónuszok: szélesebb ütő és több labda. 3 élet." },
+  "memory": { "label": "Memóriajáték", "prompt": "Találd meg a 6 kártyapárt egy 3x4-es rácson. Koppints, hogy egyszerre két lapot fordíts fel. Mutasd a lépések számát és az időt." },
+  "whack": { "label": "Vakondütés", "prompt": "Emoji vakondok bukkannak fel egy 3x3-as rácson. Koppints rájuk a pontokért. Az arany vakond bónuszpontot ér. 30 másodperc a játék." },
+  "space": { "label": "Űrbéli megszállók", "prompt": "Húzd az űrhajódat, és koppints a lövéshez. Az idegenek egyre lejjebb jönnek és visszalőnek. Minden hullám nehezebb az előzőnél." },
+  "trivia": { "label": "Tudományos kvíz", "prompt": "10 tudományos kérdés, mindegyikhez 4 válasz. Kérdésenként 15 másodperc. Minél gyorsabban válaszolsz, annál több pontot kapsz." },
+  "bubble": { "label": "Buborékkilövő", "prompt": "Célozz, és koppintással lőj ki színes buborékokat. Ha 3 vagy több azonos színű összeér, kipukkadnak. Vége a játéknak, ha a buborékok leérnek." },
+  "flappy": { "label": "Repülő madár", "prompt": "Koppints, hogy a madár csapkodjon, és repüljön át a csövek közötti réseken. Résenként 1 pont. Ha csőhöz vagy a földhöz érsz, vége a játéknak." },
+  "runner": { "label": "Végtelen futás", "prompt": "Koppintással ugord át az akadályokat, lefelé csúsztatással csússz be alájuk. Útközben gyűjts érméket. A tempó egyre nő, és egyetlen ütközés véget vet a futásnak." },
+  "merge": { "label": "Számösszevonás", "prompt": "Csúsztasd a lapokat egy 4x4-es rácson. Az egyforma számok összeolvadnak. Érd el a 2048-at a győzelemhez. Ha nincs több lépés, vége a játéknak." },
+  "catcher": { "label": "Gyümölcsfogó", "prompt": "Húzd a kosarat, kapd el a hulló gyümölcsöket, és kerüld ki a bombákat. 10 pontonként gyorsabban esnek. 3 elszalasztott gyümölcs után vége a játéknak." },
+  "maze": { "label": "Szökés a labirintusból", "prompt": "Csúsztatással gurítsd a golyót a labirintuson át a kijáratig, mielőtt lejár az idő. Minden szinten nagyobb a labirintus. A csillagok plusz időt adnak." }
+}

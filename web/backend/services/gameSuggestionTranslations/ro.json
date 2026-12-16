@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Jocul cu șarpele", "prompt": "Jocul clasic cu șarpele, cu strălucire neon. Glisează ca să schimbi direcția. Viteza crește la fiecare 5 puncte. Dacă lovești un perete sau propria coadă, jocul se termină." },
+  "brick": { "label": "Spărgător de cărămizi", "prompt": "Respinge mingea cu paleta ca să spargi cărămizi colorate. Trage ca să muți paleta. Bonusuri: paletă mai lată și mai multe mingi. 3 vieți." },
+  "memory": { "label": "Joc de memorie", "prompt": "Găsește 6 perechi de cărți într-o grilă de 3x4. Atinge ca să întorci câte două cărți. Arată numărul de mutări și timpul." },
+  "whack": { "label": "Lovește cârtița", "prompt": "Cârtițe emoji apar într-o grilă de 3x3. Atinge-le ca să marchezi. Cârtițele aurii dau puncte bonus. 30 de secunde de joc." },
+  "space": { "label": "Invadatori spațiali", "prompt": "Glisează nava și atinge ca să tragi. Extratereștrii coboară și ripostează. Fiecare val e mai greu decât precedentul." },
+  "trivia": { "label": "Test de științe", "prompt": "10 întrebări de științe, fiecare cu 4 răspunsuri. 15 secunde pe întrebare. Cu cât răspunzi mai repede, cu atât primești mai multe puncte." },
+  "bubble": { "label": "Trage în baloane", "prompt": "Țintește și atinge ca să lansezi baloane colorate. Unește 3 sau mai multe de aceeași culoare ca să le spargi. Jocul se termină când baloanele ajung jos." },
+  "flappy": { "label": "Pasărea zburătoare", "prompt": "Atinge ca pasărea să bată din aripi și să treacă printre țevi. 1 punct pentru fiecare trecere. Dacă atingi o țeavă sau pământul, jocul se termină." },
+  "runner": { "label": "Alergare fără sfârșit", "prompt": "Atinge ca să sari peste obstacole și glisează în jos ca să aluneci. Adună monede pe drum. Ritmul crește mereu, iar o singură lovitură încheie cursa." },
+  "merge": { "label": "Unește numerele", "prompt": "Glisează ca să muți plăcile pe o grilă de 4x4. Numerele egale se unesc. Ajungi la 2048 și câștigi. Jocul se termină când nu mai ai mutări." },
+  "catcher": { "label": "Prinde fructele", "prompt": "Trage un coș ca să prinzi fructele care cad și ferește-te de bombe. La fiecare 10 puncte fructele cad mai repede. 3 fructe scăpate încheie jocul." },
+  "maze": { "label": "Evadare din labirint", "prompt": "Glisează ca să rostogolești o bilă prin labirint până la ieșire înainte să expire timpul. Fiecare nivel are un labirint mai mare. Stelele dau timp în plus." }
+}

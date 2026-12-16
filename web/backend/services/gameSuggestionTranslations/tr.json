@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Yılan oyunu", "prompt": "Neon parıltılı klasik yılan oyunu. Dönmek için kaydır. Her 5 puanda hız artar. Duvara ya da kendi kuyruğuna çarpmak oyunu bitirir." },
+  "brick": { "label": "Tuğla kırma", "prompt": "Topu raketle sektirip renkli tuğlaları kır. Raketi hareket ettirmek için sürükle. Güçlendirmeler: daha geniş raket ve çoklu top. 3 can." },
+  "memory": { "label": "Hafıza kartları", "prompt": "3x4 tabloda 6 kart çiftini bul. Aynı anda iki kart açmak için dokun. Hamle sayısını ve süreyi göster." },
+  "whack": { "label": "Köstebek vurmaca", "prompt": "Emoji köstebekler 3x3 tabloda ortaya çıkar. Puan almak için onlara dokun. Altın köstebekler bonus puan verir. 30 saniye süre." },
+  "space": { "label": "Uzay istilacıları", "prompt": "Gemini sürükle ve ateş etmek için dokun. Uzaylılar aşağı iner ve karşılık verir. Her dalga bir öncekinden zordur." },
+  "trivia": { "label": "Bilim yarışması", "prompt": "Her biri 4 şıklı 10 bilim sorusu. Soru başına 15 saniye. Ne kadar hızlı cevaplarsan o kadar çok puan kazanırsın." },
+  "bubble": { "label": "Balon patlatma", "prompt": "Nişan al ve renkli balonları fırlatmak için dokun. Aynı renkten 3 veya daha fazlasını yan yana getirip patlat. Balonlar en alta ulaşınca oyun biter." },
+  "flappy": { "label": "Uçan kuş", "prompt": "Kanat çırpmak için dokun ve kuşu borular arasındaki boşluklardan geçir. Her boşluk 1 puan. Boruya ya da yere değmek oyunu bitirir." },
+  "runner": { "label": "Sonsuz koşu", "prompt": "Engellerin üzerinden atlamak için dokun, kaymak için aşağı kaydır. Yolda altın topla. Koşu sürekli hızlanır ve tek bir çarpma onu bitirir." },
+  "merge": { "label": "Sayı birleştirme", "prompt": "4x4 tabloda kareleri kaydır. Aynı sayılar birleşir. Kazanmak için 2048'e ulaş. Hamle kalmayınca oyun biter." },
+  "catcher": { "label": "Meyve yakalama", "prompt": "Düşen meyveleri yakalamak için sepeti sürükle ve bombalardan kaç. Her 10 puanda meyveler daha hızlı düşer. 3 meyve kaçırınca oyun biter." },
+  "maze": { "label": "Labirentten kaçış", "prompt": "Süre bitmeden topu labirentte çıkışa yuvarlamak için kaydır. Her seviyede labirent büyür. Yıldızlar ek süre verir." }
+}

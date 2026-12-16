@@ -1,8 +1,59 @@
-// Create-game idea chips (table game_suggestions), per language.
+// Create-game idea chips, per language.
 //
-// A row of chips must never mix languages: the pool is filtered to the app language, and when the server has none for
-// that language it returns an empty list so the app shows its own localized chips instead of English ones.
-import { DEFAULT_LANGUAGE, LANGUAGE_NAMES, languageDirective } from '../utils/contentLanguage.js';
+// English chips come from the table game_suggestions (a pool the model replenishes as chips are used).
+// Every other language is served from hand-written files in ./gameSuggestionTranslations/<lang>.json, never from the
+// model: model output came back half English (Filipino labels stayed English), and a slow or failed call fell back to
+// English. A row of chips is always in exactly one language.
+import fs from 'node:fs';
+import { DEFAULT_LANGUAGE, LANGUAGE_NAMES, SUPPORTED_LANGUAGES, languageDirective } from '../utils/contentLanguage.js';
+
+const TRANSLATIONS_DIR = new URL('./gameSuggestionTranslations/', import.meta.url);
+
+/** Reads <lang>.json ({ id: { label, prompt } }) for one language; null when the file is missing. */
+export function readChipFile(lang, dir = TRANSLATIONS_DIR) {
+    const file = new URL(`${lang}.json`, dir);
+    if (!fs.existsSync(file)) return null;
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+/** The built-in chips of every supported language, loaded once at startup: { lang: [{ id, label, prompt }] }. */
+export function loadBuiltInChips(dir = TRANSLATIONS_DIR) {
+    const english = readChipFile(DEFAULT_LANGUAGE, dir) || {};
+    const ids = Object.keys(english);
+    const out = Object.create(null);
+    for (const lang of SUPPORTED_LANGUAGES) {
+        const file = readChipFile(lang, dir) || {};
+        // Only ids the English file has, only complete entries: a broken entry drops one chip, never adds English.
+        out[lang] = ids
+            .map(id => ({ id, label: file[id]?.label, prompt: file[id]?.prompt }))
+            .filter(c => typeof c.label === 'string' && c.label.trim() && typeof c.prompt === 'string' && c.prompt.trim());
+    }
+    return out;
+}
+
+export const BUILT_IN_CHIPS = loadBuiltInChips();
+
+function shuffleTake(pool, count, random) {
+    const shuffled = pool.map(i => ({ i, k: random() })).sort((a, b) => a.k - b.k).map(x => x.i);
+    return shuffled.slice(0, Math.max(0, Math.min(count, shuffled.length))).map(({ label, prompt }) => ({ label, prompt }));
+}
+
+/** Random `count` hand-written chips in `lang` (unknown codes are English). */
+export function builtInSuggestions(lang, count = 6, random = Math.random, chips = BUILT_IN_CHIPS) {
+    const want = LANGUAGE_NAMES[lang] ? lang : DEFAULT_LANGUAGE;
+    return shuffleTake(chips[want] || [], count, random);
+}
+
+/**
+ * The chips the endpoint returns. Non-English: the hand-written file only (no model, no DB). English: the DB pool,
+ * or the hand-written English chips while the pool is empty (e.g. right after a restart, before the cache loads).
+ */
+export function suggestionsFor(lang, count, poolItems, random = Math.random, chips = BUILT_IN_CHIPS) {
+    const want = LANGUAGE_NAMES[lang] ? lang : DEFAULT_LANGUAGE;
+    if (want !== DEFAULT_LANGUAGE) return builtInSuggestions(want, count, random, chips);
+    const fromPool = pickSuggestions(poolItems, DEFAULT_LANGUAGE, count, random);
+    return fromPool.length ? fromPool : builtInSuggestions(DEFAULT_LANGUAGE, count, random, chips);
+}
 
 /** Rows from game_suggestions; rows without a language column (migration not applied yet) are English. */
 export function normalizeSuggestionRows(rows) {
@@ -19,8 +70,7 @@ export function normalizeSuggestionRows(rows) {
 export function pickSuggestions(items, lang, count = 6, random = Math.random) {
     const want = LANGUAGE_NAMES[lang] ? lang : DEFAULT_LANGUAGE;
     const pool = (items || []).filter(i => (i.language || DEFAULT_LANGUAGE) === want);
-    const shuffled = pool.map(i => ({ i, k: random() })).sort((a, b) => a.k - b.k).map(x => x.i);
-    return shuffled.slice(0, Math.max(0, Math.min(count, shuffled.length))).map(({ label, prompt }) => ({ label, prompt }));
+    return shuffleTake(pool, count, random);
 }
 
 /** The LLM prompt that replenishes the pool, in the requested language. English text is the original prompt. */
