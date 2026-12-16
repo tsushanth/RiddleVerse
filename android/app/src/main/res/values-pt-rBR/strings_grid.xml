@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">Apagar</string>
+    <string name="grid_notes">Notas</string>
+    <string name="grid_notes_on">Notas ativas</string>
+    <string name="grid_hint_count">Dica %1$d</string>
+    <string name="grid_building_puzzle">Criando seu quebra-cabeça…</string>
+</resources>

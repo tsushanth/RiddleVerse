@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">ભૂંસો</string>
+    <string name="grid_notes">નોંધો</string>
+    <string name="grid_notes_on">નોંધો ચાલુ</string>
+    <string name="grid_hint_count">સંકેત %1$d</string>
+    <string name="grid_building_puzzle">તમારી પઝલ બની રહી છે…</string>
+</resources>

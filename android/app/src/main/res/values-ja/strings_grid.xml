@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">消去</string>
+    <string name="grid_notes">メモ</string>
+    <string name="grid_notes_on">メモ オン</string>
+    <string name="grid_hint_count">ヒント %1$d</string>
+    <string name="grid_building_puzzle">パズルを作成中…</string>
+</resources>

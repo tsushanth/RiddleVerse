@@ -114,7 +114,7 @@ fun GridPuzzleScreen(
     val s = spec
     if (s == null) {
         Box(Modifier.fillMaxSize().background(RvCanvas), contentAlignment = Alignment.Center) {
-            Text("Building your puzzle...", color = RvInkSoft, fontSize = 16.sp)
+            Text(stringResource(R.string.grid_building_puzzle), color = RvInkSoft, fontSize = 16.sp)
         }
     } else {
         GridPuzzleContent(s, level, onGameComplete, onBack, starter)
@@ -198,7 +198,7 @@ fun GridPuzzleContent(
     if (showRules) {
         AlertDialog(
             onDismissRequest = { showRules = false },
-            title = { Text(stringResource(R.string.xa_how_to_play_game, spec.game.title)) },
+            title = { Text(stringResource(R.string.xa_how_to_play_game, stringResource(spec.game.titleRes))) },
             text = { Text(stringResource(GridPuzzleFactory.rulesRes(spec.game))) },
             confirmButton = { TextButton(onClick = { showRules = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.got_it)) } }
         )
@@ -238,7 +238,7 @@ private fun GridHeader(spec: GridSpec, state: GridPlayState, level: String, onBa
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = RvInk)
         }
         Column(Modifier.weight(1f)) {
-            Text(spec.game.title, color = RvInk, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(spec.game.titleRes), color = RvInk, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 "${spec.difficulty.replaceFirstChar { it.uppercase() }} | ${spec.n}x${spec.n} | $level",
                 color = RvInkSoft, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
@@ -479,14 +479,14 @@ private fun GridControls(state: GridPlayState, height: Dp) {
         // The starter puzzle only needs the hint: a wrong digit is replaced by tapping another one.
         if (!state.forgiving) {
             ControlButton(stringResource(R.string.xa_undo), Icons.AutoMirrored.Filled.Undo, enabled = state.undoDepth > 0, modifier = Modifier.weight(1f)) { state.undo() }
-            ControlButton("Erase", Icons.Filled.Clear, enabled = state.selected >= 0 && !state.isGiven(state.selected), modifier = Modifier.weight(1f)) { state.erase() }
+            ControlButton(stringResource(R.string.grid_erase), Icons.Filled.Clear, enabled = state.selected >= 0 && !state.isGiven(state.selected), modifier = Modifier.weight(1f)) { state.erase() }
         }
         if (state.usesNotes && !state.forgiving) {
-            ControlButton(if (state.notesMode) "Notes on" else "Notes", Icons.Filled.Edit, active = state.notesMode, modifier = Modifier.weight(1f)) {
+            ControlButton(stringResource(if (state.notesMode) R.string.grid_notes_on else R.string.grid_notes), Icons.Filled.Edit, active = state.notesMode, modifier = Modifier.weight(1f)) {
                 state.notesMode = !state.notesMode
             }
         }
-        ControlButton("Hint ${state.hintsLeft}", Icons.Filled.Lightbulb, enabled = state.hintsLeft > 0, modifier = Modifier.weight(1f)) { state.hint() }
+        ControlButton(stringResource(R.string.grid_hint_count, state.hintsLeft), Icons.Filled.Lightbulb, enabled = state.hintsLeft > 0, modifier = Modifier.weight(1f)) { state.hint() }
     }
 }
 

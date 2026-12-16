@@ -4,11 +4,11 @@ import androidx.annotation.StringRes
 import org.json.JSONObject
 
 /** The grid-logic games added by feat/puzzles-grid. [key] is the puzzleType string used app-wide. */
-enum class GridGame(val key: String, val title: String, val emoji: String) {
-    SUDOKU("sudoku", "Sudoku", "🔢"),
-    BINAIRO("binarygrid", "Binary Grid", "⚫"),
-    CAGE_MATH("cagemath", "Cage Math", "➕"),
-    SIGN_GRID("signgrid", "Sign Grid", "⚖️");
+enum class GridGame(val key: String, val title: String, val emoji: String, @StringRes val titleRes: Int) {
+    SUDOKU("sudoku", "Sudoku", "🔢", R.string.cat_sudoku_title),
+    BINAIRO("binarygrid", "Binary Grid", "⚫", R.string.cat_binarygrid_title),
+    CAGE_MATH("cagemath", "Cage Math", "➕", R.string.cat_cagemath_title),
+    SIGN_GRID("signgrid", "Sign Grid", "⚖️", R.string.cat_signgrid_title);
 
     companion object {
         fun fromKey(key: String?): GridGame? = values().firstOrNull { it.key == key?.lowercase() }

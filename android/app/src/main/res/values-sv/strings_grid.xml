@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">Radera</string>
+    <string name="grid_notes">Anteckningar</string>
+    <string name="grid_notes_on">Anteckningar på</string>
+    <string name="grid_hint_count">Ledtråd %1$d</string>
+    <string name="grid_building_puzzle">Skapar ditt pussel…</string>
+</resources>
