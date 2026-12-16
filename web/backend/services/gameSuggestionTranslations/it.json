@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Il serpente", "prompt": "Il classico gioco del serpente con bagliori al neon. Scorri per girare. La velocità aumenta ogni 5 punti. Sbattere contro un muro o contro la propria coda chiude la partita." },
+  "brick": { "label": "Rompimattoni", "prompt": "Fai rimbalzare una palla sulla racchetta per rompere mattoni colorati. Trascina per muovere la racchetta. Potenziamenti: racchetta più larga e multipalla. 3 vite." },
+  "memory": { "label": "Memory", "prompt": "Trova 6 coppie di carte in una griglia 3x4. Tocca per girare due carte alla volta. Mostra le mosse e il tempo." },
+  "whack": { "label": "Acchiappa la talpa", "prompt": "Talpe emoji spuntano in una griglia 3x3. Toccale per fare punti. Le talpe dorate danno punti bonus. 30 secondi di gioco." },
+  "space": { "label": "Invasori spaziali", "prompt": "Trascina la tua astronave e tocca per sparare. Gli alieni scendono e rispondono al fuoco. Ogni ondata è più difficile della precedente." },
+  "trivia": { "label": "Quiz di scienze", "prompt": "10 domande di scienze con 4 risposte ciascuna. 15 secondi per domanda. Più rispondi in fretta, più punti guadagni." },
+  "bubble": { "label": "Spara bolle", "prompt": "Mira e tocca per sparare bolle colorate. Unisci 3 o più bolle dello stesso colore per farle scoppiare. La partita finisce quando le bolle arrivano in fondo." },
+  "flappy": { "label": "Uccellino volante", "prompt": "Tocca per sbattere le ali e guidare un uccellino tra i tubi. 1 punto per ogni passaggio. Toccare un tubo o il terreno chiude la partita." },
+  "runner": { "label": "Corsa infinita", "prompt": "Tocca per saltare gli ostacoli e scorri in basso per scivolare. Raccogli monete lungo il percorso. La corsa accelera sempre e basta un urto per finire." },
+  "merge": { "label": "Unisci i numeri", "prompt": "Scorri per spostare le tessere su una griglia 4x4. I numeri uguali si uniscono. Arriva a 2048 per vincere. La partita finisce quando non ci sono più mosse." },
+  "catcher": { "label": "Acchiappa la frutta", "prompt": "Trascina un cesto per prendere la frutta che cade ed evita le bombe. La frutta cade più veloce ogni 10 punti. 3 frutti mancati chiudono la partita." },
+  "maze": { "label": "Fuga dal labirinto", "prompt": "Scorri per guidare una pallina nel labirinto fino all'uscita prima che scada il tempo. Ogni livello ha un labirinto più grande. Le stelle danno tempo extra." }
+}

@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Snake game", "prompt": "A classic snake game with neon glow. Swipe to turn. Speed goes up every 5 points. Hitting a wall or your own tail ends the game." },
+  "brick": { "label": "Brick breaker", "prompt": "Bounce a ball off a paddle to break colorful bricks. Drag to move the paddle. Power-ups: wider paddle and multi-ball. 3 lives." },
+  "memory": { "label": "Memory cards", "prompt": "Match 6 pairs of cards on a 3x4 grid. Tap to flip two cards at a time. Show the moves and the time." },
+  "whack": { "label": "Whack-a-mole", "prompt": "Emoji moles pop up on a 3x3 grid. Tap them to score. Golden moles give bonus points. 30-second timer." },
+  "space": { "label": "Space invaders", "prompt": "Drag your ship and tap to shoot. Aliens move down and shoot back. Each wave is harder than the last." },
+  "trivia": { "label": "Science quiz", "prompt": "10 science questions with 4 answers each. 15 seconds per question. Faster answers earn more points." },
+  "bubble": { "label": "Bubble shooter", "prompt": "Aim and tap to shoot colored bubbles. Match 3 or more of one color to pop them. The game ends when the bubbles reach the bottom." },
+  "flappy": { "label": "Tap to fly", "prompt": "Tap to flap and fly a bird through the gaps between pipes. 1 point per gap. Touching a pipe or the ground ends the game." },
+  "runner": { "label": "Endless runner", "prompt": "Tap to jump over obstacles and swipe down to slide. Collect coins on the way. The run keeps speeding up, and one hit ends it." },
+  "merge": { "label": "Number merge", "prompt": "Swipe to slide tiles on a 4x4 grid. Equal numbers merge into one. Reach 2048 to win. The game ends when no moves are left." },
+  "catcher": { "label": "Fruit catcher", "prompt": "Drag a basket to catch falling fruit and avoid the bombs. Fruit falls faster every 10 points. 3 missed fruits end the game." },
+  "maze": { "label": "Maze escape", "prompt": "Swipe to roll a ball through a maze to the exit before time runs out. Each level has a bigger maze. Stars give bonus time." }
+}

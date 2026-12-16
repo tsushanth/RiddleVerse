@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Jogo da cobrinha", "prompt": "O clássico jogo da cobrinha com brilho neon. Deslize para virar. A velocidade aumenta a cada 5 pontos. Bater na parede ou no próprio rabo encerra o jogo." },
+  "brick": { "label": "Quebra-tijolos", "prompt": "Rebata a bola com a raquete para quebrar tijolos coloridos. Arraste para mover a raquete. Power-ups: raquete mais larga e várias bolas. 3 vidas." },
+  "memory": { "label": "Jogo da memória", "prompt": "Encontre 6 pares de cartas em uma grade 3x4. Toque para virar duas cartas por vez. Mostre os movimentos e o tempo." },
+  "whack": { "label": "Acerte a toupeira", "prompt": "Toupeiras emoji aparecem em uma grade 3x3. Toque nelas para pontuar. Toupeiras douradas valem pontos extras. 30 segundos de jogo." },
+  "space": { "label": "Invasores do espaço", "prompt": "Arraste sua nave e toque para atirar. Os alienígenas descem e atiram de volta. Cada onda é mais difícil que a anterior." },
+  "trivia": { "label": "Quiz de ciências", "prompt": "10 perguntas de ciências com 4 respostas cada. 15 segundos por pergunta. Quanto mais rápido você responde, mais pontos ganha." },
+  "bubble": { "label": "Estoura bolhas", "prompt": "Mire e toque para lançar bolhas coloridas. Junte 3 ou mais da mesma cor para estourá-las. O jogo acaba quando as bolhas chegam ao fundo." },
+  "flappy": { "label": "Passarinho voador", "prompt": "Toque para bater as asas e passar um passarinho pelos vãos entre os canos. 1 ponto por vão. Encostar em um cano ou no chão encerra o jogo." },
+  "runner": { "label": "Corrida sem fim", "prompt": "Toque para pular obstáculos e deslize para baixo para escorregar. Pegue moedas pelo caminho. A corrida acelera sem parar e uma batida já encerra." },
+  "merge": { "label": "Junte os números", "prompt": "Deslize para mover as peças em uma grade 4x4. Números iguais se juntam. Chegue a 2048 para vencer. O jogo acaba quando não há mais jogadas." },
+  "catcher": { "label": "Pega-frutas", "prompt": "Arraste uma cesta para pegar as frutas que caem e desvie das bombas. As frutas caem mais rápido a cada 10 pontos. Deixar cair 3 frutas encerra o jogo." },
+  "maze": { "label": "Fuga do labirinto", "prompt": "Deslize para levar uma bolinha pelo labirinto até a saída antes que o tempo acabe. Cada fase tem um labirinto maior. Estrelas dão tempo extra." }
+}

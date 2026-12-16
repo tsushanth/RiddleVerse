@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Ormspel", "prompt": "Ett klassiskt ormspel med neonsken. Svep för att svänga. Farten ökar var 5:e poäng. Krockar du med en vägg eller din egen svans är spelet slut." },
+  "brick": { "label": "Tegelkross", "prompt": "Studsa en boll mot racketen och krossa färgglada tegelstenar. Dra för att flytta racketen. Power-ups: bredare racket och flera bollar. 3 liv." },
+  "memory": { "label": "Memory", "prompt": "Hitta 6 kortpar i ett rutnät på 3x4. Tryck för att vända två kort i taget. Visa antal drag och tid." },
+  "whack": { "label": "Slå mullvaden", "prompt": "Emoji-mullvadar tittar upp i ett rutnät på 3x3. Tryck på dem för poäng. Gyllene mullvadar ger bonuspoäng. 30 sekunders speltid." },
+  "space": { "label": "Rymdinkräktare", "prompt": "Dra ditt rymdskepp och tryck för att skjuta. Utomjordingarna kommer närmare och skjuter tillbaka. Varje våg är svårare än den förra." },
+  "trivia": { "label": "Vetenskapsquiz", "prompt": "10 vetenskapsfrågor med 4 svar var. 15 sekunder per fråga. Ju snabbare du svarar, desto fler poäng." },
+  "bubble": { "label": "Bubbelskjutare", "prompt": "Sikta och tryck för att skjuta färgade bubblor. Samla 3 eller fler av samma färg så spricker de. Spelet är slut när bubblorna når botten." },
+  "flappy": { "label": "Flaxande fågel", "prompt": "Tryck för att flaxa och flyg en fågel genom luckorna mellan rören. 1 poäng per lucka. Rör du ett rör eller marken är spelet slut." },
+  "runner": { "label": "Ändlöst lopp", "prompt": "Tryck för att hoppa över hinder och svep nedåt för att glida. Samla mynt på vägen. Farten ökar hela tiden och en enda krock avslutar loppet." },
+  "merge": { "label": "Slå ihop tal", "prompt": "Svep för att skjuta brickor på ett rutnät på 4x4. Lika tal slås ihop till ett. Nå 2048 för att vinna. Spelet är slut när inga drag finns kvar." },
+  "catcher": { "label": "Fånga frukt", "prompt": "Dra en korg för att fånga fallande frukt och undvik bomberna. Frukten faller snabbare var 10:e poäng. 3 missade frukter avslutar spelet." },
+  "maze": { "label": "Fly ur labyrinten", "prompt": "Svep för att rulla en kula genom labyrinten till utgången innan tiden tar slut. Varje nivå har en större labyrint. Stjärnor ger extra tid." }
+}

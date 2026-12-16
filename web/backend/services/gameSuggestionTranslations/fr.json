@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Jeu du serpent", "prompt": "Un jeu du serpent classique aux reflets néon. Balaie l'écran pour tourner. La vitesse augmente tous les 5 points. Toucher un mur ou sa propre queue met fin à la partie." },
+  "brick": { "label": "Casse-briques", "prompt": "Fais rebondir une balle sur la raquette pour casser des briques colorées. Fais glisser pour déplacer la raquette. Bonus : raquette plus large et multi-balles. 3 vies." },
+  "memory": { "label": "Mémory", "prompt": "Retrouve 6 paires de cartes sur une grille de 3x4. Touche pour retourner deux cartes à la fois. Affiche le nombre de coups et le temps." },
+  "whack": { "label": "Tape-taupe", "prompt": "Des taupes emoji surgissent sur une grille de 3x3. Touche-les pour marquer des points. Les taupes dorées rapportent un bonus. 30 secondes de jeu." },
+  "space": { "label": "Envahisseurs de l'espace", "prompt": "Fais glisser ton vaisseau et touche pour tirer. Les aliens descendent et ripostent. Chaque vague est plus difficile que la précédente." },
+  "trivia": { "label": "Quiz de sciences", "prompt": "10 questions de sciences avec 4 réponses chacune. 15 secondes par question. Plus tu réponds vite, plus tu gagnes de points." },
+  "bubble": { "label": "Tir de bulles", "prompt": "Vise et touche pour tirer des bulles colorées. Réunis 3 bulles ou plus de la même couleur pour les éclater. La partie s'arrête quand les bulles atteignent le bas." },
+  "flappy": { "label": "Oiseau volant", "prompt": "Touche pour battre des ailes et faire passer un oiseau entre les tuyaux. 1 point par passage. Toucher un tuyau ou le sol met fin à la partie." },
+  "runner": { "label": "Course sans fin", "prompt": "Touche pour sauter les obstacles et balaie vers le bas pour glisser. Ramasse des pièces en chemin. La course accélère sans cesse et un seul choc l'arrête." },
+  "merge": { "label": "Fusion de nombres", "prompt": "Balaie pour faire glisser les tuiles sur une grille de 4x4. Les nombres identiques fusionnent. Atteins 2048 pour gagner. La partie s'arrête quand plus aucun coup n'est possible." },
+  "catcher": { "label": "Attrape-fruits", "prompt": "Fais glisser un panier pour attraper les fruits qui tombent et évite les bombes. Les fruits tombent plus vite tous les 10 points. 3 fruits ratés et c'est fini." },
+  "maze": { "label": "Évasion du labyrinthe", "prompt": "Balaie pour guider une bille à travers le labyrinthe jusqu'à la sortie avant la fin du temps. Chaque niveau a un labyrinthe plus grand. Les étoiles donnent du temps bonus." }
+}

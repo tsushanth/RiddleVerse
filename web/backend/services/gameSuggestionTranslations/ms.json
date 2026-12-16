@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Permainan ular", "prompt": "Permainan ular klasik dengan cahaya neon. Leret untuk membelok. Kelajuan bertambah setiap 5 mata. Melanggar dinding atau ekor sendiri menamatkan permainan." },
+  "brick": { "label": "Pemecah bata", "prompt": "Lantunkan bola dengan pemukul untuk memecahkan bata berwarna-warni. Seret untuk menggerakkan pemukul. Kuasa tambahan: pemukul lebih lebar dan banyak bola. 3 nyawa." },
+  "memory": { "label": "Kad ingatan", "prompt": "Cari 6 pasang kad dalam grid 3x4. Ketik untuk membuka dua kad sekali gus. Tunjukkan bilangan langkah dan masa." },
+  "whack": { "label": "Ketuk tikus mondok", "prompt": "Tikus mondok emoji muncul dalam grid 3x3. Ketik untuk mendapat mata. Tikus mondok emas memberi mata bonus. Masa 30 saat." },
+  "space": { "label": "Penceroboh angkasa", "prompt": "Seret kapal angkasa anda dan ketik untuk menembak. Makhluk asing turun dan membalas tembakan. Setiap gelombang lebih sukar daripada sebelumnya." },
+  "trivia": { "label": "Kuiz sains", "prompt": "10 soalan sains, setiap satu dengan 4 jawapan. 15 saat bagi setiap soalan. Lebih cepat menjawab, lebih banyak mata." },
+  "bubble": { "label": "Tembak buih", "prompt": "Sasarkan dan ketik untuk menembak buih berwarna. Kumpulkan 3 atau lebih yang sama warna untuk memecahkannya. Permainan tamat apabila buih sampai ke bawah." },
+  "flappy": { "label": "Burung terbang", "prompt": "Ketik supaya burung mengepak sayap dan terbang melalui celah antara paip. 1 mata bagi setiap celah. Menyentuh paip atau tanah menamatkan permainan." },
+  "runner": { "label": "Larian tanpa henti", "prompt": "Ketik untuk melompati halangan dan leret ke bawah untuk menggelongsor. Kutip syiling sepanjang jalan. Larian makin laju, dan satu langgaran sudah menamatkannya." },
+  "merge": { "label": "Gabung nombor", "prompt": "Leret untuk menggerakkan jubin dalam grid 4x4. Nombor yang sama bergabung menjadi satu. Capai 2048 untuk menang. Permainan tamat apabila tiada langkah lagi." },
+  "catcher": { "label": "Tangkap buah", "prompt": "Seret bakul untuk menangkap buah yang jatuh dan elakkan bom. Buah jatuh lebih laju setiap 10 mata. 3 buah terlepas menamatkan permainan." },
+  "maze": { "label": "Lari dari labirin", "prompt": "Leret untuk menggolekkan bola melalui labirin ke pintu keluar sebelum masa tamat. Setiap tahap labirinnya lebih besar. Bintang menambah masa." }
+}

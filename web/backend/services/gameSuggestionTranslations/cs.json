@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "Had", "prompt": "Klasický had s neonovou září. Otáčej se přejetím prstu. Každých 5 bodů se zrychlí. Náraz do zdi nebo do vlastního ocasu hru ukončí." },
+  "brick": { "label": "Rozbíjení cihel", "prompt": "Odrážej míček pálkou a rozbíjej barevné cihly. Pálku posouvej tažením. Bonusy: širší pálka a víc míčků. 3 životy." },
+  "memory": { "label": "Pexeso", "prompt": "Najdi 6 dvojic karet v mřížce 3x4. Klepnutím otoč dvě karty najednou. Ukazuj počet tahů a čas." },
+  "whack": { "label": "Plácni krtka", "prompt": "Emoji krtci vykukují v mřížce 3x3. Klepni na ně a získej body. Zlatí krtci dávají bonusové body. 30 sekund hry." },
+  "space": { "label": "Vesmírní vetřelci", "prompt": "Táhni svou loď a klepnutím střílej. Vetřelci sestupují a střílejí zpět. Každá vlna je těžší než ta předchozí." },
+  "trivia": { "label": "Vědecký kvíz", "prompt": "10 otázek z vědy, každá se 4 odpověďmi. 15 sekund na otázku. Čím rychlejší odpověď, tím víc bodů." },
+  "bubble": { "label": "Střílení bublin", "prompt": "Zamiř a klepnutím vystřel barevnou bublinu. Spoj 3 nebo víc bublin stejné barvy, aby praskly. Hra končí, když bubliny dojdou až dolů." },
+  "flappy": { "label": "Létající ptáček", "prompt": "Klepáním mávej křídly a proveď ptáčka mezerami mezi trubkami. 1 bod za každou mezeru. Dotyk trubky nebo země hru ukončí." },
+  "runner": { "label": "Nekonečný běh", "prompt": "Klepnutím přeskoč překážky, přejetím dolů podklouzni. Cestou sbírej mince. Běh se pořád zrychluje a jediný náraz ho ukončí." },
+  "merge": { "label": "Spojování čísel", "prompt": "Přejetím posouvej dlaždice v mřížce 4x4. Stejná čísla se spojí v jedno. Vyhraješ, když dosáhneš 2048. Hra končí, když nezbývá žádný tah." },
+  "catcher": { "label": "Chytání ovoce", "prompt": "Táhni košík, chytej padající ovoce a vyhýbej se bombám. Každých 10 bodů padá ovoce rychleji. 3 nechycené kusy hru ukončí." },
+  "maze": { "label": "Útěk z bludiště", "prompt": "Přejížděním prstu dokutálej kuličku bludištěm k východu, než vyprší čas. Každá úroveň má větší bludiště. Hvězdičky přidávají čas." }
+}

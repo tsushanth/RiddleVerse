@@ -1,0 +1,14 @@
+{
+  "snake": { "label": "La serpiente", "prompt": "Un clásico juego de la serpiente con brillo neón. Desliza para girar. La velocidad sube cada 5 puntos. Chocar con una pared o con tu propia cola termina la partida." },
+  "brick": { "label": "Rompeladrillos", "prompt": "Haz rebotar una pelota en la paleta para romper ladrillos de colores. Arrastra para mover la paleta. Potenciadores: paleta más ancha y multibola. 3 vidas." },
+  "memory": { "label": "Memoria", "prompt": "Encuentra 6 parejas de cartas en una cuadrícula de 3x4. Toca para voltear dos cartas a la vez. Muestra los movimientos y el tiempo." },
+  "whack": { "label": "Golpea al topo", "prompt": "Topos emoji salen en una cuadrícula de 3x3. Tócalos para sumar puntos. Los topos dorados dan puntos extra. 30 segundos de juego." },
+  "space": { "label": "Invasores espaciales", "prompt": "Arrastra tu nave y toca para disparar. Los alienígenas bajan y te disparan. Cada oleada es más difícil que la anterior." },
+  "trivia": { "label": "Quiz de ciencia", "prompt": "10 preguntas de ciencia con 4 respuestas cada una. 15 segundos por pregunta. Cuanto antes respondas, más puntos ganas." },
+  "bubble": { "label": "Lanza burbujas", "prompt": "Apunta y toca para lanzar burbujas de colores. Junta 3 o más del mismo color para reventarlas. La partida termina si las burbujas llegan abajo." },
+  "flappy": { "label": "Pájaro volador", "prompt": "Toca para aletear y guía a un pájaro entre los huecos de las tuberías. 1 punto por hueco. Tocar una tubería o el suelo termina la partida." },
+  "runner": { "label": "Carrera sin fin", "prompt": "Toca para saltar obstáculos y desliza hacia abajo para agacharte. Recoge monedas por el camino. La carrera acelera sin parar y un solo golpe la termina." },
+  "merge": { "label": "Une números", "prompt": "Desliza para mover fichas en una cuadrícula de 4x4. Los números iguales se unen. Llega a 2048 para ganar. La partida termina cuando no quedan movimientos." },
+  "catcher": { "label": "Atrapa frutas", "prompt": "Arrastra una cesta para atrapar la fruta que cae y esquiva las bombas. La fruta cae más rápido cada 10 puntos. Fallar 3 frutas termina la partida." },
+  "maze": { "label": "Escapa del laberinto", "prompt": "Desliza para llevar una bola por el laberinto hasta la salida antes de que se acabe el tiempo. Cada nivel tiene un laberinto más grande. Las estrellas dan tiempo extra." }
+}

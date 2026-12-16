@@ -153,6 +153,8 @@ fun GameCreationScreen(
 
     // Fetch dynamic suggestions from server
     LaunchedEffect(Unit) {
+        // A language the server does not write would get English chips: keep the localized fallback chips instead.
+        if (!ContentLanguage.serverWritesCurrent()) return@LaunchedEffect
         withContext(Dispatchers.IO) {
             try {
                 val appLanguage = ContentLanguage.current()

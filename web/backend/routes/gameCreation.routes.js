@@ -8,7 +8,7 @@ import { DIFFICULTY_COSTS, MAX_DIFFICULTY_LEVEL, getDifficultyCost } from '../se
 import { createForgeSessionCloser } from '../services/forgeSessionService.js';
 import { reportFailure } from '../utils/failureReporter.js';
 import { buildGamePrompt, DEFAULT_LANGUAGE } from '../utils/contentLanguage.js';
-import { pickSuggestions, normalizeSuggestionRows, buildReplenishPrompt, createReplenishGate } from '../services/gameSuggestions.js';
+import { suggestionsFor, normalizeSuggestionRows, buildReplenishPrompt } from '../services/gameSuggestions.js';
 import { publicUserId, publicName } from '../utils/publicIdentity.js';
 import { jsLiteral } from '../utils/jsLiteral.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
@@ -384,12 +384,10 @@ async function refreshSuggestionsCache() {
     }
 }
 
-// Chips of one language only (see services/gameSuggestions.js).
+// Chips of one language only: hand-written files for every language but English (see services/gameSuggestions.js).
 function getRandomSuggestions(count = 6, lang = DEFAULT_LANGUAGE) {
-    return pickSuggestions(suggestionsCache.items, lang, count);
+    return suggestionsFor(lang, count, suggestionsCache.items);
 }
-
-const replenishGate = createReplenishGate();
 
 // Initial load + periodic refresh
 refreshSuggestionsCache();
@@ -950,8 +948,9 @@ router.post('/save', async (req, res) => {
         if (initialPrompt) {
             markSuggestionAsUsed(initialPrompt)
                 .then(markedSuggestion => {
+                    // Only English chips live in the DB pool; other languages are hand-written files.
                     if (markedSuggestion) {
-                        replenishSuggestions(req.contentLang || DEFAULT_LANGUAGE);
+                        replenishSuggestions(DEFAULT_LANGUAGE);
                     }
                 })
                 .catch(err => console.error('[suggestions] Background task error:', err.message));
@@ -1040,12 +1039,8 @@ router.get('/browse', async (req, res) => {
 router.get('/suggestions', (req, res) => {
     const count = Math.min(parseInt(req.query.count) || 6, 10);
     const lang = req.contentLang || DEFAULT_LANGUAGE;
+    // Non-English chips are hand-written (no model call, so never an English fallback); English comes from the pool.
     const suggestions = getRandomSuggestions(count, lang);
-    // A language with a short pool asks for a replenishment (at most one LLM call per language per hour). Until the
-    // pool exists the list is empty and the app shows its own localized chips, never English ones.
-    if (lang !== DEFAULT_LANGUAGE && suggestions.length < count && replenishGate(lang)) {
-        replenishSuggestions(lang).catch(err => console.error('[suggestions] Background replenish error:', err.message));
-    }
     res.json({
         success: true,
         language: lang,

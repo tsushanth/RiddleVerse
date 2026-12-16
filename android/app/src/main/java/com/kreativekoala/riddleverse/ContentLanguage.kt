@@ -43,6 +43,15 @@ object ContentLanguage {
     /** The current app language (the per-app locale on Android 13+, else the device locale). */
     fun current(): String = Locale.getDefault().let { codeFor(it.language, it.script, it.country) }
 
+    /**
+     * False when the app shows a language the server does not write (Hebrew, Danish, ... : [current] is then "en").
+     * Server text for such a locale would be English, so screens with localized fallbacks (idea chips) keep them.
+     */
+    fun serverWritesCurrent(): Boolean = isServed(Locale.getDefault().language)
+
+    internal fun isServed(language: String?): Boolean =
+        codeFor(language) != DEFAULT || language.orEmpty().lowercase(Locale.ROOT) == DEFAULT
+
     /** Our own API host (and its subdomains): the only place the language headers are sent. */
     internal fun isOwnHost(host: String): Boolean = host == "puzzleverseai.com" || host.endsWith(".puzzleverseai.com")
 
