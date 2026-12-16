@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">Sil</string>
+    <string name="grid_notes">Qeydlər</string>
+    <string name="grid_notes_on">Qeydlər açıq</string>
+    <string name="grid_hint_count">İpucu %1$d</string>
+    <string name="grid_building_puzzle">Tapmacanız hazırlanır…</string>
+</resources>

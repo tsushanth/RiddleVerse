@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">Стерти</string>
+    <string name="grid_notes">Нотатки</string>
+    <string name="grid_notes_on">Нотатки увімк.</string>
+    <string name="grid_hint_count">Підказка %1$d</string>
+    <string name="grid_building_puzzle">Створюємо головоломку…</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">წაშლა</string>
+    <string name="grid_notes">შენიშვნები</string>
+    <string name="grid_notes_on">შენიშვნები ჩართ.</string>
+    <string name="grid_hint_count">მინიშნება %1$d</string>
+    <string name="grid_building_puzzle">თავსატეხი იქმნება…</string>
+</resources>

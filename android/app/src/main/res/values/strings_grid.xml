@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Grid puzzle controls (GridPuzzleScreen.kt) -->
+    <string name="grid_erase">Erase</string>
+    <string name="grid_notes">Notes</string>
+    <string name="grid_notes_on">Notes on</string>
+    <string name="grid_hint_count">Hint %1$d</string>
+    <string name="grid_building_puzzle">Building your puzzle…</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">அழி</string>
+    <string name="grid_notes">குறிப்புகள்</string>
+    <string name="grid_notes_on">குறிப்புகள் இயக்கம்</string>
+    <string name="grid_hint_count">குறிப்பு %1$d</string>
+    <string name="grid_building_puzzle">உங்கள் புதிர் உருவாகிறது…</string>
+</resources>

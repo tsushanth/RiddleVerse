@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">پاک کردن</string>
+    <string name="grid_notes">یادداشت</string>
+    <string name="grid_notes_on">یادداشت روشن</string>
+    <string name="grid_hint_count">راهنمایی %1$d</string>
+    <string name="grid_building_puzzle">در حال ساخت معما…</string>
+</resources>

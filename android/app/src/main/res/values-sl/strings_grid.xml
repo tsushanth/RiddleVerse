@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">Izbriši</string>
+    <string name="grid_notes">Opombe</string>
+    <string name="grid_notes_on">Opombe vklop.</string>
+    <string name="grid_hint_count">Namig %1$d</string>
+    <string name="grid_building_puzzle">Ustvarjamo uganko…</string>
+</resources>

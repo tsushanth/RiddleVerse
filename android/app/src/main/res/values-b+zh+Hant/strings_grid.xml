@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">擦除</string>
+    <string name="grid_notes">筆記</string>
+    <string name="grid_notes_on">筆記：開</string>
+    <string name="grid_hint_count">提示 %1$d</string>
+    <string name="grid_building_puzzle">正在建立謎題…</string>
+</resources>

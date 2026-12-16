@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">Wissen</string>
+    <string name="grid_notes">Notities</string>
+    <string name="grid_notes_on">Notities aan</string>
+    <string name="grid_hint_count">Hint %1$d</string>
+    <string name="grid_building_puzzle">Puzzel wordt gemaakt…</string>
+</resources>

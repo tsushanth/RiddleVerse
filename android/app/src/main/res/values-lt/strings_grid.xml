@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grid_erase">Ištrinti</string>
+    <string name="grid_notes">Pastabos</string>
+    <string name="grid_notes_on">Pastabos įj.</string>
+    <string name="grid_hint_count">Užuomina %1$d</string>
+    <string name="grid_building_puzzle">Kuriamas galvosūkis…</string>
+</resources>
