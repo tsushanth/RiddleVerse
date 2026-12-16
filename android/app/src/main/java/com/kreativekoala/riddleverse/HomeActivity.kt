@@ -722,6 +722,11 @@ private fun homeFilterLabelRes(filter: String): Int = when (filter) {
     else -> R.string.home_filter_all
 }
 
+/** Label of a Categories-tab filter in the app language; the English filter names the language in the app's locale. */
+@Composable
+private fun homeFilterLabel(filter: String): String =
+    if (filter == CatalogText.ENGLISH_FILTER) categoryFilterName(filter) else stringResource(homeFilterLabelRes(filter))
+
 // Reactive CategoriesTab that shows puzzles immediately as data becomes available
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -884,7 +889,7 @@ fun CategoriesTab(
                                     )
                                 }
 
-                                Text(stringResource(R.string.home_filter_chip_count, stringResource(homeFilterLabelRes(filter)), count))
+                                Text(stringResource(R.string.home_filter_chip_count, homeFilterLabel(filter), count))
                             }
                         },
                         colors = FilterChipDefaults.filterChipColors(
@@ -910,7 +915,7 @@ fun CategoriesTab(
                     "Ready" -> stringResource(R.string.home_section_ready_to_play)
                     "On Demand" -> stringResource(R.string.home_section_on_demand)
                     "Offline" -> stringResource(R.string.home_section_offline_categories)
-                    else -> stringResource(R.string.home_section_filter_categories, stringResource(homeFilterLabelRes(selectedFilter)))
+                    else -> stringResource(R.string.home_section_filter_categories, homeFilterLabel(selectedFilter))
                 },
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -938,7 +943,7 @@ fun CategoriesTab(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = stringResource(R.string.home_no_filter_categories, stringResource(homeFilterLabelRes(selectedFilter))),
+                        text = stringResource(R.string.home_no_filter_categories, homeFilterLabel(selectedFilter)),
                         fontSize = 16.sp,
                         color = RvInkSoft,
                         textAlign = TextAlign.Center

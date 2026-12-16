@@ -112,7 +112,7 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
     }
 
     SpatialGameShell(
-        title = "Trail",
+        title = stringResource(R.string.cat_trail_title),
         args = args,
         status = "Cells ${game.length}/${p.cells}",
         controls = {

@@ -6,7 +6,7 @@
     <string name="tg_daily_title">Kunin ang daily puzzle sa Telegram</string>
     <string name="tg_daily_body">Ipo-post ng bot ang puzzle ngayong araw at puwede ka nitong paalalahanan araw-araw.</string>
     <string name="tg_daily_cta">I-set up</string>
-    <string name="tg_settings_title">Telegram bot</string>
+    <string name="tg_settings_title">Bot sa Telegram</string>
     <string name="tg_settings_subtitle">Laro kasama ang mga kaibigan, daily puzzle, leaderboard ng group</string>
     <string name="tg_connect_title">I-connect ang Telegram</string>
     <string name="tg_connect_subtitle">Iisang account sa app at sa bot</string>

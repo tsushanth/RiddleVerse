@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">パイプを回してすべてのランプに電気を通そう</string>
     <string name="cat_trail_title">トレイル</string>
     <string name="cat_trail_subtitle">すべてのマスを一筆書きでたどろう</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">王冠</string>
     <string name="cat_crowns_subtitle">各行・各列・各色に王冠を1つずつ</string>
     <string name="cat_riddles_title">なぞなぞ</string>
     <string name="cat_riddles_subtitle">ヒント・連続記録・シェア機能つきの定番なぞなぞ</string>

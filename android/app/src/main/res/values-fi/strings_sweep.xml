@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">Kierrä putkia, jotta jokainen lamppu saa virtaa</string>
     <string name="cat_trail_title">Polku</string>
     <string name="cat_trail_subtitle">Piirrä yksi viiva jokaisen ruudun läpi</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">Kruunut</string>
     <string name="cat_crowns_subtitle">Yksi kruunu jokaista riviä, saraketta ja väriä kohti</string>
     <string name="cat_riddles_title">Arvoitukset</string>
     <string name="cat_riddles_subtitle">Klassisia arvoituksia vihjeineen, putkineen ja jakamisineen</string>

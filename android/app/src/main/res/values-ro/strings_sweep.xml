@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">Rotește conductele pentru a alimenta toate lămpile</string>
     <string name="cat_trail_title">Traseu</string>
     <string name="cat_trail_subtitle">Desenează o singură linie prin fiecare pătrat</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">Coroane</string>
     <string name="cat_crowns_subtitle">O coroană pe fiecare rând, coloană și culoare</string>
     <string name="cat_riddles_title">Ghicitori</string>
     <string name="cat_riddles_subtitle">Ghicitori clasice cu indicii, serii și distribuire</string>

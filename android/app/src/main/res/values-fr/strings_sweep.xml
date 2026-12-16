@@ -165,7 +165,7 @@
     <string name="cat_conduit_subtitle">Faites pivoter les tuyaux pour alimenter chaque lampe</string>
     <string name="cat_trail_title">Sentier</string>
     <string name="cat_trail_subtitle">Tracez une ligne passant par chaque case</string>
-    <string name="cat_crowns_title">Crowns</string>
+    <string name="cat_crowns_title">Couronnes</string>
     <string name="cat_crowns_subtitle">Une couronne par ligne, colonne et couleur</string>
     <string name="cat_riddles_title">Devinettes</string>
     <string name="cat_riddles_subtitle">Devinettes classiques avec indices, séries et partage</string>
