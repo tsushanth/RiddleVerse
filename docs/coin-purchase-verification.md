@@ -17,6 +17,10 @@
   month that already ended (no back-fill) or a license-pending purchase. Renewals and new yearly months are picked up by
   the app and by a sweep at start and every six hours. The machine stops when idle, so a month is paid at the next start
   or app check inside that month.
+- Optional bridge while the Play account is not set up: with `COIN_TOKEN_FALLBACK_TO_ORDER=true` (unset means off), a coin pack
+  request whose token cannot be looked up (no account, or Play answers 401/403/5xx) is decided by the order id in the same request,
+  exactly as for versions up to 188 (same verifier, same mode, same limits, same ledger id, so the later token route cannot credit
+  it twice). The sign-in is still required. A token Play answers "no" to is refused as before. Subscriptions have no such bridge.
 - The app saves each purchase before sending it, retries until a final answer, and picks up purchases Play still lists
   (twice a day, or on Restore). RevenueCat still acknowledges and consumes.
 - Permission needed in Play Console for the account: view financial data / manage orders and subscriptions for this app.
