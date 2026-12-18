@@ -115,11 +115,12 @@ test('test notification is logged and touches no purchase', async () => {
     assert.equal(v.calls.length, 0);
 });
 
-test('another app is ignored without a lookup', async () => {
+test('another app on the shared topic is acknowledged without a lookup or a log row', async () => {
     const db = mkDb();
     const out = await P.handleNotification(db, { messageId: 'x', data: { ...subMsg(), packageName: 'com.other' } }, deps(verifierWith()));
     assert.equal(out.outcome, 'other_app');
     assert.equal(db.tables.play_paid_records.length, 0);
+    assert.equal(db.tables.play_rtdn_events.length, 0);
 });
 
 test('purchase: looked up at Google, stored, linked through the SHA-256 obfuscated account id (RevenueCat)', async () => {

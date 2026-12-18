@@ -198,7 +198,8 @@ export async function handleNotification(db, { messageId, data }, deps = {}) {
         return { kind: event.kind, outcome: event.outcome };
     };
 
-    if (!data || data.packageName !== PACKAGE_NAME) return finish('other_app');
+    // The topic (play-rtdn) is shared by several apps: other apps' messages are acknowledged and not logged here.
+    if (!data || data.packageName !== PACKAGE_NAME) return { kind: 'other', outcome: 'other_app' };
     if (data.testNotification) { event.kind = 'test'; console.log('[PlayRTDN] test notification received'); return finish('test'); }
 
     let token; let kind; let productId = null; let type = null;
