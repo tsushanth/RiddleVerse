@@ -1,5 +1,10 @@
 # Deployed releases (Play)
 
+## 2026-12-18 Play store listing: en-US full description (committed)
+- Play store listing, en-US full description updated (committed). Prior text of every locale and the exact change: docs/play-listing-history/2026-12-18-before.json and 2026-12-18-change.md. No build or track change.
+- committed through the Android Publisher API on 2026-12-18 (edit 09552058125073676095, commit with changesInReviewBehavior=ERROR_IF_IN_REVIEW); en-US read back from Play equal to the new text, every other locale unchanged. Google reviews listing changes before the store shows them.
+- Only the main store listing's en-US fullDescription was written (one short-lived edit, nothing else in it). Custom store listings were not touched.
+
 ## Android 201.0 (201) released to production at 100% 2026-12-18: versionCode 201 (200 plus #242), replaces 200
 - Play: production completed 100% and internal completed, uploaded through the Play edit API (owner request 2026-12-18 "fix and push. high priority"; owner rule: straight to 100%, fix forward). Read back from Play right after the commit (edit 00074344940199528407): production 201 `completed` (the only production release), internal 201 `completed`; beta 174 and alpha 188 untouched. Release notes in all 33 listing languages ("If you come back after two weeks or more, the app may ask one optional question about what kept you away. Your answer in the subscription cancel survey now reaches us too.").
 - Contents since 200 (`git log play/RiddleVerse-200.0-200..47adffe -- android` held only #242): the RevenueCat Customer Center cancel survey answer is now stored (CustomerCenterListener.onFeedbackSurveyCompleted -> UserSignalKit -> Supabase shufmkocfnjnlwshqrue `lifecycle` Edge Function -> `app_lifecycle.feedback`, app_id `riddleverse`, family `exit`, trigger `cancel_survey`, chips = RevenueCat option id, ctx {build, title}); new 14-day "What kept you away?" check-in (family `return`, trigger `return_after_inactivity`). No install id, no typed text. Debug builds: ctx.build=debug, app_version `<ver>-debug`.
