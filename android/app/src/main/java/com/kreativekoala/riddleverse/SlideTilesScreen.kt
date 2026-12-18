@@ -129,6 +129,7 @@ fun SlideTilesScreen(tier: Int, level: String, onBack: () -> Unit, onFinish: (Bo
                 if (newBest) add("New best!")
             },
             onContinue = { if (!reported) { reported = true; onFinish(true, score) } },
+            resultScore = score,
         )
     }
 }

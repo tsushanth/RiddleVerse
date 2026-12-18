@@ -178,7 +178,7 @@ private fun CrateShiftBoard(args: SpatialArgs, level: CrateLevel) {
         SpatialResultDialog(
             success = true, title = "All crates in place!",
             detail = "${game.moves} moves (par ${level.par}), ${game.pushes} pushes.  Score $s",
-            stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) },
+            stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }, resultScore = s,
             secondaryLabel = "Retry for more stars",
             onSecondary = { game.restart(); done = false; commit() }
         )

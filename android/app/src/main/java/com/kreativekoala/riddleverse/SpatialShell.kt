@@ -175,8 +175,16 @@ fun SpatialResultDialog(
     primaryLabel: String,
     onPrimary: () -> Unit,
     secondaryLabel: String? = null,
-    onSecondary: () -> Unit = {}
+    onSecondary: () -> Unit = {},
+    /** Score of a successful result, reported the moment the dialog appears (see [LocalWordResult]). */
+    resultScore: Int = 0
 ) {
+    val report = LocalWordResult.current
+    // Wins only. The one spatial dialog that shows a loss (Piece Pack: "No piece fits" / "Out of pieces") is not an end: its
+    // buttons are Try again and Undo, the same puzzle goes on, and it never calls onFinished. A fail reported here would be
+    // final (the tracker drops a second result), so a player who undoes and then wins would be counted as a fail. A player
+    // who leaves from that dialog is reported as an abandon, as before. Skip is the other loss and reports through onFinished.
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (success) report(true, resultScore) }
     AlertDialog(
         // Back = the primary button; tapping outside is ignored.
         onDismissRequest = onPrimary,

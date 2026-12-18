@@ -17,15 +17,17 @@ fun GridPuzzleScreenWrapper(
     val seed = remember(currentPuzzle.puzzleId) { GridPuzzleFactory.seedFrom(currentPuzzle) }
     val level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/" +
         "${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}"
-    GridPuzzleScreen(
-        game = game,
-        difficulty = currentPuzzle.difficulty ?: "Medium",
-        seed = seed,
-        level = level,
-        onGameComplete = { success, score -> handlePuzzleCompletion(success, true, score) },
-        onBack = onBack,
-        starter = StarterPuzzle.isStarter(currentPuzzle)
-    )
+    ProvideResultReport(currentPuzzle, viewModel.screenType.typeName) {
+        GridPuzzleScreen(
+            game = game,
+            difficulty = currentPuzzle.difficulty ?: "Medium",
+            seed = seed,
+            level = level,
+            onGameComplete = { success, score -> handlePuzzleCompletion(success, true, score) },
+            onBack = onBack,
+            starter = StarterPuzzle.isStarter(currentPuzzle)
+        )
+    }
 }
 
 /** Short tutorial (rules) per grid game, using the shared SimpleTutorialScreen. */
