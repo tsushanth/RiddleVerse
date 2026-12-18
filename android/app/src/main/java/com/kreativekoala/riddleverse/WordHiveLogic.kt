@@ -35,10 +35,10 @@ object WordHiveRules {
     }
 
     /** Index into [ranks] of the rank the player must reach to count the puzzle as solved. */
-    fun targetRankIndex(difficulty: String): Int = when (difficulty.lowercase()) {
-        "easy" -> 4      // Solid
-        "hard" -> 6      // Great
-        else -> 5        // Sharp
+    fun targetRankIndex(difficulty: String, gentle: Boolean = false): Int = when (difficulty.lowercase()) {
+        "easy" -> 4                      // Solid
+        "hard" -> if (gentle) 5 else 6   // Sharp / Great
+        else -> if (gentle) 4 else 5     // Solid / Sharp
     }
 
     fun rejection(
