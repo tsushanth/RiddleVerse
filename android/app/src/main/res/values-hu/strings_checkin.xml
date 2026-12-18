@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "What kept you away?" check-in on the first open after 14+ days away (lifecycle/ReturnCheckIn.kt). -->
+<resources>
+    <string name="rv_return_title">Üdv újra! Mi tartott távol?</string>
+    <string name="rv_return_was_broken">Nem működött jól</string>
+    <string name="rv_return_forgot">Elfelejtettem</string>
+    <string name="rv_return_other_app">Valami mással játszottam</string>
+    <string name="rv_return_busy">Csak elfoglalt voltam</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "What kept you away?" check-in on the first open after 14+ days away (lifecycle/ReturnCheckIn.kt). -->
+<resources>
+    <string name="rv_return_title">Dobrodošli nazaj! Kaj vas je zadržalo?</string>
+    <string name="rv_return_was_broken">Ni dobro delovalo</string>
+    <string name="rv_return_forgot">Pozabil/a sem</string>
+    <string name="rv_return_other_app">Igral/a sem nekaj drugega</string>
+    <string name="rv_return_busy">Samo zaposlen/a</string>
+</resources>

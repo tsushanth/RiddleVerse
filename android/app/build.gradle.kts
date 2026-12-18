@@ -24,12 +24,19 @@ android {
         applicationId = "com.kreativekoala.riddleverse"
         minSdk = 26
         targetSdk = 36
-        versionCode = 200
-        versionName = "200.0"
+        versionCode = 201
+        versionName = "201.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // API base URL for sharing games
         buildConfigField("String", "API_BASE_URL", "\"https://puzzleverseai.com\"")
+        // Feedback answers (RevenueCat cancel survey, 14-day "What kept you away?") go to the shared lifecycle store:
+        // Supabase project shufmkocfnjnlwshqrue, Edge Function `lifecycle`, app id `riddleverse`. The per-app report key
+        // is never written to a file: pass it as ORG_GRADLE_PROJECT_lifecycleAppKey="$(security find-generic-password
+        // -s LIFECYCLE_KEY_RIDDLEVERSE -w)". Without it the kit sends nothing (answers stay on the phone); a release
+        // bundle refuses to build without it (see the check at the end of this file).
+        buildConfigField("String", "LIFECYCLE_BASE_URL", "\"${(project.findProperty("lifecycleBaseUrl") as String?) ?: "https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle"}\"")
+        buildConfigField("String", "LIFECYCLE_APP_KEY", "\"${(project.findProperty("lifecycleAppKey") as String?) ?: ""}\"")
     }
 
     compileOptions {
@@ -194,6 +201,8 @@ dependencies {
     // Play Console / RevenueCat dashboard product configuration from here.
     implementation("com.revenuecat.purchases:purchases:10.0.0")
     implementation("com.revenuecat.purchases:purchases-ui:10.0.0")
+    // UserSignalKit: records feedback answers (cancel survey, return check-in) for the shared lifecycle store.
+    implementation(project(":usersignal"))
     implementation(project(":paywallkit"))
     // Optional translated paywall strings (headline, buttons, footer) for the languages RiddleVerse ships.
     implementation(project(":paywallkit-translations"))
@@ -222,4 +231,11 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+}
+// A release bundle without the lifecycle key would silently keep every feedback answer on the phone.
+gradle.taskGraph.whenReady {
+    val releasing = allTasks.any { it.path == ":app:bundleRelease" || it.path == ":app:assembleRelease" }
+    if (releasing && ((project.findProperty("lifecycleAppKey") as String?).isNullOrBlank())) {
+        throw GradleException("lifecycleAppKey is empty: export ORG_GRADLE_PROJECT_lifecycleAppKey=\"\$(security find-generic-password -s LIFECYCLE_KEY_RIDDLEVERSE -w)\" before building a release")
+    }
 }

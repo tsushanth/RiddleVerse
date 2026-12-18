@@ -2711,11 +2711,24 @@ class HomeActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         InAppUpdate.onHomeResumed(this, updateLauncher)
+        com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.maybeRequestReturn(this)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.onHomeVisible(true)
+    }
+
+    override fun onStop() {
+        com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.onHomeVisible(false)
+        super.onStop()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Funnel.log("home_shown")
+        // First Home of this process: counts days away for the 14-day "What kept you away?" check-in.
+        com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.onHomeCreated(this)
         // A player who just signed in must have a push token on the server now, not only from their next launch.
         PushRegistration.registerIfNewAccount(this)
         if (savedInstanceState == null) openStarterPuzzleForNewPlayer()
@@ -2763,6 +2776,8 @@ class HomeActivity : AppCompatActivity() {
                             streakReward = streakReward!!,
                             onDismiss = { showStreakDialog = false }
                         )
+                    } else {
+                        com.kreativekoala.riddleverse.lifecycle.ReturnCheckInHost()
                     }
                 }
             }

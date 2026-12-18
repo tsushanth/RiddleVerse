@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "What kept you away?" check-in on the first open after 14+ days away (lifecycle/ReturnCheckIn.kt). -->
+<resources>
+    <string name="rv_return_title">ফিরে আসার জন্য স্বাগতম! কী আপনাকে দূরে রেখেছিল?</string>
+    <string name="rv_return_was_broken">এটি ভালোভাবে কাজ করছিল না</string>
+    <string name="rv_return_forgot">আমি ভুলে গিয়েছিলাম</string>
+    <string name="rv_return_other_app">আমি অন্য কিছু খেলেছি</string>
+    <string name="rv_return_busy">শুধু ব্যস্ত ছিলাম</string>
+</resources>

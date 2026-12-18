@@ -39,3 +39,6 @@ project(":ratingkit").projectDir = file("/Users/sushanthtiruvaipati/Documents/Gi
 
 include(":crosspromokit")
 project(":crosspromokit").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/CrossPromoKit-Android/crosspromokit")
+
+include(":usersignal")
+project(":usersignal").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/UserSignalKit-Android/usersignal")
