@@ -1,7 +1,11 @@
 package com.kreativekoala.riddleverse
 
+import com.kreativekoala.ratingkit.RatingPolicy
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import java.util.concurrent.TimeUnit
 import org.junit.Test
 import java.io.File
 
@@ -35,4 +39,46 @@ class RatingMomentsTest {
 
     @Test fun theFetchErrorPathMarksTheSetAsCutShort() =
         assertTrue(text("PuzzleCompletionHandler.kt").contains("endedByFetchError = true"))
+
+    // The review ask config. With RatingKit's defaults (2 moments, 2 days) no GA moment from 20 Nov to 17 Dec became eligible.
+    private val now = 1_800_000_000_000L
+    private val day = TimeUnit.DAYS.toMillis(1)
+    private fun decide(s: RatingPolicy.State, at: Long = now) =
+        RatingPolicy.decide(s, at, RatingMoments.CONFIG, RatingPolicy.Trigger.MOMENT)
+
+    @Test fun theFirstGoodSetOnInstallDayIsEnough() =
+        assertEquals(RatingPolicy.Decision.Ask, decide(RatingPolicy.State(firstOpenAt = now - 60_000, moments = 1)))
+
+    @Test fun noSolveNoAsk() =
+        assertEquals(RatingPolicy.Decision.Wait("not_enough_moments"), decide(RatingPolicy.State(firstOpenAt = now - 60_000, moments = 0)))
+
+    @Test fun atMostOneAskPer30Days() {
+        val asked = RatingPolicy.State(firstOpenAt = now - 90 * day, moments = 1, attempts = 1, lastAttemptAt = now - 29 * day)
+        assertEquals(RatingPolicy.Decision.Wait("gap"), decide(asked))
+        assertEquals(RatingPolicy.Decision.Ask, decide(asked.copy(lastAttemptAt = now - 30 * day)))
+        val twice = asked.copy(attempts = 2, lastAttemptAt = now - 59 * day)
+        assertEquals(RatingPolicy.Decision.Wait("gap"), decide(twice))
+    }
+
+    @Test fun lifetimeCapIsKept() {
+        assertTrue(RatingMoments.CONFIG.maxAttempts in 1..4)
+        assertTrue(RatingMoments.CONFIG.gapsDays.all { it >= 30 })
+        val capped = RatingPolicy.State(firstOpenAt = now - 400 * day, moments = 5, attempts = RatingMoments.CONFIG.maxAttempts, lastAttemptAt = now - 200 * day)
+        assertEquals(RatingPolicy.Decision.Wait("max_attempts"), decide(capped))
+    }
+
+    @Test fun anErrorStillQuietsTheAsk() =
+        assertEquals(RatingPolicy.Decision.Wait("recent_error"), decide(RatingPolicy.State(firstOpenAt = now - day, moments = 1, lastErrorAt = now - 60_000)))
+
+    @Test fun startupInitPassesTheConfig() =
+        assertTrue(text("AppStartup.kt").contains("config = RatingMoments.CONFIG"))
+
+    @Test fun aFreeScreenHasNoBusyReason() =
+        assertNull(RatingMoments.busyReason(showingAd = false, signupPromptDue = false, reminderOffered = false))
+
+    @Test fun aBusyScreenSaysWhy() {
+        assertEquals("ad", RatingMoments.busyReason(showingAd = true, signupPromptDue = true, reminderOffered = true))
+        assertEquals("signup_prompt", RatingMoments.busyReason(showingAd = false, signupPromptDue = true, reminderOffered = true))
+        assertEquals("reminder_offer", RatingMoments.busyReason(showingAd = false, signupPromptDue = false, reminderOffered = true))
+    }
 }
