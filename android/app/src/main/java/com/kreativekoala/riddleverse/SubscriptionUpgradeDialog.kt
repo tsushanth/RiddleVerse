@@ -39,6 +39,8 @@ import com.kreativekoala.paywallkit.models.PaywallProduct
 import com.kreativekoala.paywallkit.models.PaywallTheme
 import com.kreativekoala.paywallkit.view.PaywallView
 import com.revenuecat.purchases.ui.revenuecatui.customercenter.CustomerCenter
+import com.revenuecat.purchases.ui.revenuecatui.customercenter.CustomerCenterOptions
+import com.revenuecat.purchases.customercenter.CustomerCenterListener
 
 // MARK: - Main Subscription Upgrade Dialog (PaywallKit)
 @Composable
@@ -611,6 +613,17 @@ fun HardPaywallGate(
 fun CustomerCenterDialog(
     onDismiss: () -> Unit
 ) {
+    val appContext = LocalContext.current.applicationContext
+    // RevenueCat shows the cancel survey but keeps no readable copy of the answer, so record the picked option ourselves.
+    val options = remember {
+        CustomerCenterOptions.Builder()
+            .setListener(object : CustomerCenterListener {
+                override fun onFeedbackSurveyCompleted(feedbackSurveyOptionId: String) {
+                    com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.onCancelSurveyCompleted(appContext, feedbackSurveyOptionId)
+                }
+            })
+            .build()
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {},
@@ -619,6 +632,7 @@ fun CustomerCenterDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(500.dp),
+                options = options,
                 onDismiss = onDismiss
             )
         }
