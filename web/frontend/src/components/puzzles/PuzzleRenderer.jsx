@@ -2,7 +2,9 @@ import TriviaPuzzle from './TriviaPuzzle'
 import QAPuzzle from './QAPuzzle'
 import AnagramPuzzle from './AnagramPuzzle'
 import WordSearchPuzzle from './WordSearchPuzzle'
+import { useMemo } from 'react'
 import { PuzzleErrorBoundary, PuzzleDataProblem } from './PuzzleFallback'
+import { normalizeStoredPuzzle, readsStoredShape } from './storedShapes'
 import CrosswordPuzzle from './CrosswordPuzzle'
 import CryptowordPuzzle from './CryptowordPuzzle'
 import SynonymGroupingPuzzle from './SynonymGroupingPuzzle'
@@ -250,9 +252,19 @@ export function isEmptyPuzzle(puzzle) {
   return !puzzle || (blank(puzzle.question) && blank(puzzle.answer) && (!Array.isArray(puzzle.options) || puzzle.options.length === 0))
 }
 
-export default function PuzzleRenderer({ puzzleType, puzzle, onAnswer, onSubmitToServer, isChecking }) {
-  const Component = resolveRenderer(puzzleType, puzzle)
+export default function PuzzleRenderer({ puzzleType, puzzle: served, onAnswer, onSubmitToServer, isChecking }) {
   const canonical = typeMap[puzzleType]
+  // A few games have stored rows the component cannot read as they are (Conversion, the math family, the memory games):
+  // storedShapes turns the stored shape into the component's, a math row with no usable answer into a local puzzle, and a
+  // memory row with no way to check an answer into null (friendly fallback, never a game that passes everything).
+  const puzzle = useMemo(
+    () => (canonical && readsStoredShape(canonical) ? normalizeStoredPuzzle(canonical, served) : served),
+    [canonical, served],
+  )
+  if (puzzle === null) {
+    return <PuzzleDataProblem puzzleType={canonical} puzzle={served} detail="stored puzzle has no readable answer" />
+  }
+  const Component = resolveRenderer(puzzleType, puzzle)
   if (canonical && NEEDS_SERVER_DATA.has(canonical) && isEmptyPuzzle(puzzle)) {
     return <PuzzleDataProblem puzzleType={canonical} puzzle={puzzle} detail="no puzzle data from the server" />
   }

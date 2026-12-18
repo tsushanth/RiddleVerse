@@ -3,6 +3,7 @@ import { motion, AnimatePresence, Reorder } from 'framer-motion'
 import { Eye, EyeOff, Check, Volume2, GripVertical } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, shuffle } from './puzzleUtils'
+import { gradeOrder } from './storedShapes'
 
 /**
  * MemorySequencingPuzzle — DB type "memorysequencing"
@@ -61,17 +62,8 @@ export default function MemorySequencingPuzzle({ puzzle, onAnswer }) {
     setSubmitted(true)
 
     // Count correct positions
-    let correct = 0
-    const normalizeStr = (s) => (typeof s === 'string' ? s : String(s)).toLowerCase().trim()
-    userOrder.forEach((item, i) => {
-      if (i < correctOrder.length && normalizeStr(item) === normalizeStr(correctOrder[i])) {
-        correct++
-      }
-    })
-
+    const { correct, total, passed } = gradeOrder(userOrder, correctOrder)
     setScore(correct)
-    const total = correctOrder.length || 1
-    const passed = correct >= Math.ceil(total * 0.5)
     setTimeout(() => onAnswer(passed, `${correct}/${total} correct`), 1000)
   }
 

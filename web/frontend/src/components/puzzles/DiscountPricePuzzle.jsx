@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Tag } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField, fuzzyMatch } from './puzzleUtils'
+import { parseJsonField } from './puzzleUtils'
+import { numericMatch } from './storedShapes'
 
 function generatePuzzle(difficulty = 'medium') {
   const prices = difficulty === 'easy'
@@ -66,7 +67,7 @@ export default function DiscountPricePuzzle({ puzzle, onAnswer }) {
     setSubmitted(true)
     // Allow answers with or without $
     const userAns = input.trim().replace(/^\$/, '')
-    const correct = fuzzyMatch(userAns, correctAnswer.replace(/^\$/, ''))
+    const correct = numericMatch(userAns, correctAnswer.replace(/^\$/, ''))
     setIsCorrect(correct)
     setTimeout(() => onAnswer(correct, userAns), 800)
   }
