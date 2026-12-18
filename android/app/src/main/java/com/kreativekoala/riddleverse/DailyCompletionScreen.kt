@@ -64,6 +64,9 @@ class DailyCompletionActivity : AppCompatActivity() {
 
     private var offerReminder = false
 
+    // "More from us" card: only on a solved result with no other ask on it and no subscription. Decided once per launch.
+    private var crossPromoAllowed = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
@@ -151,6 +154,7 @@ class DailyCompletionActivity : AppCompatActivity() {
         // Right after a solve is when a reminder makes sense: this is where notification permission is asked.
         val solved = completionType is CompletionType.Success && (sessionStats?.correctAnswers ?: 0) > 0
         offerReminder = solved && Retention.shouldOfferReminder(this)
+        crossPromoAllowed = solved && !offerReminder && !subscriptionManager.hasActiveSubscription()
 
         if (savedInstanceState == null && RatingMoments.countsAsSuccess(
                 isResult = completionType is CompletionType.Success,
@@ -170,6 +174,7 @@ class DailyCompletionActivity : AppCompatActivity() {
                 if (!offerReminder && SignupPromptPolicy.shouldShow(isGuest = true, s = state)) {
                     val shown = GuestPrefs.recordPromptShown(this)
                     guestPromptDue = true
+                    crossPromoAllowed = false
                     Funnel.log(FunnelStep.SIGNUP_PROMPT_SHOWN, mapOf("nth" to shown.promptsShown))
                 }
             }
@@ -234,7 +239,8 @@ class DailyCompletionActivity : AppCompatActivity() {
                         }
                     },
                     showAdBeforeNavigation = ::showAdBeforeNavigation,
-                    offerReminder = offerReminder
+                    offerReminder = offerReminder,
+                    crossPromoAllowed = crossPromoAllowed
                 )
                 // The Play review ask: only on a result with nothing else asking for the player's attention.
                 AskForRatingWhenSettled { !isShowingAd && !guestPromptDue && !offerReminder }

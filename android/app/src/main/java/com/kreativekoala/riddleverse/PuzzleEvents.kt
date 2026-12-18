@@ -127,6 +127,12 @@ object PuzzleEvents {
         emit(PuzzleEvent("telegram_cta", "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = surface))
     }
 
+    /** House promo of our other apps ([type] one of [PromoEvents.TYPES]); [channel] = `<promo id>_<surface>`. No user value is attached. */
+    fun promo(type: String, channel: String) = guarded {
+        if (type !in PromoEvents.TYPES) return@guarded
+        emit(PuzzleEvent(type, "app", null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = channel))
+    }
+
     /** Handled exception around puzzle generation. Pass only a short message, never user content. */
     fun error(puzzleType: String?, difficulty: String?, message: String?) = guarded {
         val sid = PuzzleEventsClient.newId()
