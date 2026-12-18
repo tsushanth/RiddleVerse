@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "flag": "content_packs",
+  "launchDate": null,
+  "packs": [
+    {
+      "id": "starter10_en",
+      "file": "packs/starter10_en.json",
+      "lang": "en",
+      "kind": "mixed",
+      "weeksAfterLaunch": 0
+    },
+    {
+      "id": "riddles_ar_a",
+      "file": "packs/riddles_ar_a.json",
+      "lang": "ar",
+      "kind": "riddles",
+      "weeksAfterLaunch": 0
+    },
+    {
+      "id": "riddles_fa_a",
+      "file": "packs/riddles_fa_a.json",
+      "lang": "fa",
+      "kind": "riddles",
+      "weeksAfterLaunch": 0
+    },
+    {
+      "id": "riddles_fr_a",
+      "file": "packs/riddles_fr_a.json",
+      "lang": "fr",
+      "kind": "riddles",
+      "weeksAfterLaunch": 0
+    },
+    {
+      "id": "ladders_en_w1",
+      "file": "packs/ladders_en_w1.json",
+      "lang": "en",
+      "kind": "ladders",
+      "weeksAfterLaunch": 1
+    },
+    {
+      "id": "riddles_ar_w1",
+      "file": "packs/riddles_ar_w1.json",
+      "lang": "ar",
+      "kind": "riddles",
+      "weeksAfterLaunch": 1
+    },
+    {
+      "id": "riddles_fa_w1",
+      "file": "packs/riddles_fa_w1.json",
+      "lang": "fa",
+      "kind": "riddles",
+      "weeksAfterLaunch": 1
+    },
+    {
+      "id": "riddles_fr_w1",
+      "file": "packs/riddles_fr_w1.json",
+      "lang": "fr",
+      "kind": "riddles",
+      "weeksAfterLaunch": 1
+    },
+    {
+      "id": "riddles_en_w2",
+      "file": "packs/riddles_en_w2.json",
+      "lang": "en",
+      "kind": "riddles",
+      "weeksAfterLaunch": 2
+    },
+    {
+      "id": "riddles_ar_w2",
+      "file": "packs/riddles_ar_w2.json",
+      "lang": "ar",
+      "kind": "riddles",
+      "weeksAfterLaunch": 2
+    },
+    {
+      "id": "riddles_fa_w2",
+      "file": "packs/riddles_fa_w2.json",
+      "lang": "fa",
+      "kind": "riddles",
+      "weeksAfterLaunch": 2
+    },
+    {
+      "id": "riddles_fr_w2",
+      "file": "packs/riddles_fr_w2.json",
+      "lang": "fr",
+      "kind": "riddles",
+      "weeksAfterLaunch": 2
+    }
+  ]
+}

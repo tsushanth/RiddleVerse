@@ -1,0 +1,17 @@
+#pack ladders_en_w1
+#prefix len1
+#lang en
+#kind ladders
+#weeks 1
+#source Easy 3-letter word ladders chosen from the game's own word list; every step and the shortest path (par) are checked by the validator.
+#review English: authored and read by the project; no native review needed.
+l | ham > hat > mat > map
+l | bus > bun > fun > fan
+l | cap > cop > cot > dot
+l | hat > hot > hog > log
+l | hot > hut > hug > rug
+l | bud > bug > big > fig
+l | men > pen > pet > pot
+l | cub > cup > cop > top
+l | pad > pan > pen > peg
+l | fat > fit > kit > kid

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "pack": "riddles_en_w2",
+  "lang": "en",
+  "kind": "riddles",
+  "source": "Original riddles written for this pack (no third-party riddle collection used).",
+  "review": "English: authored and read by the project; no native review needed.",
+  "match": {"typoMinLen": 5},
+  "riddles": [
+    {"id": "ren2-e001", "tier": "easy", "q": "Bees make me. I am golden, sweet and sticky, and bears love to steal me. What am I?", "a": "honey", "alt": [], "hints": ["You can stir me into hot tea.", "I come out of a hive.", "It has 5 letters and it starts with H."], "why": "Honey is made by bees from the nectar of flowers.", "strict": true},
+    {"id": "ren2-e002", "tier": "easy", "q": "I have a handle and I carry water or sand, but I have no lid. What am I?", "a": "bucket", "alt": ["pail"], "hints": ["Kids take me to the beach.", "You can fill me at a tap.", "It has 6 letters and it starts with B."], "why": "A bucket is an open container with a handle for carrying things."},
+    {"id": "ren2-e003", "tier": "easy", "q": "I live in your pocket and I keep your money and cards safe. What am I?", "a": "wallet", "alt": ["purse"], "hints": ["I am usually made of leather.", "You open me when you pay.", "It has 6 letters and it starts with W."], "why": "A wallet is a small folded case for cash and cards.", "strict": true},
+    {"id": "ren2-m001", "tier": "medium", "q": "I was once a home for a sea creature. Hold me to your ear and you can hear the ocean. What am I?", "a": "shell", "alt": ["seashell"], "hints": ["I wash up on the beach.", "Hermit crabs move into me.", "It has 5 letters and it starts with S."], "why": "A shell is the hard outer home of animals like snails, crabs and clams.", "strict": true},
+    {"id": "ren2-m002", "tier": "medium", "q": "I hang between two trees, and I rock you gently while you nap. What am I?", "a": "hammock", "alt": [], "hints": ["You might find me in a garden or on a beach.", "I am a bed made of rope or cloth.", "It has 7 letters and it starts with H."], "why": "A hammock is a hanging bed that swings."},
+    {"id": "ren2-m003", "tier": "medium", "q": "I cook your dinner in minutes without any fire, and I go beep when I am done. What am I?", "a": "microwave", "alt": ["microwave oven"], "hints": ["I sit on the kitchen counter.", "You press a button and I hum and spin your plate.", "It has 9 letters and it starts with M."], "why": "A microwave heats food with invisible waves."},
+    {"id": "ren2-m004", "tier": "medium", "q": "I start life in a pond with a tail and no legs. Later I grow legs and lose my tail. What am I?", "a": "tadpole", "alt": [], "hints": ["I swim in the water and I am small and dark.", "I will grow up to be a frog.", "It has 7 letters and it starts with T."], "why": "A tadpole is a baby frog that changes shape as it grows."},
+    {"id": "ren2-m005", "tier": "medium", "q": "I munch leaves all day, wrap myself up, and later wake up with wings. What am I?", "a": "caterpillar", "alt": [], "hints": ["I have many tiny legs and I crawl.", "I will become a butterfly.", "It has 11 letters and it starts with C."], "why": "A caterpillar changes inside a cocoon and comes out as a butterfly or moth."},
+    {"id": "ren2-h001", "tier": "hard", "q": "I grow inside a closed shell, layer upon layer, around a tiny grain of sand. What am I?", "a": "pearl", "alt": [], "hints": ["I am round and shiny and I am worn as jewellery.", "An oyster makes me.", "It has 5 letters and it starts with P."], "why": "An oyster covers a grain of sand with layers until it becomes a pearl.", "strict": true},
+    {"id": "ren2-h002", "tier": "hard", "q": "I visit you when your eyes are closed. You can fly in me, but I vanish when you wake. What am I?", "a": "dream", "alt": [], "hints": ["I happen while you sleep.", "Sometimes I am sweet and sometimes I am scary.", "It has 5 letters and it starts with D."], "why": "A dream is the story your mind tells while you sleep.", "strict": true}
+  ]
+}
