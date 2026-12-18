@@ -1,0 +1,18 @@
+{
+  "locale": "es-419",
+  "status": "machine_draft",
+  "note": "Machine draft, needs a native read before approval.",
+  "title": "RiddleVerse: Acertijos y Retos",
+  "short_description": "300 acertijos con pistas, reto diario y 70+ juegos. Gratis, sin cuenta.",
+  "full_description": "300 acertijos con pistas, un rompecabezas nuevo cada día y más de 70 juegos de palabras, matemáticas, memoria y lógica. Juega gratis, sin necesidad de cuenta.\n\nLos acertijos y los rompecabezas de palabras están en inglés.\n\nACERTIJOS\n• 300 acertijos clásicos en fácil, medio y difícil\n• ¿Atascado? Usa una pista. Cada pista cuesta una estrella, nunca dinero\n• Escribe tu respuesta, salta un acertijo o muestra la respuesta\n• Comparte un acertijo con un amigo sin revelar la respuesta\n• Funciona sin conexión\n\nROMPECABEZAS DIARIO\n• Un rompecabezas nuevo cada día, el mismo para todos, que cambia a medianoche UTC\n• Mantén una racha diaria y gana congelamientos de racha que la salvan si te saltas un día\n• Comparte con tus amigos una tarjeta de resultado que nunca muestra la respuesta\n• Recordatorio diario opcional: una notificación al día, solo si todavía no lo has resuelto, y puedes desactivarlo en Configuración\n\nJUEGOS MENTALES\n• Palabras: Anagram, Word Guess, Word Ladder, Word Hive y Linkup\n• Matemáticas y memoria: rompecabezas de matemáticas, Memory Squares y más\n• Lógica: Sudoku, Crowns, Trail, Binary Grid y más\n• Rompecabezas visuales, incluidas escenas de objetos ocultos\n• Más de 70 tipos de rompecabezas en total, y muchos funcionan sin conexión a internet\n\nCREA UN JUEGO A PARTIR DE UNA FRASE\n• Describe un juego con tus propias palabras, escribiendo o por voz, y la IA crea una versión jugable para ti\n• Para crear un juego debes haber iniciado sesión y tener conexión a internet, y tarda un par de minutos\n• Explora y juega los juegos creados por la comunidad en Explore\n\nCOMPITE\n• Tablas de clasificación, además de puntos y niveles por cada rompecabezas que resuelvas\n\nJUEGA SIN CUENTA\n• Entra directamente como invitado. Inicia sesión más tarde para conservar tu progreso\n\nPREMIUM (OPCIONAL)\n• Elimina los anuncios y desbloquea la creación ilimitada de juegos\n• El precio se muestra en Google Play antes de suscribirte, y puedes cancelar cuando quieras en Google Play\n• La versión gratuita se financia con anuncios",
+  "screenshot_captions": [
+    "300 acertijos, de fácil a difícil",
+    "Ordena las letras",
+    "Rompecabezas de cálculo rápidos",
+    "Sube la escalera de palabras",
+    "Entrena tu memoria",
+    "Un rompecabezas nuevo al día para todos",
+    "¿Atascado? Una pista cuesta una estrella",
+    "Describe un juego y la IA lo crea"
+  ]
+}
