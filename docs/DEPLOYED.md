@@ -1,5 +1,23 @@
 # Deployed releases (Play)
 
+## 2026-12-18 Play Promotional content (LiveOps) event "Major update": submitted, starts 2026-12-23
+
+| Field | Value |
+|---|---|
+| Event name | `RiddleVerse 67 languages major update 2026-12` (Console event ID 4830850853855147452) |
+| Event type | Major update - Features & announcements |
+| Tagline (en-US) | RiddleVerse now plays in 67 languages |
+| Description (en-US) | Riddles, word puzzles and grid games now speak your language, with puzzle controls and idea chips translated. New players get an easier first puzzle, the app starts faster, and the daily puzzles change every day instead of repeating. Open RiddleVerse and try today's daily puzzle in your language. |
+| Evidence for the claims | RiddleVerse #189-#234 (67 languages, translated puzzle controls and idea chips), #60 #72 (faster start), #155 #159 (daily puzzle no longer repeats); same claims as the owner-approved outreach copy |
+| Dates (UTC) | 2026-12-23 22:11 to 2027-01-20 22:11 (28 days; Console's maximum end for that start). Shown on Play 3 days before the start (Console default, users can ask to be notified). |
+| Countries | All available (177 countries / regions), audience Everyone |
+| Image | `docs/liveops/2026-12-23-67-languages-1920x1080.png`, 1920x1080, no text: abstract puzzle tiles in the icon's purple (#9168ED). Made with PIL by `docs/liveops/2026-12-23-67-languages-image.py`. AI asset declaration: "Don't label assets" (no generative AI). |
+| In-app moment | The 67-language update is already live: production 201 completed at 100% (read from the Play API 2026-12-18), which carries #189-#234. Nothing else has to ship for the event. |
+| Status | Submitted 2026-12-18 ~14:15 PST; Console list shows "Not started" (it cannot be edited after submission). Play reviews events before they show. |
+
+- Made in Play Console on the Galaxy S22's Chrome over CDP (no API exists for Promotional content). The earliest start Console allowed was 2026-12-19; 12-23 was picked as approved.
+- Not a store listing experiment: RiddleVerse had 75 store listing visitors in the 28 days to 2026-12-12 (2.7/day, Play reports bucket), 9th of the portfolio, so it was not one of the top 3 apps that got an experiment.
+
 ## 2026-12-18 Play custom store listing for lapsed and churned users: saved, NOT sent for review
 
 | Field | Value |
