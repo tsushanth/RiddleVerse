@@ -1,8 +1,6 @@
 package com.kreativekoala.riddleverse
 
 import android.app.Activity
-import android.content.Intent
-import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -133,7 +131,7 @@ fun SubscriptionUpgradeDialog(
             localizedPrice = pkg.product.price.formatted,
             price = pkg.product.price.amountMicros / 1_000_000.0,
             currencyCode = pkg.product.price.currencyCode,
-            trialDays = pkg.product.subscriptionOptions?.freeTrial?.let { 3 },
+            trialDays = PaywallTrial.days(pkg.product),
             period = when (pkg.packageType) {
                 com.revenuecat.purchases.PackageType.WEEKLY -> PaywallProduct.Period.WEEKLY
                 com.revenuecat.purchases.PackageType.MONTHLY -> PaywallProduct.Period.MONTHLY
@@ -176,11 +174,6 @@ fun SubscriptionUpgradeDialog(
                 }
             },
             onRestore = { subscriptionManager.restorePurchases() },
-            onRedeemCode = {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                try { activity?.startActivity(intent) } catch (_: Exception) {}
-            },
             onDismiss = {
                 analyticsManager?.track(
                     AnalyticsEvent.subscriptionDialogDismissed(
@@ -565,7 +558,7 @@ fun HardPaywallGate(
             localizedPrice = pkg.product.price.formatted,
             price = pkg.product.price.amountMicros / 1_000_000.0,
             currencyCode = pkg.product.price.currencyCode,
-            trialDays = pkg.product.subscriptionOptions?.freeTrial?.let { 3 },
+            trialDays = PaywallTrial.days(pkg.product),
             period = when (pkg.packageType) {
                 com.revenuecat.purchases.PackageType.WEEKLY -> PaywallProduct.Period.WEEKLY
                 com.revenuecat.purchases.PackageType.MONTHLY -> PaywallProduct.Period.MONTHLY
@@ -598,11 +591,6 @@ fun HardPaywallGate(
             }
         },
         onRestore = { subscriptionManager.restorePurchases() },
-        onRedeemCode = {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/redeem?code=promo-1month-free"))
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            try { activity?.startActivity(intent) } catch (_: Exception) {}
-        },
         onDismiss = { onDismiss?.invoke() }
     )
 }
