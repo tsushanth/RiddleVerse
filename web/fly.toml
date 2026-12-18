@@ -4,6 +4,13 @@ primary_region = "iad"
 [build]
   dockerfile = "Dockerfile"
 
+[env]
+  # Play Real-time developer notifications: Pub/Sub topic projects/summaryai-483115/topics/riddleverse-play-rtdn, push
+  # subscription riddleverse-play-rtdn-push with an OIDC token for this account and audience (backend/services/playRtdnAuth.js).
+  # Public values, not secrets: Google's signature proves the sender.
+  PLAY_RTDN_AUDIENCE = "https://quiz-web-frontend.fly.dev/api/play/rtdn"
+  PLAY_RTDN_PUSH_SERVICE_ACCOUNT = "riddleverse-rtdn-push@summaryai-483115.iam.gserviceaccount.com"
+
 [http_service]
   internal_port = 8080
   force_https = true

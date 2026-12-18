@@ -34,6 +34,7 @@ import dailyPuzzlesRoutes from './routes/dailyPuzzles.routes.js';
 // New refactored routes
 import accountRoutes from './routes/account.routes.js';
 import subscriptionRoutes from './routes/subscription.routes.js';
+import playRtdnRoutes from './routes/playRtdn.routes.js';
 import streakNotificationsRoutes from './routes/streakNotifications.routes.js';
 import versionRoutes from './routes/version.routes.js';
 import puzzleEndpointsRoutes from './routes/puzzleEndpoints.routes.js';
@@ -289,6 +290,7 @@ app.get('/api/health/detailed', async (req, res) => {
 app.use('/', accountRoutes);
 app.use('/', subscriptionRoutes);
 app.use('/api', subscriptionRoutes); // Also mount at /api for mobile app compatibility
+app.use('/api', playRtdnRoutes()); // POST /api/play/rtdn (Play RTDN, Pub/Sub push with OIDC), GET /api/paid-status
 app.use('/api/streak-notifications', streakNotificationsRoutes);
 app.use('/api', versionRoutes);
 app.use('/', puzzleEndpointsRoutes);
