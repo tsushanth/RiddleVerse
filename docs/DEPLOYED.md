@@ -1,5 +1,38 @@
 # Deployed releases (Play)
 
+## 2026-12-18 Play custom store listing for lapsed and churned users: saved, NOT sent for review
+
+| Field | Value |
+|---|---|
+| Listing (reference name, cannot be changed) | `Lapsed and churned users 2026-12` |
+| Package | `com.kreativekoala.riddleverse` |
+| Audience | User state: Lapsed and churned users (uninstalled, or not opened in the last 28 days), all countries |
+| Rollout | 100% of that audience, no end date (owner rule: straight to 100%) |
+| Made from | Duplicate of the Default store listing: same app name, full description, icon, feature graphic, screenshots and translations |
+| Only change | en-US short description: "Riddles and puzzles now in 67 languages, with a faster start and new dailies" (76 chars) |
+| Evidence for the claims | RiddleVerse #189-#234 (67 languages), #60 #72 (faster start), #155 #159 (daily puzzle no longer repeats) |
+| Status | Saved in Play Console; shows "Ready to send for review" |
+
+- Not sent because the app had a Default store listing full-description change in review (sent by another session minutes earlier). Play's help says a change submitted while other changes are in review may push the app to the back of the review queue. Send it from Publishing overview ("Submit N changes for review", all items named "Custom store listing: Lapsed and churned users 2026-12") once that review finishes.
+- Other languages keep the default listing's translated short description (no new claim there). Main listing untouched by this change. AI asset declaration: "Don't label assets" (same assets as the default listing).
+- Made in Play Console on the Pixel 9 Pro's Chrome over CDP (no API exists for custom store listings).
+
+## 2026-12-18 Google Play retention offers (cancel flow): live
+
+| Package | Subscription | Base plan | Offer id | Discount | Regions | State (read back) |
+|---|---|---|---|---|---|---|
+| `com.kreativekoala.riddleverse` | `com.kreativekoala.riddleverse.premium` | `yr` | `retention-yearly-25x1` | 25% off for 1 year | 2 + other regions | ACTIVE |
+| `com.kreativekoala.riddleverse` | `com.kreativekoala.riddleverse.premium` | `mo` | `retention-monthly-30x2` | 30% off for 2 months | 2 + other regions | ACTIVE |
+| `com.kreativekoala.riddleverse` | `com.kreativekoala.riddleverse.premium.mo` | `comkreativekoalariddleversepremiumbaseplan` | `retention-monthly-30x2` | 30% off for 2 months | 174 + other regions | ACTIVE |
+| `com.kreativekoala.riddleverse` | `com.kreativekoala.riddleverse.premium.yr` | `comkreativekoalariddleversepremiumyr` | `retention-yearly-25x1` | 25% off for 1 year | 174 + other regions | ACTIVE |
+
+- How: Play Developer API `monetization.subscriptions.basePlans.offers.create` (regionsVersion `2026/01`) then `:activate`, on the owner's approval of 2026-12-18 ("turn on the retention offers"; win-back design Phase 0, decision D3: 30% off 2 months on monthly, 25% off the next year on yearly).
+- Eligibility: "Existing subscribers trying to cancel", cohort-level `retentionRule`: scope this subscription, `minDuration` P0D (any tenure), `allowMultipleClaims` false (once per subscriber). One pricing phase with a relative discount in every region the base plan sells in, and in new regions. Offer tag `retention`.
+- Where it shows: only in Play's own cancel flow (Play Store subscription centre and the web). The Billing Library never returns retention offers, so no app change or release is involved. The API activated each offer at once (ACTIVE on read-back) with nothing sent for review.
+- Unchanged: every base plan read back identical to the snapshot taken before (prices included), and every existing offer kept its state.
+- Stop: offers cannot be deleted and ids cannot be reused; deactivate with `.../offers/{offerId}:deactivate`. Kill rule from the design: deactivate if accepted retention offers lower net revenue two months running, or if nobody is offered one in 90 days.
+- Both subscription products got offers: the older `com.kreativekoala.riddleverse.premium` (base plans `mo`, `yr`, 2 regions plus other regions) and `.premium.mo` / `.premium.yr`.
+
 ## 2026-12-18 Play store listing: en-US full description (committed)
 - Play store listing, en-US full description updated (committed). Prior text of every locale and the exact change: docs/play-listing-history/2026-12-18-before.json and 2026-12-18-change.md. No build or track change.
 - committed through the Android Publisher API on 2026-12-18 (edit 09552058125073676095, commit with changesInReviewBehavior=ERROR_IF_IN_REVIEW); en-US read back from Play equal to the new text, every other locale unchanged. Google reviews listing changes before the store shows them.
