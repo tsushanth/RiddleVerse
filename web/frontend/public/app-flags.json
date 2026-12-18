@@ -1,4 +1,9 @@
 {
+  "result_telemetry_percent": 0,
+  "grid_logic_solvable_percent": 0,
+  "word_hive_gentle_goal_percent": 0,
+  "linkup_gentle_start_percent": 0,
+  "trail_first_run_hint_percent": 0,
   "supporter_offer": false,
   "in_app_update": false
 }
