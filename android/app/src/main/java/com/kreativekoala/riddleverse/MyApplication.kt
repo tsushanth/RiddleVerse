@@ -24,7 +24,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class MyApplication : Application() {
+class MyApplication : Application(), androidx.work.Configuration.Provider {
     companion object {
         private const val TAG = "MyApplication"
         const val NOTIFICATION_CHANNEL_ID = "puzzle_notifications"
@@ -78,6 +78,11 @@ class MyApplication : Application() {
         // ExperimentManager (PaywallKit), RatingKit and the TikTok SDK are initialised on the "rv-startup" thread.
         // Consumers go through AppStartup.ensure*() / AppStartup.post {} so first use can never see an uninitialised SDK.
         AppStartup.start(this)
+
+        // EmojiCompat used to load from androidx.startup on the main thread during process start (a startup ANR on old,
+        // slow phones, even for BOOT_COMPLETED). Its initializer is removed in the manifest; it loads here, off the main
+        // thread. Text drawn before it finishes uses the system emoji font, as on any phone where loading fails.
+        Thread({ initEmojiCompat() }, "rv-emoji").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }.start()
 
         // Register activity lifecycle callbacks for cleanup
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
@@ -150,6 +155,20 @@ class MyApplication : Application() {
         }
     }
 
+
+    /** WorkManager initialises on first use instead of from androidx.startup (see the manifest): no WorkDatabase work while
+     *  the process is being bound. */
+    // WorkManager 2.7.x (pulled in by Glance) declares this as a Java method; from 2.9 it is a Kotlin property.
+    override fun getWorkManagerConfiguration(): androidx.work.Configuration = androidx.work.Configuration.Builder().build()
+
+    private fun initEmojiCompat() {
+        try {
+            val config = androidx.emoji2.text.DefaultEmojiCompatConfig.create(this) ?: return
+            androidx.emoji2.text.EmojiCompat.init(config.setMetadataLoadStrategy(androidx.emoji2.text.EmojiCompat.LOAD_STRATEGY_DEFAULT))
+        } catch (t: Throwable) {
+            Timber.w(t, "EmojiCompat init failed")
+        }
+    }
 
     private fun initializeGooglePlayServices() {
         // Already running in background thread from onCreate

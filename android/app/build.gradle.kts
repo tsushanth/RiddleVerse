@@ -163,7 +163,9 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.0.0"))
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")
-    implementation("com.google.firebase:firebase-perf-ktx")
+    // firebase-perf removed (Dec 2026): nothing in the app used it, and its eager init (FirebasePerfEarly / AppStartTrace,
+    // plus the Firebase Sessions DataStore it pulls in) ran on the main thread in FirebaseInitProvider: the top startup ANR
+    // stacks on low-end phones. The Gradle perf plugin was never applied, so only automatic traces are lost.
     implementation("com.google.firebase:firebase-messaging-ktx")
 
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
@@ -214,6 +216,10 @@ dependencies {
     implementation("com.github.tiktok:tiktok-business-android-sdk:1.6.0")
     implementation(libs.play.services.fido)
     implementation(libs.androidx.glance)
+    // Declared only so MyApplication can init them off the startup path (Configuration.Provider, async EmojiCompat); same
+    // versions the graph already resolves (WorkManager via Glance, emoji2 via AppCompat/Compose), so nothing is upgraded.
+    implementation("androidx.work:work-runtime:2.7.1")
+    implementation("androidx.emoji2:emoji2:1.3.0")
     implementation(libs.identity.jvm)
     implementation("androidx.collection:collection-ktx:1.4.0")
 

@@ -11,6 +11,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <!-- No ads: Firebase Analytics (play-services-measurement-api) and the TikTok SDK still merge AD_ID in. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
+    <!-- No ad attribution either (owner): play-services-measurement-api merges the Privacy Sandbox ad-services permissions. -->
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -43,6 +46,25 @@
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Startup ANRs on low-end phones (Play Vitals, Dec 2026): androidx.startup ran WorkManager's WorkDatabase and
+             EmojiCompat's config on the main thread while the process was being bound, even when it was only started for
+             BOOT_COMPLETED. WorkManager now initialises on demand (MyApplication implements Configuration.Provider) and
+             EmojiCompat is loaded on a background thread from MyApplication. ProcessLifecycleInitializer stays. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
         </provider>
 
         <!-- Firebase Messaging Configuration -->
