@@ -14,9 +14,14 @@ import com.kreativekoala.riddleverse.lifecycle.FeedbackSignals
  * Answers go to https://kreativekoala.llc/api/feedback (HttpSink) with package, version, locale, answer and the optional text.
  */
 object EnjoyPrompt {
-    fun maybeShow(activity: Activity) {
+    /** Where the question was offered (sent with every event and answer). */
+    const val PLACEMENT_RESULT = "result_screen"
+    const val PLACEMENT_DAILY_RESULT = "daily_result"
+    const val PLACEMENT_HOME = "home"
+
+    fun maybeShow(activity: Activity, placement: String) {
         if (FeedbackSignals.promptThisProcess) return
-        if (Enjoy.maybeShow(activity)) FeedbackSignals.noteOtherPromptShown()
+        if (Enjoy.maybeShow(activity, placement)) FeedbackSignals.noteOtherPromptShown()
     }
 
     /** The module sends string params; `has_text` goes to analytics as a boolean. Never carries the typed text. */

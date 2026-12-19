@@ -221,7 +221,7 @@ class DailyCompletionActivity : AppCompatActivity() {
                     offerReminder = offerReminder
                 )
                 // The Play review ask: only on a result with nothing else asking for the player's attention.
-                AskForRatingWhenSettled { RatingMoments.busyReason(guestPromptDue, offerReminder) }
+                AskForRatingWhenSettled(EnjoyPrompt.PLACEMENT_RESULT) { RatingMoments.busyReason(guestPromptDue, offerReminder) }
                 // Gentle account nudge, a moment after the result is on screen. Always dismissible.
                 var promptVisible by rememberSaveable { mutableStateOf(false) }
                 LaunchedEffect(Unit) {

@@ -103,7 +103,7 @@ fun retrySkippedRatingAskOnHome(activity: ComponentActivity) {
             AnalyticsManager.getInstance()?.track(AnalyticsEvent(RatingMoments.HOME_RETRY_EVENT, emptyMap()))
             AppStartup.ensureRatingKit()
             RatingKit.askIfPending(activity)
-            EnjoyPrompt.maybeShow(activity)
+            EnjoyPrompt.maybeShow(activity, EnjoyPrompt.PLACEMENT_HOME)
         }
     }, RatingMoments.ASK_DELAY_MS)
 }
@@ -113,10 +113,11 @@ fun retrySkippedRatingAskOnHome(activity: ComponentActivity) {
  * returns why the screen is not free (ad, account nudge, reminder offer), or null when it is: a busy screen keeps the solve
  * waiting and logs [RatingMoments.SCREEN_BUSY_EVENT], so a skipped ask is visible in analytics. The skipped ask is retried
  * once this session on the next calm Home resume ([retrySkippedRatingAskOnHome]), or on the next free result screen.
- * A free screen then offers "Enjoying RiddleVerse?" ([EnjoyPrompt]), which stays away when the review flow was requested.
+ * A free screen then offers "Enjoying RiddleVerse?" ([EnjoyPrompt], recorded as [enjoyPlacement]), which stays away when
+ * the review flow was requested.
  */
 @Composable
-fun AskForRatingWhenSettled(busyReason: () -> String?) {
+fun AskForRatingWhenSettled(enjoyPlacement: String, busyReason: () -> String?) {
     val activity = LocalContext.current as? ComponentActivity ?: return
     LaunchedEffect(activity) {
         activity.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -127,7 +128,7 @@ fun AskForRatingWhenSettled(busyReason: () -> String?) {
                 AppStartup.ensureRatingKit()
                 RatingKit.askIfPending(activity)
                 // Same calm moment, after the review ask: shows only if the review flow was not requested this session.
-                EnjoyPrompt.maybeShow(activity)
+                EnjoyPrompt.maybeShow(activity, enjoyPlacement)
             } else {
                 RatingMoments.deferredAsk.noteBusy()
                 AnalyticsManager.getInstance()?.track(AnalyticsEvent(RatingMoments.SCREEN_BUSY_EVENT, mapOf("why" to busy)))

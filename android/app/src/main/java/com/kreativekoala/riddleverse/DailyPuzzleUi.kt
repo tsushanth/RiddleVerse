@@ -103,7 +103,7 @@ fun DailyResultScreen(record: DailySolveRecord, onDone: () -> Unit) {
     val now = rememberNowMillis()
     // Read before ReminderOfferCard counts itself as shown.
     val reminderOffered = remember { Retention.shouldOfferReminder(context) }
-    AskForRatingWhenSettled { RatingMoments.busyReason(signupPromptDue = false, reminderOffered = reminderOffered) }
+    AskForRatingWhenSettled(EnjoyPrompt.PLACEMENT_DAILY_RESULT) { RatingMoments.busyReason(signupPromptDue = false, reminderOffered = reminderOffered) }
 
     Column(
         Modifier.fillMaxSize().background(RvCanvas).statusBarsPadding().navigationBarsPadding()
