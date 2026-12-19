@@ -37,6 +37,13 @@ object FeedbackSignals {
     @Volatile private var returnDue = false
     @Volatile private var uiVisible = false
 
+    /** True once the "What kept you away?" check-in was granted, or another prompt ("Enjoying?") showed, in this process. */
+    @Volatile var promptThisProcess = false
+        private set
+
+    /** Another in-app question showed this process: the check-in waits for a later session (one question per session). */
+    fun noteOtherPromptShown() { promptThisProcess = true }
+
     private fun engine(context: Context): Signals? {
         signals?.let { return it }
         return try {
@@ -91,13 +98,13 @@ object FeedbackSignals {
      * this again after a delay; a quiet or busy denial keeps it due, any other denial (already asked, snoozed, too soon) ends it.
      */
     fun maybeRequestReturn(context: Context) {
-        if (!returnDue || !uiVisible || _pending.value != null) return
+        if (!returnDue || !uiVisible || _pending.value != null || promptThisProcess) return
         val e = engine(context) ?: return
         val r = try {
             e.requestPrompt(RiddleVerseSignals.TRIGGER_RETURN, Origin.AUTOMATIC, FormFamily.RETURN, PromptContext(ctx = buildCtx()))
         } catch (_: Throwable) { return }
         when (r) {
-            is PromptResult.Granted -> { returnDue = false; _pending.value = r.handle }
+            is PromptResult.Granted -> { returnDue = false; promptThisProcess = true; _pending.value = r.handle }
             is PromptResult.Denied -> if (r.reason !in setOf(DenyReason.SESSION_QUIET, DenyReason.NAVIGATION_QUIET, DenyReason.HOST_BUSY, DenyReason.PROMPT_ACTIVE)) {
                 Log.d(TAG, "return check-in not shown: ${r.reason}")
                 returnDue = false

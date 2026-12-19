@@ -210,6 +210,7 @@ dependencies {
     implementation(project(":crosspromokit"))
     implementation(project(":ratingkit"))
     implementation(project(":whatsnew"))
+    implementation(project(":enjoy"))
     implementation("com.github.tiktok:tiktok-business-android-sdk:1.6.0")
     implementation(libs.play.services.fido)
     implementation(libs.androidx.glance)

@@ -36,6 +36,8 @@ object RatingMoments {
     fun recordSolve(context: Context) {
         AppStartup.ensureRatingKit()
         RatingKit.recordSuccess(context)
+        // Same success moment counts towards "Enjoying RiddleVerse?" (3 sets on 3 days, or 5 sets).
+        com.kreativekoala.enjoy.Enjoy.recordSuccess(context)
     }
 
     /** Analytics name for a result screen that skipped the ask because something else held the player's attention. */
@@ -101,6 +103,7 @@ fun retrySkippedRatingAskOnHome(activity: ComponentActivity) {
             AnalyticsManager.getInstance()?.track(AnalyticsEvent(RatingMoments.HOME_RETRY_EVENT, emptyMap()))
             AppStartup.ensureRatingKit()
             RatingKit.askIfPending(activity)
+            EnjoyPrompt.maybeShow(activity)
         }
     }, RatingMoments.ASK_DELAY_MS)
 }
@@ -110,6 +113,7 @@ fun retrySkippedRatingAskOnHome(activity: ComponentActivity) {
  * returns why the screen is not free (ad, account nudge, reminder offer), or null when it is: a busy screen keeps the solve
  * waiting and logs [RatingMoments.SCREEN_BUSY_EVENT], so a skipped ask is visible in analytics. The skipped ask is retried
  * once this session on the next calm Home resume ([retrySkippedRatingAskOnHome]), or on the next free result screen.
+ * A free screen then offers "Enjoying RiddleVerse?" ([EnjoyPrompt]), which stays away when the review flow was requested.
  */
 @Composable
 fun AskForRatingWhenSettled(busyReason: () -> String?) {
@@ -122,6 +126,8 @@ fun AskForRatingWhenSettled(busyReason: () -> String?) {
                 RatingMoments.deferredAsk.noteAskedOnResultScreen()
                 AppStartup.ensureRatingKit()
                 RatingKit.askIfPending(activity)
+                // Same calm moment, after the review ask: shows only if the review flow was not requested this session.
+                EnjoyPrompt.maybeShow(activity)
             } else {
                 RatingMoments.deferredAsk.noteBusy()
                 AnalyticsManager.getInstance()?.track(AnalyticsEvent(RatingMoments.SCREEN_BUSY_EVENT, mapOf("why" to busy)))
