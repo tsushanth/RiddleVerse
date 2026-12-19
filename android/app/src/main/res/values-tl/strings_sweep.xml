@@ -351,7 +351,7 @@
     <string name="home_tier_free">Libre</string>
     <string name="home_tier_premium_monthly">Premium Buwanan</string>
     <string name="home_tier_premium_yearly">Premium Taunan</string>
-    <string name="home_premium_benefits">Walang limitasyong generation • Walang ad • Priyoridad na suporta</string>
+    <string name="home_premium_benefits">Walang limitasyong generation • Priyoridad na suporta</string>
     <string name="home_free_limits">10 generation bawat araw • 100 generation bawat buwan</string>
     <string name="home_support_feedback_title">Suporta at Feedback</string>
     <string name="home_rate_app_title">I-rate ang RiddleVerse</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/taon</string>
     <string name="onb_tier_benefit_all_types">Access sa lahat ng uri ng palaisipan</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d paggawa ng palaisipan bawat araw</string>
-    <string name="onb_tier_benefit_ad_supported">Karanasang may ad</string>
     <string name="onb_tier_benefit_earn_coins">Kumita ng barya sa paglalaro</string>
-    <string name="onb_tier_benefit_ad_free">Karanasang walang ad</string>
     <string name="onb_tier_benefit_coins">%1$d libreng barya bawat buwan + %2$d bonus sa pag-sign up</string>
     <string name="onb_tier_benefit_unlimited_gen">Walang limitasyong paggawa ng palaisipan</string>
     <string name="onb_tier_benefit_priority_support">Priyoridad na suporta</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Buwanan</string>
     <string name="done_limits_reset">Magre-reset ang mga limitasyon: %1$s</string>
     <string name="done_of_total">sa %1$d</string>
-    <string name="done_premium_perks_unlimited">Walang ad • Walang limitasyong generation • Priyoridad na pagproseso • Kanselahin anumang oras</string>
+    <string name="done_premium_perks_unlimited">Walang limitasyong generation • Priyoridad na pagproseso • Kanselahin anumang oras</string>
     <string name="done_minutes_unit">minuto</string>
     <string name="done_vs">laban sa</string>
     <string name="done_generation_unit">henerasyon</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Sinusuri...</string>
     <string name="done_try_now">Subukan Ngayon</string>
     <string name="done_check_progress">Tingnan ang Progreso</string>
-    <string name="done_premium_perks_short">Walang ad • Libreng barya kada buwan • Priyoridad na pagproseso</string>
+    <string name="done_premium_perks_short">Libreng barya kada buwan • Priyoridad na pagproseso</string>
     <string name="done_tired_of_waiting">Pagod ka na bang maghintay?</string>
     <string name="done_get_instant_with_premium">Makakuha ng instant na paggawa gamit ang Premium</string>
     <string name="done_rejection_title_failed">Tinanggihan ang Paksa</string>

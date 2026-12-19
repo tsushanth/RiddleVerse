@@ -352,7 +352,7 @@
     <string name="home_tier_free">ఉచితం</string>
     <string name="home_tier_premium_monthly">ప్రీమియం నెలవారీ</string>
     <string name="home_tier_premium_yearly">ప్రీమియం వార్షికం</string>
-    <string name="home_premium_benefits">అపరిమిత జనరేషన్లు • ప్రకటనలు లేవు • ప్రాధాన్య సపోర్ట్</string>
+    <string name="home_premium_benefits">అపరిమిత జనరేషన్లు • ప్రాధాన్య సపోర్ట్</string>
     <string name="home_free_limits">రోజుకు 10 జనరేషన్లు • నెలకు 100 జనరేషన్లు</string>
     <string name="home_support_feedback_title">సపోర్ట్ &amp; అభిప్రాయం</string>
     <string name="home_rate_app_title">RiddleVerse కు రేటింగ్ ఇవ్వండి</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/సంవత్సరం</string>
     <string name="onb_tier_benefit_all_types">అన్ని రకాల పజిల్స్‌కు యాక్సెస్</string>
     <string name="onb_tier_benefit_gen_per_day">రోజుకు %1$d పజిల్ జనరేషన్‌లు</string>
-    <string name="onb_tier_benefit_ad_supported">ప్రకటనలతో కూడిన అనుభవం</string>
     <string name="onb_tier_benefit_earn_coins">ఆడటం ద్వారా నాణేలు సంపాదించండి</string>
-    <string name="onb_tier_benefit_ad_free">ప్రకటనలు లేని అనుభవం</string>
     <string name="onb_tier_benefit_coins">ప్రతి నెలా %1$d ఉచిత నాణేలు + సైన్అప్‌పై %2$d బోనస్</string>
     <string name="onb_tier_benefit_unlimited_gen">అపరిమిత పజిల్ జనరేషన్‌లు</string>
     <string name="onb_tier_benefit_priority_support">ప్రాధాన్యత సపోర్ట్</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">నెలవారీ</string>
     <string name="done_limits_reset">పరిమితులు రీసెట్ అయ్యే సమయం: %1$s</string>
     <string name="done_of_total">మొత్తం %1$d లో</string>
-    <string name="done_premium_perks_unlimited">ప్రకటనలు లేవు • అపరిమిత జనరేషన్లు • ప్రాధాన్యత ప్రాసెసింగ్ • ఎప్పుడైనా రద్దు చేయండి</string>
+    <string name="done_premium_perks_unlimited">అపరిమిత జనరేషన్లు • ప్రాధాన్యత ప్రాసెసింగ్ • ఎప్పుడైనా రద్దు చేయండి</string>
     <string name="done_minutes_unit">నిమిషాలు</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">జనరేషన్</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">తనిఖీ చేస్తోంది...</string>
     <string name="done_try_now">ఇప్పుడే ప్రయత్నించండి</string>
     <string name="done_check_progress">పురోగతిని తనిఖీ చేయండి</string>
-    <string name="done_premium_perks_short">ప్రకటనలు లేవు • ప్రతి నెలా ఉచిత కాయిన్లు • ప్రాధాన్యత ప్రాసెసింగ్</string>
+    <string name="done_premium_perks_short">ప్రతి నెలా ఉచిత కాయిన్లు • ప్రాధాన్యత ప్రాసెసింగ్</string>
     <string name="done_tired_of_waiting">వేచి ఉండి విసిగిపోయారా?</string>
     <string name="done_get_instant_with_premium">Premium తో తక్షణమే జనరేట్ చేసుకోండి</string>
     <string name="done_rejection_title_failed">అంశం తిరస్కరించబడింది</string>

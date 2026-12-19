@@ -351,7 +351,7 @@
     <string name="home_tier_free">Δωρεάν</string>
     <string name="home_tier_premium_monthly">Premium μηνιαίο</string>
     <string name="home_tier_premium_yearly">Premium ετήσιο</string>
-    <string name="home_premium_benefits">Απεριόριστες δημιουργίες • Χωρίς διαφημίσεις • Προτεραιότητα στην υποστήριξη</string>
+    <string name="home_premium_benefits">Απεριόριστες δημιουργίες • Προτεραιότητα στην υποστήριξη</string>
     <string name="home_free_limits">10 ημερήσιες δημιουργίες • 100 μηνιαίες δημιουργίες</string>
     <string name="home_support_feedback_title">Υποστήριξη και σχόλια</string>
     <string name="home_rate_app_title">Βαθμολογήστε το RiddleVerse</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/έτος</string>
     <string name="onb_tier_benefit_all_types">Πρόσβαση σε όλους τους τύπους γρίφων</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d δημιουργίες γρίφων την ημέρα</string>
-    <string name="onb_tier_benefit_ad_supported">Εμπειρία με διαφημίσεις</string>
     <string name="onb_tier_benefit_earn_coins">Κερδίστε νομίσματα παίζοντας</string>
-    <string name="onb_tier_benefit_ad_free">Εμπειρία χωρίς διαφημίσεις</string>
     <string name="onb_tier_benefit_coins">%1$d δωρεάν νομίσματα κάθε μήνα + %2$d μπόνους κατά την εγγραφή</string>
     <string name="onb_tier_benefit_unlimited_gen">Απεριόριστες δημιουργίες γρίφων</string>
     <string name="onb_tier_benefit_priority_support">Προτεραιότητα στην υποστήριξη</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Μηνιαία</string>
     <string name="done_limits_reset">Επαναφορά ορίων: %1$s</string>
     <string name="done_of_total">από %1$d</string>
-    <string name="done_premium_perks_unlimited">Χωρίς διαφημίσεις • Απεριόριστες δημιουργίες • Προτεραιότητα επεξεργασίας • Ακύρωση ανά πάσα στιγμή</string>
+    <string name="done_premium_perks_unlimited">Απεριόριστες δημιουργίες • Προτεραιότητα επεξεργασίας • Ακύρωση ανά πάσα στιγμή</string>
     <string name="done_minutes_unit">λεπτά</string>
     <string name="done_vs">έναντι</string>
     <string name="done_generation_unit">δημιουργία</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Έλεγχος...</string>
     <string name="done_try_now">Δοκιμάστε τώρα</string>
     <string name="done_check_progress">Έλεγχος προόδου</string>
-    <string name="done_premium_perks_short">Χωρίς διαφημίσεις • Δωρεάν νομίσματα κάθε μήνα • Προτεραιότητα επεξεργασίας</string>
+    <string name="done_premium_perks_short">Δωρεάν νομίσματα κάθε μήνα • Προτεραιότητα επεξεργασίας</string>
     <string name="done_tired_of_waiting">Κουραστήκατε να περιμένετε;</string>
     <string name="done_get_instant_with_premium">Αποκτήστε άμεση δημιουργία με το Premium</string>
     <string name="done_rejection_title_failed">Το θέμα απορρίφθηκε</string>

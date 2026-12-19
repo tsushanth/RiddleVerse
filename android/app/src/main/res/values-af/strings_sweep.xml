@@ -352,7 +352,7 @@
     <string name="home_tier_free">Gratis</string>
     <string name="home_tier_premium_monthly">Premium Maandeliks</string>
     <string name="home_tier_premium_yearly">Premium Jaarliks</string>
-    <string name="home_premium_benefits">Onbeperkte generasies • Geen advertensies nie • Voorrangondersteuning</string>
+    <string name="home_premium_benefits">Onbeperkte generasies • Voorrangondersteuning</string>
     <string name="home_free_limits">10 daaglikse generasies • 100 maandelikse generasies</string>
     <string name="home_support_feedback_title">Ondersteuning &amp; Terugvoer</string>
     <string name="home_rate_app_title">Gradeer RiddleVerse</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/jaar</string>
     <string name="onb_tier_benefit_all_types">Toegang tot alle raaiseltipes</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d raaisels kan per dag geskep word</string>
-    <string name="onb_tier_benefit_ad_supported">Ervaring met advertensies</string>
     <string name="onb_tier_benefit_earn_coins">Verdien muntstukke deur te speel</string>
-    <string name="onb_tier_benefit_ad_free">Ervaring sonder advertensies</string>
     <string name="onb_tier_benefit_coins">%1$d gratis muntstukke elke maand + %2$d bonus by aanmelding</string>
     <string name="onb_tier_benefit_unlimited_gen">Onbeperkte raaiselskepping</string>
     <string name="onb_tier_benefit_priority_support">Voorkeurondersteuning</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Maandeliks</string>
     <string name="done_limits_reset">Limiete herstel: %1$s</string>
     <string name="done_of_total">van %1$d</string>
-    <string name="done_premium_perks_unlimited">Geen advertensies • Onbeperkte generering • Voorkeurverwerking • Kanselleer enige tyd</string>
+    <string name="done_premium_perks_unlimited">Onbeperkte generering • Voorkeurverwerking • Kanselleer enige tyd</string>
     <string name="done_minutes_unit">minute</string>
     <string name="done_vs">teen</string>
     <string name="done_generation_unit">generering</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Kontroleer tans...</string>
     <string name="done_try_now">Probeer nou</string>
     <string name="done_check_progress">Kontroleer vordering</string>
-    <string name="done_premium_perks_short">Geen advertensies • Gratis munte maandeliks • Voorkeurverwerking</string>
+    <string name="done_premium_perks_short">Gratis munte maandeliks • Voorkeurverwerking</string>
     <string name="done_tired_of_waiting">Moeg daarvoor om te wag?</string>
     <string name="done_get_instant_with_premium">Kry onmiddellike generering met Premium</string>
     <string name="done_rejection_title_failed">Onderwerp afgekeur</string>

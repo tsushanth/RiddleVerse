@@ -203,7 +203,7 @@
     <string name="instant">Direkt</string>
     <string name="premium_member">Premiummedlem</string>
     <string name="upgrade_now">Uppgradera nu</string>
-    <string name="upgrade_for_unlimited">Skapa och spela obegränsat. Inga annonser.</string>
+    <string name="upgrade_for_unlimited">Skapa och spela obegränsat.</string>
     <string name="game_settings">Spelinställningar</string>
     <string name="difficulty_level">Svårighetsgrad</string>
     <string name="game_mode">Spelläge</string>

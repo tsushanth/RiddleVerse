@@ -351,7 +351,7 @@
     <string name="home_tier_free">Gratis</string>
     <string name="home_tier_premium_monthly">Premium månadsvis</string>
     <string name="home_tier_premium_yearly">Premium årsvis</string>
-    <string name="home_premium_benefits">Obegränsad generering • Inga annonser • Prioriterad support</string>
+    <string name="home_premium_benefits">Obegränsad generering • Prioriterad support</string>
     <string name="home_free_limits">10 genereringar per dag • 100 genereringar per månad</string>
     <string name="home_support_feedback_title">Support och feedback</string>
     <string name="home_rate_app_title">Betygsätt RiddleVerse</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/år</string>
     <string name="onb_tier_benefit_all_types">Tillgång till alla pusseltyper</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d pussel genereras per dag</string>
-    <string name="onb_tier_benefit_ad_supported">Annonsfinansierad upplevelse</string>
     <string name="onb_tier_benefit_earn_coins">Tjäna mynt genom att spela</string>
-    <string name="onb_tier_benefit_ad_free">Annonsfri upplevelse</string>
     <string name="onb_tier_benefit_coins">%1$d gratis mynt varje månad + %2$d i bonus vid registrering</string>
     <string name="onb_tier_benefit_unlimited_gen">Obegränsad pusselgenerering</string>
     <string name="onb_tier_benefit_priority_support">Prioriterad support</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Månadsvis</string>
     <string name="done_limits_reset">Gränserna återställs: %1$s</string>
     <string name="done_of_total">av %1$d</string>
-    <string name="done_premium_perks_unlimited">Inga annonser • Obegränsad generering • Prioriterad hantering • Avsluta när du vill</string>
+    <string name="done_premium_perks_unlimited">Obegränsad generering • Prioriterad hantering • Avsluta när du vill</string>
     <string name="done_minutes_unit">minuter</string>
     <string name="done_vs">mot</string>
     <string name="done_generation_unit">generering</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Kontrollerar...</string>
     <string name="done_try_now">Försök nu</string>
     <string name="done_check_progress">Kontrollera status</string>
-    <string name="done_premium_perks_short">Inga annonser • Gratis mynt varje månad • Prioriterad hantering</string>
+    <string name="done_premium_perks_short">Gratis mynt varje månad • Prioriterad hantering</string>
     <string name="done_tired_of_waiting">Less på att vänta?</string>
     <string name="done_get_instant_with_premium">Få direkt generering med Premium</string>
     <string name="done_rejection_title_failed">Ämnet avvisades</string>

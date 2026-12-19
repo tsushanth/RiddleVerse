@@ -358,7 +358,7 @@
     <string name="home_tier_free">Gratuït</string>
     <string name="home_tier_premium_monthly">Premium mensual</string>
     <string name="home_tier_premium_yearly">Premium anual</string>
-    <string name="home_premium_benefits">Generacions il·limitades • Sense anuncis • Assistència prioritària</string>
+    <string name="home_premium_benefits">Generacions il·limitades • Assistència prioritària</string>
     <string name="home_free_limits">10 generacions diàries • 100 generacions mensuals</string>
     <string name="home_support_feedback_title">Assistència i comentaris</string>
     <string name="home_rate_app_title">Valora RiddleVerse</string>
@@ -510,9 +510,7 @@
     <string name="onb_tier_price_yearly">$24.99/any</string>
     <string name="onb_tier_benefit_all_types">Accés a tots els tipus de trencaclosques</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d generacions de trencaclosques al dia</string>
-    <string name="onb_tier_benefit_ad_supported">Experiència amb anuncis</string>
     <string name="onb_tier_benefit_earn_coins">Guanya monedes jugant</string>
-    <string name="onb_tier_benefit_ad_free">Experiència sense anuncis</string>
     <string name="onb_tier_benefit_coins">%1$d monedes gratuïtes cada mes + %2$d de bonificació en registrar-te</string>
     <string name="onb_tier_benefit_unlimited_gen">Generacions de trencaclosques il·limitades</string>
     <string name="onb_tier_benefit_priority_support">Assistència prioritària</string>
@@ -1605,7 +1603,7 @@
     <string name="done_usage_monthly">Mensual</string>
     <string name="done_limits_reset">Reinici dels límits: %1$s</string>
     <string name="done_of_total">de %1$d</string>
-    <string name="done_premium_perks_unlimited">Sense anuncis • Generacions il·limitades • Processament prioritari • Cancel·la quan vulguis</string>
+    <string name="done_premium_perks_unlimited">Generacions il·limitades • Processament prioritari • Cancel·la quan vulguis</string>
     <string name="done_minutes_unit">minuts</string>
     <string name="done_vs">contra</string>
     <string name="done_generation_unit">generació</string>
@@ -1629,7 +1627,7 @@
     <string name="done_checking">Comprovant...</string>
     <string name="done_try_now">Prova-ho ara</string>
     <string name="done_check_progress">Consulta el progrés</string>
-    <string name="done_premium_perks_short">Sense anuncis • Monedes gratis cada mes • Processament prioritari</string>
+    <string name="done_premium_perks_short">Monedes gratis cada mes • Processament prioritari</string>
     <string name="done_tired_of_waiting">Estàs cansat d\'esperar?</string>
     <string name="done_get_instant_with_premium">Aconsegueix la generació instantània amb Premium</string>
     <string name="done_rejection_title_failed">Tema rebutjat</string>

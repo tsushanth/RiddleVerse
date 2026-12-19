@@ -282,7 +282,6 @@ fun DailyCompletionScreen(
     onReturnHome: () -> Unit,
     onViewLeaderboard: (String) -> Unit = { },
     onStartPuzzle: (String, String) -> Unit = { _, _ -> },
-    showAdBeforeNavigation: ((() -> Unit) -> Unit)? = null,
     isGroupCompletion: Boolean,
     sourceGroupName: String?,
     offerReminder: Boolean = false
@@ -339,19 +338,10 @@ fun DailyCompletionScreen(
                     adaptationInfo = adaptationInfo,
                     isGroupCompletion = isGroupCompletion,      // Pass to success content
                     sourceGroupName = sourceGroupName,          // Pass group name
-                    onViewLeaderboard = { puzzleId ->
-                        showAdBeforeNavigation?.invoke { onViewLeaderboard(puzzleId) }
-                            ?: onViewLeaderboard(puzzleId)
-                    },
-                    onStartPuzzle = { puzzleType, difficulty ->
-                        showAdBeforeNavigation?.invoke { onStartPuzzle(puzzleType, difficulty) }
-                            ?: onStartPuzzle(puzzleType, difficulty)
-                    },
+                    onViewLeaderboard = onViewLeaderboard,
+                    onStartPuzzle = onStartPuzzle,
                     onCreateRemix = { showRemixSheet = true },
-                    onReturnHome = {
-                        showAdBeforeNavigation?.invoke { onReturnHome() }
-                            ?: onReturnHome()
-                    },
+                    onReturnHome = onReturnHome,
                     offerReminder = offerReminder
                 )
             }

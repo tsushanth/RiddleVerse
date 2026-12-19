@@ -358,7 +358,7 @@
     <string name="home_tier_free">Bezmaksas</string>
     <string name="home_tier_premium_monthly">Premium mēneša abonements</string>
     <string name="home_tier_premium_yearly">Premium gada abonements</string>
-    <string name="home_premium_benefits">Neierobežotas ģenerēšanas • Bez reklāmām • Prioritārs atbalsts</string>
+    <string name="home_premium_benefits">Neierobežotas ģenerēšanas • Prioritārs atbalsts</string>
     <string name="home_free_limits">10 ģenerēšanas dienā • 100 ģenerēšanas mēnesī</string>
     <string name="home_support_feedback_title">Atbalsts un atsauksmes</string>
     <string name="home_rate_app_title">Novērtēt RiddleVerse</string>
@@ -510,9 +510,7 @@
     <string name="onb_tier_price_yearly">$24.99/gadā</string>
     <string name="onb_tier_benefit_all_types">Piekļuve visiem mīklu veidiem</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d mīklu izveides dienā</string>
-    <string name="onb_tier_benefit_ad_supported">Pieredze ar reklāmām</string>
     <string name="onb_tier_benefit_earn_coins">Pelniet monētas spēlējot</string>
-    <string name="onb_tier_benefit_ad_free">Pieredze bez reklāmām</string>
     <string name="onb_tier_benefit_coins">%1$d bezmaksas monētas katru mēnesi + %2$d bonuss reģistrējoties</string>
     <string name="onb_tier_benefit_unlimited_gen">Neierobežota mīklu izveide</string>
     <string name="onb_tier_benefit_priority_support">Prioritārs atbalsts</string>
@@ -1605,7 +1603,7 @@
     <string name="done_usage_monthly">Mēnesī</string>
     <string name="done_limits_reset">Ierobežojumi tiks atiestatīti: %1$s</string>
     <string name="done_of_total">no %1$d</string>
-    <string name="done_premium_perks_unlimited">Bez reklāmām • Neierobežota ģenerēšana • Prioritāra apstrāde • Atcelšana jebkurā laikā</string>
+    <string name="done_premium_perks_unlimited">Neierobežota ģenerēšana • Prioritāra apstrāde • Atcelšana jebkurā laikā</string>
     <string name="done_minutes_unit">minūtes</string>
     <string name="done_vs">pret</string>
     <string name="done_generation_unit">ģenerēšana</string>
@@ -1629,7 +1627,7 @@
     <string name="done_checking">Notiek pārbaude...</string>
     <string name="done_try_now">Mēģināt tūlīt</string>
     <string name="done_check_progress">Pārbaudīt progresu</string>
-    <string name="done_premium_perks_short">Bez reklāmām • Ikmēneša bezmaksas monētas • Prioritāra apstrāde</string>
+    <string name="done_premium_perks_short">Ikmēneša bezmaksas monētas • Prioritāra apstrāde</string>
     <string name="done_tired_of_waiting">Apnicis gaidīt?</string>
     <string name="done_get_instant_with_premium">Iegūstiet tūlītēju ģenerēšanu ar Premium</string>
     <string name="done_rejection_title_failed">Tēma noraidīta</string>

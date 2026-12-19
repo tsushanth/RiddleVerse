@@ -1,8 +1,7 @@
 {
   "_note": "Per-file count of hard-coded user-visible English literals in src/main. NoHardcodedUiStringsTest fails if a count rises or a new file adds any. Lower counts are fine. Regenerate deliberately with scripts/update-hardcoded-baseline.sh; see docs/hardcoded-ui-strings-guard.md.",
-  "total": 1712,
+  "total": 1706,
   "files": {
-    "src/main/java/com/kreativekoala/riddleverse/AdManager.kt": {"count": 6, "h": ["5ac9bba2", "9c0ce279", "cb0adcfa", "d16c84df", "f5bfb53b", "f5bfb53b"]},
     "src/main/java/com/kreativekoala/riddleverse/AdaptiveAveragePuzzleScreen.kt": {"count": 3, "h": ["59174c67", "efea3b10", "f77c3547"]},
     "src/main/java/com/kreativekoala/riddleverse/AdaptiveColorShapeMatchingPuzzleScreen.kt": {"count": 4, "h": ["000009c1", "8e9a3b05", "98f6d11d", "c905ebde"]},
     "src/main/java/com/kreativekoala/riddleverse/AdaptiveColorTextMatchingPuzzleScreen.kt": {"count": 24, "h": ["000009c1", "000156c7", "05c489c0", "0c517dc1", "0e170554", "166932b0", "166932b0", "166932b0", "3b2b4bb9", "622063b7", "7d8085fc", "80af713a", "8765e223", "8765e223", "973697cc", "99a712ba", "a1997bfc", "a65c6743", "a75a5591", "aa12412f", "bfdb3708", "cedd8ddb", "cedd8ddb", "ff3a8bb7"]},

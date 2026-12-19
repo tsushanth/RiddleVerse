@@ -345,7 +345,7 @@
     <string name="home_tier_free">無料</string>
     <string name="home_tier_premium_monthly">プレミアム月額</string>
     <string name="home_tier_premium_yearly">プレミアム年額</string>
-    <string name="home_premium_benefits">生成し放題 • 広告なし • 優先サポート</string>
+    <string name="home_premium_benefits">生成し放題 • 優先サポート</string>
     <string name="home_free_limits">1日10回の生成 • 月100回の生成</string>
     <string name="home_support_feedback_title">サポートとフィードバック</string>
     <string name="home_rate_app_title">RiddleVerseを評価</string>
@@ -497,9 +497,7 @@
     <string name="onb_tier_price_yearly">$24.99/年</string>
     <string name="onb_tier_benefit_all_types">すべてのパズルの種類を利用可能</string>
     <string name="onb_tier_benefit_gen_per_day">1日%1$d回のパズル生成</string>
-    <string name="onb_tier_benefit_ad_supported">広告つき</string>
     <string name="onb_tier_benefit_earn_coins">プレイでコインを獲得</string>
-    <string name="onb_tier_benefit_ad_free">広告なし</string>
     <string name="onb_tier_benefit_coins">毎月%1$dコインを無料プレゼント＋登録ボーナス%2$dコイン</string>
     <string name="onb_tier_benefit_unlimited_gen">パズルを無制限に生成</string>
     <string name="onb_tier_benefit_priority_support">優先サポート</string>
@@ -1494,7 +1492,7 @@
     <string name="done_usage_monthly">月間</string>
     <string name="done_limits_reset">上限のリセット：%1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">広告なし • 生成し放題 • 優先処理 • いつでも解約可能</string>
+    <string name="done_premium_perks_unlimited">生成し放題 • 優先処理 • いつでも解約可能</string>
     <string name="done_minutes_unit">分</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">生成</string>
@@ -1518,7 +1516,7 @@
     <string name="done_checking">確認中...</string>
     <string name="done_try_now">今すぐ試す</string>
     <string name="done_check_progress">進捗を確認</string>
-    <string name="done_premium_perks_short">広告なし • 毎月無料コイン • 優先処理</string>
+    <string name="done_premium_perks_short">毎月無料コイン • 優先処理</string>
     <string name="done_tired_of_waiting">待つのに疲れた？</string>
     <string name="done_get_instant_with_premium">プレミアムなら、すぐに生成できます</string>
     <string name="done_rejection_title_failed">トピックが拒否されました</string>

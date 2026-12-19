@@ -352,7 +352,7 @@
     <string name="home_tier_free">Pulsuz</string>
     <string name="home_tier_premium_monthly">Aylıq Premium</string>
     <string name="home_tier_premium_yearly">İllik Premium</string>
-    <string name="home_premium_benefits">Limitsiz yaratma • Reklamsız • Prioritet dəstək</string>
+    <string name="home_premium_benefits">Limitsiz yaratma • Prioritet dəstək</string>
     <string name="home_free_limits">Gündə 10 yaratma • Ayda 100 yaratma</string>
     <string name="home_support_feedback_title">Dəstək və rəy</string>
     <string name="home_rate_app_title">RiddleVerse tətbiqini qiymətləndirin</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/il</string>
     <string name="onb_tier_benefit_all_types">Bütün tapmaca növlərinə giriş</string>
     <string name="onb_tier_benefit_gen_per_day">Gündə %1$d tapmaca yaratma</string>
-    <string name="onb_tier_benefit_ad_supported">Reklamlı təcrübə</string>
     <string name="onb_tier_benefit_earn_coins">Oyun zamanı sikkə qazanın</string>
-    <string name="onb_tier_benefit_ad_free">Reklamsız təcrübə</string>
     <string name="onb_tier_benefit_coins">Hər ay %1$d pulsuz sikkə + qeydiyyatda %2$d bonus</string>
     <string name="onb_tier_benefit_unlimited_gen">Limitsiz tapmaca yaratma</string>
     <string name="onb_tier_benefit_priority_support">Prioritet dəstək</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Aylıq</string>
     <string name="done_limits_reset">Limitlər sıfırlanır: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">Reklamsız • Limitsiz yaratma • Prioritet emal • İstənilən vaxt ləğv edin</string>
+    <string name="done_premium_perks_unlimited">Limitsiz yaratma • Prioritet emal • İstənilən vaxt ləğv edin</string>
     <string name="done_minutes_unit">dəqiqə</string>
     <string name="done_vs">qarşı</string>
     <string name="done_generation_unit">yaratma</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Yoxlanılır...</string>
     <string name="done_try_now">İndi sına</string>
     <string name="done_check_progress">Gedişatı yoxla</string>
-    <string name="done_premium_perks_short">Reklamsız • Aylıq pulsuz sikkələr • Prioritet emal</string>
+    <string name="done_premium_perks_short">Aylıq pulsuz sikkələr • Prioritet emal</string>
     <string name="done_tired_of_waiting">Gözləməkdən yoruldunuz?</string>
     <string name="done_get_instant_with_premium">Premium ilə ani yaratma əldə edin</string>
     <string name="done_rejection_title_failed">Mövzu rədd edildi</string>

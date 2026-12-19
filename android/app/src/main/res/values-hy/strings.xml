@@ -202,7 +202,7 @@
     <string name="instant">Ակնթարթորեն</string>
     <string name="premium_member">Պրեմիում անդամ</string>
     <string name="upgrade_now">Թարմացնել հիմա</string>
-    <string name="upgrade_for_unlimited">Ստեղծեք և խաղացեք առանց սահմանափակումների։ Առանց գովազդի։</string>
+    <string name="upgrade_for_unlimited">Ստեղծեք և խաղացեք առանց սահմանափակումների։</string>
     <string name="game_settings">Խաղի կարգավորումներ</string>
     <string name="difficulty_level">Բարդության մակարդակ</string>
     <string name="game_mode">Խաղի ռեժիմ</string>

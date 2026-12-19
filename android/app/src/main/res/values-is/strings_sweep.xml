@@ -352,7 +352,7 @@
     <string name="home_tier_free">Ókeypis</string>
     <string name="home_tier_premium_monthly">Premium mánaðarlega</string>
     <string name="home_tier_premium_yearly">Premium árlega</string>
-    <string name="home_premium_benefits">Ótakmörkuð gerð • Engar auglýsingar • Forgangsaðstoð</string>
+    <string name="home_premium_benefits">Ótakmörkuð gerð • Forgangsaðstoð</string>
     <string name="home_free_limits">10 gerðir á dag • 100 gerðir á mánuði</string>
     <string name="home_support_feedback_title">Aðstoð og endurgjöf</string>
     <string name="home_rate_app_title">Gefa RiddleVerse einkunn</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/ár</string>
     <string name="onb_tier_benefit_all_types">Aðgangur að öllum gerðum þrauta</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d þrautir búnar til á dag</string>
-    <string name="onb_tier_benefit_ad_supported">Upplifun með auglýsingum</string>
     <string name="onb_tier_benefit_earn_coins">Vinndu þér inn mynt með því að spila</string>
-    <string name="onb_tier_benefit_ad_free">Upplifun án auglýsinga</string>
     <string name="onb_tier_benefit_coins">%1$d ókeypis mynt í hverjum mánuði + %2$d í bónus við skráningu</string>
     <string name="onb_tier_benefit_unlimited_gen">Ótakmörkuð gerð þrauta</string>
     <string name="onb_tier_benefit_priority_support">Forgangsaðstoð</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Mánaðarlega</string>
     <string name="done_limits_reset">Mörk endurstillast: %1$s</string>
     <string name="done_of_total">af %1$d</string>
-    <string name="done_premium_perks_unlimited">Engar auglýsingar • Ótakmörkuð gerð • Forgangsvinnsla • Hægt að segja upp hvenær sem er</string>
+    <string name="done_premium_perks_unlimited">Ótakmörkuð gerð • Forgangsvinnsla • Hægt að segja upp hvenær sem er</string>
     <string name="done_minutes_unit">mínútur</string>
     <string name="done_vs">á móti</string>
     <string name="done_generation_unit">gerð</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Athuga...</string>
     <string name="done_try_now">Prófa núna</string>
     <string name="done_check_progress">Athuga framvindu</string>
-    <string name="done_premium_perks_short">Engar auglýsingar • Ókeypis mynt mánaðarlega • Forgangsvinnsla</string>
+    <string name="done_premium_perks_short">Ókeypis mynt mánaðarlega • Forgangsvinnsla</string>
     <string name="done_tired_of_waiting">Þreytt(ur) á biðinni?</string>
     <string name="done_get_instant_with_premium">Fáðu tafarlausa gerð með Premium</string>
     <string name="done_rejection_title_failed">Efni hafnað</string>

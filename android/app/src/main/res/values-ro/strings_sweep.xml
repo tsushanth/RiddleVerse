@@ -357,7 +357,7 @@
     <string name="home_tier_free">Gratuit</string>
     <string name="home_tier_premium_monthly">Premium lunar</string>
     <string name="home_tier_premium_yearly">Premium anual</string>
-    <string name="home_premium_benefits">Generări nelimitate • Fără reclame • Asistență prioritară</string>
+    <string name="home_premium_benefits">Generări nelimitate • Asistență prioritară</string>
     <string name="home_free_limits">10 generări zilnice • 100 de generări lunare</string>
     <string name="home_support_feedback_title">Asistență și feedback</string>
     <string name="home_rate_app_title">Evaluează RiddleVerse</string>
@@ -509,9 +509,7 @@
     <string name="onb_tier_price_yearly">$24.99/an</string>
     <string name="onb_tier_benefit_all_types">Acces la toate tipurile de puzzle-uri</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d generări de puzzle-uri pe zi</string>
-    <string name="onb_tier_benefit_ad_supported">Experiență cu reclame</string>
     <string name="onb_tier_benefit_earn_coins">Câștigă monede jucând</string>
-    <string name="onb_tier_benefit_ad_free">Experiență fără reclame</string>
     <string name="onb_tier_benefit_coins">%1$d monede gratuite în fiecare lună + %2$d bonus la înregistrare</string>
     <string name="onb_tier_benefit_unlimited_gen">Generări nelimitate de puzzle-uri</string>
     <string name="onb_tier_benefit_priority_support">Asistență prioritară</string>
@@ -1604,7 +1602,7 @@
     <string name="done_usage_monthly">Lunar</string>
     <string name="done_limits_reset">Limitele se resetează: %1$s</string>
     <string name="done_of_total">din %1$d</string>
-    <string name="done_premium_perks_unlimited">Fără reclame • Generări nelimitate • Procesare prioritară • Anulezi oricând</string>
+    <string name="done_premium_perks_unlimited">Generări nelimitate • Procesare prioritară • Anulezi oricând</string>
     <string name="done_minutes_unit">minute</string>
     <string name="done_vs">vs.</string>
     <string name="done_generation_unit">generare</string>
@@ -1628,7 +1626,7 @@
     <string name="done_checking">Se verifică...</string>
     <string name="done_try_now">Încearcă acum</string>
     <string name="done_check_progress">Verifică progresul</string>
-    <string name="done_premium_perks_short">Fără reclame • Monede gratuite lunar • Procesare prioritară</string>
+    <string name="done_premium_perks_short">Monede gratuite lunar • Procesare prioritară</string>
     <string name="done_tired_of_waiting">Te-ai săturat să aștepți?</string>
     <string name="done_get_instant_with_premium">Obține generare instantanee cu Premium</string>
     <string name="done_rejection_title_failed">Subiect respins</string>

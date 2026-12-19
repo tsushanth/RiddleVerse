@@ -351,7 +351,7 @@
     <string name="home_tier_free">Free</string>
     <string name="home_tier_premium_monthly">Premium Monthly</string>
     <string name="home_tier_premium_yearly">Premium Yearly</string>
-    <string name="home_premium_benefits">Unlimited generations • No ads • Priority support</string>
+    <string name="home_premium_benefits">Unlimited generations • Priority support</string>
     <string name="home_free_limits">10 daily generations • 100 monthly generations</string>
     <string name="home_support_feedback_title">Support &amp; Feedback</string>
     <string name="home_rate_app_title">Rate RiddleVerse</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/year</string>
     <string name="onb_tier_benefit_all_types">Access to all puzzle types</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d puzzle generations per day</string>
-    <string name="onb_tier_benefit_ad_supported">Ad-supported experience</string>
     <string name="onb_tier_benefit_earn_coins">Earn coins through gameplay</string>
-    <string name="onb_tier_benefit_ad_free">Ad-free experience</string>
     <string name="onb_tier_benefit_coins">%1$d free coins every month + %2$d bonus on signup</string>
     <string name="onb_tier_benefit_unlimited_gen">Unlimited puzzle generations</string>
     <string name="onb_tier_benefit_priority_support">Priority support</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Monthly</string>
     <string name="done_limits_reset">Limits reset: %1$s</string>
     <string name="done_of_total">of %1$d</string>
-    <string name="done_premium_perks_unlimited">No ads • Unlimited generations • Priority processing • Cancel anytime</string>
+    <string name="done_premium_perks_unlimited">Unlimited generations • Priority processing • Cancel anytime</string>
     <string name="done_minutes_unit">minutes</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">generation</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Checking...</string>
     <string name="done_try_now">Try Now</string>
     <string name="done_check_progress">Check Progress</string>
-    <string name="done_premium_perks_short">No ads • Free coins monthly • Priority processing</string>
+    <string name="done_premium_perks_short">Free coins monthly • Priority processing</string>
     <string name="done_tired_of_waiting">Tired of waiting?</string>
     <string name="done_get_instant_with_premium">Get instant generation with Premium</string>
     <string name="done_rejection_title_failed">Topic Rejected</string>

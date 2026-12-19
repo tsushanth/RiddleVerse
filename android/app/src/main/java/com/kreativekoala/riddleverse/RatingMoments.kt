@@ -42,13 +42,11 @@ object RatingMoments {
     const val SCREEN_BUSY_EVENT = "rating_screen_busy"
 
     /** Busy reasons, sent as the `why` param of [SCREEN_BUSY_EVENT]. */
-    const val BUSY_AD = "ad"
     const val BUSY_SIGNUP_PROMPT = "signup_prompt"
     const val BUSY_REMINDER_OFFER = "reminder_offer"
 
     /** First thing holding the result screen, or null when it is free for the review ask. */
-    fun busyReason(showingAd: Boolean, signupPromptDue: Boolean, reminderOffered: Boolean): String? = when {
-        showingAd -> BUSY_AD
+    fun busyReason(signupPromptDue: Boolean, reminderOffered: Boolean): String? = when {
         signupPromptDue -> BUSY_SIGNUP_PROMPT
         reminderOffered -> BUSY_REMINDER_OFFER
         else -> null

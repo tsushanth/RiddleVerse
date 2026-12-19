@@ -352,7 +352,7 @@
     <string name="home_tier_free">නොමිලේ</string>
     <string name="home_tier_premium_monthly">මාසික ප්‍රීමියම්</string>
     <string name="home_tier_premium_yearly">වාර්ෂික ප්‍රීමියම්</string>
-    <string name="home_premium_benefits">අසීමිත උත්පාදන • දැන්වීම් නැත • ප්‍රමුඛ සහාය</string>
+    <string name="home_premium_benefits">අසීමිත උත්පාදන • ප්‍රමුඛ සහාය</string>
     <string name="home_free_limits">දිනකට උත්පාදන 10 ක් • මාසයකට උත්පාදන 100 ක්</string>
     <string name="home_support_feedback_title">සහාය &amp; ප්‍රතිපෝෂණ</string>
     <string name="home_rate_app_title">RiddleVerse ශ්‍රේණිගත කරන්න</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/වසරකට</string>
     <string name="onb_tier_benefit_all_types">සියලු ප්‍රහේලිකා වර්ග වෙත ප්‍රවේශය</string>
     <string name="onb_tier_benefit_gen_per_day">දිනකට ප්‍රහේලිකා සැකසීම් %1$d</string>
-    <string name="onb_tier_benefit_ad_supported">hirdavetum සහිත අත්දැකීම</string>
     <string name="onb_tier_benefit_earn_coins">ක්‍රීඩා කිරීමෙන් කාසි උපයන්න</string>
-    <string name="onb_tier_benefit_ad_free">වෙළඳ truthful නොමැති අත්දැකීම</string>
     <string name="onb_tier_benefit_coins">සෑම මාසයකම නොමිලේ කාසි %1$d + ලියාපදිංචි වීමේදී බෝනස් %2$d</string>
     <string name="onb_tier_benefit_unlimited_gen">අසීමිත ප්‍රහේලිකා සැකසීම්</string>
     <string name="onb_tier_benefit_priority_support">ප්‍රමුඛතා සහාය</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">මාසික</string>
     <string name="done_limits_reset">සීමා යළි සකසන්නේ: %1$s</string>
     <string name="done_of_total">%1$d න්</string>
-    <string name="done_premium_perks_unlimited">වෙළඳ දැන්වීම් නැත • අසීමිත සෑදීම් • ප්‍රමුඛතා සැකසීම • ඕනෑම වේලාවක අවලංගු කරන්න</string>
+    <string name="done_premium_perks_unlimited">අසීමිත සෑදීම් • ප්‍රමුඛතා සැකසීම • ඕනෑම වේලාවක අවලංගු කරන්න</string>
     <string name="done_minutes_unit">මිනිත්තු</string>
     <string name="done_vs">එදිරියෙන්</string>
     <string name="done_generation_unit">සෑදීම</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">පරීක්ෂා කරමින්...</string>
     <string name="done_try_now">දැන් උත්සාහ කරන්න</string>
     <string name="done_check_progress">ප්‍රගතිය පරීක්ෂා කරන්න</string>
-    <string name="done_premium_perks_short">වෙළඳ දැන්වීම් නැත • මාසිකව නොමිලේ කාසි • ප්‍රමුඛතා සැකසීම</string>
+    <string name="done_premium_perks_short">මාසිකව නොමිලේ කාසි • ප්‍රමුඛතා සැකසීම</string>
     <string name="done_tired_of_waiting">බලා සිටීමෙන් වෙහෙසට පත්වුණාද?</string>
     <string name="done_get_instant_with_premium">Premium සමඟ ක්ෂණිකව සාදා ගන්න</string>
     <string name="done_rejection_title_failed">මාතෘකාව ප්‍රතික්ෂේප කළා</string>

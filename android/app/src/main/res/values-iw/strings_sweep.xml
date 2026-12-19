@@ -364,7 +364,7 @@
     <string name="home_tier_free">חינם</string>
     <string name="home_tier_premium_monthly">פרימיום חודשי</string>
     <string name="home_tier_premium_yearly">פרימיום שנתי</string>
-    <string name="home_premium_benefits">יצירות ללא הגבלה • ללא פרסומות • תמיכה בעדיפות</string>
+    <string name="home_premium_benefits">יצירות ללא הגבלה • תמיכה בעדיפות</string>
     <string name="home_free_limits">10 יצירות ביום • 100 יצירות בחודש</string>
     <string name="home_support_feedback_title">תמיכה ומשוב</string>
     <string name="home_rate_app_title">דרגו את RiddleVerse</string>
@@ -516,9 +516,7 @@
     <string name="onb_tier_price_yearly">$24.99 לשנה</string>
     <string name="onb_tier_benefit_all_types">גישה לכל סוגי החידות</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d יצירות חידות ביום</string>
-    <string name="onb_tier_benefit_ad_supported">חוויה עם פרסומות</string>
     <string name="onb_tier_benefit_earn_coins">צברו מטבעות תוך כדי משחק</string>
-    <string name="onb_tier_benefit_ad_free">חוויה ללא פרסומות</string>
     <string name="onb_tier_benefit_coins">%1$d מטבעות חינם בכל חודש + %2$d מתנה בהרשמה</string>
     <string name="onb_tier_benefit_unlimited_gen">יצירת חידות ללא הגבלה</string>
     <string name="onb_tier_benefit_priority_support">תמיכה בעדיפות</string>
@@ -1660,7 +1658,7 @@
     <string name="done_usage_monthly">חודשי</string>
     <string name="done_limits_reset">איפוס המגבלות: %1$s</string>
     <string name="done_of_total">מתוך %1$d</string>
-    <string name="done_premium_perks_unlimited">ללא פרסומות • יצירות ללא הגבלה • עיבוד בעדיפות • ביטול בכל עת</string>
+    <string name="done_premium_perks_unlimited">יצירות ללא הגבלה • עיבוד בעדיפות • ביטול בכל עת</string>
     <string name="done_minutes_unit">דקות</string>
     <string name="done_vs">מול</string>
     <string name="done_generation_unit">יצירה</string>
@@ -1684,7 +1682,7 @@
     <string name="done_checking">בודק...</string>
     <string name="done_try_now">נסו עכשיו</string>
     <string name="done_check_progress">בדקו התקדמות</string>
-    <string name="done_premium_perks_short">ללא פרסומות • מטבעות חינם מדי חודש • עיבוד בעדיפות</string>
+    <string name="done_premium_perks_short">מטבעות חינם מדי חודש • עיבוד בעדיפות</string>
     <string name="done_tired_of_waiting">נמאס לחכות?</string>
     <string name="done_get_instant_with_premium">קבלו יצירה מיידית עם Premium</string>
     <string name="done_rejection_title_failed">הנושא נדחה</string>

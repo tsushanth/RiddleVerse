@@ -352,7 +352,7 @@
     <string name="home_tier_free">Gratis</string>
     <string name="home_tier_premium_monthly">Premium mensual</string>
     <string name="home_tier_premium_yearly">Premium anual</string>
-    <string name="home_premium_benefits">Xeracións ilimitadas • Sen anuncios • Asistencia prioritaria</string>
+    <string name="home_premium_benefits">Xeracións ilimitadas • Asistencia prioritaria</string>
     <string name="home_free_limits">10 xeracións diarias • 100 xeracións mensuais</string>
     <string name="home_support_feedback_title">Asistencia e comentarios</string>
     <string name="home_rate_app_title">Valorar RiddleVerse</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/ano</string>
     <string name="onb_tier_benefit_all_types">Acceso a todos os tipos de crebacabezas</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d xeracións de crebacabezas ao día</string>
-    <string name="onb_tier_benefit_ad_supported">Experiencia con anuncios</string>
     <string name="onb_tier_benefit_earn_coins">Gaña moedas xogando</string>
-    <string name="onb_tier_benefit_ad_free">Experiencia sen anuncios</string>
     <string name="onb_tier_benefit_coins">%1$d moedas gratuítas cada mes + %2$d de agasallo ao rexistrarte</string>
     <string name="onb_tier_benefit_unlimited_gen">Xeracións de crebacabezas ilimitadas</string>
     <string name="onb_tier_benefit_priority_support">Asistencia prioritaria</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Mensual</string>
     <string name="done_limits_reset">Restablecemento dos límites: %1$s</string>
     <string name="done_of_total">de %1$d</string>
-    <string name="done_premium_perks_unlimited">Sen anuncios • Xeracións ilimitadas • Procesamento prioritario • Cancela cando queiras</string>
+    <string name="done_premium_perks_unlimited">Xeracións ilimitadas • Procesamento prioritario • Cancela cando queiras</string>
     <string name="done_minutes_unit">minutos</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">xeración</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Comprobando...</string>
     <string name="done_try_now">Probar agora</string>
     <string name="done_check_progress">Ver o progreso</string>
-    <string name="done_premium_perks_short">Sen anuncios • Moedas gratis cada mes • Procesamento prioritario</string>
+    <string name="done_premium_perks_short">Moedas gratis cada mes • Procesamento prioritario</string>
     <string name="done_tired_of_waiting">Cansaches de esperar?</string>
     <string name="done_get_instant_with_premium">Consegue xeración instantánea con Premium</string>
     <string name="done_rejection_title_failed">Tema rexeitado</string>

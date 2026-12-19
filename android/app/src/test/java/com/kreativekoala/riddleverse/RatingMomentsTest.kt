@@ -74,12 +74,11 @@ class RatingMomentsTest {
         assertTrue(text("AppStartup.kt").contains("config = RatingMoments.CONFIG"))
 
     @Test fun aFreeScreenHasNoBusyReason() =
-        assertNull(RatingMoments.busyReason(showingAd = false, signupPromptDue = false, reminderOffered = false))
+        assertNull(RatingMoments.busyReason(signupPromptDue = false, reminderOffered = false))
 
     @Test fun aBusyScreenSaysWhy() {
-        assertEquals("ad", RatingMoments.busyReason(showingAd = true, signupPromptDue = true, reminderOffered = true))
-        assertEquals("signup_prompt", RatingMoments.busyReason(showingAd = false, signupPromptDue = true, reminderOffered = true))
-        assertEquals("reminder_offer", RatingMoments.busyReason(showingAd = false, signupPromptDue = false, reminderOffered = true))
+        assertEquals("signup_prompt", RatingMoments.busyReason(signupPromptDue = true, reminderOffered = true))
+        assertEquals("reminder_offer", RatingMoments.busyReason(signupPromptDue = false, reminderOffered = true))
     }
 
     // A skipped ask stays pending and Home retries it once per session.

@@ -87,18 +87,15 @@ enum class SubscriptionTier(val value: String) {
             FREE -> listOf(
                 TierBenefit(R.string.onb_tier_benefit_all_types),
                 TierBenefit(R.string.onb_tier_benefit_gen_per_day, listOf(dailyLimit)),
-                TierBenefit(R.string.onb_tier_benefit_ad_supported),
                 TierBenefit(R.string.onb_tier_benefit_earn_coins)
             )
             PREMIUM -> listOf(
-                TierBenefit(R.string.onb_tier_benefit_ad_free),
                 TierBenefit(R.string.onb_tier_benefit_coins, listOf(monthlyCoins, signupBonus)),
                 TierBenefit(R.string.onb_tier_benefit_unlimited_gen),
                 TierBenefit(R.string.onb_tier_benefit_priority_support),
                 TierBenefit(R.string.onb_tier_benefit_themes)
             )
             PREMIUM_YEARLY -> listOf(
-                TierBenefit(R.string.onb_tier_benefit_ad_free),
                 TierBenefit(R.string.onb_tier_benefit_coins, listOf(monthlyCoins, signupBonus)),
                 TierBenefit(R.string.onb_tier_benefit_unlimited_gen),
                 TierBenefit(R.string.onb_tier_benefit_priority_support),

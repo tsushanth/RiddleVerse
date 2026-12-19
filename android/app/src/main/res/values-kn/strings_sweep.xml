@@ -352,7 +352,7 @@
     <string name="home_tier_free">ಉಚಿತ</string>
     <string name="home_tier_premium_monthly">ಪ್ರೀಮಿಯಂ ಮಾಸಿಕ</string>
     <string name="home_tier_premium_yearly">ಪ್ರೀಮಿಯಂ ವಾರ್ಷಿಕ</string>
-    <string name="home_premium_benefits">ಅನಿಯಮಿತ ಜನರೇಷನ್‌ಗಳು • ಜಾಹೀರಾತುಗಳಿಲ್ಲ • ಆದ್ಯತೆಯ ಬೆಂಬಲ</string>
+    <string name="home_premium_benefits">ಅನಿಯಮಿತ ಜನರೇಷನ್‌ಗಳು • ಆದ್ಯತೆಯ ಬೆಂಬಲ</string>
     <string name="home_free_limits">ದಿನಕ್ಕೆ 10 ಜನರೇಷನ್‌ಗಳು • ತಿಂಗಳಿಗೆ 100 ಜನರೇಷನ್‌ಗಳು</string>
     <string name="home_support_feedback_title">ಬೆಂಬಲ &amp; ಪ್ರತಿಕ್ರಿಯೆ</string>
     <string name="home_rate_app_title">RiddleVerse ಗೆ ರೇಟ್ ಮಾಡಿ</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/ವರ್ಷ</string>
     <string name="onb_tier_benefit_all_types">ಎಲ್ಲಾ ಒಗಟು ಪ್ರಕಾರಗಳಿಗೆ ಪ್ರವೇಶ</string>
     <string name="onb_tier_benefit_gen_per_day">ದಿನಕ್ಕೆ %1$d ಒಗಟು ರಚನೆಗಳು</string>
-    <string name="onb_tier_benefit_ad_supported">ಜಾಹೀರಾತು ಸಹಿತ ಅನುಭವ</string>
     <string name="onb_tier_benefit_earn_coins">ಆಟವಾಡಿ ನಾಣ್ಯಗಳನ್ನು ಗಳಿಸಿ</string>
-    <string name="onb_tier_benefit_ad_free">ಜಾಹೀರಾತು ರಹಿತ ಅನುಭವ</string>
     <string name="onb_tier_benefit_coins">ಪ್ರತಿ ತಿಂಗಳು %1$d ಉಚಿತ ನಾಣ್ಯಗಳು + ಸೈನ್ ಅಪ್‌ನಲ್ಲಿ %2$d ಬೋನಸ್</string>
     <string name="onb_tier_benefit_unlimited_gen">ಅನಿಯಮಿತ ಒಗಟು ರಚನೆಗಳು</string>
     <string name="onb_tier_benefit_priority_support">ಆದ್ಯತೆಯ ಬೆಂಬಲ</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">ಮಾಸಿಕ</string>
     <string name="done_limits_reset">ಮಿತಿಗಳು ಮರುಹೊಂದಿಕೆ: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">ಜಾಹೀರಾತುಗಳಿಲ್ಲ • ಅನಿಯಮಿತ ರಚನೆಗಳು • ಆದ್ಯತೆಯ ಪ್ರಕ್ರಿಯೆ • ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಮಾಡಿ</string>
+    <string name="done_premium_perks_unlimited">ಅನಿಯಮಿತ ರಚನೆಗಳು • ಆದ್ಯತೆಯ ಪ್ರಕ್ರಿಯೆ • ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಮಾಡಿ</string>
     <string name="done_minutes_unit">ನಿಮಿಷಗಳು</string>
     <string name="done_vs">ವರ್ಸಸ್</string>
     <string name="done_generation_unit">ರಚನೆ</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...</string>
     <string name="done_try_now">ಈಗ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="done_check_progress">ಪ್ರಗತಿ ಪರಿಶೀಲಿಸಿ</string>
-    <string name="done_premium_perks_short">ಜಾಹೀರಾತುಗಳಿಲ್ಲ • ಪ್ರತಿ ತಿಂಗಳು ಉಚಿತ ನಾಣ್ಯಗಳು • ಆದ್ಯತೆಯ ಪ್ರಕ್ರಿಯೆ</string>
+    <string name="done_premium_perks_short">ಪ್ರತಿ ತಿಂಗಳು ಉಚಿತ ನಾಣ್ಯಗಳು • ಆದ್ಯತೆಯ ಪ್ರಕ್ರಿಯೆ</string>
     <string name="done_tired_of_waiting">ಕಾಯಲು ಬೇಸರವಾಯಿತೆ?</string>
     <string name="done_get_instant_with_premium">ಪ್ರೀಮಿಯಂನೊಂದಿಗೆ ತಕ್ಷಣ ರಚನೆ ಪಡೆಯಿರಿ</string>
     <string name="done_rejection_title_failed">ವಿಷಯ ತಿರಸ್ಕರಿಸಲಾಗಿದೆ</string>

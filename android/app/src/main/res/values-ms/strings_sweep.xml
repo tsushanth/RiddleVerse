@@ -345,7 +345,7 @@
     <string name="home_tier_free">Percuma</string>
     <string name="home_tier_premium_monthly">Premium Bulanan</string>
     <string name="home_tier_premium_yearly">Premium Tahunan</string>
-    <string name="home_premium_benefits">Penjanaan tanpa had • Tiada iklan • Sokongan keutamaan</string>
+    <string name="home_premium_benefits">Penjanaan tanpa had • Sokongan keutamaan</string>
     <string name="home_free_limits">10 penjanaan harian • 100 penjanaan bulanan</string>
     <string name="home_support_feedback_title">Sokongan &amp; Maklum Balas</string>
     <string name="home_rate_app_title">Nilai RiddleVerse</string>
@@ -497,9 +497,7 @@
     <string name="onb_tier_price_yearly">$24.99/tahun</string>
     <string name="onb_tier_benefit_all_types">Akses kepada semua jenis teka-teki</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d penjanaan teka-teki sehari</string>
-    <string name="onb_tier_benefit_ad_supported">Pengalaman disokong iklan</string>
     <string name="onb_tier_benefit_earn_coins">Peroleh syiling melalui permainan</string>
-    <string name="onb_tier_benefit_ad_free">Pengalaman tanpa iklan</string>
     <string name="onb_tier_benefit_coins">%1$d syiling percuma setiap bulan + %2$d bonus semasa mendaftar</string>
     <string name="onb_tier_benefit_unlimited_gen">Penjanaan teka-teki tanpa had</string>
     <string name="onb_tier_benefit_priority_support">Sokongan keutamaan</string>
@@ -1494,7 +1492,7 @@
     <string name="done_usage_monthly">Bulanan</string>
     <string name="done_limits_reset">Set semula had: %1$s</string>
     <string name="done_of_total">daripada %1$d</string>
-    <string name="done_premium_perks_unlimited">Tiada iklan • Penjanaan tanpa had • Pemprosesan keutamaan • Batal bila-bila masa</string>
+    <string name="done_premium_perks_unlimited">Penjanaan tanpa had • Pemprosesan keutamaan • Batal bila-bila masa</string>
     <string name="done_minutes_unit">minit</string>
     <string name="done_vs">lwn</string>
     <string name="done_generation_unit">penjanaan</string>
@@ -1518,7 +1516,7 @@
     <string name="done_checking">Menyemak...</string>
     <string name="done_try_now">Cuba Sekarang</string>
     <string name="done_check_progress">Semak Kemajuan</string>
-    <string name="done_premium_perks_short">Tiada iklan • Syiling percuma setiap bulan • Pemprosesan keutamaan</string>
+    <string name="done_premium_perks_short">Syiling percuma setiap bulan • Pemprosesan keutamaan</string>
     <string name="done_tired_of_waiting">Penat menunggu?</string>
     <string name="done_get_instant_with_premium">Dapatkan penjanaan segera dengan Premium</string>
     <string name="done_rejection_title_failed">Topik Ditolak</string>

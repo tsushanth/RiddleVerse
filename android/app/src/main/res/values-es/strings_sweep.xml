@@ -357,7 +357,7 @@
     <string name="home_tier_free">Gratis</string>
     <string name="home_tier_premium_monthly">Premium mensual</string>
     <string name="home_tier_premium_yearly">Premium anual</string>
-    <string name="home_premium_benefits">Generaciones ilimitadas • Sin anuncios • Soporte prioritario</string>
+    <string name="home_premium_benefits">Generaciones ilimitadas • Soporte prioritario</string>
     <string name="home_free_limits">10 generaciones diarias • 100 generaciones mensuales</string>
     <string name="home_support_feedback_title">Soporte y comentarios</string>
     <string name="home_rate_app_title">Valorar RiddleVerse</string>
@@ -509,9 +509,7 @@
     <string name="onb_tier_price_yearly">$24.99/año</string>
     <string name="onb_tier_benefit_all_types">Acceso a todos los tipos de puzzles</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d generaciones de puzzles al día</string>
-    <string name="onb_tier_benefit_ad_supported">Experiencia con anuncios</string>
     <string name="onb_tier_benefit_earn_coins">Gana monedas jugando</string>
-    <string name="onb_tier_benefit_ad_free">Experiencia sin anuncios</string>
     <string name="onb_tier_benefit_coins">%1$d monedas gratis cada mes + %2$d de bonificación al registrarte</string>
     <string name="onb_tier_benefit_unlimited_gen">Generaciones de puzzles ilimitadas</string>
     <string name="onb_tier_benefit_priority_support">Soporte prioritario</string>
@@ -1604,7 +1602,7 @@
     <string name="done_usage_monthly">Mensual</string>
     <string name="done_limits_reset">Los límites se restablecen: %1$s</string>
     <string name="done_of_total">de %1$d</string>
-    <string name="done_premium_perks_unlimited">Sin anuncios • Generaciones ilimitadas • Procesamiento prioritario • Cancela cuando quieras</string>
+    <string name="done_premium_perks_unlimited">Generaciones ilimitadas • Procesamiento prioritario • Cancela cuando quieras</string>
     <string name="done_minutes_unit">minutos</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">generación</string>
@@ -1628,7 +1626,7 @@
     <string name="done_checking">Comprobando...</string>
     <string name="done_try_now">Probar ahora</string>
     <string name="done_check_progress">Ver progreso</string>
-    <string name="done_premium_perks_short">Sin anuncios • Monedas gratis cada mes • Procesamiento prioritario</string>
+    <string name="done_premium_perks_short">Monedas gratis cada mes • Procesamiento prioritario</string>
     <string name="done_tired_of_waiting">¿Cansado de esperar?</string>
     <string name="done_get_instant_with_premium">Consigue generación instantánea con Premium</string>
     <string name="done_rejection_title_failed">Tema rechazado</string>

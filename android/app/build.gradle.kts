@@ -174,7 +174,6 @@ dependencies {
     implementation("org.json:json:20231013")
     implementation("com.airbnb.android:lottie-compose:6.1.0")
 
-    implementation("com.google.android.gms:play-services-ads:24.3.0")
     implementation("com.google.android.gms:play-services-auth:20.7.0")
     // Play in-app updates (optional prompt behind a remote flag, see InAppUpdate.kt). Adds no permission.
     implementation("com.google.android.play:app-update:2.1.0")
@@ -191,7 +190,6 @@ dependencies {
     implementation(libs.androidx.foundation.layout.android)
     implementation(libs.androidx.foundation.android)
     implementation(libs.transport.api)
-    implementation(libs.unity.ads.mediation)
     // Bumped from 8.13.0: Play rejects uploads on Play Billing Library < 8.0.0
     // (8.13.0 pulled in billing:7.1.1; the whole 8.x RevenueCat line still does).
     // RevenueCat only moves to Billing Library 8.3.0 in their 10.0.0 release, so
@@ -214,9 +212,6 @@ dependencies {
     implementation(project(":whatsnew"))
     implementation("com.github.tiktok:tiktok-business-android-sdk:1.6.0")
     implementation(libs.play.services.fido)
-    // AdMob Mediation Test Suite is a developer tool: debug builds only. In release it shipped 4 extra
-    // activities that the Play pre-launch crawler launched without extras (NPE in NetworkDetailActivity).
-    debugImplementation(libs.mediation.test.suite)
     implementation(libs.androidx.glance)
     implementation(libs.identity.jvm)
     implementation("androidx.collection:collection-ktx:1.4.0")

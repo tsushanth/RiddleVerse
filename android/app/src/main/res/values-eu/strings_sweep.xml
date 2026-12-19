@@ -352,7 +352,7 @@
     <string name="home_tier_free">Doakoa</string>
     <string name="home_tier_premium_monthly">Premium hilekoa</string>
     <string name="home_tier_premium_yearly">Premium urtekoa</string>
-    <string name="home_premium_benefits">Sorkuntza mugagabeak • Iragarkirik gabe • Lehentasunezko laguntza</string>
+    <string name="home_premium_benefits">Sorkuntza mugagabeak • Lehentasunezko laguntza</string>
     <string name="home_free_limits">10 sorkuntza egunean • 100 sorkuntza hilean</string>
     <string name="home_support_feedback_title">Laguntza eta iritziak</string>
     <string name="home_rate_app_title">Baloratu RiddleVerse</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/urte</string>
     <string name="onb_tier_benefit_all_types">Puzzle mota guztietarako sarbidea</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d puzzle sorrera egunean</string>
-    <string name="onb_tier_benefit_ad_supported">Iragarkiak dituen esperientzia</string>
     <string name="onb_tier_benefit_earn_coins">Irabazi txanponak jolasten zaren bitartean</string>
-    <string name="onb_tier_benefit_ad_free">Iragarkirik gabeko esperientzia</string>
     <string name="onb_tier_benefit_coins">%1$d txanpon doan hilero + %2$d bonus izena ematean</string>
     <string name="onb_tier_benefit_unlimited_gen">Puzzle sorrera mugagabeak</string>
     <string name="onb_tier_benefit_priority_support">Lehentasunezko laguntza</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Hilekoa</string>
     <string name="done_limits_reset">Mugak berrezartzea: %1$s</string>
     <string name="done_of_total">%1$d horietatik</string>
-    <string name="done_premium_perks_unlimited">Iragarkirik gabe • Sorrera mugagabeak • Lehentasunezko prozesamendua • Utzi noiznahi</string>
+    <string name="done_premium_perks_unlimited">Sorrera mugagabeak • Lehentasunezko prozesamendua • Utzi noiznahi</string>
     <string name="done_minutes_unit">minutu</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">sorrera</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Egiaztatzen...</string>
     <string name="done_try_now">Probatu orain</string>
     <string name="done_check_progress">Ikusi aurrerapena</string>
-    <string name="done_premium_perks_short">Iragarkirik gabe • Hileroko txanpon doakoak • Lehentasunezko prozesamendua</string>
+    <string name="done_premium_perks_short">Hileroko txanpon doakoak • Lehentasunezko prozesamendua</string>
     <string name="done_tired_of_waiting">Itxaroteaz nekatuta?</string>
     <string name="done_get_instant_with_premium">Lortu berehalako sorrera Premiumekin</string>
     <string name="done_rejection_title_failed">Gaia baztertu da</string>

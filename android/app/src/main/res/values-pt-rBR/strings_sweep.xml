@@ -357,7 +357,7 @@
     <string name="home_tier_free">Grátis</string>
     <string name="home_tier_premium_monthly">Premium mensal</string>
     <string name="home_tier_premium_yearly">Premium anual</string>
-    <string name="home_premium_benefits">Gerações ilimitadas • Sem anúncios • Suporte prioritário</string>
+    <string name="home_premium_benefits">Gerações ilimitadas • Suporte prioritário</string>
     <string name="home_free_limits">10 gerações diárias • 100 gerações mensais</string>
     <string name="home_support_feedback_title">Suporte e feedback</string>
     <string name="home_rate_app_title">Avaliar o RiddleVerse</string>
@@ -509,9 +509,7 @@
     <string name="onb_tier_price_yearly">$24.99/ano</string>
     <string name="onb_tier_benefit_all_types">Acesso a todos os tipos de puzzles</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d gerações de puzzles por dia</string>
-    <string name="onb_tier_benefit_ad_supported">Experiência com anúncios</string>
     <string name="onb_tier_benefit_earn_coins">Ganhe moedas jogando</string>
-    <string name="onb_tier_benefit_ad_free">Experiência sem anúncios</string>
     <string name="onb_tier_benefit_coins">%1$d moedas grátis todo mês + %2$d de bônus no cadastro</string>
     <string name="onb_tier_benefit_unlimited_gen">Gerações de puzzles ilimitadas</string>
     <string name="onb_tier_benefit_priority_support">Suporte prioritário</string>
@@ -1604,7 +1602,7 @@
     <string name="done_usage_monthly">Mensal</string>
     <string name="done_limits_reset">Os limites reiniciam: %1$s</string>
     <string name="done_of_total">de %1$d</string>
-    <string name="done_premium_perks_unlimited">Sem anúncios • Gerações ilimitadas • Processamento prioritário • Cancele quando quiser</string>
+    <string name="done_premium_perks_unlimited">Gerações ilimitadas • Processamento prioritário • Cancele quando quiser</string>
     <string name="done_minutes_unit">minutos</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">geração</string>
@@ -1628,7 +1626,7 @@
     <string name="done_checking">Verificando...</string>
     <string name="done_try_now">Tentar agora</string>
     <string name="done_check_progress">Ver progresso</string>
-    <string name="done_premium_perks_short">Sem anúncios • Moedas grátis todo mês • Processamento prioritário</string>
+    <string name="done_premium_perks_short">Moedas grátis todo mês • Processamento prioritário</string>
     <string name="done_tired_of_waiting">Cansado de esperar?</string>
     <string name="done_get_instant_with_premium">Tenha geração instantânea com o Premium</string>
     <string name="done_rejection_title_failed">Assunto rejeitado</string>

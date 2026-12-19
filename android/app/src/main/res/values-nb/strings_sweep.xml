@@ -352,7 +352,7 @@
     <string name="home_tier_free">Gratis</string>
     <string name="home_tier_premium_monthly">Premium månedlig</string>
     <string name="home_tier_premium_yearly">Premium årlig</string>
-    <string name="home_premium_benefits">Ubegrenset generering • Ingen annonser • Prioritert støtte</string>
+    <string name="home_premium_benefits">Ubegrenset generering • Prioritert støtte</string>
     <string name="home_free_limits">10 genereringer per dag • 100 genereringer per måned</string>
     <string name="home_support_feedback_title">Støtte og tilbakemelding</string>
     <string name="home_rate_app_title">Vurder RiddleVerse</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/år</string>
     <string name="onb_tier_benefit_all_types">Tilgang til alle gåtetyper</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d gåtegenereringer per dag</string>
-    <string name="onb_tier_benefit_ad_supported">Annonsefinansiert opplevelse</string>
     <string name="onb_tier_benefit_earn_coins">Tjen mynter mens du spiller</string>
-    <string name="onb_tier_benefit_ad_free">Opplevelse uten annonser</string>
     <string name="onb_tier_benefit_coins">%1$d gratis mynter hver måned + %2$d i bonus ved registrering</string>
     <string name="onb_tier_benefit_unlimited_gen">Ubegrenset antall gåtegenereringer</string>
     <string name="onb_tier_benefit_priority_support">Prioritert kundestøtte</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Månedlig</string>
     <string name="done_limits_reset">Grensene nullstilles: %1$s</string>
     <string name="done_of_total">av %1$d</string>
-    <string name="done_premium_perks_unlimited">Ingen reklame • Ubegrenset generering • Prioritert behandling • Avslutt når som helst</string>
+    <string name="done_premium_perks_unlimited">Ubegrenset generering • Prioritert behandling • Avslutt når som helst</string>
     <string name="done_minutes_unit">minutter</string>
     <string name="done_vs">mot</string>
     <string name="done_generation_unit">generering</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Sjekker...</string>
     <string name="done_try_now">Prøv nå</string>
     <string name="done_check_progress">Sjekk fremdrift</string>
-    <string name="done_premium_perks_short">Ingen reklame • Gratis mynter hver måned • Prioritert behandling</string>
+    <string name="done_premium_perks_short">Gratis mynter hver måned • Prioritert behandling</string>
     <string name="done_tired_of_waiting">Lei av å vente?</string>
     <string name="done_get_instant_with_premium">Få umiddelbar generering med Premium</string>
     <string name="done_rejection_title_failed">Emnet ble avvist</string>

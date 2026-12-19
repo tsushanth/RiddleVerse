@@ -203,7 +203,7 @@
     <string name="instant">Heti</string>
     <string name="premium_member">Premium-jäsen</string>
     <string name="upgrade_now">Päivitä nyt</string>
-    <string name="upgrade_for_unlimited">Luo ja pelaa rajattomasti. Ei mainoksia.</string>
+    <string name="upgrade_for_unlimited">Luo ja pelaa rajattomasti.</string>
     <string name="game_settings">Pelin asetukset</string>
     <string name="difficulty_level">Vaikeustaso</string>
     <string name="game_mode">Pelitila</string>

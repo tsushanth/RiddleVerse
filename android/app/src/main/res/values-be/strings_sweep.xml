@@ -364,7 +364,7 @@
     <string name="home_tier_free">Бясплатна</string>
     <string name="home_tier_premium_monthly">Premium на месяц</string>
     <string name="home_tier_premium_yearly">Premium на год</string>
-    <string name="home_premium_benefits">Неабмежаваныя генерацыі • Без рэкламы • Прыярытэтная падтрымка</string>
+    <string name="home_premium_benefits">Неабмежаваныя генерацыі • Прыярытэтная падтрымка</string>
     <string name="home_free_limits">10 генерацый у дзень • 100 генерацый у месяц</string>
     <string name="home_support_feedback_title">Падтрымка і водгукі</string>
     <string name="home_rate_app_title">Ацаніць RiddleVerse</string>
@@ -516,9 +516,7 @@
     <string name="onb_tier_price_yearly">$24.99/год</string>
     <string name="onb_tier_benefit_all_types">Доступ да ўсіх відаў галаваломак</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d генерацый галаваломак на дзень</string>
-    <string name="onb_tier_benefit_ad_supported">З рэкламай</string>
     <string name="onb_tier_benefit_earn_coins">Зарабляйце манеты ў гульні</string>
-    <string name="onb_tier_benefit_ad_free">Без рэкламы</string>
     <string name="onb_tier_benefit_coins">%1$d бясплатных манет штомесяц + %2$d у падарунак пры рэгістрацыі</string>
     <string name="onb_tier_benefit_unlimited_gen">Неабмежаваная генерацыя галаваломак</string>
     <string name="onb_tier_benefit_priority_support">Прыярытэтная падтрымка</string>
@@ -1660,7 +1658,7 @@
     <string name="done_usage_monthly">Штомесяц</string>
     <string name="done_limits_reset">Абнаўленне лімітаў: %1$s</string>
     <string name="done_of_total">з %1$d</string>
-    <string name="done_premium_perks_unlimited">Без рэкламы • Неабмежаваная генерацыя • Прыярытэтная апрацоўка • Адмена ў любы час</string>
+    <string name="done_premium_perks_unlimited">Неабмежаваная генерацыя • Прыярытэтная апрацоўка • Адмена ў любы час</string>
     <string name="done_minutes_unit">хвілін</string>
     <string name="done_vs">супраць</string>
     <string name="done_generation_unit">генерацыя</string>
@@ -1684,7 +1682,7 @@
     <string name="done_checking">Праверка...</string>
     <string name="done_try_now">Паспрабаваць зараз</string>
     <string name="done_check_progress">Праверыць прагрэс</string>
-    <string name="done_premium_perks_short">Без рэкламы • Бясплатныя манеты кожны месяц • Прыярытэтная апрацоўка</string>
+    <string name="done_premium_perks_short">Бясплатныя манеты кожны месяц • Прыярытэтная апрацоўка</string>
     <string name="done_tired_of_waiting">Стаміліся чакаць?</string>
     <string name="done_get_instant_with_premium">Атрымлівайце імгненную генерацыю з Premium</string>
     <string name="done_rejection_title_failed">Тэму адхілена</string>

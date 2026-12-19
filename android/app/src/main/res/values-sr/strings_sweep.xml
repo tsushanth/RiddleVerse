@@ -358,7 +358,7 @@
     <string name="home_tier_free">Бесплатно</string>
     <string name="home_tier_premium_monthly">Премијум месечно</string>
     <string name="home_tier_premium_yearly">Премијум годишње</string>
-    <string name="home_premium_benefits">Неограничено генерисање • Без реклама • Приоритетна подршка</string>
+    <string name="home_premium_benefits">Неограничено генерисање • Приоритетна подршка</string>
     <string name="home_free_limits">10 генерисања дневно • 100 генерисања месечно</string>
     <string name="home_support_feedback_title">Подршка и повратне информације</string>
     <string name="home_rate_app_title">Оцените RiddleVerse</string>
@@ -510,9 +510,7 @@
     <string name="onb_tier_price_yearly">$24.99/годишње</string>
     <string name="onb_tier_benefit_all_types">Приступ свим врстама загонетки</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d прављења загонетки дневно</string>
-    <string name="onb_tier_benefit_ad_supported">Искуство уз рекламе</string>
     <string name="onb_tier_benefit_earn_coins">Зарађујте новчиће играњем</string>
-    <string name="onb_tier_benefit_ad_free">Искуство без реклама</string>
     <string name="onb_tier_benefit_coins">%1$d бесплатних новчића сваког месеца + %2$d бонус при регистрацији</string>
     <string name="onb_tier_benefit_unlimited_gen">Неограничено прављење загонетки</string>
     <string name="onb_tier_benefit_priority_support">Приоритетна подршка</string>
@@ -1605,7 +1603,7 @@
     <string name="done_usage_monthly">Месечно</string>
     <string name="done_limits_reset">Ограничења се обнављају: %1$s</string>
     <string name="done_of_total">од %1$d</string>
-    <string name="done_premium_perks_unlimited">Без реклама • Неограничено генерисање • Приоритетна обрада • Откажите кад год желите</string>
+    <string name="done_premium_perks_unlimited">Неограничено генерисање • Приоритетна обрада • Откажите кад год желите</string>
     <string name="done_minutes_unit">минута</string>
     <string name="done_vs">наспрам</string>
     <string name="done_generation_unit">генерисање</string>
@@ -1629,7 +1627,7 @@
     <string name="done_checking">Провера...</string>
     <string name="done_try_now">Пробај сада</string>
     <string name="done_check_progress">Провери напредак</string>
-    <string name="done_premium_perks_short">Без реклама • Бесплатни новчићи сваког месеца • Приоритетна обрада</string>
+    <string name="done_premium_perks_short">Бесплатни новчићи сваког месеца • Приоритетна обрада</string>
     <string name="done_tired_of_waiting">Досадило вам је чекање?</string>
     <string name="done_get_instant_with_premium">Уз Premium добијате тренутно генерисање</string>
     <string name="done_rejection_title_failed">Тема је одбијена</string>

@@ -352,7 +352,7 @@
     <string name="home_tier_free">Үнэгүй</string>
     <string name="home_tier_premium_monthly">Сарын Premium</string>
     <string name="home_tier_premium_yearly">Жилийн Premium</string>
-    <string name="home_premium_benefits">Хязгааргүй үүсгэлт • Зар сурталчилгаагүй • Тэргүүлэх дэмжлэг</string>
+    <string name="home_premium_benefits">Хязгааргүй үүсгэлт • Тэргүүлэх дэмжлэг</string>
     <string name="home_free_limits">Өдөрт 10 үүсгэлт • Сард 100 үүсгэлт</string>
     <string name="home_support_feedback_title">Дэмжлэг &amp; санал хүсэлт</string>
     <string name="home_rate_app_title">RiddleVerse-г үнэлэх</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/жил</string>
     <string name="onb_tier_benefit_all_types">Бүх төрлийн оньсогод хандах эрх</string>
     <string name="onb_tier_benefit_gen_per_day">Өдөрт %1$d оньсого үүсгэх</string>
-    <string name="onb_tier_benefit_ad_supported">Зар сурталчилгаатай хэрэглээ</string>
     <string name="onb_tier_benefit_earn_coins">Тоглож зоос цуглуулах</string>
-    <string name="onb_tier_benefit_ad_free">Зар сурталчилгаагүй хэрэглээ</string>
     <string name="onb_tier_benefit_coins">Сар бүр %1$d үнэгүй зоос + бүртгүүлэхэд %2$d урамшуулал</string>
     <string name="onb_tier_benefit_unlimited_gen">Хязгааргүй оньсого үүсгэх</string>
     <string name="onb_tier_benefit_priority_support">Тэргүүлэх дэмжлэг</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Сарын</string>
     <string name="done_limits_reset">Хязгаар шинэчлэгдэх: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">Зараггүй • Хязгааргүй үүсгэлт • Тэргүүлэх боловсруулалт • Хүссэн үедээ цуцлах</string>
+    <string name="done_premium_perks_unlimited">Хязгааргүй үүсгэлт • Тэргүүлэх боловсруулалт • Хүссэн үедээ цуцлах</string>
     <string name="done_minutes_unit">минут</string>
     <string name="done_vs">эсрэг</string>
     <string name="done_generation_unit">үүсгэлт</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Шалгаж байна...</string>
     <string name="done_try_now">Одоо оролдох</string>
     <string name="done_check_progress">Явцыг шалгах</string>
-    <string name="done_premium_perks_short">Зараггүй • Сар бүр үнэгүй зоос • Тэргүүлэх боловсруулалт</string>
+    <string name="done_premium_perks_short">Сар бүр үнэгүй зоос • Тэргүүлэх боловсруулалт</string>
     <string name="done_tired_of_waiting">Хүлээхээс залхсан уу?</string>
     <string name="done_get_instant_with_premium">Premium-ээр шууд үүсгээрэй</string>
     <string name="done_rejection_title_failed">Сэдвийг татгалзлаа</string>

@@ -345,7 +345,7 @@
     <string name="home_tier_free">免費版</string>
     <string name="home_tier_premium_monthly">高級版月付</string>
     <string name="home_tier_premium_yearly">高級版年付</string>
-    <string name="home_premium_benefits">無限生成 • 無廣告 • 優先支持</string>
+    <string name="home_premium_benefits">無限生成 • 優先支持</string>
     <string name="home_free_limits">每日 10 次生成 • 每月 100 次生成</string>
     <string name="home_support_feedback_title">支持與反饋</string>
     <string name="home_rate_app_title">為 RiddleVerse 評分</string>
@@ -497,9 +497,7 @@
     <string name="onb_tier_price_yearly">$24.99/年</string>
     <string name="onb_tier_benefit_all_types">可訪問所有謎題類型</string>
     <string name="onb_tier_benefit_gen_per_day">每天 %1$d 次謎題生成</string>
-    <string name="onb_tier_benefit_ad_supported">含廣告體驗</string>
     <string name="onb_tier_benefit_earn_coins">通過遊玩賺取金幣</string>
-    <string name="onb_tier_benefit_ad_free">無廣告體驗</string>
     <string name="onb_tier_benefit_coins">每月 %1$d 枚免費金幣 + 註冊獎勵 %2$d 枚</string>
     <string name="onb_tier_benefit_unlimited_gen">無限次謎題生成</string>
     <string name="onb_tier_benefit_priority_support">優先支持</string>
@@ -1494,7 +1492,7 @@
     <string name="done_usage_monthly">每月</string>
     <string name="done_limits_reset">上限重置：%1$s</string>
     <string name="done_of_total">共 %1$d</string>
-    <string name="done_premium_perks_unlimited">無廣告 • 無限生成 • 優先處理 • 隨時取消</string>
+    <string name="done_premium_perks_unlimited">無限生成 • 優先處理 • 隨時取消</string>
     <string name="done_minutes_unit">分鐘</string>
     <string name="done_vs">對比</string>
     <string name="done_generation_unit">生成</string>
@@ -1518,7 +1516,7 @@
     <string name="done_checking">檢查中...</string>
     <string name="done_try_now">立即重試</string>
     <string name="done_check_progress">查看進度</string>
-    <string name="done_premium_perks_short">無廣告 • 每月免費金幣 • 優先處理</string>
+    <string name="done_premium_perks_short">每月免費金幣 • 優先處理</string>
     <string name="done_tired_of_waiting">等得不耐煩了？</string>
     <string name="done_get_instant_with_premium">升級高級版，即時生成</string>
     <string name="done_rejection_title_failed">主題被拒絕</string>

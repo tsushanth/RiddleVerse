@@ -351,7 +351,7 @@
     <string name="home_tier_free">বিনামূল্যে</string>
     <string name="home_tier_premium_monthly">প্রিমিয়াম মাসিক</string>
     <string name="home_tier_premium_yearly">প্রিমিয়াম বার্ষিক</string>
-    <string name="home_premium_benefits">আনলিমিটেড তৈরি • বিজ্ঞাপন নেই • অগ্রাধিকার সহায়তা</string>
+    <string name="home_premium_benefits">আনলিমিটেড তৈরি • অগ্রাধিকার সহায়তা</string>
     <string name="home_free_limits">দৈনিক ১০টি তৈরি • মাসিক ১০০টি তৈরি</string>
     <string name="home_support_feedback_title">সহায়তা ও মতামত</string>
     <string name="home_rate_app_title">RiddleVerse-কে রেট দিন</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/বছর</string>
     <string name="onb_tier_benefit_all_types">সব ধরনের পাজলে প্রবেশাধিকার</string>
     <string name="onb_tier_benefit_gen_per_day">প্রতিদিন %1$dটি পাজল তৈরি</string>
-    <string name="onb_tier_benefit_ad_supported">বিজ্ঞাপনসহ অভিজ্ঞতা</string>
     <string name="onb_tier_benefit_earn_coins">খেলে কয়েন অর্জন করুন</string>
-    <string name="onb_tier_benefit_ad_free">বিজ্ঞাপনমুক্ত অভিজ্ঞতা</string>
     <string name="onb_tier_benefit_coins">প্রতি মাসে %1$dটি বিনামূল্যের কয়েন + সাইন-আপে %2$dটি বোনাস</string>
     <string name="onb_tier_benefit_unlimited_gen">আনলিমিটেড পাজল তৈরি</string>
     <string name="onb_tier_benefit_priority_support">অগ্রাধিকার সহায়তা</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">মাসিক</string>
     <string name="done_limits_reset">সীমা রিসেট: %1$s</string>
     <string name="done_of_total">%1$d-এর মধ্যে</string>
-    <string name="done_premium_perks_unlimited">বিজ্ঞাপন নেই • আনলিমিটেড তৈরি • অগ্রাধিকার প্রক্রিয়াকরণ • যেকোনো সময় বাতিল করুন</string>
+    <string name="done_premium_perks_unlimited">আনলিমিটেড তৈরি • অগ্রাধিকার প্রক্রিয়াকরণ • যেকোনো সময় বাতিল করুন</string>
     <string name="done_minutes_unit">মিনিট</string>
     <string name="done_vs">বনাম</string>
     <string name="done_generation_unit">তৈরি</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">যাচাই হচ্ছে...</string>
     <string name="done_try_now">এখনই চেষ্টা করুন</string>
     <string name="done_check_progress">অগ্রগতি দেখুন</string>
-    <string name="done_premium_perks_short">বিজ্ঞাপন নেই • মাসিক বিনামূল্যের কয়েন • অগ্রাধিকার প্রক্রিয়াকরণ</string>
+    <string name="done_premium_perks_short">মাসিক বিনামূল্যের কয়েন • অগ্রাধিকার প্রক্রিয়াকরণ</string>
     <string name="done_tired_of_waiting">অপেক্ষা করতে করতে ক্লান্ত?</string>
     <string name="done_get_instant_with_premium">প্রিমিয়ামে তাৎক্ষণিক তৈরি পান</string>
     <string name="done_rejection_title_failed">বিষয় প্রত্যাখ্যাত</string>

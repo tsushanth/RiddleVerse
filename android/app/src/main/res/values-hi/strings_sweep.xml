@@ -351,7 +351,7 @@
     <string name="home_tier_free">निःशुल्क</string>
     <string name="home_tier_premium_monthly">प्रीमियम मासिक</string>
     <string name="home_tier_premium_yearly">प्रीमियम वार्षिक</string>
-    <string name="home_premium_benefits">असीमित जेनरेशन • कोई विज्ञापन नहीं • प्राथमिकता सहायता</string>
+    <string name="home_premium_benefits">असीमित जेनरेशन • प्राथमिकता सहायता</string>
     <string name="home_free_limits">रोज़ 10 जेनरेशन • महीने में 100 जेनरेशन</string>
     <string name="home_support_feedback_title">सहायता और फ़ीडबैक</string>
     <string name="home_rate_app_title">RiddleVerse को रेट करें</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/वर्ष</string>
     <string name="onb_tier_benefit_all_types">सभी पहेली प्रकारों तक पहुँच</string>
     <string name="onb_tier_benefit_gen_per_day">प्रतिदिन %1$d पहेली निर्माण</string>
-    <string name="onb_tier_benefit_ad_supported">विज्ञापन सहित अनुभव</string>
     <string name="onb_tier_benefit_earn_coins">खेलकर सिक्के कमाएँ</string>
-    <string name="onb_tier_benefit_ad_free">विज्ञापन-मुक्त अनुभव</string>
     <string name="onb_tier_benefit_coins">हर महीने %1$d मुफ़्त सिक्के + साइन-अप पर %2$d बोनस</string>
     <string name="onb_tier_benefit_unlimited_gen">असीमित पहेली निर्माण</string>
     <string name="onb_tier_benefit_priority_support">प्राथमिकता सहायता</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">मासिक</string>
     <string name="done_limits_reset">सीमाएँ रीसेट: %1$s</string>
     <string name="done_of_total">%1$d में से</string>
-    <string name="done_premium_perks_unlimited">कोई विज्ञापन नहीं • असीमित निर्माण • प्राथमिकता प्रोसेसिंग • कभी भी रद्द करें</string>
+    <string name="done_premium_perks_unlimited">असीमित निर्माण • प्राथमिकता प्रोसेसिंग • कभी भी रद्द करें</string>
     <string name="done_minutes_unit">मिनट</string>
     <string name="done_vs">बनाम</string>
     <string name="done_generation_unit">निर्माण</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">जाँच हो रही है...</string>
     <string name="done_try_now">अभी आज़माएँ</string>
     <string name="done_check_progress">प्रगति जाँचें</string>
-    <string name="done_premium_perks_short">कोई विज्ञापन नहीं • हर महीने मुफ़्त सिक्के • प्राथमिकता प्रोसेसिंग</string>
+    <string name="done_premium_perks_short">हर महीने मुफ़्त सिक्के • प्राथमिकता प्रोसेसिंग</string>
     <string name="done_tired_of_waiting">इंतज़ार से थक गए?</string>
     <string name="done_get_instant_with_premium">प्रीमियम के साथ तुरंत निर्माण पाएँ</string>
     <string name="done_rejection_title_failed">विषय अस्वीकृत</string>

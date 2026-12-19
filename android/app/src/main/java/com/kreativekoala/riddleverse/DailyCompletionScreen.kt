@@ -1,4 +1,4 @@
-@file:Suppress("GestureBackNavigation") // pre-existing: the ad-before-leaving hook uses onBackPressed; moving it to OnBackPressedDispatcher is a separate change
+@file:Suppress("GestureBackNavigation") // pre-existing: onBackPressed override; moving it to OnBackPressedDispatcher is a separate change
 package com.kreativekoala.riddleverse
 
 import com.kreativekoala.riddleverse.ui.RvActivityTheme
@@ -46,13 +46,6 @@ data class GenerationSummary(
 )
 
 class DailyCompletionActivity : AppCompatActivity() {
-    private var adManager: AdManager? = null
-    private var isShowingAd = false
-
-    private val subscriptionManager: SubscriptionManager by lazy {
-        SubscriptionManager.getInstance(this)
-    }
-
     // Store group information at class level
     private var isGroupCompletion = false
     private var sourceGroupId: String? = null
@@ -66,12 +59,6 @@ class DailyCompletionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        try {
-            adManager = AdManager.getInstance(this)
-            Log.d("DailyCompletionActivity", "AdManager initialized successfully")
-        } catch (e: Exception) {
-            Log.e("DailyCompletionActivity", "Failed to initialize AdManager", e)
-        }
         val streakDays = intent.getIntExtra("streakDays", 1)
         val isCustomPuzzle = intent.getBooleanExtra("isCustomPuzzle", false)
         val customPuzzleId = intent.getStringExtra("customPuzzleId")
@@ -229,15 +216,12 @@ class DailyCompletionActivity : AppCompatActivity() {
                     },
                     onStartPuzzle = { puzzleTypeParam, difficulty ->
                         Log.d("StartPuzzle", "Starting puzzle: $puzzleTypeParam with difficulty: $difficulty")
-                        showAdBeforeNavigation {
-                            navigateToStartPuzzle(puzzleTypeParam, difficulty)
-                        }
+                        navigateToStartPuzzle(puzzleTypeParam, difficulty)
                     },
-                    showAdBeforeNavigation = ::showAdBeforeNavigation,
                     offerReminder = offerReminder
                 )
                 // The Play review ask: only on a result with nothing else asking for the player's attention.
-                AskForRatingWhenSettled { RatingMoments.busyReason(isShowingAd, guestPromptDue, offerReminder) }
+                AskForRatingWhenSettled { RatingMoments.busyReason(guestPromptDue, offerReminder) }
                 // Gentle account nudge, a moment after the result is on screen. Always dismissible.
                 var promptVisible by rememberSaveable { mutableStateOf(false) }
                 LaunchedEffect(Unit) {
@@ -266,79 +250,6 @@ class DailyCompletionActivity : AppCompatActivity() {
               }
             }
         }
-    }
-
-    private fun showAdBeforeNavigation(onNavigationReady: () -> Unit) {
-        if (subscriptionManager.hasActiveSubscription()) {
-            Log.d("DailyCompletionActivity", "User has subscription, skipping ad")
-            onNavigationReady()
-            return
-        }
-        val adManager = this.adManager
-        if (adManager?.shouldShowSubscriptionUpsell() == true) {
-            Log.d("DailyCompletionActivity", "User frustrated with ads, showing subscription upsell")
-            showSubscriptionUpsellInsteadOfAd(onNavigationReady)
-            return
-        }
-
-        if (isShowingAd) {
-            Log.d("DailyCompletionActivity", "Ad already showing, skipping")
-            onNavigationReady()
-            return
-        }
-
-        try {
-            adManager?.let { manager ->
-                isShowingAd = true
-                Log.d("DailyCompletionActivity", "Attempting to show completion ad")
-
-                manager.showInterstitialAd(
-                    activity = this,
-                    adPlacement = "puzzle_completion",
-                    onAdClosed = {
-                        Log.d("DailyCompletionActivity", "Completion ad closed, proceeding with navigation")
-                        isShowingAd = false
-                        onNavigationReady()
-                    },
-                    onAdFailed = { error ->
-                        Log.w("DailyCompletionActivity", "Completion ad failed: $error")
-                        isShowingAd = false
-                        onNavigationReady()
-                    },
-                    onAdNotReady = {
-                        Log.d("DailyCompletionActivity", "Ad not ready, proceeding without ad")
-                        isShowingAd = false
-                        onNavigationReady()
-                    }
-                )
-            } ?: run {
-                Log.w("DailyCompletionActivity", "AdManager not available, proceeding without ad")
-                onNavigationReady()
-            }
-        } catch (e: Exception) {
-            Log.e("DailyCompletionActivity", "Error showing completion ad", e)
-            isShowingAd = false
-            onNavigationReady()
-        }
-    }
-
-    private fun showSubscriptionUpsellInsteadOfAd(onNavigationReady: () -> Unit) {
-        val frustrationMetrics = adManager?.getAdFrustrationMetrics()
-
-        // Track the upsell opportunity
-        AnalyticsManager.getInstance()?.track(
-            AnalyticsEvent("subscription_upsell_shown_instead_of_ad", mapOf(
-                "trigger_reason" to "ad_frustration",
-                "session_ads" to (frustrationMetrics?.sessionAdCount ?: 0),
-                "session_failures" to (frustrationMetrics?.sessionFailures ?: 0),
-                "placement" to "completion_screen"
-            ))
-        )
-
-        // Show subscription dialog with frustration context
-        // You can integrate this with your existing SubscriptionUpgradeDialog
-        // For now, just proceed - but this is where you'd show the upsell
-        onNavigationReady()
     }
 
     private fun navigateBackToGroup() {
@@ -371,10 +282,8 @@ class DailyCompletionActivity : AppCompatActivity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        showAdBeforeNavigation {
-            @Suppress("DEPRECATION")
-            super.onBackPressed()
-        }
+        @Suppress("DEPRECATION")
+        super.onBackPressed()
     }
 
     private fun handleViewLeaderboard(puzzleId: String) {
@@ -419,7 +328,6 @@ class DailyCompletionActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        isShowingAd = false
 
         // Force cleanup of any MediaCodec instances
         try {

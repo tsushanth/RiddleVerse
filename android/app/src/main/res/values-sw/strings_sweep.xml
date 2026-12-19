@@ -352,7 +352,7 @@
     <string name="home_tier_free">Bila Malipo</string>
     <string name="home_tier_premium_monthly">Premium ya Kila Mwezi</string>
     <string name="home_tier_premium_yearly">Premium ya Kila Mwaka</string>
-    <string name="home_premium_benefits">Uundaji usio na kikomo • Bila matangazo • Usaidizi wa kipaumbele</string>
+    <string name="home_premium_benefits">Uundaji usio na kikomo • Usaidizi wa kipaumbele</string>
     <string name="home_free_limits">Uundaji 10 kwa siku • Uundaji 100 kwa mwezi</string>
     <string name="home_support_feedback_title">Usaidizi &amp; Maoni</string>
     <string name="home_rate_app_title">Kadiria RiddleVerse</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/mwaka</string>
     <string name="onb_tier_benefit_all_types">Ufikiaji wa aina zote za mafumbo</string>
     <string name="onb_tier_benefit_gen_per_day">Uundaji wa mafumbo %1$d kwa siku</string>
-    <string name="onb_tier_benefit_ad_supported">Matumizi yenye matangazo</string>
     <string name="onb_tier_benefit_earn_coins">Pata sarafu kwa kucheza</string>
-    <string name="onb_tier_benefit_ad_free">Matumizi bila matangazo</string>
     <string name="onb_tier_benefit_coins">Sarafu %1$d za bure kila mwezi + %2$d za ziada ukijisajili</string>
     <string name="onb_tier_benefit_unlimited_gen">Uundaji wa mafumbo bila kikomo</string>
     <string name="onb_tier_benefit_priority_support">Usaidizi wa kipaumbele</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Kila mwezi</string>
     <string name="done_limits_reset">Vikomo vitawekwa upya: %1$s</string>
     <string name="done_of_total">kati ya %1$d</string>
-    <string name="done_premium_perks_unlimited">Bila matangazo • Uzalishaji usio na kikomo • Uchakataji wa kipaumbele • Ghairi wakati wowote</string>
+    <string name="done_premium_perks_unlimited">Uzalishaji usio na kikomo • Uchakataji wa kipaumbele • Ghairi wakati wowote</string>
     <string name="done_minutes_unit">dakika</string>
     <string name="done_vs">dhidi ya</string>
     <string name="done_generation_unit">uzalishaji</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Inakagua...</string>
     <string name="done_try_now">Jaribu Sasa</string>
     <string name="done_check_progress">Angalia Maendeleo</string>
-    <string name="done_premium_perks_short">Bila matangazo • Sarafu za bure kila mwezi • Uchakataji wa kipaumbele</string>
+    <string name="done_premium_perks_short">Sarafu za bure kila mwezi • Uchakataji wa kipaumbele</string>
     <string name="done_tired_of_waiting">Umechoka kusubiri?</string>
     <string name="done_get_instant_with_premium">Pata uzalishaji wa papo hapo ukitumia Premium</string>
     <string name="done_rejection_title_failed">Mada Imekataliwa</string>

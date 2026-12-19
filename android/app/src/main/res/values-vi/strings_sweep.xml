@@ -345,7 +345,7 @@
     <string name="home_tier_free">Miễn phí</string>
     <string name="home_tier_premium_monthly">Premium hàng tháng</string>
     <string name="home_tier_premium_yearly">Premium hàng năm</string>
-    <string name="home_premium_benefits">Tạo không giới hạn • Không quảng cáo • Hỗ trợ ưu tiên</string>
+    <string name="home_premium_benefits">Tạo không giới hạn • Hỗ trợ ưu tiên</string>
     <string name="home_free_limits">10 lượt tạo mỗi ngày • 100 lượt tạo mỗi tháng</string>
     <string name="home_support_feedback_title">Hỗ trợ &amp; Phản hồi</string>
     <string name="home_rate_app_title">Đánh giá RiddleVerse</string>
@@ -497,9 +497,7 @@
     <string name="onb_tier_price_yearly">$24,99/năm</string>
     <string name="onb_tier_benefit_all_types">Truy cập mọi loại câu đố</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d lượt tạo câu đố mỗi ngày</string>
-    <string name="onb_tier_benefit_ad_supported">Trải nghiệm có quảng cáo</string>
     <string name="onb_tier_benefit_earn_coins">Kiếm xu khi chơi</string>
-    <string name="onb_tier_benefit_ad_free">Trải nghiệm không quảng cáo</string>
     <string name="onb_tier_benefit_coins">%1$d xu miễn phí mỗi tháng + %2$d xu thưởng khi đăng ký</string>
     <string name="onb_tier_benefit_unlimited_gen">Tạo câu đố không giới hạn</string>
     <string name="onb_tier_benefit_priority_support">Hỗ trợ ưu tiên</string>
@@ -1494,7 +1492,7 @@
     <string name="done_usage_monthly">Hàng tháng</string>
     <string name="done_limits_reset">Đặt lại giới hạn: %1$s</string>
     <string name="done_of_total">trên %1$d</string>
-    <string name="done_premium_perks_unlimited">Không quảng cáo • Tạo không giới hạn • Xử lý ưu tiên • Hủy bất cứ lúc nào</string>
+    <string name="done_premium_perks_unlimited">Tạo không giới hạn • Xử lý ưu tiên • Hủy bất cứ lúc nào</string>
     <string name="done_minutes_unit">phút</string>
     <string name="done_vs">so với</string>
     <string name="done_generation_unit">lượt tạo</string>
@@ -1518,7 +1516,7 @@
     <string name="done_checking">Đang kiểm tra...</string>
     <string name="done_try_now">Thử ngay</string>
     <string name="done_check_progress">Kiểm tra tiến trình</string>
-    <string name="done_premium_perks_short">Không quảng cáo • Xu miễn phí hàng tháng • Xử lý ưu tiên</string>
+    <string name="done_premium_perks_short">Xu miễn phí hàng tháng • Xử lý ưu tiên</string>
     <string name="done_tired_of_waiting">Chán phải chờ?</string>
     <string name="done_get_instant_with_premium">Tạo câu đố tức thì với Premium</string>
     <string name="done_rejection_title_failed">Chủ đề bị từ chối</string>

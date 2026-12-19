@@ -351,7 +351,7 @@
     <string name="home_tier_free">مفت</string>
     <string name="home_tier_premium_monthly">پریمیم ماہانہ</string>
     <string name="home_tier_premium_yearly">پریمیم سالانہ</string>
-    <string name="home_premium_benefits">لامحدود جنریشنز • اشتہارات نہیں • ترجیحی سپورٹ</string>
+    <string name="home_premium_benefits">لامحدود جنریشنز • ترجیحی سپورٹ</string>
     <string name="home_free_limits">روزانہ 10 جنریشنز • ماہانہ 100 جنریشنز</string>
     <string name="home_support_feedback_title">سپورٹ اور رائے</string>
     <string name="home_rate_app_title">RiddleVerse کو ریٹ کریں</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/سال</string>
     <string name="onb_tier_benefit_all_types">تمام اقسام کی پہیلیوں تک رسائی</string>
     <string name="onb_tier_benefit_gen_per_day">روزانہ %1$d پہیلی جنریشنز</string>
-    <string name="onb_tier_benefit_ad_supported">اشتہارات کے ساتھ تجربہ</string>
     <string name="onb_tier_benefit_earn_coins">کھیل کے ذریعے سکے کمائیں</string>
-    <string name="onb_tier_benefit_ad_free">اشتہارات کے بغیر تجربہ</string>
     <string name="onb_tier_benefit_coins">ہر ماہ %1$d مفت سکے + سائن اپ پر %2$d بونس</string>
     <string name="onb_tier_benefit_unlimited_gen">لامحدود پہیلی جنریشنز</string>
     <string name="onb_tier_benefit_priority_support">ترجیحی سپورٹ</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">ماہانہ</string>
     <string name="done_limits_reset">حدیں ری سیٹ: %1$s</string>
     <string name="done_of_total">از %1$d</string>
-    <string name="done_premium_perks_unlimited">اشتہارات نہیں • لامحدود جنریشنز • ترجیحی پروسیسنگ • کسی بھی وقت منسوخ کریں</string>
+    <string name="done_premium_perks_unlimited">لامحدود جنریشنز • ترجیحی پروسیسنگ • کسی بھی وقت منسوخ کریں</string>
     <string name="done_minutes_unit">منٹ</string>
     <string name="done_vs">بمقابلہ</string>
     <string name="done_generation_unit">جنریشن</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">چیک ہو رہا ہے...</string>
     <string name="done_try_now">ابھی آزمائیں</string>
     <string name="done_check_progress">پیش رفت دیکھیں</string>
-    <string name="done_premium_perks_short">اشتہارات نہیں • ہر ماہ مفت سکے • ترجیحی پروسیسنگ</string>
+    <string name="done_premium_perks_short">ہر ماہ مفت سکے • ترجیحی پروسیسنگ</string>
     <string name="done_tired_of_waiting">انتظار سے تھک گئے؟</string>
     <string name="done_get_instant_with_premium">پریمیم کے ساتھ فوری جنریشن حاصل کریں</string>
     <string name="done_rejection_title_failed">موضوع مسترد</string>

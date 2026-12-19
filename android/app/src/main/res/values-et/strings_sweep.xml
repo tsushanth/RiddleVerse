@@ -352,7 +352,7 @@
     <string name="home_tier_free">Tasuta</string>
     <string name="home_tier_premium_monthly">Premium kuutasuga</string>
     <string name="home_tier_premium_yearly">Premium aastatasuga</string>
-    <string name="home_premium_benefits">Piiramatud genereerimised • Reklaamivaba • Eelisabi</string>
+    <string name="home_premium_benefits">Piiramatud genereerimised • Eelisabi</string>
     <string name="home_free_limits">10 genereerimist päevas • 100 genereerimist kuus</string>
     <string name="home_support_feedback_title">Tugi ja tagasiside</string>
     <string name="home_rate_app_title">Hinda RiddleVerse\'i</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/aasta</string>
     <string name="onb_tier_benefit_all_types">Ligipääs kõigile mõistatuste tüüpidele</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d mõistatuse koostamist päevas</string>
-    <string name="onb_tier_benefit_ad_supported">Reklaamidega kogemus</string>
     <string name="onb_tier_benefit_earn_coins">Teeni mängides münte</string>
-    <string name="onb_tier_benefit_ad_free">Reklaamivaba kogemus</string>
     <string name="onb_tier_benefit_coins">%1$d tasuta münti iga kuu + %2$d boonust registreerumisel</string>
     <string name="onb_tier_benefit_unlimited_gen">Piiramatu mõistatuste koostamine</string>
     <string name="onb_tier_benefit_priority_support">Eelisabi</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Kuine</string>
     <string name="done_limits_reset">Piirangute lähtestamine: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">Reklaamideta • Piiramatu loomine • Eelisjärjekorras töötlus • Tühistamine igal ajal</string>
+    <string name="done_premium_perks_unlimited">Piiramatu loomine • Eelisjärjekorras töötlus • Tühistamine igal ajal</string>
     <string name="done_minutes_unit">minutit</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">loomine</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Kontrollimine...</string>
     <string name="done_try_now">Proovi kohe</string>
     <string name="done_check_progress">Kontrolli edenemist</string>
-    <string name="done_premium_perks_short">Reklaamideta • Igakuised tasuta mündid • Eelisjärjekorras töötlus</string>
+    <string name="done_premium_perks_short">Igakuised tasuta mündid • Eelisjärjekorras töötlus</string>
     <string name="done_tired_of_waiting">Kas ootamine väsitab?</string>
     <string name="done_get_instant_with_premium">Saage kohene loomine Premiumiga</string>
     <string name="done_rejection_title_failed">Teema lükati tagasi</string>
