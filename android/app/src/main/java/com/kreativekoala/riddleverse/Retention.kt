@@ -115,6 +115,7 @@ object Retention {
             awayWritten?.countDown()
             DailyReminder.onAppOpened(c)
             DailyReminder.schedule(c) // idempotent; keeps the alarm alive on devices that dropped it
+            DailyReminder.syncBootReceiver(c) // off when reminders are off: no cold start on every reboot
             Thread { Supporter.refresh(c) }.start() // flag file + entitlement, off the main thread
         } catch (_: Throwable) {
         } finally {

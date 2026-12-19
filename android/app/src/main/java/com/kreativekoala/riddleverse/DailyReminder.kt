@@ -87,6 +87,32 @@ object DailyReminder {
     fun setEnabled(c: Context, enabled: Boolean) {
         prefs(c).edit().putBoolean(K_ENABLED, enabled).putInt(K_UNOPENED, 0).apply()
         if (enabled) schedule(c) else cancel(c)
+        syncBootReceiver(c, enabled)
+    }
+
+    /**
+     * [DailyReminderBootReceiver] only matters while reminders are on. Left enabled, every reboot cold-starts the app,
+     * which on slow phones ANRed inside the BOOT_COMPLETED broadcast (Play Vitals, Dec 2026). So it is disabled while
+     * reminders are off. The manifest default stays enabled: players who had reminders on before this version keep their
+     * alarm across a reboot. A package-manager IPC, so it runs on the receiver thread, in order with other calls.
+     */
+    fun syncBootReceiver(c: Context, enabled: Boolean = isEnabled(c)) {
+        val app = c.applicationContext
+        try {
+            ReceiverExecutor.executor.execute {
+                try {
+                    val pm = app.packageManager
+                    val cn = android.content.ComponentName(app, DailyReminderBootReceiver::class.java)
+                    val want = if (enabled) android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        else android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    if (pm.getComponentEnabledSetting(cn) != want) {
+                        pm.setComponentEnabledSetting(cn, want, android.content.pm.PackageManager.DONT_KILL_APP)
+                    }
+                } catch (t: Throwable) {
+                    android.util.Log.w("DailyReminder", "boot receiver sync failed: ${t.javaClass.simpleName}")
+                }
+            }
+        } catch (_: Throwable) {}
     }
 
     fun setHour(c: Context, hour: Int) {
