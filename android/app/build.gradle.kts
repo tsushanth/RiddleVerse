@@ -211,6 +211,7 @@ dependencies {
     implementation(project(":paywallkit-translations"))
     implementation(project(":crosspromokit"))
     implementation(project(":ratingkit"))
+    implementation(project(":whatsnew"))
     implementation("com.github.tiktok:tiktok-business-android-sdk:1.6.0")
     implementation(libs.play.services.fido)
     // AdMob Mediation Test Suite is a developer tool: debug builds only. In release it shipped 4 extra
