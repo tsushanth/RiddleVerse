@@ -1,5 +1,12 @@
 # Deployed releases (Play)
 
+## 2026-12-19 03:10 UTC Push fix: quiz-web-frontend v95 (PR #255, main d181890)
+- v94 -> v95 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main d181890. Image `deployment-01MA649Z57HM24HHXHGTSEJTS3`. The deployed `web/` tree (0d18c25) equals origin/main's. `git log 1750e1b..d181890 -- web` held only #255. No secret, no migration. claudevin `deploy-notes` listed nothing waiting.
+- Fix: firebase-admin 13.10 has no `sendMulticast`; streak notifications (off), the admin broadcast and the unmounted user route called it and would throw. All senders now use `sendEachForMulticast` via `services/fcmBatch.js` and deactivate dead tokens. The remix digest (the only push running) now targets the 1,000 most recently registered tokens instead of the first 1,000 rows (957 of which were dead on 2026-11-30 and 2026-12-01).
+- Re-engagement push (D7): `scripts/reengagePush.js --validate` run on machine e820222a77e068: audience 268 Android tokens (199 refreshed in 90 days, 69 of accounts that played in 90 days), 188 live in FCM validate-only (nothing delivered), 80 dead. Texts hash `3786088bca04` (DRAFT, not approved). Owner test send (`--test-email`, 2 most recent owner Android tokens): both `registration-token-not-registered`, nothing delivered. Nothing was sent to anyone else.
+- Live: `/api/health` 200.
+- Rollback: `flyctl releases rollback 94 -a quiz-web-frontend`.
+
 ## 2026-12-19 00:22 UTC Play RTDN follow-up: quiz-web-frontend v94 (PR #251, main 1750e1b); RTDN content now includes one-time products
 - v93 -> v94 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 1750e1b. Image `deployment-01MA5SGR5G48CS3WE30PNPY4XF`. The deployed `web/` tree (ff0743b) equals origin/main's. Change: messages for other packages on the shared `play-rtdn` topic are answered 200 and are no longer logged; the `fly.toml` comment now names that topic. No secret, no migration. claudevin `deploy-notes` listed nothing waiting.
 - Pub/Sub (summaryai-483115): deleted the unused topic `riddleverse-play-rtdn` (with its Play publisher grant) and its subscription `riddleverse-play-rtdn-push`. RiddleVerse is now reached only through `riddleverse-play-rtdn-shared-push` on `play-rtdn`.
