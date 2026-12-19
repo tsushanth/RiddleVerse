@@ -61,6 +61,11 @@ class MyApplication : Application() {
             if (name == "whatsnew_shown" && params["kind"] == "update") InAppUpdate.noteUpdateCardShown()
             AnalyticsManager.getInstance()?.track(AnalyticsEvent(name, params))
         }
+        // "Enjoying RiddleVerse?" (RatingKit-Android :enjoy): feedback only, never decides whether Play's review card shows.
+        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name)))
+        com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
+            AnalyticsManager.getInstance()?.track(AnalyticsEvent(name, EnjoyPrompt.analyticsParams(params)))
+        }
 
         // FirebaseInitProvider has already initialised the default app before Application.onCreate, so this is a no-op
         // safety net, not the real init.
