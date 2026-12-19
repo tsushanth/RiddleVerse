@@ -2731,6 +2731,12 @@ class HomeActivity : AppCompatActivity() {
         super.onStop()
     }
 
+    override fun onPostResume() {
+        super.onPostResume()
+        // A review ask that a busy result screen (ad, account nudge, reminder offer) skipped: retried once, when Home is calm.
+        retrySkippedRatingAskOnHome(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Funnel.log("home_shown")
