@@ -2712,6 +2712,12 @@ class HomeActivity : AppCompatActivity() {
         super.onResume()
         InAppUpdate.onHomeResumed(this, updateLauncher)
         com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.maybeRequestReturn(this)
+        // "Update available / What's new" card, 1.5 s after Home is in front (at most one per process).
+        window.decorView.postDelayed({
+            if (!isFinishing && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                com.kreativekoala.whatsnew.WhatsNew.maybeShow(this)
+            }
+        }, 1_500)
     }
 
     override fun onStart() {

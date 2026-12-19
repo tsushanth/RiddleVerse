@@ -55,6 +55,11 @@ class MyApplication : Application() {
         Retention.init(this)
         // Play in-app update prompt: OFF unless the remote flag is on; its work runs on its own thread.
         InAppUpdate.init(this)
+        // "Update available / What's new" card (RatingKit-Android :whatsnew): one background feed fetch, silent on failure.
+        com.kreativekoala.whatsnew.WhatsNew.init(this, com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_notification))
+        com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params ->
+            AnalyticsManager.getInstance()?.track(AnalyticsEvent(name, params))
+        }
 
         // FirebaseInitProvider has already initialised the default app before Application.onCreate, so this is a no-op
         // safety net, not the real init.
