@@ -8,6 +8,7 @@ import { sendMulticastNotification, listUserDailyTopics } from '../services/dail
 import { requireNotificationAdmin, hasNotificationAdminKey } from '../middleware/notificationAuth.js';
 import { verifiedCaller } from '../middleware/callerIdentity.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
+import { sendEachInBatches, deactivateTokens } from '../services/fcmBatch.js';
 import { ownAccountOr } from '../middleware/accountReads.js';
 
 // POST /test-notification is called by the shipped mobile apps (their "Test Notification" button) without credentials, so it
@@ -279,21 +280,11 @@ router.post('/send-notifications', requireNotificationAdmin, async (req, res) =>
             });
         }
 
-        const message = {
-            notification: { title, body },
-            tokens
-        };
+        // firebase-admin 13 has no sendMulticast; this sends with sendEachForMulticast, 500 tokens per call.
+        const response = await sendEachInBatches(admin.messaging(), { notification: { title, body } }, tokens);
 
-        const response = await admin.messaging().sendMulticast(message);
-
-        if (response.failureCount > 0) {
-            console.error('❌ FCM Failures:');
-            response.responses.forEach((resp, idx) => {
-                if (!resp.success) {
-                    console.error(`  Token ${idx}: ${resp.error?.code} - ${resp.error?.message}`);
-                }
-            });
-        }
+        if (response.failureCount > 0) console.error('❌ FCM failures by code:', response.errorCodes);
+        if (response.deadTokens.length) await deactivateTokens(supabase, response.deadTokens);
 
         const { error: logError } = await supabase
             .from('notification_logs')

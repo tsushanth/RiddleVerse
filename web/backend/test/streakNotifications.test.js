@@ -223,7 +223,7 @@ function recentOpenDocs() {
 test('dedup table unreadable: nothing is sent (fail closed)', async () => {
   process.env.STREAK_NOTIFICATIONS_ENABLED = 'true';
   let sent = 0;
-  const admin = { auth() { throw new Error('unused'); }, messaging: () => ({ sendMulticast: async () => { sent++; return { successCount: 1 }; } }) };
+  const admin = { auth() { throw new Error('unused'); }, messaging: () => ({ sendEachForMulticast: async (m) => { sent++; return { successCount: m.tokens.length, failureCount: 0, responses: m.tokens.map(() => ({ success: true })) }; } }) };
   const sb = fakeSupabase((table, op) => {
     if (table === 'streak_notification_jobs' && op === 'select') return { data: [], error: null };
     if (table === 'user_notification_tokens') return { data: makeUsers(1), error: null };
@@ -243,7 +243,7 @@ test('dedup table unreadable: nothing is sent (fail closed)', async () => {
 test('dedup readable and empty: one at-risk notification is sent and logged', async () => {
   process.env.STREAK_NOTIFICATIONS_ENABLED = 'true';
   let sent = 0;
-  const admin = { auth() { throw new Error('unused'); }, messaging: () => ({ sendMulticast: async () => { sent++; return { successCount: 1 }; } }) };
+  const admin = { auth() { throw new Error('unused'); }, messaging: () => ({ sendEachForMulticast: async (m) => { sent++; return { successCount: m.tokens.length, failureCount: 0, responses: m.tokens.map(() => ({ success: true })) }; } }) };
   const sb = fakeSupabase((table, op) => {
     if (table === 'streak_notification_jobs' && op === 'select') return { data: [], error: null };
     if (table === 'user_notification_tokens') {

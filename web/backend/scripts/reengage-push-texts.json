@@ -1,0 +1,12 @@
+{
+  "_status": "DRAFT, not approved. Do not send to the audience until the owner approves this exact text and an Android build with RiddleVerse #254 is in production at 100%.",
+  "pushId": "reengage_2026_12",
+  "texts": {
+    "en": { "title": "Puzzles now play fair", "body": "We fixed it: the difficulty no longer changes in the middle of a game, and picture answers are now checked correctly. Try today's puzzle." },
+    "hi": { "title": "पहेलियाँ अब और भरोसेमंद", "body": "हमने सुधार कर दिया: अब खेल के बीच में कठिनाई का स्तर नहीं बदलता, और चित्र वाले सवालों के जवाब सही जाँचे जाते हैं। आज की पहेली खेलें।" },
+    "ar": { "title": "ألغاز أكثر إنصافًا", "body": "أصلحنا ذلك: لم يعد مستوى الصعوبة يتغير في منتصف اللعبة، وأصبحت إجابات أسئلة الصور تُصحَّح بشكل صحيح. جرّب لغز اليوم." },
+    "ur": { "title": "پہیلیاں اب زیادہ منصفانہ", "body": "ہم نے اسے ٹھیک کر دیا: اب کھیل کے دوران مشکل کی سطح نہیں بدلتی، اور تصویر والے سوالوں کے جواب درست طریقے سے جانچے جاتے ہیں۔ آج کی پہیلی کھیلیں۔" },
+    "es": { "title": "Acertijos más justos", "body": "Lo arreglamos: la dificultad ya no cambia a mitad de partida y las respuestas de las preguntas con imagen se comprueban correctamente. Prueba el acertijo de hoy." },
+    "fr": { "title": "Des énigmes plus justes", "body": "C'est corrigé : la difficulté ne change plus en pleine partie et les réponses aux questions en images sont vérifiées correctement. Essayez l'énigme du jour." }
+  }
+}

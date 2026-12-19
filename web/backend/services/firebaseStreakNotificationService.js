@@ -3,6 +3,7 @@ import { admin, db } from '../config/firebaseAdmin.js';
 import { supabase } from '../config/database.js';
 import { createHash } from 'node:crypto';
 import { pushLanguage, localizedStreakPush } from './pushText.js';
+import { sendEachInBatches, deactivateTokens } from './fcmBatch.js';
 
 /**
  * Operating limits. All come from env vars so they can be changed with
@@ -606,14 +607,17 @@ export class FirebaseStreakNotificationService {
                 byLang.get(lang).push(t.fcm_token);
             }
             let successCount = 0;
+            const dead = [];
             for (const [lang, langTokens] of byLang) {
                 const text = (localize && lang !== 'en' ? localize(lang) : null) || { title, message };
-                const response = await this.admin.messaging().sendMulticast({
+                // firebase-admin 13 has no sendMulticast; sendEachInBatches uses sendEachForMulticast (FCM HTTP v1).
+                const response = await sendEachInBatches(this.admin.messaging(), {
                     notification: { title: text.title, body: text.message },
-                    tokens: langTokens
-                });
+                }, langTokens);
                 successCount += response.successCount;
+                dead.push(...response.deadTokens);
             }
+            if (dead.length) await deactivateTokens(this.supabase, dead);
             const response = { successCount };
             
             if (response.successCount > 0) {

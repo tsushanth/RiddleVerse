@@ -103,12 +103,16 @@ test('server.js mounts the missing-path router just before the web page catch-al
 
 function fakeDb({ claimError = null, tokens = ['t1', 't2', 't3'], active = 20956 } = {}) {
     const writes = [];
-    const chain = (result) => { const q = { select: () => q, gte: () => q, order: () => q, eq: () => q, then: (ok) => Promise.resolve(result).then(ok) }; return q; };
+    const deactivated = [];
+    const tokenQuery = [];
+    const chain = (result, log = []) => { const q = { select: () => q, gte: () => q, order: (...a) => { log.push(['order', ...a]); return q; }, eq: () => q, limit: (n) => { log.push(['limit', n]); return q; }, then: (ok) => Promise.resolve(result).then(ok) }; return q; };
     return {
-        writes,
+        writes, deactivated, tokenQuery,
         from(table) {
             if (table === 'custom_games') return chain({ data: [{ id: 'g', title: 'T', creator_name: 'maker@example.test' }], error: null });
-            if (table === 'user_notification_tokens') return chain({ data: tokens.map((fcm_token) => ({ fcm_token })), error: null, count: active });
+            if (table === 'user_notification_tokens') return Object.assign(chain({ data: tokens.map((fcm_token) => ({ fcm_token })), error: null, count: active }, tokenQuery), {
+                update: (row) => ({ in: async (col, list) => { deactivated.push({ row, col, list }); return { error: null }; } }),
+            });
             return {
                 insert: async (row) => { writes.push(['insert', row]); return { error: claimError }; },
                 update: (row) => ({ eq: async (col, id) => { writes.push(['update', row, id]); return { error: null }; } }),
@@ -135,7 +139,14 @@ test('digest: logs one row with real columns, records delivery, keeps the same a
     assert.equal(id, digestLogId(now));
     assert.equal(inserted.id, id);
     assert.equal(updated.success, true);
-    assert.deepEqual(updated.fcm_response, { sent: 2, failed: 1, error_codes: { 'messaging/registration-token-not-registered': 1 } });
+    assert.deepEqual(updated.fcm_response, { sent: 2, failed: 1, error_codes: { 'messaging/registration-token-not-registered': 1 }, deactivated: 1 });
+    // The dead token (the first one, which the fake FCM rejects) is set inactive so the next digest does not target it again.
+    assert.equal(db.deactivated.length, 1);
+    assert.deepEqual(db.deactivated[0].list, ['t1']);
+    assert.equal(db.deactivated[0].row.is_active, false);
+    // Freshest tokens first, capped at the 1,000 rows the API returns.
+    assert.deepEqual(db.tokenQuery.find((c) => c[0] === 'order').slice(1, 2), ['last_used']);
+    assert.deepEqual(db.tokenQuery.find((c) => c[0] === 'limit'), ['limit', 1000]);
     assert.deepEqual([updated.data.targeted, updated.data.active_tokens, updated.data.state], [3, 20956, 'done']);
 });
 

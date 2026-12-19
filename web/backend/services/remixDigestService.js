@@ -4,6 +4,7 @@ import { supabase } from '../config/database.js';
 import { admin } from '../config/firebaseAdmin.js';
 import { publicName } from '../utils/publicIdentity.js';
 import { reportFailure } from '../utils/failureReporter.js';
+import { sendEachInBatches, deactivateTokens } from './fcmBatch.js';
 
 export const DIGEST_TYPE = 'remix_digest';
 
@@ -68,7 +69,11 @@ class RemixDigestService {
             const { data: tokenRows, error: tokensError, count: activeTokens } = await db
                 .from('user_notification_tokens')
                 .select('fcm_token', { count: 'exact' })
-                .eq('is_active', true);
+                .eq('is_active', true)
+                // Freshest first: before this, the first 1,000 rows in no order were mostly long-dead tokens (957 of 1,000
+                // answered "not registered" on 2026-11-30 and 2026-12-01) while recently registered devices were left out.
+                .order('last_used', { ascending: false, nullsFirst: false })
+                .limit(1000);
 
             if (tokensError) {
                 console.error('Remix digest: failed to query tokens', tokensError.message);
@@ -114,35 +119,18 @@ class RemixDigestService {
                 return;
             }
 
-            let sent = 0;
-            let failed = 0;
-            const errorCodes = {};
-            const tally = (code, n = 1) => { errorCodes[code] = (errorCodes[code] || 0) + n; };
-
-            // FCM supports max 500 tokens per multicast
-            for (let i = 0; i < tokens.length; i += 500) {
-                const batch = tokens.slice(i, i + 500);
-                try {
-                    const response = await messaging().sendEachForMulticast({
-                        notification: { title, body },
-                        tokens: batch
-                    });
-                    sent += response.successCount;
-                    failed += response.failureCount;
-                    (response.responses || []).forEach(r => { if (!r.success) tally(r.error?.code || 'unknown'); });
-                    console.log(`Remix digest batch: ${response.successCount} sent, ${response.failureCount} failed`);
-                } catch (err) {
-                    failed += batch.length;
-                    tally(err.code || 'send_threw', batch.length);
-                    console.error('Remix digest: FCM send error', err.message);
-                }
-            }
+            const result = await sendEachInBatches(messaging(), { notification: { title, body } }, tokens);
+            const sent = result.successCount;
+            const failed = result.failureCount;
+            const errorCodes = result.errorCodes;
+            // Dead tokens were never deactivated here, so every digest went to the same dead devices again.
+            const deactivated = result.deadTokens.length ? await deactivateTokens(db, result.deadTokens) : 0;
 
             const { error: updateError } = await db.from('notification_logs').update({
                 success: sent > 0,
                 error_message: sent > 0 ? null : 'no device accepted the message',
                 data: { ...run, state: 'done' },
-                fcm_response: { sent, failed, error_codes: errorCodes },
+                fcm_response: { sent, failed, error_codes: errorCodes, deactivated },
             }).eq('id', id);
             if (updateError) {
                 console.error('Remix digest: failed to record the result', updateError.message);

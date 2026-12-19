@@ -147,9 +147,29 @@ impact, and the same trust level as the rest of that endpoint.
 
 ## Related existing behaviour (unchanged)
 
-The in-process 18:00 UTC new-game digest (`services/remixDigestService.js`) is separate and untouched: it targets the first 1,000
-active tokens in no order, ignores opt-outs, sends English only with no deep link, and runs only if a machine is awake at that
-minute. Deactivating dead tokens (validation above) also shrinks the audience the digest draws its first 1,000 tokens from.
+The in-process 18:00 UTC new-game digest (`services/remixDigestService.js`) is separate: since 2026-12-19 it targets the 1,000
+most recently registered active tokens (before, the first 1,000 in no order: 957 of 1,000 answered "not registered" on 2026-11-30
+and 2026-12-01) and sets dead tokens inactive after each send. It still ignores opt-outs, sends English only with no deep link,
+and runs only if a machine is awake at that minute and a game was created in the last 24 hours.
+
+## firebase-admin 13: no sendMulticast
+
+`messaging().sendMulticast()` (and `sendAll`, `sendToDevice`, ...) does not exist in firebase-admin 13; a call throws
+"sendMulticast is not a function" at send time. Every sender uses `sendEachForMulticast` (FCM HTTP v1) through
+`services/fcmBatch.js` (`sendEachInBatches`: 500 tokens per call, dead tokens returned for `deactivateTokens`).
+`test/fcmBatch.test.js` fails if any backend source calls one of the removed methods. Until 2026-12-19 the streak
+notifications (`firebaseStreakNotificationService.js`, off by default) and the admin broadcast (`POST /api/notifications/send-notifications`)
+still called `sendMulticast` and would have thrown on every send.
+
+## One-off re-engagement push (D7, 2026-12)
+
+`web/backend/scripts/reengagePush.js` with the texts in `web/backend/scripts/reengage-push-texts.json` (draft until the owner
+approves). Audience: active Android tokens refreshed in the last 90 days, or of an account that played in the last 90 days
+(`puzzle_events`, `analytics_events`, `puzzle_progress`, `leaderboard`, `game_plays`), minus notification or marketing opt-outs.
+Run on the Fly machine (it needs the Firebase key): `flyctl ssh console -a quiz-web-frontend -C "node /backend/scripts/reengagePush.js --validate"`.
+No flag = counts only; `--validate` = FCM validate-only (nothing delivered); `--test-email <email>` = real send to that account's
+recent Android tokens (at most 3); `--send-all --approved <hash>` = the real send, refused unless `<hash>` equals the hash of the
+texts file that the dry run prints, so only the approved wording can go out.
 
 ## Token validation (what is really reachable)
 
