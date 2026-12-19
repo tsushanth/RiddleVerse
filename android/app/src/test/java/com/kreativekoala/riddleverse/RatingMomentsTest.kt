@@ -81,4 +81,53 @@ class RatingMomentsTest {
         assertEquals("signup_prompt", RatingMoments.busyReason(showingAd = false, signupPromptDue = true, reminderOffered = true))
         assertEquals("reminder_offer", RatingMoments.busyReason(showingAd = false, signupPromptDue = false, reminderOffered = true))
     }
+
+    // A skipped ask stays pending and Home retries it once per session.
+    @Test fun nothingSkippedNothingToRetry() {
+        val d = RatingMoments.DeferredAsk()
+        assertFalse(d.due)
+        assertFalse(d.takeRetry())
+    }
+
+    @Test fun aBusyScreenLeavesTheAskForHomeOnce() {
+        val d = RatingMoments.DeferredAsk()
+        d.noteBusy()
+        assertTrue(d.due)
+        assertTrue(d.takeRetry())
+        assertFalse(d.due)
+        assertFalse(d.takeRetry())
+    }
+
+    @Test fun atMostOneHomeRetryPerSession() {
+        val d = RatingMoments.DeferredAsk()
+        d.noteBusy()
+        assertTrue(d.takeRetry())
+        d.noteBusy()
+        assertFalse(d.due)
+        assertFalse(d.takeRetry())
+    }
+
+    @Test fun aLaterFreeResultScreenAskClearsTheRetry() {
+        val d = RatingMoments.DeferredAsk()
+        d.noteBusy()
+        d.noteAskedOnResultScreen()
+        assertFalse(d.due)
+        assertFalse(d.takeRetry())
+        d.noteBusy()
+        assertTrue(d.takeRetry())
+    }
+
+    @Test fun repeatedBusyScreensStillGiveOneRetry() {
+        val d = RatingMoments.DeferredAsk()
+        d.noteBusy(); d.noteBusy(); d.noteBusy()
+        assertTrue(d.takeRetry())
+        assertFalse(d.takeRetry())
+    }
+
+    @Test fun homeRetriesTheSkippedAsk() {
+        assertTrue(text("HomeActivity.kt").contains("retrySkippedRatingAskOnHome(this)"))
+        val moments = text("RatingMoments.kt")
+        assertTrue(moments.contains("deferredAsk.noteBusy()"))
+        assertTrue(moments.contains("RatingKit.askIfPending(activity)"))
+    }
 }
