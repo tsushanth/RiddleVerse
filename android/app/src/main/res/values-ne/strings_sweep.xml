@@ -352,7 +352,7 @@
     <string name="home_tier_free">निःशुल्क</string>
     <string name="home_tier_premium_monthly">प्रिमियम मासिक</string>
     <string name="home_tier_premium_yearly">प्रिमियम वार्षिक</string>
-    <string name="home_premium_benefits">असीमित निर्माण • विज्ञापन छैन • प्राथमिकता सहायता</string>
+    <string name="home_premium_benefits">असीमित निर्माण • प्राथमिकता सहायता</string>
     <string name="home_free_limits">दैनिक 10 निर्माण • मासिक 100 निर्माण</string>
     <string name="home_support_feedback_title">सहायता र प्रतिक्रिया</string>
     <string name="home_rate_app_title">RiddleVerse लाई रेट गर्नुहोस्</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/वर्ष</string>
     <string name="onb_tier_benefit_all_types">सबै प्रकारका पज्जलहरूमा पहुँच</string>
     <string name="onb_tier_benefit_gen_per_day">दिनहुँ %1$d पज्जल निर्माण</string>
-    <string name="onb_tier_benefit_ad_supported">विज्ञापनसहितको अनुभव</string>
     <string name="onb_tier_benefit_earn_coins">खेल खेलेर कोइन कमाउनुहोस्</string>
-    <string name="onb_tier_benefit_ad_free">विज्ञापनरहित अनुभव</string>
     <string name="onb_tier_benefit_coins">हरेक महिना %1$d निःशुल्क कोइन + साइनअपमा %2$d बोनस</string>
     <string name="onb_tier_benefit_unlimited_gen">असीमित पज्जल निर्माण</string>
     <string name="onb_tier_benefit_priority_support">प्राथमिकता सहयोग</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">मासिक</string>
     <string name="done_limits_reset">सीमा रिसेट हुने समय: %1$s</string>
     <string name="done_of_total">%1$d मध्ये</string>
-    <string name="done_premium_perks_unlimited">विज्ञापन छैन • असीमित जेनेरेसन • प्राथमिकता प्रशोधन • जुनसुकै बेला रद्द गर्नुहोस्</string>
+    <string name="done_premium_perks_unlimited">असीमित जेनेरेसन • प्राथमिकता प्रशोधन • जुनसुकै बेला रद्द गर्नुहोस्</string>
     <string name="done_minutes_unit">मिनेट</string>
     <string name="done_vs">बनाम</string>
     <string name="done_generation_unit">जेनेरेसन</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">जाँच गर्दैछ...</string>
     <string name="done_try_now">अहिले प्रयास गर्नुहोस्</string>
     <string name="done_check_progress">प्रगति जाँच्नुहोस्</string>
-    <string name="done_premium_perks_short">विज्ञापन छैन • हरेक महिना निःशुल्क सिक्का • प्राथमिकता प्रशोधन</string>
+    <string name="done_premium_perks_short">हरेक महिना निःशुल्क सिक्का • प्राथमिकता प्रशोधन</string>
     <string name="done_tired_of_waiting">पर्खन थकाइ लाग्यो?</string>
     <string name="done_get_instant_with_premium">प्रिमियमसँग तुरुन्तै जेनेरेट गर्नुहोस्</string>
     <string name="done_rejection_title_failed">विषय अस्वीकृत</string>

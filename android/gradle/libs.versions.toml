@@ -1,5 +1,4 @@
 [versions]
-unity-ads-mediation = "4.9.2.0"
 agp = "9.2.1"
 kotlin = "2.3.10"
 serialization = "1.8.1"
@@ -34,7 +33,6 @@ foundationAndroid = "1.6.6"
 transportApi = "3.0.0"
 coil = "2.4.0"
 playServicesFido = "20.0.1"
-mediationTestSuite = "3.0.0"
 glance = "1.1.1"
 identityJvm = "202411.1"
 roomCommonJvm = "2.8.1"
@@ -46,7 +44,6 @@ material = "1.13.0"
 [libraries]
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
-unity-ads-mediation = { module = "com.google.ads.mediation:unity", version.ref = "unity-ads-mediation" }
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -82,7 +79,6 @@ androidx-foundation-layout-android = { group = "androidx.compose.foundation", na
 androidx-foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundationAndroid" }
 transport-api = { group = "com.google.android.datatransport", name = "transport-api", version.ref = "transportApi" }
 play-services-fido = { group = "com.google.android.gms", name = "play-services-fido", version.ref = "playServicesFido" }
-mediation-test-suite = { group = "com.google.android.ads", name = "mediation-test-suite", version.ref = "mediationTestSuite" }
 androidx-glance = { group = "androidx.glance", name = "glance", version.ref = "glance" }
 identity-jvm = { group = "com.android.identity", name = "identity-jvm", version.ref = "identityJvm" }
 androidx-room-common-jvm = { group = "androidx.room", name = "room-common-jvm", version.ref = "roomCommonJvm" }

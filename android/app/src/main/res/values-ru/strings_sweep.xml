@@ -363,7 +363,7 @@
     <string name="home_tier_free">Бесплатный</string>
     <string name="home_tier_premium_monthly">Премиум на месяц</string>
     <string name="home_tier_premium_yearly">Премиум на год</string>
-    <string name="home_premium_benefits">Безлимитные генерации • Без рекламы • Приоритетная поддержка</string>
+    <string name="home_premium_benefits">Безлимитные генерации • Приоритетная поддержка</string>
     <string name="home_free_limits">10 генераций в день • 100 генераций в месяц</string>
     <string name="home_support_feedback_title">Поддержка и отзывы</string>
     <string name="home_rate_app_title">Оценить RiddleVerse</string>
@@ -515,9 +515,7 @@
     <string name="onb_tier_price_yearly">$24.99/год</string>
     <string name="onb_tier_benefit_all_types">Доступ ко всем типам головоломок</string>
     <string name="onb_tier_benefit_gen_per_day">Генераций головоломок в день: %1$d</string>
-    <string name="onb_tier_benefit_ad_supported">С рекламой</string>
     <string name="onb_tier_benefit_earn_coins">Зарабатывайте монеты в играх</string>
-    <string name="onb_tier_benefit_ad_free">Без рекламы</string>
     <string name="onb_tier_benefit_coins">%1$d бесплатных монет каждый месяц + %2$d бонусных при регистрации</string>
     <string name="onb_tier_benefit_unlimited_gen">Безлимитные генерации головоломок</string>
     <string name="onb_tier_benefit_priority_support">Приоритетная поддержка</string>
@@ -1659,7 +1657,7 @@
     <string name="done_usage_monthly">За месяц</string>
     <string name="done_limits_reset">Сброс лимитов: %1$s</string>
     <string name="done_of_total">из %1$d</string>
-    <string name="done_premium_perks_unlimited">Без рекламы • Безлимитные генерации • Приоритетная обработка • Отмена в любой момент</string>
+    <string name="done_premium_perks_unlimited">Безлимитные генерации • Приоритетная обработка • Отмена в любой момент</string>
     <string name="done_minutes_unit">минут</string>
     <string name="done_vs">против</string>
     <string name="done_generation_unit">генерация</string>
@@ -1683,7 +1681,7 @@
     <string name="done_checking">Проверка...</string>
     <string name="done_try_now">Попробовать</string>
     <string name="done_check_progress">Проверить ход</string>
-    <string name="done_premium_perks_short">Без рекламы • Бесплатные монеты каждый месяц • Приоритетная обработка</string>
+    <string name="done_premium_perks_short">Бесплатные монеты каждый месяц • Приоритетная обработка</string>
     <string name="done_tired_of_waiting">Надоело ждать?</string>
     <string name="done_get_instant_with_premium">Получайте мгновенную генерацию с Премиумом</string>
     <string name="done_rejection_title_failed">Тема отклонена</string>

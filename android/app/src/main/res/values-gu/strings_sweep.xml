@@ -352,7 +352,7 @@
     <string name="home_tier_free">મફત</string>
     <string name="home_tier_premium_monthly">પ્રીમિયમ માસિક</string>
     <string name="home_tier_premium_yearly">પ્રીમિયમ વાર્ષિક</string>
-    <string name="home_premium_benefits">અમર્યાદિત જનરેશન • કોઈ જાહેરાતો નહીં • પ્રાથમિકતા સપોર્ટ</string>
+    <string name="home_premium_benefits">અમર્યાદિત જનરેશન • પ્રાથમિકતા સપોર્ટ</string>
     <string name="home_free_limits">દરરોજ 10 જનરેશન • દર મહિને 100 જનરેશન</string>
     <string name="home_support_feedback_title">સપોર્ટ અને પ્રતિસાદ</string>
     <string name="home_rate_app_title">RiddleVerse ને રેટ કરો</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/વર્ષે</string>
     <string name="onb_tier_benefit_all_types">બધા પ્રકારની પઝલનો ઍક્સેસ</string>
     <string name="onb_tier_benefit_gen_per_day">દરરોજ %1$d પઝલ જનરેશન</string>
-    <string name="onb_tier_benefit_ad_supported">જાહેરાત સાથેનો અનુભવ</string>
     <string name="onb_tier_benefit_earn_coins">ગેમપ્લે દ્વારા સિક્કા કમાઓ</string>
-    <string name="onb_tier_benefit_ad_free">જાહેરાત વિનાનો અનુભવ</string>
     <string name="onb_tier_benefit_coins">દર મહિને %1$d મફત સિક્કા + સાઇનઅપ પર %2$d બોનસ</string>
     <string name="onb_tier_benefit_unlimited_gen">અમર્યાદિત પઝલ જનરેશન</string>
     <string name="onb_tier_benefit_priority_support">પ્રાથમિકતા સપોર્ટ</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">માસિક</string>
     <string name="done_limits_reset">મર્યાદા રીસેટ: %1$s</string>
     <string name="done_of_total">%1$d માંથી</string>
-    <string name="done_premium_perks_unlimited">કોઈ જાહેરાત નહીં • અમર્યાદિત જનરેશન • પ્રાથમિકતા પ્રોસેસિંગ • ગમે ત્યારે રદ કરો</string>
+    <string name="done_premium_perks_unlimited">અમર્યાદિત જનરેશન • પ્રાથમિકતા પ્રોસેસિંગ • ગમે ત્યારે રદ કરો</string>
     <string name="done_minutes_unit">મિનિટ</string>
     <string name="done_vs">વિ.</string>
     <string name="done_generation_unit">જનરેશન</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">તપાસી રહ્યા છીએ...</string>
     <string name="done_try_now">હમણાં અજમાવો</string>
     <string name="done_check_progress">પ્રગતિ તપાસો</string>
-    <string name="done_premium_perks_short">કોઈ જાહેરાત નહીં • દર મહિને મફત સિક્કા • પ્રાથમિકતા પ્રોસેસિંગ</string>
+    <string name="done_premium_perks_short">દર મહિને મફત સિક્કા • પ્રાથમિકતા પ્રોસેસિંગ</string>
     <string name="done_tired_of_waiting">રાહ જોઈને થાક્યા?</string>
     <string name="done_get_instant_with_premium">પ્રીમિયમ સાથે તરત જનરેશન મેળવો</string>
     <string name="done_rejection_title_failed">વિષય નકારાયો</string>

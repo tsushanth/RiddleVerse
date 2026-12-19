@@ -59,13 +59,10 @@
 }
 
 # Optional SDKs that are not on the classpath (same as the unminified build, where these
-# references were already dangling): TikTok's install-referrer hook and the AdMob Unity
-# mediation adapter, whose Unity Ads SDK is not bundled.
+# references were already dangling): TikTok's install-referrer hook.
 -dontwarn com.android.installreferrer.api.InstallReferrerClient$Builder
 -dontwarn com.android.installreferrer.api.InstallReferrerClient
 -dontwarn com.android.installreferrer.api.InstallReferrerStateListener
--dontwarn com.unity3d.ads.**
--dontwarn com.unity3d.services.**
 
 # Firebase finds component registrars by name from the manifest; keep their no-arg
 # constructors so the -ktx registrars load (otherwise ComponentDiscovery logs

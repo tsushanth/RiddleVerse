@@ -202,7 +202,7 @@
     <string name="instant">तुरुन्त</string>
     <string name="premium_member">प्रिमियम सदस्य</string>
     <string name="upgrade_now">अहिले अपग्रेड गर्नुहोस्</string>
-    <string name="upgrade_for_unlimited">असीमित बनाउनुहोस् र खेल्नुहोस्। विज्ञापन छैन।</string>
+    <string name="upgrade_for_unlimited">असीमित बनाउनुहोस् र खेल्नुहोस्।</string>
     <string name="game_settings">खेल सेटिङ</string>
     <string name="difficulty_level">कठिनाइको स्तर</string>
     <string name="game_mode">खेल मोड</string>

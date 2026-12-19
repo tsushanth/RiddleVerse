@@ -364,7 +364,7 @@
     <string name="home_tier_free">Zadarmo</string>
     <string name="home_tier_premium_monthly">Premium mesačne</string>
     <string name="home_tier_premium_yearly">Premium ročne</string>
-    <string name="home_premium_benefits">Neobmedzené generovanie • Bez reklám • Prioritná podpora</string>
+    <string name="home_premium_benefits">Neobmedzené generovanie • Prioritná podpora</string>
     <string name="home_free_limits">10 generovaní denne • 100 generovaní mesačne</string>
     <string name="home_support_feedback_title">Podpora a spätná väzba</string>
     <string name="home_rate_app_title">Ohodnoťte RiddleVerse</string>
@@ -516,9 +516,7 @@
     <string name="onb_tier_price_yearly">$24.99/rok</string>
     <string name="onb_tier_benefit_all_types">Prístup ku všetkým typom hlavolamov</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d generovaní hlavolamov denne</string>
-    <string name="onb_tier_benefit_ad_supported">Zážitok s reklamami</string>
     <string name="onb_tier_benefit_earn_coins">Získavajte mince hraním</string>
-    <string name="onb_tier_benefit_ad_free">Zážitok bez reklám</string>
     <string name="onb_tier_benefit_coins">%1$d mincí zadarmo každý mesiac + %2$d bonusových po registrácii</string>
     <string name="onb_tier_benefit_unlimited_gen">Neobmedzené generovanie hlavolamov</string>
     <string name="onb_tier_benefit_priority_support">Prioritná podpora</string>
@@ -1660,7 +1658,7 @@
     <string name="done_usage_monthly">Mesačne</string>
     <string name="done_limits_reset">Obnovenie limitov: %1$s</string>
     <string name="done_of_total">z %1$d</string>
-    <string name="done_premium_perks_unlimited">Bez reklám • Neobmedzené generovanie • Prioritné spracovanie • Zrušenie kedykoľvek</string>
+    <string name="done_premium_perks_unlimited">Neobmedzené generovanie • Prioritné spracovanie • Zrušenie kedykoľvek</string>
     <string name="done_minutes_unit">minút</string>
     <string name="done_vs">oproti</string>
     <string name="done_generation_unit">generovanie</string>
@@ -1684,7 +1682,7 @@
     <string name="done_checking">Kontroluje sa...</string>
     <string name="done_try_now">Skúsiť teraz</string>
     <string name="done_check_progress">Skontrolovať priebeh</string>
-    <string name="done_premium_perks_short">Bez reklám • Mesačne bezplatné mince • Prioritné spracovanie</string>
+    <string name="done_premium_perks_short">Mesačne bezplatné mince • Prioritné spracovanie</string>
     <string name="done_tired_of_waiting">Nebaví vás čakať?</string>
     <string name="done_get_instant_with_premium">Získajte okamžité generovanie s Premium</string>
     <string name="done_rejection_title_failed">Téma zamietnutá</string>

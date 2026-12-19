@@ -202,7 +202,7 @@
     <string name="instant">Kohe</string>
     <string name="premium_member">Premium-liige</string>
     <string name="upgrade_now">Uuenda kohe</string>
-    <string name="upgrade_for_unlimited">Loo ja mängi piiramatult. Ilma reklaamideta.</string>
+    <string name="upgrade_for_unlimited">Loo ja mängi piiramatult.</string>
     <string name="game_settings">Mängu seaded</string>
     <string name="difficulty_level">Raskusaste</string>
     <string name="game_mode">Mängurežiim</string>

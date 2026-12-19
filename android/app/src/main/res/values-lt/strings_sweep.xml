@@ -364,7 +364,7 @@
     <string name="home_tier_free">Nemokamas</string>
     <string name="home_tier_premium_monthly">Premium mėnesio</string>
     <string name="home_tier_premium_yearly">Premium metinis</string>
-    <string name="home_premium_benefits">Neribotas kūrimas • Be reklamų • Prioritetinė pagalba</string>
+    <string name="home_premium_benefits">Neribotas kūrimas • Prioritetinė pagalba</string>
     <string name="home_free_limits">10 kūrimų per dieną • 100 kūrimų per mėnesį</string>
     <string name="home_support_feedback_title">Pagalba ir atsiliepimai</string>
     <string name="home_rate_app_title">Įvertinkite RiddleVerse</string>
@@ -516,9 +516,7 @@
     <string name="onb_tier_price_yearly">$24.99 per metus</string>
     <string name="onb_tier_benefit_all_types">Prieiga prie visų galvosūkių tipų</string>
     <string name="onb_tier_benefit_gen_per_day">Galvosūkių kūrimas: %1$d per dieną</string>
-    <string name="onb_tier_benefit_ad_supported">Patirtis su reklamomis</string>
     <string name="onb_tier_benefit_earn_coins">Uždirbkite monetų žaisdami</string>
-    <string name="onb_tier_benefit_ad_free">Patirtis be reklamų</string>
     <string name="onb_tier_benefit_coins">%1$d nemokamų monetų kiekvieną mėnesį + %2$d premija užsiregistravus</string>
     <string name="onb_tier_benefit_unlimited_gen">Neribotas galvosūkių kūrimas</string>
     <string name="onb_tier_benefit_priority_support">Prioritetinė pagalba</string>
@@ -1660,7 +1658,7 @@
     <string name="done_usage_monthly">Mėnesio</string>
     <string name="done_limits_reset">Limitai atnaujinami: %1$s</string>
     <string name="done_of_total">iš %1$d</string>
-    <string name="done_premium_perks_unlimited">Be reklamų • Neribotas kūrimas • Pirmenybinis apdorojimas • Atšaukite bet kada</string>
+    <string name="done_premium_perks_unlimited">Neribotas kūrimas • Pirmenybinis apdorojimas • Atšaukite bet kada</string>
     <string name="done_minutes_unit">min.</string>
     <string name="done_vs">prieš</string>
     <string name="done_generation_unit">kūrimas</string>
@@ -1684,7 +1682,7 @@
     <string name="done_checking">Tikrinama...</string>
     <string name="done_try_now">Išbandyti dabar</string>
     <string name="done_check_progress">Tikrinti eigą</string>
-    <string name="done_premium_perks_short">Be reklamų • Nemokamos monetos kas mėnesį • Pirmenybinis apdorojimas</string>
+    <string name="done_premium_perks_short">Nemokamos monetos kas mėnesį • Pirmenybinis apdorojimas</string>
     <string name="done_tired_of_waiting">Nusibodo laukti?</string>
     <string name="done_get_instant_with_premium">Gaukite greitą kūrimą su Premium</string>
     <string name="done_rejection_title_failed">Tema atmesta</string>

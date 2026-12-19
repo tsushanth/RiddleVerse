@@ -31,54 +31,6 @@ data class AnalyticsEvent(
             "timestamp" to System.currentTimeMillis()
         ))
 
-        fun adExperienceNegative(
-            adPlacement: String,
-            reason: String,
-            sessionAdCount: Int,
-            hourlyAdCount: Int
-        ) = AnalyticsEvent("ad_experience_negative", mapOf(
-            "ad_placement" to adPlacement,
-            "negative_reason" to reason,
-            "session_ad_count" to sessionAdCount,
-            "hourly_ad_count" to hourlyAdCount,
-            "user_tier" to "free"
-        ))
-
-        fun adExperiencePositive(
-            adPlacement: String,
-            reason: String,
-            sessionAdCount: Int
-        ) = AnalyticsEvent("ad_experience_positive", mapOf(
-            "ad_placement" to adPlacement,
-            "positive_reason" to reason,
-            "session_ad_count" to sessionAdCount,
-            "user_tier" to "free"
-        ))
-
-        fun adFrustrationThresholdReached(
-            totalAdsInSession: Int,
-            totalAdsInHour: Int,
-            failureCount: Int,
-            userEngagementLevel: String = "unknown"
-        ) = AnalyticsEvent("ad_frustration_threshold_reached", mapOf(
-            "session_ads" to totalAdsInSession,
-            "hourly_ads" to totalAdsInHour,
-            "ad_failure_count" to failureCount,
-            "engagement_level" to userEngagementLevel,
-            "upsell_opportunity" to true
-        ))
-
-        fun adBlockingBehaviorDetected(
-            adPlacement: String,
-            skipPattern: String,
-            sessionLength: Long
-        ) = AnalyticsEvent("ad_blocking_behavior_detected", mapOf(
-            "ad_placement" to adPlacement,
-            "skip_pattern" to skipPattern,
-            "session_length_ms" to sessionLength,
-            "upsell_opportunity" to true
-        ))
-
         fun subscriptionDialogOpen(
             targetTier: String,
             triggerReason: String,

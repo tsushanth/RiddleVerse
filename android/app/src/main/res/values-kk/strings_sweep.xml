@@ -352,7 +352,7 @@
     <string name="home_tier_free">Тегін</string>
     <string name="home_tier_premium_monthly">Айлық Premium</string>
     <string name="home_tier_premium_yearly">Жылдық Premium</string>
-    <string name="home_premium_benefits">Шексіз генерациялар • Жарнамасыз • Басымдықты қолдау</string>
+    <string name="home_premium_benefits">Шексіз генерациялар • Басымдықты қолдау</string>
     <string name="home_free_limits">Күніне 10 генерация • Айына 100 генерация</string>
     <string name="home_support_feedback_title">Қолдау және пікір</string>
     <string name="home_rate_app_title">RiddleVerse қолданбасын бағалау</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/жыл</string>
     <string name="onb_tier_benefit_all_types">Жұмбақтың барлық түріне қолжетімділік</string>
     <string name="onb_tier_benefit_gen_per_day">Күніне %1$d жұмбақ жасау</string>
-    <string name="onb_tier_benefit_ad_supported">Жарнамасы бар нұсқа</string>
     <string name="onb_tier_benefit_earn_coins">Ойнап монета табыңыз</string>
-    <string name="onb_tier_benefit_ad_free">Жарнамасыз нұсқа</string>
     <string name="onb_tier_benefit_coins">Ай сайын %1$d тегін монета + тіркелгенде %2$d бонус</string>
     <string name="onb_tier_benefit_unlimited_gen">Шектеусіз жұмбақ жасау</string>
     <string name="onb_tier_benefit_priority_support">Басымдықты қолдау</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Айлық</string>
     <string name="done_limits_reset">Лимиттер жаңарады: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">Жарнамасыз • Шексіз генерация • Басым өңдеу • Кез келген уақытта бас тартуға болады</string>
+    <string name="done_premium_perks_unlimited">Шексіз генерация • Басым өңдеу • Кез келген уақытта бас тартуға болады</string>
     <string name="done_minutes_unit">минут</string>
     <string name="done_vs">қарсы</string>
     <string name="done_generation_unit">генерация</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Тексерілуде...</string>
     <string name="done_try_now">Қазір байқап көру</string>
     <string name="done_check_progress">Барысын тексеру</string>
-    <string name="done_premium_perks_short">Жарнамасыз • Ай сайын тегін тиындар • Басым өңдеу</string>
+    <string name="done_premium_perks_short">Ай сайын тегін тиындар • Басым өңдеу</string>
     <string name="done_tired_of_waiting">Күтуден шаршадыңыз ба?</string>
     <string name="done_get_instant_with_premium">Premium арқылы бірден генерациялаңыз</string>
     <string name="done_rejection_title_failed">Тақырып қабылданбады</string>

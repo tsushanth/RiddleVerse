@@ -352,7 +352,7 @@
     <string name="home_tier_free">უფასო</string>
     <string name="home_tier_premium_monthly">პრემიუმ თვიური</string>
     <string name="home_tier_premium_yearly">პრემიუმ წლიური</string>
-    <string name="home_premium_benefits">შეუზღუდავი გენერაცია • რეკლამის გარეშე • პრიორიტეტული მხარდაჭერა</string>
+    <string name="home_premium_benefits">შეუზღუდავი გენერაცია • პრიორიტეტული მხარდაჭერა</string>
     <string name="home_free_limits">10 გენერაცია დღეში • 100 გენერაცია თვეში</string>
     <string name="home_support_feedback_title">მხარდაჭერა და უკუკავშირი</string>
     <string name="home_rate_app_title">შეაფასეთ RiddleVerse</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/წელი</string>
     <string name="onb_tier_benefit_all_types">წვდომა თავსატეხების ყველა ტიპზე</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d თავსატეხის შექმნა დღეში</string>
-    <string name="onb_tier_benefit_ad_supported">რეკლამით გაშუქებული გამოცდილება</string>
     <string name="onb_tier_benefit_earn_coins">მონეტების შოვნა თამაშით</string>
-    <string name="onb_tier_benefit_ad_free">რეკლამის გარეშე</string>
     <string name="onb_tier_benefit_coins">%1$d უფასო მონეტა ყოველთვიურად + %2$d ბონუსი რეგისტრაციისას</string>
     <string name="onb_tier_benefit_unlimited_gen">თავსატეხების შექმნა შეუზღუდავად</string>
     <string name="onb_tier_benefit_priority_support">პრიორიტეტული მხარდაჭერა</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">თვიური</string>
     <string name="done_limits_reset">ლიმიტები განახლდება: %1$s</string>
     <string name="done_of_total">%1$d-დან</string>
-    <string name="done_premium_perks_unlimited">რეკლამის გარეშე • შეუზღუდავი გენერაცია • პრიორიტეტული დამუშავება • გაუქმება ნებისმიერ დროს</string>
+    <string name="done_premium_perks_unlimited">შეუზღუდავი გენერაცია • პრიორიტეტული დამუშავება • გაუქმება ნებისმიერ დროს</string>
     <string name="done_minutes_unit">წუთი</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">გენერაცია</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">მოწმდება...</string>
     <string name="done_try_now">სცადეთ ახლა</string>
     <string name="done_check_progress">პროგრესის შემოწმება</string>
-    <string name="done_premium_perks_short">რეკლამის გარეშე • უფასო მონეტები ყოველთვიურად • პრიორიტეტული დამუშავება</string>
+    <string name="done_premium_perks_short">უფასო მონეტები ყოველთვიურად • პრიორიტეტული დამუშავება</string>
     <string name="done_tired_of_waiting">დაგღალათ ლოდინმა?</string>
     <string name="done_get_instant_with_premium">მიიღეთ მყისიერი გენერაცია Premium-ით</string>
     <string name="done_rejection_title_failed">თემა უარყოფილია</string>

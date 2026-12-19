@@ -259,7 +259,7 @@
     <string name="instant">Instant</string>
     <string name="premium_member">Premium Member</string>
     <string name="upgrade_now">Upgrade Now</string>
-    <string name="upgrade_for_unlimited">Create and play unlimited. No ads.</string>
+    <string name="upgrade_for_unlimited">Create and play unlimited.</string>
 
     <!-- Puzzle Settings -->
     <string name="game_settings">Game Settings</string>

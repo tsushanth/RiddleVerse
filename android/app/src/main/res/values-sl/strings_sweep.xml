@@ -364,7 +364,7 @@
     <string name="home_tier_free">Brezplačno</string>
     <string name="home_tier_premium_monthly">Premium mesečno</string>
     <string name="home_tier_premium_yearly">Premium letno</string>
-    <string name="home_premium_benefits">Neomejeno ustvarjanje • Brez oglasov • Prednostna podpora</string>
+    <string name="home_premium_benefits">Neomejeno ustvarjanje • Prednostna podpora</string>
     <string name="home_free_limits">10 ustvarjanj na dan • 100 ustvarjanj na mesec</string>
     <string name="home_support_feedback_title">Podpora in povratne informacije</string>
     <string name="home_rate_app_title">Ocenite RiddleVerse</string>
@@ -516,9 +516,7 @@
     <string name="onb_tier_price_yearly">$24.99/leto</string>
     <string name="onb_tier_benefit_all_types">Dostop do vseh vrst ugank</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d ustvarjenih ugank na dan</string>
-    <string name="onb_tier_benefit_ad_supported">Izkušnja z oglasi</string>
     <string name="onb_tier_benefit_earn_coins">Zbirajte kovance med igranjem</string>
-    <string name="onb_tier_benefit_ad_free">Izkušnja brez oglasov</string>
     <string name="onb_tier_benefit_coins">%1$d brezplačnih kovancev vsak mesec + %2$d bonus ob registraciji</string>
     <string name="onb_tier_benefit_unlimited_gen">Neomejeno ustvarjanje ugank</string>
     <string name="onb_tier_benefit_priority_support">Prednostna podpora</string>
@@ -1660,7 +1658,7 @@
     <string name="done_usage_monthly">Mesečno</string>
     <string name="done_limits_reset">Omejitve se ponastavijo: %1$s</string>
     <string name="done_of_total">od %1$d</string>
-    <string name="done_premium_perks_unlimited">Brez oglasov • Neomejeno ustvarjanje • Prednostna obdelava • Odpoved kadar koli</string>
+    <string name="done_premium_perks_unlimited">Neomejeno ustvarjanje • Prednostna obdelava • Odpoved kadar koli</string>
     <string name="done_minutes_unit">minut</string>
     <string name="done_vs">proti</string>
     <string name="done_generation_unit">ustvarjanje</string>
@@ -1684,7 +1682,7 @@
     <string name="done_checking">Preverjanje ...</string>
     <string name="done_try_now">Poskusi zdaj</string>
     <string name="done_check_progress">Preveri napredek</string>
-    <string name="done_premium_perks_short">Brez oglasov • Mesečni brezplačni kovanci • Prednostna obdelava</string>
+    <string name="done_premium_perks_short">Mesečni brezplačni kovanci • Prednostna obdelava</string>
     <string name="done_tired_of_waiting">Vam je čakanja dovolj?</string>
     <string name="done_get_instant_with_premium">Z Premium pridobite takojšnje ustvarjanje</string>
     <string name="done_rejection_title_failed">Tema zavrnjena</string>

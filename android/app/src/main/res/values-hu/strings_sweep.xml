@@ -351,7 +351,7 @@
     <string name="home_tier_free">Ingyenes</string>
     <string name="home_tier_premium_monthly">Prémium havi</string>
     <string name="home_tier_premium_yearly">Prémium éves</string>
-    <string name="home_premium_benefits">Korlátlan létrehozás • Reklámmentes • Elsőbbségi támogatás</string>
+    <string name="home_premium_benefits">Korlátlan létrehozás • Elsőbbségi támogatás</string>
     <string name="home_free_limits">10 napi létrehozás • 100 havi létrehozás</string>
     <string name="home_support_feedback_title">Támogatás és visszajelzés</string>
     <string name="home_rate_app_title">RiddleVerse értékelése</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/év</string>
     <string name="onb_tier_benefit_all_types">Hozzáférés minden fejtörőtípushoz</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d fejtörő-létrehozás naponta</string>
-    <string name="onb_tier_benefit_ad_supported">Reklámokkal támogatott élmény</string>
     <string name="onb_tier_benefit_earn_coins">Érmék szerzése játékkal</string>
-    <string name="onb_tier_benefit_ad_free">Reklámmentes élmény</string>
     <string name="onb_tier_benefit_coins">%1$d ingyenes érme havonta + %2$d bónusz regisztrációkor</string>
     <string name="onb_tier_benefit_unlimited_gen">Korlátlan fejtörő-létrehozás</string>
     <string name="onb_tier_benefit_priority_support">Elsőbbségi támogatás</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Havi</string>
     <string name="done_limits_reset">A korlátok visszaállnak: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">Reklámmentes • Korlátlan létrehozás • Elsőbbségi feldolgozás • Bármikor lemondható</string>
+    <string name="done_premium_perks_unlimited">Korlátlan létrehozás • Elsőbbségi feldolgozás • Bármikor lemondható</string>
     <string name="done_minutes_unit">perc</string>
     <string name="done_vs">vs.</string>
     <string name="done_generation_unit">létrehozás</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Ellenőrzés...</string>
     <string name="done_try_now">Próbáld most</string>
     <string name="done_check_progress">Állapot ellenőrzése</string>
-    <string name="done_premium_perks_short">Reklámmentes • Havi ingyenes érmék • Elsőbbségi feldolgozás</string>
+    <string name="done_premium_perks_short">Havi ingyenes érmék • Elsőbbségi feldolgozás</string>
     <string name="done_tired_of_waiting">Elfáradtál a várakozásban?</string>
     <string name="done_get_instant_with_premium">Prémiummal azonnal létrehozhatsz fejtörőket</string>
     <string name="done_rejection_title_failed">Téma elutasítva</string>

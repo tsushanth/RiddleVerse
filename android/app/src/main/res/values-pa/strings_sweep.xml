@@ -352,7 +352,7 @@
     <string name="home_tier_free">ਮੁਫ਼ਤ</string>
     <string name="home_tier_premium_monthly">ਪ੍ਰੀਮੀਅਮ ਮਾਸਿਕ</string>
     <string name="home_tier_premium_yearly">ਪ੍ਰੀਮੀਅਮ ਸਾਲਾਨਾ</string>
-    <string name="home_premium_benefits">ਅਣਗਿਣਤ ਜਨਰੇਸ਼ਨ • ਕੋਈ ਵਿਗਿਆਪਨ ਨਹੀਂ • ਤਰਜੀਹੀ ਸਹਾਇਤਾ</string>
+    <string name="home_premium_benefits">ਅਣਗਿਣਤ ਜਨਰੇਸ਼ਨ • ਤਰਜੀਹੀ ਸਹਾਇਤਾ</string>
     <string name="home_free_limits">10 ਰੋਜ਼ਾਨਾ ਜਨਰੇਸ਼ਨ • 100 ਮਾਸਿਕ ਜਨਰੇਸ਼ਨ</string>
     <string name="home_support_feedback_title">ਸਹਾਇਤਾ ਅਤੇ ਫੀਡਬੈਕ</string>
     <string name="home_rate_app_title">RiddleVerse ਨੂੰ ਰੇਟ ਕਰੋ</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/ਸਾਲ</string>
     <string name="onb_tier_benefit_all_types">ਸਾਰੀਆਂ ਕਿਸਮਾਂ ਦੀਆਂ ਪਹੇਲੀਆਂ ਤੱਕ ਪਹੁੰਚ</string>
     <string name="onb_tier_benefit_gen_per_day">ਰੋਜ਼ਾਨਾ %1$d ਪਹੇਲੀਆਂ ਬਣਾਉਣ ਦੀ ਸਹੂਲਤ</string>
-    <string name="onb_tier_benefit_ad_supported">ਇਸ਼ਤਿਹਾਰਾਂ ਵਾਲਾ ਅਨੁਭਵ</string>
     <string name="onb_tier_benefit_earn_coins">ਖੇਡ ਰਾਹੀਂ ਸਿੱਕੇ ਕਮਾਓ</string>
-    <string name="onb_tier_benefit_ad_free">ਇਸ਼ਤਿਹਾਰ-ਮੁਕਤ ਅਨੁਭਵ</string>
     <string name="onb_tier_benefit_coins">ਹਰ ਮਹੀਨੇ %1$d ਮੁਫ਼ਤ ਸਿੱਕੇ + ਸਾਈਨ ਅੱਪ \'ਤੇ %2$d ਬੋਨਸ</string>
     <string name="onb_tier_benefit_unlimited_gen">ਬੇਅੰਤ ਪਹੇਲੀਆਂ ਬਣਾਓ</string>
     <string name="onb_tier_benefit_priority_support">ਤਰਜੀਹੀ ਸਹਾਇਤਾ</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">ਮਹੀਨਾਵਾਰ</string>
     <string name="done_limits_reset">ਸੀਮਾਵਾਂ ਰੀਸੈੱਟ ਹੋਣਗੀਆਂ: %1$s</string>
     <string name="done_of_total">%1$d ਵਿੱਚੋਂ</string>
-    <string name="done_premium_perks_unlimited">ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ • ਅਸੀਮਤ ਜਨਰੇਸ਼ਨ • ਤਰਜੀਹੀ ਪ੍ਰੋਸੈਸਿੰਗ • ਕਦੇ ਵੀ ਰੱਦ ਕਰੋ</string>
+    <string name="done_premium_perks_unlimited">ਅਸੀਮਤ ਜਨਰੇਸ਼ਨ • ਤਰਜੀਹੀ ਪ੍ਰੋਸੈਸਿੰਗ • ਕਦੇ ਵੀ ਰੱਦ ਕਰੋ</string>
     <string name="done_minutes_unit">ਮਿੰਟ</string>
     <string name="done_vs">ਬਨਾਮ</string>
     <string name="done_generation_unit">ਜਨਰੇਸ਼ਨ</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ...</string>
     <string name="done_try_now">ਹੁਣੇ ਅਜ਼ਮਾਓ</string>
     <string name="done_check_progress">ਪ੍ਰਗਤੀ ਜਾਂਚੋ</string>
-    <string name="done_premium_perks_short">ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ • ਹਰ ਮਹੀਨੇ ਮੁਫ਼ਤ ਸਿੱਕੇ • ਤਰਜੀਹੀ ਪ੍ਰੋਸੈਸਿੰਗ</string>
+    <string name="done_premium_perks_short">ਹਰ ਮਹੀਨੇ ਮੁਫ਼ਤ ਸਿੱਕੇ • ਤਰਜੀਹੀ ਪ੍ਰੋਸੈਸਿੰਗ</string>
     <string name="done_tired_of_waiting">ਉਡੀਕ ਕਰਦੇ ਥੱਕ ਗਏ?</string>
     <string name="done_get_instant_with_premium">Premium ਨਾਲ ਤੁਰੰਤ ਜਨਰੇਸ਼ਨ ਪਾਓ</string>
     <string name="done_rejection_title_failed">ਵਿਸ਼ਾ ਰੱਦ ਕੀਤਾ ਗਿਆ</string>

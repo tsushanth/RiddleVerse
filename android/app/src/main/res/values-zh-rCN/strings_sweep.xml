@@ -345,7 +345,7 @@
     <string name="home_tier_free">免费版</string>
     <string name="home_tier_premium_monthly">高级版月付</string>
     <string name="home_tier_premium_yearly">高级版年付</string>
-    <string name="home_premium_benefits">无限生成 • 无广告 • 优先支持</string>
+    <string name="home_premium_benefits">无限生成 • 优先支持</string>
     <string name="home_free_limits">每日 10 次生成 • 每月 100 次生成</string>
     <string name="home_support_feedback_title">支持与反馈</string>
     <string name="home_rate_app_title">为 RiddleVerse 评分</string>
@@ -497,9 +497,7 @@
     <string name="onb_tier_price_yearly">$24.99/年</string>
     <string name="onb_tier_benefit_all_types">可访问所有谜题类型</string>
     <string name="onb_tier_benefit_gen_per_day">每天 %1$d 次谜题生成</string>
-    <string name="onb_tier_benefit_ad_supported">含广告体验</string>
     <string name="onb_tier_benefit_earn_coins">通过游玩赚取金币</string>
-    <string name="onb_tier_benefit_ad_free">无广告体验</string>
     <string name="onb_tier_benefit_coins">每月 %1$d 枚免费金币 + 注册奖励 %2$d 枚</string>
     <string name="onb_tier_benefit_unlimited_gen">无限次谜题生成</string>
     <string name="onb_tier_benefit_priority_support">优先支持</string>
@@ -1494,7 +1492,7 @@
     <string name="done_usage_monthly">每月</string>
     <string name="done_limits_reset">上限重置：%1$s</string>
     <string name="done_of_total">共 %1$d</string>
-    <string name="done_premium_perks_unlimited">无广告 • 无限生成 • 优先处理 • 随时取消</string>
+    <string name="done_premium_perks_unlimited">无限生成 • 优先处理 • 随时取消</string>
     <string name="done_minutes_unit">分钟</string>
     <string name="done_vs">对比</string>
     <string name="done_generation_unit">生成</string>
@@ -1518,7 +1516,7 @@
     <string name="done_checking">检查中...</string>
     <string name="done_try_now">立即重试</string>
     <string name="done_check_progress">查看进度</string>
-    <string name="done_premium_perks_short">无广告 • 每月免费金币 • 优先处理</string>
+    <string name="done_premium_perks_short">每月免费金币 • 优先处理</string>
     <string name="done_tired_of_waiting">等得不耐烦了？</string>
     <string name="done_get_instant_with_premium">升级高级版，即时生成</string>
     <string name="done_rejection_title_failed">主题被拒绝</string>

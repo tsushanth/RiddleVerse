@@ -351,7 +351,7 @@
     <string name="home_tier_free">Ilmainen</string>
     <string name="home_tier_premium_monthly">Premium kuukausittain</string>
     <string name="home_tier_premium_yearly">Premium vuosittain</string>
-    <string name="home_premium_benefits">Rajaton luominen • Ei mainoksia • Ensisijainen tuki</string>
+    <string name="home_premium_benefits">Rajaton luominen • Ensisijainen tuki</string>
     <string name="home_free_limits">10 luomiskertaa päivässä • 100 luomiskertaa kuukaudessa</string>
     <string name="home_support_feedback_title">Tuki ja palaute</string>
     <string name="home_rate_app_title">Arvioi RiddleVerse</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/vuosi</string>
     <string name="onb_tier_benefit_all_types">Pääsy kaikkiin pulmatyyppeihin</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d pulman luomiskertaa päivässä</string>
-    <string name="onb_tier_benefit_ad_supported">Mainosrahoitteinen kokemus</string>
     <string name="onb_tier_benefit_earn_coins">Ansaitse kolikoita pelaamalla</string>
-    <string name="onb_tier_benefit_ad_free">Mainoksiton kokemus</string>
     <string name="onb_tier_benefit_coins">%1$d ilmaista kolikkoa joka kuukausi + %2$d bonusta rekisteröityessä</string>
     <string name="onb_tier_benefit_unlimited_gen">Rajaton pulmien luominen</string>
     <string name="onb_tier_benefit_priority_support">Ensisijainen tuki</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Kuukausi</string>
     <string name="done_limits_reset">Rajat nollautuvat: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">Ei mainoksia • Rajaton luominen • Ensisijainen käsittely • Peruuta milloin tahansa</string>
+    <string name="done_premium_perks_unlimited">Rajaton luominen • Ensisijainen käsittely • Peruuta milloin tahansa</string>
     <string name="done_minutes_unit">minuuttia</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">luominen</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Tarkistetaan...</string>
     <string name="done_try_now">Yritä nyt</string>
     <string name="done_check_progress">Tarkista edistyminen</string>
-    <string name="done_premium_perks_short">Ei mainoksia • Ilmaisia kolikoita kuukausittain • Ensisijainen käsittely</string>
+    <string name="done_premium_perks_short">Ilmaisia kolikoita kuukausittain • Ensisijainen käsittely</string>
     <string name="done_tired_of_waiting">Kyllästyttääkö odottaminen?</string>
     <string name="done_get_instant_with_premium">Saat luomisen heti Premiumilla</string>
     <string name="done_rejection_title_failed">Aihe hylätty</string>

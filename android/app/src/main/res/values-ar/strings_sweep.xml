@@ -375,7 +375,7 @@
     <string name="home_tier_free">مجاني</string>
     <string name="home_tier_premium_monthly">مميز شهري</string>
     <string name="home_tier_premium_yearly">مميز سنوي</string>
-    <string name="home_premium_benefits">إنشاء غير محدود • بلا إعلانات • دعم ذو أولوية</string>
+    <string name="home_premium_benefits">إنشاء غير محدود • دعم ذو أولوية</string>
     <string name="home_free_limits">10 عمليات إنشاء يوميًا • 100 عملية إنشاء شهريًا</string>
     <string name="home_support_feedback_title">الدعم والملاحظات</string>
     <string name="home_rate_app_title">قيّم RiddleVerse</string>
@@ -527,9 +527,7 @@
     <string name="onb_tier_price_yearly">24.99$/سنويًا</string>
     <string name="onb_tier_benefit_all_types">وصول إلى كل أنواع الألغاز</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d عمليات إنشاء ألغاز يوميًا</string>
-    <string name="onb_tier_benefit_ad_supported">تجربة مدعومة بالإعلانات</string>
     <string name="onb_tier_benefit_earn_coins">اكسب عملات من خلال اللعب</string>
-    <string name="onb_tier_benefit_ad_free">تجربة بلا إعلانات</string>
     <string name="onb_tier_benefit_coins">%1$d عملة مجانية كل شهر + %2$d مكافأة عند التسجيل</string>
     <string name="onb_tier_benefit_unlimited_gen">إنشاء ألغاز غير محدود</string>
     <string name="onb_tier_benefit_priority_support">دعم ذو أولوية</string>
@@ -1769,7 +1767,7 @@
     <string name="done_usage_monthly">شهريًا</string>
     <string name="done_limits_reset">إعادة تعيين الحدود: %1$s</string>
     <string name="done_of_total">من %1$d</string>
-    <string name="done_premium_perks_unlimited">بلا إعلانات • إنشاء غير محدود • معالجة ذات أولوية • إلغاء في أي وقت</string>
+    <string name="done_premium_perks_unlimited">إنشاء غير محدود • معالجة ذات أولوية • إلغاء في أي وقت</string>
     <string name="done_minutes_unit">دقائق</string>
     <string name="done_vs">مقابل</string>
     <string name="done_generation_unit">إنشاء</string>
@@ -1793,7 +1791,7 @@
     <string name="done_checking">جارٍ التحقق...</string>
     <string name="done_try_now">جرّب الآن</string>
     <string name="done_check_progress">تحقق من التقدم</string>
-    <string name="done_premium_perks_short">بلا إعلانات • عملات مجانية شهريًا • معالجة ذات أولوية</string>
+    <string name="done_premium_perks_short">عملات مجانية شهريًا • معالجة ذات أولوية</string>
     <string name="done_tired_of_waiting">سئمت الانتظار؟</string>
     <string name="done_get_instant_with_premium">احصل على إنشاء فوري مع النسخة المميزة</string>
     <string name="done_rejection_title_failed">تم رفض الموضوع</string>

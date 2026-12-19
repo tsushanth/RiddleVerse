@@ -352,7 +352,7 @@
     <string name="home_tier_free">സൗജന്യം</string>
     <string name="home_tier_premium_monthly">പ്രീമിയം പ്രതിമാസം</string>
     <string name="home_tier_premium_yearly">പ്രീമിയം വാർഷികം</string>
-    <string name="home_premium_benefits">പരിധിയില്ലാത്ത ജനറേഷനുകൾ • പരസ്യങ്ങളില്ല • മുൻഗണനാ പിന്തുണ</string>
+    <string name="home_premium_benefits">പരിധിയില്ലാത്ത ജനറേഷനുകൾ • മുൻഗണനാ പിന്തുണ</string>
     <string name="home_free_limits">ദിവസവും 10 ജനറേഷനുകൾ • മാസത്തിൽ 100 ജനറേഷനുകൾ</string>
     <string name="home_support_feedback_title">പിന്തുണയും ഫീഡ്‌ബാക്കും</string>
     <string name="home_rate_app_title">RiddleVerse റേറ്റ് ചെയ്യുക</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/വർഷം</string>
     <string name="onb_tier_benefit_all_types">എല്ലാ പസിൽ തരങ്ങളും ഉപയോഗിക്കാം</string>
     <string name="onb_tier_benefit_gen_per_day">ദിവസവും %1$d പസിൽ നിർമ്മിതികൾ</string>
-    <string name="onb_tier_benefit_ad_supported">പരസ്യങ്ങളോടു കൂടിയ അനുഭവം</string>
     <string name="onb_tier_benefit_earn_coins">ഗെയിം കളിച്ച് കോയിനുകൾ നേടാം</string>
-    <string name="onb_tier_benefit_ad_free">പരസ്യങ്ങളില്ലാത്ത അനുഭവം</string>
     <string name="onb_tier_benefit_coins">എല്ലാ മാസവും %1$d സൗജന്യ കോയിനുകൾ + സൈൻ അപ്പ് ചെയ്യുമ്പോൾ %2$d ബോണസ്</string>
     <string name="onb_tier_benefit_unlimited_gen">പരിധിയില്ലാത്ത പസിൽ നിർമ്മിതികൾ</string>
     <string name="onb_tier_benefit_priority_support">മുൻഗണനാ പിന്തുണ</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">പ്രതിമാസം</string>
     <string name="done_limits_reset">പരിധി റീസെറ്റ്: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">പരസ്യങ്ങളില്ല • പരിധിയില്ലാത്ത സൃഷ്ടികൾ • മുൻഗണനാ പ്രോസസ്സിംഗ് • എപ്പോൾ വേണമെങ്കിലും റദ്ദാക്കാം</string>
+    <string name="done_premium_perks_unlimited">പരിധിയില്ലാത്ത സൃഷ്ടികൾ • മുൻഗണനാ പ്രോസസ്സിംഗ് • എപ്പോൾ വേണമെങ്കിലും റദ്ദാക്കാം</string>
     <string name="done_minutes_unit">മിനിറ്റ്</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">സൃഷ്ടി</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">പരിശോധിക്കുന്നു...</string>
     <string name="done_try_now">ഇപ്പോൾ പരീക്ഷിക്കൂ</string>
     <string name="done_check_progress">പുരോഗതി പരിശോധിക്കുക</string>
-    <string name="done_premium_perks_short">പരസ്യങ്ങളില്ല • എല്ലാ മാസവും സൗജന്യ നാണയങ്ങൾ • മുൻഗണനാ പ്രോസസ്സിംഗ്</string>
+    <string name="done_premium_perks_short">എല്ലാ മാസവും സൗജന്യ നാണയങ്ങൾ • മുൻഗണനാ പ്രോസസ്സിംഗ്</string>
     <string name="done_tired_of_waiting">കാത്തിരുന്ന് മടുത്തോ?</string>
     <string name="done_get_instant_with_premium">പ്രീമിയത്തിലൂടെ തൽക്ഷണം സൃഷ്ടിക്കൂ</string>
     <string name="done_rejection_title_failed">വിഷയം നിരസിച്ചു</string>

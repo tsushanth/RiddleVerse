@@ -351,7 +351,7 @@
     <string name="home_tier_free">Gratis</string>
     <string name="home_tier_premium_monthly">Premium maandelijks</string>
     <string name="home_tier_premium_yearly">Premium jaarlijks</string>
-    <string name="home_premium_benefits">Onbeperkte generaties • Geen advertenties • Prioriteitsondersteuning</string>
+    <string name="home_premium_benefits">Onbeperkte generaties • Prioriteitsondersteuning</string>
     <string name="home_free_limits">10 generaties per dag • 100 generaties per maand</string>
     <string name="home_support_feedback_title">Ondersteuning &amp; feedback</string>
     <string name="home_rate_app_title">RiddleVerse beoordelen</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24,99/jaar</string>
     <string name="onb_tier_benefit_all_types">Toegang tot alle puzzelsoorten</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d puzzelgeneraties per dag</string>
-    <string name="onb_tier_benefit_ad_supported">Ervaring met advertenties</string>
     <string name="onb_tier_benefit_earn_coins">Verdien munten tijdens het spelen</string>
-    <string name="onb_tier_benefit_ad_free">Advertentievrije ervaring</string>
     <string name="onb_tier_benefit_coins">%1$d gratis munten per maand + %2$d bonus bij aanmelding</string>
     <string name="onb_tier_benefit_unlimited_gen">Onbeperkte puzzelgeneraties</string>
     <string name="onb_tier_benefit_priority_support">Prioriteitsondersteuning</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Maandelijks</string>
     <string name="done_limits_reset">Limieten worden gereset: %1$s</string>
     <string name="done_of_total">van %1$d</string>
-    <string name="done_premium_perks_unlimited">Geen advertenties • Onbeperkte generaties • Prioriteitsverwerking • Altijd opzegbaar</string>
+    <string name="done_premium_perks_unlimited">Onbeperkte generaties • Prioriteitsverwerking • Altijd opzegbaar</string>
     <string name="done_minutes_unit">minuten</string>
     <string name="done_vs">vs.</string>
     <string name="done_generation_unit">generatie</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Controleren...</string>
     <string name="done_try_now">Nu proberen</string>
     <string name="done_check_progress">Voortgang controleren</string>
-    <string name="done_premium_perks_short">Geen advertenties • Maandelijks gratis munten • Prioriteitsverwerking</string>
+    <string name="done_premium_perks_short">Maandelijks gratis munten • Prioriteitsverwerking</string>
     <string name="done_tired_of_waiting">Zin om niet te wachten?</string>
     <string name="done_get_instant_with_premium">Genereer direct met Premium</string>
     <string name="done_rejection_title_failed">Onderwerp geweigerd</string>

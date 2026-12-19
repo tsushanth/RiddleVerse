@@ -352,7 +352,7 @@
     <string name="home_tier_free">मोफत</string>
     <string name="home_tier_premium_monthly">प्रीमियम मासिक</string>
     <string name="home_tier_premium_yearly">प्रीमियम वार्षिक</string>
-    <string name="home_premium_benefits">अमर्यादित जनरेशन • जाहिराती नाहीत • प्राधान्य सहाय्य</string>
+    <string name="home_premium_benefits">अमर्यादित जनरेशन • प्राधान्य सहाय्य</string>
     <string name="home_free_limits">दररोज 10 जनरेशन • दरमहा 100 जनरेशन</string>
     <string name="home_support_feedback_title">सहाय्य आणि अभिप्राय</string>
     <string name="home_rate_app_title">RiddleVerse ला रेट करा</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/वर्ष</string>
     <string name="onb_tier_benefit_all_types">सर्व कोड्यांच्या प्रकारांचा वापर</string>
     <string name="onb_tier_benefit_gen_per_day">दररोज %1$d कोडी तयार करा</string>
-    <string name="onb_tier_benefit_ad_supported">जाहिरातींसह अनुभव</string>
     <string name="onb_tier_benefit_earn_coins">खेळून नाणी मिळवा</string>
-    <string name="onb_tier_benefit_ad_free">जाहिरातमुक्त अनुभव</string>
     <string name="onb_tier_benefit_coins">दर महिन्याला %1$d मोफत नाणी + साइनअपवर %2$d बोनस</string>
     <string name="onb_tier_benefit_unlimited_gen">अमर्यादित कोडी निर्मिती</string>
     <string name="onb_tier_benefit_priority_support">प्राधान्य सहाय्य</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">मासिक</string>
     <string name="done_limits_reset">मर्यादा रीसेट: %1$s</string>
     <string name="done_of_total">पैकी %1$d</string>
-    <string name="done_premium_perks_unlimited">जाहिराती नाहीत • अमर्याद निर्मिती • प्राधान्य प्रक्रिया • केव्हाही रद्द करा</string>
+    <string name="done_premium_perks_unlimited">अमर्याद निर्मिती • प्राधान्य प्रक्रिया • केव्हाही रद्द करा</string>
     <string name="done_minutes_unit">मिनिटे</string>
     <string name="done_vs">विरुद्ध</string>
     <string name="done_generation_unit">निर्मिती</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">तपासत आहे...</string>
     <string name="done_try_now">आता वापरून पहा</string>
     <string name="done_check_progress">प्रगती तपासा</string>
-    <string name="done_premium_perks_short">जाहिराती नाहीत • दरमहा मोफत कॉइन्स • प्राधान्य प्रक्रिया</string>
+    <string name="done_premium_perks_short">दरमहा मोफत कॉइन्स • प्राधान्य प्रक्रिया</string>
     <string name="done_tired_of_waiting">वाट पाहून कंटाळलात?</string>
     <string name="done_get_instant_with_premium">प्रीमियमसह त्वरित निर्मिती मिळवा</string>
     <string name="done_rejection_title_failed">विषय नाकारला</string>

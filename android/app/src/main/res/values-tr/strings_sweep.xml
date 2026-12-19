@@ -351,7 +351,7 @@
     <string name="home_tier_free">Ücretsiz</string>
     <string name="home_tier_premium_monthly">Premium Aylık</string>
     <string name="home_tier_premium_yearly">Premium Yıllık</string>
-    <string name="home_premium_benefits">Sınırsız oluşturma • Reklamsız • Öncelikli destek</string>
+    <string name="home_premium_benefits">Sınırsız oluşturma • Öncelikli destek</string>
     <string name="home_free_limits">Günlük 10 oluşturma • Aylık 100 oluşturma</string>
     <string name="home_support_feedback_title">Destek ve Geri Bildirim</string>
     <string name="home_rate_app_title">RiddleVerse\'i Değerlendirin</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">$24.99/yıl</string>
     <string name="onb_tier_benefit_all_types">Tüm bulmaca türlerine erişim</string>
     <string name="onb_tier_benefit_gen_per_day">Günde %1$d bulmaca oluşturma</string>
-    <string name="onb_tier_benefit_ad_supported">Reklamlı deneyim</string>
     <string name="onb_tier_benefit_earn_coins">Oynayarak jeton kazanın</string>
-    <string name="onb_tier_benefit_ad_free">Reklamsız deneyim</string>
     <string name="onb_tier_benefit_coins">Her ay %1$d ücretsiz jeton + kayıtta %2$d bonus</string>
     <string name="onb_tier_benefit_unlimited_gen">Sınırsız bulmaca oluşturma</string>
     <string name="onb_tier_benefit_priority_support">Öncelikli destek</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">Aylık</string>
     <string name="done_limits_reset">Sınırlar sıfırlanır: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">Reklamsız • Sınırsız oluşturma • Öncelikli işlem • İstediğiniz zaman iptal</string>
+    <string name="done_premium_perks_unlimited">Sınırsız oluşturma • Öncelikli işlem • İstediğiniz zaman iptal</string>
     <string name="done_minutes_unit">dakika</string>
     <string name="done_vs">karşı</string>
     <string name="done_generation_unit">oluşturma</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">Kontrol ediliyor...</string>
     <string name="done_try_now">Şimdi Dene</string>
     <string name="done_check_progress">İlerlemeyi Kontrol Et</string>
-    <string name="done_premium_perks_short">Reklamsız • Aylık ücretsiz jeton • Öncelikli işlem</string>
+    <string name="done_premium_perks_short">Aylık ücretsiz jeton • Öncelikli işlem</string>
     <string name="done_tired_of_waiting">Beklemekten yoruldunuz mu?</string>
     <string name="done_get_instant_with_premium">Premium ile anında oluşturmanın keyfini çıkarın</string>
     <string name="done_rejection_title_failed">Konu Reddedildi</string>

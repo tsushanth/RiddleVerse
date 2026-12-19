@@ -351,7 +351,7 @@
     <string name="home_tier_free">رایگان</string>
     <string name="home_tier_premium_monthly">ویژهٔ ماهانه</string>
     <string name="home_tier_premium_yearly">ویژهٔ سالانه</string>
-    <string name="home_premium_benefits">ساخت نامحدود • بدون تبلیغات • پشتیبانی اولویت‌دار</string>
+    <string name="home_premium_benefits">ساخت نامحدود • پشتیبانی اولویت‌دار</string>
     <string name="home_free_limits">۱۰ ساخت روزانه • ۱۰۰ ساخت ماهانه</string>
     <string name="home_support_feedback_title">پشتیبانی و بازخورد</string>
     <string name="home_rate_app_title">امتیاز دادن به RiddleVerse</string>
@@ -503,9 +503,7 @@
     <string name="onb_tier_price_yearly">سالانه ۲۴٫۹۹ دلار</string>
     <string name="onb_tier_benefit_all_types">دسترسی به همهٔ انواع معما</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d بار ساخت معما در روز</string>
-    <string name="onb_tier_benefit_ad_supported">تجربهٔ همراه با تبلیغات</string>
     <string name="onb_tier_benefit_earn_coins">با بازی کردن سکه کسب کنید</string>
-    <string name="onb_tier_benefit_ad_free">تجربهٔ بدون تبلیغات</string>
     <string name="onb_tier_benefit_coins">%1$d سکهٔ رایگان در هر ماه + %2$d جایزه هنگام ثبت‌نام</string>
     <string name="onb_tier_benefit_unlimited_gen">ساخت نامحدود معما</string>
     <string name="onb_tier_benefit_priority_support">پشتیبانی اولویت‌دار</string>
@@ -1549,7 +1547,7 @@
     <string name="done_usage_monthly">ماهانه</string>
     <string name="done_limits_reset">بازنشانی سقف‌ها: %1$s</string>
     <string name="done_of_total">از %1$d</string>
-    <string name="done_premium_perks_unlimited">بدون تبلیغات • ساخت نامحدود • پردازش اولویت‌دار • لغو در هر زمان</string>
+    <string name="done_premium_perks_unlimited">ساخت نامحدود • پردازش اولویت‌دار • لغو در هر زمان</string>
     <string name="done_minutes_unit">دقیقه</string>
     <string name="done_vs">در برابر</string>
     <string name="done_generation_unit">ساخت</string>
@@ -1573,7 +1571,7 @@
     <string name="done_checking">در حال بررسی...</string>
     <string name="done_try_now">همین حالا امتحان کنید</string>
     <string name="done_check_progress">بررسی پیشرفت</string>
-    <string name="done_premium_perks_short">بدون تبلیغات • سکهٔ رایگان ماهانه • پردازش اولویت‌دار</string>
+    <string name="done_premium_perks_short">سکهٔ رایگان ماهانه • پردازش اولویت‌دار</string>
     <string name="done_tired_of_waiting">از انتظار خسته شده‌اید؟</string>
     <string name="done_get_instant_with_premium">با نسخهٔ ویژه ساخت فوری بگیرید</string>
     <string name="done_rejection_title_failed">موضوع رد شد</string>

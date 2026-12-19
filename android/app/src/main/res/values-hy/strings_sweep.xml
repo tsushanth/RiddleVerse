@@ -352,7 +352,7 @@
     <string name="home_tier_free">Անվճար</string>
     <string name="home_tier_premium_monthly">Պրեմիում՝ ամսական</string>
     <string name="home_tier_premium_yearly">Պրեմիում՝ տարեկան</string>
-    <string name="home_premium_benefits">Անսահմանափակ գեներացումներ • Առանց գովազդի • Առաջնահերթ աջակցություն</string>
+    <string name="home_premium_benefits">Անսահմանափակ գեներացումներ • Առաջնահերթ աջակցություն</string>
     <string name="home_free_limits">10 օրական գեներացում • 100 ամսական գեներացում</string>
     <string name="home_support_feedback_title">Աջակցություն և հետադարձ կապ</string>
     <string name="home_rate_app_title">Գնահատեք RiddleVerse-ը</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/տարի</string>
     <string name="onb_tier_benefit_all_types">Հասանելիություն հանելուկների բոլոր տեսակներին</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d հանելուկի ստեղծում օրական</string>
-    <string name="onb_tier_benefit_ad_supported">Գովազդներով փորձառություն</string>
     <string name="onb_tier_benefit_earn_coins">Վաստակեք մետաղադրամներ խաղալով</string>
-    <string name="onb_tier_benefit_ad_free">Առանց գովազդի փորձառություն</string>
     <string name="onb_tier_benefit_coins">%1$d անվճար մետաղադրամ ամեն ամիս + %2$d բոնուս գրանցվելիս</string>
     <string name="onb_tier_benefit_unlimited_gen">Հանելուկների անսահմանափակ ստեղծում</string>
     <string name="onb_tier_benefit_priority_support">Առաջնահերթ աջակցություն</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Ամսական</string>
     <string name="done_limits_reset">Սահմանաչափերը կզրոյացվեն՝ %1$s</string>
     <string name="done_of_total">%1$d-ից</string>
-    <string name="done_premium_perks_unlimited">Առանց գովազդի • Անսահմանափակ ստեղծումներ • Առաջնահերթ մշակում • Չեղարկեք ցանկացած պահի</string>
+    <string name="done_premium_perks_unlimited">Անսահմանափակ ստեղծումներ • Առաջնահերթ մշակում • Չեղարկեք ցանկացած պահի</string>
     <string name="done_minutes_unit">րոպե</string>
     <string name="done_vs">ընդդեմ</string>
     <string name="done_generation_unit">ստեղծում</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Ստուգվում է...</string>
     <string name="done_try_now">Փորձել հիմա</string>
     <string name="done_check_progress">Ստուգել ընթացքը</string>
-    <string name="done_premium_perks_short">Առանց գովազդի • Ամսական անվճար մետաղադրամներ • Առաջնահերթ մշակում</string>
+    <string name="done_premium_perks_short">Ամսական անվճար մետաղադրամներ • Առաջնահերթ մշակում</string>
     <string name="done_tired_of_waiting">Հոգնե՞լ եք սպասելուց։</string>
     <string name="done_get_instant_with_premium">Ստացեք ակնթարթային ստեղծում Premium-ով</string>
     <string name="done_rejection_title_failed">Թեման մերժվել է</string>

@@ -352,7 +352,7 @@
     <string name="home_tier_free">இலவசம்</string>
     <string name="home_tier_premium_monthly">பிரீமியம் மாதாந்திரம்</string>
     <string name="home_tier_premium_yearly">பிரீமியம் ஆண்டுதோறும்</string>
-    <string name="home_premium_benefits">வரம்பற்ற உருவாக்கங்கள் • விளம்பரங்கள் இல்லை • முன்னுரிமை ஆதரவு</string>
+    <string name="home_premium_benefits">வரம்பற்ற உருவாக்கங்கள் • முன்னுரிமை ஆதரவு</string>
     <string name="home_free_limits">தினமும் 10 உருவாக்கங்கள் • மாதம் 100 உருவாக்கங்கள்</string>
     <string name="home_support_feedback_title">ஆதரவு &amp; கருத்து</string>
     <string name="home_rate_app_title">RiddleVerse-ஐ மதிப்பிடுங்கள்</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/ஆண்டு</string>
     <string name="onb_tier_benefit_all_types">அனைத்து புதிர் வகைகளுக்கும் அணுகல்</string>
     <string name="onb_tier_benefit_gen_per_day">தினமும் %1$d புதிர் உருவாக்கங்கள்</string>
-    <string name="onb_tier_benefit_ad_supported">விளம்பரங்களுடன் கூடிய அனுபவம்</string>
     <string name="onb_tier_benefit_earn_coins">விளையாடி நாணயங்களை ஈட்டுங்கள்</string>
-    <string name="onb_tier_benefit_ad_free">விளம்பரமில்லா அனுபவம்</string>
     <string name="onb_tier_benefit_coins">ஒவ்வொரு மாதமும் %1$d இலவச நாணயங்கள் + பதிவின்போது %2$d போனஸ்</string>
     <string name="onb_tier_benefit_unlimited_gen">வரம்பற்ற புதிர் உருவாக்கங்கள்</string>
     <string name="onb_tier_benefit_priority_support">முன்னுரிமை ஆதரவு</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">மாதாந்திரம்</string>
     <string name="done_limits_reset">வரம்புகள் மீட்டமைப்பு: %1$s</string>
     <string name="done_of_total">/ %1$d</string>
-    <string name="done_premium_perks_unlimited">விளம்பரங்கள் இல்லை • வரம்பற்ற உருவாக்கங்கள் • முன்னுரிமை செயலாக்கம் • எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்</string>
+    <string name="done_premium_perks_unlimited">வரம்பற்ற உருவாக்கங்கள் • முன்னுரிமை செயலாக்கம் • எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்</string>
     <string name="done_minutes_unit">நிமிடங்கள்</string>
     <string name="done_vs">எதிர்</string>
     <string name="done_generation_unit">உருவாக்கம்</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">சரிபார்க்கிறது...</string>
     <string name="done_try_now">இப்போது முயற்சிக்கவும்</string>
     <string name="done_check_progress">முன்னேற்றத்தைச் சரிபார்</string>
-    <string name="done_premium_perks_short">விளம்பரங்கள் இல்லை • மாதந்தோறும் இலவச நாணயங்கள் • முன்னுரிமை செயலாக்கம்</string>
+    <string name="done_premium_perks_short">மாதந்தோறும் இலவச நாணயங்கள் • முன்னுரிமை செயலாக்கம்</string>
     <string name="done_tired_of_waiting">காத்திருந்து சலித்துவிட்டதா?</string>
     <string name="done_get_instant_with_premium">பிரீமியத்துடன் உடனடி உருவாக்கத்தைப் பெறுங்கள்</string>
     <string name="done_rejection_title_failed">தலைப்பு நிராகரிக்கப்பட்டது</string>

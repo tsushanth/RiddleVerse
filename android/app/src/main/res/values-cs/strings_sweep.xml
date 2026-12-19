@@ -363,7 +363,7 @@
     <string name="home_tier_free">Zdarma</string>
     <string name="home_tier_premium_monthly">Premium měsíčně</string>
     <string name="home_tier_premium_yearly">Premium ročně</string>
-    <string name="home_premium_benefits">Neomezená generování • Bez reklam • Prioritní podpora</string>
+    <string name="home_premium_benefits">Neomezená generování • Prioritní podpora</string>
     <string name="home_free_limits">10 generování denně • 100 generování měsíčně</string>
     <string name="home_support_feedback_title">Podpora a zpětná vazba</string>
     <string name="home_rate_app_title">Ohodnoťte RiddleVerse</string>
@@ -515,9 +515,7 @@
     <string name="onb_tier_price_yearly">$24.99/rok</string>
     <string name="onb_tier_benefit_all_types">Přístup ke všem typům hádanek</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d vytvořených hádanek denně</string>
-    <string name="onb_tier_benefit_ad_supported">Prostředí s reklamami</string>
     <string name="onb_tier_benefit_earn_coins">Získávejte mince hraním</string>
-    <string name="onb_tier_benefit_ad_free">Prostředí bez reklam</string>
     <string name="onb_tier_benefit_coins">%1$d mincí zdarma každý měsíc + %2$d bonus při registraci</string>
     <string name="onb_tier_benefit_unlimited_gen">Neomezené vytváření hádanek</string>
     <string name="onb_tier_benefit_priority_support">Prioritní podpora</string>
@@ -1659,7 +1657,7 @@
     <string name="done_usage_monthly">Měsíčně</string>
     <string name="done_limits_reset">Limity se obnoví: %1$s</string>
     <string name="done_of_total">z %1$d</string>
-    <string name="done_premium_perks_unlimited">Bez reklam • Neomezená generování • Prioritní zpracování • Zrušení kdykoli</string>
+    <string name="done_premium_perks_unlimited">Neomezená generování • Prioritní zpracování • Zrušení kdykoli</string>
     <string name="done_minutes_unit">minut</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">generování</string>
@@ -1683,7 +1681,7 @@
     <string name="done_checking">Kontrola…</string>
     <string name="done_try_now">Zkusit hned</string>
     <string name="done_check_progress">Zkontrolovat průběh</string>
-    <string name="done_premium_perks_short">Bez reklam • Měsíční mince zdarma • Prioritní zpracování</string>
+    <string name="done_premium_perks_short">Měsíční mince zdarma • Prioritní zpracování</string>
     <string name="done_tired_of_waiting">Už vás nebaví čekat?</string>
     <string name="done_get_instant_with_premium">Získejte okamžité generování s Premium</string>
     <string name="done_rejection_title_failed">Téma zamítnuto</string>

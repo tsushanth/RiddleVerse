@@ -345,7 +345,7 @@
     <string name="home_tier_free">Gratis</string>
     <string name="home_tier_premium_monthly">Premium Bulanan</string>
     <string name="home_tier_premium_yearly">Premium Tahunan</string>
-    <string name="home_premium_benefits">Pembuatan tanpa batas • Tanpa iklan • Dukungan prioritas</string>
+    <string name="home_premium_benefits">Pembuatan tanpa batas • Dukungan prioritas</string>
     <string name="home_free_limits">10 pembuatan harian • 100 pembuatan bulanan</string>
     <string name="home_support_feedback_title">Dukungan &amp; Masukan</string>
     <string name="home_rate_app_title">Beri Nilai RiddleVerse</string>
@@ -497,9 +497,7 @@
     <string name="onb_tier_price_yearly">$24,99/tahun</string>
     <string name="onb_tier_benefit_all_types">Akses ke semua jenis puzzle</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d pembuatan puzzle per hari</string>
-    <string name="onb_tier_benefit_ad_supported">Pengalaman dengan iklan</string>
     <string name="onb_tier_benefit_earn_coins">Dapatkan koin lewat bermain</string>
-    <string name="onb_tier_benefit_ad_free">Pengalaman tanpa iklan</string>
     <string name="onb_tier_benefit_coins">%1$d koin gratis setiap bulan + %2$d bonus saat mendaftar</string>
     <string name="onb_tier_benefit_unlimited_gen">Pembuatan puzzle tanpa batas</string>
     <string name="onb_tier_benefit_priority_support">Dukungan prioritas</string>
@@ -1494,7 +1492,7 @@
     <string name="done_usage_monthly">Bulanan</string>
     <string name="done_limits_reset">Reset batas: %1$s</string>
     <string name="done_of_total">dari %1$d</string>
-    <string name="done_premium_perks_unlimited">Tanpa iklan • Pembuatan tanpa batas • Pemrosesan prioritas • Batalkan kapan saja</string>
+    <string name="done_premium_perks_unlimited">Pembuatan tanpa batas • Pemrosesan prioritas • Batalkan kapan saja</string>
     <string name="done_minutes_unit">menit</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">pembuatan</string>
@@ -1518,7 +1516,7 @@
     <string name="done_checking">Memeriksa...</string>
     <string name="done_try_now">Coba Sekarang</string>
     <string name="done_check_progress">Cek Progres</string>
-    <string name="done_premium_perks_short">Tanpa iklan • Koin gratis setiap bulan • Pemrosesan prioritas</string>
+    <string name="done_premium_perks_short">Koin gratis setiap bulan • Pemrosesan prioritas</string>
     <string name="done_tired_of_waiting">Lelah menunggu?</string>
     <string name="done_get_instant_with_premium">Dapatkan pembuatan instan dengan Premium</string>
     <string name="done_rejection_title_failed">Topik Ditolak</string>

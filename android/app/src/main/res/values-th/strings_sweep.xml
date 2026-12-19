@@ -345,7 +345,7 @@
     <string name="home_tier_free">ฟรี</string>
     <string name="home_tier_premium_monthly">พรีเมียมรายเดือน</string>
     <string name="home_tier_premium_yearly">พรีเมียมรายปี</string>
-    <string name="home_premium_benefits">สร้างได้ไม่จำกัด • ไม่มีโฆษณา • ซัพพอร์ตแบบเร่งด่วน</string>
+    <string name="home_premium_benefits">สร้างได้ไม่จำกัด • ซัพพอร์ตแบบเร่งด่วน</string>
     <string name="home_free_limits">สร้างได้ 10 ครั้งต่อวัน • 100 ครั้งต่อเดือน</string>
     <string name="home_support_feedback_title">ความช่วยเหลือและความคิดเห็น</string>
     <string name="home_rate_app_title">ให้คะแนน RiddleVerse</string>
@@ -497,9 +497,7 @@
     <string name="onb_tier_price_yearly">$24.99/ปี</string>
     <string name="onb_tier_benefit_all_types">เข้าถึงปริศนาทุกประเภท</string>
     <string name="onb_tier_benefit_gen_per_day">สร้างปริศนาได้ %1$d ครั้งต่อวัน</string>
-    <string name="onb_tier_benefit_ad_supported">ประสบการณ์ที่มีโฆษณา</string>
     <string name="onb_tier_benefit_earn_coins">รับเหรียญจากการเล่นเกม</string>
-    <string name="onb_tier_benefit_ad_free">ประสบการณ์ที่ไม่มีโฆษณา</string>
     <string name="onb_tier_benefit_coins">รับเหรียญฟรี %1$d เหรียญทุกเดือน + โบนัส %2$d เหรียญเมื่อสมัคร</string>
     <string name="onb_tier_benefit_unlimited_gen">สร้างปริศนาได้ไม่จำกัด</string>
     <string name="onb_tier_benefit_priority_support">ซัพพอร์ตแบบเร่งด่วน</string>
@@ -1494,7 +1492,7 @@
     <string name="done_usage_monthly">รายเดือน</string>
     <string name="done_limits_reset">รีเซ็ตขีดจำกัด: %1$s</string>
     <string name="done_of_total">จาก %1$d</string>
-    <string name="done_premium_perks_unlimited">ไม่มีโฆษณา • สร้างได้ไม่จำกัด • ประมวลผลแบบเร่งด่วน • ยกเลิกได้ทุกเมื่อ</string>
+    <string name="done_premium_perks_unlimited">สร้างได้ไม่จำกัด • ประมวลผลแบบเร่งด่วน • ยกเลิกได้ทุกเมื่อ</string>
     <string name="done_minutes_unit">นาที</string>
     <string name="done_vs">เทียบกับ</string>
     <string name="done_generation_unit">การสร้าง</string>
@@ -1518,7 +1516,7 @@
     <string name="done_checking">กำลังตรวจสอบ...</string>
     <string name="done_try_now">ลองตอนนี้</string>
     <string name="done_check_progress">ตรวจสอบความคืบหน้า</string>
-    <string name="done_premium_perks_short">ไม่มีโฆษณา • เหรียญฟรีรายเดือน • ประมวลผลแบบเร่งด่วน</string>
+    <string name="done_premium_perks_short">เหรียญฟรีรายเดือน • ประมวลผลแบบเร่งด่วน</string>
     <string name="done_tired_of_waiting">เบื่อการรอไหม?</string>
     <string name="done_get_instant_with_premium">สร้างปริศนาทันทีด้วยพรีเมียม</string>
     <string name="done_rejection_title_failed">หัวข้อถูกปฏิเสธ</string>

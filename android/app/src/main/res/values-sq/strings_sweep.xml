@@ -352,7 +352,7 @@
     <string name="home_tier_free">Falas</string>
     <string name="home_tier_premium_monthly">Premium mujor</string>
     <string name="home_tier_premium_yearly">Premium vjetor</string>
-    <string name="home_premium_benefits">Gjenerime pa limit • Pa reklama • Mbështetje prioritare</string>
+    <string name="home_premium_benefits">Gjenerime pa limit • Mbështetje prioritare</string>
     <string name="home_free_limits">10 gjenerime në ditë • 100 gjenerime në muaj</string>
     <string name="home_support_feedback_title">Mbështetje &amp; komente</string>
     <string name="home_rate_app_title">Vlerësoni RiddleVerse</string>
@@ -504,9 +504,7 @@
     <string name="onb_tier_price_yearly">$24.99/vit</string>
     <string name="onb_tier_benefit_all_types">Qasje në të gjitha llojet e enigmave</string>
     <string name="onb_tier_benefit_gen_per_day">%1$d krijime enigmash në ditë</string>
-    <string name="onb_tier_benefit_ad_supported">Përvojë me reklama</string>
     <string name="onb_tier_benefit_earn_coins">Fitoni monedha duke luajtur</string>
-    <string name="onb_tier_benefit_ad_free">Përvojë pa reklama</string>
     <string name="onb_tier_benefit_coins">%1$d monedha falas çdo muaj + %2$d bonus në regjistrim</string>
     <string name="onb_tier_benefit_unlimited_gen">Krijime enigmash pa kufi</string>
     <string name="onb_tier_benefit_priority_support">Mbështetje me përparësi</string>
@@ -1550,7 +1548,7 @@
     <string name="done_usage_monthly">Mujore</string>
     <string name="done_limits_reset">Kufijtë rivendosen: %1$s</string>
     <string name="done_of_total">nga %1$d</string>
-    <string name="done_premium_perks_unlimited">Pa reklama • Gjenerime pa limit • Përpunim me përparësi • Anuloni kurdo</string>
+    <string name="done_premium_perks_unlimited">Gjenerime pa limit • Përpunim me përparësi • Anuloni kurdo</string>
     <string name="done_minutes_unit">minuta</string>
     <string name="done_vs">vs</string>
     <string name="done_generation_unit">gjenerim</string>
@@ -1574,7 +1572,7 @@
     <string name="done_checking">Po kontrollohet...</string>
     <string name="done_try_now">Provo tani</string>
     <string name="done_check_progress">Kontrollo progresin</string>
-    <string name="done_premium_perks_short">Pa reklama • Monedha falas çdo muaj • Përpunim me përparësi</string>
+    <string name="done_premium_perks_short">Monedha falas çdo muaj • Përpunim me përparësi</string>
     <string name="done_tired_of_waiting">Jeni lodhur duke pritur?</string>
     <string name="done_get_instant_with_premium">Merrni gjenerim të menjëhershëm me Premium</string>
     <string name="done_rejection_title_failed">Tema u refuzua</string>

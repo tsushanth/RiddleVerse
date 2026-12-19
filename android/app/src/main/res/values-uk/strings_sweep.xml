@@ -363,7 +363,7 @@
     <string name="home_tier_free">Безкоштовний</string>
     <string name="home_tier_premium_monthly">Преміум на місяць</string>
     <string name="home_tier_premium_yearly">Преміум на рік</string>
-    <string name="home_premium_benefits">Безліміт генерацій • Без реклами • Пріоритетна підтримка</string>
+    <string name="home_premium_benefits">Безліміт генерацій • Пріоритетна підтримка</string>
     <string name="home_free_limits">10 генерацій на день • 100 генерацій на місяць</string>
     <string name="home_support_feedback_title">Підтримка та відгуки</string>
     <string name="home_rate_app_title">Оцінити RiddleVerse</string>
@@ -515,9 +515,7 @@
     <string name="onb_tier_price_yearly">$24.99/рік</string>
     <string name="onb_tier_benefit_all_types">Доступ до всіх типів головоломок</string>
     <string name="onb_tier_benefit_gen_per_day">Генерацій головоломок на день: %1$d</string>
-    <string name="onb_tier_benefit_ad_supported">З рекламою</string>
     <string name="onb_tier_benefit_earn_coins">Заробляйте монети в іграх</string>
-    <string name="onb_tier_benefit_ad_free">Без реклами</string>
     <string name="onb_tier_benefit_coins">%1$d безкоштовних монет щомісяця + %2$d бонусних при реєстрації</string>
     <string name="onb_tier_benefit_unlimited_gen">Безлімітні генерації головоломок</string>
     <string name="onb_tier_benefit_priority_support">Пріоритетна підтримка</string>
@@ -1659,7 +1657,7 @@
     <string name="done_usage_monthly">За місяць</string>
     <string name="done_limits_reset">Скидання лімітів: %1$s</string>
     <string name="done_of_total">із %1$d</string>
-    <string name="done_premium_perks_unlimited">Без реклами • Безлімітні генерації • Пріоритетна обробка • Скасування будь-коли</string>
+    <string name="done_premium_perks_unlimited">Безлімітні генерації • Пріоритетна обробка • Скасування будь-коли</string>
     <string name="done_minutes_unit">хвилин</string>
     <string name="done_vs">проти</string>
     <string name="done_generation_unit">генерація</string>
@@ -1683,7 +1681,7 @@
     <string name="done_checking">Перевірка...</string>
     <string name="done_try_now">Спробувати</string>
     <string name="done_check_progress">Перевірити хід</string>
-    <string name="done_premium_perks_short">Без реклами • Безкоштовні монети щомісяця • Пріоритетна обробка</string>
+    <string name="done_premium_perks_short">Безкоштовні монети щомісяця • Пріоритетна обробка</string>
     <string name="done_tired_of_waiting">Набридло чекати?</string>
     <string name="done_get_instant_with_premium">Отримуйте миттєву генерацію з Преміумом</string>
     <string name="done_rejection_title_failed">Тему відхилено</string>
