@@ -377,7 +377,7 @@ fun SimpleImageQuestionPuzzleScreen(
                     showGrid = showGrid,
                     onAnswerSelected = { answer ->
                         val currentQuestion = puzzleData.questions[currentQuestionIndex]
-                        val isCorrect = answer == currentQuestion.answer
+                        val isCorrect = MultipleChoiceJudge.sameAnswer(answer, currentQuestion.answer) // trim + case-insensitive, like every other multiple-choice screen
 
                         // Remove existing answer
                         answers = answers.filter { it.questionId != currentQuestion.id }
