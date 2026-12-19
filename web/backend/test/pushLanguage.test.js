@@ -95,7 +95,8 @@ function fakeSupabase(tokenRows, { languageColumn = true } = {}) {
     };
 }
 function fakeAdmin(sent) {
-    return { messaging: () => ({ sendMulticast: async (m) => { sent.push(m); return { successCount: m.tokens.length, failureCount: 0 }; } }) };
+    // firebase-admin 13 surface: sendEachForMulticast only (sendMulticast was removed and throws if called).
+    return { messaging: () => ({ sendEachForMulticast: async (m) => { sent.push(m); return { successCount: m.tokens.length, failureCount: 0, responses: m.tokens.map(() => ({ success: true })) }; } }) };
 }
 const quiet = async (fn) => { const l = console.log, e = console.error; console.log = console.error = () => {}; try { return await fn(); } finally { console.log = l; console.error = e; } };
 

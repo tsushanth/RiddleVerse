@@ -9,6 +9,7 @@ import {
 } from '../services/puzzleService.js';
 import { db } from '../config/firebaseAdmin.js';
 import { supabase } from '../config/database.js';
+import { sendEachInBatches } from '../services/fcmBatch.js';
 
 const router = express.Router();
 
@@ -280,15 +281,8 @@ router.post('/send-notifications', async (req, res) => {
             return res.status(200).json({ message: 'No tokens found' });
         }
 
-        const message = {
-            notification: {
-                title,
-                body
-            },
-            tokens
-        };
-
-        const response = await admin.messaging().sendMulticast(message);
+        // firebase-admin 13 has no sendMulticast; this sends with sendEachForMulticast, 500 tokens per call.
+        const response = await sendEachInBatches(admin.messaging(), { notification: { title, body } }, tokens);
         console.log(`Sent to ${response.successCount}, failed: ${response.failureCount}`);
 
         res.status(200).json({
