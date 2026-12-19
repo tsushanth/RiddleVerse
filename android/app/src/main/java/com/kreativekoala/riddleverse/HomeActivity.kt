@@ -2710,11 +2710,12 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        InAppUpdate.onHomeResumed(this, updateLauncher)
+        val playPromptMayShow = InAppUpdate.onHomeResumed(this, updateLauncher)
         com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.maybeRequestReturn(this)
-        // "Update available / What's new" card, 1.5 s after Home is in front (at most one per process).
-        window.decorView.postDelayed({
-            if (!isFinishing && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+        // "Update available / What's new" card, 1.5 s after Home is in front (at most one per process). Never on a resume
+        // where Play's update prompt may open, nor after Play's prompt appeared this session: one update offer per session.
+        if (!playPromptMayShow && !InAppUpdate.promptedThisSession) window.decorView.postDelayed({
+            if (!isFinishing && !InAppUpdate.promptedThisSession && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
                 com.kreativekoala.whatsnew.WhatsNew.maybeShow(this)
             }
         }, 1_500)

@@ -58,6 +58,7 @@ class MyApplication : Application() {
         // "Update available / What's new" card (RatingKit-Android :whatsnew): one background feed fetch, silent on failure.
         com.kreativekoala.whatsnew.WhatsNew.init(this, com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_notification))
         com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params ->
+            if (name == "whatsnew_shown" && params["kind"] == "update") InAppUpdate.noteUpdateCardShown()
             AnalyticsManager.getInstance()?.track(AnalyticsEvent(name, params))
         }
 

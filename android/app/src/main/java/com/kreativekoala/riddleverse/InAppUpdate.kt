@@ -126,13 +126,25 @@ object InAppUpdate {
         ).also { it.onAppStart() }
     }
 
+    // One update offer per session: Play's prompt and the WhatsNew "Update available" card never both appear.
+    @Volatile private var updateCardShown = false
+    @Volatile var promptedThisSession = false
+        private set
+
+    /** WhatsNew showed its "Update available" card: Play's prompt stays away for the rest of this process. */
+    fun noteUpdateCardShown() { updateCardShown = true }
+
     /** A puzzle just ended (win, loss or skip). Only marks the moment: nothing is shown here. */
     fun noteGameEnded() { calm = true }
 
-    /** Home is in front. Acts only once after a puzzle ended. */
-    fun onHomeResumed(activity: Activity, launcher: ActivityResultLauncher<IntentSenderRequest>) {
-        if (!calm) return
+    /**
+     * Home is in front. Acts only once after a puzzle ended. Returns true when Play's prompt may appear on this resume
+     * (the caller then keeps the WhatsNew card away; the flag is only known after the async check, so any calm moment counts).
+     */
+    fun onHomeResumed(activity: Activity, launcher: ActivityResultLauncher<IntentSenderRequest>): Boolean {
+        if (!calm) return false
         calm = false
+        if (updateCardShown) return false
         guarded {
             hostHolder.set(activity, launcher)
             clearHostWhenDestroyed(activity)
@@ -140,11 +152,13 @@ object InAppUpdate {
                 guarded {
                     refreshFlagsIfStale()
                     controller?.onCalmMoment { outcome ->
+                        if (outcome == CalmOutcome.Started || outcome == CalmOutcome.OfferRestart) promptedThisSession = true
                         if (outcome == CalmOutcome.OfferRestart) Handler(Looper.getMainLooper()).post { guarded { offerRestart() } }
                     }
                 }
             }
         }
+        return true
     }
 
     /** Drops the host the moment its screen is destroyed, instead of waiting for the next calm moment to replace it. */
