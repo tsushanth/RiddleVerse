@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources looked up by name at runtime, which the release resource shrinker cannot see:
+     avatar_N (LeaderboardActivity getIdentifier), every raw sound (FeedbackManager /
+     FeedbackComponents getIdentifier) and raw/tutorial_video (android.resource:// URI). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/avatar_*,@raw/*" />
