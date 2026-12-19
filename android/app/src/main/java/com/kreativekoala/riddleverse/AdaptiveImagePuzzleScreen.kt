@@ -816,7 +816,7 @@ fun AdaptiveImagePuzzleScreen(
         val adaptiveConfig = difficultyManager.recordPerformance(performance)
         adaptationInfo = adaptiveConfig
         if (adaptiveConfig.confidenceScore > 0.5f) {
-            currentDifficultyLevel = adaptiveConfig.level
+            // Keep this game's level: swapping it here regenerated the puzzle mid-game (AdaptiveDifficultyLock).
             showAdaptationNotification = SHOW_ADAPTATION_NOTICES
         }
     }

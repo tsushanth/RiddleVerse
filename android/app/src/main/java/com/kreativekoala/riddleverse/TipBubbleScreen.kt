@@ -246,7 +246,7 @@ fun TipBubblePuzzleScreen(
             ) { config ->
                 adaptationInfo = config
                 if (config.confidenceScore > 0.5f) {
-                    currentDifficultyLevel = config.level
+                    // Keep this game's level: swapping it here regenerated the puzzle mid-game (AdaptiveDifficultyLock).
                     showAdaptationNotification = SHOW_ADAPTATION_NOTICES
                 }
             }
@@ -571,7 +571,7 @@ fun TipBubblePuzzleScreen(
                             ) { config ->
                                 adaptationInfo = config
                                 if (config.confidenceScore > 0.5f) {
-                                    currentDifficultyLevel = config.level
+                                    // Keep this game's level: swapping it here regenerated the puzzle mid-game (AdaptiveDifficultyLock).
                                     showAdaptationNotification = SHOW_ADAPTATION_NOTICES
                                 }
                             }
