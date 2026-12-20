@@ -119,6 +119,17 @@ class DailyRetentionTest {
 }
 
 class SupporterRulesTest {
+    @Test fun supporterRequiresItsOwnProductRegardlessOfOfferingOrder() {
+        fun select(ids: List<String>?) = SupporterRules.matchingPackage(ids) { it }
+        val id = "com.kreativekoala.riddleverse.supporter"
+        assertNull(select(null))
+        assertNull(select(emptyList()))
+        assertNull(select(listOf("annual", "$id.extra")))
+        assertEquals(id, select(listOf("annual", id)))
+        assertEquals(id, select(listOf(id)))
+    }
+
+
     private fun show(
         flag: Boolean = true, pkg: Boolean = true, account: Boolean = true, sup: Boolean = false, solved: Boolean = true,
         shows: Int = 0, last: Long? = null, today: Long = 100L, dismissed: Boolean = false,
