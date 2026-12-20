@@ -1,5 +1,12 @@
 # Deployed releases (Play)
 
+## 2026-12-20 Android 203.0 (203) submitted to Play production
+
+- Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 203. Google review and storefront availability are separate.
+- Ad-free release with a feedback question and startup fixes, version bump in #264, commit `feea7f4e9a`, tag `play/RiddleVerse-203.0-203`.
+- Bundle SHA-256 `a3206b80fbe86100611919625ccf995be7bb75017d34934a56886c81143ae481`.
+- Verified 203 on production, internal, alpha and beta. Older testing builds blocked AD_ID validation. Final bundle has no advertising permissions. 1,219 tests passed. S22 sideload upgrade from 202 used matching local debug certificate with release code. Isolated emulator home feedback verified and removed. Archived bundle and crash mapping on mini in ~/builds/riddleverse/203-feea7f4. Supporter change #265 is separate.
+
 ## Android 202.0 (202) released to production at 100% 2026-12-19 03:40 UTC: versionCode 202 (201 plus #247, #248, #253, #254, #257), replaces 201
 - Play: production completed 100% and internal completed, uploaded through the Play edit API (edit 01280173735783252735), committed with `changesInReviewBehavior=ERROR_IF_IN_REVIEW` (no review was in progress, so it went through). Read back from Play straight after: production 202 `completed` (the only production release), internal 202 `completed`, beta 174 and alpha 188 untouched. Release notes in all 33 listing languages (en-US: "Fixes: the difficulty level now stays the same for the whole game, so a puzzle no longer changes under your answer. Picture questions now accept the correct answer. The app download is also smaller.").
 - Contents since 201 (`git log play/RiddleVerse-201.0-201..8a0dd6c -- android`): #247 (good set reaches the Play review ask), #248 (paywall: real trial length; broken redeem-code button removed), #253 (R8 minify and resource shrinking on), #254 (difficulty level fixed for a running game on 27 adaptive screens; Image Question judged with `MultipleChoiceJudge.sameAnswer`), #257 (R8 keep rule for WorkManager InputMerger constructors). Plus the version bump in this entry's PR.
