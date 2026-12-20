@@ -52,6 +52,11 @@ import org.json.JSONObject
 
 /** Pure gating rules, JVM-testable. */
 object SupporterRules {
+    // RevenueCat package order is configurable. Never offer a different purchase as Supporter.
+    fun <T> matchingPackage(packages: List<T>?, productId: (T) -> String): T? =
+        packages?.firstOrNull { productId(it) == Supporter.PRODUCT_ID }
+
+
     const val MAX_SHOWS = 3
     const val MIN_DAYS_BETWEEN_SHOWS = 14
     const val FLAG_TTL_MS = 12 * 3600 * 1000L
@@ -146,7 +151,10 @@ object Supporter {
     fun loadPackage(onResult: (Package?) -> Unit) {
         try {
             RevenueCatBootstrap.instance.getOfferings(object : ReceiveOfferingsCallback {
-                override fun onReceived(offerings: Offerings) { onResult(offerings.getOffering(OFFERING)?.availablePackages?.firstOrNull()) }
+                override fun onReceived(offerings: Offerings) {
+                    val packages = offerings.getOffering(OFFERING)?.availablePackages
+                    onResult(SupporterRules.matchingPackage(packages) { it.product.id })
+                }
                 override fun onError(error: PurchasesError) { onResult(null) }
             })
         } catch (_: Throwable) { onResult(null) }
