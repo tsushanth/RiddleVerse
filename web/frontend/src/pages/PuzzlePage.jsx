@@ -315,7 +315,8 @@ export default function PuzzlePage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-4">
+    // The image puzzle gets a wider page so its board can be large, with the picture to match beside it.
+    <div className={`${type === 'imagepuzzle' ? 'max-w-5xl' : 'max-w-2xl'} mx-auto space-y-4`}>
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
@@ -387,7 +388,7 @@ export default function PuzzlePage() {
         key={puzzle?.puzzleId || 'loading'}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="glass rounded-2xl p-6 space-y-4"
+        className={type === 'imagepuzzle' ? 'glass rounded-2xl p-3 sm:p-6 space-y-4' : 'glass rounded-2xl p-6 space-y-4'}
       >
         {/* Loading state */}
         {fetchPuzzleMutation.isPending && !puzzle && (
