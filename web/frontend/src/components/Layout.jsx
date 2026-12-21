@@ -38,7 +38,7 @@ export default function Layout() {
           </NavLink>
 
           {/* Desktop Navigation */}
-          <nav className="flex items-center gap-6">
+          <nav className="flex items-center gap-1 lg:gap-2">
             {navItems.map(({ path, icon: Icon, label }) => (
               <NavLink
                 key={path}
@@ -52,8 +52,9 @@ export default function Layout() {
                   }`
                 }
               >
-                <Icon size={18} />
-                <span>{label}</span>
+                <Icon size={18} aria-hidden="true" />
+                {/* Icons only below 1280 px, so the header row never runs wider than the window */}
+                <span className="sr-only xl:not-sr-only">{label}</span>
               </NavLink>
             ))}
           </nav>
@@ -69,7 +70,7 @@ export default function Layout() {
                   {user?.email?.[0]?.toUpperCase() || '?'}
                 </div>
               )}
-              <span className="text-sm max-w-[120px] truncate">{user?.displayName || user?.email}</span>
+              <span className="hidden lg:inline text-sm max-w-[120px] truncate">{user?.displayName || user?.email}</span>
             </div>
 
             <button
