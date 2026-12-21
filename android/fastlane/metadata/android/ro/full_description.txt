@@ -1,0 +1,37 @@
+Ghicitori și probleme de logică cu indicii gratuite, un puzzle nou în fiecare zi, peste 70 de tipuri de jocuri de logică, cuvinte și matematică, plus jocuri create de AI dintr-o singură propoziție. Joacă gratuit, fără cont.
+
+Meniurile și butoanele aplicației sunt în limba ta. Ghicitorile și jocurile de cuvinte sunt în engleză.
+
+PUZZLE ZILNIC
+• Un puzzle nou în fiecare zi, același pentru toată lumea, care se schimbă la miezul nopții UTC
+• Ține o serie zilnică și câștigă înghețări de serie, care o salvează dacă ratezi o zi
+• Trimite prietenilor un card cu rezultatul, care nu arată niciodată răspunsul
+• Memento zilnic opțional: o notificare pe zi, doar dacă nu ai rezolvat încă puzzle-ul, pe care îl poți opri din Setări
+
+GHICITORI
+• 300 de ghicitori clasice la nivel ușor, mediu și greu
+• Indicii gratuite, fiecare costă o stea, deci tu alegi cât ajutor vrei
+• Scrie răspunsul, sari peste o ghicitoare sau afișează răspunsul
+• Trimite o ghicitoare unui prieten fără să dezvălui răspunsul
+• Funcționează offline
+
+PESTE 70 DE TIPURI DE PUZZLE
+• Logică: Sudoku, Binary Grid, Crowns, Trail și altele
+• Cuvinte: Word Guess, Word Ladder, Word Hive, Linkup, anagrame și altele
+• Puzzle-uri de matematică, memorie și vizuale, inclusiv scene cu obiecte ascunse
+• Multe tipuri de puzzle funcționează fără conexiune la internet
+
+CREEAZĂ UN JOC DINTR-O PROPOZIȚIE
+• Descrie un joc cu cuvintele tale, scriind sau vorbind, iar AI construiește o versiune jucabilă pentru tine
+• Crearea unui joc necesită conexiune la internet și durează câteva minute
+• Răsfoiește și joacă jocuri create de comunitate în secțiunea Explorează
+
+CONCUREAZĂ
+• Clasamente, plus puncte și niveluri pentru fiecare puzzle rezolvat
+
+JOACĂ FĂRĂ CONT
+• Intră direct ca vizitator. Autentifică-te mai târziu ca să-ți păstrezi progresul
+
+PREMIUM (OPȚIONAL)
+• Abonamentul Premium elimină reclamele și deblochează crearea nelimitată de jocuri; poți renunța oricând în Google Play
+• Versiunea gratuită este susținută de reclame
