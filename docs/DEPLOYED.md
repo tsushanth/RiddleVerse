@@ -1,5 +1,10 @@
 # Deployed releases (Play)
 
+## 2026-12-21 17:00 UTC (approx.) Web: quiz-web-frontend v96 (PR #181, main 45e83ef)
+- Image `deployment-01MACRH3XTPFN38M9BHMWXNF9A`. Validates stored puzzles in Conversion, Average, Division, Subtraction, Estimation, Comparison and the memory games. No secret change.
+- Deployed by a ChatGPT (Codex) session on the owner's instruction; recorded afterwards on 2026-12-21 by Claude from Fly's release list and that session's log. That session compared the public JavaScript with its tested build (equal) and ran 622 tests.
+- Rollback: `flyctl releases rollback 95 -a quiz-web-frontend`.
+
 ## 2026-12-20 Android 203.0 (203) submitted to Play production
 
 - Full rollout requested with ERROR_IF_IN_REVIEW. The production track returned completed for build 203. Google review and storefront availability are separate.
