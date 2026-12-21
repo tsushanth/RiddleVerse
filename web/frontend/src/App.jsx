@@ -1,7 +1,8 @@
 import { parseTelegramContext, slugFromContext } from './utils/telegramPlay'
 import { Suspense } from 'react'
 import { lazyWithRetry } from './utils/lazyWithRetry'
-import { Routes, Route, Navigate, useSearchParams } from 'react-router-dom'
+import { Routes, Route, Navigate, useSearchParams, useParams, useLocation } from 'react-router-dom'
+import { canonicalPuzzleSlug } from './utils/puzzleSlugs'
 import { useAuth } from './context/AuthContext'
 import { GameProvider } from './context/GameContext'
 import Layout from './components/Layout'
@@ -55,6 +56,14 @@ function PublicRoute({ children }) {
   return children
 }
 
+// /puzzle/<type>: an old name whose game lives under another slug goes there (see utils/puzzleSlugs.js).
+function PuzzleRoute() {
+  const { type } = useParams()
+  const { search } = useLocation()
+  const to = canonicalPuzzleSlug(type)
+  return to ? <Navigate to={`/puzzle/${to}${search}`} replace /> : <PuzzlePage />
+}
+
 // /play?session_id=<uuid> is the host-controlled AI game session wrapper; plain /play is the public game list.
 function PlayEntry() {
   const [params] = useSearchParams()
@@ -85,7 +94,7 @@ export default function App() {
 
         <Route path="/puzzle/:type" element={
           <ProtectedRoute>
-            <PuzzlePage />
+            <PuzzleRoute />
           </ProtectedRoute>
         } />
 
