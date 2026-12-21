@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
-import { api } from '../services/api'
+import { api, getAuthHeaders } from '../services/api'
 import { ArrowLeft, Trophy, Clock } from 'lucide-react'
 
 const medalColors = ['text-yellow-400', 'text-gray-300', 'text-orange-500']
@@ -35,12 +35,7 @@ export default function GameLeaderboardPage() {
       const response = await fetch(
         `${import.meta.env.DEV ? '' : 'https://puzzleverseai.com'}/api/leaderboard/game/${gameId}`,
         {
-          headers: {
-            'Content-Type': 'application/json',
-            ...(localStorage.getItem('token') && {
-              Authorization: `Bearer ${localStorage.getItem('token')}`
-            })
-          }
+          headers: await getAuthHeaders()
         }
       )
       return response.json()

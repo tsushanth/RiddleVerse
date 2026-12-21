@@ -1,11 +1,14 @@
+import { getIdTokenOrNull } from './firebase'
 // API Base URL configuration
 const API_BASE_URL = import.meta.env.DEV
   ? '' // Use Vite proxy in development
   : 'https://puzzleverseai.com'
 
-// Helper to get auth token
-const getAuthHeaders = () => {
-  const token = localStorage.getItem('token')
+// Auth headers: the signed-in player's Firebase ID token, which the backend verifies. Firebase refreshes it before it
+// expires. The JWT that /auth/google returns (localStorage 'token') is not accepted by any route: sending it turned
+// public reads such as /api/game-creation/browse into 401s, which the Browse page showed as "no games".
+export const getAuthHeaders = async () => {
+  const token = await getIdTokenOrNull()
   return {
     'Content-Type': 'application/json',
     ...(token && { Authorization: `Bearer ${token}` })
@@ -28,7 +31,7 @@ export const api = {
   async fetchNextPuzzle(puzzleType) {
     const response = await fetch(`${API_BASE_URL}/fetch-next-puzzle-ios/${puzzleType}`, {
       method: 'GET',
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
@@ -48,7 +51,7 @@ export const api = {
     if (date) params.set('date', date)
     const response = await fetch(
       `${API_BASE_URL}/api/puzzles/daily?${params.toString()}`,
-      { method: 'GET', headers: getAuthHeaders() }
+      { method: 'GET', headers: await getAuthHeaders() }
     )
     return response.json()
   },
@@ -56,7 +59,7 @@ export const api = {
   async checkAnswer(question, expectedAnswer, guessedAnswer, puzzleType, modelName = 'gpt-3.5-turbo') {
     const response = await fetch(`${API_BASE_URL}/check-answer`, {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: await getAuthHeaders(),
       body: JSON.stringify({
         question,
         expected_answer: expectedAnswer,
@@ -71,7 +74,7 @@ export const api = {
   async generateAnswer(question, puzzleType, modelName = 'deepseek') {
     const response = await fetch(`${API_BASE_URL}/api/puzzles/generate-answer`, {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: await getAuthHeaders(),
       body: JSON.stringify({ question, puzzleType, modelName })
     })
     return response.json()
@@ -81,7 +84,7 @@ export const api = {
   async getLeaderboard() {
     const response = await fetch(`${API_BASE_URL}/leaderboard`, {
       method: 'GET',
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
@@ -90,7 +93,7 @@ export const api = {
   async resetProgress(userId) {
     const response = await fetch(`${API_BASE_URL}/reset-puzzle-progress/${userId}`, {
       method: 'POST',
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
@@ -98,7 +101,7 @@ export const api = {
   async getUserScore() {
     const response = await fetch(`${API_BASE_URL}/api/user/score`, {
       method: 'GET',
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
@@ -107,7 +110,7 @@ export const api = {
   async getDailyPuzzles() {
     const response = await fetch(`${API_BASE_URL}/api/daily-puzzles`, {
       method: 'GET',
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
@@ -116,7 +119,7 @@ export const api = {
   async getAchievements() {
     const response = await fetch(`${API_BASE_URL}/api/user/achievements`, {
       method: 'GET',
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
@@ -124,15 +127,20 @@ export const api = {
   // Game Creation
   async browseGames(sort = 'newest', limit = 20, offset = 0) {
     const response = await fetch(`${API_BASE_URL}/api/game-creation/browse?sort=${sort}&limit=${limit}&offset=${offset}`, {
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
-    return response.json()
+    const body = await response.json().catch(() => null)
+    // An error body has no games: throw so the page shows its error state instead of "No games found yet".
+    if (!response.ok || !body || !Array.isArray(body.games)) {
+      throw new Error(body?.error || `Browse failed (HTTP ${response.status})`)
+    }
+    return body
   },
 
   async saveGame(title, bundle, creatorId, creatorName, initialPrompt) {
     const response = await fetch(`${API_BASE_URL}/api/game-creation/save`, {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: await getAuthHeaders(),
       body: JSON.stringify({ title, bundle, creatorId, creatorName, initialPrompt })
     })
     return response.json()
@@ -140,14 +148,14 @@ export const api = {
 
   async getGameSuggestions() {
     const response = await fetch(`${API_BASE_URL}/api/game-creation/suggestions`, {
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
 
   async getGameLeaderboard(gameId) {
     const response = await fetch(`${API_BASE_URL}/api/game-creation/${gameId}`, {
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   },
@@ -163,7 +171,7 @@ export const api = {
   async updateCoins(userId, coins) {
     const response = await fetch(`${API_BASE_URL}/api/leaderboard/update-score`, {
       method: 'POST',
-      headers: getAuthHeaders(),
+      headers: await getAuthHeaders(),
       body: JSON.stringify({ userId, score: coins, name: 'web-user' })
     })
     return response.json()
@@ -171,7 +179,7 @@ export const api = {
 
   async getStreak(userId) {
     const response = await fetch(`${API_BASE_URL}/api/user/score`, {
-      headers: getAuthHeaders()
+      headers: await getAuthHeaders()
     })
     return response.json()
   }
