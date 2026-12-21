@@ -1,5 +1,12 @@
 # Deployed releases (Play)
 
+## 2026-12-21 22:13 UTC Web: quiz-web-frontend v97 (PRs #269 + #270, main c55672a)
+- v96 -> v97 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main c55672a. Image `deployment-01MADAGT1BHTPKK2RYWDS1EW43`. The deployed `web/` tree (05c5868) equals origin/main's. `git log 45e83ef..c55672a -- web` held only #269 and #270. No secret, no migration.
+- #269: the web client sends the Firebase ID token instead of the `/auth/google` JWT, which no route accepts. Signed-in players' /browse calls had been answering 401, shown as "No games found yet". The same fix applies to Create (generate/save), the game leaderboard and coin sync (`/api/leaderboard/update-score`), which had been getting 401 for signed-in web players and now go through.
+- #270: the image puzzle board is larger (1280x800: 160 -> 610 px; 390: 160 -> 332 px; 360: 160 -> 302 px), and the picture to match is shown beside the board (wide) or above it (phones), with tap/Enter to enlarge and Escape/close to dismiss.
+- Verified on the live site (cache-busted) with a throwaway Firebase email account, deleted afterwards; `/auth/google` and score writes were intercepted so nothing was stored for it. /browse: 200, 20 games at 1280, 390 and 360 px. Image puzzle: board sizes above, reference shown, solved by keyboard (1280) and touch (390), "Puzzle Solved!". `/api/health` 200. Served bundle contains the new strings. Frontend `npm test` 622/622.
+- Rollback: `flyctl releases rollback 96 -a quiz-web-frontend`.
+
 ## 2026-12-21 17:00 UTC (approx.) Web: quiz-web-frontend v96 (PR #181, main 45e83ef)
 - Image `deployment-01MACRH3XTPFN38M9BHMWXNF9A`. Validates stored puzzles in Conversion, Average, Division, Subtraction, Estimation, Comparison and the memory games. No secret change.
 - Deployed by a ChatGPT (Codex) session on the owner's instruction; recorded afterwards on 2026-12-21 by Claude from Fly's release list and that session's log. That session compared the public JavaScript with its tested build (equal) and ran 622 tests.
