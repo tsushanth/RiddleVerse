@@ -1,0 +1,37 @@
+Arvoituksia ja aivopähkinöitä ilmaisilla vihjeillä, uusi pulma joka päivä, yli 70 lajia logiikka-, sana- ja matikkapelejä sekä pelejä, jotka tekoäly rakentaa yhdestä lauseesta. Pelaa ilmaiseksi, tiliä ei tarvita.
+
+Sovelluksen valikot ja painikkeet ovat omalla kielelläsi. Arvoitukset ja sanapelit ovat englanniksi.
+
+PÄIVÄN PULMA
+• Joka päivä uusi pulma, kaikille sama, vaihtuu UTC-ajan keskiyöllä
+• Pidä päiväputki käynnissä ja ansaitse putken jäädytyksiä, jotka pelastavat putken, jos jätät päivän väliin
+• Jaa kavereille tuloskortti, joka ei koskaan paljasta vastausta
+• Valinnainen päivittäinen muistutus: yksi ilmoitus päivässä, vain jos et ole vielä ratkaissut pulmaa, ja sen voi kytkeä pois Asetuksista
+
+ARVOITUKSET
+• 300 klassista arvoitusta helppoina, keskitason ja vaikeina
+• Ilmaisia vihjeitä, joista jokainen maksaa tähden, joten päätät itse, kuinka paljon apua haluat
+• Kirjoita vastauksesi, ohita arvoitus tai paljasta vastaus
+• Jaa arvoitus kaverille paljastamatta vastausta
+• Toimii offline-tilassa
+
+YLI 70 PULMATYYPPIÄ
+• Logiikka: sudoku, binäärilauta, Crowns, Trail ja muita
+• Sanat: Word Guess, Word Ladder, Word Hive, Linkup, anagrammit ja muita
+• Matematiikka-, muisti- ja kuvapulmia, myös piilokuvatehtäviä
+• Monet pulmatyypit toimivat ilman internetyhteyttä
+
+LUO PELI YHDESTÄ LAUSEESTA
+• Kuvaile peli omin sanoin kirjoittamalla tai puhumalla, ja tekoäly rakentaa sinulle pelattavan version
+• Pelin luominen vaatii internetyhteyden ja kestää pari minuuttia
+• Selaa ja pelaa yhteisön tekemiä pelejä Selaa-osiossa
+
+KILPAILE
+• Tulostaulut sekä pisteitä ja tasoja jokaisesta ratkaisemastasi pulmasta
+
+PELAA ILMAN TILIÄ
+• Hyppää heti mukaan vieraana. Kirjaudu myöhemmin sisään, niin edistymisesi säilyy
+
+PREMIUM (VALINNAINEN)
+• Premium-tilaus poistaa mainokset ja avaa rajattoman pelien luomisen; peruutus milloin tahansa Google Playssa
+• Ilmaisversiota tukevat mainokset
