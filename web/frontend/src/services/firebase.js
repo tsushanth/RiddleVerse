@@ -74,6 +74,15 @@ export const signOut = async () => {
   }
 }
 
+// The current player's Firebase ID token (refreshed by Firebase when it nears expiry), or null when signed out.
+export const getIdTokenOrNull = async () => {
+  try {
+    return auth.currentUser ? await auth.currentUser.getIdToken() : null
+  } catch {
+    return null
+  }
+}
+
 export const onAuthChange = (callback) => {
   return onAuthStateChanged(auth, callback)
 }

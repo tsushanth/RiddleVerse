@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
+import { getAuthHeaders } from '../services/api'
 import { Sparkles, Loader2, CheckCircle, AlertCircle, Wand2 } from 'lucide-react'
 
 const API_BASE_URL = import.meta.env.DEV ? '' : 'https://puzzleverseai.com'
@@ -35,7 +36,7 @@ export default function CreateGamePage() {
     setError(null)
     setCompleted(false)
 
-    const token = localStorage.getItem('token')
+    const authHeaders = await getAuthHeaders()
 
     // A build takes about 3-4 minutes (up to 10). Give up after 11 so the page never spins for ever.
     const controller = new AbortController()
@@ -46,10 +47,7 @@ export default function CreateGamePage() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/game-creation/generate`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
+        headers: authHeaders,
         body: JSON.stringify({
           prompt: prompt.trim(),
           userId: user?.uid || localStorage.getItem('userId'),
@@ -93,10 +91,7 @@ export default function CreateGamePage() {
               // Save the game
               const saveRes = await fetch(`${API_BASE_URL}/api/game-creation/save`, {
                 method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  ...(token && { Authorization: `Bearer ${token}` }),
-                },
+                headers: await getAuthHeaders(), // fresh: the build can take minutes
                 body: JSON.stringify({
                   title: prompt.trim().substring(0, 100),
                   bundle: event.bundle,
