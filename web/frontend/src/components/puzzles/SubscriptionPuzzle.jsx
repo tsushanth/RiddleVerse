@@ -8,29 +8,33 @@ const services = ['StreamFlix', 'MusicPro', 'CloudStore', 'FitTrack', 'NewsDaily
 
 function generatePuzzle(difficulty = 'medium') {
   const planCount = difficulty === 'easy' ? 2 : difficulty === 'hard' ? 4 : 3
-  const plans = []
-
   const service = services[Math.floor(Math.random() * services.length)]
 
-  for (let i = 0; i < planCount; i++) {
-    const monthly = Math.floor(Math.random() * 20) + 5
-    const period = [1, 3, 6, 12][Math.floor(Math.random() * 4)]
-    const discount = period > 1 ? Math.floor(Math.random() * 30) + 5 : 0
-    const totalCost = monthly * period * (1 - discount / 100)
-    const perMonth = totalCost / period
-
-    plans.push({
-      name: `${period === 1 ? 'Monthly' : period === 3 ? 'Quarterly' : period === 6 ? 'Semi-Annual' : 'Annual'}`,
-      monthlyRate: monthly,
-      period,
-      discountPercent: discount,
-      totalCost: Math.round(totalCost * 100) / 100,
-      effectiveMonthly: Math.round(perMonth * 100) / 100,
+  // One plan per billing period (a repeated period gave two plans with the same name, so "the best value" was ambiguous),
+  // and a single cheapest plan (a tie would make two answers right).
+  let plans = []
+  let bestPlan = null
+  for (let attempt = 0; attempt < 25 && !bestPlan; attempt++) {
+    plans = shuffle([1, 3, 6, 12]).slice(0, planCount).map((period) => {
+      const monthly = Math.floor(Math.random() * 20) + 5
+      const discount = period > 1 ? Math.floor(Math.random() * 30) + 5 : 0
+      const totalCost = monthly * period * (1 - discount / 100)
+      const perMonth = totalCost / period
+      return {
+        name: `${period === 1 ? 'Monthly' : period === 3 ? 'Quarterly' : period === 6 ? 'Semi-Annual' : 'Annual'}`,
+        monthlyRate: monthly,
+        period,
+        discountPercent: discount,
+        totalCost: Math.round(totalCost * 100) / 100,
+        effectiveMonthly: Math.round(perMonth * 100) / 100,
+      }
     })
+    // Best value = lowest effective monthly rate
+    const cheapest = Math.min(...plans.map((p) => p.effectiveMonthly))
+    const winners = plans.filter((p) => p.effectiveMonthly === cheapest)
+    if (winners.length === 1) bestPlan = winners[0]
   }
-
-  // Best value = lowest effective monthly rate
-  const bestPlan = plans.reduce((best, p) => p.effectiveMonthly < best.effectiveMonthly ? p : best)
+  if (!bestPlan) bestPlan = plans.reduce((best, p) => p.effectiveMonthly < best.effectiveMonthly ? p : best)
 
   return {
     puzzleId: `local-sub-${Date.now()}`,

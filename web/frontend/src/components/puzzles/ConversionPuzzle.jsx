@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Check, ArrowRight } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField, fuzzyMatch } from './puzzleUtils'
+import { parseJsonField } from './puzzleUtils'
+import { conversionMatch } from './storedShapes'
 
 const conversions = [
   { from: 'km', to: 'miles', factor: 0.621371, label: 'Kilometers to Miles' },
@@ -51,11 +52,13 @@ export default function ConversionPuzzle({ puzzle, onAnswer }) {
   const p = localPuzzle || puzzle
 
   const parsed = parseJsonField(p.question)
-  const value = parsed?.value || 0
+  // 0 is a real value (0 C); only a missing value falls back to the plain question text
+  const hasValue = parsed !== null && typeof parsed === 'object' && parsed.value !== undefined && parsed.value !== null
+  const value = hasValue ? parsed.value : 0
   const fromUnit = parsed?.from || ''
   const toUnit = parsed?.to || ''
   const label = parsed?.label || `${fromUnit} to ${toUnit}`
-  const questionText = typeof p.question === 'string' && !parsed?.value ? p.question : ''
+  const questionText = typeof p.question === 'string' && !hasValue ? p.question : ''
   const correctAnswer = (p.answer || '').toString()
 
   const [input, setInput] = useState('')
@@ -78,11 +81,8 @@ export default function ConversionPuzzle({ puzzle, onAnswer }) {
     if (!input.trim() || submitted) return
     setSubmitted(true)
 
-    // Allow some tolerance for rounding
-    const userNum = parseFloat(input.trim())
-    const correctNum = parseFloat(correctAnswer)
-    const tolerance = Math.abs(correctNum) * 0.05 // 5% tolerance
-    const correct = !isNaN(userNum) && !isNaN(correctNum) && Math.abs(userNum - correctNum) <= Math.max(tolerance, 0.5)
+    // 5% tolerance for rounded conversion factors (never below 0.01, so small answers stay meaningful)
+    const correct = conversionMatch(input.trim(), correctAnswer)
 
     setIsCorrect(correct)
     setTimeout(() => onAnswer(correct, input.trim()), 800)

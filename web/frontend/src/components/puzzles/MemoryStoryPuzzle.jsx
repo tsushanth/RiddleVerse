@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Eye, EyeOff, Check, Volume2 } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
+import { gradeMemoryStory, isCorrectStoryOption, memoryStoryCorrectItems } from './storedShapes'
 
 export default function MemoryStoryPuzzle({ puzzle, onAnswer }) {
   const parsed = parseJsonField(puzzle.question)
@@ -12,12 +13,8 @@ export default function MemoryStoryPuzzle({ puzzle, onAnswer }) {
   const recallQuestion = parsed?.question || 'What do you remember?'
   const options = parsed?.options || puzzle.options || []
   const audioUrl = parsed?.audioUrl || null
-  const correctAnswers = (() => {
-    try {
-      const a = parseJsonField(puzzle.answer)
-      return Array.isArray(a) ? a.map(x => typeof x === 'string' ? x.toLowerCase().replace(/[^\w\s]/g, '').trim() : '') : []
-    } catch { return [] }
-  })()
+  // the answer column, or the question's correctItems (stored rows keep them there)
+  const correctAnswers = memoryStoryCorrectItems(puzzle)
 
   const [phase, setPhase] = useState('read') // 'read' | 'answer'
   const [selectedOptions, setSelectedOptions] = useState(new Set())
@@ -49,13 +46,9 @@ export default function MemoryStoryPuzzle({ puzzle, onAnswer }) {
     if (submitted) return
     setSubmitted(true)
 
-    // Check how many selected match correct answers
     const selectedArr = [...selectedOptions]
-    const normalizeAnswer = (s) => s.toLowerCase().replace(/[^\w\s]/g, '').trim()
-    const correct = selectedArr.filter(opt =>
-      correctAnswers.some(ca => normalizeAnswer(opt).includes(ca) || ca.includes(normalizeAnswer(opt)))
-    )
-    const isCorrect = correct.length >= correctAnswers.length * 0.5
+    // never right when there is nothing to check against; wrong picks count against the player
+    const isCorrect = gradeMemoryStory(selectedArr, correctAnswers)
     onAnswer(isCorrect, selectedArr.join(', '))
   }
 
@@ -165,10 +158,7 @@ export default function MemoryStoryPuzzle({ puzzle, onAnswer }) {
                 <p className="text-white/50 text-xs text-center">Select all that apply</p>
                 {options.map((opt, i) => {
                   const isSelected = selectedOptions.has(opt)
-                  const normalizeAnswer = (s) => s.toLowerCase().replace(/[^\w\s]/g, '').trim()
-                  const isCorrectOption = submitted && correctAnswers.some(ca =>
-                    normalizeAnswer(opt).includes(ca) || ca.includes(normalizeAnswer(opt))
-                  )
+                  const isCorrectOption = submitted && isCorrectStoryOption(opt, correctAnswers)
                   const isWrongSelection = submitted && isSelected && !isCorrectOption
 
                   return (
