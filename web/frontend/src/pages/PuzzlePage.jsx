@@ -21,6 +21,7 @@ const puzzleTypeNames = {
   storypuzzle: 'Story Puzzle',
   math: 'Math',
   riddle: 'Riddles',
+  riddles: 'Riddles',
   qa: 'Q&A',
   synonym: 'Synonym',
   antonym: 'Antonym',
