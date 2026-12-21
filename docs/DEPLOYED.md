@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## 2026-12-21 22:33 UTC Web: quiz-web-frontend v98 (PR #272, main f03988a)
+- v97 -> v98 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main f03988a. Image `deployment-01MADBPDXYP6426BAKV7X4ZDM4`. The deployed `web/` tree (c266723) equals origin/main's. `git log c55672a..f03988a -- web` held only #272. No secret, no migration.
+- Image puzzle: difficulty is a compact row (in the header line on wide screens), and the timer, picture to match, Check and Reshuffle sit beside the board on wide screens, so the board and Check fit without scrolling. Board sizes unchanged from v97. Check bottom vs visible height: 1280x800 611/800, 1440x900 611/900, 390x844 681/767, 360x740 651/663 (v97: 1148, 1248, 908, 894). Locked difficulty tiles readable on every puzzle page. Desktop nav shows icons only below 1280 px: no horizontal overflow at 1280 (was 6 px), 1024 or 800.
+- Verified on the live site (cache-busted) with a throwaway Firebase account, deleted afterwards; `/auth/google` and score writes were intercepted. The sizes above were measured live, the puzzle was solved by keyboard (1280) and touch (390), `/api/health` 200, and the served bundle has the new strings. Frontend `npm test` 622/622.
+- Rollback: `flyctl releases rollback 97 -a quiz-web-frontend`.
+
 ## 2026-12-21 22:13 UTC Web: quiz-web-frontend v97 (PRs #269 + #270, main c55672a)
 - v96 -> v97 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main c55672a. Image `deployment-01MADAGT1BHTPKK2RYWDS1EW43`. The deployed `web/` tree (05c5868) equals origin/main's. `git log 45e83ef..c55672a -- web` held only #269 and #270. No secret, no migration.
 - #269: the web client sends the Firebase ID token instead of the `/auth/google` JWT, which no route accepts. Signed-in players' /browse calls had been answering 401, shown as "No games found yet". The same fix applies to Create (generate/save), the game leaderboard and coin sync (`/api/leaderboard/update-score`), which had been getting 401 for signed-in web players and now go through.
