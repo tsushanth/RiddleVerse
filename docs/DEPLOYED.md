@@ -1,5 +1,12 @@
 # Deployed releases (Play)
 
+## 2026-12-21 23:35 UTC Web: quiz-web-frontend v99 (PR #274, main f2d5f97)
+- v98 -> v99 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main f2d5f97. Image `deployment-01MADF5X1KP1DJ4J7M174JQ66V`. The deployed `web/` tree (4946f9b) equals origin/main's. `git log f03988a..f2d5f97 -- web` held only #274. Frontend only: no backend change, no secret, no migration, no data seeded.
+- /puzzle/riddle showed "This puzzle could not be loaded": no puzzles are stored as 'riddle' (legacy endpoint "No puzzles available", daily `[]`; the daily AI fallback has no riddle generator), and 'riddle' maps to the Q&A renderer, which only plays server rows. It now redirects to /puzzle/riddles, the Riddles game that plays from the bundled bank (web/shared/riddles_v1.json). /puzzle/antonym and /puzzle/synonym failed the same way and now redirect to antonyms and synonyms.
+- Sweep of all 73 /puzzle/<type> names, signed in: every home-page tile loads. Still the friendly fallback, with no data and no game behind them, and not linked from the app: antonymballoon, synonymgrouping, geography_cities, geography_countries, multiplechoice, qa, daily.
+- Verified live (cache-busted, throwaway Firebase account deleted afterwards, `/auth/google`, score writes and failure reports intercepted): /puzzle/riddle -> /puzzle/riddles, a riddle answered correctly at 1280 and 390 ("Correct! +10 points"). antonym and synonym load. `/api/health` 200. Frontend `npm test` 625/625.
+- Rollback: `flyctl releases rollback 98 -a quiz-web-frontend`.
+
 ## 2026-12-21 22:33 UTC Web: quiz-web-frontend v98 (PR #272, main f03988a)
 - v97 -> v98 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main f03988a. Image `deployment-01MADBPDXYP6426BAKV7X4ZDM4`. The deployed `web/` tree (c266723) equals origin/main's. `git log c55672a..f03988a -- web` held only #272. No secret, no migration.
 - Image puzzle: difficulty is a compact row (in the header line on wide screens), and the timer, picture to match, Check and Reshuffle sit beside the board on wide screens, so the board and Check fit without scrolling. Board sizes unchanged from v97. Check bottom vs visible height: 1280x800 611/800, 1440x900 611/900, 390x844 681/767, 360x740 651/663 (v97: 1148, 1248, 908, 894). Locked difficulty tiles readable on every puzzle page. Desktop nav shows icons only below 1280 px: no horizontal overflow at 1280 (was 6 px), 1024 or 800.
