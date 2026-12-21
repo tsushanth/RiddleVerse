@@ -314,14 +314,17 @@ export default function PuzzlePage() {
     fetchPuzzleMutation.mutate()
   }
 
+  // The image puzzle gets a wider page so its board can be large, with the picture to match beside it, and a compact
+  // layout (difficulty in the header line, streak beside the score) so the whole board and Check fit without scrolling.
+  const compact = type === 'imagepuzzle'
+
   return (
-    // The image puzzle gets a wider page so its board can be large, with the picture to match beside it.
-    <div className={`${type === 'imagepuzzle' ? 'max-w-5xl' : 'max-w-2xl'} mx-auto space-y-4`}>
+    <div className={`${compact ? 'max-w-5xl' : 'max-w-2xl'} mx-auto space-y-4`}>
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-between"
+        className={compact ? 'flex flex-wrap items-center justify-between gap-x-4 gap-y-3' : 'flex items-center justify-between'}
       >
         <button
           onClick={() => navigate('/')}
@@ -335,7 +338,19 @@ export default function PuzzlePage() {
           {puzzleTypeNames[type] || type}
         </h1>
 
+        {/* Compact difficulty: its own row on phones and tablets, in the header line on wide screens */}
+        {compact && (
+          <div className="order-last w-full lg:order-none lg:w-auto">
+            <DifficultySelector compact currentLevel={difficulty} onSelect={setDifficulty} unlockedLevels={unlockedLevels} />
+          </div>
+        )}
+
         <div className="flex items-center gap-3 text-white">
+          {compact && streak > 0 && (
+            <span className="text-orange-400 text-sm font-medium" title={`${streak} streak`}>
+              {'\uD83D\uDD25'} {streak}
+            </span>
+          )}
           <div className="flex items-center gap-1 relative">
             <span className="text-sm">{'\uD83D\uDCB0'}</span>
             <span className="font-semibold text-yellow-400 text-sm">{coins}</span>
@@ -364,18 +379,20 @@ export default function PuzzlePage() {
       <TutorialHelp type={type} surface="puzzle" typeMap={typeMap} className="flex justify-center" />
 
       {/* Difficulty Selector */}
-      <DifficultySelector
-        currentLevel={difficulty}
-        onSelect={setDifficulty}
-        unlockedLevels={unlockedLevels}
-      />
+      {!compact && (
+        <DifficultySelector
+          currentLevel={difficulty}
+          onSelect={setDifficulty}
+          unlockedLevels={unlockedLevels}
+        />
+      )}
 
-      {/* Streak indicator */}
+      {/* Streak indicator (the compact layout shows it beside the score instead) */}
       {streak > 0 && (
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="text-center"
+          className={compact ? 'hidden' : 'text-center'}
         >
           <span className="bg-orange-500/20 text-orange-400 px-3 py-1 rounded-full text-sm font-medium">
             {'\uD83D\uDD25'} {streak} streak!
@@ -388,7 +405,7 @@ export default function PuzzlePage() {
         key={puzzle?.puzzleId || 'loading'}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className={type === 'imagepuzzle' ? 'glass rounded-2xl p-3 sm:p-6 space-y-4' : 'glass rounded-2xl p-6 space-y-4'}
+        className={compact ? 'glass rounded-2xl p-3 lg:p-4 space-y-4' : 'glass rounded-2xl p-6 space-y-4'}
       >
         {/* Loading state */}
         {fetchPuzzleMutation.isPending && !puzzle && (

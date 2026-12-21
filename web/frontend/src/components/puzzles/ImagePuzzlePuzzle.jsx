@@ -98,28 +98,16 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
   const useNumberMode = !imageUrl || imageError
   // Width / height of the picture: the board keeps it, so pieces are not stretched.
   const aspect = useNumberMode ? 1 : (naturalAspect || declaredAspect || 1)
-  // As wide as the card allows, but never taller than the screen (less room for the timer and buttons), so the whole
-  // board is visible at once. A floor keeps it playable on short landscape screens.
-  const boardWidth = `min(100%, max(240px, calc((100svh - 190px) * ${aspect})))`
+  // As wide as the card allows, but never taller than the screen less what must stay visible with it (--board-reserve:
+  // header, difficulty, timer, picture row and controls on phones and tablets; header and card padding on wide
+  // screens, where the rest sits beside the board), so the whole board and the Check button fit without scrolling.
+  // A floor keeps it playable on short landscape screens.
+  const boardWidth = `min(100%, max(240px, calc((100svh - var(--board-reserve)) * ${aspect})))`
 
   return (
-    <div className="space-y-5">
-      <PuzzleTimer timerStr={timerStr} onTimeUp={handleTimeUp} paused={submitted} />
-
-      <div className="text-center space-y-1">
-        <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">
-          Image Puzzle
-        </p>
-        <p className="text-white/70 text-sm">{theme}</p>
-        {!useNumberMode && (
-          <p className="text-white/40 text-xs">Tap two pieces to swap them into the correct position</p>
-        )}
-      </div>
-
-      {puzzle.hint && (
-        <p className="text-yellow-300/70 text-sm text-center italic">Hint: {puzzle.hint}</p>
-      )}
-
+    // Phones: timer, picture to match, board, controls in one column. Wide screens: the board on the left and a side
+    // column (timer, picture, controls) on the right, so the board and the Check button fit on screen without scrolling.
+    <div className="flex flex-col lg:flex-row lg:items-start lg:justify-center gap-3 lg:gap-6">
       {/* Hidden image loader */}
       {imageUrl && !imageError && (
         <img
@@ -135,39 +123,9 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
         />
       )}
 
-      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-center gap-4">
-      {/* Reference: the solved picture. Beside the board on wide screens, above it on phones; tap to enlarge. */}
-      {!useNumberMode && (
-        <div
-          data-testid="imagepuzzle-reference"
-          className="order-first lg:order-last self-center lg:self-start flex lg:flex-col items-center gap-3 lg:w-56 shrink-0"
-        >
-          <button
-            type="button"
-            onClick={() => setShowReference(true)}
-            aria-label="Enlarge the picture to match"
-            className="relative shrink-0 w-20 lg:w-full rounded-lg overflow-hidden border-2 border-white/20 hover:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-colors"
-          >
-            <img
-              src={imageUrl}
-              alt={`Picture to match: ${theme}`}
-              className="block w-full object-cover"
-              style={{ aspectRatio: aspect }}
-            />
-            <span className="absolute bottom-1 right-1 bg-black/50 text-white rounded p-1">
-              <Maximize2 size={12} />
-            </span>
-          </button>
-          <div className="text-left lg:text-center">
-            <p className="text-white/70 text-sm font-medium">Picture to match</p>
-            <p className="text-white/40 text-xs">Tap to enlarge</p>
-          </div>
-        </div>
-      )}
-
       {/* Grid */}
       <div
-        className="mx-auto lg:mx-0"
+        className="order-3 lg:order-1 mx-auto lg:mx-0 shrink-0 [--board-reserve:430px] lg:[--board-reserve:190px]"
         style={{
           display: 'grid',
           gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
@@ -222,6 +180,97 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
           )
         })}
       </div>
+
+      <div className="contents lg:flex lg:flex-col lg:gap-4 lg:w-56 lg:shrink-0 lg:order-2">
+        <div className="order-1">
+          <PuzzleTimer timerStr={timerStr} onTimeUp={handleTimeUp} paused={submitted} />
+        </div>
+
+        {/* Picture to match (tap to enlarge), the theme and the hint. A row above the board on phones. */}
+        <div
+          data-testid={useNumberMode ? undefined : 'imagepuzzle-reference'}
+          className="order-2 flex lg:flex-col items-center lg:items-stretch gap-3"
+        >
+          {!useNumberMode && (
+            <button
+              type="button"
+              onClick={() => setShowReference(true)}
+              aria-label="Enlarge the picture to match"
+              className="relative shrink-0 w-20 lg:w-full rounded-lg overflow-hidden border-2 border-white/20 hover:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-colors"
+            >
+              <img
+                src={imageUrl}
+                alt={`Picture to match: ${theme}`}
+                className="block w-full object-cover"
+                style={{ aspectRatio: aspect }}
+              />
+              <span className="absolute bottom-1 right-1 bg-black/50 text-white rounded p-1">
+                <Maximize2 size={12} />
+              </span>
+            </button>
+          )}
+          <div className="min-w-0 space-y-0.5 text-left lg:text-center">
+            <p className="text-white/80 text-sm font-medium">{theme}</p>
+            {!useNumberMode && (
+              <p className="text-white/50 text-xs">Swap pieces to match the picture. Tap it to enlarge.</p>
+            )}
+            {puzzle.hint && (
+              <p className="text-yellow-300/80 text-xs italic line-clamp-2">Hint: {puzzle.hint}</p>
+            )}
+          </div>
+        </div>
+
+        {/* Controls: below the board on phones, at the bottom of the side column on wide screens */}
+        <div className="order-4 space-y-3">
+        {/* Status */}
+        {!submitted && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-center gap-2 text-white/40 text-xs">
+              <Move size={14} />
+              <span>{selectedPiece !== null ? 'Now tap another piece to swap' : 'Tap a piece to select it'}</span>
+            </div>
+
+            <div className="flex lg:flex-col-reverse gap-3">
+              <button
+                onClick={() => {
+                  const shuffled = [...initialPieces]
+                  for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1))
+                    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+                  }
+                  setPieces(shuffled)
+                  setSelectedPiece(null)
+                }}
+                className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white/70 px-4 py-2.5 rounded-xl transition-colors text-sm"
+              >
+                <RotateCcw size={16} />
+                Reshuffle
+              </button>
+              <button
+                onClick={handleSubmit}
+                className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold py-2.5 rounded-xl transition-colors text-sm"
+              >
+                <Check size={18} />
+                Check
+              </button>
+            </div>
+          </div>
+        )}
+
+        {submitted && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className={`text-center p-4 rounded-xl ${
+              isCorrect ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300'
+            }`}
+          >
+            <p className="font-bold text-lg">
+              {isCorrect ? 'Puzzle Solved!' : 'Not quite right'}
+            </p>
+          </motion.div>
+        )}
+        </div>
       </div>
 
       {/* Enlarged reference picture. Portaled to <body>: the puzzle card is transformed (framer-motion), which would trap
@@ -250,55 +299,6 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
           </button>
         </div>,
         document.body
-      )}
-
-      {/* Status */}
-      {!submitted && (
-        <div className="space-y-3">
-          <div className="flex items-center justify-center gap-2 text-white/40 text-xs">
-            <Move size={14} />
-            <span>{selectedPiece !== null ? 'Now tap another piece to swap' : 'Tap a piece to select it'}</span>
-          </div>
-
-          <div className="flex gap-3">
-            <button
-              onClick={() => {
-                const shuffled = [...initialPieces]
-                for (let i = shuffled.length - 1; i > 0; i--) {
-                  const j = Math.floor(Math.random() * (i + 1))
-                  ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-                }
-                setPieces(shuffled)
-                setSelectedPiece(null)
-              }}
-              className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white/70 px-4 py-2.5 rounded-xl transition-colors text-sm"
-            >
-              <RotateCcw size={16} />
-              Reshuffle
-            </button>
-            <button
-              onClick={handleSubmit}
-              className="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold py-2.5 rounded-xl transition-colors text-sm"
-            >
-              <Check size={18} />
-              Check
-            </button>
-          </div>
-        </div>
-      )}
-
-      {submitted && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className={`text-center p-4 rounded-xl ${
-            isCorrect ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300'
-          }`}
-        >
-          <p className="font-bold text-lg">
-            {isCorrect ? 'Puzzle Solved!' : 'Not quite right'}
-          </p>
-        </motion.div>
       )}
     </div>
   )
