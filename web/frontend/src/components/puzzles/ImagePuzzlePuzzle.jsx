@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
-import { Check, RotateCcw, Move } from 'lucide-react'
+import { Check, RotateCcw, Move, Maximize2, X } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
 
@@ -22,6 +23,9 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
   const puzzleMetadata = parsed?.puzzleMetadata || {}
   const correctAssembly = answerParsed?.correctAssembly || []
   const timeLimit = parsed?.timeLimit || 140000
+  const declaredAspect = Number(parsed?.imageWidth) > 0 && Number(parsed?.imageHeight) > 0
+    ? Number(parsed.imageWidth) / Number(parsed.imageHeight)
+    : null
 
   // Generate piece indices
   const pieceCount = totalPieces || gridSize * gridSize
@@ -33,6 +37,16 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
   const [isCorrect, setIsCorrect] = useState(null)
   const [imageLoaded, setImageLoaded] = useState(false)
   const [imageError, setImageError] = useState(false)
+  const [naturalAspect, setNaturalAspect] = useState(null)
+  const [showReference, setShowReference] = useState(false)
+
+  // Close the enlarged picture with Escape
+  useEffect(() => {
+    if (!showReference) return
+    const onKey = (e) => { if (e.key === 'Escape') setShowReference(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showReference])
 
   useEffect(() => {
     // Shuffle pieces
@@ -82,6 +96,11 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
 
   // If no image or image fails, show number-based sliding puzzle
   const useNumberMode = !imageUrl || imageError
+  // Width / height of the picture: the board keeps it, so pieces are not stretched.
+  const aspect = useNumberMode ? 1 : (naturalAspect || declaredAspect || 1)
+  // As wide as the card allows, but never taller than the screen (less room for the timer and buttons), so the whole
+  // board is visible at once. A floor keeps it playable on short landscape screens.
+  const boardWidth = `min(100%, max(240px, calc((100svh - 190px) * ${aspect})))`
 
   return (
     <div className="space-y-5">
@@ -105,21 +124,55 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
       {imageUrl && !imageError && (
         <img
           src={imageUrl}
-          onLoad={() => setImageLoaded(true)}
+          onLoad={(e) => {
+            const { naturalWidth: w, naturalHeight: h } = e.currentTarget
+            if (w > 0 && h > 0) setNaturalAspect(w / h)
+            setImageLoaded(true)
+          }}
           onError={() => setImageError(true)}
           className="hidden"
           alt=""
         />
       )}
 
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-center gap-4">
+      {/* Reference: the solved picture. Beside the board on wide screens, above it on phones; tap to enlarge. */}
+      {!useNumberMode && (
+        <div
+          data-testid="imagepuzzle-reference"
+          className="order-first lg:order-last self-center lg:self-start flex lg:flex-col items-center gap-3 lg:w-56 shrink-0"
+        >
+          <button
+            type="button"
+            onClick={() => setShowReference(true)}
+            aria-label="Enlarge the picture to match"
+            className="relative shrink-0 w-20 lg:w-full rounded-lg overflow-hidden border-2 border-white/20 hover:border-white/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-colors"
+          >
+            <img
+              src={imageUrl}
+              alt={`Picture to match: ${theme}`}
+              className="block w-full object-cover"
+              style={{ aspectRatio: aspect }}
+            />
+            <span className="absolute bottom-1 right-1 bg-black/50 text-white rounded p-1">
+              <Maximize2 size={12} />
+            </span>
+          </button>
+          <div className="text-left lg:text-center">
+            <p className="text-white/70 text-sm font-medium">Picture to match</p>
+            <p className="text-white/40 text-xs">Tap to enlarge</p>
+          </div>
+        </div>
+      )}
+
       {/* Grid */}
       <div
-        className="mx-auto"
+        className="mx-auto lg:mx-0"
         style={{
           display: 'grid',
           gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
           gap: '3px',
-          maxWidth: `${Math.min(gridSize * 80, 360)}px`,
+          width: boardWidth,
         }}
       >
         {pieces.map((pieceId, index) => {
@@ -135,7 +188,9 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
               whileTap={!submitted ? { scale: 0.95 } : {}}
               onClick={() => handlePieceClick(index)}
               disabled={submitted}
-              className={`aspect-square rounded-lg border-2 flex items-center justify-center font-bold text-lg transition-all overflow-hidden ${
+              aria-label={`Piece ${pieceId + 1}, position ${index + 1}`}
+              aria-pressed={isSelected}
+              className={`rounded-lg border-2 flex items-center justify-center font-bold text-lg sm:text-2xl transition-all overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 showCorrect
                   ? 'border-green-400 bg-green-500/20'
                   : submitted && !isInPlace
@@ -147,11 +202,12 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
               style={
                 !useNumberMode && imageLoaded
                   ? {
+                      aspectRatio: aspect,
                       backgroundImage: `url(${imageUrl})`,
                       backgroundSize: `${gridSize * 100}% ${gridSize * 100}%`,
                       backgroundPosition: `${(col / (gridSize - 1)) * 100}% ${(row / (gridSize - 1)) * 100}%`,
                     }
-                  : {}
+                  : { aspectRatio: aspect }
               }
             >
               {useNumberMode && (
@@ -166,6 +222,35 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
           )
         })}
       </div>
+      </div>
+
+      {/* Enlarged reference picture. Portaled to <body>: the puzzle card is transformed (framer-motion), which would trap
+          a fixed overlay inside the card. */}
+      {showReference && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Picture to match"
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onClick={() => setShowReference(false)}
+        >
+          <img
+            src={imageUrl}
+            alt={`Picture to match: ${theme}`}
+            className="max-w-full max-h-[85svh] object-contain rounded-xl shadow-2xl"
+          />
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setShowReference(false)}
+            aria-label="Close the picture"
+            className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 text-white rounded-full p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <X size={20} />
+          </button>
+        </div>,
+        document.body
+      )}
 
       {/* Status */}
       {!submitted && (
