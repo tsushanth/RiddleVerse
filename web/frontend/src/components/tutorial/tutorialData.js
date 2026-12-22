@@ -1,3 +1,4 @@
+import { PHONE_MEMORY_TUTORIALS } from './phoneMemoryTutorials.js'
 import { COLOR_NAMES, COLOR_SYMBOLS } from '../puzzles/word/lib/codeCrackerLogic.js'
 import { PRACTICE, init as ccInit, reduce as ccReduce } from './crackerModel.js'
 import { contextSwitch } from './contextTutorial.js'
@@ -943,6 +944,9 @@ const subtraction = typedSum('subtraction', 'Subtraction', 'Subtraction', '90 - 
 
 export const TUTORIALS = { percentage, division, subtraction, trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, contextswitch: contextSwitch, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
 Object.assign(TUTORIALS, MATHGEO_TUTORIALS) // phone ports (mathgeo)
+
+// Phone memory games (Memory Pairs, Image Vortex): phoneMemoryTutorials.js
+Object.assign(TUTORIALS, PHONE_MEMORY_TUTORIALS)
 
 // ---- Pointer labels: the name of the one lit control, for tap steps where the label made from the board ("Tap RED", "Press Enter",
 // "Tap row 2, column 3") would not say what to press. { slug: { stepIndex: 'label for every tap' | ['label for tap 1', 'label for tap 2', ...] } }.

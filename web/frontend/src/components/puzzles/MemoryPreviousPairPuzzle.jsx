@@ -1,250 +1,155 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Eye, ChevronRight, Check } from 'lucide-react'
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
+import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField } from './puzzleUtils'
-import { gradeLinkingAnswers } from './storedShapes'
+import { parseJsonField, formatTime } from './puzzleUtils'
+import { useTutorialOpen, activeNow } from '../../utils/tutorialPause.js'
+import { useTabTitle } from './phonememory/useTabTitle.js'
+import { ANIMALS, FIRST_SCREEN_MS, FEEDBACK_MS, levelOf, passed, pairMemoryScore, timeLimitSeconds } from './phonememory/memoryPairsLogic.js'
 
 /**
- * MemoryPreviousPairPuzzle — DB type "memorypreviouspair"
- * Sequential screens show number pairs. User must identify the linking number
- * between consecutive screens.
+ * Memory Pairs (type key `memorypreviouspair`): the phone's animal game. Screen 1 shows animals to remember; on every next
+ * screen tap the animal that was on the screen before. Reads the stored-shape reader's output ({ screens }, { correctAnswers }),
+ * which is what both a browser-generated puzzle (memoryPairsLogic.generatePairPuzzle) and a stored row become.
+ * The function keeps the old component's name so the renderer registry stays the same.
  */
 export default function MemoryPreviousPairPuzzle({ puzzle, onAnswer }) {
-  const parsed = parseJsonField(puzzle.question)
-  const answerParsed = parseJsonField(puzzle.answer)
+  const q = parseJsonField(puzzle.question) || {}
+  const a = parseJsonField(puzzle.answer) || {}
+  const screens = useMemo(() => (Array.isArray(q.screens) ? q.screens : []), [puzzle.question])
+  const links = Array.isArray(a.correctAnswers) ? a.correctAnswers : []
+  const level = levelOf(puzzle.level ?? puzzle.difficulty)
+  const total = Math.max(0, screens.length - 1)
+  const timerStr = formatTime(timeLimitSeconds(level, screens.length))
 
-  // Screens are arrays of number pairs
-  const screens = parsed?.screens || parsed?.questionSequence || []
-  const instructions = parsed?.instructions || {}
-  const correctAnswers = answerParsed?.correctAnswers || answerParsed?.answerSequence || []
-
-  const [phase, setPhase] = useState('viewing') // 'viewing' | 'answering'
-  const [currentScreen, setCurrentScreen] = useState(0)
-  const [viewedScreens, setViewedScreens] = useState([])
-  const [currentAnswerIndex, setCurrentAnswerIndex] = useState(0)
-  const [userAnswers, setUserAnswers] = useState([])
-  const [input, setInput] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const [showResults, setShowResults] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [selected, setSelected] = useState(null)
+  const [feedback, setFeedback] = useState(null) // null | 'right' | 'wrong'
+  const [correct, setCorrect] = useState(0)
+  const [streak, setStreak] = useState(0)
+  const [bestStreak, setBestStreak] = useState(0)
+  const [reactions, setReactions] = useState([])
+  const [done, setDone] = useState(null) // null | { win, score }
+  const screenStart = useRef(activeNow())
+  const helpOpen = useTutorialOpen()
+  useTabTitle('Memory Pairs')
+  const stats = useRef({ correct: 0, bestStreak: 0, reactions: [] })
+  stats.current = { correct, bestStreak, reactions }
 
   useEffect(() => {
-    setPhase('viewing')
-    setCurrentScreen(0)
-    setViewedScreens([])
-    setCurrentAnswerIndex(0)
-    setUserAnswers([])
-    setInput('')
-    setSubmitted(false)
-    setShowResults(false)
+    setIndex(0); setSelected(null); setFeedback(null); setCorrect(0); setStreak(0); setBestStreak(0); setReactions([]); setDone(null)
   }, [puzzle.puzzleId])
 
-  const handleNextScreen = () => {
-    const screenData = screens[currentScreen]
-    setViewedScreens(prev => [...prev, screenData])
+  useEffect(() => { screenStart.current = activeNow() }, [index])
 
-    if (currentScreen + 1 < screens.length) {
-      setCurrentScreen(prev => prev + 1)
-    } else {
-      // All screens viewed, switch to answering
-      setPhase('answering')
-    }
+  const finish = useCallback((win, label) => {
+    const s = stats.current
+    const score = pairMemoryScore({
+      correct: s.correct, total, level, bestStreak: s.bestStreak, screenCount: screens.length,
+      avgReactionMs: s.reactions.length ? s.reactions.reduce((x, y) => x + y, 0) / s.reactions.length : 3000,
+      memoryLoads: s.reactions.map(() => screens[1]?.length || 0),
+    })
+    setDone({ win, score })
+    setTimeout(() => onAnswer(win, label || `${s.correct}/${total} pairs recalled, score ${score}`), 1200)
+  }, [total, level, screens, onAnswer])
+
+  // Screen 1 is shown for 3 seconds, then the game moves on (paused while the how-to-play dialog is open).
+  useEffect(() => {
+    if (index !== 0 || done || helpOpen || screens.length < 2) return
+    const t = setTimeout(() => setIndex(1), FIRST_SCREEN_MS)
+    return () => clearTimeout(t)
+  }, [index, done, helpOpen, screens.length])
+
+  // After each answer: feedback for 1.5 seconds, then the next screen or the end.
+  useEffect(() => {
+    if (!feedback || done || helpOpen) return
+    const t = setTimeout(() => {
+      setFeedback(null)
+      setSelected(null)
+      if (index + 1 < screens.length) setIndex(index + 1)
+      else finish(passed(stats.current.correct, total))
+    }, FEEDBACK_MS)
+    return () => clearTimeout(t)
+  }, [feedback, done, helpOpen, index, screens.length, total, finish])
+
+  const tap = (n) => {
+    if (index === 0 || feedback || done) return
+    const right = String(n) === String(links[index - 1])
+    setSelected(n)
+    setReactions((r) => [...r, activeNow() - screenStart.current])
+    if (right) {
+      setCorrect((c) => c + 1)
+      setStreak((s) => { const v = s + 1; setBestStreak((b) => Math.max(b, v)); return v })
+    } else setStreak(0)
+    setFeedback(right ? 'right' : 'wrong')
   }
 
-  const handleAnswerSubmit = (e) => {
-    e.preventDefault()
-    if (!input.trim()) return
+  const onTimeUp = useCallback(() => { if (!done) finish(false, 'timeout') }, [done, finish])
 
-    const newAnswers = [...userAnswers, input.trim()]
-    setUserAnswers(newAnswers)
-    setInput('')
-
-    if (currentAnswerIndex + 1 < correctAnswers.length) {
-      setCurrentAnswerIndex(prev => prev + 1)
-    } else {
-      // All answers given
-      setSubmitted(true)
-      setShowResults(true)
-
-      const { correct, passed } = gradeLinkingAnswers(newAnswers, correctAnswers)
-      setTimeout(() => onAnswer(passed, `${correct}/${correctAnswers.length}`), 1000)
-    }
-  }
-
-  const handleTimeUp = () => {
-    if (!submitted) {
-      setSubmitted(true)
-      onAnswer(false, 'timeout')
-    }
-  }
-
-  // Extract numbers from screen data
-  const getScreenNumbers = (screen) => {
-    if (Array.isArray(screen)) return screen
-    if (screen?.values) return screen.values
-    if (screen?.numbers) return screen.numbers
-    if (screen?.value !== undefined) return [screen.value]
-    if (typeof screen === 'object') {
-      const nums = Object.values(screen).filter(v => typeof v === 'number')
-      return nums.length > 0 ? nums : [JSON.stringify(screen)]
-    }
-    return [screen]
-  }
-
-  const currentScreenData = screens[currentScreen]
+  if (screens.length < 2) return null
+  const current = screens[index] || []
+  const isFirst = index === 0
+  const cols = current.length <= 3 ? current.length : current.length === 4 ? 2 : 3
+  const size = current.length <= 3 ? 'w-24 h-24 sm:w-28 sm:h-28 text-5xl sm:text-6xl' : 'w-20 h-20 sm:w-24 sm:h-24 text-4xl sm:text-5xl'
 
   return (
-    <div className="space-y-5">
-      <PuzzleTimer
-        timerStr={phase === 'viewing' ? '0:30' : (puzzle.timer || '1:00')}
-        onTimeUp={handleTimeUp}
-        paused={submitted}
-        key={phase}
-      />
+    <div className="space-y-3">
+      <PuzzleTimer timerStr={timerStr} onTimeUp={onTimeUp} paused={!!done} />
 
-      <AnimatePresence mode="wait">
-        {phase === 'viewing' ? (
-          <motion.div
-            key="viewing"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="space-y-4"
-          >
-            <div className="flex items-center gap-2 justify-center">
-              <Eye size={18} className="text-purple-400" />
-              <p className="text-purple-300 text-sm font-semibold uppercase tracking-widest">
-                Memorize the Numbers
-              </p>
-            </div>
+      <div className="rounded-xl bg-white/10 px-4 py-3">
+        <p className="text-white font-bold" data-testid="mp-instruction">
+          {isFirst ? '🧠 Remember these animals!' : '🎯 Tap the animal that appeared in the previous screen'}
+        </p>
+        <div className="flex justify-between text-sm text-white/60 mt-1">
+          <span>Screen {index + 1} of {screens.length}</span>
+          <span>Memory load: {current.length} items</span>
+        </div>
+      </div>
 
-            {instructions?.description && (
-              <p className="text-white/60 text-sm text-center">{instructions.description}</p>
-            )}
-
-            {/* Progress dots */}
-            <div className="flex items-center justify-center gap-2">
-              {screens.map((_, i) => (
-                <div
-                  key={i}
-                  className={`w-3 h-3 rounded-full transition-colors ${
-                    i < currentScreen ? 'bg-green-500' : i === currentScreen ? 'bg-purple-500' : 'bg-white/20'
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Current screen */}
-            <motion.div
-              key={currentScreen}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-white/10 rounded-2xl p-8 border border-white/20 text-center"
-            >
-              <p className="text-white/40 text-xs mb-3">Screen {currentScreen + 1} of {screens.length}</p>
-              <div className="flex flex-wrap items-center justify-center gap-4">
-                {getScreenNumbers(currentScreenData).map((num, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.15 }}
-                    className="w-16 h-16 rounded-xl bg-purple-500/30 border border-purple-400/50 flex items-center justify-center"
-                  >
-                    <span className="text-white font-bold text-2xl">{num}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
-            <button
-              onClick={handleNextScreen}
-              className="w-full flex items-center justify-center gap-2 bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 rounded-xl transition-colors"
-            >
-              {currentScreen + 1 < screens.length ? (
-                <>Next Screen <ChevronRight size={18} /></>
-              ) : (
-                <>Start Answering <ChevronRight size={18} /></>
-              )}
-            </button>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="answering"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-4"
-          >
-            <p className="text-amber-300 text-sm font-semibold uppercase tracking-widest text-center">
-              What was the linking number?
-            </p>
-
-            {!submitted && (
-              <>
-                <div className="bg-amber-500/10 rounded-xl p-4 border border-amber-500/20 text-center">
-                  <p className="text-white text-sm">
-                    Between screen {currentAnswerIndex + 1} and screen {currentAnswerIndex + 2},
-                    what number appeared on both?
-                  </p>
-                </div>
-
-                {/* Show previous user answers */}
-                {userAnswers.length > 0 && (
-                  <div className="space-y-1">
-                    {userAnswers.map((ans, i) => (
-                      <div key={i} className="bg-white/5 rounded-lg px-3 py-2 text-sm text-white/60">
-                        Screens {i + 1}-{i + 2}: <span className="text-white font-bold">{ans}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <form onSubmit={handleAnswerSubmit} className="space-y-3">
-                  <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Enter the linking number..."
-                    className="w-full bg-white/10 border border-white/20 text-white placeholder-white/50 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-purple-400/50 text-center text-xl font-bold"
-                    inputMode="numeric"
-                    autoFocus
-                  />
-                  <button
-                    type="submit"
-                    disabled={!input.trim()}
-                    className="w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 disabled:bg-green-500/50 text-white font-semibold py-3 rounded-xl transition-colors"
-                  >
-                    <Check size={20} />
-                    {currentAnswerIndex + 1 < correctAnswers.length ? 'Next' : 'Submit'}
-                  </button>
-                </form>
-              </>
-            )}
-
-            {showResults && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="space-y-2"
+      <div
+        className="relative rounded-2xl overflow-hidden flex items-center justify-center py-8 min-h-[260px] sm:min-h-[300px]"
+        style={{ background: 'linear-gradient(180deg, #87CEEB 0%, #90EE90 100%)' }}
+      >
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-8" style={{ background: 'repeating-linear-gradient(100deg, #228B22 0 6px, transparent 6px 20px)' }} />
+        <div className="relative grid gap-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }} key={index}>
+          {current.map((n) => {
+            const animal = ANIMALS[n] || { name: `Animal ${n}`, emoji: '❓', color: '#999' }
+            const mine = selected === n
+            const bg = mine && feedback === 'right' ? '#15803D' : mine && feedback === 'wrong' ? '#B3261E' : `${animal.color}40`
+            return (
+              <motion.button
+                key={n}
+                type="button"
+                aria-label={animal.name}
+                disabled={isFirst || !!feedback || !!done}
+                onClick={() => tap(n)}
+                initial={{ y: 0 }}
+                animate={{ y: [0, -14, 0] }}
+                transition={{ duration: 0.8, repeat: 1, ease: 'easeInOut' }}
+                className={`relative ${size} rounded-full flex items-center justify-center select-none ${isFirst ? 'cursor-default' : 'cursor-pointer hover:scale-105'} transition-transform`}
+                style={{ backgroundColor: bg }}
               >
-                {userAnswers.map((ans, i) => {
-                  const correct = String(ans) === String(correctAnswers[i])
-                  return (
-                    <div key={i} className={`rounded-lg p-3 border text-sm ${
-                      correct ? 'bg-green-500/15 border-green-500/30' : 'bg-red-500/15 border-red-500/30'
-                    }`}>
-                      <p className={correct ? 'text-green-300' : 'text-red-300'}>
-                        Screens {i + 1}-{i + 2}: You said <strong>{ans}</strong>
-                        {!correct && <> | Correct: <strong>{correctAnswers[i]}</strong></>}
-                      </p>
-                    </div>
-                  )
-                })}
-              </motion.div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <span aria-hidden="true">{animal.emoji}</span>
+                {mine && feedback && (
+                  <span className={`absolute -top-1 -right-1 w-8 h-8 rounded-full text-white text-lg font-bold flex items-center justify-center ${feedback === 'right' ? 'bg-green-700' : 'bg-red-700'}`}>
+                    {feedback === 'right' ? '✓' : '✗'}
+                  </span>
+                )}
+              </motion.button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="flex justify-between text-sm text-white/70 px-1">
+        <span>Correct: {correct}/{total}</span>
+        {bestStreak > 1 && <span>🔥 Best streak: {bestStreak}</span>}
+      </div>
+
+      {done && (
+        <div className={`rounded-xl p-3 text-center font-semibold ${done.win ? 'bg-green-500/20 text-green-300' : 'bg-red-500/20 text-red-300'}`}>
+          {done.win ? 'Well done!' : 'Not this time.'} {correct}/{total} pairs recalled · score {done.score}
+        </div>
+      )}
     </div>
   )
 }

@@ -42,6 +42,9 @@ Object.assign(puzzleTypeNames, phonePortNames)
 // phone ports (mathgeo)
 import { mathgeoTypeNames, MATHGEO_TYPES } from '../components/puzzles/mathgeo/registry.jsx'
 Object.assign(puzzleTypeNames, mathgeoTypeNames)
+// Phone memory games generated in the browser (Memory Pairs, Image Vortex)
+import { localPhonePuzzle, phoneMemoryNames } from '../components/puzzles/phonememory/localPuzzles.js'
+Object.assign(puzzleTypeNames, phoneMemoryNames)
 
 // Web puzzle type -> the type its puzzles are stored under, when the two differ (the daily set has none for the web name).
 const STORED_AS = { cryptoword: 'crypto' }
@@ -154,6 +157,8 @@ export default function PuzzlePage() {
     const diff = difficultyLabel(difficulty)
     const ported = phonePortPuzzle(type, difficulty) // played at the chosen level, as on the phone
     if (ported) return ported
+    const phoneLocal = localPhonePuzzle(type, difficulty) // generated in the browser for the chosen level, as on the phone
+    if (phoneLocal) return phoneLocal
 
     // Anagram: served from the bundled word bank through a no-repeat selector (shuffle bag per page session, the last
     // words seen remembered across sessions). The server's day set is 10 puzzles with duplicate rows and its hints

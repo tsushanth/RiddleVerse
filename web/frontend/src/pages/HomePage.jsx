@@ -84,7 +84,8 @@ const puzzleCategories = [
     puzzles: [
       { type: 'memorystory', name: 'Story Memory', icon: BookOpen, color: '#22c55e', description: 'Remember story details' },
       { type: 'memoryretention', name: 'Retention', icon: Brain, color: '#8b5cf6', description: 'Assign facts to topics' },
-      { type: 'memorypreviouspair', name: 'Pair Link', icon: Puzzle, color: '#f97316', description: 'Find linking numbers' },
+      { type: 'memorypreviouspair', name: 'Memory Pairs', icon: Puzzle, color: '#f97316', description: 'Recall Previous Screen' },
+      { type: 'imagevortex', name: 'Image Vortex', icon: Eye, color: '#0d9488', description: 'Identify New Images' },
       { type: 'memorysequencing', name: 'Sequencing', icon: ListOrdered, color: '#0ea5e9', description: 'Order items correctly' },
       { type: 'memoryprevioussingle', name: 'N-Back', icon: Brain, color: '#ec4899', description: 'Recall previous values' },
       { type: 'uniqueobject', name: 'Unique Object', icon: Zap, color: '#3b82f6', description: 'Find the unique item' },

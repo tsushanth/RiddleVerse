@@ -24,6 +24,7 @@ import UniqueObjectPuzzle from './UniqueObjectPuzzle'
 import MemoryRetentionPuzzle from './MemoryRetentionPuzzle'
 import ImagePuzzlePuzzle from './ImagePuzzlePuzzle'
 import MemoryPreviousPairPuzzle from './MemoryPreviousPairPuzzle'
+import ImageVortexPuzzle from './ImageVortexPuzzle'
 import MemorySequencingPuzzle from './MemorySequencingPuzzle'
 import MemoryPreviousSinglePuzzle from './MemoryPreviousSinglePuzzle'
 // Bucket 2: Math puzzles (client-side generated)
@@ -94,6 +95,8 @@ const typeMap = {
   memoryRetention: 'memoryretention',
   memorypreviouspair: 'memorypreviouspair',
   memoryPreviousPair: 'memorypreviouspair',
+  imagevortex: 'imagevortex',
+  imageVortex: 'imagevortex',
   memorysequencing: 'memorysequencing',
   memorySequencing: 'memorysequencing',
   memoryprevioussingle: 'memoryprevioussingle',
@@ -181,6 +184,7 @@ const renderers = {
   memoryretention: MemoryRetentionPuzzle,
   imagepuzzle: ImagePuzzlePuzzle,
   memorypreviouspair: MemoryPreviousPairPuzzle,
+  imagevortex: ImageVortexPuzzle,
   memorysequencing: MemorySequencingPuzzle,
   memoryprevioussingle: MemoryPreviousSinglePuzzle,
   // Bucket 2: Math
