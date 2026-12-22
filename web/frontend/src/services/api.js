@@ -1,6 +1,6 @@
 import { getIdTokenOrNull } from './firebase'
 // API Base URL configuration
-const API_BASE_URL = import.meta.env.DEV
+export const API_BASE_URL = import.meta.env.DEV
   ? '' // Use Vite proxy in development
   : 'https://puzzleverseai.com'
 
@@ -28,8 +28,12 @@ export const api = {
   },
 
   // Puzzles
-  async fetchNextPuzzle(puzzleType) {
-    const response = await fetch(`${API_BASE_URL}/fetch-next-puzzle-ios/${puzzleType}`, {
+  // difficulty picks the pool (easy | medium | hard); without it the server answers from easy whatever level is chosen.
+  async fetchNextPuzzle(puzzleType, { difficulty } = {}) {
+    const params = new URLSearchParams()
+    if (difficulty) params.set('difficulty', difficulty)
+    const query = params.toString() ? `?${params.toString()}` : ''
+    const response = await fetch(`${API_BASE_URL}/fetch-next-puzzle-ios/${encodeURIComponent(puzzleType)}${query}`, {
       method: 'GET',
       headers: await getAuthHeaders()
     })
@@ -43,6 +47,17 @@ export const api = {
    * @param {string} [date] - YYYY-MM-DD (defaults to today on server)
    * @returns {{ success, date, puzzles: Record<string, Array> }}
    */
+  // Image puzzle pool: one entry per distinct picture. Without index: { success, count }; with index: also puzzleData.
+  async fetchImagePuzzle(difficulty, index) {
+    const at = Number.isInteger(index) ? `/${index}` : ''
+    const response = await fetch(`${API_BASE_URL}/api/image-puzzles/${encodeURIComponent(difficulty)}${at}`, {
+      method: 'GET',
+      headers: await getAuthHeaders()
+    })
+    if (!response.ok) throw new Error(`image puzzle pool: HTTP ${response.status}`)
+    return response.json()
+  },
+
   async fetchDailyPuzzles(types, difficulty = 'easy', date) {
     const params = new URLSearchParams({
       types: types.join(','),

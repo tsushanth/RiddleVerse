@@ -49,6 +49,7 @@ import chatScoresRoutes from './routes/chatScores.routes.js';
 import telegramRoutes from './routes/telegram.routes.js';
 import leaderboardRoutes from './routes/leaderboard.routes.js';
 import coinsRoutes from './routes/coins.routes.js';
+import dailyStreakRoutes from './routes/dailyStreak.routes.js';
 import payoutRoutes from './routes/payout.routes.js';
 import sessionRoutes from './routes/sessions.routes.js';
 import { handleStripeWebhook } from './services/payoutService.js';
@@ -77,6 +78,8 @@ import { reportCrash, reportFailure, reportUsage } from './utils/failureReporter
 // New simple daily puzzle system (in-memory, no Redis)
 import { refreshDailyPuzzles } from './services/dailyPuzzles.js';
 import dailyPuzzlesBulkRoutes from './routes/dailyPuzzlesBulk.routes.js';
+import imagePuzzlePoolRoutes from './routes/imagePuzzlePool.routes.js';
+import { imagePuzzlePool } from './services/imagePuzzlePool.js';
 import cron from 'node-cron';
 import { llm } from './utils/llmUsageInstance.js';
 import { isAdminKey } from './middleware/adminKey.js';
@@ -221,6 +224,12 @@ async function initializeServer() {
             } catch (err) {
                 console.error('[DailyPuzzles] Cron refresh failed:', err.message);
             }
+            // New image puzzles join the distinct-picture pool (materialized view) once a day. Non-fatal: the pool stays as it was.
+            try {
+                await imagePuzzlePool.refresh();
+            } catch (err) {
+                console.error('[ImagePuzzlePool] Cron refresh failed:', err.message);
+            }
         }, { timezone: 'UTC' });
 
     } catch (error) {
@@ -317,6 +326,7 @@ app.use('/', telegramRoutes); // Telegram bot webhook, Mini App score, app link 
 app.use('/api/coins', coinsRoutes);
 app.use('/api/payouts', payoutRoutes);
 app.use('/api/leaderboard', writeRateLimit, leaderboardRoutes);
+app.use('/api/daily-streak', writeRateLimit, dailyStreakRoutes); // signed-in daily puzzle streak, one row per account
 app.use('/api/sessions', sessionRoutes);
 app.use('/api', userConfigRoutes);
 app.use('/', adminRoutes);
@@ -331,6 +341,7 @@ app.post('/register-fcm-token', fcmTokenRegisterLimiter, registerFcmTokenHandler
 app.use('/api/push-campaign', createPushCampaignRouter({ db: supabase, messaging: () => firebaseApp.messaging() }));
 app.use("/api/puzzles", puzzleRoutes);
 app.use("/api/puzzles", dailyPuzzlesBulkRoutes); // GET /api/puzzles/daily
+app.use("/api/image-puzzles", imagePuzzlePoolRoutes); // web image puzzle: distinct pictures, shuffled on the device
 
 // Legacy endpoint (DO NOT REMOVE)
 app.post("/api/puzzles/check-answer", async (req, res) => {

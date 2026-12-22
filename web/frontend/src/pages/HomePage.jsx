@@ -32,6 +32,7 @@ const puzzleCategories = [
       { type: 'sentencetransitions', name: 'Transitions', icon: MessageSquare, color: '#f43f5e', description: 'Complete the sentence' },
       { type: 'crypto', name: 'Word Crypto', icon: Key, color: '#0ea5e9', description: 'Decode secret messages using number substitution' },
       { type: 'contextswitch', name: 'Context Switch', icon: RefreshCw, color: '#7c3aed', description: 'Pick the right meaning' },
+      { type: 'connotationwords', name: 'Word Connotations', icon: Brain, color: '#a16207', description: 'Sort words by tone' }, // phone ports (mathgeo)
       // --- web word puzzles (feat/web-puzzles-word) ---
       { type: 'wordguess', name: 'Word Guess', icon: Grid3X3, color: '#16a34a', description: 'Guess the 5-letter word' },
       { type: 'wordladder', name: 'Word Ladder', icon: ListOrdered, color: '#3b82f6', description: 'Change one letter at a time' },
@@ -47,7 +48,9 @@ const puzzleCategories = [
     title: 'Math & Logic',
     puzzles: [
       { type: 'trivia', name: 'Trivia', icon: Lightbulb, color: '#f97316', description: 'Test your knowledge' },
-      { type: 'mathexpression', name: 'Math', icon: Calculator, color: '#3b82f6', description: 'Solve expressions' },
+      { type: 'math', name: 'Math', icon: Calculator, color: '#2563eb', description: 'Mathematical Challenges' }, // phone ports (mathgeo)
+      { type: 'mathcrossword', name: 'Math Crossword', icon: Grid3X3, color: '#0d9488', description: 'Solve intersecting math equations in crossword format' }, // phone ports (mathgeo)
+      { type: 'mathexpression', name: 'Math Expression', icon: Calculator, color: '#3b82f6', description: 'Solve expressions' },
       { type: 'numbersequence', name: 'Sequences', icon: ListOrdered, color: '#0ea5e9', description: 'Find the pattern' },
       { type: 'numbersum', name: 'Number Sum', icon: Target, color: '#22c55e', description: 'Find numbers that sum' },
       { type: 'mathcomparison', name: 'Compare', icon: SplitSquareHorizontal, color: '#8b5cf6', description: 'Greater, less, or equal' },
@@ -119,6 +122,7 @@ puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', n
 
 // --- web classic puzzles (feat/web-puzzles-classic) ---
 import { classicCategory } from '../components/puzzles/classic/classicRegistry'
+import { knownPuzzleTitle } from '../utils/puzzleTitle.js' // tiles show the same name as the game's page and the phone
 puzzleCategories.push(classicCategory)
 
 function getGreeting() {
@@ -275,7 +279,7 @@ export default function HomePage() {
 
                   {/* Text */}
                   <h3 className="font-semibold text-white text-sm leading-tight mb-1">
-                    {puzzle.name}
+                    {knownPuzzleTitle(puzzle.type) || puzzle.name}
                   </h3>
                   <p className="text-white/70 text-xs line-clamp-2">
                     {puzzle.description}

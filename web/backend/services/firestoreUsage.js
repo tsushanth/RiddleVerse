@@ -193,9 +193,12 @@ export function createUsageReporter({
   }
 
   /** One notice per day across all machines (e.g. 'the monitor lacks permission'): raised once, remembered in the shared table. */
-  function alertOnce(name, flow, message, ctx = {}) {
+  async function alertOnce(name, flow, message, ctx = {}) {
     const flag = `alert_${name}`;
-    const d = gateway.snapshot().day; if (d !== flagsDay) { flagsDay = d; flagsToday.clear(); }
+    const d = gateway.snapshot().day;
+    // A machine that just woke has not loaded today's flags yet: learn them first, or every cold start re-sends the notice.
+    if (d !== flagsDay) await refresh();
+    if (d !== flagsDay) { flagsDay = d; flagsToday.clear(); }
     if (flagsToday.has(flag)) return false;
     flagsToday.add(flag); pendingRows.set(flag, 1);
     try { report(flow, new Error(message), ctx); } catch { /* never throws */ }

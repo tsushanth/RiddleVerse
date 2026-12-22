@@ -36,7 +36,7 @@ export const SPATIAL_TIPS = {
 /** Accepts 'easy'|'Medium'|1|2|3|undefined and returns 'easy'|'medium'|'hard'. */
 export function normDifficulty(d) {
   if (d === 1 || d === '1') return 'easy'
-  if (d === 3 || d === '3') return 'hard'
+  if (d === 3 || d === '3' || d === 4 || d === '4' || d === 5 || d === '5') return 'hard' // Expert and Master: hardest tier
   if (d === 2 || d === '2') return 'medium'
   const s = String(d ?? '').toLowerCase()
   if (s === 'easy' || s === 'hard' || s === 'medium') return s
