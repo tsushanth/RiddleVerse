@@ -218,6 +218,7 @@ const OPEN = {
     'chatScores.routes.js': { '/': 'generated game pages and apps' },
     'coins.routes.js': { '/purchase': 'apps; Play verification', '/spend': 'apps; optional token', '/award': 'iOS; one fixed reward per account' },
     'dailyPuzzles.routes.js': { '/register-fcm-token': 'apps' },
+    'dailyStreak.routes.js': { '/solve': 'own sign-in, checked in the handler', '/import': 'own sign-in, checked in the handler' },
     'feedback.routes.js': { '/submit-feedback': 'Android', '/submit-rating': 'iOS' },
     'gameCreation.routes.js': {
         '/generate': 'apps, web', '/save': 'apps, web', '/:gameId/difficulty/:level/generate': 'apps', '/:gameId/tweak': 'apps; owner id check',
@@ -227,6 +228,7 @@ const OPEN = {
     'generation.routes.js': { '/generate-riddle': 'apps; generateRiddleGuard' },
     'leaderboard.routes.js': { '/update-score': 'web', '/puzzle/:puzzleId': 'apps' },
     'notificationConfig.routes.js': { '/test-notification': 'apps; capped in the handler' },
+    'playRtdn.routes.js': { '/play/rtdn': 'Google Pub/Sub push; OIDC token checked by verifyPushRequest' },
     'puzzleEndpoints.routes.js': { '/batch-fetch-puzzles': 'apps', '/check-answer': 'apps, web', '/request-puzzle-regeneration': 'iOS', '/update-puzzle-leaderboard': 'apps' },
     'puzzleMonitoring.routes.js': { '/': 'anonymous event ingest' },
     'pushCampaign.routes.js': { '/tick': 'tick secret header, constant time compare, closed for everyone while the secret is unset' },

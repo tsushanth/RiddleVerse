@@ -39,6 +39,16 @@ Object.assign(puzzleTypeNames, { linkup: 'Linkup' })
 // --- web spatial puzzles (feat/web-puzzles-spatial) ---
 Object.assign(puzzleTypeNames, { pixellogic: 'Pixel Logic', tubetint: 'Tube Tint', piecepack: 'Piece Pack', crateshift: 'Crate Shift', conduit: 'Conduit' })
 Object.assign(puzzleTypeNames, { trail: 'Trail' }) // web/game-trail
+// Phone-game ports (Word Crypto, Discounts, Percentage, Tip Calculation, Purchasing, Progressive Reveal): phone names, local puzzles
+import { phonePortNames, phonePortPuzzle } from '../components/puzzles/phoneports/phonePortsRegistry.js'
+Object.assign(puzzleTypeNames, phonePortNames)
+
+// phone ports (mathgeo)
+import { mathgeoTypeNames, MATHGEO_TYPES } from '../components/puzzles/mathgeo/registry.jsx'
+Object.assign(puzzleTypeNames, mathgeoTypeNames)
+// Phone memory games generated in the browser (Memory Pairs, Image Vortex)
+import { localPhonePuzzle, phoneMemoryNames } from '../components/puzzles/phonememory/localPuzzles.js'
+Object.assign(puzzleTypeNames, phoneMemoryNames)
 
 // Web puzzle type -> the type its puzzles are stored under, when the two differ (the daily set has none for the web name).
 const STORED_AS = { cryptoword: 'crypto' }
@@ -149,6 +159,10 @@ export default function PuzzlePage() {
    */
   const loadNextPuzzle = useCallback(async () => {
     const diff = difficultyLabel(difficulty)
+    const ported = phonePortPuzzle(type, difficulty) // played at the chosen level, as on the phone
+    if (ported) return ported
+    const phoneLocal = localPhonePuzzle(type, difficulty) // generated in the browser for the chosen level, as on the phone
+    if (phoneLocal) return phoneLocal
 
     // Anagram: served from the bundled word bank through a no-repeat selector (shuffle bag per page session, the last
     // words seen remembered across sessions). The server's day set is 10 puzzles with duplicate rows and its hints
@@ -259,6 +273,7 @@ export default function PuzzlePage() {
       }
     }
   })
+
 
   // Load initial puzzle (re-fetch when type or difficulty changes)
   useEffect(() => {
@@ -494,7 +509,7 @@ export default function PuzzlePage() {
                       // Don't show raw JSON answers for complex puzzle types that handle their own feedback
                       const selfHandledTypes = ['sudoku','binarygrid','cagemath','signgrid' /* web grid puzzles */,'realorai','which_is_real','synonyms','antonyms','synonymgrouping','antonymballoon','memorystory','memoryretention','memorysquares','memorypreviouspair','memoryprevioussingle','memorysequencing','uniqueobject','colorshapematching','triangledotmemory','symmetry','imagepuzzle','wordsearch','crossword','wordsnake','letterset','wordprefix', ...WORD_PUZZLE_TYPES /* web word puzzles */]
                       const answerStr = typeof puzzle.answer === 'string' ? puzzle.answer : JSON.stringify(puzzle.answer)
-                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' // web classic puzzles, web/game-linkup
+                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' || MATHGEO_TYPES.includes(typeMap[type]) || !!phonePortNames[type] // web classic puzzles, web/game-linkup, phone ports show their own answer
                       const isJsonAnswer = answerStr.startsWith('{') || answerStr.startsWith('[')
                       if (isSelfHandled || isJsonAnswer) return null
                       return (
@@ -510,7 +525,7 @@ export default function PuzzlePage() {
                     {(() => {
                       const selfHandledTypes = ['sudoku','binarygrid','cagemath','signgrid' /* web grid puzzles */,'realorai','which_is_real','synonyms','antonyms','synonymgrouping','antonymballoon','memorystory','memoryretention','memorysquares','memorypreviouspair','memoryprevioussingle','memorysequencing','uniqueobject','colorshapematching','triangledotmemory','symmetry','imagepuzzle','wordsearch','crossword','wordsnake','letterset','wordprefix', ...WORD_PUZZLE_TYPES /* web word puzzles */]
                       const answerStr = typeof puzzle.answer === 'string' ? puzzle.answer : JSON.stringify(puzzle.answer)
-                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' // web classic puzzles, web/game-linkup
+                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' || MATHGEO_TYPES.includes(typeMap[type]) || !!phonePortNames[type] // web classic puzzles, web/game-linkup, phone ports show their own answer
                       const isJsonAnswer = answerStr.startsWith('{') || answerStr.startsWith('[')
                       if (isSelfHandled || isJsonAnswer) return null
                       return (

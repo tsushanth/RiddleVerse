@@ -36,7 +36,7 @@ const { default: scoring } = await import('../routes/scoring.routes.js');
 const { default: leaderboard } = await import('../routes/leaderboard.routes.js');
 const { default: endpoints } = await import('../routes/puzzleEndpoints.routes.js');
 const { createMissingApiRouter } = await import('../middleware/missingApi.js');
-const { remixDigestService, digestLogId } = await import('../services/remixDigestService.js');
+const { remixDigestService, digestLogId, fetchActiveTokens, TOKEN_MAX } = await import('../services/remixDigestService.js');
 const { jsLiteral } = await import('../utils/jsLiteral.js');
 globalThis.setInterval = realSetInterval;
 
@@ -105,12 +105,12 @@ function fakeDb({ claimError = null, tokens = ['t1', 't2', 't3'], active = 20956
     const writes = [];
     const deactivated = [];
     const tokenQuery = [];
-    const chain = (result, log = []) => { const q = { select: () => q, gte: () => q, order: (...a) => { log.push(['order', ...a]); return q; }, eq: () => q, limit: (n) => { log.push(['limit', n]); return q; }, then: (ok) => Promise.resolve(result).then(ok) }; return q; };
+    const chain = (result, log = []) => { let res = result; const q = { select: () => q, gte: () => q, order: (...a) => { log.push(['order', ...a]); return q; }, eq: () => q, limit: (n) => { log.push(['limit', n]); return q; }, range: (a, b) => { log.push(['range', a, b]); res = typeof result === 'function' ? result(a, b) : result; return q; }, then: (ok) => Promise.resolve(res).then(ok) }; return q; };
     return {
         writes, deactivated, tokenQuery,
         from(table) {
             if (table === 'custom_games') return chain({ data: [{ id: 'g', title: 'T', creator_name: 'maker@example.test' }], error: null });
-            if (table === 'user_notification_tokens') return Object.assign(chain({ data: tokens.map((fcm_token) => ({ fcm_token })), error: null, count: active }, tokenQuery), {
+            if (table === 'user_notification_tokens') return Object.assign(chain((a, b) => ({ data: tokens.slice(a, b + 1).map((fcm_token) => ({ fcm_token })), error: null, count: a === 0 ? active : null }), tokenQuery), {
                 update: (row) => ({ in: async (col, list) => { deactivated.push({ row, col, list }); return { error: null }; } }),
             });
             return {
@@ -144,10 +144,34 @@ test('digest: logs one row with real columns, records delivery, keeps the same a
     assert.equal(db.deactivated.length, 1);
     assert.deepEqual(db.deactivated[0].list, ['t1']);
     assert.equal(db.deactivated[0].row.is_active, false);
-    // Freshest tokens first, capped at the 1,000 rows the API returns.
+    // Freshest tokens first, read in pages of 1,000 (one short page here, so one request).
     assert.deepEqual(db.tokenQuery.find((c) => c[0] === 'order').slice(1, 2), ['last_used']);
-    assert.deepEqual(db.tokenQuery.find((c) => c[0] === 'limit'), ['limit', 1000]);
+    assert.deepEqual(db.tokenQuery.filter((c) => c[0] === 'range'), [['range', 0, 999]]);
     assert.deepEqual([updated.data.targeted, updated.data.active_tokens, updated.data.state], [3, 20956, 'done']);
+});
+
+test('digest: reaches the 1,000 freshest devices only, until an opt-out filter exists', async () => {
+    assert.equal(TOKEN_MAX, 1000);
+    const all = Array.from({ length: 2500 }, (_, i) => `tok${i}`);
+    const db = fakeDb({ tokens: all, active: 2500 });
+    const fcm = fakeFcm();
+    await remixDigestService.sendDigest({ db, messaging: fcm.messaging, now: new Date('2026-01-03T18:00:00Z'), report: () => {} });
+    assert.deepEqual(db.tokenQuery.filter((c) => c[0] === 'range'), [['range', 0, 999]]);
+    const sentTo = fcm.sent.flatMap((m) => m.tokens);
+    assert.deepEqual(sentTo, all.slice(0, 1000));
+    assert.equal(fcm.sent.length, 2); // FCM takes 500 per call
+    const [, [, updated]] = db.writes;
+    assert.deepEqual([updated.data.targeted, updated.data.active_tokens], [1000, 2500]);
+});
+
+test('token paging: a higher cap reads every page once, so raising TOKEN_MAX later reaches every device', async () => {
+    const all = Array.from({ length: 2500 }, (_, i) => `tok${i}`);
+    const db = fakeDb({ tokens: all, active: 2500 });
+    const { rows, count, error } = await fetchActiveTokens(db, { max: 200000 });
+    assert.equal(error, null);
+    assert.equal(count, 2500);
+    assert.deepEqual(rows.map((r) => r.fcm_token), all);
+    assert.deepEqual(db.tokenQuery.filter((c) => c[0] === 'range'), [['range', 0, 999], ['range', 1000, 1999], ['range', 2000, 2999]]);
 });
 
 test('digest: a day already claimed, or an unwritable log, sends nothing', async () => {

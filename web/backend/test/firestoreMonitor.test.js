@@ -91,3 +91,31 @@ test('a failing Monitoring API or token never throws and leaves the gateway alon
   assert.equal(createMonitor({}).status().status, 'not configured');
   assert.equal(gw.snapshot().observed, null);
 });
+
+test('billing off on the project (Google 403 "requires billing"): no failure report, status billing_disabled, retried daily', async () => {
+  const c = clock(); const urls = []; const reports = [];
+  const gw = createGateway({ now: c.now });
+  const store = { upsert: async () => {}, loadDay: async () => [], prune: async () => {} };
+  const usage = createUsageReporter({ gateway: gw, store, now: c.now, report: (flow, err) => reports.push([flow, err.message]), pushUsage: async () => {}, log: { warn() {} } });
+  const body = JSON.stringify({ error: { code: 403, message: 'This API method requires billing to be enabled. Please enable billing on project #1', status: 'PERMISSION_DENIED' } });
+  const fetchFn = async (url) => { urls.push(url); return new Response(body, { status: 403 }); };
+  const m = createMonitor({ projectId: 'proj-1', getAccessToken: async () => 'tok', fetchFn, usage, alertOnce: usage.alertOnce, now: c.now, log: { warn() {} } });
+  assert.equal(await m.poll(), null);
+  await new Promise((r) => setImmediate(r));
+  assert.equal(m.status().status, 'billing_disabled');
+  assert.equal(reports.length, 0);
+  urls.length = 0; c.tick(2 * 60 * 60_000); m.maybeTick();
+  assert.equal(urls.length, 0, 'not retried hourly');
+  c.tick(23 * 60 * 60_000); m.maybeTick(); await new Promise((r) => setImmediate(r));
+  assert.ok(urls.length >= 1);
+});
+
+test('a machine that just woke learns today\'s flags before sending a once-a-day notice', async () => {
+  const c = clock(); const reports = [];
+  const gw = createGateway({ now: c.now });
+  const day = gw.snapshot().day;
+  const store = { upsert: async () => {}, loadDay: async () => [{ scope: 'alerts', counter: 'alert_monitor_forbidden', value: 1, updated_at: new Date(c.now()).toISOString() }], prune: async () => {} };
+  const usage = createUsageReporter({ gateway: gw, store, now: c.now, report: (flow, err) => reports.push([flow, err.message]), pushUsage: async () => {}, log: { warn() {} } });
+  assert.equal(await usage.alertOnce('monitor_forbidden', 'firestore.monitor', 'x'), false);
+  assert.equal(reports.length, 0, `already sent today (${day}) by another boot`);
+});

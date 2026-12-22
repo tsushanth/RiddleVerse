@@ -49,6 +49,7 @@ import chatScoresRoutes from './routes/chatScores.routes.js';
 import telegramRoutes from './routes/telegram.routes.js';
 import leaderboardRoutes from './routes/leaderboard.routes.js';
 import coinsRoutes from './routes/coins.routes.js';
+import dailyStreakRoutes from './routes/dailyStreak.routes.js';
 import payoutRoutes from './routes/payout.routes.js';
 import sessionRoutes from './routes/sessions.routes.js';
 import { handleStripeWebhook } from './services/payoutService.js';
@@ -325,6 +326,7 @@ app.use('/', telegramRoutes); // Telegram bot webhook, Mini App score, app link 
 app.use('/api/coins', coinsRoutes);
 app.use('/api/payouts', payoutRoutes);
 app.use('/api/leaderboard', writeRateLimit, leaderboardRoutes);
+app.use('/api/daily-streak', writeRateLimit, dailyStreakRoutes); // signed-in daily puzzle streak, one row per account
 app.use('/api/sessions', sessionRoutes);
 app.use('/api', userConfigRoutes);
 app.use('/', adminRoutes);

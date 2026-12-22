@@ -8,6 +8,39 @@ import { sendEachInBatches, deactivateTokens } from './fcmBatch.js';
 
 export const DIGEST_TYPE = 'remix_digest';
 
+export const TOKEN_PAGE = 1000;
+// Cap on devices per digest: the 1,000 freshest, as before #282. The digest has no opt-out filter yet (there is no
+// server-side "notifications off" store: user_notification_preferences.puzzle_reminders=false only means the player
+// answered the reminder question, and user_notification_tokens.notifications_enabled is not in the production database),
+// so the reach stays where it was until one exists. Paging (fetchActiveTokens) stays for when this is raised.
+export const TOKEN_MAX = 1000;
+
+/**
+ * Read every active FCM token in pages of TOKEN_PAGE, freshest first (last_used desc, ties by token so pages never
+ * overlap or skip). Stops at TOKEN_MAX as a guard. -> { rows, count, error }
+ */
+export async function fetchActiveTokens(db, { page = TOKEN_PAGE, max = TOKEN_MAX } = {}) {
+    const rows = [];
+    let count = null;
+    for (let from = 0; from < max; from += page) {
+        const { data, error, count: c } = await db
+            .from('user_notification_tokens')
+            .select('fcm_token', { count: from === 0 ? 'exact' : undefined })
+            .eq('is_active', true)
+            // Freshest first: unordered, the first rows were mostly long-dead tokens (957 of 1,000 answered "not
+            // registered" on 2026-11-30 and 2026-12-01).
+            .order('last_used', { ascending: false, nullsFirst: false })
+            .order('fcm_token', { ascending: true })
+            .range(from, Math.min(from + page, max) - 1);
+        if (error) return { rows, count, error };
+        if (from === 0) count = c ?? null;
+        const got = data || [];
+        rows.push(...got);
+        if (got.length < page) break;
+    }
+    return { rows, count, error: null };
+}
+
 /** One log row per UTC day: the fixed id lets only one machine (or one restart) claim, and so send, a day's digest. */
 export function digestLogId(date) {
     const h = crypto.createHash('sha256').update(`${DIGEST_TYPE}:${date.toISOString().slice(0, 10)}`).digest('hex');
@@ -64,16 +97,9 @@ class RemixDigestService {
                 return;
             }
 
-            // The API returns at most 1,000 rows and this query is not paged, so only that many devices are targeted.
-            // `count` records how many active tokens exist so the gap is visible in the log row.
-            const { data: tokenRows, error: tokensError, count: activeTokens } = await db
-                .from('user_notification_tokens')
-                .select('fcm_token', { count: 'exact' })
-                .eq('is_active', true)
-                // Freshest first: before this, the first 1,000 rows in no order were mostly long-dead tokens (957 of 1,000
-                // answered "not registered" on 2026-11-30 and 2026-12-01) while recently registered devices were left out.
-                .order('last_used', { ascending: false, nullsFirst: false })
-                .limit(1000);
+            // Active tokens, freshest first, up to TOKEN_MAX (read in pages: the API returns at most 1,000 rows per request).
+            // `count` records how many active tokens exist so the gap stays visible in the log row.
+            const { rows: tokenRows, count: activeTokens, error: tokensError } = await fetchActiveTokens(db);
 
             if (tokensError) {
                 console.error('Remix digest: failed to query tokens', tokensError.message);
@@ -81,9 +107,10 @@ class RemixDigestService {
                 return;
             }
 
-            const tokens = (tokenRows || [])
+            // A Set drops a token that two pages returned (a device registering mid-read can shift a page by one row).
+            const tokens = [...new Set((tokenRows || [])
                 .map(r => r.fcm_token)
-                .filter(t => t && t.trim().length > 0);
+                .filter(t => t && t.trim().length > 0))];
 
             if (tokens.length === 0) {
                 console.log('Remix digest: no active tokens');

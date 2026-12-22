@@ -62,7 +62,7 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
             AnalyticsManager.getInstance()?.track(AnalyticsEvent(name, params))
         }
         // "Enjoying RiddleVerse?" (RatingKit-Android :enjoy): feedback only, never decides whether Play's review card shows.
-        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name)))
+        com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
         com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
             AnalyticsManager.getInstance()?.track(AnalyticsEvent(name, EnjoyPrompt.analyticsParams(params)))
         }
