@@ -36,7 +36,7 @@ function renderSymbol(glyph, color, size) {
       style={{
         width: size, height: size, borderRadius: '50%', border: `4px solid ${color}`, backgroundColor: `${color}59`,
         display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box',
-        fontSize: Math.round(size * 0.52), lineHeight: 1,
+        fontSize: Math.round(size * 0.58), lineHeight: 1,
         fontFamily: '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',
       }}
     >
