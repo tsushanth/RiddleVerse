@@ -228,7 +228,7 @@ export default function HomePage() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.15 }}
-        onClick={() => navigate('/puzzle/trivia')}
+        onClick={() => navigate('/daily')}
         className="w-full glass rounded-2xl p-6 text-left hover:bg-white/20 transition-all group"
       >
         <div className="flex items-center justify-between">
@@ -237,7 +237,7 @@ export default function HomePage() {
               <Timer size={18} />
               <span>Daily Challenge</span>
             </div>
-            <p className="text-white/70 text-sm">Today's fresh puzzles are ready!</p>
+            <p className="text-white/70 text-sm">Today's puzzle is ready. Solve it to keep your streak.</p>
           </div>
           <div className="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
             <Zap className="text-orange-400" size={24} />

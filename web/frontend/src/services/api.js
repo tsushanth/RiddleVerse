@@ -106,15 +106,6 @@ export const api = {
     return response.json()
   },
 
-  // Daily Puzzles
-  async getDailyPuzzles() {
-    const response = await fetch(`${API_BASE_URL}/api/daily-puzzles`, {
-      method: 'GET',
-      headers: await getAuthHeaders()
-    })
-    return response.json()
-  },
-
   // Achievements
   async getAchievements() {
     const response = await fetch(`${API_BASE_URL}/api/user/achievements`, {

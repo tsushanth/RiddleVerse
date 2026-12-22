@@ -1,6 +1,8 @@
 // web/daily-page: public, no-login Daily puzzle at /play/daily. Web parity for the Android Daily (see src/daily/*).
 // Today's game and number come from the UTC-day schedule; the board is generated in the browser from a
 // deterministic per-day seed by the same /play web ports. Streak and result live in localStorage only.
+// DailyChallenge is the same daily inside the signed-in app (/daily, pages/DailyChallengePage.jsx); both share one
+// browser state, so a solve on either page counts once.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Flame, Share2, Download, Timer } from 'lucide-react'
@@ -12,7 +14,7 @@ import { getPlayGame } from '../utils/playCatalog'
 import { applyPageMeta } from '../utils/pageMeta'
 import { trackEvent } from '../services/firebase'
 import { dayOf, specFor, numberOf, millisUntilNext, webSeedFor } from '../daily/dailySchedule.js'
-import { applySolve, display, solvedOn, loadDailyState, saveDailyState } from '../daily/dailyStreak.js'
+import { display, solvedOn, loadDailyState, saveDailyState, recordSolve } from '../daily/dailyStreak.js'
 import { PLAY_URL, formatTime, attemptGrid, buildShareText } from '../daily/dailyShare.js'
 import { drawShareCard, renderShareCardBlob, CARD_SIZE } from '../daily/dailyShareCard.js'
 
@@ -227,16 +229,17 @@ function DailyGame({ spec, game, onSolved, streak }) {
   )
 }
 
-export default function DailyPage() {
+/**
+ * Today's daily: the game, the result screen and the streak.
+ *   inApp            the signed-in app's /daily (inside the app layout): breadcrumb to Home, no "no account" copy
+ *   onCountedSolve   called once for the solve that counts for today (never for a repeat on the same UTC day)
+ */
+export function DailyChallenge({ inApp = false, onCountedSolve }) {
   const now = useNow()
   const [day, setDay] = useState(() => dayOf(Date.now()))
   const [state, setState] = useState(() => loadDailyState(storage()))
   const spec = useMemo(() => specFor(day), [day])
   const game = getPlayGame(spec.type)
-
-  useEffect(() => {
-    applyPageMeta({ title: TITLE, description: DESCRIPTION, path: '/play/daily' })
-  }, [])
 
   const solved = solvedOn(state.streak, day)
   const saved = state.result && state.result.day === day ? state.result : null
@@ -245,29 +248,32 @@ export default function DailyPage() {
 
   const onSolved = useCallback(
     ({ seconds, attempts }) => {
-      setState((prev) => {
-        const out = applySolve(prev.streak, day)
-        if (!out.counted) return prev // same UTC day twice: nothing changes
-        const next = { streak: out.state, result: { day, seconds, attempts }, tries: null }
-        saveDailyState(storage(), next)
-        return next
-      })
+      // Re-read storage so a solve already saved by another tab or the other daily page is not counted twice.
+      const store = storage()
+      const { state: next, counted } = recordSolve(store ? loadDailyState(store) : state, day, seconds, attempts)
+      if (!counted) {
+        setState(next)
+        return
+      }
+      saveDailyState(storage(), next)
+      setState(next)
       trackEvent('daily_solved', { puzzle_type: spec.type, number: spec.number })
+      if (onCountedSolve) onCountedSolve({ number: spec.number, type: spec.type, seconds, attempts, streak: next.streak.current })
     },
-    [day, spec]
+    [day, spec, state, onCountedSolve]
   )
 
   if (!game) return null // unreachable: every rotation slug is in the catalog (covered by a test)
 
   return (
-    <PlayShell>
+    <>
       <nav aria-label="Breadcrumb" className="text-sm text-white/70">
-        <Link to="/play" className="hover:underline">Play</Link> <span aria-hidden="true">/</span> Daily
+        {inApp ? <Link to="/" className="hover:underline">Home</Link> : <Link to="/play" className="hover:underline">Play</Link>} <span aria-hidden="true">/</span> Daily
       </nav>
       <h1 className="text-3xl font-extrabold">Daily puzzle #{numberOf(day)}</h1>
       <p className="text-white/90">
         Today is <strong>{game.name}</strong>. Everyone gets the same game each day, and it changes at midnight UTC.
-        Solve it to extend your streak. No account needed.
+        Solve it to extend your streak.{inApp ? '' : ' No account needed.'}
       </p>
 
       {newDayReady && (
@@ -300,6 +306,18 @@ export default function DailyPage() {
         </ul>
         <p className="text-sm text-white/70">Share link: <span className="break-all">{PLAY_URL}</span></p>
       </section>
+    </>
+  )
+}
+
+export default function DailyPage() {
+  useEffect(() => {
+    applyPageMeta({ title: TITLE, description: DESCRIPTION, path: '/play/daily' })
+  }, [])
+
+  return (
+    <PlayShell>
+      <DailyChallenge />
     </PlayShell>
   )
 }
