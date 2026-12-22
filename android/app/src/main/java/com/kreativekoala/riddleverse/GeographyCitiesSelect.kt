@@ -179,7 +179,6 @@ data class GridCell(
     val id: String = "${row}_${col}"
 )
 
-// UPDATED GeographyGridSystem with GPT-4 Vision analyzed mappings
 object GeographyGridSystem {
     // Use consistent 6x8 grid for all continents (from the generated data)
     private val gridDimensions = mapOf(
@@ -191,70 +190,9 @@ object GeographyGridSystem {
         Continent.OCEANIA to Pair(6, 8)
     )
 
-    // Updated mapping from the generated grid data with fallbacks
-    private val cityGridMapping = mapOf(
-        // NORTH_AMERICA
-        "vancouver" to GridCell(2, 2),
-        "los_angeles" to GridCell(3, 3),
-        "mexico_city" to GridCell(4, 3),
-        "guatemala_city" to GridCell(4, 4),
-        "chicago" to GridCell(2, 4),
-        "washington_dc" to GridCell(3, 5),
-        "new_york" to GridCell(3, 5),
-        "toronto" to GridCell(2, 4),
-        "montreal" to GridCell(2, 5),
-        "miami" to GridCell(4, 5),
-
-        // SOUTH_AMERICA
-        "quito" to GridCell(1, 0),
-        "bogota" to GridCell(1, 1),
-        "caracas" to GridCell(0, 2),
-        "lima" to GridCell(2, 1),
-        "santiago" to GridCell(3, 2),
-        "buenos_aires" to GridCell(3, 3),
-        "sao_paulo" to GridCell(3, 5),
-        "rio_janeiro" to GridCell(3, 6), // Fixed key name
-
-        // EUROPE
-        "london" to GridCell(1, 2),
-        "paris" to GridCell(1, 3),
-        "berlin" to GridCell(1, 4),
-        "rome" to GridCell(4, 4),
-        "madrid" to GridCell(4, 1),
-        "amsterdam" to GridCell(3, 3),
-        "vienna" to GridCell(2, 4),
-        "stockholm" to GridCell(2, 5),
-        "prague" to GridCell(3, 4),
-        "barcelona" to GridCell(4, 3),
-        "moscow" to GridCell(2, 7),
-        "athens" to GridCell(5, 5),
-
-        // AFRICA
-        "cairo" to GridCell(0, 5),
-        "lagos" to GridCell(2, 2),
-        "johannesburg" to GridCell(4, 5),
-        "casablanca" to GridCell(0, 1),
-        "nairobi" to GridCell(3, 6),
-        "addis_ababa" to GridCell(2, 6),
-        "cape_town" to GridCell(5, 4),
-        "algiers" to GridCell(0, 2),
-
-        // ASIA
-        "tokyo" to GridCell(1, 5),
-        "beijing" to GridCell(2, 4),
-        "mumbai" to GridCell(3, 2),
-        "shanghai" to GridCell(1, 6),
-        "delhi" to GridCell(3, 2),
-        "seoul" to GridCell(2, 5),
-        "bangkok" to GridCell(3, 4),
-        "singapore" to GridCell(4, 4),
-        "hong_kong" to GridCell(3, 4),
-        "kuala_lumpur" to GridCell(4, 3),
-
-        // OCEANIA
-        "sydney" to GridCell(3, 4),
-        "melbourne" to GridCell(4, 3)
-    )
+    // Answer cells computed from real coordinates for each continent picture (generated: GeographyAnswerData.kt).
+    // The hand-entered cells had Amsterdam south of Paris, Stockholm south of Berlin and Prague south of Vienna.
+    private val cityGridMapping: Map<String, GridCell> = GeographyAnswerData.cityCells
 
     /**
      * Get grid dimensions for a continent
@@ -655,13 +593,12 @@ fun GeographyDragDropPuzzleScreen(
                                 isDragging = true
                                 dragOffset = Offset.Zero
                             },
-                            onDragEnd = { userLat, userLng ->
+                            onPlaced = { grid ->
                                 isDragging = false
                                 dragOffset = Offset.Zero
 
-                                // Use the new grid-based scoring system
-                                // You'll need to update this to use GridPlacementResult instead
-                                val result = calculatePlacementScore(city, userLat, userLng)
+                                // Score the cell the player tapped (was: the city's own coordinates, so every tap scored 50)
+                                val result = PlacementResult(score = grid.score, distance = if (grid.isCorrect) 0.0 else 100.0, accuracy = grid.accuracy)
                                 lastResult = result
                                 currentScore += result.score
                                 totalScore += result.score
@@ -1024,7 +961,7 @@ private fun PrecisePlacementScreen(
     maxQuestions: Int,
     playerSuccessRate: Double = 0.5, // Pass this from your game state
     onDragStart: () -> Unit,
-    onDragEnd: (Double, Double) -> Unit,
+    onPlaced: (GridPlacementResult) -> Unit,
     onDragUpdate: (Offset) -> Unit
 ) {
     var selectedGridCell by remember { mutableStateOf<GridCell?>(null) }
@@ -1103,46 +1040,48 @@ private fun PrecisePlacementScreen(
                     .padding(8.dp)
                     .testTag("placement_board")
             ) {
-                // Continent background image
-                ZoomedContinentView(
-                    continent = continent,
-                    modifier = Modifier.fillMaxSize()
-                )
+                // The picture keeps its proportions (letterboxed); the grid is laid over exactly the picture, so each
+                // cell covers the same part of the map on every screen (GeographyAnswerData: cells computed for this picture)
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .aspectRatio(GeographyAnswerData.pictureAspect(continent))
+                        .testTag("placement_picture")
+                ) {
+                    ZoomedContinentView(
+                        continent = continent,
+                        modifier = Modifier.fillMaxSize()
+                    )
 
-            EnhancedGridOverlay(
-                rows = gridRows,
-                cols = gridCols,
-                selectedCell = selectedGridCell,
-                correctCell = if (showFeedback) correctGrid else null,
-                hintCells = if (showHints) hintCells else emptyList(),
-                acceptableCells = if (showFeedback) GeographyGridSystem.getAcceptableCells(city.id, 1) else emptyList(),
-                onCellSelected = { gridCell ->
-                    if (!showFeedback) {
-                        selectedGridCell = gridCell
+                EnhancedGridOverlay(
+                    rows = gridRows,
+                    cols = gridCols,
+                    selectedCell = selectedGridCell,
+                    correctCell = if (showFeedback) correctGrid else null,
+                    hintCells = if (showHints) hintCells else emptyList(),
+                    acceptableCells = if (showFeedback) GeographyGridSystem.getAcceptableCells(city.id, 1) else emptyList(),
+                    onCellSelected = { gridCell ->
+                        // One tap per city: a second tap during the pause used to score again and skip a question
+                        if (!showFeedback && gridResult == null) {
+                            selectedGridCell = gridCell
 
-                        // Use adaptive scoring based on player performance
-                        val result = GeographyGridSystem.calculateAdaptiveScore(
-                            city.id,
-                            gridCell,
-                            playerSuccessRate
-                        )
-                        gridResult = result
+                            // Use adaptive scoring based on player performance
+                            val result = GeographyGridSystem.calculateAdaptiveScore(
+                                city.id,
+                                gridCell,
+                                playerSuccessRate
+                            )
+                            gridResult = result
 
-                        // Convert to placement result for compatibility
-                        val placementResult = PlacementResult(
-                            score = result.score,
-                            distance = if (result.isCorrect) 0.0 else 100.0,
-                            accuracy = result.accuracy
-                        )
-
-                        // Trigger feedback and proceed
-                        CoroutineScope(Dispatchers.Main).launch {
-                            delay(2000)
-                            onDragEnd(city.latitude, city.longitude)
+                            // Trigger feedback and proceed
+                            CoroutineScope(Dispatchers.Main).launch {
+                                delay(2000)
+                                onPlaced(result)
+                            }
                         }
                     }
+                )
                 }
-            )
 
                 // Feedback overlays the board so the layout never shifts
                 androidx.compose.animation.AnimatedVisibility(
@@ -1761,45 +1700,7 @@ private fun CityCard(
     }
 }
 
-private fun calculatePlacementScore(
-    city: GeographyCity,
-    userLat: Double,
-    userLng: Double
-): PlacementResult {
-    val distance = calculateDistance(city.latitude, city.longitude, userLat, userLng)
 
-    val score = when {
-        distance <= 100 -> 50      // Perfect: within 100km
-        distance <= 300 -> 40      // Excellent: within 300km
-        distance <= 600 -> 25      // Good: within 600km
-        distance <= 1000 -> 10     // Fair: within 1000km
-        else -> 0                  // Poor: over 1000km
-    }
-
-    val accuracy = when {
-        distance <= 100 -> "Perfect!"
-        distance <= 300 -> "Excellent!"
-        distance <= 600 -> "Good!"
-        distance <= 1000 -> "Close!"
-        else -> "Try again!"
-    }
-
-    return PlacementResult(score, distance, accuracy)
-}
-
-private fun calculateDistance(lat1: Double, lng1: Double, lat2: Double, lng2: Double): Double {
-    val R = 6371.0 // Earth's radius in kilometers
-
-    val dLat = Math.toRadians(lat2 - lat1)
-    val dLng = Math.toRadians(lng2 - lng1)
-
-    val a = sin(dLat / 2) * sin(dLat / 2) +
-            cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
-            sin(dLng / 2) * sin(dLng / 2)
-
-    val c = 2 * atan2(sqrt(a), sqrt(1 - a))
-    return R * c
-}
 
 // Add this new composable for testing all cities at once
 @Composable
