@@ -247,15 +247,14 @@ fun MemoryPreviousPairPuzzleScreen(
 
 
     // Animal mapping
+    // Every number the generator can ask for has an animal (MemoryPairAnimals; Medium and Hard go up to 8 and 10).
     val animals = remember {
-        mapOf(
-            1 to ForestAnimal(1, "Lion", "🦁", Color(0xFFD4A574)),
-            2 to ForestAnimal(2, "Hippo", "🦛", Color(0xFF8B7D6B)),
-            3 to ForestAnimal(3, "Elephant", "🐘", Color(0xFFA8A8A8)),
-            4 to ForestAnimal(4, "Tiger", "🐅", Color(0xFFFF8C00)),
-            5 to ForestAnimal(5, "Giraffe", "🦒", Color(0xFFDAA520)),
-            6 to ForestAnimal(6, "Monkey", "🐵", Color(0xFFCD853F))
+        val tint = mapOf(
+            1 to Color(0xFFD4A574), 2 to Color(0xFF8B7D6B), 3 to Color(0xFFA8A8A8), 4 to Color(0xFFFF8C00),
+            5 to Color(0xFFDAA520), 6 to Color(0xFFCD853F), 7 to Color(0xFF8B4513), 8 to Color(0xFF696969),
+            9 to Color(0xFFD2691E), 10 to Color(0xFF3A3A3A), 11 to Color(0xFF4A4A4A), 12 to Color(0xFF7A7A7A)
         )
+        MemoryPairAnimals.all.mapValues { (id, a) -> ForestAnimal(id, a.first, a.second, tint[id] ?: Color(0xFF8B7D6B)) }
     }
 
     var currentScreenIndex by remember { mutableIntStateOf(0) }

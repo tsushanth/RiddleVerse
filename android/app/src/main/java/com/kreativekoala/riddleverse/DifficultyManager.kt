@@ -198,21 +198,50 @@ class DifficultyManager {
             )
         )
 
-        // Symbol Swipe
-        puzzleTypeConfigs["symbolswipe"] = PuzzleTypeConfig(
+        // Symbol Swipe, Pinball Physics, Color Shape Match: the keys their adaptive screens ask for. Before 206 these
+        // were missing (Symbol Swipe's table sat under "symbolswipe", which nothing asked for), so all three fell back
+        // to the "average" table. Time, lives, points and complexity per level are the ones the games were actually
+        // played with, and the same as the web ports (web/frontend/src/components/puzzles/phonequick/). The game
+        // details per level (symbols, board size, deflectors, memorize time, challenges) mirror each screen's own
+        // generate...Config(index).
+        puzzleTypeConfigs["symbolSwipe"] = PuzzleTypeConfig(
             name = "Symbol Swipe",
-            levels = listOf(
-                DifficultyLevel("Beginner", 0, 0, 12, 3, 90, 5, 40, 0.8f, R.string.stats_levdesc_12_symbols_3s_each),
-                DifficultyLevel("Easy", 1, 0, 15, 2, 75, 4, 60, 1.0f, R.string.stats_levdesc_15_symbols_2_5s_each),
-                DifficultyLevel("Medium", 2, 0, 20, 2, 60, 3, 80, 1.2f, R.string.stats_levdesc_20_symbols_2s_each),
-                DifficultyLevel("Hard", 3, 0, 25, 1, 50, 2, 100, 1.5f, R.string.stats_levdesc_25_symbols_1_8s_each),
-                DifficultyLevel("Expert", 4, 0, 30, 1, 40, 2, 120, 2.0f, R.string.stats_levdesc_30_symbols_1_5s_each)
+            levels = listOf( // targetCount = symbols to sort, memorizeTime = seconds per symbol (rounded down)
+                DifficultyLevel("Beginner", 0, 0, 10, 4, 60, 5, 40, 0.8f),
+                DifficultyLevel("Easy", 1, 0, 15, 3, 50, 4, 60, 1.0f),
+                DifficultyLevel("Medium", 2, 0, 20, 2, 40, 3, 80, 1.2f),
+                DifficultyLevel("Hard", 3, 0, 25, 2, 35, 2, 100, 1.5f),
+                DifficultyLevel("Expert", 4, 0, 30, 1, 30, 2, 120, 2.0f)
             ),
             thresholds = AdaptationThresholds(
                 excellentAccuracy = 0.9f,
                 streakThresholdUp = 5,
                 minGamesForAdaptation = 1
             )
+        )
+
+        puzzleTypeConfigs["pinballDeflector"] = PuzzleTypeConfig(
+            name = "Pinball Physics",
+            levels = listOf( // gridSize = board, targetCount = deflectors, memorizeTime = seconds
+                DifficultyLevel("Beginner", 0, 4, 2, 8, 60, 5, 40, 0.8f),
+                DifficultyLevel("Easy", 1, 5, 3, 6, 50, 4, 60, 1.0f),
+                DifficultyLevel("Medium", 2, 6, 4, 5, 40, 3, 80, 1.2f),
+                DifficultyLevel("Hard", 3, 7, 5, 4, 35, 2, 100, 1.5f),
+                DifficultyLevel("Expert", 4, 8, 6, 3, 30, 2, 120, 2.0f)
+            ),
+            thresholds = AdaptationThresholds()
+        )
+
+        puzzleTypeConfigs["colorShapeMatching"] = PuzzleTypeConfig(
+            name = "Color Shape Match",
+            levels = listOf( // targetCount = challenges
+                DifficultyLevel("Beginner", 0, 0, 8, 0, 60, 5, 40, 0.8f),
+                DifficultyLevel("Easy", 1, 0, 10, 0, 50, 4, 60, 1.0f),
+                DifficultyLevel("Medium", 2, 0, 12, 0, 40, 3, 80, 1.2f),
+                DifficultyLevel("Hard", 3, 0, 15, 0, 35, 2, 100, 1.5f),
+                DifficultyLevel("Expert", 4, 0, 20, 0, 30, 2, 120, 2.0f)
+            ),
+            thresholds = AdaptationThresholds()
         )
 
         // Average/Number Puzzle
@@ -695,6 +724,20 @@ class DifficultyManager {
         } else {
             false
         }
+    }
+
+    /**
+     * Start a game at the difficulty the player chose (Easy / Medium / Hard on the start screen, or a level name from a
+     * stored puzzle), matched to this game's own level names ignoring case. Unknown or empty names keep the default.
+     * Returns the level the game starts at.
+     */
+    fun selectStartLevel(puzzleType: String, chosen: String?): DifficultyLevel {
+        val config = puzzleTypeConfigs[puzzleType]
+        if (config != null && !chosen.isNullOrBlank()) {
+            val index = config.levels.indexOfFirst { it.name.equals(chosen.trim(), ignoreCase = true) }
+            if (index >= 0) currentLevelIndices[puzzleType] = index
+        }
+        return getCurrentDifficulty(puzzleType)
     }
 
     /**

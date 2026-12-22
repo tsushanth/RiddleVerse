@@ -1,0 +1,2 @@
+Memory Pairs now shows every animal on Medium and Hard, and Color Shape Match's timer pauses while each answer's result shows, so its hardest level can be finished.
+Symbol Swipe, Pinball Physics and Color Shape Match now start at the difficulty you choose in Game Settings.

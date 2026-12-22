@@ -6,6 +6,21 @@ import kotlin.random.Random
  * Local generator for Memory Previous Pair puzzles
  * Generates number-based sequences that can be mapped to forest animals
  */
+/**
+ * The animals Memory Pairs draws for the generator's numbers. Medium uses numbers 1-8 and Hard 1-10, but the screen
+ * used to know only 1-6, so on those levels some animals never appeared, and a screen whose answer was one of them had
+ * no right answer to tap (fixed in 206). 7-12 are the animals of the adaptive Memory Pairs set; the web port uses the
+ * same twelve.
+ */
+object MemoryPairAnimals {
+    /** id to (name, emoji) */
+    val all: Map<Int, Pair<String, String>> = linkedMapOf(
+        1 to ("Lion" to "🦁"), 2 to ("Hippo" to "🦛"), 3 to ("Elephant" to "🐘"), 4 to ("Tiger" to "🐅"),
+        5 to ("Giraffe" to "🦒"), 6 to ("Monkey" to "🐵"), 7 to ("Bear" to "🐻"), 8 to ("Wolf" to "🐺"),
+        9 to ("Fox" to "🦊"), 10 to ("Panda" to "🐼"), 11 to ("Zebra" to "🦓"), 12 to ("Rhino" to "🦏")
+    )
+}
+
 object MemoryPreviousPairGenerator {
 
     data class DifficultyConfig(
