@@ -20,6 +20,7 @@ const WITHOUT_TUTORIAL = [
   'discountprice', 'tipbubble', 'subscription', 'conversion', 'dualcard', 'memorystory', 'memoryretention', 'memorypreviouspair',
   'memorysequencing', 'uniqueobject', 'colortextmatching', 'imagepuzzle', 'colorshapematching', 'triangledotmemory', 'symmetry',
   'letterset',
+  'find_object', 'waldopuzzle', 'find_differences', 'imagequestion', 'imagematch', // web picture games: rules shown in the game; tutorials to follow
 ]
 
 let server, R

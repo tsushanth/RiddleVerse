@@ -115,6 +115,16 @@ const puzzleCategories = [
   },
 ]
 
+// web picture games: the phone's names and groups (Visual; Image Match is in the phone's General group)
+puzzleCategories.find((c) => c.id === 'visual').puzzles.push(
+  { type: 'find_object', name: 'Find Object', icon: Search, color: '#0ea5e9', description: 'Find Object' },
+  { type: 'waldopuzzle', name: 'Find It', icon: Target, color: '#22c55e', description: 'Spot the hidden items in a busy scene' },
+  { type: 'find_differences', name: 'Find Differences', icon: SplitSquareHorizontal, color: '#f59e0b', description: 'Spot the differences' },
+  { type: 'imagequestion', name: 'Image Questions', icon: Image, color: '#a855f7', description: 'Image Questions' },
+)
+if (!puzzleCategories.some((c) => c.id === 'general')) puzzleCategories.push({ id: 'general', title: 'General', puzzles: [] })
+puzzleCategories.find((c) => c.id === 'general').puzzles.push({ type: 'imagematch', name: 'Image Match', icon: Eye, color: '#ec4899', description: 'match image to text' })
+
 puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', name: 'Trail', icon: Map, color: '#7c3aed', description: 'Draw one line through every square' }) // web/game-trail
 
 // --- web classic puzzles (feat/web-puzzles-classic) ---

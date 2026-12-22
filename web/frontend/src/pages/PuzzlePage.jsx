@@ -13,6 +13,8 @@ import DifficultySelector from '../components/DifficultySelector'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
 import { readDailyCache, writeDailyCache } from '../utils/dailyCache'
+import { isVisualType } from '../components/puzzles/visual/visualLogic.js' // web picture games
+import { nextVisualPuzzle } from '../components/puzzles/visual/visualSource.js'
 
 // Puzzle type display names
 const puzzleTypeNames = {
@@ -66,6 +68,12 @@ const puzzleTypeNames = {
   cagemath: 'Cage Math',
   signgrid: 'Sign Grid',
   // --- end web grid puzzles ---
+  // web picture games (phone names)
+  find_object: 'Find Object',
+  waldopuzzle: 'Find It',
+  find_differences: 'Find Differences',
+  imagequestion: 'Image Questions',
+  imagematch: 'Image Match',
 }
 // --- web word puzzles (feat/web-puzzles-word) ---
 import { wordPuzzleNames, WORD_PUZZLE_TYPES } from '../components/puzzles/word/wordPuzzleRegistry.js'
@@ -164,6 +172,12 @@ export default function PuzzlePage() {
       } catch (err) {
         console.warn('Anagram bank unavailable, using the server set:', err)
       }
+    }
+
+    // Picture games: the phone's server rows at the selected level (1..5); none -> the usual path below.
+    if (isVisualType(type)) {
+      const own = await nextVisualPuzzle(type, difficulty).catch(() => null)
+      if (own) return own
     }
 
     const cached = readDailyCache(type, diff, todayUTC())
