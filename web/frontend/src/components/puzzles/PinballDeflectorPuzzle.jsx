@@ -163,6 +163,11 @@ export default function PinballDeflectorPuzzle({ puzzle, onAnswer }) {
       <PuzzleTimer timerStr={formatTime(cfg.timeLimit)} onTimeUp={onTimeUp} paused={phase !== 'guess'} />
       <div className="rounded-xl bg-white/10 px-4 py-2 text-center" aria-live="polite">
         <p className="text-white font-bold" data-testid="pinball-status">{status}</p>
+        {phase === 'memorize' && (
+          <div className="mx-auto mt-1 h-1.5 w-2/3 overflow-hidden rounded-full bg-white/20" data-testid="pinball-countdown" aria-hidden="true">
+            <div className="h-full rounded-full bg-yellow-300 transition-[width] duration-1000 ease-linear" style={{ width: `${(100 * (onScreen ? left - 1 : left)) / Math.round(board.memoryMs / 1000)}%` }} />
+          </div>
+        )}
         <p className="text-white/60 text-sm">{n}x{n} · {board.deflectors.length} deflectors{alwaysShown ? '' : ` · shown for ${Math.round(board.memoryMs / 1000)}s`}{phase === 'result' && replayDone && score ? ` · score ${score}` : ''}</p>
       </div>
       <div ref={boardRef} className="relative mx-auto aspect-square w-full max-w-[min(440px,calc(100dvh-420px))] min-w-[260px]" data-testid="pinball-board" data-phase={phase}>
@@ -172,12 +177,6 @@ export default function PinballDeflectorPuzzle({ puzzle, onAnswer }) {
         {showBall && (
           <div className="pointer-events-none absolute flex items-center justify-center" style={ballStyle} data-testid="pinball-ball" data-at={`${ballAt.row},${ballAt.col}`}>
             <span className="block w-[38%] aspect-square rounded-full bg-slate-700 shadow-md ring-2 ring-white/80" />
-          </div>
-        )}
-        {phase === 'memorize' && (
-          <div className="pointer-events-none absolute right-1 top-1 flex flex-col items-center rounded-xl bg-indigo-700/90 px-3 py-1 text-white shadow-lg" data-testid="pinball-countdown">
-            <span className="text-2xl font-extrabold leading-none">{left}</span>
-            <span className="text-[10px] uppercase tracking-wide">{onScreen ? 'memorize' : 'ready'}</span>
           </div>
         )}
       </div>
