@@ -16,10 +16,14 @@ import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
 import { readDailyCache, writeDailyCache } from '../utils/dailyCache'
+import { isVisualType } from '../components/puzzles/visual/visualLogic.js' // web picture games
+import { nextVisualPuzzle } from '../components/puzzles/visual/visualSource.js'
 
 // Puzzle type display names (utils/puzzleTitle.js: phone names, then web names; unknown keys are title-cased, never raw).
 // Game families merge their own names below.
 import { puzzleTypeNames, puzzleTitle } from '../utils/puzzleTitle.js'
+// web picture games (phone names)
+Object.assign(puzzleTypeNames, { find_object: 'Find Object', waldopuzzle: 'Find It', find_differences: 'Find Differences', imagequestion: 'Image Questions', imagematch: 'Image Match' })
 // --- web word puzzles (feat/web-puzzles-word) ---
 import { wordPuzzleNames, WORD_PUZZLE_TYPES } from '../components/puzzles/word/wordPuzzleRegistry.js'
 Object.assign(puzzleTypeNames, wordPuzzleNames)
@@ -171,6 +175,12 @@ export default function PuzzlePage() {
       } catch (err) {
         console.warn('Anagram bank unavailable, using the server set:', err)
       }
+    }
+
+    // Picture games: the phone's server rows at the selected level (1..5); none -> the usual path below.
+    if (isVisualType(type)) {
+      const own = await nextVisualPuzzle(type, difficulty).catch(() => null)
+      if (own) return own
     }
 
     // Image puzzle: every distinct picture of the chosen difficulty once, in a shuffled order kept on this device, before any
