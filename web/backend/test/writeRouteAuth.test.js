@@ -218,6 +218,7 @@ const OPEN = {
     'chatScores.routes.js': { '/': 'generated game pages and apps' },
     'coins.routes.js': { '/purchase': 'apps; Play verification', '/spend': 'apps; optional token', '/award': 'iOS; one fixed reward per account' },
     'dailyPuzzles.routes.js': { '/register-fcm-token': 'apps' },
+    'dailyStreak.routes.js': { '/solve': 'own sign-in, checked in the handler', '/import': 'own sign-in, checked in the handler' },
     'feedback.routes.js': { '/submit-feedback': 'Android', '/submit-rating': 'iOS' },
     'gameCreation.routes.js': {
         '/generate': 'apps, web', '/save': 'apps, web', '/:gameId/difficulty/:level/generate': 'apps', '/:gameId/tweak': 'apps; owner id check',
