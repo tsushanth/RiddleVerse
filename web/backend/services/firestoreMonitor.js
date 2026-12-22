@@ -8,6 +8,9 @@
 // poll: 3 series per poll, one poll per 10 minutes while a machine is running = at most about 13,000 series a month. Free.
 // Needs: the service account in FIREBASE_SERVICE_ACCOUNT_KEY to hold roles/monitoring.viewer (free). Without it the status is
 // 'forbidden', one alert a day says what to grant, and the server's own counters keep working alone.
+// timeSeries.list also needs billing on the project. The Firebase project has none on purpose (free tier only), and Google answers
+// 403 "requires billing to be enabled" even with the role held. That is a known, accepted state, not a failure: status
+// 'billing_disabled', one log line, no failure report, retried once a day (2026-12-21: it had sent ~90 reports a day).
 import { pacificDayStart, pacificDay } from '../utils/firestoreGateway.js';
 
 export const METRICS = Object.freeze({
@@ -40,7 +43,7 @@ export function buildUrl(projectId, metricType, startMs, endMs) {
 
 export function createMonitor({
   projectId, getAccessToken, fetchFn = fetch, usage, alertOnce = () => {}, now = Date.now,
-  pollMs = 10 * 60_000, retryMs = 60 * 60_000, timeoutMs = 10_000,
+  pollMs = 10 * 60_000, retryMs = 60 * 60_000, billingRetryMs = 24 * 60 * 60_000, timeoutMs = 10_000, log = console,
 } = {}) {
   const st = { status: projectId && getAccessToken ? 'never' : 'not configured', lastAttemptAt: 0, lastOkAt: 0, lastError: null, last: null, polls: 0, seriesRequested: 0 };
   let inflight = null;
@@ -56,6 +59,12 @@ export function createMonitor({
         st.seriesRequested += 1;
         const res = await fetchFn(buildUrl(projectId, type, start, end), { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(timeoutMs) });
         if (res.status === 403 || res.status === 401) {
+          const body = await res.text().catch(() => '');
+          if (res.status === 403 && /requires billing|billing to be enabled|BILLING_DISABLED/i.test(body)) {
+            if (st.status !== 'billing_disabled') log.warn?.('[firestore-monitor] Cloud Monitoring needs billing on the project; monitor idle, retried daily');
+            st.status = 'billing_disabled'; st.lastError = 'HTTP 403 billing disabled';
+            return null;
+          }
           st.status = 'forbidden'; st.lastError = `HTTP ${res.status}`;
           alertOnce('monitor_forbidden', 'firestore.monitor', 'Firestore usage monitor cannot read Cloud Monitoring: grant the Firebase service account the Monitoring Viewer role (free) to count the app\'s own reads and writes',
             { http: String(res.status) });
@@ -78,7 +87,7 @@ export function createMonitor({
     /** Cheap enough for a hot path (a timestamp compare): starts a poll when one is due. */
     maybeTick() {
       if (inflight || st.status === 'not configured') return;
-      const wait = st.status === 'forbidden' ? retryMs : pollMs;
+      const wait = st.status === 'billing_disabled' ? billingRetryMs : st.status === 'forbidden' ? retryMs : pollMs;
       if (now() - st.lastAttemptAt < wait) return;
       inflight = poll().finally(() => { inflight = null; });
     },
