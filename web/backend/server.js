@@ -87,7 +87,8 @@ import { llm } from './utils/llmUsageInstance.js';
 import { isAdminKey } from './middleware/adminKey.js';
 import { createGameCreationGuard, createWriteRateLimit } from './middleware/gameCreationGuard.js';
 import { registerFcmTokenHandler } from './routes/dailyPuzzles.routes.js';
-import { fcmTokenRegisterLimiter } from './config/middleware.js';
+import { fcmTokenRegisterLimiter, digestPreferenceLimiter } from './config/middleware.js';
+import { createDigestPreferenceHandler } from './routes/pushOptOut.routes.js';
 import { createPlayPagesRouter } from './services/playPages.js';
 import { createPageHitRecorder } from './services/pageHits.js';
 import { createMissingApiRouter } from './middleware/missingApi.js';
@@ -345,6 +346,8 @@ app.use('/api/auth', authLinkRoutes);
 app.use('/api/daily-puzzles', dailyPuzzlesRoutes);
 // Alias: the shipped Android and iOS apps post FCM tokens to /register-fcm-token. Same handler, validation and limiter as the /api/daily-puzzles route.
 app.post('/register-fcm-token', fcmTokenRegisterLimiter, registerFcmTokenHandler);
+// Daily new-game digest off/on, by device token (no sign-in) or by account (verified sign-in). Table push_opt_outs.
+app.post('/api/push-preferences/digest', digestPreferenceLimiter, createDigestPreferenceHandler());
 // Staged push campaign tick, for an external scheduler. Closed without PUSH_CAMPAIGN_TICK_SECRET; sends nothing unless PUSH_CAMPAIGN_ENABLED=true (services/pushCampaign.js).
 app.use('/api/push-campaign', createPushCampaignRouter({ db: supabase, messaging: () => firebaseApp.messaging() }));
 app.use("/api/puzzles", puzzleRoutes);
