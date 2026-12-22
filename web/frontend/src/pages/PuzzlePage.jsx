@@ -241,15 +241,17 @@ export default function PuzzlePage() {
   const fetchPuzzleMutation = useMutation({
     // Image puzzle: Expert and Master cut the picture finer than its stored board (levelGrid.js), whichever source served it
     mutationFn: async () => {
-      const next = await loadNextPuzzle()
-      if (type === 'imagepuzzle') return withLevelGrid(next, difficulty)
       // Number Sequence: a readable server row, else a sequence generated for the chosen level (the server has none today),
-      // so the page never shows the empty placeholder (just ", ?"). An unreadable row is reported and skipped.
+      // so the page never shows the empty placeholder (just ", ?"). An unreadable row is reported and skipped. A failed
+      // server call (a 429 page that is not JSON, no network) also gets a generated sequence instead of onError's placeholder.
       if (type === 'numbersequence') {
+        const next = await loadNextPuzzle().catch(() => null)
         return playableNumberSequence(next, difficulty, {
           onUnreadable: (row) => reportWebFailure('puzzle-data:numbersequence', new Error('unreadable number sequence row skipped'), { puzzleId: row?.puzzleId }),
         })
       }
+      const next = await loadNextPuzzle()
+      if (type === 'imagepuzzle') return withLevelGrid(next, difficulty)
       return next
     },
     onSuccess: (data) => {
