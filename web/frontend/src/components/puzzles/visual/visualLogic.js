@@ -17,9 +17,10 @@
 export const VISUAL_TYPES = ['find_object', 'waldopuzzle', 'find_differences', 'imagequestion', 'imagematch']
 export const isVisualType = (type) => VISUAL_TYPES.includes(String(type || '').toLowerCase())
 
-// Difficulties the server holds rows for, per type (Supabase puzzles table, 2026-12-21).
+// Difficulties the server holds rows for, per type (Supabase puzzles table, 2026-12-21). Find Differences gained Medium
+// and Hard rows on 2026-12-21 (tools/find-differences/generate.py).
 const SERVER_DIFFICULTIES = {
-  find_differences: ['easy'],
+  find_differences: ['easy', 'medium', 'hard'],
   imagematch: ['easy', 'medium'],
   find_object: ['easy', 'medium', 'hard'],
   waldopuzzle: ['easy', 'medium', 'hard'],
