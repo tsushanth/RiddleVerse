@@ -204,6 +204,19 @@ object LinkupRules {
         else s.copy(selected = s.selected + word)
     }
 
+    /**
+     * The board a game opens with. With [gentle], the easiest group is already found, so a first-time player sees what a
+     * solved group looks like and starts with twelve tiles instead of sixteen. Everything else is as normal.
+     */
+    fun openingState(p: LinkupPuzzle, gentle: Boolean): LinkupState {
+        if (!gentle) return LinkupState()
+        val easiest = p.groups.indices.minByOrNull { p.groups[it].tier } ?: return LinkupState()
+        return LinkupState(solved = listOf(easiest))
+    }
+
+    /** The gentle opening is for players who have not won a Linkup game yet. */
+    fun useGentleOpening(flagOn: Boolean, gamesWon: Int): Boolean = flagOn && gamesWon == 0
+
     fun deselectAll(s: LinkupState) = s.copy(selected = emptyList())
 
     fun shuffle(s: LinkupState) = s.copy(shuffle = s.shuffle + 1)
@@ -244,5 +257,28 @@ object LinkupRules {
     /** Groups not found yet, easiest first (revealed when the game is lost). */
     fun unsolvedGroups(p: LinkupPuzzle, s: LinkupState): List<LinkupGroup> =
         p.groups.indices.filter { it !in s.solved }.map { p.groups[it] }.sortedBy { it.tier }
+}
+
+/**
+ * Text size of a Linkup tile. A long word on a narrow phone used to be cut off at the tile edge; the text now shrinks until it
+ * fits, but never below [MIN_SP]: at that size a word that still does not fit wraps onto more lines instead of getting smaller
+ * (the tile is at least 56 dp high). A word that fits at its normal size is drawn exactly as before.
+ */
+object LinkupTileText {
+    const val MIN_SP = 10f
+    const val STEP = 0.92f
+    const val MAX_LINES_WHEN_WRAPPING = 3
+
+    /** The size a tile has always used, by word length. */
+    fun baseSp(wordLength: Int): Float = when { wordLength <= 6 -> 15f; wordLength <= 8 -> 13f; else -> 11f }
+
+    fun sp(wordLength: Int, shrink: Float): Float = (baseSp(wordLength) * shrink).coerceAtLeast(MIN_SP)
+
+    /** True once the size has reached the floor: from then on the word wraps instead of shrinking. */
+    fun wraps(wordLength: Int, shrink: Float): Boolean = baseSp(wordLength) * shrink <= MIN_SP
+
+    /** The shrink factor after a layout: smaller only while the word overflows and the floor is not reached. */
+    fun nextShrink(wordLength: Int, shrink: Float, overflowed: Boolean): Float =
+        if (overflowed && !wraps(wordLength, shrink)) shrink * STEP else shrink
 }
 // --- end linkup ---
