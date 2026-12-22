@@ -128,7 +128,7 @@ export default function ContextStage({ state, step, target, onAct }) {
             </div>
           </div>
         ))}
-        {wrapRegion('difficulty', <DifficultySelector currentLevel={1} onSelect={noop} unlockedLevels={1} />, true)}
+        {wrapRegion('difficulty', <DifficultySelector currentLevel={1} onSelect={noop} />, true)}
         {tally.streak > 0 && wrapRegion('streak', (
           <div className="text-center">
             <span className="bg-orange-500/20 text-orange-400 px-3 py-1 rounded-full text-sm font-medium">
