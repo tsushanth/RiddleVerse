@@ -34,8 +34,12 @@
     "dualCard": "dualcard",
     "dualcard": "dualcard",
     "estimation": "mathestimation",
-    "geography_cities": "trivia",
-    "geography_countries": "trivia",
+    "geographyCities": "geographycities",
+    "geographyCountries": "geographycountries",
+    "geography_cities": "geographycities",
+    "geography_countries": "geographycountries",
+    "geographycities": "geographycities",
+    "geographycountries": "geographycountries",
     "imagePuzzle": "imagepuzzle",
     "imagepuzzle": "imagepuzzle",
     "jumble": "anagram",
@@ -177,6 +181,8 @@
     "wordladder": "WordGame",
     "wordprefix": "WordPrefixPuzzle",
     "wordsearch": "WordSearchPuzzle",
-    "wordsnake": "WordSnakePuzzle"
+    "wordsnake": "WordSnakePuzzle",
+    "geographycities": "GeographyCitiesPuzzle",
+    "geographycountries": "GeographyCountriesPuzzle"
   }
 }

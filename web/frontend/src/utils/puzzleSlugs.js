@@ -8,7 +8,7 @@
 //   sentenceTransitions -> sentencetransitions            the rows are stored under the lower-case name.
 //   multiplechoice -> trivia   the renderer already plays it as Trivia; no rows are stored as 'multiplechoice'.
 //   qa      -> riddles   the free-answer Q&A renderer; no 'qa' rows. Riddles is the free-answer game with content.
-//   (geography_cities and geography_countries are not redirected: their Android map games are being ported to the web.)
+//   (geography_cities and geography_countries are not redirected: they are the City and Country Geography map games.)
 //   daily   -> /daily    'daily' is not a puzzle type; the Daily Challenge lives at /daily.
 export const PUZZLE_SLUG_REDIRECTS = Object.freeze({
   riddle: 'riddles',

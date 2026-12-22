@@ -12,7 +12,7 @@ export const TUTORIAL_SLUGS = [
   // Quiz-style games of the signed-in app; the slug is the PuzzleRenderer key, so aliases (math, synonym, ...) find them.
   'trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle',
   'percentage', 'division', 'subtraction', 'contextswitch',
-  'mathcrossword', 'connotationwords', // phone ports (mathgeo)
+  'mathcrossword', 'connotationwords', 'geographycities', 'geographycountries', // phone ports (mathgeo)
 ]
 const HAS = new Set(TUTORIAL_SLUGS)
 
@@ -23,7 +23,7 @@ const HAS = new Set(TUTORIAL_SLUGS)
 export const TIMED_SLUGS = new Set([
   'trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle',
   'percentage', 'division', 'subtraction', 'contextswitch',
-  'mathcrossword', 'connotationwords', // phone ports (mathgeo)
+  'mathcrossword', 'connotationwords', 'geographycities', 'geographycountries', // phone ports (mathgeo)
 ])
 
 const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^a-z]/g, '')

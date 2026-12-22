@@ -37,4 +37,38 @@ const connotationwords = {
   ],
 }
 
-export const MATHGEO_TUTORIALS = { mathcrossword, connotationwords }
+// Geography: the continent picker as on the real screen (two rows: North America, Europe, Asia / South America, Africa, Oceania).
+export const GEO_CONTINENTS = ['North America', 'Europe', 'Asia', 'South America', 'Africa', 'Oceania']
+const continentBoard = (caption, prompt) => ({ kind: 'quiz', rows: 2, cols: 3, timer: '4:00', caption, prompt, cells: GEO_CONTINENTS.map((v) => ({ v, tone: '' })) })
+const pickEurope = (ok) => ({
+  cell: 1,
+  set: Object.fromEntries(GEO_CONTINENTS.map((_, i) => [i, { tone: i === 1 ? 'right' : 'dim' }])),
+  ok,
+  pointer: 'Tap Europe',
+})
+
+const geographycities = {
+  slug: 'geographycities',
+  title: 'City Geography',
+  board: continentBoard('Question 1 of 8', 'Paris'),
+  steps: [
+    { say: 'City Geography names a city and asks where it is. First choose the continent it is in. A countdown runs for the whole round.', focus: [] },
+    { say: 'Paris is in Europe. Tap Europe.', tap: pickEurope('Correct continent: +25 points. The map of Europe opens, divided into a grid of 6 rows and 8 columns.') },
+    { say: 'Now tap the grid square that holds the city. The right square scores 50 points, a square next to it 45, two squares away 35, and less the further away you tap. Hint marks two squares beside the right one.' },
+    { say: 'A wrong continent scores nothing and the next city comes up. After each city the right square and the city itself are shown. Score at least 60% of the maximum (75 points a city) to win the round.' },
+  ],
+}
+
+const geographycountries = {
+  slug: 'geographycountries',
+  title: 'Country Geography',
+  board: continentBoard('Question 1 of 8', 'France'),
+  steps: [
+    { say: 'Country Geography names a country and asks where it is. First choose the continent it is in. A countdown runs for the whole round.', focus: [] },
+    { say: 'France is in Europe. Tap Europe.', tap: pickEurope('Correct continent: +25 points. The map of Europe opens, divided into a grid of 6 rows and 8 columns.') },
+    { say: 'Now select every grid square the country covers, then press Submit. Tap a square again to take it back, or Clear to start over. Show hints marks the area around the country.' },
+    { say: 'Selecting exactly its squares scores 50 points; most of them, or squares right beside them, still score well. Selecting far more squares than the country covers scores little. Score at least 60% of the maximum (75 points a country) to win the round.' },
+  ],
+}
+
+export const MATHGEO_TUTORIALS = { mathcrossword, connotationwords, geographycities, geographycountries }

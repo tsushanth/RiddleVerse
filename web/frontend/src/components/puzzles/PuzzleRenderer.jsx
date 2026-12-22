@@ -153,8 +153,7 @@ const typeMap = {
   // Misc
   oddoneout: 'trivia',
   uniqueobject: 'uniqueobject',
-  geography_cities: 'trivia',
-  geography_countries: 'trivia',
+  // geography_cities, geography_countries: mathgeo/registry.jsx (phone map games)
 }
 
 const renderers = {

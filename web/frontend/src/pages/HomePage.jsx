@@ -124,6 +124,10 @@ puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', n
 import { classicCategory } from '../components/puzzles/classic/classicRegistry'
 import { knownPuzzleTitle } from '../utils/puzzleTitle.js' // tiles show the same name as the game's page and the phone
 puzzleCategories.push(classicCategory)
+puzzleCategories.push({ id: 'geography', title: 'Geography Games', puzzles: [ // phone ports (mathgeo): phone group "Geography Games"
+  { type: 'geography_cities', name: 'City Geography', icon: Map, color: '#16a34a', description: 'Place cities on world map' },
+  { type: 'geography_countries', name: 'Country Geography', icon: Globe, color: '#0284c7', description: 'Place countries on world map' },
+] })
 
 function getGreeting() {
   const hour = new Date().getHours()
