@@ -119,6 +119,7 @@ puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', n
 
 // --- web classic puzzles (feat/web-puzzles-classic) ---
 import { classicCategory } from '../components/puzzles/classic/classicRegistry'
+import { knownPuzzleTitle } from '../utils/puzzleTitle.js' // tiles show the same name as the game's page and the phone
 puzzleCategories.push(classicCategory)
 
 function getGreeting() {
@@ -275,7 +276,7 @@ export default function HomePage() {
 
                   {/* Text */}
                   <h3 className="font-semibold text-white text-sm leading-tight mb-1">
-                    {puzzle.name}
+                    {knownPuzzleTitle(puzzle.type) || puzzle.name}
                   </h3>
                   <p className="text-white/70 text-xs line-clamp-2">
                     {puzzle.description}

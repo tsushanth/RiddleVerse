@@ -139,7 +139,7 @@ function getCountForType(type) {
 /**
  * Format a raw Supabase puzzle row into the client-expected shape.
  */
-function formatPuzzle(puzzle) {
+export function formatPuzzle(puzzle) {
   return {
     puzzleId: puzzle.puzzleid,
     puzzleType: puzzle.type,
