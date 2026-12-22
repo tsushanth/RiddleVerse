@@ -23,6 +23,30 @@ function toRows(raw) {
   return out.map((r) => (r.length === width ? r : [...r, ...Array(width - r.length).fill('')]))
 }
 
+// Some stored boards were never filled in: about 1,600 small (5x5) generator rows keep "_" in every cell no word uses
+// (e.g. [["O","R","A","L","_"], ...]). Any cell that is not a single letter ("_", "", "-", "?", digits, padding of a short
+// row) gets a filler letter here, so the board reads as a normal word search. The letters come from a generator seeded by
+// the stored text: the same puzzle always shows the same board. The stored rows are not changed.
+const FILLER = 'ABCDEFGHIJKLMNOPRSTUVWY'
+const isLetter = (c) => typeof c === 'string' && /^\p{L}$/u.test(c)
+
+function seededLetters(seedText) {
+  let h = 2166136261
+  for (let i = 0; i < seedText.length; i++) { h ^= seedText.charCodeAt(i); h = Math.imul(h, 16777619) }
+  return () => {
+    h = (h + 0x6d2b79f5) | 0
+    let t = Math.imul(h ^ (h >>> 15), 1 | h)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return FILLER[(((t ^ (t >>> 14)) >>> 0) % FILLER.length)]
+  }
+}
+
+export function fillPlaceholders(grid, seedText = '') {
+  if (grid.every((r) => r.every(isLetter))) return grid
+  const next = seededLetters(String(seedText))
+  return grid.map((r) => r.map((c) => (isLetter(c) ? c : next())))
+}
+
 function toWords(raw) {
   let list = raw
   if (typeof list === 'string') list = list.split(/[,;\n]/)
@@ -49,5 +73,5 @@ export function normalizeWordSearch(question) {
   // a grid too small to hold any of the words cannot be played
   words = words.filter((w) => w.length <= Math.max(grid.length, grid[0].length))
   if (!words.length) return null
-  return { grid, words }
+  return { grid: fillPlaceholders(grid, typeof question === 'string' ? question : JSON.stringify(question ?? '')), words }
 }
