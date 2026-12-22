@@ -34,18 +34,59 @@ export const colorMatchConfig = (level) => {
 
 const pick = (list, rng) => list[Math.floor(rng() * list.length)]
 
+/** Colours that are easy to confuse with each one; used for the harder no-match words at higher levels. */
+export const CM_SIMILAR = {
+  RED: ['ORANGE', 'PINK', 'BROWN'],
+  BLUE: ['PURPLE', 'GREEN'],
+  GREEN: ['YELLOW', 'BLUE'],
+  YELLOW: ['ORANGE', 'GREEN'],
+  PURPLE: ['PINK', 'BLUE'],
+  ORANGE: ['YELLOW', 'RED', 'BROWN'],
+  PINK: ['PURPLE', 'RED'],
+  BROWN: ['ORANGE', 'RED'],
+}
+
+/** At most this many YES (or NO) answers in a row, so a short game never turns into all matches or all no-matches. */
+export const CM_MAX_RUN = 3
+
+const byName = (name) => CM_COLORS.find((c) => c.name === name)
+
 /**
- * generateAdaptiveChallenge. Scenario 0: right word in its own colour (match). 1: right word in another ink (still a match).
- * 2: another colour's word in any ink (no match). Level 1 only uses scenario 0, level 2 scenarios 0-1, higher levels all three.
+ * One challenge. Every level is about half matches and half no-matches, picked at random (the phone's
+ * generateAdaptiveChallenge only ever made matches at its two lowest levels, so Easy and Medium were all YES).
+ * `recent` is the list of earlier isMatch values; after CM_MAX_RUN of the same answer the other kind is forced.
+ *
+ * Difficulty rises with the level:
+ *  - Easy: a match is the word in its own colour; a no-match word is written in its own (different) colour.
+ *  - Medium: inks start to vary (half of the matches use another ink).
+ *  - Hard: matches always use another ink (Stroop); half of the no-match words are a similar hue (RED vs ORANGE).
+ *  - Expert / Master: most no-match words are a similar hue, and often written in the shape's own colour, so the ink
+ *    looks right while the word is wrong.
  */
-export function generateChallenge(level, rng = Math.random) {
-  const { complexityLevel } = colorMatchConfig(level)
+export function generateChallenge(level, rng = Math.random, recent = []) {
+  const { complexityLevel: cx } = colorMatchConfig(level)
   const shape = pick(CM_COLORS, rng)
   const shapeType = pick(CM_SHAPES, rng)
-  const scenario = complexityLevel === 1 ? 0 : complexityLevel === 2 ? Math.floor(rng() * 2) : Math.floor(rng() * 3)
-  if (scenario === 0) return { shapeColor: shape.hex, shapeColorName: shape.name, shapeType, word: shape.name, ink: shape.hex, isMatch: true }
-  if (scenario === 1) return { shapeColor: shape.hex, shapeColorName: shape.name, shapeType, word: shape.name, ink: pick(CM_COLORS.filter((c) => c.hex !== shape.hex), rng).hex, isMatch: true }
-  return { shapeColor: shape.hex, shapeColorName: shape.name, shapeType, word: pick(CM_COLORS.filter((c) => c.name !== shape.name), rng).name, ink: pick(CM_COLORS, rng).hex, isMatch: false }
+  const base = { shapeColor: shape.hex, shapeColorName: shape.name, shapeType }
+  const others = CM_COLORS.filter((c) => c.name !== shape.name)
+
+  let isMatch = rng() < 0.5
+  const tail = recent.slice(-CM_MAX_RUN)
+  if (tail.length === CM_MAX_RUN && tail.every((m) => m === tail[0])) isMatch = !tail[0]
+
+  if (isMatch) {
+    const otherInk = cx >= 3 || (cx === 2 && rng() < 0.5)
+    return { ...base, word: shape.name, ink: otherInk ? pick(others, rng).hex : shape.hex, isMatch: true }
+  }
+
+  const similarChance = [0, 0, 0, 0.5, 0.7, 0.9][cx]
+  const word = rng() < similarChance ? byName(pick(CM_SIMILAR[shape.name], rng)) : pick(others, rng)
+  let ink
+  if (cx === 1) ink = word.hex // word and ink agree, both clearly another colour
+  else if (cx === 2) ink = rng() < 0.5 ? word.hex : pick(CM_COLORS, rng).hex
+  else if (cx === 3) ink = pick(CM_COLORS, rng).hex
+  else ink = rng() < (cx === 4 ? 0.5 : 0.7) ? shape.hex : pick(CM_COLORS, rng).hex // Stroop lure: ink matches the shape
+  return { ...base, word: word.name, ink, isMatch: false }
 }
 
 export const isRightAnswer = (challenge, saidYes) => saidYes === challenge.isMatch
