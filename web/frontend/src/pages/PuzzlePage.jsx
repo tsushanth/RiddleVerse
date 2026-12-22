@@ -36,6 +36,10 @@ Object.assign(puzzleTypeNames, { linkup: 'Linkup' })
 Object.assign(puzzleTypeNames, { pixellogic: 'Pixel Logic', tubetint: 'Tube Tint', piecepack: 'Piece Pack', crateshift: 'Crate Shift', conduit: 'Conduit' })
 Object.assign(puzzleTypeNames, { trail: 'Trail' }) // web/game-trail
 
+// phone ports (mathgeo)
+import { mathgeoTypeNames, MATHGEO_TYPES } from '../components/puzzles/mathgeo/registry.jsx'
+Object.assign(puzzleTypeNames, mathgeoTypeNames)
+
 // Web puzzle type -> the type its puzzles are stored under, when the two differ (the daily set has none for the web name).
 const STORED_AS = { cryptoword: 'crypto' }
 
@@ -484,7 +488,7 @@ export default function PuzzlePage() {
                       // Don't show raw JSON answers for complex puzzle types that handle their own feedback
                       const selfHandledTypes = ['sudoku','binarygrid','cagemath','signgrid' /* web grid puzzles */,'realorai','which_is_real','synonyms','antonyms','synonymgrouping','antonymballoon','memorystory','memoryretention','memorysquares','memorypreviouspair','memoryprevioussingle','memorysequencing','uniqueobject','colorshapematching','triangledotmemory','symmetry','imagepuzzle','wordsearch','crossword','wordsnake','letterset','wordprefix', ...WORD_PUZZLE_TYPES /* web word puzzles */]
                       const answerStr = typeof puzzle.answer === 'string' ? puzzle.answer : JSON.stringify(puzzle.answer)
-                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' // web classic puzzles, web/game-linkup
+                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' || MATHGEO_TYPES.includes(typeMap[type]) // web classic puzzles, web/game-linkup, phone ports
                       const isJsonAnswer = answerStr.startsWith('{') || answerStr.startsWith('[')
                       if (isSelfHandled || isJsonAnswer) return null
                       return (
@@ -500,7 +504,7 @@ export default function PuzzlePage() {
                     {(() => {
                       const selfHandledTypes = ['sudoku','binarygrid','cagemath','signgrid' /* web grid puzzles */,'realorai','which_is_real','synonyms','antonyms','synonymgrouping','antonymballoon','memorystory','memoryretention','memorysquares','memorypreviouspair','memoryprevioussingle','memorysequencing','uniqueobject','colorshapematching','triangledotmemory','symmetry','imagepuzzle','wordsearch','crossword','wordsnake','letterset','wordprefix', ...WORD_PUZZLE_TYPES /* web word puzzles */]
                       const answerStr = typeof puzzle.answer === 'string' ? puzzle.answer : JSON.stringify(puzzle.answer)
-                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' // web classic puzzles, web/game-linkup
+                      const isSelfHandled = selfHandledTypes.includes(type) || selfHandledTypes.includes(puzzle.puzzleType) || isClassicType(type) || type === 'linkup' || MATHGEO_TYPES.includes(typeMap[type]) // web classic puzzles, web/game-linkup, phone ports
                       const isJsonAnswer = answerStr.startsWith('{') || answerStr.startsWith('[')
                       if (isSelfHandled || isJsonAnswer) return null
                       return (
