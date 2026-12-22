@@ -38,19 +38,45 @@ SPEC = {
     'medium': dict(n=(5, 6), box=(104, 140), slack=4.0, hue=(100, 150), strength=0.9, shape=(0.5, 0.65), sat=0.7),
     # Hard v2 (2026-12-22): boxes sized for the real phone picture (308 px wide: 84-112 px = 14-19 css px), no enlarge,
     # at most one mirror and only on a distinct object in a calm spot, removals filled by Poisson blending.
-    'hard':   dict(n=(7, 8), box=(84, 112), slack=3.0, hue=(70, 110), strength=0.85, shape=(0.5, 0.65), sat=0.6,
+    'hard':   dict(n=(7, 8), box=(84, 112), slack=3.0, hue=(90, 140), strength=0.85, shape=(0.5, 0.65), sat=0.6,
                   clean_remove=True, recolour_max_cover=0.4, recolour_max_ring=0.3),
 }
 EDITS = ['recolour', 'remove', 'add', 'mirror', 'enlarge']
 EDITS_FOR = {'easy': ['recolour', 'remove', 'add', 'recolour', 'remove'], 'medium': EDITS,
              'hard': ['recolour', 'remove', 'add', 'recolour', 'remove', 'mirror']}
 MAX_PER_KIND = {'add': 2, 'enlarge': 2, 'mirror': 2, 'recolour': 3, 'remove': 3}
-MAX_PER_KIND_FOR = {'hard': {'add': 2, 'enlarge': 0, 'mirror': 1, 'recolour': 3, 'remove': 3}}
+MAX_PER_KIND_FOR = {'hard': {'add': 3, 'enlarge': 0, 'mirror': 1, 'recolour': 3, 'remove': 3}}
 # Visibility margin over the validator's floor, per edit: shuffled texture (mirror, enlarge) reads weaker than its pixel count.
 NEED = {'add': 1.3, 'recolour': 1.5, 'remove': 1.5, 'mirror': 2.5, 'enlarge': 2.5}
 SHAPES = ['circle', 'star', 'triangle', 'diamond', 'square']
 COLOUR_NAMES = [(0, 'red'), (30, 'orange'), (55, 'yellow'), (110, 'green'), (180, 'teal'), (220, 'blue'),
                 (275, 'purple'), (320, 'pink'), (360, 'red')]
+
+
+def rgb_to_hsv(a):
+    """Vectorised colorsys.rgb_to_hsv for an (..., 3) array of 0..1 floats."""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mx, mn = a.max(axis=-1), a.min(axis=-1)
+    d = mx - mn
+    s = np.where(mx > 0, d / np.maximum(mx, 1e-12), 0)
+    dd = np.maximum(d, 1e-12)
+    rc, gc, bc = (mx - r) / dd, (mx - g) / dd, (mx - b) / dd
+    h = np.where(r == mx, bc - gc, np.where(g == mx, 2.0 + rc - bc, 4.0 + gc - rc))
+    h = np.where(d > 0, (h / 6.0) % 1.0, 0)
+    return np.stack([h, s, mx], axis=-1)
+
+
+def hsv_to_rgb(a):
+    """Vectorised colorsys.hsv_to_rgb."""
+    h, s, v = a[..., 0], a[..., 1], a[..., 2]
+    i = np.floor(h * 6.0)
+    f = h * 6.0 - i
+    p, q, t = v * (1 - s), v * (1 - s * f), v * (1 - s * (1 - f))
+    i = i.astype(int) % 6
+    r = np.choose(i, [v, q, p, p, t, v])
+    g = np.choose(i, [t, v, v, q, p, p])
+    b = np.choose(i, [p, p, t, v, v, q])
+    return np.stack([r, g, b], axis=-1)
 
 
 def colour_name(hue_deg):
@@ -126,7 +152,7 @@ def edit_recolour(arr, box, rng, spec):
     """Shift the hue of the main coloured object in the box (pixels near the dominant hue of its centre)."""
     x0, y0, x1, y1 = box
     sub = arr[y0:y1, x0:x1] / 255.0
-    hsv = np.array([colorsys.rgb_to_hsv(*p) for p in sub.reshape(-1, 3)]).reshape(sub.shape)
+    hsv = rgb_to_hsv(sub)
     hh, ss, vv = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     h, w = hh.shape
     core = (slice(h // 4, 3 * h // 4), slice(w // 4, 3 * w // 4))
@@ -152,7 +178,7 @@ def edit_recolour(arr, box, rng, spec):
     hsv2 = hsv.copy()
     hsv2[..., 0] = (hh + shift) % 1.0
     hsv2[..., 1] = np.clip(ss * 1.1, 0, 1)
-    out = np.array([colorsys.hsv_to_rgb(*p) for p in hsv2.reshape(-1, 3)]).reshape(sub.shape) * 255
+    out = hsv_to_rgb(hsv2) * 255
     return out, mask, f'Colour changed {where(box)} (now {colour_name((dom + shift) * 360)})'
 
 
@@ -291,6 +317,8 @@ def place_and_edit(base, difficulty, rng):
     attempts = 0
     while len(chosen) < n and attempts < 1500:
         attempts += 1
+        if attempts == 900 and len(chosen) < spec['n'][0] - 4:
+            return None  # this picture offers too few spots; move on
         size = rng.randint(*spec['box'])
         bw, bh = size, int(size * rng.uniform(0.85, 1.15))
         x0 = rng.randint(F.EDGE_MARGIN, F.HALF_W - F.EDGE_MARGIN - bw)
@@ -390,9 +418,12 @@ def main():
     plan = ['easy'] * args.easy + ['medium'] * args.medium + ['hard'] * args.hard
     rows, used, k = [], 0, 0
     for difficulty in plan:
+        if used >= len(pool):
+            print(f'ran out of source pictures after {len(rows)} puzzles', file=sys.stderr)
+            break
         while True:
             if used >= len(pool):
-                sys.exit(f'ran out of source pictures after {len(rows)} puzzles')
+                break
             src = pool[used]
             used += 1
             prng = random.Random(f'{args.seed}:{src}:{difficulty}')

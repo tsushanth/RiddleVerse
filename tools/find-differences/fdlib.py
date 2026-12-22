@@ -31,7 +31,7 @@ DIFF_THRESHOLD = 28                    # per-channel change (0..255) that counts
 MIN_PHONE_AREA = {'easy': 140, 'medium': 60, 'hard': 30}
 # Strongest single change at phone size (0..255, after the eye-blur) each difference must reach, so a small Hard
 # difference is a clear spot rather than a faint smear. Easy and Medium are large enough that area alone decides.
-MIN_PHONE_PEAK = {'easy': 0, 'medium': 0, 'hard': 70}
+MIN_PHONE_PEAK = {'easy': 0, 'medium': 0, 'hard': 55}
 
 
 def to_full_percent(cx, cy):
