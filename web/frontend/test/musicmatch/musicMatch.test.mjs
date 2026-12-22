@@ -79,10 +79,13 @@ test('the screen: samples, shuffled titles, Match, the Deezer credit for a Deeze
   assert.match(itunesOnly, /<audio[^>]*preload="none"/, 'streams on demand, nothing preloaded')
 })
 
-test('the Apple badge links to the playing track\'s trackViewUrl, unmodified artwork with its alt text', () => {
+test('the Apple badge sits under the playing sample, links to its trackViewUrl, unmodified artwork with its alt text', () => {
   const src = fs.readFileSync(path.join(root, 'src/components/puzzles/MusicMatchPuzzle.jsx'), 'utf8')
-  assert.match(src, /credit === 'apple' && playingTrack\?\.clip\?\.link/)
-  assert.match(src, /href=\{playingTrack\.clip\.link\}/)
+  // Inside the sample list item, shown only for the sample that is playing.
+  assert.match(src, /<li key=\{t\.id\}>[\s\S]*?isOn && credit === 'apple' && t\.clip\?\.link[\s\S]*?<\/li>/)
+  assert.match(src, /href=\{t\.clip\.link\}[^>]*data-testid="mm-apple-badge"/)
+  // The Deezer credit lives in the samples panel, not below the fold.
+  assert.match(src, /<\/ul>\s*\{credit === 'deezer' && \(/)
   assert.match(src, /src=\{APPLE_MUSIC_BADGE\} alt="Listen on Apple Music"/)
   assert.doesNotMatch(src, /audioUrl/, 'never plays the stored audio copy')
 })
