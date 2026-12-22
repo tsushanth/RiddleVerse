@@ -2,7 +2,7 @@ import { parseTelegramContext, slugFromContext } from './utils/telegramPlay'
 import { Suspense } from 'react'
 import { lazyWithRetry } from './utils/lazyWithRetry'
 import { Routes, Route, Navigate, useSearchParams, useParams, useLocation } from 'react-router-dom'
-import { canonicalPuzzleSlug } from './utils/puzzleSlugs'
+import { puzzleRedirectPath } from './utils/puzzleSlugs'
 import { useAuth } from './context/AuthContext'
 import { GameProvider } from './context/GameContext'
 import Layout from './components/Layout'
@@ -13,7 +13,6 @@ import LeaderboardPage from './pages/LeaderboardPage'
 import SettingsPage from './pages/SettingsPage'
 import BrowseGamesPage from './pages/BrowseGamesPage'
 import CreateGamePage from './pages/CreateGamePage'
-import DailyChallengePage from './pages/DailyChallengePage'
 import BadgesPage from './pages/BadgesPage'
 import GameLeaderboardPage from './pages/GameLeaderboardPage'
 import CoinShopPage from './pages/CoinShopPage'
@@ -25,6 +24,8 @@ import AdminPage from './pages/AdminPage'
 const PlayIndexPage = lazyWithRetry(() => import('./pages/PlayIndexPage'))
 const PlayGamePage = lazyWithRetry(() => import('./pages/PlayGamePage'))
 const DailyPage = lazyWithRetry(() => import('./pages/DailyPage'))
+// The signed-in /daily reuses the public daily's game, so it loads on demand too.
+const DailyChallengePage = lazyWithRetry(() => import('./pages/DailyChallengePage'))
 
 // Protected route wrapper
 function ProtectedRoute({ children }) {
@@ -56,12 +57,20 @@ function PublicRoute({ children }) {
   return children
 }
 
-// /puzzle/<type>: an old name whose game lives under another slug goes there (see utils/puzzleSlugs.js).
+// /puzzle/<type>: a name with nothing to play under it goes to its game or page (see utils/puzzleSlugs.js).
 function PuzzleRoute() {
   const { type } = useParams()
   const { search } = useLocation()
-  const to = canonicalPuzzleSlug(type)
-  return to ? <Navigate to={`/puzzle/${to}${search}`} replace /> : <PuzzlePage />
+  const to = puzzleRedirectPath(type, search)
+  return to ? <Navigate to={to} replace /> : <PuzzlePage />
+}
+
+// /daily: signed-in players get today's daily inside the app; signed-out visitors get the public, playable /play/daily.
+function DailyRoute() {
+  const { isAuthenticated, loading } = useAuth()
+  if (loading) return <LoadingSpinner />
+  if (!isAuthenticated) return <Navigate to="/play/daily" replace />
+  return <Suspense fallback={<LoadingSpinner />}><DailyChallengePage /></Suspense>
 }
 
 // /play?session_id=<uuid> is the host-controlled AI game session wrapper; plain /play is the public game list.
@@ -122,11 +131,7 @@ export default function App() {
           </ProtectedRoute>
         } />
 
-        <Route path="/daily" element={
-          <ProtectedRoute>
-            <DailyChallengePage />
-          </ProtectedRoute>
-        } />
+        <Route path="/daily" element={<DailyRoute />} />
 
         <Route path="/badges" element={
           <ProtectedRoute>

@@ -1,49 +1,32 @@
 import { motion } from 'framer-motion'
-import { Lock } from 'lucide-react'
 
-const LEVELS = [
-  { level: 1, label: 'Easy', color: 'bg-green-500', textColor: 'text-green-400', cost: 0 },
-  { level: 2, label: 'Medium', color: 'bg-yellow-500', textColor: 'text-yellow-400', cost: 5 },
-  { level: 3, label: 'Hard', color: 'bg-orange-500', textColor: 'text-orange-400', cost: 10 },
-  { level: 4, label: 'Expert', color: 'bg-red-500', textColor: 'text-red-400', cost: 20 },
-  { level: 5, label: 'Master', color: 'bg-purple-500', textColor: 'text-purple-400', cost: 50 },
+// All five levels are open to every player (owner decision 2026-12-21). Levels 2-5 used to carry a price that nothing ever
+// let a player pay, so every web player stayed on Easy.
+export const LEVELS = [
+  { level: 1, label: 'Easy', color: 'bg-green-500' },
+  { level: 2, label: 'Medium', color: 'bg-yellow-500' },
+  { level: 3, label: 'Hard', color: 'bg-orange-500' },
+  { level: 4, label: 'Expert', color: 'bg-red-500' },
+  { level: 5, label: 'Master', color: 'bg-purple-500' },
 ]
 
 // compact: one short row with no card or heading (the image puzzle puts it in the page's header line, so its board fits
-// on screen). Locked levels show a lock and their coin cost at full contrast in both layouts.
-export default function DifficultySelector({ currentLevel = 1, onSelect, unlockedLevels = 1, compact = false }) {
-  const buttons = LEVELS.map(({ level, label, color, cost }) => {
-    const isUnlocked = level <= unlockedLevels
+// on screen).
+export default function DifficultySelector({ currentLevel = 1, onSelect, compact = false }) {
+  const buttons = LEVELS.map(({ level, label, color }) => {
     const isSelected = level === currentLevel
 
     return (
       <motion.button
         key={level}
-        whileTap={isUnlocked ? { scale: 0.95 } : {}}
-        onClick={() => isUnlocked && onSelect(level)}
-        aria-disabled={!isUnlocked}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => onSelect(level)}
         aria-pressed={isSelected}
-        title={isUnlocked ? label : `${label}: unlock for ${cost} coins`}
         className={`relative text-center transition-all ${compact ? 'flex-1 lg:flex-none lg:min-w-[64px] py-1 px-1 lg:px-2 rounded-lg whitespace-nowrap' : 'flex-1 min-w-0 py-2 px-1 rounded-xl'} ${
-          isSelected
-            ? `${color} text-white shadow-lg`
-            : isUnlocked
-            ? 'bg-white/10 hover:bg-white/15 text-white'
-            : 'bg-black/20 border border-white/10 cursor-not-allowed'
+          isSelected ? `${color} text-white shadow-lg` : 'bg-white/10 hover:bg-white/15 text-white'
         }`}
       >
-        <span className={`${compact ? 'text-[11px]' : 'text-xs'} font-semibold flex items-center justify-center gap-0.5 ${isUnlocked ? '' : 'text-white/75'}`}>
-          {!isUnlocked && !compact && <Lock size={10} className="shrink-0 hidden sm:block" aria-hidden="true" />}
-          {label}
-        </span>
-
-        {/* Coin cost for locked levels (the compact row puts the lock here, the card puts it beside the name) */}
-        {!isUnlocked && (
-          <span className={`${compact ? 'text-[10px]' : 'text-[11px]'} font-semibold text-yellow-300 whitespace-nowrap flex items-center justify-center gap-0.5 mt-0.5`}>
-            {compact && <Lock size={9} className="text-yellow-300 shrink-0" aria-hidden="true" />}
-            {cost} coins
-          </span>
-        )}
+        <span className={`${compact ? 'text-[11px]' : 'text-xs'} font-semibold`}>{label}</span>
       </motion.button>
     )
   })

@@ -129,6 +129,7 @@ puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', n
 
 // --- web classic puzzles (feat/web-puzzles-classic) ---
 import { classicCategory } from '../components/puzzles/classic/classicRegistry'
+import { knownPuzzleTitle } from '../utils/puzzleTitle.js' // tiles show the same name as the game's page and the phone
 puzzleCategories.push(classicCategory)
 
 function getGreeting() {
@@ -238,7 +239,7 @@ export default function HomePage() {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.15 }}
-        onClick={() => navigate('/puzzle/trivia')}
+        onClick={() => navigate('/daily')}
         className="w-full glass rounded-2xl p-6 text-left hover:bg-white/20 transition-all group"
       >
         <div className="flex items-center justify-between">
@@ -247,7 +248,7 @@ export default function HomePage() {
               <Timer size={18} />
               <span>Daily Challenge</span>
             </div>
-            <p className="text-white/70 text-sm">Today's fresh puzzles are ready!</p>
+            <p className="text-white/70 text-sm">Today's puzzle is ready. Solve it to keep your streak.</p>
           </div>
           <div className="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
             <Zap className="text-orange-400" size={24} />
@@ -285,7 +286,7 @@ export default function HomePage() {
 
                   {/* Text */}
                   <h3 className="font-semibold text-white text-sm leading-tight mb-1">
-                    {puzzle.name}
+                    {knownPuzzleTitle(puzzle.type) || puzzle.name}
                   </h3>
                   <p className="text-white/70 text-xs line-clamp-2">
                     {puzzle.description}

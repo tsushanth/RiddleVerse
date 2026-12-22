@@ -103,9 +103,10 @@ test('every label the tutorial quotes is on the real screen', () => {
   assert.match(all, /"Correct answer"/)
   assert.match(all, /"1 streak!"/)
   assert.match(all, /A, B, C and D/)
-  // the Difficulty card: Easy first, locked prices 5, 10, 20, 50
-  assert.deepEqual([...diff.matchAll(/cost: (\d+)/g)].map((m) => Number(m[1])), [0, 5, 10, 20, 50])
-  assert.match(all, /5, 10, 20 and 50 coins/)
+  // the Difficulty card: Easy first, every level open (no locks or coin prices)
+  assert.deepEqual([...diff.matchAll(/label: '(\w+)'/g)].map((m) => m[1]), ['Easy', 'Medium', 'Hard', 'Expert', 'Master'])
+  assert.doesNotMatch(diff, /cost|coins|Lock/)
+  assert.match(all, /Medium, Hard, Expert and Master are one tap away/)
   assert.match(diff, /label: 'Easy'/)
   // the answers are lettered A to D by the game
   assert.match(game, /String\.fromCharCode\(65 \+ i\)/)
