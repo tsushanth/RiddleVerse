@@ -1,5 +1,19 @@
 # Deployed releases (Play)
 
+## 2026-12-22 17:05 UTC Web: quiz-web-frontend v128 (PR #342, main 4197907)
+- v127 -> v128 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 4197907, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAFBK00H6748ZM441MD3F68V`. The deployed `web/` tree (b2cad74) equals origin/main's at 4197907. `git log f7d9c73..4197907 -- web` holds only #342. Frontend data only (scenePoints.js). Live bundle `index-Jryhpcj1.js`.
+- #342 adds 304 new Find Object pictures: Medium 137 and Hard 167. The web now has Find Object Medium 148 and Hard 169 pictures, up from 11 and 2.
+  - **How they are made:** composed on this Mac from Noto Emoji 3D sprites (Apache 2.0). No paid API, no Anthropic key.
+  - **How the points are set:** each point is recorded where the target is placed, then confirmed by the OWLv2 pass. The closest pair of targets in any picture is 14.8% apart.
+  - **Hand check:** 30 random pictures (135 points) by eye on zoomed crops: 135 of 135 correct.
+  - **Data:** new Supabase `puzzles` rows, ids 1971023-1971326 (source `composed_sprites_owlv2`, pointsSource `composed-20261222`). They were added as new rows, so the 954 corrected rows are unchanged. The insert trigger also appended them to `puzzle_path`, at the end of the find_object medium and hard chains.
+  - **Images:** `puzzle-images/find-object/find_object_comp_*.jpg`. All 304 return 200.
+- **Live check:** run at 1280x800, 1920x1080 and 390x844, at Medium (Find Object and Find It) and Hard (Find Object).
+  - Every size and game: 10/10 correct clicks registered and ticked, and 5/5 wrong clicks rejected.
+  - All Find Object pictures served were composed rows. 0 server calls, 0 alerts, 0 writes.
+  - Screenshots: `~/Documents/reports/find-image-click-1221/v128-{medium,hard}-*`.
+- **Rollback:** web: `flyctl releases rollback 127 -a quiz-web-frontend`. Data: `tools/scene-points/composed/rollback.sql`, which relinks `puzzle_path` around the rows, then deletes them. It was dry-run inside an aborting block: 0 rows left, 1 chain end per difficulty.
+
 ## 2026-12-22 16:48 UTC Web: quiz-web-frontend v127 (PR #340, main f7d9c73)
 - v126 -> v127, same command and locks as v126, from a clean detached worktree of origin/main f7d9c73. Image `deployment-01MAFABJE9PKG9N20SPQS5A45W`. The deployed `web/` tree (f66acfc) equals origin/main's at f7d9c73. `git log 66319f1..f7d9c73 -- web` holds only #340. Frontend only. Live bundle `index-C_CvIJeb.js`.
 - #340: the v126 live check found that, at 390x844, the credit row was below the fold behind the bottom nav while a clip played. The Apple Music badge now sits under the playing sample's card, and the Deezer credit sits in the Music Samples panel. Frontend `npm test` 766/766.
