@@ -179,7 +179,6 @@ data class GridCell(
     val id: String = "${row}_${col}"
 )
 
-// UPDATED GeographyGridSystem with GPT-4 Vision analyzed mappings
 object GeographyGridSystem {
     // Use consistent 6x8 grid for all continents (from the generated data)
     private val gridDimensions = mapOf(
@@ -191,70 +190,9 @@ object GeographyGridSystem {
         Continent.OCEANIA to Pair(6, 8)
     )
 
-    // Updated mapping from the generated grid data with fallbacks
-    private val cityGridMapping = mapOf(
-        // NORTH_AMERICA
-        "vancouver" to GridCell(2, 2),
-        "los_angeles" to GridCell(3, 3),
-        "mexico_city" to GridCell(4, 3),
-        "guatemala_city" to GridCell(4, 4),
-        "chicago" to GridCell(2, 4),
-        "washington_dc" to GridCell(3, 5),
-        "new_york" to GridCell(3, 5),
-        "toronto" to GridCell(2, 4),
-        "montreal" to GridCell(2, 5),
-        "miami" to GridCell(4, 5),
-
-        // SOUTH_AMERICA
-        "quito" to GridCell(1, 0),
-        "bogota" to GridCell(1, 1),
-        "caracas" to GridCell(0, 2),
-        "lima" to GridCell(2, 1),
-        "santiago" to GridCell(3, 2),
-        "buenos_aires" to GridCell(3, 3),
-        "sao_paulo" to GridCell(3, 5),
-        "rio_janeiro" to GridCell(3, 6), // Fixed key name
-
-        // EUROPE
-        "london" to GridCell(1, 2),
-        "paris" to GridCell(1, 3),
-        "berlin" to GridCell(1, 4),
-        "rome" to GridCell(4, 4),
-        "madrid" to GridCell(4, 1),
-        "amsterdam" to GridCell(3, 3),
-        "vienna" to GridCell(2, 4),
-        "stockholm" to GridCell(2, 5),
-        "prague" to GridCell(3, 4),
-        "barcelona" to GridCell(4, 3),
-        "moscow" to GridCell(2, 7),
-        "athens" to GridCell(5, 5),
-
-        // AFRICA
-        "cairo" to GridCell(0, 5),
-        "lagos" to GridCell(2, 2),
-        "johannesburg" to GridCell(4, 5),
-        "casablanca" to GridCell(0, 1),
-        "nairobi" to GridCell(3, 6),
-        "addis_ababa" to GridCell(2, 6),
-        "cape_town" to GridCell(5, 4),
-        "algiers" to GridCell(0, 2),
-
-        // ASIA
-        "tokyo" to GridCell(1, 5),
-        "beijing" to GridCell(2, 4),
-        "mumbai" to GridCell(3, 2),
-        "shanghai" to GridCell(1, 6),
-        "delhi" to GridCell(3, 2),
-        "seoul" to GridCell(2, 5),
-        "bangkok" to GridCell(3, 4),
-        "singapore" to GridCell(4, 4),
-        "hong_kong" to GridCell(3, 4),
-        "kuala_lumpur" to GridCell(4, 3),
-
-        // OCEANIA
-        "sydney" to GridCell(3, 4),
-        "melbourne" to GridCell(4, 3)
-    )
+    // Answer cells computed from real coordinates for each continent picture (generated: GeographyAnswerData.kt).
+    // The hand-entered cells had Amsterdam south of Paris, Stockholm south of Berlin and Prague south of Vienna.
+    private val cityGridMapping: Map<String, GridCell> = GeographyAnswerData.cityCells
 
     /**
      * Get grid dimensions for a continent
@@ -1102,40 +1040,48 @@ private fun PrecisePlacementScreen(
                     .padding(8.dp)
                     .testTag("placement_board")
             ) {
-                // Continent background image
-                ZoomedContinentView(
-                    continent = continent,
-                    modifier = Modifier.fillMaxSize()
-                )
+                // The picture keeps its proportions (letterboxed); the grid is laid over exactly the picture, so each
+                // cell covers the same part of the map on every screen (GeographyAnswerData: cells computed for this picture)
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .aspectRatio(GeographyAnswerData.pictureAspect(continent))
+                        .testTag("placement_picture")
+                ) {
+                    ZoomedContinentView(
+                        continent = continent,
+                        modifier = Modifier.fillMaxSize()
+                    )
 
-            EnhancedGridOverlay(
-                rows = gridRows,
-                cols = gridCols,
-                selectedCell = selectedGridCell,
-                correctCell = if (showFeedback) correctGrid else null,
-                hintCells = if (showHints) hintCells else emptyList(),
-                acceptableCells = if (showFeedback) GeographyGridSystem.getAcceptableCells(city.id, 1) else emptyList(),
-                onCellSelected = { gridCell ->
-                    // One tap per city: a second tap during the pause used to score again and skip a question
-                    if (!showFeedback && gridResult == null) {
-                        selectedGridCell = gridCell
+                EnhancedGridOverlay(
+                    rows = gridRows,
+                    cols = gridCols,
+                    selectedCell = selectedGridCell,
+                    correctCell = if (showFeedback) correctGrid else null,
+                    hintCells = if (showHints) hintCells else emptyList(),
+                    acceptableCells = if (showFeedback) GeographyGridSystem.getAcceptableCells(city.id, 1) else emptyList(),
+                    onCellSelected = { gridCell ->
+                        // One tap per city: a second tap during the pause used to score again and skip a question
+                        if (!showFeedback && gridResult == null) {
+                            selectedGridCell = gridCell
 
-                        // Use adaptive scoring based on player performance
-                        val result = GeographyGridSystem.calculateAdaptiveScore(
-                            city.id,
-                            gridCell,
-                            playerSuccessRate
-                        )
-                        gridResult = result
+                            // Use adaptive scoring based on player performance
+                            val result = GeographyGridSystem.calculateAdaptiveScore(
+                                city.id,
+                                gridCell,
+                                playerSuccessRate
+                            )
+                            gridResult = result
 
-                        // Trigger feedback and proceed
-                        CoroutineScope(Dispatchers.Main).launch {
-                            delay(2000)
-                            onPlaced(result)
+                            // Trigger feedback and proceed
+                            CoroutineScope(Dispatchers.Main).launch {
+                                delay(2000)
+                                onPlaced(result)
+                            }
                         }
                     }
+                )
                 }
-            )
 
                 // Feedback overlays the board so the layout never shifts
                 androidx.compose.animation.AnimatedVisibility(

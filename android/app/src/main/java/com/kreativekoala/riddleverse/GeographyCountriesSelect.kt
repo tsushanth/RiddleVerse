@@ -85,124 +85,9 @@ object GeographyCountryGridSystem {
         Continent.OCEANIA to Pair(6, 8)
     )
 
-    // Generated mappings from your Vision API script - replace this with the actual output from GeographyCountryGridSystem.kt
-    private val countryGridMapping = mapOf(
-        // NORTH_AMERICA
-        "canada" to listOf(GridCell(0, 2), GridCell(0, 3), GridCell(1, 2), GridCell(1, 3), GridCell(1, 4), GridCell(1, 5)),
-        "united_states" to listOf(GridCell(2, 2), GridCell(2, 3), GridCell(2, 4), GridCell(3, 2), GridCell(3, 3), GridCell(3, 4)),
-        "mexico" to listOf(GridCell(4, 2), GridCell(4, 3), GridCell(5, 2), GridCell(5, 3)),
-        "guatemala" to listOf(GridCell(5, 4)),
-        "belize" to listOf(GridCell(5, 5)),
-        "honduras" to listOf(GridCell(5, 6)),
-        "el_salvador" to listOf(GridCell(5, 7)),
-        "nicaragua" to listOf(GridCell(4, 5)),
-        "costa_rica" to listOf(GridCell(4, 6)),
-        "panama" to listOf(GridCell(4, 7)),
-        "jamaica" to listOf(GridCell(3, 1)),
-        "cuba" to listOf(GridCell(2, 1), GridCell(2, 2)),
-        "haiti" to listOf(GridCell(3, 0)),
-        "dominican_republic" to listOf(GridCell(3, 1)),
-        "bahamas" to listOf(GridCell(2, 0)),
-        "barbados" to listOf(GridCell(3, 2)),
-        "trinidad_and_tobago" to listOf(GridCell(4, 0)),
-
-        // SOUTH_AMERICA
-        "brazil" to listOf(GridCell(1, 3), GridCell(1, 4), GridCell(1, 5), GridCell(2, 3), GridCell(2, 4), GridCell(2, 5), GridCell(3, 3), GridCell(3, 4)),
-        "argentina" to listOf(GridCell(3, 3), GridCell(3, 4), GridCell(4, 3), GridCell(4, 4), GridCell(5, 3)),
-        "chile" to listOf(GridCell(3, 2), GridCell(4, 2), GridCell(5, 2)),
-        "peru" to listOf(GridCell(2, 2), GridCell(3, 2)),
-        "colombia" to listOf(GridCell(1, 2), GridCell(2, 2)),
-        "venezuela" to listOf(GridCell(1, 1), GridCell(1, 2)),
-        "ecuador" to listOf(GridCell(2, 1)),
-        "bolivia" to listOf(GridCell(3, 3), GridCell(3, 4)),
-        "paraguay" to listOf(GridCell(4, 4)),
-        "uruguay" to listOf(GridCell(5, 4)),
-        "guyana" to listOf(GridCell(1, 3)),
-        "suriname" to listOf(GridCell(1, 4)),
-
-        // EUROPE
-        "russia" to listOf(GridCell(0, 5), GridCell(0, 6), GridCell(1, 5), GridCell(1, 6)),
-        "germany" to listOf(GridCell(2, 3), GridCell(2, 4)),
-        "united_kingdom" to listOf(GridCell(2, 2)),
-        "france" to listOf(GridCell(3, 2), GridCell(3, 3)),
-        "italy" to listOf(GridCell(3, 4), GridCell(4, 4)),
-        "spain" to listOf(GridCell(4, 2), GridCell(4, 3)),
-        "poland" to listOf(GridCell(2, 5)),
-        "romania" to listOf(GridCell(3, 5)),
-        "netherlands" to listOf(GridCell(2, 3)),
-        "belgium" to listOf(GridCell(3, 3)),
-        "greece" to listOf(GridCell(4, 5)),
-        "portugal" to listOf(GridCell(4, 2)),
-        "sweden" to listOf(GridCell(1, 3)),
-        "norway" to listOf(GridCell(1, 2)),
-        "finland" to listOf(GridCell(1, 4)),
-        "ukraine" to listOf(GridCell(2, 6)),
-        "czech_republic" to listOf(GridCell(3, 4)),
-        "hungary" to listOf(GridCell(3, 5)),
-        "austria" to listOf(GridCell(3, 4)),
-        "switzerland" to listOf(GridCell(3, 3)),
-        "bulgaria" to listOf(GridCell(4, 5)),
-        "serbia" to listOf(GridCell(4, 4)),
-        "croatia" to listOf(GridCell(4, 4)),
-        "ireland" to listOf(GridCell(2, 1)),
-
-        // AFRICA
-        "nigeria" to listOf(GridCell(2, 3), GridCell(2, 4)),
-        "egypt" to listOf(GridCell(1, 5), GridCell(1, 6)),
-        "south_africa" to listOf(GridCell(4, 4), GridCell(5, 4)),
-        "morocco" to listOf(GridCell(0, 2)),
-        "algeria" to listOf(GridCell(1, 2), GridCell(1, 3)),
-        "kenya" to listOf(GridCell(3, 5)),
-        "ethiopia" to listOf(GridCell(2, 5)),
-        "tanzania" to listOf(GridCell(3, 5), GridCell(3, 6)),
-        "libya" to listOf(GridCell(1, 4)),
-        "sudan" to listOf(GridCell(2, 4), GridCell(2, 5)),
-        "ghana" to listOf(GridCell(2, 2)),
-        "madagascar" to listOf(GridCell(4, 5)),
-        "democratic_republic_of_congo" to listOf(GridCell(3, 4)),
-        "angola" to listOf(GridCell(4, 3)),
-        "zambia" to listOf(GridCell(4, 4)),
-        "mozambique" to listOf(GridCell(4, 5)),
-        "cameroon" to listOf(GridCell(2, 3)),
-        "ivory_coast" to listOf(GridCell(2, 2)),
-        "mali" to listOf(GridCell(1, 2)),
-        "niger" to listOf(GridCell(1, 3)),
-        "chad" to listOf(GridCell(2, 4)),
-
-        // ASIA
-        "china" to listOf(GridCell(1, 3), GridCell(1, 4), GridCell(2, 3), GridCell(2, 4)),
-        "india" to listOf(GridCell(2, 3), GridCell(3, 3)),
-        "japan" to listOf(GridCell(1, 6)),
-        "indonesia" to listOf(GridCell(3, 5), GridCell(4, 5)),
-        "thailand" to listOf(GridCell(2, 4)),
-        "iran" to listOf(GridCell(2, 2)),
-        "turkey" to listOf(GridCell(1, 1)),
-        "saudi_arabia" to listOf(GridCell(3, 2)),
-        "pakistan" to listOf(GridCell(2, 3)),
-        "afghanistan" to listOf(GridCell(2, 2)),
-        "mongolia" to listOf(GridCell(1, 3)),
-        "south_korea" to listOf(GridCell(1, 5)),
-        "north_korea" to listOf(GridCell(1, 5)),
-        "vietnam" to listOf(GridCell(2, 5)),
-        "philippines" to listOf(GridCell(3, 6)),
-        "malaysia" to listOf(GridCell(3, 5)),
-        "singapore" to listOf(GridCell(3, 5)),
-        "myanmar" to listOf(GridCell(2, 4)),
-        "bangladesh" to listOf(GridCell(2, 4)),
-        "nepal" to listOf(GridCell(2, 3)),
-        "kazakhstan" to listOf(GridCell(1, 2)),
-        "iraq" to listOf(GridCell(2, 1)),
-        "israel" to listOf(GridCell(2, 0)),
-
-        // OCEANIA
-        "australia" to listOf(GridCell(3, 0), GridCell(3, 1), GridCell(3, 2), GridCell(4, 0), GridCell(4, 1), GridCell(4, 2)),
-        "new_zealand" to listOf(GridCell(4, 4), GridCell(4, 5), GridCell(5, 4), GridCell(5, 5)),
-        "papua_new_guinea" to listOf(GridCell(2, 1), GridCell(2, 2)),
-        "fiji" to listOf(GridCell(2, 5)),
-        "solomon_islands" to listOf(GridCell(1, 3), GridCell(1, 4)),
-        "vanuatu" to listOf(GridCell(2, 4)),
-        // Samoa and Tonga are east of 180 degrees, off the Oceania picture: no mapping, so they are never asked.
-    )
+    // Answer cells computed from Natural Earth borders for each continent picture (generated: GeographyAnswerData.kt).
+    // Samoa and Tonga are east of 180 degrees, off the Oceania picture: they have no cells, so they are never asked.
+    private val countryGridMapping: Map<String, List<GridCell>> = GeographyAnswerData.countryCells
 
     fun getGridDimensions(continent: Continent): Pair<Int, Int> {
         return gridDimensions[continent] ?: Pair(6, 8)
@@ -1168,29 +1053,37 @@ private fun CountryPrecisePlacementScreen(
                     .padding(8.dp)
                     .testTag("placement_board")
             ) {
-                // Continent background image
-                ZoomedContinentView(
-                    continent = continent,
-                    modifier = Modifier.fillMaxSize()
-                )
+                // The picture keeps its proportions (letterboxed); the grid is laid over exactly the picture, so each
+                // cell covers the same part of the map on every screen (GeographyAnswerData: cells computed for this picture)
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .aspectRatio(GeographyAnswerData.pictureAspect(continent))
+                        .testTag("placement_picture")
+                ) {
+                    ZoomedContinentView(
+                        continent = continent,
+                        modifier = Modifier.fillMaxSize()
+                    )
 
-            EnhancedCountryMultiSelectGridOverlay(
-                rows = gridRows,
-                cols = gridCols,
-                selectedCells = selectedGridCells,
-                correctCells = if (showFeedback) correctGrids else null,
-                expandedValidArea = if (showHints) expandedValidArea else null,
-                isSelectionMode = isSelectionMode,
-                onCellToggled = { gridCell ->
-                    if (isSelectionMode) {
-                        selectedGridCells = if (selectedGridCells.contains(gridCell)) {
-                            selectedGridCells - gridCell
-                        } else {
-                            selectedGridCells + gridCell
+                EnhancedCountryMultiSelectGridOverlay(
+                    rows = gridRows,
+                    cols = gridCols,
+                    selectedCells = selectedGridCells,
+                    correctCells = if (showFeedback) correctGrids else null,
+                    expandedValidArea = if (showHints) expandedValidArea else null,
+                    isSelectionMode = isSelectionMode,
+                    onCellToggled = { gridCell ->
+                        if (isSelectionMode) {
+                            selectedGridCells = if (selectedGridCells.contains(gridCell)) {
+                                selectedGridCells - gridCell
+                            } else {
+                                selectedGridCells + gridCell
+                            }
                         }
                     }
+                )
                 }
-            )
 
                 // Feedback overlays the board so the layout never shifts
                 androidx.compose.animation.AnimatedVisibility(

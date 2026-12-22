@@ -3,12 +3,15 @@
 //   - one map per continent: every country's land inside the box, clipped to it, simplified, in board units
 //     (800 wide; height from the box's real proportions at its middle latitude, plotted plate carree like the phone's grid);
 //   - each quiz country's correct cells on the phone's 6 x 8 grid, worked out from how much of each cell it covers.
-// Run: node scripts/build-geography-maps.mjs <path to ne_50m_admin_0_countries.geojson>
+// With --phone it also writes the Android app's answer cells (see phoneAnswers below).
+// Run: node scripts/build-geography-maps.mjs <path to ne_50m_admin_0_countries.geojson> [--phone]
 // Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson
 import fs from 'node:fs'
+import crypto from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { BOUNDS, COUNTRIES, CONTINENTS, GRID_ROWS, GRID_COLS, cellOf } from '../src/components/puzzles/mathgeo/geographyData.js'
+import { BOUNDS, COUNTRIES, CITIES, CONTINENTS, GRID_ROWS, GRID_COLS, cellOf } from '../src/components/puzzles/mathgeo/geographyData.js'
+import { parseDrawable, toPicture } from './phonePictureWarp.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.resolve(here, '../src/components/puzzles/mathgeo/geographyMaps.json')
@@ -145,3 +148,94 @@ fs.writeFileSync(OUT, JSON.stringify(out))
 const kb = (fs.statSync(OUT).size / 1024).toFixed(0)
 console.log(`wrote ${path.relative(process.cwd(), OUT)} (${kb} KB)`)
 for (const [k, v] of Object.entries(out.continents)) console.log(`  ${k}: ${v.width}x${v.height}, ${v.features.length} countries, ${(JSON.stringify(v).length / 1024).toFixed(0)} KB`)
+
+// ---------------------------------------------------------------------------------------------------------------------
+// --phone: the Android app's answer cells. The phone draws its own clip-art continent pictures (res/drawable/<continent>.xml),
+// which are not on the phone's latitude/longitude boxes and match no world projection. Each picture is georeferenced from
+// control points (phoneControlPoints.json, next to this script) with a thin-plate spline (phonePictureWarp.mjs), and every
+// cell is worked out against that picture, on the grid the phone lays exactly over the picture. Writes:
+//   android/app/src/main/java/com/kreativekoala/riddleverse/GeographyAnswerData.kt   (used by the app; generated, do not edit)
+//   android/app/src/test/resources/geography/phone-answer-cells.json                (the same data, read by GeographyAnswerDataTest)
+if (process.argv.includes('--phone')) phoneAnswers()
+
+function phoneAnswers() {
+  const repo = path.resolve(here, '../../..')
+  const drawables = path.join(repo, 'android/app/src/main/res/drawable')
+  const KT = path.join(repo, 'android/app/src/main/java/com/kreativekoala/riddleverse/GeographyAnswerData.kt')
+  const JSON_OUT = path.join(repo, 'android/app/src/test/resources/geography/phone-answer-cells.json')
+  const FILES = { NORTH_AMERICA: 'north_america', SOUTH_AMERICA: 'south_america', EUROPE: 'europe', AFRICA: 'africa', ASIA: 'asia', OCEANIA: 'oceania' }
+  const CONTROL = JSON.parse(fs.readFileSync(path.join(here, 'phoneControlPoints.json'), 'utf8'))
+  const NOT_ON_PHONE = new Set(['samoa', 'tonga']) // east of 180 degrees, off the Oceania picture
+  // Asia's picture runs past 180 degrees (Chukotka): like Oceania, longitudes west of 100 W are read as +360 there.
+  const wrapPhone = (cont, ring) => ((cont === 'OCEANIA' || cont === 'ASIA') && Math.max(...ring.map((p) => p[0])) < -100 ? ring.map(([x, y]) => [x + 360, y]) : ring)
+  const wrapped = (cont, f) => polygonsOf(f).map((poly) => poly.map((r) => wrapPhone(cont, r)))
+  const pictures = {}
+  for (const [cont, file] of Object.entries(FILES)) {
+    const xml = fs.readFileSync(path.join(drawables, `${file}.xml`), 'utf8')
+    const pic = parseDrawable(xml)
+    if (!CONTROL[cont] || CONTROL[cont].length < 8) throw new Error(`${cont}: needs at least 8 control points in phoneControlPoints.json`)
+    pictures[cont] = {
+      drawable: `${file}.xml`, sha256: crypto.createHash('sha256').update(xml).digest('hex'), width: pic.width, height: pic.height,
+      warp: { width: pic.width, height: pic.height, points: CONTROL[cont].map(({ lon, lat, x, y }) => ({ lon, lat, x, y })) },
+    }
+  }
+  const at = (cont, lon, lat) => {
+    const [fx, fy] = toPicture(pictures[cont].warp, lon, lat)
+    const clamp = (v, n) => Math.min(n - 1, Math.max(0, Math.floor(v * n)))
+    return [clamp(fy, GRID_ROWS), clamp(fx, GRID_COLS)]
+  }
+  const cities = {}
+  for (const c of CITIES) cities[c.id] = at(c.continent, c.lon, c.lat)
+  const countries = {}
+  for (const c of COUNTRIES) {
+    if (NOT_ON_PHONE.has(c.id)) continue
+    const warp = pictures[c.continent].warp
+    const f = byA3.get(c.a3)
+    // rings in picture fractions (0..1); coverage sampled on the picture's own grid
+    const rings = wrapped(c.continent, f).flat().map((r) => r.map(([lon, lat]) => toPicture(warp, lon, lat))).map((r) => ({ r, box: ringBox(r) }))
+    const cover = []
+    for (let row = 0; row < GRID_ROWS; row++) for (let col = 0; col < GRID_COLS; col++) {
+      let hit = 0
+      for (let i = 0; i < SAMPLES; i++) for (let j = 0; j < SAMPLES; j++) {
+        const x = (col + (j + 0.5) / SAMPLES) / GRID_COLS, y = (row + (i + 0.5) / SAMPLES) / GRID_ROWS
+        let inside = false
+        for (const { r, box } of rings) if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inRing(x, y, r)) inside = !inside
+        if (inside) hit++
+      }
+      cover.push({ row, col, frac: hit / (SAMPLES * SAMPLES) })
+    }
+    let cells = cover.filter((x) => x.frac >= COVER_MIN)
+    if (!cells.length) {
+      const best = cover.reduce((a, x) => (x.frac > a.frac ? x : a))
+      cells = best.frac > 0 ? [best] : [(() => { const [row, col] = at(c.continent, f.properties.LABEL_X, f.properties.LABEL_Y); return { row, col } })()]
+    }
+    countries[c.id] = cells.map((x) => [x.row, x.col])
+  }
+  const data = { source: out.source, generator: 'web/frontend/scripts/build-geography-maps.mjs --phone', grid: [GRID_ROWS, GRID_COLS], pictures: Object.fromEntries(Object.entries(pictures).map(([k, p]) => [k, { drawable: p.drawable, sha256: p.sha256, width: p.width, height: p.height, controlPoints: p.warp.points.length }])), cities, countries }
+  fs.mkdirSync(path.dirname(JSON_OUT), { recursive: true })
+  fs.writeFileSync(JSON_OUT, JSON.stringify(data, null, 1) + '\n')
+  const cell = ([r, c]) => `GridCell(${r}, ${c})`
+  const kt = `// GENERATED by web/frontend/scripts/build-geography-maps.mjs --phone. Do not edit by hand: rerun the script.
+// Answer cells for City Geography and Country Geography on each continent picture's 6 x 8 grid, worked out from
+// Natural Earth (public domain) through each picture's control-point warp. GeographyAnswerDataTest checks this file against
+// src/test/resources/geography/phone-answer-cells.json, written by the same run.
+package com.kreativekoala.riddleverse
+
+internal object GeographyAnswerData {
+    /** Width / height of each continent picture (its drawable's viewport); the grid is laid over exactly this area. */
+    fun pictureAspect(continent: Continent): Float = when (continent) {
+${Object.entries(pictures).map(([k, p]) => `        Continent.${k} -> ${p.width}f / ${p.height}f`).join('\n')}
+    }
+
+    val cityCells: Map<String, GridCell> = mapOf(
+${Object.entries(cities).map(([id, c]) => `        "${id}" to ${cell(c)},`).join('\n')}
+    )
+
+    val countryCells: Map<String, List<GridCell>> = mapOf(
+${Object.entries(countries).map(([id, cs]) => `        "${id}" to listOf(${cs.map(cell).join(', ')}),`).join('\n')}
+    )
+}
+`
+  fs.writeFileSync(KT, kt)
+  console.log(`wrote ${path.relative(repo, KT)} and ${path.relative(repo, JSON_OUT)}: ${Object.keys(cities).length} cities, ${Object.keys(countries).length} countries`)
+}
