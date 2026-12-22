@@ -80,6 +80,7 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     }
 
     var timeLeft by remember { mutableStateOf(currentDifficultyLevel.timeLimit) }
+    val clockCarryMs = remember { longArrayOf(0L) } // running time not yet taken off timeLeft
     var isPaused by remember { mutableStateOf(false) }
     var currentHearts by remember { mutableStateOf(currentDifficultyLevel.livesAllowed) }
     var gameCompleted by remember { mutableStateOf(false) }
@@ -292,9 +293,13 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     // 30 s, so the level could not be finished (fixed in 206).
     LaunchedEffect(gameStarted, isPaused, gameCompleted, showFeedback) {
         if (colorMatchClockRuns(gameStarted, isPaused, gameCompleted, showFeedback)) {
+            // Tick in 100 ms steps and keep the part-second across restarts, so pausing for
+            // feedback after each answer never throws running time away.
             while (timeLeft > 0) {
-                delay(1000)
-                timeLeft--
+                delay(COLOR_MATCH_TICK_MS)
+                val (carry, seconds) = advanceColorMatchClock(clockCarryMs[0], COLOR_MATCH_TICK_MS)
+                clockCarryMs[0] = carry
+                if (seconds > 0) timeLeft = maxOf(0, timeLeft - seconds)
             }
             if (timeLeft == 0) {
                 // Time's up - record poor performance
@@ -684,6 +689,14 @@ data class AdaptiveColorShapeConfig(
 )
 
 /** The Color Shape Match countdown runs only while a challenge is waiting for an answer. */
+internal const val COLOR_MATCH_TICK_MS = 100L
+
+/** Adds running time to the part-second carry; returns the new carry and the whole seconds to take off the clock. */
+internal fun advanceColorMatchClock(carryMs: Long, elapsedMs: Long): Pair<Long, Int> {
+    val total = carryMs + elapsedMs
+    return Pair(total % 1000L, (total / 1000L).toInt())
+}
+
 internal fun colorMatchClockRuns(gameStarted: Boolean, isPaused: Boolean, gameCompleted: Boolean, showingFeedback: Boolean): Boolean =
     gameStarted && !isPaused && !gameCompleted && !showingFeedback
 

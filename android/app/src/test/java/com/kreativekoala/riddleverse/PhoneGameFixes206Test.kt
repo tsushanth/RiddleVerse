@@ -103,6 +103,24 @@ class PhoneGameFixes206Test {
     }
 
     @Test
+    fun colorMatchClockKeepsPartSecondsAcrossFeedbackPauses() {
+        // Three answers of 400 ms running time each must cost 1 s, not 0 (the restart used to drop part-seconds).
+        var carry = 0L
+        var taken = 0
+        repeat(3) {
+            repeat(4) {
+                val (c, s) = advanceColorMatchClock(carry, COLOR_MATCH_TICK_MS)
+                carry = c; taken += s
+            }
+        }
+        assertEquals(1, taken)
+        assertEquals(200L, carry)
+        assertEquals(Pair(500L, 2), advanceColorMatchClock(700L, 1800L))
+        val screen = File(src, "AdaptiveColorShapeMatchingPuzzleScreen.kt").readText()
+        assertTrue(screen.contains("advanceColorMatchClock(clockCarryMs[0], COLOR_MATCH_TICK_MS)"))
+    }
+
+    @Test
     fun colorMatchExpertIsFinishableOnlyWithThePause() {
         val expert = DifficultyManager().getPuzzleConfig("colorShapeMatching")!!.levels.last()
         val challenges = generateAdaptiveColorShapeConfig(expert).totalChallenges
