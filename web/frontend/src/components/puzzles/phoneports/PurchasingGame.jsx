@@ -4,12 +4,13 @@ import { CreditCard, Lightbulb } from 'lucide-react'
 import PuzzleTimer from '../PuzzleTimer'
 import { levelOf, phoneLevel, timerString } from './levels.js'
 import { PER_YEAR, frequencyLabel, generatePurchasing, purchasingScore } from './purchasingLogic.js'
-import { EndBanner, GameTitle, Hearts, ScorePill } from './ui.jsx'
+import { EndBanner, GameTitle, Hearts, ScorePill, useLater } from './ui.jsx'
 
 const fmt = (n) => n.toLocaleString('en-US')
 
 // Named like the component it replaces, so the renderer registry keeps its name.
 export default function SubscriptionPuzzle({ puzzle, onAnswer }) {
+  const later = useLater(puzzle?.puzzleId)
   const level = levelOf(puzzle?.difficulty)
   const cfg = phoneLevel(level)
   const [q, setQ] = useState(() => generatePurchasing(level))
@@ -35,7 +36,7 @@ export default function SubscriptionPuzzle({ puzzle, onAnswer }) {
     const score = correct ? purchasingScore({ level, payment: q.payment, timeSpentSec: Math.round((Date.now() - started.current) / 1000) }) : 0
     setPicked(opt)
     setDone({ correct, score })
-    setTimeout(() => onAnswer(correct, `$${opt}`), 1200)
+    later(() => onAnswer(correct, `$${opt}`), 1200)
   }
 
   return (

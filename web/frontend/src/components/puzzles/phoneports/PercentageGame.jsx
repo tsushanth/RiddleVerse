@@ -4,12 +4,13 @@ import { Percent, Delete, Check } from 'lucide-react'
 import PuzzleTimer from '../PuzzleTimer'
 import { levelOf, phoneLevel, timerString } from './levels.js'
 import { generatePercentage, percentageScore } from './percentageLogic.js'
-import { EndBanner, GameTitle, Hearts, ScorePill } from './ui.jsx'
+import { EndBanner, GameTitle, Hearts, ScorePill, useLater } from './ui.jsx'
 
 const used = new Set() // no repeated question in this page session (the phone keeps one per generator)
 
 // Named like the component it replaces, so the renderer registry keeps its name.
 export default function PercentagePuzzle({ puzzle, onAnswer }) {
+  const later = useLater(puzzle?.puzzleId)
   const level = levelOf(puzzle?.difficulty)
   const cfg = phoneLevel(level)
   const [q, setQ] = useState(() => generatePercentage(level, Math.random, used))
@@ -31,7 +32,7 @@ export default function PercentagePuzzle({ puzzle, onAnswer }) {
     const timeSpentSec = Math.round((Date.now() - started.current) / 1000)
     const score = percentageScore({ correct, answer: q.answer, guess: Number.isFinite(guess) ? guess : 0, percentage: q.percentage, timeSpentSec, level })
     setDone({ correct, score })
-    setTimeout(() => onAnswer(correct, String(Number.isFinite(guess) ? guess : '')), 900)
+    later(() => onAnswer(correct, String(Number.isFinite(guess) ? guess : '')), 900)
   }
 
   const press = (d) => { if (!done && input.length < 8) setInput((s) => s + d) }

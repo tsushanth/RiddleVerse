@@ -6,7 +6,7 @@ import PuzzleTimer from '../PuzzleTimer'
 import { PuzzleDataProblem } from '../PuzzleFallback'
 import { levelOf, timerString } from './levels.js'
 import { blurAt, checkReveal, parseRevealRow, revealScore, wrongMessage } from './revealLogic.js'
-import { EndBanner, GameTitle, ScorePill } from './ui.jsx'
+import { EndBanner, GameTitle, ScorePill, useLater } from './ui.jsx'
 
 // The rows the phone plays are stored as 'progressiverevelation' (clues + a stored picture with blur steps).
 async function loadRow() {
@@ -17,6 +17,7 @@ async function loadRow() {
 
 // Named like the component it replaces, so the renderer registry keeps its name.
 export default function ProgressiveRevealPuzzle({ puzzle, onAnswer }) {
+  const later = useLater(puzzle?.puzzleId)
   const level = levelOf(puzzle?.difficulty)
   const [row, setRow] = useState(() => parseRevealRow(puzzle))
   const [failed, setFailed] = useState(false)
@@ -47,7 +48,7 @@ export default function ProgressiveRevealPuzzle({ puzzle, onAnswer }) {
 
   const finish = (won, score, text) => {
     setDone({ won, score, text })
-    setTimeout(() => onAnswer(won, input || text, !won && text.startsWith('Answer revealed')), 3000)
+    later(() => onAnswer(won, input || text, !won && text.startsWith('Answer revealed')), 3000)
   }
 
   if (failed) return <PuzzleDataProblem puzzleType="progressiverevelation" puzzle={puzzle} detail="no progressive reveal row from the server" />

@@ -4,13 +4,14 @@ import { Receipt } from 'lucide-react'
 import PuzzleTimer from '../PuzzleTimer'
 import { levelOf, money, phoneLevel, timerString } from './levels.js'
 import { generateTip, tipBubbles, tipLabel, tipScore } from './tipLogic.js'
-import { EndBanner, GameTitle, Hearts, ScorePill } from './ui.jsx'
+import { EndBanner, GameTitle, Hearts, ScorePill, useLater } from './ui.jsx'
 
 const AREA = 320 // play area height, px
 const RISE_SEC = 5 // one bubble crosses the area in 5 s; the four start 1.25 s apart (the phone spaces them a screen apart)
 
 // Named like the component it replaces, so the renderer registry keeps its name.
 export default function TipBubblePuzzle({ puzzle, onAnswer }) {
+  const later = useLater(puzzle?.puzzleId)
   const level = levelOf(puzzle?.difficulty)
   const cfg = phoneLevel(level)
   const [tip, setTip] = useState(() => generateTip(level))
@@ -31,7 +32,7 @@ export default function TipBubblePuzzle({ puzzle, onAnswer }) {
 
   const end = (won, score, label) => {
     setDone({ won, score })
-    setTimeout(() => onAnswer(won, label), 1200)
+    later(() => onAnswer(won, label), 1200)
   }
 
   const tap = (i) => {
@@ -48,7 +49,7 @@ export default function TipBubblePuzzle({ puzzle, onAnswer }) {
     const left = hearts - 1
     setHearts(left)
     if (left <= 0) { end(false, 0, `$${money(b.amount)}`); return }
-    setTimeout(() => { // the phone shows the miss, then sends up new bubbles for the same bill
+    later(() => { // the phone shows the miss, then sends up new bubbles for the same bill
       setBubbles(tipBubbles(tip.correctTip, level)); setRound((r) => r + 1); setPicked(null); shownAt.current = Date.now()
     }, 1200)
   }

@@ -4,7 +4,7 @@ import { Key, Lightbulb, Lock } from 'lucide-react'
 import { PuzzleDataProblem } from '../PuzzleFallback'
 import { levelOf, unifiedScore } from './levels.js'
 import { CRYPTO_HEARTS, authorOf, buildCrypto, initialMapping, isSolved, letterOfNumber, selectableNumbers, stillLocked } from './cryptoLogic.js'
-import { EndBanner, GameTitle, Hearts, ScorePill } from './ui.jsx'
+import { EndBanner, GameTitle, Hearts, ScorePill, useLater } from './ui.jsx'
 
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM']
 const hasQuote = (p) => typeof p?.question === 'string' && /[A-Za-z]{3}/.test(p.question)
@@ -18,6 +18,7 @@ async function loadQuote() {
 
 // Named like the component it replaces, so the renderer registry keeps its name.
 export default function CryptowordPuzzle({ puzzle, onAnswer }) {
+  const later = useLater(puzzle?.puzzleId)
   const level = levelOf(puzzle?.difficulty)
   const [row, setRow] = useState(() => (hasQuote(puzzle) ? puzzle : null))
   const [failed, setFailed] = useState(false)
@@ -55,7 +56,7 @@ export default function CryptowordPuzzle({ puzzle, onAnswer }) {
 
   const finish = (won, score) => {
     setDone({ won, score })
-    setTimeout(() => onAnswer(won, won ? 'solved' : 'out of hearts'), 1500)
+    later(() => onAnswer(won, won ? 'solved' : 'out of hearts'), 1500)
   }
 
   const place = (letter) => {

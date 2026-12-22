@@ -21,7 +21,7 @@ export function parseRevealRow(puzzle) {
   return {
     correctAnswer,
     clues,
-    category: String(q.category || 'general'),
+    category: String(q.category || 'general').replace(/_+/g, ' ').trim(), // stored as famous_people; shown as words
     imageUrl: typeof image.url === 'string' && /^https:\/\//.test(image.url) ? image.url : '',
     blurLevels,
     totalSteps: Number(flow.totalSteps) || 5,

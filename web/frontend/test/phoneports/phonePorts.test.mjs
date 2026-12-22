@@ -154,6 +154,9 @@ test('Progressive Reveal: reads the stored row, blur per step, answer checks and
   assert.equal(r.timeLimitSec, 300)
   assert.match(r.imageUrl, /^https:\/\/.*supabase/)
   assert.deepEqual([1, 2, 3, 4, 5].map((s) => blurAt(r, s)), [25, 18, 12, 6, 0])
+  assert.equal(r.category, 'science')
+  const famous = parseRevealRow({ ...ROW, question: ROW.question.replace('"science"', '"famous_people"') })
+  assert.equal(famous.category, 'famous people') // stored with an underscore, shown as words
   assert.equal(parseRevealRow({ question: '{}', answer: '{}' }), null)
   assert.equal(parseRevealRow({ question: '', answer: '' }), null)
 

@@ -1,5 +1,14 @@
 // Small shared pieces for the phone-game ports: the hearts row, the title line and the end-of-game banner.
+import { useCallback, useEffect, useRef } from 'react'
 import { Heart } from 'lucide-react'
+
+// setTimeout that is cancelled when the puzzle changes or the game unmounts, so a delayed onAnswer from the last
+// puzzle never lands on the next one (switching level right after answering used to show the old result).
+export function useLater(resetKey) {
+  const timers = useRef([])
+  useEffect(() => () => { timers.current.forEach(clearTimeout); timers.current = [] }, [resetKey])
+  return useCallback((fn, ms) => { const t = setTimeout(fn, ms); timers.current.push(t); return t }, [])
+}
 
 export function Hearts({ left, total }) {
   return (

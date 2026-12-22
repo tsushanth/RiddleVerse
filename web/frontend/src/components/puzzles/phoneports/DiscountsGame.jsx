@@ -4,12 +4,13 @@ import { Tag } from 'lucide-react'
 import PuzzleTimer from '../PuzzleTimer'
 import { levelOf, money, parseTimerSec } from './levels.js'
 import { DISCOUNT_HEARTS, discountScore, discountTimer, generateDiscounts, toggleSelection } from './discountsLogic.js'
-import { EndBanner, GameTitle, Hearts, ScorePill } from './ui.jsx'
+import { EndBanner, GameTitle, Hearts, ScorePill, useLater } from './ui.jsx'
 
 const used = new Set()
 
 // Named like the component it replaces, so the renderer registry keeps its name.
 export default function DiscountPricePuzzle({ puzzle, onAnswer }) {
+  const later = useLater(puzzle?.puzzleId)
   const level = levelOf(puzzle?.difficulty)
   const timer = discountTimer(level)
   const [game, setGame] = useState(() => generateDiscounts(level, Math.random, used))
@@ -28,7 +29,7 @@ export default function DiscountPricePuzzle({ puzzle, onAnswer }) {
 
   const end = (won, score) => {
     setDone({ won, score })
-    setTimeout(() => onAnswer(won, won ? 'ordered' : 'wrong order'), 1200)
+    later(() => onAnswer(won, won ? 'ordered' : 'wrong order'), 1200)
   }
 
   const tap = (id) => {
@@ -45,7 +46,7 @@ export default function DiscountPricePuzzle({ puzzle, onAnswer }) {
       const left = hearts - 1
       setHearts(left)
       if (left <= 0) end(false, 0)
-      else { setFlash('wrong'); setTimeout(() => { setOrder([]); setFlash(null) }, 1200) }
+      else { setFlash('wrong'); later(() => { setOrder([]); setFlash(null) }, 1200) }
     }
   }
 
