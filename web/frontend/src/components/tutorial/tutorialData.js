@@ -227,6 +227,30 @@ const trail = {
 }
 
 
+// ---- Flow Puzzle: 3x3, two colours; the solution fills every square ----
+// A (red) links 0 and 4 by 0-1-2-5-4; B (blue) links 3 and 8 by 3-6-7-8.
+const fd = (v, tone) => ({ v, tone })
+const flowPuzzle = {
+  slug: 'flowpuzzle',
+  title: 'Flow Puzzle',
+  board: {
+    kind: 'flow', rows: 3, cols: 3,
+    cells: [fd('A', 'c0'), fd('', ''), fd('', ''), fd('B', 'c1'), fd('A', 'c0'), fd('', ''), fd('', ''), fd('', ''), fd('B', 'c1')],
+  },
+  steps: [
+    { say: 'Flow Puzzle has pairs of coloured dots. Link each pair with a line of its own colour. Lines cannot cross, and cannot pass through another colour\u2019s dot.', focus: [0, 4, 3, 8] },
+    {
+      say: 'Drag from a dot, or tap the dot and then tap one square at a time next to the end of the line. Draw the red line from dot A in the top-left corner: right along the top row, then down; the line reaches the other A dot in the centre.',
+      taps: { list: [{ cell: 1, set: { 1: fd('', 'c0') } }, { cell: 2, set: { 2: fd('', 'c0') } }, { cell: 5, set: { 5: fd('', 'c0') } }], ok: 'The red A line is linked: going around the long way leaves the bottom row free for the blue B line.' },
+    },
+    {
+      say: 'Now the blue line from dot B on the left: go down, then right along the bottom row to the other B dot.',
+      taps: { list: [{ cell: 6, set: { 6: fd('', 'c1') } }, { cell: 7, set: { 7: fd('', 'c1') } }], ok: 'Every pair of dots is linked and every square is filled: solved.' },
+    },
+    { say: 'Every board has a solution that fills every square, so edges and corners are good places to start. Link all colours before the timer runs out; finishing faster scores more. Clear all starts over, and Give up shows a solution.' },
+  ],
+}
+
 // ---- Sudoku: 4x4 with 2x2 boxes (cage id = box). Unique solution, every step is a single candidate ----
 // Solution: 1 2 3 4 / 3 4 1 2 / 2 1 4 3 / 4 3 2 1
 const box = (i) => ['A', 'A', 'B', 'B', 'A', 'A', 'B', 'B', 'C', 'C', 'D', 'D', 'C', 'C', 'D', 'D'][i]
@@ -942,7 +966,7 @@ const percentage = typedSum('percentage', 'Percentage', 'Percentage', 'What is 2
 const division = typedSum('division', 'Division', 'Division', '56 \u00f7 7 = ?', true, '8', 'Ask what times 7 makes 56: 7 \u00d7 8 = 56.', 'Division puzzles come out even, so the answer is a whole number.')
 const subtraction = typedSum('subtraction', 'Subtraction', 'Subtraction', '90 - 35 = ?', true, '55', 'Take 35 away from 90: 90 - 30 = 60, then 60 - 5 = 55.', 'Take the numbers away from the first one, left to right.')
 
-export const TUTORIALS = { percentage, division, subtraction, trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, contextswitch: contextSwitch, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder }
+export const TUTORIALS = { percentage, division, subtraction, trivia, mathexpression: mathExpression, numbersequence: numberSequence, anagram, synonymgrouping: synonyms, realorai: realOrAi, memorysquares: memorySquares, memoryprevioussingle: nback, conduit, letterballoons: letterBalloons, codecracker: codeCracker, contextswitch: contextSwitch, riddles, disctower: discTower, tubetint: tubeTint, tilemerge: tileMerge, safesweep: safeSweep, pixellogic: pixelLogic, piecepack: piecePack, crateshift: crateShift, lightflip: lightFlip, cagemath: cageMath, signgrid: signGrid, wordhive: wordHive, linkup, trail, sudoku, binarygrid: binaryGrid, crowns, slidetiles: slideTiles, wordguess: wordGuess, wordladder: wordLadder, flowpuzzle: flowPuzzle }
 Object.assign(TUTORIALS, MATHGEO_TUTORIALS) // phone ports (mathgeo)
 
 // Phone memory games (Memory Pairs, Image Vortex): phoneMemoryTutorials.js
@@ -971,6 +995,10 @@ const POINTERS = {
   disctower: { 1: ['Tap the left peg', 'Tap the middle peg'], 2: ['Tap the left peg', 'Tap the right peg'], 3: ['Tap the middle peg', 'Tap the right peg'] },
   tubetint: { 1: ['Tap the left tube', 'Tap the empty tube on the right'], 2: ['Tap the middle tube', 'Tap the left tube'], 3: ['Tap the middle tube', 'Tap the right tube'] },
   memorysquares: { 1: ['Tap the top middle square', 'Tap the centre square', 'Tap the bottom right square'] },
+  flowpuzzle: {
+    1: ['Tap the square right of dot A', 'Tap the top-right square', 'Tap the square below it'],
+    2: ['Tap the square below dot B', 'Tap the bottom-middle square'],
+  },
 }
 for (const [slug, steps] of Object.entries(POINTERS)) {
   for (const [i, label] of Object.entries(steps)) TUTORIALS[slug].steps[Number(i)].pointer = label

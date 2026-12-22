@@ -8,7 +8,7 @@ import { markHintShown, shouldAutoOpenTutorial, shouldPulseHint } from '../../ut
 export const TUTORIAL_SLUGS = [
   'sudoku', 'binarygrid', 'cagemath', 'signgrid', 'tilemerge', 'slidetiles', 'lightflip', 'safesweep', 'disctower',
   'pixellogic', 'tubetint', 'piecepack', 'crateshift', 'conduit', 'wordguess', 'wordladder', 'letterballoons',
-  'wordhive', 'codecracker', 'riddles', 'linkup', 'trail', 'crowns',
+  'wordhive', 'codecracker', 'riddles', 'linkup', 'trail', 'crowns', 'flowpuzzle',
   // Quiz-style games of the signed-in app; the slug is the PuzzleRenderer key, so aliases (math, synonym, ...) find them.
   'trivia', 'mathexpression', 'numbersequence', 'anagram', 'synonymgrouping', 'realorai', 'memorysquares', 'memoryprevioussingle',
   'percentage', 'division', 'subtraction', 'contextswitch',
