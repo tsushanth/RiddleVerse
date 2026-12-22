@@ -1,0 +1,1118 @@
+{
+ "date": "2026-12-22",
+ "why": "owner bug: \"find differences is showing dots and rectangles even before attempting\". Cause: flat drawn shapes (circle/square/star/triangle/diamond) baked into generated pictures as differences; the page draws no marker before a tap.",
+ "action": "replace the 155 generated rows in place (same ids and puzzleids) with v3 pictures: no drawn shapes; \"Something extra appeared\" copies a real object from the same picture",
+ "ids": "1970868-1971022",
+ "rows": {
+  "easy": 55,
+  "medium": 50,
+  "hard": 50
+ },
+ "generationType": "pillow_local_edits_v3",
+ "untouched": "the 14 original rows",
+ "edit_kinds": {
+  "easy:add": 6,
+  "easy:recolour": 157,
+  "easy:remove": 5,
+  "hard:add": 78,
+  "hard:mirror": 91,
+  "hard:recolour": 183,
+  "hard:remove": 6,
+  "medium:add": 5,
+  "medium:enlarge": 13,
+  "medium:mirror": 93,
+  "medium:recolour": 133,
+  "medium:remove": 12
+ },
+ "backup": "runs/2026-12-22-v3-backup.json",
+ "rollback": "runs/2026-12-22-v3-rollback.sql",
+ "old_images_kept": true,
+ "live_check": "1280x800, 1920x1080, 390x844 x easy/medium/hard on fresh v3 puzzles: 0 markers before a tap; one correct tap -> Found 1/n and one difference marked (ring on both halves); 0 drawn-shape differences",
+ "rows_detail": [
+  {
+   "id": 1970868,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907676499_8f5e87a4.jpg",
+   "new_image": "gen_diff_v3_1797930000000_0d53ad15.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970869,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907677499_0d53ad15.jpg",
+   "new_image": "gen_diff_v3_1797930001000_db93d009.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970870,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907678499_db93d009.jpg",
+   "new_image": "gen_diff_v3_1797930002000_6c56d406.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970871,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907679499_6c56d406.jpg",
+   "new_image": "gen_diff_v3_1797930003000_e223d349.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970872,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907680499_e223d349.jpg",
+   "new_image": "gen_diff_v3_1797930004000_2c5fc91b.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970873,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907681499_c2d5d9c0.jpg",
+   "new_image": "gen_diff_v3_1797930005000_b874f930.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970874,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907682499_2c5fc91b.jpg",
+   "new_image": "gen_diff_v3_1797930006000_e369efd3.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970875,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907683499_b874f930.jpg",
+   "new_image": "gen_diff_v3_1797930007000_a68d38fe.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970876,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907684499_e369efd3.jpg",
+   "new_image": "gen_diff_v3_1797930008000_97273831.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970877,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907685499_a68d38fe.jpg",
+   "new_image": "gen_diff_v3_1797930009000_69dc2dd0.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970878,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907686499_97273831.jpg",
+   "new_image": "gen_diff_v3_1797930010000_046b8910.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970879,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907687499_69dc2dd0.jpg",
+   "new_image": "gen_diff_v3_1797930011000_c683daa0.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970880,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907688499_046b8910.jpg",
+   "new_image": "gen_diff_v3_1797930012000_c9667a49.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970881,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907689499_c683daa0.jpg",
+   "new_image": "gen_diff_v3_1797930013000_467047a2.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970882,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907690499_c9667a49.jpg",
+   "new_image": "gen_diff_v3_1797930014000_1274a85f.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970883,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907691499_467047a2.jpg",
+   "new_image": "gen_diff_v3_1797930015000_1eea0985.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970884,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907692499_1274a85f.jpg",
+   "new_image": "gen_diff_v3_1797930016000_c4c3eb2b.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970885,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907693499_1eea0985.jpg",
+   "new_image": "gen_diff_v3_1797930017000_c867b300.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970886,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907694499_c4c3eb2b.jpg",
+   "new_image": "gen_diff_v3_1797930018000_31289505.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970887,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907695499_c867b300.jpg",
+   "new_image": "gen_diff_v3_1797930019000_daa792fb.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970888,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907696499_31289505.jpg",
+   "new_image": "gen_diff_v3_1797930020000_999b6759.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970889,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907697499_066d357e.jpg",
+   "new_image": "gen_diff_v3_1797930021000_fb4c51d6.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970890,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907698499_daa792fb.jpg",
+   "new_image": "gen_diff_v3_1797930022000_a209338a.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970891,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907699499_999b6759.jpg",
+   "new_image": "gen_diff_v3_1797930023000_14914acb.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970892,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907700499_fb4c51d6.jpg",
+   "new_image": "gen_diff_v3_1797930024000_23020c7b.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970893,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907701499_a209338a.jpg",
+   "new_image": "gen_diff_v3_1797930025000_d1f6c4d2.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970894,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907702499_14914acb.jpg",
+   "new_image": "gen_diff_v3_1797930026000_00ebb2e7.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970895,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907703499_23020c7b.jpg",
+   "new_image": "gen_diff_v3_1797930027000_cb076e6c.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970896,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907704499_d1f6c4d2.jpg",
+   "new_image": "gen_diff_v3_1797930028000_8c3ab648.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970897,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907705499_00ebb2e7.jpg",
+   "new_image": "gen_diff_v3_1797930029000_bde1e26d.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970898,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907706499_0085561a.jpg",
+   "new_image": "gen_diff_v3_1797930030000_7ffe1adc.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970899,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907707499_cb076e6c.jpg",
+   "new_image": "gen_diff_v3_1797930031000_893ffce0.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970900,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907708499_8c3ab648.jpg",
+   "new_image": "gen_diff_v3_1797930032000_3867f810.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970901,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907709499_4efe16c5.jpg",
+   "new_image": "gen_diff_v3_1797930033000_9707963d.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970902,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907710499_bde1e26d.jpg",
+   "new_image": "gen_diff_v3_1797930034000_f4533793.jpg",
+   "differences": 4
+  },
+  {
+   "id": 1970903,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907711499_7ffe1adc.jpg",
+   "new_image": "gen_diff_v3_1797930035000_ca946fc2.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970904,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907712499_893ffce0.jpg",
+   "new_image": "gen_diff_v3_1797930036000_e24feac4.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970905,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907713499_3867f810.jpg",
+   "new_image": "gen_diff_v3_1797930037000_9f6d1838.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970906,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907714499_9707963d.jpg",
+   "new_image": "gen_diff_v3_1797930038000_2715e957.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970907,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907715499_f4533793.jpg",
+   "new_image": "gen_diff_v3_1797930039000_4816f6cc.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970908,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907716499_ca946fc2.jpg",
+   "new_image": "gen_diff_v3_1797930040000_58e30d45.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970909,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907717499_da557c66.jpg",
+   "new_image": "gen_diff_v3_1797930041000_7ffd822c.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970910,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907718499_3e2f053c.jpg",
+   "new_image": "gen_diff_v3_1797930042000_b9d2cf30.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970911,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907719499_e24feac4.jpg",
+   "new_image": "gen_diff_v3_1797930043000_07edbce0.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970912,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907720499_9f6d1838.jpg",
+   "new_image": "gen_diff_v3_1797930044000_c9db43b0.jpg",
+   "differences": 4
+  },
+  {
+   "id": 1970913,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907721499_2715e957.jpg",
+   "new_image": "gen_diff_v3_1797930045000_998cd411.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970914,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907722499_4816f6cc.jpg",
+   "new_image": "gen_diff_v3_1797930046000_0633b001.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970915,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907723499_58e30d45.jpg",
+   "new_image": "gen_diff_v3_1797930047000_efcd8463.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970916,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907724499_869d3440.jpg",
+   "new_image": "gen_diff_v3_1797930048000_56240fa4.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970917,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907725499_7ffd822c.jpg",
+   "new_image": "gen_diff_v3_1797930049000_0d5e3c94.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970918,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907726499_b9d2cf30.jpg",
+   "new_image": "gen_diff_v3_1797930050000_939c0042.jpg",
+   "differences": 4
+  },
+  {
+   "id": 1970919,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907727499_07edbce0.jpg",
+   "new_image": "gen_diff_v3_1797930051000_e6f2de64.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970920,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907728499_c9db43b0.jpg",
+   "new_image": "gen_diff_v3_1797930052000_4f3a62c4.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970921,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907729499_998cd411.jpg",
+   "new_image": "gen_diff_v3_1797930053000_7b644ff9.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970922,
+   "difficulty": "easy",
+   "old_image": "gen_diff_1797907730499_0633b001.jpg",
+   "new_image": "gen_diff_v3_1797930054000_45f9c802.jpg",
+   "differences": 3
+  },
+  {
+   "id": 1970923,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907731499_aa71ae1f.jpg",
+   "new_image": "gen_diff_v3_1797931000000_aa71ae1f.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970924,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907732499_d2c96b9d.jpg",
+   "new_image": "gen_diff_v3_1797931001000_d2c96b9d.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970925,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907733499_cfd47413.jpg",
+   "new_image": "gen_diff_v3_1797931002000_cfd47413.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970926,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907734499_2c600793.jpg",
+   "new_image": "gen_diff_v3_1797931003000_2c600793.jpg",
+   "differences": 6
+  },
+  {
+   "id": 1970927,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907735499_751cf5df.jpg",
+   "new_image": "gen_diff_v3_1797931004000_751cf5df.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970928,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907736499_bf641926.jpg",
+   "new_image": "gen_diff_v3_1797931005000_bf641926.jpg",
+   "differences": 6
+  },
+  {
+   "id": 1970929,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907737499_22290813.jpg",
+   "new_image": "gen_diff_v3_1797931006000_22290813.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970930,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907738499_0f4a5c99.jpg",
+   "new_image": "gen_diff_v3_1797931007000_a20e9e4e.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970931,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907739499_a20e9e4e.jpg",
+   "new_image": "gen_diff_v3_1797931008000_330db28d.jpg",
+   "differences": 6
+  },
+  {
+   "id": 1970932,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907740499_330db28d.jpg",
+   "new_image": "gen_diff_v3_1797931009000_f0d714e1.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970933,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907741499_f0d714e1.jpg",
+   "new_image": "gen_diff_v3_1797931010000_7ee2c976.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970934,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907742499_7ee2c976.jpg",
+   "new_image": "gen_diff_v3_1797931011000_04565d84.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970935,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907743499_04565d84.jpg",
+   "new_image": "gen_diff_v3_1797931012000_a820724a.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970936,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907744499_a820724a.jpg",
+   "new_image": "gen_diff_v3_1797931013000_fb41e85a.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970937,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907745499_fb41e85a.jpg",
+   "new_image": "gen_diff_v3_1797931014000_ee20baa3.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970938,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907746499_ee20baa3.jpg",
+   "new_image": "gen_diff_v3_1797931015000_b5b2c1cf.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970939,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907747499_b5b2c1cf.jpg",
+   "new_image": "gen_diff_v3_1797931016000_aa35ce9d.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970940,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907748499_aa35ce9d.jpg",
+   "new_image": "gen_diff_v3_1797931017000_2e42f189.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970941,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907749499_2e42f189.jpg",
+   "new_image": "gen_diff_v3_1797931018000_c590fbc3.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970942,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907750499_c590fbc3.jpg",
+   "new_image": "gen_diff_v3_1797931019000_52605587.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970943,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907751499_52605587.jpg",
+   "new_image": "gen_diff_v3_1797931020000_04c7c760.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970944,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907752499_303b5a2d.jpg",
+   "new_image": "gen_diff_v3_1797931021000_5e1b241a.jpg",
+   "differences": 6
+  },
+  {
+   "id": 1970945,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907753499_04c7c760.jpg",
+   "new_image": "gen_diff_v3_1797931022000_0585962b.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970946,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907754499_5e1b241a.jpg",
+   "new_image": "gen_diff_v3_1797931023000_dcd62577.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970947,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907755499_0585962b.jpg",
+   "new_image": "gen_diff_v3_1797931024000_6cea391f.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970948,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907756499_7bcb0dd0.jpg",
+   "new_image": "gen_diff_v3_1797931025000_1f888d16.jpg",
+   "differences": 6
+  },
+  {
+   "id": 1970949,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907757499_dcd62577.jpg",
+   "new_image": "gen_diff_v3_1797931026000_75cc5a96.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970950,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907758499_6cea391f.jpg",
+   "new_image": "gen_diff_v3_1797931027000_26119d71.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970951,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907759499_1f888d16.jpg",
+   "new_image": "gen_diff_v3_1797931028000_f6477871.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970952,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907760499_75cc5a96.jpg",
+   "new_image": "gen_diff_v3_1797931029000_30b0ac91.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970953,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907761499_26119d71.jpg",
+   "new_image": "gen_diff_v3_1797931030000_0c6f4471.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970954,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907762499_f6477871.jpg",
+   "new_image": "gen_diff_v3_1797931031000_9291238d.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970955,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907763499_30b0ac91.jpg",
+   "new_image": "gen_diff_v3_1797931032000_0b2dc70f.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970956,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907764499_406cb38d.jpg",
+   "new_image": "gen_diff_v3_1797931033000_b6525ef6.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970957,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907765499_0c6f4471.jpg",
+   "new_image": "gen_diff_v3_1797931034000_730c3e1e.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970958,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907766499_9291238d.jpg",
+   "new_image": "gen_diff_v3_1797931035000_baf6226a.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970959,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907767499_0b2dc70f.jpg",
+   "new_image": "gen_diff_v3_1797931036000_6a57266e.jpg",
+   "differences": 6
+  },
+  {
+   "id": 1970960,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907768499_b6525ef6.jpg",
+   "new_image": "gen_diff_v3_1797931037000_c8ed0ce8.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970961,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907769499_730c3e1e.jpg",
+   "new_image": "gen_diff_v3_1797931038000_be379ca7.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970962,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907770499_baf6226a.jpg",
+   "new_image": "gen_diff_v3_1797931039000_b575855b.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970963,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907771499_6a57266e.jpg",
+   "new_image": "gen_diff_v3_1797931040000_b0c16b91.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970964,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907772499_c8ed0ce8.jpg",
+   "new_image": "gen_diff_v3_1797931041000_50322708.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970965,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907773499_5b6577ba.jpg",
+   "new_image": "gen_diff_v3_1797931042000_b80f7e3c.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970966,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907774499_be379ca7.jpg",
+   "new_image": "gen_diff_v3_1797931043000_cd7f12d5.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970967,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907775499_b575855b.jpg",
+   "new_image": "gen_diff_v3_1797931044000_ced73595.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970968,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907776499_b0c16b91.jpg",
+   "new_image": "gen_diff_v3_1797931045000_89a1bd31.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970969,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907777499_50322708.jpg",
+   "new_image": "gen_diff_v3_1797931046000_370caf67.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970970,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907778499_b80f7e3c.jpg",
+   "new_image": "gen_diff_v3_1797931047000_efd58c44.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970971,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907779499_cd7f12d5.jpg",
+   "new_image": "gen_diff_v3_1797931048000_66af2597.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970972,
+   "difficulty": "medium",
+   "old_image": "gen_diff_1797907780499_ced73595.jpg",
+   "new_image": "gen_diff_v3_1797931049000_fabe43c2.jpg",
+   "differences": 5
+  },
+  {
+   "id": 1970973,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920000000_570e00c7.jpg",
+   "new_image": "gen_diff_v3_1797932000000_ad48bbbe.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970974,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920100000_1816ff2f.jpg",
+   "new_image": "gen_diff_v3_1797932001000_72e114ab.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970975,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920300000_9cbfada9.jpg",
+   "new_image": "gen_diff_v3_1797932002000_403661b2.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1970976,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920200000_8f0edae8.jpg",
+   "new_image": "gen_diff_v3_1797932003000_22c51c70.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970977,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920301000_8f4779ad.jpg",
+   "new_image": "gen_diff_v3_1797932004000_f86d3739.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970978,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920101000_d3cd2902.jpg",
+   "new_image": "gen_diff_v3_1797932005000_cfe77d0a.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970979,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920201000_ece7ae29.jpg",
+   "new_image": "gen_diff_v3_1797932006000_96cd4689.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970980,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920302000_d6520613.jpg",
+   "new_image": "gen_diff_v3_1797932007000_705b1304.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1970981,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920001000_5d063314.jpg",
+   "new_image": "gen_diff_v3_1797932008000_503ab618.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970982,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920002000_b399de9a.jpg",
+   "new_image": "gen_diff_v3_1797932009000_202d9d12.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1970983,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920102000_22bf77a7.jpg",
+   "new_image": "gen_diff_v3_1797932010000_00f47e83.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1970984,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920202000_28be5fbc.jpg",
+   "new_image": "gen_diff_v3_1797932011000_da386400.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970985,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920303000_4229779f.jpg",
+   "new_image": "gen_diff_v3_1797932012000_e7f90df5.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970986,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920003000_a655bc0e.jpg",
+   "new_image": "gen_diff_v3_1797932013000_43ec1aad.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1970987,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920004000_61cae634.jpg",
+   "new_image": "gen_diff_v3_1797932014000_75573a08.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970988,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920203000_25145050.jpg",
+   "new_image": "gen_diff_v3_1797932015000_b93ea769.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970989,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920304000_eb834b28.jpg",
+   "new_image": "gen_diff_v3_1797932016000_9f6d57bb.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1970990,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920305000_38e808be.jpg",
+   "new_image": "gen_diff_v3_1797932017000_d78838a8.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970991,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920005000_76299c95.jpg",
+   "new_image": "gen_diff_v3_1797932018000_c27524ef.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970992,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920103000_35f60724.jpg",
+   "new_image": "gen_diff_v3_1797932019000_16fb616a.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970993,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920204000_fdc978f1.jpg",
+   "new_image": "gen_diff_v3_1797932020000_c5c398f4.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970994,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920104000_dd1b07f6.jpg",
+   "new_image": "gen_diff_v3_1797932021000_487edbc4.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970995,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920006000_b4198ff0.jpg",
+   "new_image": "gen_diff_v3_1797932022000_eb0621e9.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970996,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920205000_83a5f4d1.jpg",
+   "new_image": "gen_diff_v3_1797932023000_4e8d66ff.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970997,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920306000_f3b2f370.jpg",
+   "new_image": "gen_diff_v3_1797932024000_315e5339.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970998,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920007000_b59a53fb.jpg",
+   "new_image": "gen_diff_v3_1797932025000_5baecaee.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970999,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920206000_096cc46b.jpg",
+   "new_image": "gen_diff_v3_1797932026000_3d678dc2.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971000,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920008000_92eab3b4.jpg",
+   "new_image": "gen_diff_v3_1797932027000_4d3de85b.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971001,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920307000_c6cbc6ce.jpg",
+   "new_image": "gen_diff_v3_1797932028000_7224a7b0.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971002,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920009000_c640174f.jpg",
+   "new_image": "gen_diff_v3_1797932029000_b0f28664.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971003,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920105000_021e65e3.jpg",
+   "new_image": "gen_diff_v3_1797932030000_e98a7e29.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971004,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920207000_0612cd93.jpg",
+   "new_image": "gen_diff_v3_1797932031000_b22c4975.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971005,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920308000_bb6084a6.jpg",
+   "new_image": "gen_diff_v3_1797932032000_92890f31.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1971006,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920106000_da93f6bc.jpg",
+   "new_image": "gen_diff_v3_1797932033000_43e76f9a.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971007,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920208000_fb6b4f97.jpg",
+   "new_image": "gen_diff_v3_1797932034000_015081c7.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971008,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920309000_1305102e.jpg",
+   "new_image": "gen_diff_v3_1797932035000_c137e94e.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971009,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920010000_cd9cd592.jpg",
+   "new_image": "gen_diff_v3_1797932036000_07f0c758.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971010,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920107000_6058c083.jpg",
+   "new_image": "gen_diff_v3_1797932037000_610546ec.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971011,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920310000_ae0196c8.jpg",
+   "new_image": "gen_diff_v3_1797932038000_47e03690.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971012,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920011000_5e706e1d.jpg",
+   "new_image": "gen_diff_v3_1797932039000_b5bd8c27.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971013,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920108000_745ed91b.jpg",
+   "new_image": "gen_diff_v3_1797932040000_7d751111.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971014,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920012000_24bc175c.jpg",
+   "new_image": "gen_diff_v3_1797932041000_0933d7f6.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971015,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920209000_d55ca7f3.jpg",
+   "new_image": "gen_diff_v3_1797932042000_a9fec328.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971016,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920013000_2b77cdef.jpg",
+   "new_image": "gen_diff_v3_1797932043000_059a0011.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1971017,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920109000_7c655cbd.jpg",
+   "new_image": "gen_diff_v3_1797932044000_7997f6f7.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971018,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920311000_4d1a73af.jpg",
+   "new_image": "gen_diff_v3_1797932045000_ae4c0f3b.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971019,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920110000_e13dd5f2.jpg",
+   "new_image": "gen_diff_v3_1797932046000_b89f9b8b.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971020,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920210000_91ca002e.jpg",
+   "new_image": "gen_diff_v3_1797932047000_9f3fa0a2.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971021,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920211000_c76286a8.jpg",
+   "new_image": "gen_diff_v3_1797932048000_d166bc76.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971022,
+   "difficulty": "hard",
+   "old_image": "gen_diff_h2_1797920312000_5ba21caa.jpg",
+   "new_image": "gen_diff_v3_1797932049000_9396f89c.jpg",
+   "differences": 7
+  }
+ ]
+}
