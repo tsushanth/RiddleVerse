@@ -2,7 +2,8 @@
 // Today's game and number come from the UTC-day schedule; the board is generated in the browser from a
 // deterministic per-day seed by the same /play web ports. Streak and result live in localStorage only.
 // DailyChallenge is the same daily inside the signed-in app (/daily, pages/DailyChallengePage.jsx); both share one
-// browser state, so a solve on either page counts once.
+// browser state, so a solve on either page counts once. On /daily the streak is also kept on the account
+// (daily/dailyStreakSync.js), so it follows the player to other browsers and today counts once per account.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Flame, Share2, Download, Timer } from 'lucide-react'
@@ -15,6 +16,7 @@ import { applyPageMeta } from '../utils/pageMeta'
 import { trackEvent } from '../services/firebase'
 import { dayOf, specFor, numberOf, millisUntilNext, webSeedFor } from '../daily/dailySchedule.js'
 import { display, solvedOn, loadDailyState, saveDailyState, recordSolve } from '../daily/dailyStreak.js'
+import { syncOnLoad, mergeServer, savePending } from '../daily/dailyStreakSync.js'
 import { PLAY_URL, formatTime, attemptGrid, buildShareText } from '../daily/dailyShare.js'
 import { drawShareCard, renderShareCardBlob, CARD_SIZE } from '../daily/dailyShareCard.js'
 
@@ -22,6 +24,9 @@ const TITLE = 'Daily Puzzle: One Free Puzzle a Day, No Sign-Up | RiddleVerse'
 const DESCRIPTION = 'A new free puzzle every day, the same for everyone. Solve it in your browser with no account, keep a streak and share your time without spoilers.'
 
 const storage = () => { try { return window.localStorage } catch { return null } }
+
+/** How long the signed-in page waits for the account's streak before showing the board anyway. */
+export const SYNC_WAIT_MS = 2500
 
 /** Counts time only while the tab is visible and `running` is true. Returns a getter in milliseconds. */
 function useActiveClock(running) {
@@ -233,11 +238,37 @@ function DailyGame({ spec, game, onSolved, streak }) {
  * Today's daily: the game, the result screen and the streak.
  *   inApp            the signed-in app's /daily (inside the app layout): breadcrumb to Home, no "no account" copy
  *   onCountedSolve   called once for the solve that counts for today (never for a repeat on the same UTC day)
+ *   sync             { client } from createStreakClient: keep the streak on the signed-in account. When the account
+ *                    already has today's solve, today shows as solved; when the server answers that a solve did not
+ *                    count (another device was first), onCountedSolve is not called. If the server cannot be reached,
+ *                    the browser state is used as before and the solve is sent again on the next load.
  */
-export function DailyChallenge({ inApp = false, onCountedSolve }) {
+export function DailyChallenge({ inApp = false, onCountedSolve, sync = null }) {
   const now = useNow()
   const [day, setDay] = useState(() => dayOf(Date.now()))
   const [state, setState] = useState(() => loadDailyState(storage()))
+  const [syncing, setSyncing] = useState(() => !!sync)
+
+  // Signed in: read (or import into) the account's streak, briefly holding the board back so a solve made on another
+  // device today shows as solved here instead of being playable for a second payout.
+  useEffect(() => {
+    if (!sync) return undefined
+    let live = true
+    const giveUp = setTimeout(() => { if (live) setSyncing(false) }, SYNC_WAIT_MS)
+    const store = storage()
+    syncOnLoad({ client: sync.client, local: loadDailyState(store), today: day, storage: store })
+      .then(({ state: next }) => {
+        if (!live) return
+        saveDailyState(storage(), next)
+        setState(next)
+      })
+      .catch(() => { /* server unreachable: the browser state stands */ })
+      .finally(() => {
+        clearTimeout(giveUp)
+        if (live) setSyncing(false)
+      })
+    return () => { live = false; clearTimeout(giveUp) }
+  }, [sync, day])
   const spec = useMemo(() => specFor(day), [day])
   const game = getPlayGame(spec.type)
 
@@ -258,9 +289,27 @@ export function DailyChallenge({ inApp = false, onCountedSolve }) {
       saveDailyState(storage(), next)
       setState(next)
       trackEvent('daily_solved', { puzzle_type: spec.type, number: spec.number })
-      if (onCountedSolve) onCountedSolve({ number: spec.number, type: spec.type, seconds, attempts, streak: next.streak.current })
+      const pay = (streak) => {
+        if (onCountedSolve) onCountedSolve({ number: spec.number, type: spec.type, seconds, attempts, streak })
+      }
+      if (!sync) return pay(next.streak.current)
+      savePending(storage(), { day }) // sent again on the next load if this request does not get through
+      sync.client.solve(day)
+        .then((out) => {
+          savePending(storage(), null)
+          const merged = mergeServer(loadDailyState(storage()), out.streak, null)
+          saveDailyState(storage(), merged)
+          setState(merged)
+          // Paid only when the account's solve counts: a second device solving the same day earns nothing.
+          if (out.counted) pay(merged.streak.current)
+        })
+        .catch((e) => {
+          // A refusal (400: not today's daily any more) will never succeed, so it is not retried.
+          if (e && e.status === 400) savePending(storage(), null)
+          pay(next.streak.current) // server unreachable or refused: the browser's count stands, as before accounts
+        })
     },
-    [day, spec, state, onCountedSolve]
+    [day, spec, state, onCountedSolve, sync]
   )
 
   if (!game) return null // unreachable: every rotation slug is in the catalog (covered by a test)
@@ -285,7 +334,9 @@ export function DailyChallenge({ inApp = false, onCountedSolve }) {
         </div>
       )}
 
-      {solved && saved ? (
+      {syncing ? (
+        <div className="glass rounded-2xl p-5 text-center" role="status" aria-live="polite">Loading your streak...</div>
+      ) : solved && saved ? (
         <Complete spec={spec} game={game} saved={saved} streak={streakNow} now={now} />
       ) : solved ? (
         <div className="glass rounded-2xl p-5 text-center space-y-3">
@@ -300,7 +351,7 @@ export function DailyChallenge({ inApp = false, onCountedSolve }) {
         <h2 className="text-xl font-bold">How the daily works</h2>
         <ul className="list-disc pl-6 space-y-1 text-white/90">
           <li>One puzzle a day, the same game for everyone, switching at midnight UTC.</li>
-          <li>Solving it keeps your streak alive. Missing a day resets it. Your streak is saved only in this browser.</li>
+          <li>Solving it keeps your streak alive. Missing a day resets it. {sync ? 'Your streak is saved to your account, so it follows you to other browsers.' : 'Your streak is saved only in this browser.'}</li>
           <li>Sharing shows the game, your time and your tries, never the answer.</li>
           <li>Boards on the web and on Android are generated separately, so only the game and the number match.</li>
         </ul>
