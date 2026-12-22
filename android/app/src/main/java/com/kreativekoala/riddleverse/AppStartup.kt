@@ -82,6 +82,7 @@ object AppStartup {
             // Counters, reasons and timings only: tells us whether the review ask is ever reached.
             com.kreativekoala.ratingkit.RatingKit.setEventListener { e ->
                 AnalyticsManager.getInstance()?.track(AnalyticsEvent(e.analyticsName, e.analyticsParams))
+                RatingMoments.onRatingEvent(application, e)
             }
         }
         tikTok = OnceInit("TikTok") { TikTokHelper.initialize(application) }

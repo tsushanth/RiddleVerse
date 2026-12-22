@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.kreativekoala.ratingkit.RatingEvent
 import com.kreativekoala.ratingkit.RatingKit
 import com.kreativekoala.ratingkit.RatingPolicy
 import kotlinx.coroutines.delay
@@ -52,6 +53,48 @@ object RatingMoments {
         signupPromptDue -> BUSY_SIGNUP_PROMPT
         reminderOffered -> BUSY_REMINDER_OFFER
         else -> null
+    }
+
+    /**
+     * The first good results give the review ask the screen. Since October 14 of 16 skipped asks were the reminder offer (it shows on
+     * every solved result until the player decides, so it held the very first result nearly every time). A result that just
+     * recorded a solve therefore holds back the reminder offer and the account nudge until RatingKit has settled the ask for
+     * this install: it asked, or it said cooldown, max attempts or retry later. Capped at [MAX_YIELDS] results, so a rating
+     * blocked for some other reason (recent error, another prompt this session) never starves the reminder offer.
+     */
+    const val MAX_YIELDS = 2
+
+    /** Pure rule behind [takeReminderYield]. */
+    fun shouldYieldToRating(solveJustRecorded: Boolean, askSettled: Boolean, yields: Int): Boolean =
+        solveJustRecorded && !askSettled && yields < MAX_YIELDS
+
+    /** True for a RatingKit event that settles the ask for this install (no point holding offers back for it any more). */
+    fun settlesAsk(e: RatingEvent): Boolean = when (e) {
+        is RatingEvent.AskAttempted, is RatingEvent.FlowResult -> true
+        is RatingEvent.Blocked -> e.reason == RatingEvent.BlockReason.COOLDOWN ||
+            e.reason == RatingEvent.BlockReason.MAX_ATTEMPTS || e.reason == RatingEvent.BlockReason.RETRY_LATER
+        else -> false
+    }
+
+    private const val PREFS = "rating_moments"
+    private const val K_SETTLED = "ask_settled"
+    private const val K_YIELDS = "reminder_yields"
+
+    /** From RatingKit's event listener (AppStartup). */
+    fun onRatingEvent(context: Context, e: RatingEvent) {
+        if (settlesAsk(e)) context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(K_SETTLED, true).apply()
+    }
+
+    /**
+     * Call once when a result screen is created (not on recreation). True = this result holds back the reminder offer and the
+     * account nudge so the review ask gets the screen; counts one of the [MAX_YIELDS].
+     */
+    fun takeReminderYield(context: Context, solveJustRecorded: Boolean): Boolean {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val yields = p.getInt(K_YIELDS, 0)
+        if (!shouldYieldToRating(solveJustRecorded, p.getBoolean(K_SETTLED, false), yields)) return false
+        p.edit().putInt(K_YIELDS, yields + 1).apply()
+        return true
     }
 
     /** Analytics name for the one retry per session on Home of an ask that a busy result screen skipped. */
