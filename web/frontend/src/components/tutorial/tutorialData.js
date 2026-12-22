@@ -824,7 +824,7 @@ const tubeTint = {
 const opt = (v, tone = '') => ({ v, tone })
 const quizRight = (right, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, i === right ? { tone: 'right' } : { tone: 'dim' }]))
 
-// Trivia (also Multiple Choice, Math, Odd One Out and the geography questions, which share its screen).
+// Trivia (also Multiple Choice, Math and Odd One Out, which share its screen).
 // Fact: Mars is "frequently called the Red Planet" (NASA Science, https://science.nasa.gov/mars/facts/).
 const trivia = {
   slug: 'trivia',
@@ -833,7 +833,7 @@ const trivia = {
   steps: [
     { say: 'Trivia asks one question with several answers. Read it, then tap the answer you think is right. The bar at the top is a countdown.', focus: [] },
     { say: 'Which planet is known as the Red Planet? Tap Mars.', tap: { cell: 1, set: quizRight(1, 4), ok: 'A right answer turns green with a tick, so it is never colour alone.' } },
-    { say: 'You get one tap per question. A wrong tap turns red with a cross and the right answer shows in green, so you always see it. If the countdown ends first, the question counts as wrong. When a question has a hint, it appears under the question. Maths, multiple choice and geography questions use this same screen.' },
+    { say: 'You get one tap per question. A wrong tap turns red with a cross and the right answer shows in green, so you always see it. If the countdown ends first, the question counts as wrong. When a question has a hint, it appears under the question. Maths and multiple choice questions use this same screen.' },
   ],
 }
 
