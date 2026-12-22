@@ -17,7 +17,7 @@ const catalog = JSON.parse(fs.readFileSync(path.resolve(root, '..', 'shared', 'p
 const WITHOUT_TUTORIAL = [
   'wordsnake', 'wordsearch', 'wordprefix', 'antonyms', 'crossword', 'sentencetransitions', 'crypto',
   'progressiverevelation', 'numbersum', 'mathcomparison', 'mathestimation', 'average',
-  'discounts', 'mathtipping', 'purchasing', 'conversion', 'dualcard', 'memorystory', 'memoryretention', 'memorypreviouspair',
+  'discounts', 'mathtipping', 'purchasing', 'conversion', 'dualcard', 'memorystory', 'memoryretention',
   'memorysequencing', 'uniqueobject', 'colortextmatching', 'imagepuzzle', 'colorshapematching', 'triangledotmemory', 'symmetry',
   'letterset',
 ]

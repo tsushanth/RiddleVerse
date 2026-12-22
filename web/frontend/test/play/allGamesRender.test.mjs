@@ -260,7 +260,7 @@ test('Memory Previous Pair: the stored sequence + linkingNumbers row plays and c
   const stored = payloads.memorypreviouspair
   const html = textOf(render('memorypreviouspair', stored))
   assert.match(html, /Screen 1 of 10/)
-  assert.match(html, /Memorize the Numbers/)
+  assert.match(html, /Remember these animals/) // the phone's animal game (Memory Pairs), not numbers
   const n = S.normalizeStoredPuzzle('memorypreviouspair', stored)
   const screens = JSON.parse(n.question).screens
   assert.equal(screens.length, 10)
@@ -278,6 +278,19 @@ test('Memory Previous Pair: the stored sequence + linkingNumbers row plays and c
   const bad = JSON.stringify({ sequence: [{ screenNumber: 1, numbers: [1, 2] }, { screenNumber: 2, numbers: [3, 4] }] })
   assert.equal(S.normalizeStoredPuzzle('memorypreviouspair', { ...stored, question: bad }), null)
   assert.equal(S.normalizeStoredPuzzle('memorypreviouspair', fallbackPage('memorypreviouspair')), null)
+})
+
+test('Memory Pairs: a browser-generated puzzle reads through the stored-shape reader with its level, and renders animals', async () => {
+  const L = await server.ssrLoadModule('/src/components/puzzles/phonememory/localPuzzles.js')
+  for (const level of [1, 3, 5]) {
+    const p = L.localPhonePuzzle('memorypreviouspair', level)
+    const n = S.normalizeStoredPuzzle('memorypreviouspair', p)
+    assert.ok(n, `level ${level} readable`)
+    assert.equal(n.level, level)
+    assert.deepEqual(JSON.parse(n.answer).correctAnswers, JSON.parse(p.answer).linkingNumbers.map((x) => x.linkingNumber))
+    assert.match(textOf(render('memorypreviouspair', p)), /Remember these animals/)
+  }
+  assert.match(textOf(render('imagevortex', L.localPhonePuzzle('imagevortex', 2))), /Tap the image to start/)
 })
 
 test('Memory Sequencing: the correct order is the items sorted by correctOrder, however the row lists them', () => {
