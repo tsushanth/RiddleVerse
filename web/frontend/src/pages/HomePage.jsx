@@ -30,9 +30,8 @@ const puzzleCategories = [
       { type: 'antonyms', name: 'Antonyms', icon: Zap, color: '#f97316', description: 'Match opposite words' },
       { type: 'crossword', name: 'Crossword', icon: Hash, color: '#6366f1', description: 'Classic crossword puzzle' },
       { type: 'sentencetransitions', name: 'Transitions', icon: MessageSquare, color: '#f43f5e', description: 'Complete the sentence' },
-      { type: 'cryptoword', name: 'Crypto Word', icon: Key, color: '#0ea5e9', description: 'Decode the cipher' },
+      { type: 'crypto', name: 'Word Crypto', icon: Key, color: '#0ea5e9', description: 'Decode secret messages using number substitution' },
       { type: 'contextswitch', name: 'Context Switch', icon: RefreshCw, color: '#7c3aed', description: 'Pick the right meaning' },
-      { type: 'progressivereveal', name: 'Progressive', icon: Eye, color: '#d946ef', description: 'Guess from clues' },
       { type: 'connotationwords', name: 'Word Connotations', icon: Brain, color: '#a16207', description: 'Sort words by tone' }, // phone ports (mathgeo)
       // --- web word puzzles (feat/web-puzzles-word) ---
       { type: 'wordguess', name: 'Word Guess', icon: Grid3X3, color: '#16a34a', description: 'Guess the 5-letter word' },
@@ -56,13 +55,13 @@ const puzzleCategories = [
       { type: 'numbersum', name: 'Number Sum', icon: Target, color: '#22c55e', description: 'Find numbers that sum' },
       { type: 'mathcomparison', name: 'Compare', icon: SplitSquareHorizontal, color: '#8b5cf6', description: 'Greater, less, or equal' },
       { type: 'mathestimation', name: 'Estimation', icon: BarChart3, color: '#f59e0b', description: 'Estimate the result' },
-      { type: 'percentage', name: 'Percentage', icon: Percent, color: '#ef4444', description: 'Calculate percentages' },
+      { type: 'percentages', name: 'Percentage', icon: Percent, color: '#ef4444', description: 'Percentage Calculations' },
       { type: 'average', name: 'Average', icon: BarChart3, color: '#06b6d4', description: 'Find the average' },
       { type: 'division', name: 'Division', icon: Divide, color: '#a855f7', description: 'Division problems' },
       { type: 'subtraction', name: 'Subtraction', icon: Minus, color: '#ec4899', description: 'Subtraction problems' },
-      { type: 'discountprice', name: 'Discounts', icon: Tag, color: '#10b981', description: 'Calculate sale prices' },
-      { type: 'tipbubble', name: 'Tip Calc', icon: Receipt, color: '#f97316', description: 'Calculate tips' },
-      { type: 'subscription', name: 'Best Value', icon: CreditCard, color: '#6366f1', description: 'Compare plans' },
+      { type: 'discounts', name: 'Discounts', icon: Tag, color: '#10b981', description: 'Price Ordering' },
+      { type: 'mathtipping', name: 'Tip Calculation', icon: Receipt, color: '#f97316', description: 'Calculate tips' },
+      { type: 'purchasing', name: 'Purchasing', icon: CreditCard, color: '#6366f1', description: 'Subscription Calculations' },
       { type: 'conversion', name: 'Conversion', icon: ArrowLeftRight, color: '#14b8a6', description: 'Convert units' },
       { type: 'dualcard', name: 'Dual Card', icon: CopySlash, color: '#f43f5e', description: 'Compare two cards' },
     ]
@@ -85,7 +84,8 @@ const puzzleCategories = [
     puzzles: [
       { type: 'memorystory', name: 'Story Memory', icon: BookOpen, color: '#22c55e', description: 'Remember story details' },
       { type: 'memoryretention', name: 'Retention', icon: Brain, color: '#8b5cf6', description: 'Assign facts to topics' },
-      { type: 'memorypreviouspair', name: 'Pair Link', icon: Puzzle, color: '#f97316', description: 'Find linking numbers' },
+      { type: 'memorypreviouspair', name: 'Memory Pairs', icon: Puzzle, color: '#f97316', description: 'Recall Previous Screen' },
+      { type: 'imagevortex', name: 'Image Vortex', icon: Eye, color: '#0d9488', description: 'Identify New Images' },
       { type: 'memorysequencing', name: 'Sequencing', icon: ListOrdered, color: '#0ea5e9', description: 'Order items correctly' },
       { type: 'memoryprevioussingle', name: 'N-Back', icon: Brain, color: '#ec4899', description: 'Recall previous values' },
       { type: 'uniqueobject', name: 'Unique Object', icon: Zap, color: '#3b82f6', description: 'Find the unique item' },
@@ -102,6 +102,7 @@ const puzzleCategories = [
       { type: 'triangledotmemory', name: 'Dot Memory', icon: Triangle, color: '#22c55e', description: 'Memorize dot positions' },
       { type: 'symmetry', name: 'Symmetry', icon: FlipHorizontal, color: '#06b6d4', description: 'Find the mirror image' },
       { type: 'realorai', name: 'Real or AI?', icon: Globe, color: '#f43f5e', description: 'Spot AI content' },
+      { type: 'progressiverevelation', name: 'Progressive Reveal', icon: Eye, color: '#d946ef', description: 'Guess the blurred image' },
     ]
   },
   // --- web spatial puzzles (feat/web-puzzles-spatial) ---
@@ -117,6 +118,16 @@ const puzzleCategories = [
     ]
   },
 ]
+
+// web picture games: the phone's names and groups (Visual; Image Match is in the phone's General group)
+puzzleCategories.find((c) => c.id === 'visual').puzzles.push(
+  { type: 'find_object', name: 'Find Object', icon: Search, color: '#0ea5e9', description: 'Find Object' },
+  { type: 'waldopuzzle', name: 'Find It', icon: Target, color: '#22c55e', description: 'Spot the hidden items in a busy scene' },
+  { type: 'find_differences', name: 'Find Differences', icon: SplitSquareHorizontal, color: '#f59e0b', description: 'Spot the differences' },
+  { type: 'imagequestion', name: 'Image Questions', icon: Image, color: '#a855f7', description: 'Image Questions' },
+)
+if (!puzzleCategories.some((c) => c.id === 'general')) puzzleCategories.push({ id: 'general', title: 'General', puzzles: [] })
+puzzleCategories.find((c) => c.id === 'general').puzzles.push({ type: 'imagematch', name: 'Image Match', icon: Eye, color: '#ec4899', description: 'match image to text' })
 
 puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', name: 'Trail', icon: Map, color: '#7c3aed', description: 'Draw one line through every square' }) // web/game-trail
 

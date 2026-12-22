@@ -101,3 +101,26 @@ test('newGame validates mine count', () => {
   assert.throws(() => M.newGame(3, 3, 0, 1))
   assert.throws(() => M.newGame(3, 3, 9, 1))
 })
+
+test('every board can be cleared from the first tap without guessing (5 tiers x 300 seeds, varied first taps)', () => {
+  for (let tier = 0; tier < 5; tier++) {
+    for (let s = 1; s <= 300; s++) {
+      const g = M.newGameForTier(tier, s * 2654435761)
+      const first = (s * 37 + tier) % (g.rows * g.cols)
+      const h = M.tap(g, first)
+      assert.notEqual(h.status, 'lost')
+      assert.equal(h.mines.filter(Boolean).length, g.mineCount)
+      assert.ok(M.solvableWithoutGuessing(h.rows, h.cols, h.mines, first), `tier ${tier} seed ${s}`)
+    }
+  }
+})
+
+test('the no-guess solver says no to a forced 50/50 and yes to a deducible board', () => {
+  // 2 x 4, one mine top-right: the two right-hand cells look the same from every opened number.
+  const fifty = [false, false, false, true, false, false, false, false]
+  assert.equal(M.solvableWithoutGuessing(2, 4, fifty, 0), false)
+  // 1 x 4, mine at the end: the last number points at exactly one hidden cell.
+  assert.equal(M.solvableWithoutGuessing(1, 4, [false, false, false, true], 0), true)
+  // never "solves" by opening a mine
+  assert.equal(M.solvableWithoutGuessing(1, 4, [true, false, false, false], 0), false)
+})

@@ -3,6 +3,7 @@
 // drawn inside the phone's latitude/longitude box for each continent (geographyMaps.json, scripts/build-geography-maps.mjs).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import PuzzleTimer from '../PuzzleTimer'
+import { useTutorialOpen } from '../../../utils/tutorialPause'
 import MAPS from './geographyMaps.json'
 import { BOUNDS, CONTINENTS, PICKER_ROWS, GRID_ROWS, GRID_COLS, mapLon } from './geographyData.js'
 import {
@@ -54,8 +55,15 @@ export default function GeographyGame({ kind, puzzle, onAnswer }) {
   const totalRef = useRef(0)
   totalRef.current = total
 
+  // The feedback pauses (continent result, placement result) wait while the how-to-play tutorial is open, like the countdown.
+  const helpOpen = useTutorialOpen()
+  const helpRef = useRef(helpOpen)
+  helpRef.current = helpOpen
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
-  const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)) }
+  const later = (fn, ms) => {
+    const run = () => { if (helpRef.current) timers.current.push(setTimeout(run, 300)); else fn() }
+    timers.current.push(setTimeout(run, ms))
+  }
 
   const place = questions[index]
   const correctCells = useMemo(() => {

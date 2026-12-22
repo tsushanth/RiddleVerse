@@ -6,14 +6,14 @@ import { useMemo } from 'react'
 import { PuzzleErrorBoundary, PuzzleDataProblem } from './PuzzleFallback'
 import { normalizeStoredPuzzle, readsStoredShape } from './storedShapes'
 import CrosswordPuzzle from './CrosswordPuzzle'
-import CryptowordPuzzle from './CryptowordPuzzle'
+import CryptowordPuzzle from './phoneports/CryptoGame' // Word Crypto, the phone game (phoneports/)
 import SynonymGroupingPuzzle from './SynonymGroupingPuzzle'
 import AntonymBalloonPuzzle from './AntonymBalloonPuzzle'
 import MemoryStoryPuzzle from './MemoryStoryPuzzle'
 import NumberSequencePuzzle from './NumberSequencePuzzle'
 import MathExpressionPuzzle from './MathExpressionPuzzle'
 import SentenceTransitionsPuzzle from './SentenceTransitionsPuzzle'
-import ProgressiveRevealPuzzle from './ProgressiveRevealPuzzle'
+import ProgressiveRevealPuzzle from './phoneports/RevealGame' // Progressive Reveal, the phone game
 import RealOrAiPuzzle from './RealOrAiPuzzle'
 import ColorTextMatchingPuzzle from './ColorTextMatchingPuzzle'
 import WordPrefixPuzzle from './WordPrefixPuzzle'
@@ -24,19 +24,20 @@ import UniqueObjectPuzzle from './UniqueObjectPuzzle'
 import MemoryRetentionPuzzle from './MemoryRetentionPuzzle'
 import ImagePuzzlePuzzle from './ImagePuzzlePuzzle'
 import MemoryPreviousPairPuzzle from './MemoryPreviousPairPuzzle'
+import ImageVortexPuzzle from './ImageVortexPuzzle'
 import MemorySequencingPuzzle from './MemorySequencingPuzzle'
 import MemoryPreviousSinglePuzzle from './MemoryPreviousSinglePuzzle'
 // Bucket 2: Math puzzles (client-side generated)
 import NumberSumPuzzle from './NumberSumPuzzle'
 import MathComparisonPuzzle from './MathComparisonPuzzle'
 import MathEstimationPuzzle from './MathEstimationPuzzle'
-import PercentagePuzzle from './PercentagePuzzle'
+import PercentagePuzzle from './phoneports/PercentageGame' // Percentage, the phone game
 import AveragePuzzle from './AveragePuzzle'
 import DivisionPuzzle from './DivisionPuzzle'
 import SubtractionPuzzle from './SubtractionPuzzle'
-import DiscountPricePuzzle from './DiscountPricePuzzle'
-import TipBubblePuzzle from './TipBubblePuzzle'
-import SubscriptionPuzzle from './SubscriptionPuzzle'
+import DiscountPricePuzzle from './phoneports/DiscountsGame' // Discounts (price ordering), the phone game
+import TipBubblePuzzle from './phoneports/TipGame' // Tip Calculation, the phone game
+import SubscriptionPuzzle from './phoneports/PurchasingGame' // Purchasing, the phone game
 import ConversionPuzzle from './ConversionPuzzle'
 // Bucket 2: Visual/Memory puzzles (client-side generated)
 import ColorShapeMatchingPuzzle from './ColorShapeMatchingPuzzle'
@@ -94,6 +95,8 @@ const typeMap = {
   memoryRetention: 'memoryretention',
   memorypreviouspair: 'memorypreviouspair',
   memoryPreviousPair: 'memorypreviouspair',
+  imagevortex: 'imagevortex',
+  imageVortex: 'imagevortex',
   memorysequencing: 'memorysequencing',
   memorySequencing: 'memorysequencing',
   memoryprevioussingle: 'memoryprevioussingle',
@@ -180,6 +183,7 @@ const renderers = {
   memoryretention: MemoryRetentionPuzzle,
   imagepuzzle: ImagePuzzlePuzzle,
   memorypreviouspair: MemoryPreviousPairPuzzle,
+  imagevortex: ImageVortexPuzzle,
   memorysequencing: MemorySequencingPuzzle,
   memoryprevioussingle: MemoryPreviousSinglePuzzle,
   // Bucket 2: Math

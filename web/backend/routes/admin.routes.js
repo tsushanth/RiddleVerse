@@ -12,11 +12,11 @@ import { requireNotificationAdmin } from '../middleware/notificationAuth.js';
 
 const router = express.Router();
 
-// All admin routes use strict rate limiting
-router.use(adminLimiter);
+// Strict rate limit on the admin routes only. This router is mounted at '/', so a router.use() here ran for every
+// request that reached it (pages included) and took the whole site down once 1,000 requests from one address piled up.
 
 // Regenerate stuck puzzle sets
-router.post('/api/regenerate-stuck-puzzle-sets', requireNotificationAdmin, async (req, res) => {
+router.post('/api/regenerate-stuck-puzzle-sets', adminLimiter, requireNotificationAdmin, async (req, res) => {
     try {
         const { dryRun = true } = req.body;
         const defaultPuzzleCount = 10;
@@ -246,7 +246,7 @@ router.post('/api/regenerate-stuck-puzzle-sets', requireNotificationAdmin, async
 });
 
 // Cleanup duplicates
-router.post('/api/cleanup-duplicates', requireNotificationAdmin, async (req, res) => {
+router.post('/api/cleanup-duplicates', adminLimiter, requireNotificationAdmin, async (req, res) => {
     try {
         const { 
             dryRun = true,
@@ -415,7 +415,7 @@ router.post('/api/cleanup-duplicates', requireNotificationAdmin, async (req, res
 });
 
 // Analyze puzzle duplicates by type - comprehensive analysis
-router.get('/api/analyze-duplicates', requireNotificationAdmin, async (req, res) => {
+router.get('/api/analyze-duplicates', adminLimiter, requireNotificationAdmin, async (req, res) => {
     try {
         const { limit = 500 } = req.query;
         const table = 'puzzles'; // Fixed to puzzles table

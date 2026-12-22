@@ -12,6 +12,7 @@ const LAZY = {
 }
 
 // file: the component's path under components/puzzles (test/play/tutorialSurfaces reads the screen through the renderer's name).
+// Both geography games point at GeographyGame.jsx, the shared screen their two small entry files render.
 function make(key, file) {
   const Game = LAZY[key]
   function Renderer({ puzzle, onAnswer }) {
@@ -32,8 +33,8 @@ function make(key, file) {
 export const mathgeoRenderers = {
   mathcrossword: make('mathcrossword', 'mathgeo/MathCrosswordPuzzle'),
   connotationwords: make('connotationwords', 'mathgeo/ConnotationPuzzle'),
-  geographycities: make('geographycities', 'mathgeo/GeographyCitiesPuzzle'),
-  geographycountries: make('geographycountries', 'mathgeo/GeographyCountriesPuzzle'),
+  geographycities: make('geographycities', 'mathgeo/GeographyGame'),
+  geographycountries: make('geographycountries', 'mathgeo/GeographyGame'),
 }
 
 export const mathgeoTypeMap = {

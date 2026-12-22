@@ -5,13 +5,15 @@ import { computeScore, gameUuid, boardKey } from './scoring.js';
 import { todayFor } from './dailySchedule.js';
 import { escapeHtml } from './telegramApi.js';
 import { noopChannelEvents } from './channelEvents.js';
+import { limiterAddress } from '../clientAddress.js';
 
 const DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function createTelegramHandlers({ bot, api, store, i18n, linkService, catalog, config, now = () => Date.now(), limiter, log = console, sleepFn = sleep, events = noopChannelEvents }) {
     const slugs = new Set(catalog.games.map((g) => g.slug));
-    const ipOf = (req) => req.ip || req.headers?.['x-forwarded-for'] || 'unknown';
+    // The player's address, not the Cloudflare edge (req.ip) shared by everyone at one location; X-Forwarded-For is never read.
+    const ipOf = (req) => limiterAddress(req);
 
     // ------------------------------------------------------------ webhook
     /** Returns { done } (a promise for the background work) so tests can await it; Express ignores it. */

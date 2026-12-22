@@ -1,6 +1,7 @@
 // routes/ltv.routes.js
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { rateLimitKey } from '../services/clientAddress.js';
 import { supabase } from '../config/database.js';
 import { isAdminKey } from '../middleware/adminKey.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
@@ -9,6 +10,7 @@ const router = express.Router();
 
 // Rate limiters
 const publicLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 15 * 60 * 1000,
     max: 100,
     message: { 
@@ -18,6 +20,7 @@ const publicLimiter = rateLimit({
 });
 
 const adminLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 60 * 60 * 1000,
     max: 20,
     message: { 

@@ -142,6 +142,20 @@
       "tip": "The fewest possible moves is 2 to the power of the number of discs, minus 1. Hint shows the next best move."
     },
     {
+      "slug": "flowpuzzle",
+      "name": "Flow Puzzle",
+      "category": "classic",
+      "summary": "Link each pair of coloured dots with a line, without any lines crossing.",
+      "description": "Flow Puzzle is a connect-the-dots line puzzle on a grid from 5 by 5 up to 12 by 12. Each colour has two dots, and you draw a path between them that never crosses another line or passes through another dot. Every board is generated in your browser and always has a solution that fills every square.",
+      "howToPlay": [
+        "Drag from a dot to the other dot of the same colour.",
+        "Lines cannot cross, and cannot pass through another colour's dot.",
+        "Link every colour before the timer runs out. Finishing faster scores more.",
+        "Prefer tapping? Tap a dot, then the squares beside the end of its line. On a keyboard, press 1-9 to pick a colour and draw with the arrow keys."
+      ],
+      "tip": "Every board can be solved with every square filled, so lines that hug the edges are often right."
+    },
+    {
       "slug": "pixellogic",
       "name": "Pixel Logic",
       "category": "spatial",

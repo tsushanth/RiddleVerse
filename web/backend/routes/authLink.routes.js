@@ -5,12 +5,13 @@
 //   Body: { supabaseAccessToken: "<Supabase access token>" }
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { rateLimitKey } from '../services/clientAddress.js';
 import {
     IdentityError, serviceClient, verifyFirebaseToken, verifySupabaseToken, forgetMapping, __getDeps,
 } from '../auth/verifyIdentity.js';
 
 const router = express.Router();
-const limiter = rateLimit({ windowMs: 60_000, max: 20, standardHeaders: true, legacyHeaders: false });
+const limiter = rateLimit({ keyGenerator: rateLimitKey, windowMs: 60_000, max: 20, standardHeaders: true, legacyHeaders: false });
 
 function fail(res, status, error) {
     return res.status(status).json({ success: false, error });
@@ -82,7 +83,7 @@ router.post('/link-supabase', limiter, async (req, res) => {
 // FirebaseAuth.currentUser.uid unchanged. Existing mappings are honoured as-is
 // (including legacy Firebase uids); unmapped users get a NEW uid `sb_<uuid>`.
 // Never touches user data, never re-keys, never merges by email.
-const exchangeLimiter = rateLimit({ windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false });
+const exchangeLimiter = rateLimit({ keyGenerator: rateLimitKey, windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false });
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 router.post('/supabase-exchange', exchangeLimiter, async (req, res) => {

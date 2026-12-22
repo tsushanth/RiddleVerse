@@ -1,9 +1,14 @@
 import rateLimit from 'express-rate-limit';
-import { limiterAddress } from '../services/clientAddress.js';
 import cors from 'cors';
+import { limiterAddress, rateLimitKey } from '../services/clientAddress.js';
+
+// Every limiter below is keyed on the player's address (rateLimitKey), never req.ip: behind Cloudflare + Fly, req.ip is a
+// Cloudflare edge shared by everyone at that location. See services/clientAddress.js.
+export { rateLimitKey };
 
 // General rate limiting for all endpoints
 export const generalLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 200, // limit each IP to 200 requests per 15 minutes
     message: { 
@@ -16,6 +21,7 @@ export const generalLimiter = rateLimit({
 
 // Strict rate limiting for expensive puzzle generation
 export const generationLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 60 * 60 * 1000, // 1 hour
     max: 20, // limit each IP to 20 generation requests per hour
     message: { 
@@ -26,6 +32,7 @@ export const generationLimiter = rateLimit({
 
 // Very strict for admin/dangerous operations
 export const adminLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 60 * 60 * 1000, // 1 hour
     max: 1000,
     message: {
@@ -35,6 +42,7 @@ export const adminLimiter = rateLimit({
 });
 
 export const notificationLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 50,
     message: {
@@ -45,6 +53,7 @@ export const notificationLimiter = rateLimit({
 
 // Stricter rate limit for sending notifications
 export const sendNotificationLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 60 * 60 * 1000, // 1 hour
     max: 10,
     message: {
@@ -59,7 +68,7 @@ export const fcmTokenRegisterLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 120,
     // CF-Connecting-IP is only believed when the connection came from Cloudflare (a direct *.fly.dev call can send any value).
-    keyGenerator: (req) => limiterAddress(req),
+    keyGenerator: rateLimitKey,
     message: { error: 'Too many token registrations from this address, please try again later.' },
     standardHeaders: true,
     legacyHeaders: false,
@@ -78,7 +87,7 @@ export const riddleVerseRateLimit = rateLimit({
     keyGenerator: (req) => {
         // Use IP + User-Agent for more granular rate limiting
         const userAgent = req.get('User-Agent') || '';
-        return `${req.ip}-${userAgent.substring(0, 50)}`;
+        return `${limiterAddress(req)}-${userAgent.substring(0, 50)}`;
     },
     handler: async (req, res) => {
         res.status(429).json({
@@ -89,6 +98,7 @@ export const riddleVerseRateLimit = rateLimit({
 });
 
 export const batchFetchLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 60 * 60 * 1000, // 1 hour
     max: 100,
     message: {
