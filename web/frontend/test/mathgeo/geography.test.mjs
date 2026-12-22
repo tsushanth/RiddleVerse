@@ -143,3 +143,29 @@ test('geography tutorials are valid and use the real picker order', () => {
     assert.equal(t.board.cells[t.steps[1].tap.cell].v, 'Europe')
   }
 })
+
+test('phone answer cells (android): every city cell follows from the control points, and every picture has enough of them', async () => {
+  const { parseDrawable, toPicture } = await import('../../scripts/phonePictureWarp.mjs')
+  const repo = path.resolve(here, '../../../..')
+  const phone = JSON.parse(fs.readFileSync(path.join(repo, 'android/app/src/test/resources/geography/phone-answer-cells.json'), 'utf8'))
+  const control = JSON.parse(fs.readFileSync(path.resolve(here, '../../scripts/phoneControlPoints.json'), 'utf8'))
+  for (const { id } of CONTINENTS) {
+    const p = phone.pictures[id]
+    const pic = parseDrawable(fs.readFileSync(path.join(repo, 'android/app/src/main/res/drawable', p.drawable), 'utf8'))
+    assert.equal(pic.width, p.width, `${id} width`)
+    assert.ok(control[id].length >= 8, `${id}: ${control[id].length} control points`)
+    for (const q of control[id]) assert.ok(q.x >= 0 && q.x <= pic.width && q.y >= 0 && q.y <= pic.height, `${id} ${q.name} inside the picture`)
+    const warp = { width: pic.width, height: pic.height, points: control[id] }
+    // the warp passes through each control point
+    for (const q of control[id]) { const [fx, fy] = toPicture(warp, q.lon, q.lat); assert.ok(Math.abs(fx * pic.width - q.x) < 0.01 && Math.abs(fy * pic.height - q.y) < 0.01, q.name) }
+    for (const c of CITIES.filter((x) => x.continent === id)) {
+      const [fx, fy] = toPicture(warp, c.lon, c.lat)
+      const cell = [Math.min(GRID_ROWS - 1, Math.max(0, Math.floor(fy * GRID_ROWS))), Math.min(GRID_COLS - 1, Math.max(0, Math.floor(fx * GRID_COLS)))]
+      assert.deepEqual(phone.cities[c.id], cell, c.id)
+    }
+  }
+  assert.equal(Object.keys(phone.countries).length, 103)
+  assert.ok(!('samoa' in phone.countries) && !('tonga' in phone.countries), 'off the Oceania picture')
+  // the reported phone mistakes
+  assert.ok(phone.cities.amsterdam[0] <= phone.cities.paris[0] && phone.cities.stockholm[0] < phone.cities.berlin[0] && phone.cities.prague[0] <= phone.cities.vienna[0])
+})

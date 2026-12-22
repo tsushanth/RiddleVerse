@@ -1,0 +1,680 @@
+{
+ "about": "Control points for phone continent pictures that no world projection lines up with (android/app/src/main/res/drawable/<continent>.xml). Each point is a clear feature: its real lon/lat and where the picture draws it, in the drawable's viewport units (x right, y down). build-geography-maps.mjs --phone warps lon/lat to the picture through these with a thin-plate spline. Check: the script's overlay of Natural Earth coastlines on the picture.",
+ "ASIA": [
+  {
+   "name": "Bab-el-Mandeb (Yemen south-west tip)",
+   "lon": 43.4,
+   "lat": 12.6,
+   "x": 240,
+   "y": 712
+  },
+  {
+   "name": "Ras al Hadd (Oman east tip)",
+   "lon": 59.8,
+   "lat": 22.5,
+   "x": 430,
+   "y": 615
+  },
+  {
+   "name": "Musandam (Strait of Hormuz)",
+   "lon": 56.3,
+   "lat": 26.4,
+   "x": 382,
+   "y": 563
+  },
+  {
+   "name": "Head of the Persian Gulf",
+   "lon": 48.0,
+   "lat": 29.9,
+   "x": 290,
+   "y": 525
+  },
+  {
+   "name": "Iskenderun (Levant corner)",
+   "lon": 36.1,
+   "lat": 36.6,
+   "x": 122,
+   "y": 452
+  },
+  {
+   "name": "Kanyakumari (India south tip)",
+   "lon": 77.54,
+   "lat": 8.08,
+   "x": 528,
+   "y": 772
+  },
+  {
+   "name": "Dondra Head (Sri Lanka south tip)",
+   "lon": 80.59,
+   "lat": 5.92,
+   "x": 563,
+   "y": 797
+  },
+  {
+   "name": "Ca Mau (Vietnam south tip)",
+   "lon": 104.75,
+   "lat": 8.6,
+   "x": 804,
+   "y": 765
+  },
+  {
+   "name": "Tanjung Piai (Malay Peninsula tip)",
+   "lon": 103.51,
+   "lat": 1.27,
+   "x": 795,
+   "y": 848
+  },
+  {
+   "name": "Hainan",
+   "lon": 109.8,
+   "lat": 19.2,
+   "x": 836,
+   "y": 652
+  },
+  {
+   "name": "Taiwan",
+   "lon": 121.0,
+   "lat": 23.7,
+   "x": 938,
+   "y": 600
+  },
+  {
+   "name": "Korea south coast",
+   "lon": 127.5,
+   "lat": 34.6,
+   "x": 958,
+   "y": 484
+  },
+  {
+   "name": "Cape Sata (Kyushu south tip)",
+   "lon": 130.66,
+   "lat": 31.0,
+   "x": 1006,
+   "y": 512
+  },
+  {
+   "name": "Cape Lopatka (Kamchatka south tip)",
+   "lon": 156.68,
+   "lat": 50.87,
+   "x": 1112,
+   "y": 292
+  },
+  {
+   "name": "Cape Dezhnev (Chukotka east tip)",
+   "lon": 190.35,
+   "lat": 66.08,
+   "x": 1160,
+   "y": 170
+  },
+  {
+   "name": "Cape Chelyuskin (Taimyr north tip)",
+   "lon": 104.3,
+   "lat": 77.73,
+   "x": 420,
+   "y": 38
+  }
+ ],
+ "OCEANIA": [
+  {
+   "name": "Cape York (Australia north tip)",
+   "lon": 142.53,
+   "lat": -10.69,
+   "x": 616,
+   "y": 232
+  },
+  {
+   "name": "North West Cape (Exmouth)",
+   "lon": 114.15,
+   "lat": -21.8,
+   "x": 50,
+   "y": 478
+  },
+  {
+   "name": "Cape Leeuwin (Australia south-west tip)",
+   "lon": 115.14,
+   "lat": -34.37,
+   "x": 4,
+   "y": 728
+  },
+  {
+   "name": "Cape Arnhem",
+   "lon": 136.97,
+   "lat": -12.35,
+   "x": 506,
+   "y": 266
+  },
+  {
+   "name": "Gulf of Carpentaria south end",
+   "lon": 140.8,
+   "lat": -17.5,
+   "x": 552,
+   "y": 376
+  },
+  {
+   "name": "Cape Catastrophe (Eyre Peninsula tip)",
+   "lon": 136.0,
+   "lat": -35.0,
+   "x": 362,
+   "y": 740
+  },
+  {
+   "name": "Wilsons Promontory (mainland south tip)",
+   "lon": 146.4,
+   "lat": -39.1,
+   "x": 502,
+   "y": 828
+  },
+  {
+   "name": "Cape Byron (mainland east tip)",
+   "lon": 153.64,
+   "lat": -28.64,
+   "x": 744,
+   "y": 544
+  },
+  {
+   "name": "South East Cape (Tasmania)",
+   "lon": 146.83,
+   "lat": -43.64,
+   "x": 432,
+   "y": 924
+  },
+  {
+   "name": "North Cape (New Zealand)",
+   "lon": 172.68,
+   "lat": -34.42,
+   "x": 1020,
+   "y": 748
+  },
+  {
+   "name": "East Cape (New Zealand)",
+   "lon": 178.55,
+   "lat": -37.69,
+   "x": 1074,
+   "y": 798
+  },
+  {
+   "name": "Puysegur Point (New Zealand south-west)",
+   "lon": 166.62,
+   "lat": -46.16,
+   "x": 748,
+   "y": 978
+  },
+  {
+   "name": "Milne Bay (New Guinea east tip)",
+   "lon": 150.6,
+   "lat": -10.7,
+   "x": 772,
+   "y": 228
+  },
+  {
+   "name": "Vogelkop (New Guinea west tip)",
+   "lon": 130.9,
+   "lat": -1.3,
+   "x": 420,
+   "y": 24
+  },
+  {
+   "name": "New Caledonia south-east end",
+   "lon": 167.0,
+   "lat": -22.4,
+   "x": 1020,
+   "y": 476
+  },
+  {
+   "name": "Viti Levu (Fiji)",
+   "lon": 178.0,
+   "lat": -17.8,
+   "x": 1252,
+   "y": 384
+  },
+  {
+   "name": "Cape Howe (south-east corner)",
+   "lon": 149.98,
+   "lat": -37.5,
+   "x": 588,
+   "y": 788
+  }
+ ],
+ "EUROPE": [
+  {
+   "name": "Cape St Vincent (Iberia south-west)",
+   "lon": -8.99,
+   "lat": 37.02,
+   "x": 184,
+   "y": 820
+  },
+  {
+   "name": "Cape Finisterre (Iberia north-west)",
+   "lon": -9.3,
+   "lat": 42.9,
+   "x": 184,
+   "y": 692
+  },
+  {
+   "name": "Gibraltar",
+   "lon": -5.35,
+   "lat": 36.0,
+   "x": 232,
+   "y": 840
+  },
+  {
+   "name": "Pointe du Raz (Brittany tip)",
+   "lon": -4.7,
+   "lat": 48.0,
+   "x": 260,
+   "y": 588
+  },
+  {
+   "name": "Land's End (Cornwall)",
+   "lon": -5.7,
+   "lat": 50.07,
+   "x": 248,
+   "y": 552
+  },
+  {
+   "name": "Dunnet Head (Scotland north)",
+   "lon": -3.37,
+   "lat": 58.67,
+   "x": 280,
+   "y": 392
+  },
+  {
+   "name": "Mizen Head (Ireland south-west)",
+   "lon": -9.8,
+   "lat": 51.45,
+   "x": 172,
+   "y": 520
+  },
+  {
+   "name": "Skagen (Jutland tip)",
+   "lon": 10.6,
+   "lat": 57.75,
+   "x": 488,
+   "y": 408
+  },
+  {
+   "name": "Lindesnes (Norway south tip)",
+   "lon": 7.05,
+   "lat": 57.98,
+   "x": 436,
+   "y": 396
+  },
+  {
+   "name": "North Cape (Norway)",
+   "lon": 25.8,
+   "lat": 71.17,
+   "x": 680,
+   "y": 164
+  },
+  {
+   "name": "St Petersburg (Gulf of Finland end)",
+   "lon": 30.3,
+   "lat": 59.9,
+   "x": 780,
+   "y": 364
+  },
+  {
+   "name": "Calabria (Italy toe)",
+   "lon": 15.65,
+   "lat": 37.93,
+   "x": 606,
+   "y": 800
+  },
+  {
+   "name": "Santa Maria di Leuca (Italy heel)",
+   "lon": 18.36,
+   "lat": 39.8,
+   "x": 642,
+   "y": 760
+  },
+  {
+   "name": "Cape Matapan (Greece south)",
+   "lon": 22.48,
+   "lat": 36.39,
+   "x": 724,
+   "y": 832
+  },
+  {
+   "name": "Bosporus",
+   "lon": 29.0,
+   "lat": 41.1,
+   "x": 820,
+   "y": 736
+  },
+  {
+   "name": "Crimea south coast",
+   "lon": 34.0,
+   "lat": 44.4,
+   "x": 888,
+   "y": 668
+  },
+  {
+   "name": "Iceland east tip",
+   "lon": -13.5,
+   "lat": 65.0,
+   "x": 144,
+   "y": 260
+  },
+  {
+   "name": "White Sea (Dvina Bay)",
+   "lon": 40.5,
+   "lat": 64.6,
+   "x": 940,
+   "y": 244
+  }
+ ],
+ "NORTH_AMERICA": [
+  {
+   "name": "Cape Sable (Florida tip)",
+   "lon": -81.1,
+   "lat": 25.1,
+   "x": 610,
+   "y": 568
+  },
+  {
+   "name": "Cabo San Lucas (Baja California tip)",
+   "lon": -109.9,
+   "lat": 22.9,
+   "x": 336,
+   "y": 592
+  },
+  {
+   "name": "Point Conception (California)",
+   "lon": -120.47,
+   "lat": 34.45,
+   "x": 276,
+   "y": 456
+  },
+  {
+   "name": "Cabo Catoche (Yucatan tip)",
+   "lon": -87.1,
+   "lat": 21.6,
+   "x": 546,
+   "y": 610
+  },
+  {
+   "name": "Panama-Colombia border",
+   "lon": -77.2,
+   "lat": 8.6,
+   "x": 620,
+   "y": 748
+  },
+  {
+   "name": "Cape Hatteras",
+   "lon": -75.5,
+   "lat": 35.25,
+   "x": 696,
+   "y": 420
+  },
+  {
+   "name": "Cape Cod",
+   "lon": -70.0,
+   "lat": 41.7,
+   "x": 748,
+   "y": 388
+  },
+  {
+   "name": "Nova Scotia south-east",
+   "lon": -61.0,
+   "lat": 45.3,
+   "x": 836,
+   "y": 352
+  },
+  {
+   "name": "Cape Race (Newfoundland)",
+   "lon": -53.06,
+   "lat": 46.66,
+   "x": 908,
+   "y": 336
+  },
+  {
+   "name": "Cape Chidley (Labrador north tip)",
+   "lon": -64.4,
+   "lat": 60.4,
+   "x": 868,
+   "y": 192
+  },
+  {
+   "name": "James Bay south end",
+   "lon": -79.5,
+   "lat": 51.2,
+   "x": 704,
+   "y": 288
+  },
+  {
+   "name": "Cape Farewell (Greenland south)",
+   "lon": -43.9,
+   "lat": 59.8,
+   "x": 1014,
+   "y": 196
+  },
+  {
+   "name": "Point Barrow (Alaska north)",
+   "lon": -156.8,
+   "lat": 71.4,
+   "x": 304,
+   "y": 100
+  },
+  {
+   "name": "Unimak (Alaska Peninsula end)",
+   "lon": -164.0,
+   "lat": 54.6,
+   "x": 48,
+   "y": 256
+  },
+  {
+   "name": "Cape Prince of Wales (Alaska west)",
+   "lon": -168.0,
+   "lat": 65.6,
+   "x": 156,
+   "y": 148
+  },
+  {
+   "name": "Cuba west tip",
+   "lon": -84.95,
+   "lat": 21.86,
+   "x": 570,
+   "y": 600
+  },
+  {
+   "name": "Cuba east tip",
+   "lon": -74.13,
+   "lat": 20.2,
+   "x": 660,
+   "y": 620
+  }
+ ],
+ "SOUTH_AMERICA": [
+  {
+   "name": "Punta Gallinas (north tip)",
+   "lon": -71.7,
+   "lat": 12.46,
+   "x": 328,
+   "y": 70
+  },
+  {
+   "name": "Punta Parinas (west tip)",
+   "lon": -81.33,
+   "lat": -4.68,
+   "x": 162,
+   "y": 376
+  },
+  {
+   "name": "Arica (coast bend)",
+   "lon": -70.3,
+   "lat": -18.48,
+   "x": 352,
+   "y": 616
+  },
+  {
+   "name": "Ponta do Seixas (east tip)",
+   "lon": -34.79,
+   "lat": -7.15,
+   "x": 896,
+   "y": 416
+  },
+  {
+   "name": "Marajo (Amazon mouth)",
+   "lon": -49.5,
+   "lat": -0.9,
+   "x": 666,
+   "y": 300
+  },
+  {
+   "name": "Cabo Frio",
+   "lon": -42.0,
+   "lat": -22.9,
+   "x": 796,
+   "y": 700
+  },
+  {
+   "name": "Punta del Este (River Plate mouth)",
+   "lon": -54.95,
+   "lat": -34.97,
+   "x": 648,
+   "y": 884
+  },
+  {
+   "name": "Cabo San Antonio",
+   "lon": -56.7,
+   "lat": -36.3,
+   "x": 608,
+   "y": 944
+  },
+  {
+   "name": "Peninsula Valdes",
+   "lon": -63.6,
+   "lat": -42.5,
+   "x": 544,
+   "y": 1016
+  },
+  {
+   "name": "Chiloe",
+   "lon": -73.9,
+   "lat": -42.6,
+   "x": 387,
+   "y": 1052
+  },
+  {
+   "name": "Cabo San Diego (Tierra del Fuego)",
+   "lon": -65.1,
+   "lat": -54.6,
+   "x": 580,
+   "y": 1260
+  }
+ ],
+ "AFRICA": [
+  {
+   "name": "Cap Vert (Dakar, west tip)",
+   "lon": -17.5,
+   "lat": 14.7,
+   "x": 120,
+   "y": 368
+  },
+  {
+   "name": "Cap Blanc (Nouadhibou)",
+   "lon": -17.05,
+   "lat": 20.77,
+   "x": 128,
+   "y": 264
+  },
+  {
+   "name": "Cape Spartel (Morocco north-west)",
+   "lon": -5.9,
+   "lat": 35.8,
+   "x": 304,
+   "y": 32
+  },
+  {
+   "name": "Cape Bon (Tunisia)",
+   "lon": 11.0,
+   "lat": 37.08,
+   "x": 572,
+   "y": 32
+  },
+  {
+   "name": "Gulf of Sidra south end",
+   "lon": 19.0,
+   "lat": 30.3,
+   "x": 704,
+   "y": 112
+  },
+  {
+   "name": "Port Said",
+   "lon": 32.3,
+   "lat": 31.3,
+   "x": 948,
+   "y": 98
+  },
+  {
+   "name": "Suez (Gulf of Suez head)",
+   "lon": 32.5,
+   "lat": 30.0,
+   "x": 924,
+   "y": 124
+  },
+  {
+   "name": "Djibouti (Bab-el-Mandeb)",
+   "lon": 43.3,
+   "lat": 12.6,
+   "x": 1096,
+   "y": 416
+  },
+  {
+   "name": "Cape Guardafui (Horn of Africa)",
+   "lon": 51.3,
+   "lat": 11.8,
+   "x": 1222,
+   "y": 412
+  },
+  {
+   "name": "Cape Palmas",
+   "lon": -7.7,
+   "lat": 4.37,
+   "x": 276,
+   "y": 532
+  },
+  {
+   "name": "Douala (Bight of Biafra)",
+   "lon": 9.7,
+   "lat": 4.0,
+   "x": 552,
+   "y": 536
+  },
+  {
+   "name": "Cape Lopez",
+   "lon": 8.7,
+   "lat": -0.6,
+   "x": 546,
+   "y": 632
+  },
+  {
+   "name": "Cape of Good Hope",
+   "lon": 18.5,
+   "lat": -34.36,
+   "x": 688,
+   "y": 1134
+  },
+  {
+   "name": "Cape Agulhas",
+   "lon": 20.0,
+   "lat": -34.83,
+   "x": 700,
+   "y": 1156
+  },
+  {
+   "name": "Cap d'Ambre (Madagascar north)",
+   "lon": 49.27,
+   "lat": -11.95,
+   "x": 1192,
+   "y": 796
+  },
+  {
+   "name": "Cap Sainte-Marie (Madagascar south)",
+   "lon": 45.1,
+   "lat": -25.6,
+   "x": 1128,
+   "y": 1014
+  }
+ ]
+}
