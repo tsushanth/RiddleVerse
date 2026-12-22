@@ -13,8 +13,9 @@
 //     are off by one (1-based) in many rows, which on the phone shifts the forgiving zone one cell down and right;
 //   * when a tap matches more than one target the nearest one is taken (the phone takes the first in list order);
 //   * Image Match options are shown in a shuffled order (stored rows always list the right answer first);
-//   * Find Object is judged by distance in the picture's own pixels only (hitFindObject), and plays only the rows whose
-//     stored points were checked by eye to sit on their objects (findObjectVerified.js, served by visualSource.js).
+//   * Find Object and Find It are judged by distance in the picture's own pixels only (hitFindObject), and play only the
+//     pictures whose answer points were located by an object detector and accepted (scenePoints.js, served by
+//     visualSource.js; tools/scene-points/ in the repo root rebuilds it).
 
 import { imageDistance } from './pictureGeometry.js'
 
@@ -223,6 +224,7 @@ export function normalizeWaldo(puzzle) {
       hint: str(o.hint, `Look for the ${name}`),
       x: clamp(x, 0, 100),
       y: clamp(y, 0, 100),
+      instances: [{ x: clamp(x, 0, 100), y: clamp(y, 0, 100) }],
     })
   }
   if (!targets.length) return null
@@ -239,22 +241,13 @@ export function normalizeWaldo(puzzle) {
   }
 }
 
-export const WALDO_PERCENT_TOLERANCE = 8
-export const WALDO_GRID_TOLERANCE = 2
-
-/** Phone: within 8 percent on both axes, or within 2 grid cells on both axes. */
-export function hitWaldo(model, x, y, foundIds = []) {
-  const tap = cellAt(x, y, model.grid)
-  let best = null
-  for (const t of model.targets) {
-    if (foundIds.includes(t.id)) continue
-    const byPercent = Math.abs(t.x - x) <= WALDO_PERCENT_TOLERANCE && Math.abs(t.y - y) <= WALDO_PERCENT_TOLERANCE
-    const c = cellAt(t.x, t.y, model.grid)
-    const byGrid = Math.abs(c.row - tap.row) <= WALDO_GRID_TOLERANCE && Math.abs(c.col - tap.col) <= WALDO_GRID_TOLERANCE
-    const d = Math.hypot(t.x - x, t.y - y)
-    if ((byPercent || byGrid) && (!best || d < best.d)) best = { id: t.id, d, x: t.x, y: t.y }
-  }
-  return best
+/**
+ * Find It is judged like Find Object (hitFindObject: within FIND_OBJECT_RADIUS of the stored point, in the picture's own
+ * pixels). Not the phone's rule (8 percent on both axes, or within 2 cells of an 8 x 6 grid: a 5 x 5 block of cells, most
+ * of the picture), which let a click almost anywhere find the nearest object.
+ */
+export function hitWaldo(model, x, y, foundIds = [], natural = { w: 1, h: 1 }) {
+  return hitFindObject(model, x, y, foundIds, natural)
 }
 
 /** Phone: found share of 100, minus 3 per wrong tap and 5 per hint, plus 1 per 10 seconds left. */

@@ -57,12 +57,15 @@ test('find_object: judged by distance in the picture only; no grid-neighbour rul
   assert.equal(V.hitFindObject(m, 10, 23, [], { w: 1024, h: 1024 }), null, 'natural size of a square file: same as percent')
 })
 
-test('waldo: within 8 percent or within 2 grid cells; the nearest target wins', () => {
-  const m = { grid: { rows: 6, cols: 8 }, targets: [{ id: '1', x: 10, y: 10 }, { id: '2', x: 30, y: 10 }] }
+test('waldo: the same rule as find_object (12 percent of the longer side, in the picture\'s own pixels)', () => {
+  const row = { question: JSON.stringify({ imageUrl: 'https://x/y.jpg', hiddenObjects: [{ id: '1', name: 'cat', xPercent: 10, yPercent: 10 }, { id: '2', name: 'hat', xPercent: 30, yPercent: 10 }] }) }
+  const m = V.normalizeWaldo(row)
+  assert.deepEqual(m.targets.map((t) => t.instances), [[{ x: 10, y: 10 }], [{ x: 30, y: 10 }]])
   assert.equal(V.hitWaldo(m, 26, 10)?.id, '2')
   assert.equal(V.hitWaldo(m, 14, 12)?.id, '1')
   assert.equal(V.hitWaldo(m, 90, 90), null)
-  assert.equal(V.hitWaldo(m, 10, 60), null, 'three rows down misses')
+  assert.equal(V.hitWaldo(m, 10, 23), null, '13 down misses (the old 2-grid-cell rule let this through)')
+  assert.equal(V.hitWaldo(m, 10, 10, ['1']), null, 'already found')
 })
 
 test('find_differences: stored per half, mapped onto the whole picture like the phone', () => {
@@ -157,7 +160,7 @@ test('levels: Easy/Medium/Hard ask for those rows, Expert and Master play the ha
 
 test('source: asks the phone endpoint at the level difficulty, skips unplayable rows, falls back to a difficulty that has rows', async () => {
   const calls = []
-  const good = rows['waldopuzzle:hard'] || rowsOf('waldopuzzle')[0]
+  const good = rows['find_differences:hard']
   const responses = { hard: [{ success: true, puzzleData: { puzzleId: 'bad', question: '{}' } }, { success: true, puzzleData: good }] }
   const fetchImpl = async (url) => {
     calls.push(url)
@@ -165,47 +168,66 @@ test('source: asks the phone endpoint at the level difficulty, skips unplayable 
     const body = (responses[d] || []).shift() || { success: false }
     return { ok: true, json: async () => body }
   }
-  const p = await nextVisualPuzzle('waldopuzzle', 4, fetchImpl)
+  const p = await nextVisualPuzzle('find_differences', 4, fetchImpl)
   assert.equal(p.puzzleId, good.puzzleId)
   assert.equal(p.difficulty, 4, 'the page level travels with the puzzle')
   assert.equal(p.serverDifficulty, 'hard')
-  assert.ok(calls.every((u) => u.includes('/fetch-next-puzzle-ios/waldopuzzle?difficulty=')))
+  assert.ok(calls.every((u) => u.includes('/fetch-next-puzzle-ios/find_differences?difficulty=')))
 
   const none = async (url) => ({ ok: !url.includes('hard'), status: 404, json: async () => ({ success: false }) })
-  assert.equal(await nextVisualPuzzle('waldopuzzle', 3, none), null)
+  assert.equal(await nextVisualPuzzle('find_differences', 3, none), null)
   assert.equal(await nextVisualPuzzle('trivia', 1, fetchImpl), null, 'only picture games')
   const thrower = async () => { throw new Error('offline') }
   assert.equal(await nextVisualPuzzle('imagematch', 1, thrower), null)
 })
 
-test('find_object plays only the verified rows, never the server, every one once before repeats', async () => {
-  const { verifiedFindObjectRows, verifiedFindObjectPuzzle, FIND_OBJECT_BAG_KEY } = await import('../../src/components/puzzles/visual/visualSource.js')
-  const rowsV = verifiedFindObjectRows()
-  assert.ok(rowsV.length >= 15, `verified pool size ${rowsV.length}`)
-  assert.equal(new Set(rowsV.map((r) => r.puzzleId)).size, rowsV.length, 'distinct puzzles')
-  assert.equal(new Set(rowsV.map((r) => r.imageUrl)).size, rowsV.length, 'distinct pictures')
-  for (const r of rowsV) {
-    assert.ok(Number.isInteger(r.rowId) && r.imageUrl.startsWith('https://uujjodxicvifmiwlimob.supabase.co/storage/'), `row ${r.rowId}`)
-    assert.ok(r.objects.length >= 3)
-    for (const o of r.objects) assert.ok(o.x >= 0 && o.x <= 100 && o.y >= 0 && o.y <= 100 && o.name, `${r.rowId} ${o.name}`)
-    for (const a of r.objects) for (const o of r.objects) if (a !== o) assert.ok(Math.hypot(a.x - o.x, a.y - o.y) >= V.FIND_OBJECT_RADIUS, `${r.rowId}: ${a.name} and ${o.name} too close to tell apart`)
+test('find_object and find_it play only scenePoints.js, never the server, every picture once before repeats', async () => {
+  const { sceneOf, sceneBagKey, loadScenePoints, SCENE_POINT_TYPES } = await import('../../src/components/puzzles/visual/visualSource.js')
+  const points = await loadScenePoints()
+  assert.deepEqual(SCENE_POINT_TYPES, ['find_object', 'waldopuzzle'])
+  for (const type of SCENE_POINT_TYPES) {
+    const list = points[type]
+    assert.ok(list.length >= 15, `${type} pool size ${list.length}`)
+    assert.equal(new Set(list.map((e) => e.imageUrl)).size, list.length, `${type}: distinct pictures`)
+    for (const e of list) {
+      assert.ok(Number.isInteger(e.rowId) && e.puzzleId && e.imageUrl.startsWith('https://uujjodxicvifmiwlimob.supabase.co/storage/'), `row ${e.rowId}`)
+      assert.ok(['easy', 'medium', 'hard'].includes(e.difficulty))
+      assert.ok(e.objects.length >= 1)
+      for (const o of e.objects) {
+        assert.ok(o.name && o.points.length >= 1, `${e.rowId} ${o.name}`)
+        if (type === 'waldopuzzle') assert.equal(o.points.length, 1, 'Find It: exactly one of each')
+        for (const [x, y] of o.points) assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= 100)
+      }
+      // two different objects never closer than the hit radius, so a click can only mean one of them
+      for (const a of e.objects) for (const b of e.objects) if (a !== b) {
+        for (const p of a.points) for (const q of b.points) assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) >= V.FIND_OBJECT_RADIUS, `${e.rowId}: ${a.name}/${b.name}`)
+      }
+    }
+    const store = new Map(); const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }
+    const calls = []
+    const fetchImpl = async (u) => { calls.push(u); return { ok: false } }
+    const easy = list.filter((e) => e.difficulty === 'easy')
+    const seen = new Set()
+    for (let i = 0; i < easy.length; i++) {
+      const p = await nextVisualPuzzle(type, 1, fetchImpl, storage)
+      assert.ok(p.verified && p.puzzleType === type && p.serverDifficulty === 'easy')
+      const m = V.normalizeVisual(type, p)
+      assert.ok(m, 'playable')
+      // solvable: a click on every stored point finds that object; then it is found
+      const hit = type === 'find_object' ? V.hitFindObject : V.hitWaldo
+      const found = []
+      for (const t of m.targets) {
+        for (const ins of t.instances) assert.equal(hit(m, ins.x, ins.y, found, { w: 1024, h: 1024 })?.id, t.id)
+        found.push(t.id)
+      }
+      seen.add(p.puzzleId)
+    }
+    assert.equal(seen.size, easy.length, `${type}: each easy picture once per round`)
+    assert.deepEqual(calls, [], 'no server call')
+    assert.ok(store.has(sceneBagKey(type, 'easy')))
+    assert.equal(sceneOf(type, 2, storage, { [type]: [] }), null, 'an empty list gives nothing (never a server row)')
+    // a level with no pictures of its own falls back to the nearest difficulty that has some
+    const onlyEasy = { [type]: easy.slice(0, 1) }
+    assert.equal(sceneOf(type, 3, storage, onlyEasy)?.serverDifficulty, 'easy')
   }
-  const store = new Map(); const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }
-  const calls = []
-  const fetchImpl = async (u) => { calls.push(u); return { ok: false } }
-  const seen = new Set()
-  for (let i = 0; i < rowsV.length; i++) {
-    const p = await nextVisualPuzzle('find_object', 1 + (i % 5), fetchImpl, storage)
-    assert.ok(p.verified && p.puzzleType === 'find_object')
-    const m = V.normalizeFindObject(p)
-    assert.ok(m, 'playable')
-    // solvable: a click on each stored point finds exactly that object
-    const found = []
-    for (const t of m.targets) { const h = V.hitFindObject(m, t.x, t.y, found, { w: 1024, h: 1024 }); assert.equal(h?.id, t.id); found.push(h.id) }
-    seen.add(p.puzzleId)
-  }
-  assert.equal(seen.size, rowsV.length, 'each verified puzzle once per round')
-  assert.deepEqual(calls, [], 'no server call for find_object')
-  assert.ok(store.has(FIND_OBJECT_BAG_KEY))
-  assert.equal(verifiedFindObjectPuzzle(2, storage, []), null, 'an empty list gives nothing (never a server row)')
 })
