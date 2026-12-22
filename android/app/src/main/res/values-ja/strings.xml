@@ -427,6 +427,8 @@
     <string name="daily_settings_title">デイリーパズル</string>
     <string name="daily_settings_reminder">デイリーリマインダー</string>
     <string name="daily_settings_reminder_desc">今日のパズルをまだ解いていない場合のみ、1日1回通知します。</string>
+    <string name="digest_settings_title">コミュニティの新しいパズル</string>
+    <string name="digest_settings_desc">プレイヤーが新しいパズルを作ったときに1日1回通知します。</string>
     <string name="daily_settings_blocked">このスマートフォンでは、RiddleVerseの通知がブロックされています。</string>
     <string name="daily_settings_open_settings">通知設定を開く</string>
     <string name="daily_settings_time">リマインダーの時間</string>

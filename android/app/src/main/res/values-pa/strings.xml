@@ -340,6 +340,8 @@
     <string name="daily_settings_title">ਰੋਜ਼ਾਨਾ ਪਹੇਲੀ</string>
     <string name="daily_settings_reminder">ਰੋਜ਼ਾਨਾ ਰੀਮਾਈਂਡਰ</string>
     <string name="daily_settings_reminder_desc">ਦਿਨ ਵਿੱਚ ਇੱਕ ਨੋਟੀਫਿਕੇਸ਼ਨ, ਸਿਰਫ਼ ਜੇ ਤੁਸੀਂ ਅੱਜ ਦੀ ਪਹੇਲੀ ਹੱਲ ਨਹੀਂ ਕੀਤੀ।</string>
+    <string name="digest_settings_title">ਭਾਈਚਾਰੇ ਦੀਆਂ ਨਵੀਆਂ ਬੁਝਾਰਤਾਂ</string>
+    <string name="digest_settings_desc">ਜਦੋਂ ਖਿਡਾਰੀ ਨਵੀਆਂ ਬੁਝਾਰਤਾਂ ਬਣਾਉਂਦੇ ਹਨ ਤਾਂ ਰੋਜ਼ ਇੱਕ ਸੂਚਨਾ।</string>
     <string name="daily_settings_blocked">ਇਸ ਫ਼ੋਨ ਉੱਤੇ RiddleVerse ਲਈ ਨੋਟੀਫਿਕੇਸ਼ਨ ਬਲੌਕ ਕੀਤੇ ਹੋਏ ਹਨ।</string>
     <string name="daily_settings_open_settings">ਨੋਟੀਫਿਕੇਸ਼ਨ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
     <string name="daily_settings_time">ਰੀਮਾਈਂਡਰ ਦਾ ਸਮਾਂ</string>

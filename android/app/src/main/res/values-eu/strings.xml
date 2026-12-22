@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Eguneko puzzlea</string>
     <string name="daily_settings_reminder">Eguneko gogorarazpena</string>
     <string name="daily_settings_reminder_desc">Egunean jakinarazpen bat, gaurko puzzlea ebatzi ez baduzu soilik.</string>
+    <string name="digest_settings_title">Komunitatearen puzzle berriak</string>
+    <string name="digest_settings_desc">Eguneko jakinarazpen bat jokalariek puzzle berriak sortzen dituztenean.</string>
     <string name="daily_settings_blocked">Jakinarazpenak blokeatuta daude RiddleVerse aplikaziorako telefono honetan.</string>
     <string name="daily_settings_open_settings">Ireki jakinarazpenen ezarpenak</string>
     <string name="daily_settings_time">Gogorarazpenaren ordua</string>

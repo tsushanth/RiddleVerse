@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Enigma ditore</string>
     <string name="daily_settings_reminder">Kujtesa ditore</string>
     <string name="daily_settings_reminder_desc">Një njoftim në ditë, vetëm nëse nuk e keni zgjidhur enigmën e sotme.</string>
+    <string name="digest_settings_title">Enigma të reja nga komuniteti</string>
+    <string name="digest_settings_desc">Një njoftim në ditë kur lojtarët krijojnë enigma të reja.</string>
     <string name="daily_settings_blocked">Njoftimet janë të bllokuara për RiddleVerse në këtë telefon.</string>
     <string name="daily_settings_open_settings">Hap cilësimet e njoftimeve</string>
     <string name="daily_settings_time">Ora e kujtesës</string>

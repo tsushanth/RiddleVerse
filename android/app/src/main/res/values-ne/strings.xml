@@ -340,6 +340,8 @@
     <string name="daily_settings_title">दैनिक पजल</string>
     <string name="daily_settings_reminder">दैनिक रिमाइन्डर</string>
     <string name="daily_settings_reminder_desc">दिनमा एउटा सूचना, तपाईंले आजको पजल हल गर्नुभएको छैन भने मात्र।</string>
+    <string name="digest_settings_title">समुदायका नयाँ पजलहरू</string>
+    <string name="digest_settings_desc">खेलाडीहरूले नयाँ पजल बनाउँदा दिनमा एउटा सूचना।</string>
     <string name="daily_settings_blocked">यो फोनमा RiddleVerse का लागि सूचनाहरू रोकिएका छन्।</string>
     <string name="daily_settings_open_settings">सूचना सेटिङ खोल्नुहोस्</string>
     <string name="daily_settings_time">रिमाइन्डरको समय</string>

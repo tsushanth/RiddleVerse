@@ -441,6 +441,8 @@
     <string name="daily_settings_title">Indovinello del giorno</string>
     <string name="daily_settings_reminder">Promemoria giornaliero</string>
     <string name="daily_settings_reminder_desc">Una notifica al giorno, solo se non hai ancora risolto l\'indovinello di oggi.</string>
+    <string name="digest_settings_title">Nuovi rompicapi della community</string>
+    <string name="digest_settings_desc">Una notifica al giorno quando i giocatori creano nuovi rompicapi.</string>
     <string name="daily_settings_blocked">Le notifiche per RiddleVerse sono bloccate su questo telefono.</string>
     <string name="daily_settings_open_settings">Apri impostazioni notifiche</string>
     <string name="daily_settings_time">Orario del promemoria</string>

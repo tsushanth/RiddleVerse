@@ -435,6 +435,8 @@
     <string name="daily_settings_title">Daily puzzle</string>
     <string name="daily_settings_reminder">Daily reminder</string>
     <string name="daily_settings_reminder_desc">One notification a day, only if you have not solved today\'s puzzle.</string>
+    <string name="digest_settings_title">New community puzzles</string>
+    <string name="digest_settings_desc">A daily notification when players create new puzzles.</string>
     <string name="daily_settings_blocked">Notifications are blocked for RiddleVerse on this phone.</string>
     <string name="daily_settings_open_settings">Open notification settings</string>
     <string name="daily_settings_time">Reminder time</string>

@@ -447,6 +447,8 @@
     <string name="daily_settings_title">اللغز اليومي</string>
     <string name="daily_settings_reminder">التذكير اليومي</string>
     <string name="daily_settings_reminder_desc">إشعار واحد في اليوم، فقط إذا لم تحل لغز اليوم.</string>
+    <string name="digest_settings_title">ألغاز جديدة من المجتمع</string>
+    <string name="digest_settings_desc">إشعار يومي عندما ينشئ اللاعبون ألغازًا جديدة.</string>
     <string name="daily_settings_blocked">الإشعارات محظورة لتطبيق RiddleVerse على هذا الهاتف.</string>
     <string name="daily_settings_open_settings">فتح إعدادات الإشعارات</string>
     <string name="daily_settings_time">وقت التذكير</string>

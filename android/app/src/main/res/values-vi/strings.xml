@@ -339,6 +339,8 @@
     <string name="daily_settings_title">Câu đố hàng ngày</string>
     <string name="daily_settings_reminder">Nhắc nhở hàng ngày</string>
     <string name="daily_settings_reminder_desc">Mỗi ngày một thông báo, chỉ khi bạn chưa giải câu đố hôm nay.</string>
+    <string name="digest_settings_title">Câu đố mới từ cộng đồng</string>
+    <string name="digest_settings_desc">Một thông báo mỗi ngày khi người chơi tạo câu đố mới.</string>
     <string name="daily_settings_blocked">Thông báo của RiddleVerse đang bị chặn trên điện thoại này.</string>
     <string name="daily_settings_open_settings">Mở cài đặt thông báo</string>
     <string name="daily_settings_time">Giờ nhắc</string>

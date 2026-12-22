@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Күнделікті жұмбақ</string>
     <string name="daily_settings_reminder">Күнделікті еске салу</string>
     <string name="daily_settings_reminder_desc">Күніне бір хабарландыру, тек бүгінгі жұмбақты шешпеген болсаңыз ғана.</string>
+    <string name="digest_settings_title">Қауымдастықтың жаңа жұмбақтары</string>
+    <string name="digest_settings_desc">Ойыншылар жаңа жұмбақтар жасағанда күнделікті хабарландыру.</string>
     <string name="daily_settings_blocked">Бұл телефонда RiddleVerse хабарландырулары бұғатталған.</string>
     <string name="daily_settings_open_settings">Хабарландыру параметрлерін ашу</string>
     <string name="daily_settings_time">Еске салу уақыты</string>

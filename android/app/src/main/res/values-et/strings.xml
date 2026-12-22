@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Päevane mõistatus</string>
     <string name="daily_settings_reminder">Päevane meeldetuletus</string>
     <string name="daily_settings_reminder_desc">Üks teavitus päevas, ainult siis, kui te pole tänast mõistatust lahendanud.</string>
+    <string name="digest_settings_title">Uued kogukonna mõistatused</string>
+    <string name="digest_settings_desc">Igapäevane teavitus, kui mängijad loovad uusi mõistatusi.</string>
     <string name="daily_settings_blocked">Teavitused on selles telefonis rakenduse RiddleVerse jaoks blokeeritud.</string>
     <string name="daily_settings_open_settings">Ava teavituste seaded</string>
     <string name="daily_settings_time">Meeldetuletuse kellaaeg</string>

@@ -340,6 +340,8 @@
     <string name="daily_settings_title">ყოველდღიური თავსატეხი</string>
     <string name="daily_settings_reminder">ყოველდღიური შეხსენება</string>
     <string name="daily_settings_reminder_desc">დღეში ერთი შეტყობინება, მხოლოდ თუ დღევანდელი თავსატეხი ჯერ არ ამოგიხსნიათ.</string>
+    <string name="digest_settings_title">საზოგადოების ახალი თავსატეხები</string>
+    <string name="digest_settings_desc">ყოველდღიური შეტყობინება, როცა მოთამაშეები ახალ თავსატეხებს ქმნიან.</string>
     <string name="daily_settings_blocked">RiddleVerse-ის შეტყობინებები დაბლოკილია ამ ტელეფონზე.</string>
     <string name="daily_settings_open_settings">შეტყობინებების პარამეტრების გახსნა</string>
     <string name="daily_settings_time">შეხსენების დრო</string>

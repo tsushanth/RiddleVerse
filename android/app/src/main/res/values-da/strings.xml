@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Dagens opgave</string>
     <string name="daily_settings_reminder">Daglig påmindelse</string>
     <string name="daily_settings_reminder_desc">Én notifikation om dagen, kun hvis du ikke har løst dagens opgave.</string>
+    <string name="digest_settings_title">Nye fællesskabsgåder</string>
+    <string name="digest_settings_desc">En daglig notifikation, når spillere laver nye gåder.</string>
     <string name="daily_settings_blocked">Notifikationer er blokeret for RiddleVerse på denne telefon.</string>
     <string name="daily_settings_open_settings">Åbn notifikationsindstillinger</string>
     <string name="daily_settings_time">Tidspunkt for påmindelse</string>

@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Daglig gåte</string>
     <string name="daily_settings_reminder">Daglig påminnelse</string>
     <string name="daily_settings_reminder_desc">Ett varsel om dagen, bare hvis du ikke har løst dagens gåte.</string>
+    <string name="digest_settings_title">Nye gåter fra fellesskapet</string>
+    <string name="digest_settings_desc">Et daglig varsel når spillere lager nye gåter.</string>
     <string name="daily_settings_blocked">Varsler er blokkert for RiddleVerse på denne telefonen.</string>
     <string name="daily_settings_open_settings">Åpne varslingsinnstillinger</string>
     <string name="daily_settings_time">Tidspunkt for påminnelse</string>

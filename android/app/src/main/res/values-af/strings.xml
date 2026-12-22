@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Daaglikse raaisel</string>
     <string name="daily_settings_reminder">Daaglikse herinnering</string>
     <string name="daily_settings_reminder_desc">Een kennisgewing per dag, net as jy nie vandag se raaisel opgelos het nie.</string>
+    <string name="digest_settings_title">Nuwe gemeenskapsraaisels</string>
+    <string name="digest_settings_desc">’n Daaglikse kennisgewing wanneer spelers nuwe raaisels skep.</string>
     <string name="daily_settings_blocked">Kennisgewings is vir RiddleVerse op hierdie foon geblokkeer.</string>
     <string name="daily_settings_open_settings">Maak kennisgewinginstellings oop</string>
     <string name="daily_settings_time">Herinneringstyd</string>

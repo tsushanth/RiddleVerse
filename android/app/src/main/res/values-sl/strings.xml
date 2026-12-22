@@ -348,6 +348,8 @@
     <string name="daily_settings_title">Dnevna uganka</string>
     <string name="daily_settings_reminder">Dnevni opomnik</string>
     <string name="daily_settings_reminder_desc">Eno obvestilo na dan, samo če današnje uganke še niste rešili.</string>
+    <string name="digest_settings_title">Nove uganke skupnosti</string>
+    <string name="digest_settings_desc">Dnevno obvestilo, ko igralci ustvarijo nove uganke.</string>
     <string name="daily_settings_blocked">Obvestila za RiddleVerse so na tem telefonu blokirana.</string>
     <string name="daily_settings_open_settings">Odpri nastavitve obvestil</string>
     <string name="daily_settings_time">Ura opomnika</string>

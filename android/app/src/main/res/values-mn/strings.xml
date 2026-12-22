@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Өдрийн оньсого</string>
     <string name="daily_settings_reminder">Өдөр тутмын сануулга</string>
     <string name="daily_settings_reminder_desc">Өдөрт нэг мэдэгдэл, зөвхөн та өнөөдрийн оньсогыг бодоогүй бол ирнэ.</string>
+    <string name="digest_settings_title">Нийгэмлэгийн шинэ таавар</string>
+    <string name="digest_settings_desc">Тоглогчид шинэ таавар үүсгэх үед өдөр бүр нэг мэдэгдэл.</string>
     <string name="daily_settings_blocked">Энэ утсан дээр RiddleVerse-ийн мэдэгдлийг хаасан байна.</string>
     <string name="daily_settings_open_settings">Мэдэгдлийн тохиргоог нээх</string>
     <string name="daily_settings_time">Сануулах цаг</string>

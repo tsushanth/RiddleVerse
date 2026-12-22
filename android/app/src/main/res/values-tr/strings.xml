@@ -343,6 +343,8 @@
     <string name="daily_settings_title">Günlük bulmaca</string>
     <string name="daily_settings_reminder">Günlük hatırlatıcı</string>
     <string name="daily_settings_reminder_desc">Günde bir bildirim, yalnızca bugünün bulmacasını çözmediyseniz.</string>
+    <string name="digest_settings_title">Yeni topluluk bulmacaları</string>
+    <string name="digest_settings_desc">Oyuncular yeni bulmaca oluşturduğunda günlük bir bildirim.</string>
     <string name="daily_settings_blocked">Bu telefonda RiddleVerse için bildirimler engellendi.</string>
     <string name="daily_settings_open_settings">Bildirim ayarlarını aç</string>
     <string name="daily_settings_time">Hatırlatma saati</string>

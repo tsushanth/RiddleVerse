@@ -439,6 +439,8 @@
     <string name="daily_settings_title">Puzzle diário</string>
     <string name="daily_settings_reminder">Lembrete diário</string>
     <string name="daily_settings_reminder_desc">Uma notificação por dia, só se você ainda não tiver resolvido o puzzle de hoje.</string>
+    <string name="digest_settings_title">Novos quebra-cabeças da comunidade</string>
+    <string name="digest_settings_desc">Uma notificação por dia quando jogadores criam novos quebra-cabeças.</string>
     <string name="daily_settings_blocked">As notificações do RiddleVerse estão bloqueadas neste celular.</string>
     <string name="daily_settings_open_settings">Abrir configurações de notificação</string>
     <string name="daily_settings_time">Horário do lembrete</string>

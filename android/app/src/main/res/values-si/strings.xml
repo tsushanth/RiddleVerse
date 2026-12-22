@@ -340,6 +340,8 @@
     <string name="daily_settings_title">දෛනික ප්‍රහේලිකාව</string>
     <string name="daily_settings_reminder">දෛනික මතක් කිරීම</string>
     <string name="daily_settings_reminder_desc">දිනකට එක් දැනුම්දීමක්, ඔබ අද ප්‍රහේලිකාව තවම විසඳා නොමැති නම් පමණි.</string>
+    <string name="digest_settings_title">ප්‍රජාවේ නව ප්‍රහේලිකා</string>
+    <string name="digest_settings_desc">ක්‍රීඩකයන් නව ප්‍රහේලිකා සාදන විට දිනකට එක් දැනුම්දීමක්.</string>
     <string name="daily_settings_blocked">මෙම දුරකථනයේ RiddleVerse සඳහා දැනුම්දීම් අවහිර කර ඇත.</string>
     <string name="daily_settings_open_settings">දැනුම්දීම් සැකසුම් විවෘත කරන්න</string>
     <string name="daily_settings_time">මතක් කිරීමේ වේලාව</string>

@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Gündəlik tapmaca</string>
     <string name="daily_settings_reminder">Gündəlik xatırlatma</string>
     <string name="daily_settings_reminder_desc">Gündə bir bildiriş, yalnız bugünkü tapmacanı həll etməmisinizsə.</string>
+    <string name="digest_settings_title">Yeni icma tapmacaları</string>
+    <string name="digest_settings_desc">Oyunçular yeni tapmacalar yaradanda gündəlik bildiriş.</string>
     <string name="daily_settings_blocked">Bu telefonda RiddleVerse üçün bildirişlər bloklanıb.</string>
     <string name="daily_settings_open_settings">Bildiriş ayarlarını aç</string>
     <string name="daily_settings_time">Xatırlatma vaxtı</string>

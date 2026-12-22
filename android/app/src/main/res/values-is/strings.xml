@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Dagleg þraut</string>
     <string name="daily_settings_reminder">Dagleg áminning</string>
     <string name="daily_settings_reminder_desc">Ein tilkynning á dag, aðeins ef þú hefur ekki leyst þraut dagsins.</string>
+    <string name="digest_settings_title">Nýjar þrautir frá samfélaginu</string>
+    <string name="digest_settings_desc">Dagleg tilkynning þegar spilarar búa til nýjar þrautir.</string>
     <string name="daily_settings_blocked">Tilkynningar eru lokaðar fyrir RiddleVerse í þessum síma.</string>
     <string name="daily_settings_open_settings">Opna tilkynningastillingar</string>
     <string name="daily_settings_time">Tími áminningar</string>

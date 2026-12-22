@@ -341,6 +341,8 @@
     <string name="daily_settings_title">روزانہ کی پہیلی</string>
     <string name="daily_settings_reminder">روزانہ یاد دہانی</string>
     <string name="daily_settings_reminder_desc">دن میں ایک اطلاع، صرف اس صورت میں جب آپ نے آج کی پہیلی حل نہ کی ہو۔</string>
+    <string name="digest_settings_title">کمیونٹی کی نئی پہیلیاں</string>
+    <string name="digest_settings_desc">جب کھلاڑی نئی پہیلیاں بناتے ہیں تو روزانہ ایک اطلاع۔</string>
     <string name="daily_settings_blocked">اس فون پر RiddleVerse کی اطلاعات بلاک ہیں۔</string>
     <string name="daily_settings_open_settings">اطلاعات کی ترتیبات کھولیں</string>
     <string name="daily_settings_time">یاد دہانی کا وقت</string>
