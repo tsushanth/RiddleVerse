@@ -1,5 +1,24 @@
 # Deployed releases (Play)
 
+## 2026-12-22 16:48 UTC Web: quiz-web-frontend v127 (PR #340, main f7d9c73)
+- v126 -> v127, same command and locks as v126, from a clean detached worktree of origin/main f7d9c73. Image `deployment-01MAFABJE9PKG9N20SPQS5A45W`. The deployed `web/` tree (f66acfc) equals origin/main's at f7d9c73. `git log 66319f1..f7d9c73 -- web` holds only #340. Frontend only. Live bundle `index-C_CvIJeb.js`.
+- #340: the v126 live check found that, at 390x844, the credit row was below the fold behind the bottom nav while a clip played. The Apple Music badge now sits under the playing sample's card, and the Deezer credit sits in the Music Samples panel. Frontend `npm test` 766/766.
+- Verified live at 1280x800 and 390x844 with the same live check as v126, plus a check that the badge or credit is in the viewport beside the playing sample (phone: badge top 535 px, Deezer credit top 603 px, nav at 767 px): all pass.
+- Rollback: `flyctl releases rollback 126 -a quiz-web-frontend`.
+
+## 2026-12-22 16:38 UTC Web: quiz-web-frontend v126 (PR #339, main 66319f1)
+- v125 -> v126 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 66319f1, under `/tmp/quiz-web-deploy.lock` and `/tmp/rv-heavy.lock`. Image `deployment-01MAF9KV7870QY75F18B5NACWD`. The deployed `web/` tree (f388f88) equals origin/main's at 66319f1. `git log c669a67..66319f1 -- web` holds only #339. Live bundle `index-CHFPu8wJ.js`.
+- #339, Music Match (type `musicidentification`) is ported from the phone (SimpleMultiMatchMusicScreen.kt), with the phone's stored rounds and scoring:
+  - New backend route `/api/music-match`: `GET /round/:difficulty` and `GET /clip`, behind the existing `generalLimiter`. No secret, no migration, no data changed.
+  - A round is read from Supabase `puzzles` (newest 500 ids per level cached 6 h, then one row by id). The stored rehosted `audioUrl` is never used.
+  - Each track's preview comes fresh from the Deezer API (by id, else by search), else from the iTunes Search API (by id, else by search). Lookups are cached server-side: Deezer until the signed URL is 10 min from expiry (at most 6 h), iTunes 24 h, misses 1 h. Budgets: Deezer 40 calls per 5 s, iTunes 18 calls per min. Audio streams straight from the Deezer and Apple CDNs; nothing is downloaded or rehosted.
+  - A clip that fails to play is looked up again, then tried from the other source; otherwise the track and its title are left out of the round, so no question is ever unanswerable.
+  - Credits: "Music previews by Deezer" (link to deezer.com) while Deezer clips play. While an iTunes clip plays, Apple's official "Listen on Apple Music" badge, hotlinked unmodified from toolbox.marketingtools.apple.com, links to that track's trackViewUrl.
+  - Home tile (new "Audio" section), tutorial, tab title "Music Match | RiddleVerse".
+- Tests: frontend `npm test` 765/766 (the 1 failure is the Crowns timing budget, 194 ms against 100 ms at load 10; it passes 18/18 when run alone). Backend 1053/1057 run, 1 failure ("all 32 locales", already fails on main: 67 locale dirs). New: `web/backend/test/musicMatch.test.js` (7) and `web/frontend/test/musicmatch/` (7).
+- Verified live in headless Chrome at 1280x800 and 390x844, with the existing keychain test account, the alerts Worker blocked (0 calls) and score writes intercepted. Live rounds from the server are Deezer-only, so one track per round was given the server's own `/clip?skip=deezer` iTunes clip. Results: a Deezer clip and an iTunes clip each played past 1 s. The credit switched correctly (Deezer credit, then the Apple badge with the right trackViewUrl, then no badge once paused). A clip forced to 404 was replaced and played. A wrong pair was graded wrong, all right pairs Correct, page result "Correct! +10 points". No sideways scroll, no page errors.
+- Rollback: `flyctl releases rollback 125 -a quiz-web-frontend`.
+
 ## 2026-12-22 16:15 UTC Web: quiz-web-frontend v125 (PR #336, main c669a67)
 - v124 -> v125 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main c669a67, under `/tmp/quiz-web-deploy.lock` and `/tmp/rv-heavy.lock` (the heavy lock was stale: holder PID 61611 was dead). Image `deployment-01MAF8ECPFKT36C6KGDG4DJMV7`. The deployed `web/` tree (f8a794f) equals origin/main's at c669a67. `git log d7f2df4..c669a67 -- web` holds #336 and #335 (#335 only added `web/frontend/test/visual/findDifferencesMarkers.test.mjs`, nothing shipped). Deployed at 16:13 UTC, clear of the 17:45-18:30 digest window.
 - #336, the daily new-game digest gets a real opt-out list:
