@@ -16,13 +16,16 @@ const homeTypes = new Set([...src('pages/HomePage.jsx').matchAll(/type: '([a-z_]
 const catalog = JSON.parse(fs.readFileSync(path.resolve(root, '..', 'shared', 'playCatalog.json'), 'utf8'))
 const catalogSlugs = new Set(catalog.games.map((g) => g.slug))
 // App paths a /puzzle name may be sent to (each is a route in App.jsx).
-const APP_PATHS = new Set(['/daily', '/browse'])
+const APP_PATHS = new Set(['/daily'])
 
 // Renderers that only play rows the server sends (PuzzleRenderer's NEEDS_SERVER_DATA).
 const SERVER_ONLY = new Set(['trivia', 'qa', 'anagram', 'antonymballoon', 'synonymgrouping', 'letterset', 'wordsnake', 'sentencetransitions', 'uniqueobject'])
 // Server-only names that are not home-page tiles but do get puzzles (the live sweep of every /puzzle name, signed in,
 // 2026-12-21, loaded each of these). Add a name here only after checking it loads on the live site.
 const SERVED_WITHOUT_TILE = new Set(['storypuzzle', 'jumble', 'math', 'oddoneout'])
+// Pending: still show the fallback, deliberately not redirected because their Android world-map games are being ported to
+// the web under these names. Remove each from here when its game ships.
+const PENDING_PORT = new Set(['geography_cities', 'geography_countries'])
 
 test('each dead name goes to the closest game or page, query kept', () => {
   const cases = {
@@ -31,12 +34,12 @@ test('each dead name goes to the closest game or page, query kept', () => {
     synonymgrouping: '/puzzle/synonyms', synonymGrouping: '/puzzle/synonyms',
     sentenceTransitions: '/puzzle/sentencetransitions',
     multiplechoice: '/puzzle/trivia', qa: '/puzzle/riddles',
-    geography_cities: '/browse', geography_countries: '/browse',
     daily: '/daily',
   }
   for (const [from, to] of Object.entries(cases)) assert.equal(puzzleRedirectPath(from), to, from)
   assert.equal(puzzleRedirectPath('multiplechoice', '?difficulty=hard'), '/puzzle/trivia?difficulty=hard')
-  assert.equal(puzzleRedirectPath('geography_cities', '?a=1'), '/browse?a=1')
+  assert.equal(puzzleRedirectPath('geography_cities'), null, 'pending its map game port')
+  assert.equal(puzzleRedirectPath('geography_countries'), null, 'pending its map game port')
   assert.equal(puzzleRedirectPath('riddles'), null)
   assert.equal(puzzleRedirectPath('imagepuzzle'), null)
   assert.equal(canonicalPuzzleSlug('constructor'), null, 'object prototype keys are not redirects')
@@ -75,7 +78,7 @@ test('every name the puzzle page accepts plays something or redirects', () => {
     if (canonicalPuzzleSlug(name)) continue
     const renderer = R.typeMap[name]
     // A browser-generated game always has something to play; a server-only one needs rows under this name.
-    if (renderer && SERVER_ONLY.has(renderer) && !homeTypes.has(name) && !SERVED_WITHOUT_TILE.has(name)) dead.push(`${name} -> ${renderer}`)
+    if (renderer && SERVER_ONLY.has(renderer) && !homeTypes.has(name) && !SERVED_WITHOUT_TILE.has(name) && !PENDING_PORT.has(name)) dead.push(`${name} -> ${renderer}`)
   }
   assert.deepEqual(dead, [], 'server-only names with no stored rows and no redirect')
 })
