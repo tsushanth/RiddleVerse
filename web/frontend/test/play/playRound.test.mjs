@@ -10,7 +10,7 @@ const classicDir = join(here, '../../src/components/puzzles/classic')
 const PLAY_GAMES = JSON.parse(readFileSync(join(here, '../../../shared/playCatalog.json'), 'utf8')).games
 const PUZZLE_FILE = {
   tilemerge: 'TileMergePuzzle.jsx', slidetiles: 'SlideTilesPuzzle.jsx', lightflip: 'LightFlipPuzzle.jsx',
-  safesweep: 'SafeSweepPuzzle.jsx', disctower: 'DiscTowerPuzzle.jsx',
+  safesweep: 'SafeSweepPuzzle.jsx', disctower: 'DiscTowerPuzzle.jsx', flowpuzzle: 'FlowPuzzle.jsx',
 }
 
 test('classic games start the next round when the result dialog is continued', () => {

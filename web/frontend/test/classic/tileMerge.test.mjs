@@ -97,3 +97,35 @@ test('random play never produces invalid boards (invariants)', () => {
     g = g2
   }
 })
+
+test('the goal is reachable within the move budget: a 3-ply corner bot wins every sampled board (tiers 0..4)', () => {
+  const W = [15, 14, 13, 12, 8, 9, 10, 11, 7, 6, 5, 4, 0, 1, 2, 3].map((x) => 4 ** (x / 3))
+  const h = (g) => g.cells.reduce((s, v, i) => s + v * W[i], 0) + g.cells.filter((v) => !v).length * 50
+  const look = (g, d, tgt) => {
+    if (d === 0) return h(g)
+    let b = -Infinity
+    for (const dir of T.DIRS) { const n = T.move(g, dir, tgt); if (n !== g) b = Math.max(b, look(n, d - 1, tgt)) }
+    return b === -Infinity ? h(g) - 1e6 : b
+  }
+  for (let tier = 0; tier < 5; tier++) {
+    const cfg = T.configFor(tier)
+    const seeds = tier < 3 ? 12 : 3
+    for (let s = 1; s <= seeds; s++) {
+      let g = T.newGame(s * 7919 + tier)
+      while (T.status(g, cfg) === 'playing') {
+        let next = null
+        let bv = -Infinity
+        for (const dir of T.DIRS) {
+          const n = T.move(g, dir, cfg.target)
+          if (n === g) continue
+          const v = look(n, 2, cfg.target)
+          if (v > bv) { bv = v; next = n }
+        }
+        if (!next) break
+        g = next
+      }
+      assert.ok(g.reachedTarget, `tier ${tier} seed ${s}: max tile ${T.maxTile(g)} after ${g.moves} moves`)
+      assert.ok(g.moves <= cfg.moveBudget)
+    }
+  }
+})
