@@ -1,5 +1,6 @@
 package com.kreativekoala.riddleverse
 
+import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.kreativekoala.ratingkit.RatingEvent
@@ -11,6 +12,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.io.File
 
 /**
@@ -18,6 +20,7 @@ import java.io.File
  * which held the very first result. The offer (and the account nudge) now wait until RatingKit settled the ask, at most twice.
  */
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
 class RatingFirstTest {
     private val ctx: Context = ApplicationProvider.getApplicationContext()
     private val src = File("src/main/java/com/kreativekoala/riddleverse")
