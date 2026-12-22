@@ -175,3 +175,36 @@ test('authoredMap tolerates strings, objects and junk', () => {
   assert.deepEqual([...m.entries()], [['RIPE', 10], ['TRIPE', 16]])
   assert.equal(authoredMap(undefined).size, 0)
 })
+
+test('finishRound: Finish Early scores what was found and ends the round once (timer firing after does nothing)', async () => {
+  const { finishRound } = await import('../../src/components/puzzles/letterSetLogic.js')
+  const calls = []
+  const onAnswer = (...a) => calls.push(a)
+  const guard = { current: false }
+  // the player found two words, then pressed Finish Early
+  assert.equal(finishRound(guard, ['RIPE', 'TRIPE'], onAnswer), true)
+  assert.deepEqual(calls, [[true, 'RIPE, TRIPE']])
+  // the timer then runs out (or React calls the timer updater twice): no second result
+  assert.equal(finishRound(guard, ['RIPE', 'TRIPE', 'SIR'], onAnswer), false)
+  assert.equal(finishRound(guard, [], onAnswer), false)
+  assert.equal(calls.length, 1)
+})
+
+test('finishRound: finishing with no words scores the same as the timer running out with none', async () => {
+  const { finishRound } = await import('../../src/components/puzzles/letterSetLogic.js')
+  const viaButton = []
+  const viaTimer = []
+  finishRound({ current: false }, [], (...a) => viaButton.push(a))
+  finishRound({ current: false }, [], (...a) => viaTimer.push(a))
+  assert.deepEqual(viaButton, [[false, '']])
+  assert.deepEqual(viaButton, viaTimer)
+})
+
+test('earlyFinishMessage matches the Android Finish Early? wording', async () => {
+  const { earlyFinishMessage } = await import('../../src/components/puzzles/letterSetLogic.js')
+  const t = { bronze: 2, silver: 4, gold: 7 }
+  assert.equal(earlyFinishMessage(7, t), '🥇 Gold level achieved! Amazing work!')
+  assert.equal(earlyFinishMessage(4, t), '🥈 Silver level achieved! Going for gold?')
+  assert.equal(earlyFinishMessage(2, t), '🥉 Bronze level achieved! Want to continue?')
+  assert.equal(earlyFinishMessage(1, t), 'Keep playing to reach bronze target (2 words)')
+})

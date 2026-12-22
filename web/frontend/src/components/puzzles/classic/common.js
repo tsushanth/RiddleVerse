@@ -1,6 +1,6 @@
 // --- web classic puzzles (feat/web-puzzles-classic) --- shared registry data, tiers, scoring, stats (pure)
 
-export const CLASSIC_TYPES = ['tilemerge', 'slidetiles', 'lightflip', 'safesweep', 'disctower']
+export const CLASSIC_TYPES = ['tilemerge', 'slidetiles', 'lightflip', 'safesweep', 'disctower', 'flowpuzzle']
 
 export const CLASSIC_NAMES = {
   tilemerge: 'Tile Merge',
@@ -8,6 +8,7 @@ export const CLASSIC_NAMES = {
   lightflip: 'Light Flip',
   safesweep: 'Safe Sweep',
   disctower: 'Disc Tower',
+  flowpuzzle: 'Flow Puzzle',
 }
 
 export const TIER_LABELS = ['beginner', 'easy', 'medium', 'hard', 'expert']
@@ -73,6 +74,11 @@ export const TUTORIALS = {
     title: 'Disc Tower',
     instruction: 'Move the whole stack to the right-hand peg. Move one disc at a time, and never put a bigger disc on a smaller one. Tap a peg to pick up its top disc, then tap where to drop it.',
     tip: 'The best possible score needs 2 to the power of discs, minus 1 moves. Hint shows the next best move.',
+  },
+  flowpuzzle: {
+    title: 'Flow Puzzle',
+    instruction: 'Drag from a dot to the other dot of the same colour to link them. Lines cannot cross or pass through another dot. Link every colour before time runs out. You can also tap a dot, then tap the squares next to the line, or press 1-9 to pick a colour and draw with the arrow keys.',
+    tip: 'Every board has a solution that fills every square, so lines along the edges are often right. Finishing faster gives a higher score.',
   },
 }
 

@@ -80,3 +80,15 @@ test('page titles: Antonyms and Synonyms have display names; the unreachable dai
   assert.doesNotMatch(page, /type === 'daily'/)
   assert.doesNotMatch(page, /incrementStreak/)
 })
+
+test('Logic (classic) games take the page level, never a stored row: level n plays tier n-1', async () => {
+  const { tierFromPuzzle, isClassicType } = await import('../../src/components/puzzles/classic/common.js')
+  const page = src('pages/PuzzlePage.jsx')
+  // Returned before any server call: Flow Puzzle has old rows labelled 'easy'/'medium', which map to tiers 1 and 2.
+  const local = page.indexOf('if (isClassicType(type)) return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }')
+  assert.ok(local > 0, 'classic games get a local puzzle object')
+  assert.ok(local < page.indexOf('easierFallback(diff)') && local < page.indexOf('api.fetchNextPuzzle(type'), 'before the day set and the legacy endpoint')
+  for (const t of ['flowpuzzle', 'safesweep', 'tilemerge', 'slidetiles', 'lightflip', 'disctower']) assert.ok(isClassicType(t), t)
+  for (let level = 1; level <= MAX_LEVEL; level++) assert.equal(tierFromPuzzle({ difficulty: level }), level - 1)
+  assert.equal(tierFromPuzzle({ difficulty: 'easy' }), 1) // why a stored row must not reach these games
+})

@@ -58,6 +58,16 @@ export const api = {
     return response.json()
   },
 
+  async fetchPuzzlePool(type, difficulty, index) {
+    const at = Number.isInteger(index) ? `/${index}` : ''
+    const response = await fetch(`${API_BASE_URL}/api/puzzle-pool/${encodeURIComponent(type)}/${encodeURIComponent(difficulty)}${at}`, {
+      method: 'GET',
+      headers: await getAuthHeaders()
+    })
+    if (!response.ok) throw new Error(`puzzle pool: HTTP ${response.status}`)
+    return response.json()
+  },
+
   async fetchDailyPuzzles(types, difficulty = 'easy', date) {
     const params = new URLSearchParams({
       types: types.join(','),

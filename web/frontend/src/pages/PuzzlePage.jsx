@@ -12,6 +12,7 @@ import ShareButton from '../components/ShareButton'
 import DifficultySelector from '../components/DifficultySelector'
 import { initialLevel, saveLevel } from '../utils/savedLevel'
 import { easierFallback } from '../utils/difficultyFallback.js'
+import { POOL_TYPES, nextPoolPuzzle } from '../components/puzzles/pool/poolSource.js'
 import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
@@ -163,6 +164,10 @@ export default function PuzzlePage() {
     if (ported) return ported
     const phoneLocal = localPhonePuzzle(type, difficulty) // generated in the browser for the chosen level, as on the phone
     if (phoneLocal) return phoneLocal
+    // Logic (classic) games build their own boards in the browser and read only the level from the puzzle object
+    // (tierFromPuzzle: level 1..5 -> tier 0..4). A stored server row would carry a label instead ('easy' -> tier 1), so
+    // Flow Puzzle's old rows made Easy open the 6x6 board and Medium and Hard the same 8x8 one.
+    if (isClassicType(type)) return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
 
     // Anagram: served from the bundled word bank through a no-repeat selector (shuffle bag per page session, the last
     // words seen remembered across sessions). The server's day set is 10 puzzles with duplicate rows and its hints
@@ -194,6 +199,20 @@ export default function PuzzlePage() {
         if (own) return own
       } catch (err) {
         console.warn('Image puzzle pool unavailable, using the day set:', err)
+      }
+    }
+
+    // Games that used to cycle a small day set: every distinct puzzle once, in a shuffled order kept on this device, before
+    // any repeats (puzzles/pool/poolSource.js), at the chosen difficulty or the nearest easier one that has puzzles. If the
+    // pool cannot be reached, fall through to the day set.
+    if (POOL_TYPES.has(type)) {
+      try {
+        for (const d of easierFallback(diff)) {
+          const own = await nextPoolPuzzle(type, d)
+          if (own) return own
+        }
+      } catch (err) {
+        console.warn('Puzzle pool unavailable, using the day set:', err)
       }
     }
 

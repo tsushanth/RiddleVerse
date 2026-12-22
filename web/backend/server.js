@@ -80,6 +80,8 @@ import { refreshDailyPuzzles } from './services/dailyPuzzles.js';
 import dailyPuzzlesBulkRoutes from './routes/dailyPuzzlesBulk.routes.js';
 import imagePuzzlePoolRoutes from './routes/imagePuzzlePool.routes.js';
 import { imagePuzzlePool } from './services/imagePuzzlePool.js';
+import puzzlePoolRoutes from './routes/puzzlePool.routes.js';
+import { puzzlePool } from './services/puzzlePool.js';
 import cron from 'node-cron';
 import { llm } from './utils/llmUsageInstance.js';
 import { isAdminKey } from './middleware/adminKey.js';
@@ -230,6 +232,12 @@ async function initializeServer() {
             } catch (err) {
                 console.error('[ImagePuzzlePool] Cron refresh failed:', err.message);
             }
+            // Same for the no-repeat pools of the other web games (materialized view puzzle_pool).
+            try {
+                await puzzlePool.refresh();
+            } catch (err) {
+                console.error('[PuzzlePool] Cron refresh failed:', err.message);
+            }
         }, { timezone: 'UTC' });
 
     } catch (error) {
@@ -342,6 +350,7 @@ app.use('/api/push-campaign', createPushCampaignRouter({ db: supabase, messaging
 app.use("/api/puzzles", puzzleRoutes);
 app.use("/api/puzzles", dailyPuzzlesBulkRoutes); // GET /api/puzzles/daily
 app.use("/api/image-puzzles", imagePuzzlePoolRoutes); // web image puzzle: distinct pictures, shuffled on the device
+app.use("/api/puzzle-pool", puzzlePoolRoutes); // other web games: distinct puzzles per type, shuffled on the device
 
 // Legacy endpoint (DO NOT REMOVE)
 app.post("/api/puzzles/check-answer", async (req, res) => {

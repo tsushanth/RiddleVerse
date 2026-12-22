@@ -74,7 +74,7 @@ test('/play with a game name (any language) opens that game; unknown names list 
     await t.bot.handleUpdate(msg('/play Wortleiter'));
     assert.match(buttons(t.api.sent()[1]).find((b) => b.web_app).web_app.url, /\/play\/wordladder\?/);
     await t.bot.handleUpdate(msg('/play nonsense'));
-    assert.equal(buttons(t.api.sent()[2]).length, 23);
+    assert.equal(buttons(t.api.sent()[2]).length, t.catalog.games.length); // one button per catalog game
 });
 
 test('callback buttons: game pick, leaderboard pick, daily; every callback is acknowledged', async () => {

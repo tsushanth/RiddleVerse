@@ -78,6 +78,7 @@ export const puzzleTypeNames = {
   lightflip: 'Light Flip',
   safesweep: 'Safe Sweep',
   disctower: 'Disc Tower',
+  flowpuzzle: 'Flow Puzzle',
   pixellogic: 'Pixel Logic',
   tubetint: 'Tube Tint',
   piecepack: 'Piece Pack',
