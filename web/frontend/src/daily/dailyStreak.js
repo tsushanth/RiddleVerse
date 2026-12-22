@@ -29,6 +29,16 @@ export function applySolve(s, day) {
   return { state, streak: next, counted: true }
 }
 
+/**
+ * The daily state after a solve of `day` in `seconds` with `attempts` tries. counted is false (state unchanged) when
+ * `day` was already solved, so a second solve, on this page, another tab or the other daily page, adds nothing.
+ */
+export function recordSolve(prev, day, seconds, attempts) {
+  const out = applySolve(prev.streak, day)
+  if (!out.counted) return { state: prev, counted: false }
+  return { state: { streak: out.state, result: { day, seconds, attempts }, tries: null }, counted: true }
+}
+
 // ---- persistence ----
 const KEY = 'rv_daily_v1'
 const isCount = (n) => Number.isInteger(n) && n >= 0
