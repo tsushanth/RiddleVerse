@@ -4,12 +4,13 @@
 //   POST /webhook              provider bounce, complaint and delivery events
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { rateLimitKey } from '../services/clientAddress.js';
 import { createHandlers } from '../services/updateNudge/handlers.js';
 
 export function createUpdateNudgeRouter({ db, keys, config, report }) {
     const h = createHandlers({ db, keys, config, report });
     const router = express.Router();
-    const limit = rateLimit({ windowMs: 60_000, max: 120, standardHeaders: false, legacyHeaders: false, validate: false });
+    const limit = rateLimit({ keyGenerator: rateLimitKey, windowMs: 60_000, max: 120, standardHeaders: false, legacyHeaders: false, validate: false });
     const safe = (fn) => (req, res) => fn(req, res).catch((err) => { report?.('update_nudge_route', err, {}); if (!res.headersSent) res.status(500).send('error'); });
     router.get('/go/:token', limit, safe(h.click));
     router.get('/unsubscribe/:token', limit, safe(h.unsubscribePage));

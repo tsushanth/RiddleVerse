@@ -1,6 +1,7 @@
 // routes/dailyPuzzleCache.routes.js
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { rateLimitKey } from '../services/clientAddress.js';
 import { dailyPuzzleCache } from '../services/dailyPuzzleCache.js';
 import {
     checkDailyPuzzleSystemHealth,
@@ -20,6 +21,7 @@ const VALID_PUZZLE_TYPES = new Set(Object.values(PUZZLE_TYPES));
 
 // Rate limiters for different types of endpoints
 const publicLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 100, // 100 requests per 15 minutes for public endpoints
     message: { 
@@ -29,6 +31,7 @@ const publicLimiter = rateLimit({
 });
 
 const adminLimiter = rateLimit({
+    keyGenerator: rateLimitKey,
     windowMs: 60 * 60 * 1000, // 1 hour
     max: 20, // 20 admin requests per hour
     message: { 
