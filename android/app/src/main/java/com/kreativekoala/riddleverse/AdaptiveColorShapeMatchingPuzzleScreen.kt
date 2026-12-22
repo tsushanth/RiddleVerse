@@ -48,7 +48,7 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     // Adaptive difficulty manager
     val difficultyManager = remember { DifficultyManager() }
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("colorShapeMatching"))
+        mutableStateOf(difficultyManager.selectStartLevel("colorShapeMatching", initialDifficulty)) // the level chosen on the start screen
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }
@@ -288,9 +288,10 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
         }
     }
 
-    // Timer countdown
-    LaunchedEffect(gameStarted, isPaused, gameCompleted) {
-        if (gameStarted && !isPaused && !gameCompleted) {
+    // Timer countdown. It stops during the 1.5 s answer feedback: on Expert, 20 feedback pauses alone were the whole
+    // 30 s, so the level could not be finished (fixed in 206).
+    LaunchedEffect(gameStarted, isPaused, gameCompleted, showFeedback) {
+        if (colorMatchClockRuns(gameStarted, isPaused, gameCompleted, showFeedback)) {
             while (timeLeft > 0) {
                 delay(1000)
                 timeLeft--
@@ -681,6 +682,10 @@ data class AdaptiveColorShapeConfig(
     val colorDistractorChance: Float,
     val name: String
 )
+
+/** The Color Shape Match countdown runs only while a challenge is waiting for an answer. */
+internal fun colorMatchClockRuns(gameStarted: Boolean, isPaused: Boolean, gameCompleted: Boolean, showingFeedback: Boolean): Boolean =
+    gameStarted && !isPaused && !gameCompleted && !showingFeedback
 
 // Generate adaptive configuration
 fun generateAdaptiveColorShapeConfig(difficulty: DifficultyManager.DifficultyLevel): AdaptiveColorShapeConfig {
