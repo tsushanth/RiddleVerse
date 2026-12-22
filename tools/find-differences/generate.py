@@ -13,7 +13,6 @@ source_pool.txt for the image-puzzle pictures used on 2026-12-21). OUT gets imag
 validate.py, preview.py (hand check), make_sql.py (upload steps, insert and rollback SQL).
 """
 import argparse
-import colorsys
 import json
 import math
 import os
@@ -33,7 +32,7 @@ STORAGE_PUBLIC = 'https://uujjodxicvifmiwlimob.supabase.co/storage/v1/object/pub
 NAMESPACE = uuid.UUID('6f1d7e0c-5b7a-4d0e-9a51-fd0000000001')
 
 SPEC = {
-    #          count     box px      tap slack  recolour hue shift   add-shape size / saturation
+    #          count     box px      tap slack  recolour hue shift   (shape/sat: unused since v3)
     'easy':   dict(n=(3, 4), box=(150, 200), slack=5.0, hue=(150, 180), strength=1.0, shape=(0.55, 0.75), sat=0.85),
     'medium': dict(n=(5, 6), box=(104, 140), slack=4.0, hue=(100, 150), strength=0.9, shape=(0.5, 0.65), sat=0.7),
     # Hard v2 (2026-12-22): boxes sized for the real phone picture (308 px wide: 84-112 px = 14-19 css px), no enlarge,
@@ -45,10 +44,9 @@ EDITS = ['recolour', 'remove', 'add', 'mirror', 'enlarge']
 EDITS_FOR = {'easy': ['recolour', 'remove', 'add', 'recolour', 'remove'], 'medium': EDITS,
              'hard': ['recolour', 'remove', 'add', 'recolour', 'remove', 'mirror']}
 MAX_PER_KIND = {'add': 2, 'enlarge': 2, 'mirror': 2, 'recolour': 3, 'remove': 3}
-MAX_PER_KIND_FOR = {'hard': {'add': 3, 'enlarge': 0, 'mirror': 1, 'recolour': 3, 'remove': 3}}
+MAX_PER_KIND_FOR = {'hard': {'add': 3, 'enlarge': 0, 'mirror': 2, 'recolour': 4, 'remove': 3}}
 # Visibility margin over the validator's floor, per edit: shuffled texture (mirror, enlarge) reads weaker than its pixel count.
 NEED = {'add': 1.3, 'recolour': 1.5, 'remove': 1.5, 'mirror': 2.5, 'enlarge': 2.5}
-SHAPES = ['circle', 'star', 'triangle', 'diamond', 'square']
 COLOUR_NAMES = [(0, 'red'), (30, 'orange'), (55, 'yellow'), (110, 'green'), (180, 'teal'), (220, 'blue'),
                 (275, 'purple'), (320, 'pink'), (360, 'red')]
 
@@ -239,46 +237,50 @@ def edit_remove(arr, box, rng, spec, det):
     return filled, soft, f'Something is missing {where(box)}'
 
 
+def ring_px(a, k=6):
+    return np.concatenate([a[:k].reshape(-1, 3), a[-k:].reshape(-1, 3), a[:, :k].reshape(-1, 3), a[:, -k:].reshape(-1, 3)])
+
+
 def edit_add(arr, box, rng, spec, det):
+    """Something extra appears: a real object from elsewhere in the same picture (a bird, a rock, a flower) copied into a
+    calmer spot whose surroundings match, cut out along its own outline so it sits in the scene. Never a drawn shape: flat circles and
+    squares read as answer markers on the picture (owner bug 2026-12-22)."""
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
-    sub = arr[y0:y1, x0:x1]
-    mean = sub.reshape(-1, 3).mean(axis=0) / 255.0
-    bh, _, bv = colorsys.rgb_to_hsv(*mean)
-    hue = (bh + rng.uniform(0.35, 0.65)) % 1.0
-    val = 0.95 if bv < 0.55 else 0.75
-    rgb = tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hue, spec['sat'], val))
-    outline = (25, 25, 25) if bv > 0.35 else (240, 240, 240)
-    shape = rng.choice(SHAPES)
-    scale = 4
-    s = int(min(w, h) * rng.uniform(*spec['shape'])) * scale
-    layer = Image.new('RGBA', (w * scale, h * scale), (0, 0, 0, 0))
-    dr = ImageDraw.Draw(layer)
-    cx, cy = w * scale // 2, h * scale // 2
-    r = s // 2
-    lw = max(2, s // 14)
-    if shape == 'circle':
-        dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=rgb + (255,), outline=outline + (255,), width=lw)
-    elif shape == 'square':
-        q = int(r * 0.85)
-        dr.rounded_rectangle((cx - q, cy - q, cx + q, cy + q), radius=q // 4, fill=rgb + (255,), outline=outline + (255,), width=lw)
-    elif shape == 'diamond':
-        dr.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=rgb + (255,), outline=outline + (255,), width=lw)
-    elif shape == 'triangle':
-        dr.polygon([(cx, cy - r), (cx + r, cy + int(r * 0.8)), (cx - r, cy + int(r * 0.8))], fill=rgb + (255,), outline=outline + (255,), width=lw)
-    else:
-        pts = []
-        for k in range(10):
-            rr = r if k % 2 == 0 else r * 0.45
-            a = -math.pi / 2 + k * math.pi / 5
-            pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
-        dr.polygon(pts, fill=rgb + (255,), outline=outline + (255,), width=lw)
-    layer = layer.resize((w, h), Image.LANCZOS)
-    la = np.asarray(layer, dtype=np.float32)
-    alpha = la[..., 3] / 255.0 * spec['strength'] if spec['strength'] < 1 else la[..., 3] / 255.0
-    name = colour_name(hue * 360)
-    article = 'An' if name[0] in 'aeiou' else 'A'
-    return la[..., :3], alpha, f'{article} {name} {shape} appeared {where(box)}'
+    target = arr[y0:y1, x0:x1]
+    here = float(det[y0:y1, x0:x1].mean())
+    if here > 30:
+        return None  # busy spot: a copied object would be lost in it
+    t_ring = ring_px(target)
+    best = None
+    for _ in range(90):
+        sx0 = rng.randint(0, F.HALF_W - w)
+        sy0 = rng.randint(0, F.HALF_H - h)
+        if abs(sx0 - x0) < w * 1.2 and abs(sy0 - y0) < h * 1.2:
+            continue  # the copy must come from somewhere else, so both are visible
+        sbox = (sx0, sy0, sx0 + w, sy0 + h)
+        if float(det[sy0:sy0 + h, sx0:sx0 + w].mean()) < max(here * 1.5, 12) or not has_object(arr, det, sbox):
+            continue
+        s_ring = ring_px(arr[sy0:sy0 + h, sx0:sx0 + w])
+        # same kind of background around both (average colour and texture), so the copy belongs where it lands
+        seam = float(np.abs(s_ring.mean(0) - t_ring.mean(0)).max()) + abs(float(s_ring.std(0).mean()) - float(t_ring.std(0).mean()))
+        if best is None or seam < best[0]:
+            best = (seam, sx0, sy0)
+    if best is None or best[0] > 18:
+        return None  # nothing in the picture fits this spot's background
+    _, sx0, sy0 = best
+    src = arr[sy0:sy0 + h, sx0:sx0 + w].astype(np.float32)
+    # Cut the object out along its own outline (what stands out from its rim), never as a round or square patch:
+    # a disc or box of pasted texture reads as an answer marker too.
+    s_ring = ring_px(src)
+    obj = np.abs(src - s_ring.mean(0)).max(axis=2) > max(30.0, 1.5 * float(s_ring.std(0).mean()))
+    m = Image.fromarray((obj * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.5))
+    mask = np.asarray(m, dtype=np.float32) / 255.0 * ellipse_mask(w, h, 8)
+    band = np.ones((h, w), bool)
+    band[h // 6:h - h // 6, w // 6:w - w // 6] = False
+    if not 0.12 <= float(mask.mean()) <= 0.35 or float(obj[band].mean()) > 0.2:
+        return None  # no clear, self-contained object (texture filling the patch would land as a disc or block)
+    return src, mask, f'Something extra appeared {where(box)}'
 
 
 def edit_mirror(arr, box, rng, spec, det):
@@ -315,7 +317,7 @@ def place_and_edit(base, difficulty, rng):
     edit_cycle = EDITS_FOR[difficulty][:]
     rng.shuffle(edit_cycle)
     attempts = 0
-    while len(chosen) < n and attempts < 1500:
+    while len(chosen) < n and attempts < 3000:
         attempts += 1
         if attempts == 900 and len(chosen) < spec['n'][0] - 4:
             return None  # this picture offers too few spots; move on

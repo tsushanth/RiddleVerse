@@ -6,6 +6,7 @@ percentages of the right half; the players' apps map it to the whole picture as 
 distance (in whole-picture percent units) is within `tolerance`.
 """
 import math
+import re
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -94,6 +95,11 @@ def phone_peak_in(dmap, sx, sy, box):
     return int(sub.max()) if sub.size else 0
 
 
+# Drawn shapes (a flat circle, square, star...) read as answer markers on the picture (owner bug 2026-12-22), so no
+# difference may be one. The generator no longer draws them; this catches any row that still describes one.
+DRAWN_SHAPE = re.compile(r'\b(circle|square|star|triangle|diamond|rectangle|dot)\b', re.I)
+
+
 def split(img):
     img = img.convert('RGB')
     return img.crop((0, 0, HALF_W, HALF_H)), img.crop((HALF_W, 0, FULL_W, FULL_H))
@@ -121,6 +127,8 @@ def validate_puzzle(img, diffs, difficulty, counts=None):
         peak = phone_peak_in(dmap, sx, sy, b)
         if peak < MIN_PHONE_PEAK[difficulty]:
             problems.append(f'diff {i} peak change {peak} at phone size is too faint (< {MIN_PHONE_PEAK[difficulty]})')
+        if DRAWN_SHAPE.search(d.get('description', '')):
+            problems.append(f'diff {i} is a drawn shape ("{d["description"]}"): it looks like an answer marker')
         cx, cy = centre(b)
         if abs(d['x'] - cx / HALF_W * 100) > 0.6 or abs(d['y'] - cy / HALF_H * 100) > 0.6:
             problems.append(f'diff {i} x/y does not match its box centre')
