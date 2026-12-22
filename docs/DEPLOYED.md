@@ -1,5 +1,15 @@
 # Deployed releases (Play)
 
+## 2026-12-22 16:15 UTC Web: quiz-web-frontend v125 (PR #336, main c669a67)
+- v124 -> v125 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main c669a67, under `/tmp/quiz-web-deploy.lock` and `/tmp/rv-heavy.lock` (the heavy lock was stale: holder PID 61611 was dead). Image `deployment-01MAF8ECPFKT36C6KGDG4DJMV7`. The deployed `web/` tree (f8a794f) equals origin/main's at c669a67. `git log d7f2df4..c669a67 -- web` holds #336 and #335 (#335 only added `web/frontend/test/visual/findDifferencesMarkers.test.mjs`, nothing shipped). Deployed at 16:13 UTC, clear of the 17:45-18:30 digest window.
+- #336, the daily new-game digest gets a real opt-out list:
+  - New Supabase table `push_opt_outs` (migration `web/backend/migrations/push_opt_outs.sql`, applied before the deploy): `notification_type` ('remix_digest'), `subject_kind` ('token' | 'user'), `subject`, `source` ('android' | 'ios' | 'web' | 'admin'), `opted_out_at`. PK (type, kind, subject). RLS on, no policies, anon/authenticated revoked.
+  - `POST /api/push-preferences/digest` `{ optedOut, fcmToken?, userId?, source? }`. By token: no sign-in. By userId: Bearer sign-in for that uid (401/403 otherwise). Opting back in deletes the row. Limiter: 60 per 15 min per client IP.
+  - Digest: opt-outs are read first. If they can't be read, nothing is sent and the failure is reported. Opted-out tokens and accounts are skipped before the 1,000 cap, and the cap fills from the next freshest. The log row records `opted_out_skipped`. Dead tokens were already deactivated after each send (unchanged).
+- Verified live: `/`, `/api/health` and `/leaderboard` return 200 on puzzleverseai.com and quiz-web-frontend.fly.dev. Endpoint round trip with a probe token: opt-out row written, then opt back in deleted it (table back to 0 rows). userId without sign-in -> 401; bad body -> 400; `ratelimit-limit: 60`. No push sent. Backend `npm test` 1046/1047 (the 1 failure, "all 32 locales", already fails on main: 67 locale dirs).
+- The Android app has no digest switch yet, so the list is empty until an app or web client calls the endpoint.
+- Rollback: `flyctl releases rollback 124 -a quiz-web-frontend`. The table can stay; the old code ignores it.
+
 ## 2026-12-22 10:12 UTC Web: quiz-web-frontend v124 (PR #333, main d7f2df4)
 - v123 -> v124 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main d7f2df4, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAEKJ41VXX24SK3H8P6E57XV`. The deployed `web/` tree (0c71ac1) equals origin/main's at d7f2df4. `git log ee71428..d7f2df4 -- web` holds #333 and #329 (#329 touched only web build scripts and a test under `web/frontend/scripts` and `test/mathgeo`, nothing shipped). Frontend only: no backend change, no secret, no migration. Live bundle `index-B3SnbR-i.js`.
 - #333, Find Object and Find It:
