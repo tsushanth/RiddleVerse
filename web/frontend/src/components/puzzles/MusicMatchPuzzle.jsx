@@ -207,10 +207,22 @@ export default function MusicMatchPuzzle({ puzzle, onAnswer }) {
                       <span className="block text-white/60 text-xs">30s preview</span>
                     </span>
                   </div>
+                  {isOn && credit === 'apple' && t.clip?.link && (
+                    <a href={t.clip.link} target="_blank" rel="noopener noreferrer" className="mt-1 flex justify-center" data-testid="mm-apple-badge">
+                      <img src={APPLE_MUSIC_BADGE} alt="Listen on Apple Music" height={40} style={{ height: 40, width: 'auto' }} />
+                    </a>
+                  )}
                 </li>
               )
             })}
           </ul>
+          {credit === 'deezer' && (
+            <div className="mt-2 flex justify-center" data-testid="mm-credit">
+              <a href={DEEZER_CREDIT.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-white/80 hover:text-white text-xs text-center" data-testid="mm-deezer-credit">
+                <Music2 size={14} aria-hidden="true" className="shrink-0" /> {DEEZER_CREDIT.text}
+              </a>
+            </div>
+          )}
         </section>
         <section className="rounded-2xl bg-white/10 p-2 sm:p-3 min-w-0">
           <h3 className="text-white text-sm font-bold mb-2">🎯 Song Titles</h3>
@@ -248,19 +260,6 @@ export default function MusicMatchPuzzle({ puzzle, onAnswer }) {
       </div>
       <div className="h-1.5 rounded-full bg-white/15 overflow-hidden"><div className="h-full bg-green-400 transition-all" style={{ width: `${progress * 100}%` }} /></div>
       <p className="text-center text-white/60 text-xs">Score {score}</p>
-
-      <div className="flex items-center justify-center min-h-[44px]" data-testid="mm-credit">
-        {credit === 'apple' && playingTrack?.clip?.link && (
-          <a href={playingTrack.clip.link} target="_blank" rel="noopener noreferrer" data-testid="mm-apple-badge">
-            <img src={APPLE_MUSIC_BADGE} alt="Listen on Apple Music" height={40} style={{ height: 40, width: 'auto' }} />
-          </a>
-        )}
-        {credit === 'deezer' && (
-          <a href={DEEZER_CREDIT.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-white/80 hover:text-white text-sm" data-testid="mm-deezer-credit">
-            <Music2 size={16} aria-hidden="true" /> {DEEZER_CREDIT.text}
-          </a>
-        )}
-      </div>
     </div>
   )
 }
