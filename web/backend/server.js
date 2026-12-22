@@ -81,6 +81,7 @@ import dailyPuzzlesBulkRoutes from './routes/dailyPuzzlesBulk.routes.js';
 import imagePuzzlePoolRoutes from './routes/imagePuzzlePool.routes.js';
 import { imagePuzzlePool } from './services/imagePuzzlePool.js';
 import puzzlePoolRoutes from './routes/puzzlePool.routes.js';
+import musicMatchRoutes from './routes/musicMatch.routes.js';
 import { puzzlePool } from './services/puzzlePool.js';
 import cron from 'node-cron';
 import { llm } from './utils/llmUsageInstance.js';
@@ -354,6 +355,7 @@ app.use("/api/puzzles", puzzleRoutes);
 app.use("/api/puzzles", dailyPuzzlesBulkRoutes); // GET /api/puzzles/daily
 app.use("/api/image-puzzles", imagePuzzlePoolRoutes); // web image puzzle: distinct pictures, shuffled on the device
 app.use("/api/puzzle-pool", puzzlePoolRoutes); // other web games: distinct puzzles per type, shuffled on the device
+app.use("/api/music-match", musicMatchRoutes); // web Music Match: stored phone rounds, fresh Deezer / iTunes preview metadata (no audio)
 
 // Legacy endpoint (DO NOT REMOVE)
 app.post("/api/puzzles/check-answer", async (req, res) => {

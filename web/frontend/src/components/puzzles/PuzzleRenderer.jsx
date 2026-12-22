@@ -28,6 +28,7 @@ import ImageVortexPuzzle from './ImageVortexPuzzle'
 import SymbolSwipePuzzle from './SymbolSwipePuzzle'
 import PinballDeflectorPuzzle from './PinballDeflectorPuzzle'
 import ColorMatchingPuzzle from './ColorMatchingPuzzle'
+import MusicMatchPuzzle from './MusicMatchPuzzle'
 import MemorySequencingPuzzle from './MemorySequencingPuzzle'
 import MemoryPreviousSinglePuzzle from './MemoryPreviousSinglePuzzle'
 // Bucket 2: Math puzzles (client-side generated)
@@ -106,6 +107,9 @@ const typeMap = {
   pinballDeflector: 'pinballdeflector',
   colormatching: 'colormatching',
   colorMatching: 'colormatching',
+  musicidentification: 'musicidentification',
+  musicIdentification: 'musicidentification',
+  multimatchmusic: 'musicidentification',
   memorysequencing: 'memorysequencing',
   memorySequencing: 'memorysequencing',
   memoryprevioussingle: 'memoryprevioussingle',
@@ -196,6 +200,7 @@ const renderers = {
   symbolswipe: SymbolSwipePuzzle,
   pinballdeflector: PinballDeflectorPuzzle,
   colormatching: ColorMatchingPuzzle,
+  musicidentification: MusicMatchPuzzle,
   memorysequencing: MemorySequencingPuzzle,
   memoryprevioussingle: MemoryPreviousSinglePuzzle,
   // Bucket 2: Math

@@ -13,6 +13,8 @@ export const puzzleTypeNames = {
   riddles: 'Riddles',
   storypuzzle: 'Story Puzzle',
   oddoneout: 'Odd One Out',
+  musicidentification: 'Music Match', // phone: cat_musicidentification_title
+  multimatchmusic: 'Music Match',
   geographycities: 'City Geography',
   geographycountries: 'Country Geography',
   // words

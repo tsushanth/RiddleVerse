@@ -68,6 +68,21 @@ export const api = {
     return response.json()
   },
 
+  // Music Match: a stored phone round with a fresh preview per track (Deezer, else iTunes). Metadata only; audio streams from
+  // Deezer's or Apple's CDN. difficulty: easy | medium | hard.
+  async fetchMusicRound(difficulty) {
+    const response = await fetch(`${API_BASE_URL}/api/music-match/round/${encodeURIComponent(difficulty)}`, { method: 'GET' })
+    if (!response.ok) throw new Error(`music round: HTTP ${response.status}`)
+    return response.json()
+  },
+
+  // One track's clip again (expired URL or unplayable source). query: musicMatchLogic.clipQuery(). { success, clip|null }
+  async fetchMusicClip(query) {
+    const response = await fetch(`${API_BASE_URL}/api/music-match/clip?${query}`, { method: 'GET' })
+    if (!response.ok) throw new Error(`music clip: HTTP ${response.status}`)
+    return response.json()
+  },
+
   async fetchDailyPuzzles(types, difficulty = 'easy', date) {
     const params = new URLSearchParams({
       types: types.join(','),
