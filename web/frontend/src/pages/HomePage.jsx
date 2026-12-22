@@ -86,6 +86,8 @@ const puzzleCategories = [
       { type: 'memoryretention', name: 'Retention', icon: Brain, color: '#8b5cf6', description: 'Assign facts to topics' },
       { type: 'memorypreviouspair', name: 'Memory Pairs', icon: Puzzle, color: '#f97316', description: 'Recall Previous Screen' },
       { type: 'imagevortex', name: 'Image Vortex', icon: Eye, color: '#0d9488', description: 'Identify New Images' },
+      { type: 'pinballdeflector', name: 'Pinball Physics', icon: Target, color: '#6366f1', description: 'Predict where the ball exits' },
+      { type: 'colormatching', name: 'Color Shape Match', icon: Shapes, color: '#e11d48', description: 'Does the word name the colour?' },
       { type: 'memorysequencing', name: 'Sequencing', icon: ListOrdered, color: '#0ea5e9', description: 'Order items correctly' },
       { type: 'memoryprevioussingle', name: 'N-Back', icon: Brain, color: '#ec4899', description: 'Recall previous values' },
       { type: 'uniqueobject', name: 'Unique Object', icon: Zap, color: '#3b82f6', description: 'Find the unique item' },
@@ -129,6 +131,7 @@ puzzleCategories.find((c) => c.id === 'visual').puzzles.push(
 if (!puzzleCategories.some((c) => c.id === 'general')) puzzleCategories.push({ id: 'general', title: 'General', puzzles: [] })
 puzzleCategories.find((c) => c.id === 'general').puzzles.push({ type: 'imagematch', name: 'Image Match', icon: Eye, color: '#ec4899', description: 'match image to text' })
 
+puzzleCategories.push({ id: 'reaction', title: 'Reaction', puzzles: [{ type: 'symbolswipe', name: 'Symbol Swipe', icon: ArrowLeftRight, color: '#f59e0b', description: 'Swipe each symbol to its side' }] }) // phone Reaction group
 puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', name: 'Trail', icon: Map, color: '#7c3aed', description: 'Draw one line through every square' }) // web/game-trail
 
 // --- web classic puzzles (feat/web-puzzles-classic) ---

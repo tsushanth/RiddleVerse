@@ -291,6 +291,9 @@ test('Memory Pairs: a browser-generated puzzle reads through the stored-shape re
     assert.match(textOf(render('memorypreviouspair', p)), /Remember these animals/)
   }
   assert.match(textOf(render('imagevortex', L.localPhonePuzzle('imagevortex', 2))), /Tap the image to start/)
+  assert.match(textOf(render('symbolswipe', L.localPhonePuzzle('symbolswipe', 1))), /Symbol Swipe|swipe/i)
+  assert.match(textOf(render('pinballdeflector', L.localPhonePuzzle('pinballdeflector', 3))), /Memorize deflector positions/)
+  assert.match(textOf(render('colormatching', L.localPhonePuzzle('colormatching', 5))), /YES/)
 })
 
 test('Memory Sequencing: the correct order is the items sorted by correctOrder, however the row lists them', () => {
