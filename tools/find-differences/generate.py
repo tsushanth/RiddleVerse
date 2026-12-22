@@ -36,11 +36,16 @@ SPEC = {
     #          count     box px      tap slack  recolour hue shift   add-shape size / saturation
     'easy':   dict(n=(3, 4), box=(150, 200), slack=5.0, hue=(150, 180), strength=1.0, shape=(0.55, 0.75), sat=0.85),
     'medium': dict(n=(5, 6), box=(104, 140), slack=4.0, hue=(100, 150), strength=0.9, shape=(0.5, 0.65), sat=0.7),
-    'hard':   dict(n=(7, 8), box=(68, 92), slack=3.0, hue=(60, 100), strength=0.8, shape=(0.45, 0.6), sat=0.55),
+    # Hard v2 (2026-12-22): boxes sized for the real phone picture (308 px wide: 84-112 px = 14-19 css px), no enlarge,
+    # at most one mirror and only on a distinct object in a calm spot, removals filled by Poisson blending.
+    'hard':   dict(n=(7, 8), box=(84, 112), slack=3.0, hue=(70, 110), strength=0.85, shape=(0.5, 0.65), sat=0.6,
+                  clean_remove=True, recolour_max_cover=0.4, recolour_max_ring=0.3),
 }
 EDITS = ['recolour', 'remove', 'add', 'mirror', 'enlarge']
-EDITS_FOR = {'easy': ['recolour', 'remove', 'add', 'recolour', 'remove'], 'medium': EDITS, 'hard': EDITS}
+EDITS_FOR = {'easy': ['recolour', 'remove', 'add', 'recolour', 'remove'], 'medium': EDITS,
+             'hard': ['recolour', 'remove', 'add', 'recolour', 'remove', 'mirror']}
 MAX_PER_KIND = {'add': 2, 'enlarge': 2, 'mirror': 2, 'recolour': 3, 'remove': 3}
+MAX_PER_KIND_FOR = {'hard': {'add': 2, 'enlarge': 0, 'mirror': 1, 'recolour': 3, 'remove': 3}}
 # Visibility margin over the validator's floor, per edit: shuffled texture (mirror, enlarge) reads weaker than its pixel count.
 NEED = {'add': 1.3, 'recolour': 1.5, 'remove': 1.5, 'mirror': 2.5, 'enlarge': 2.5}
 SHAPES = ['circle', 'star', 'triangle', 'diamond', 'square']
@@ -135,7 +140,7 @@ def edit_recolour(arr, box, rng, spec):
     mask = np.asarray(Image.fromarray((obj * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), dtype=np.float32) / 255.0
     mask *= ellipse_mask(w, h, 8)
     ring = np.concatenate([obj[:3].ravel(), obj[-3:].ravel(), obj[:, :3].ravel(), obj[:, -3:].ravel()])
-    if not 0.15 <= mask.mean() <= 0.5 or ring.mean() > 0.45:
+    if not 0.15 <= mask.mean() <= spec.get('recolour_max_cover', 0.5) or ring.mean() > spec.get('recolour_max_ring', 0.45):
         return None  # nothing distinct there, or it is background (sky, wall) running through the whole box
     if 0.48 <= dom <= 0.72 and float(vv[core][wts].mean()) > 0.55:
         return None  # bright blue: almost always sky or water, which recolours into a smudge
@@ -151,12 +156,33 @@ def edit_recolour(arr, box, rng, spec):
     return out, mask, f'Colour changed {where(box)} (now {colour_name((dom + shift) * 360)})'
 
 
+def poisson_fill(target, src, mask, iters=600):
+    """Seamless clone: inside `mask` take the texture (gradients) of `src`, matched to `target` along the mask's edge, so
+    the filled spot has no colour seam or ghost rim. Jacobi iterations on the Poisson equation, per channel."""
+    inside = mask > 0.5
+    f = src + (target[~inside].mean(axis=0) - src[~inside].mean(axis=0))
+    f = np.where(inside[..., None], f, target)
+    lap = 4 * src - (np.roll(src, 1, 0) + np.roll(src, -1, 0) + np.roll(src, 1, 1) + np.roll(src, -1, 1))
+    for _ in range(iters):
+        nb = np.roll(f, 1, 0) + np.roll(f, -1, 0) + np.roll(f, 1, 1) + np.roll(f, -1, 1)
+        f = np.where(inside[..., None], (nb + lap) / 4.0, target)
+    return np.clip(f, 0, 255)
+
+
 def edit_remove(arr, box, rng, spec, det):
-    """Cover the spot with a calmer neighbouring patch whose border matches the spot's border (clone nearby texture)."""
+    """Remove the thing in the box: fill it from a calmer neighbouring patch whose rim matches the spot's rim, blended
+    with a Poisson (seamless) fill and a soft edge, so it reads as background rather than a pasted patch."""
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     here = det[y0:y1, x0:x1].mean()
     target = arr[y0:y1, x0:x1]
+    if not has_object(arr, det, box):
+        return None  # nothing distinct to remove
+    if spec.get('clean_remove'):
+        rim = np.ones((h, w), bool)
+        rim[h // 8:h - h // 8, w // 8:w - w // 8] = False
+        if float(target[rim].std(axis=0).mean()) > 28:
+            return None  # the thing is not sitting on a plain background: a fill would read as a smudge
 
     def ring(a):
         return np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3), a[:, :6].reshape(-1, 3), a[:, -6:].reshape(-1, 3)])
@@ -177,11 +203,14 @@ def edit_remove(arr, box, rng, spec, det):
             seam = float(np.abs(ring(src) - t_ring).mean())
             if best is None or seam < best[0]:
                 best = (seam, sx0, sy0)
-    if best is None or best[0] > 38:
+    if best is None or best[0] > (26 if spec.get('clean_remove') else 38):
         return None
     _, sx0, sy0 = best
-    patch = arr[sy0:sy0 + h, sx0:sx0 + w].copy()
-    return patch, ellipse_mask(w, h, 16), f'Something is missing {where(box)}'
+    src = arr[sy0:sy0 + h, sx0:sx0 + w].astype(np.float32)
+    hard_mask = ellipse_mask(w, h, 2)                     # region solved by the Poisson fill
+    filled = poisson_fill(target.astype(np.float32), src, hard_mask)
+    soft = ellipse_mask(w, h, 10)                         # feathered edge on top
+    return filled, soft, f'Something is missing {where(box)}'
 
 
 def edit_add(arr, box, rng, spec, det):
@@ -272,8 +301,10 @@ def place_and_edit(base, difficulty, rng):
             continue
         d_mean, sat_mean, _ = box_stats(arr, det, box)
         kind = edit_cycle[attempts % len(edit_cycle)]
-        if sum(1 for d in diffs if d['kind'] == kind) >= MAX_PER_KIND[kind]:
+        if sum(1 for d in diffs if d['kind'] == kind) >= MAX_PER_KIND_FOR.get(difficulty, MAX_PER_KIND)[kind]:
             continue
+        if difficulty == 'hard' and kind == 'mirror' and d_mean > 22:
+            continue  # busy spot: a flipped patch of busy texture cannot be seen at phone size
         if kind in ('remove', 'mirror', 'enlarge', 'recolour') and d_mean < 9:
             continue  # flat area: nothing there to change
         if kind == 'add' and d_mean > 40:
@@ -291,6 +322,8 @@ def place_and_edit(base, difficulty, rng):
         dmap, sx, sy = F.phone_diff_map(base, Image.fromarray(np.clip(trial, 0, 255).astype(np.uint8)))
         if F.phone_area_in(dmap, sx, sy, box) < F.MIN_PHONE_AREA[difficulty] * NEED[kind]:
             continue
+        if F.phone_peak_in(dmap, sx, sy, box) < F.MIN_PHONE_PEAK[difficulty] * (1.2 if kind == 'mirror' else 1.0):
+            continue
         out = trial
         chosen.append(box)
         diffs.append({'tolerance': tol, 'kind': kind, 'description': desc})
@@ -299,7 +332,7 @@ def place_and_edit(base, difficulty, rng):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), chosen, diffs
 
 
-def build_row(pid, difficulty, image_url, boxes, diffs, source_path, created_at):
+def build_row(pid, difficulty, image_url, boxes, diffs, source_path, created_at, version='v1'):
     dlist = []
     for i, (b, d) in enumerate(zip(boxes, diffs)):
         cx, cy = F.centre(b)
@@ -319,7 +352,7 @@ def build_row(pid, difficulty, image_url, boxes, diffs, source_path, created_at)
         'totalDifferences': len(dlist),
         'imageStatus': 'generated',
         'generatedAt': created_at,
-        'generationType': 'pillow_local_edits_v1',
+        'generationType': f'pillow_local_edits_{version}',
         'expectedDifficulty': difficulty,
         'imageWidth': F.FULL_W, 'imageHeight': F.FULL_H,
         'coordinateSystem': 'split_screen_percentage',
@@ -342,13 +375,17 @@ def main():
     ap.add_argument('--hard', type=int, default=0)
     ap.add_argument('--seed', type=int, default=20261221)
     ap.add_argument('--stamp', type=int, default=None, help='ms used in file names (default: now)')
+    ap.add_argument('--keep-order', action='store_true', help='use --pool in the given order (no shuffle)')
+    ap.add_argument('--prefix', default='gen_diff', help='file name prefix (new names for a regenerated set)')
+    ap.add_argument('--version', default='v1', help='tag kept in generationType (pillow_local_edits_<version>)')
     args = ap.parse_args()
 
     args.stamp = args.stamp or int(time.time() * 1000)
     pool = [p.strip() for p in open(args.pool) if p.strip()]
     pool = [p for p in pool if os.path.exists(os.path.join(args.sources, os.path.basename(p)))]
     rng = random.Random(args.seed)
-    rng.shuffle(pool)
+    if not args.keep_order:
+        rng.shuffle(pool)
     os.makedirs(os.path.join(args.out, 'images'), exist_ok=True)
     plan = ['easy'] * args.easy + ['medium'] * args.medium + ['hard'] * args.hard
     rows, used, k = [], 0, 0
@@ -371,12 +408,12 @@ def main():
             canvas.paste(edited, (F.HALF_W, 0))
             pid = str(uuid.uuid5(NAMESPACE, f'{args.seed}:{src}:{difficulty}'))
             stamp = args.stamp + k * 1000
-            name = f'gen_diff_{stamp}_{pid[:9].replace("-", "")}.jpg'
+            name = f'{args.prefix}_{stamp}_{pid[:9].replace("-", "")}.jpg'
             path = os.path.join(args.out, 'images', name)
             canvas.save(path, 'JPEG', quality=90, subsampling=2, optimize=True)
             saved = Image.open(path)
             created = datetime.fromtimestamp(stamp / 1000, timezone.utc).isoformat().replace('+00:00', 'Z')
-            row = build_row(pid, difficulty, STORAGE_PUBLIC + 'find-differences/' + name, boxes, diffs, src, created)
+            row = build_row(pid, difficulty, STORAGE_PUBLIC + 'find-differences/' + name, boxes, diffs, src, created, args.version)
             probs = F.validate_puzzle(saved, json.loads(row['question'])['question']['differences'], difficulty)
             if probs:
                 os.remove(path)

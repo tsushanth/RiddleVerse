@@ -2,6 +2,7 @@
 """Turn a generator manifest into an additive insert and its rollback (public.puzzles, Supabase uujjodxicvifmiwlimob).
 
   python3 make_sql.py OUT/manifest.json OUT/insert.sql OUT/rollback.sql
+  python3 make_sql.py --replace OUT/manifest.json BACKUP.json OUT/update.sql   # regenerate a set in place (same ids)
 
 Full run, after generate.py and validate.py pass:
   1. Upload the pictures with the Supabase CLI (signed in; no keys in files). One file per call, one call at a time
@@ -23,7 +24,36 @@ def lit(s):
     return "'" + str(s).replace("'", "''") + "'"
 
 
+def replace_in_place(manifest, backup_path, update_path):
+    """Regenerated set -> UPDATE of existing rows, same ids and puzzleids (nothing pointing at them breaks).
+
+    backup_path: JSON list of the current rows (all columns), in the order they are replaced; row k of the manifest
+    replaces backup row k. Only question/answer/options/hint/status change; id, puzzleid, type, difficulty, timestamp and
+    source stay. Restore with the rollback SQL written from the same backup (see runs/2026-12-22-hard-v2-rollback.sql).
+    """
+    rows = json.load(open(manifest))
+    old = json.load(open(backup_path))
+    if isinstance(old, dict):
+        old = old['rows']
+    if len(rows) != len(old):
+        sys.exit(f'{len(rows)} new rows but {len(old)} rows to replace')
+    out = ['-- Replace %d Find Differences rows in place (same ids and puzzleids).' % len(rows), 'begin;']
+    for new, cur in zip(rows, old):
+        if new['difficulty'] != cur['difficulty'] or cur['type'] != 'find_differences':
+            sys.exit(f"row {cur['id']}: difficulty/type mismatch")
+        q = json.loads(new['question'])
+        for i, d in enumerate(q['question']['differences']):
+            d['id'] = f"gen_{i}_{cur['puzzleid'][:6]}"   # difference ids follow the kept puzzleid
+        out.append("update public.puzzles set question=%s, answer=%s, options=%s::jsonb, hint=%s, status=%s where id=%d and puzzleid=%s and type='find_differences';"
+                   % (lit(json.dumps(q)), lit(new['answer']), lit(json.dumps(new['options'])), lit(new['hint']), lit(new['status']), cur['id'], lit(cur['puzzleid'])))
+    out.append('commit;')
+    open(update_path, 'w').write('\n'.join(out) + '\n')
+    print(f'{len(rows)} in-place updates -> {update_path} (ids {old[0]["id"]}..{old[-1]["id"]})')
+
+
 def main():
+    if sys.argv[1] == '--replace':
+        return replace_in_place(*sys.argv[2:5])
     manifest, insert_path, rollback_path = sys.argv[1:4]
     rows = json.load(open(manifest))
     values = []

@@ -4,10 +4,12 @@
   python3 validate.py OUT/manifest.json OUT/images          # local files
   python3 validate.py OUT/manifest.json --remote            # the uploaded pictures (public URLs in the rows)
 
-Per puzzle: picture is 1792x1024; the right count for the difficulty; every difference visible at phone size (390 px
-wide), at least 40 px from every edge of its half, no two boxes overlapping, no two tap areas overlapping, the tap area
-covering its box, nothing changed outside the boxes; and the row parses the way the web game and the Android screen read
-it (question.question.imageUrl, differences[].x/x_percentage/y/y_percentage/side/tolerance). Exit code 1 on any failure.
+Per puzzle: picture is 1792x1024; the right count for the difficulty; every difference visible at phone size (the
+whole picture is drawn 308 css px wide on a 390x844 screen, measured live; --phone-width to change), Hard differences
+also a clear spot (peak change), at least 40 px from every edge of its half, no two boxes overlapping, no two tap areas
+overlapping, the tap area covering its box, nothing changed outside the boxes; and the row parses the way the web game
+and the Android screen read it (question.question.imageUrl, differences[].x/x_percentage/y/y_percentage/side/tolerance).
+Exit code 1 on any failure.
 """
 import argparse
 import io
@@ -64,8 +66,14 @@ def main():
     ap.add_argument('manifest')
     ap.add_argument('images', nargs='?')
     ap.add_argument('--remote', action='store_true')
+    ap.add_argument('--phone-width', type=float, default=F.PHONE_CSS_W,
+                    help=f'css px the whole picture is drawn at on the phone (measured: {F.PHONE_CSS_W})')
+    ap.add_argument('--difficulty', choices=['easy', 'medium', 'hard'], help='check only rows of this difficulty')
     a = ap.parse_args()
+    F.set_phone_width(a.phone_width)
     rows = json.load(open(a.manifest))
+    if a.difficulty:
+        rows = [r for r in rows if r['difficulty'] == a.difficulty]
     bad = 0
     seen_ids, seen_urls = set(), set()
     for r in rows:

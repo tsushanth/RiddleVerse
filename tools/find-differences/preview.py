@@ -45,7 +45,7 @@ def main():
         sheet = Image.new('RGB', (896, 512 + phone.height + 30), (30, 30, 30))
         sheet.paste(phone, (0, 0))
         d2 = ImageDraw.Draw(sheet)
-        d2.text((400, 8), f"#{i} {r['difficulty']} {len(q['differences'])} diffs (left: phone size 390px)", fill=(255, 255, 255))
+        d2.text((400, 8), f"#{i} {r['difficulty']} {len(q['differences'])} diffs (top: as drawn on a 390x844 phone, {F.PHONE_CSS_W}px wide)", fill=(255, 255, 255))
         for n, d in enumerate(q['differences']):
             d2.text((400, 26 + n * 16), f"{n + 1}. {d['description']} [tol {d['tolerance']}]", fill=(220, 220, 220))
         sheet.paste(marked, (0, phone.height + 30))
