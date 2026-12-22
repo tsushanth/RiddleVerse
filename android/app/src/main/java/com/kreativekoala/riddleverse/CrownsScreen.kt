@@ -43,6 +43,7 @@ import kotlin.math.PI
 import kotlin.math.min
 import kotlin.math.sin
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 
 // --- crowns (feat/game-crowns) ---
 // Crowns: place one crown per row, column and coloured region; no two crowns touch. Every region has a colour AND a
@@ -87,16 +88,20 @@ private val ErrRed = Color(0xFFD32F2F)
 
 @Composable
 fun CrownsScreen(args: SpatialArgs) {
-    val puzzle by produceState<CrownsPuzzle?>(null, args.seed, args.difficulty) {
-        value = withContext(Dispatchers.Default) { CrownsEngine.generate(args.difficulty, args.seed) }
+    val context = LocalContext.current
+    val store = remember { PrefsKeyValueStore(context) }
+    // Decided once per board (kept across rotation) so the same seed always rebuilds the same board.
+    val newPlayer = rememberSaveable(args.seed) { CrownsOnboarding.isNewPlayer(store) }
+    val puzzle by produceState<CrownsPuzzle?>(null, args.seed, args.difficulty, newPlayer) {
+        value = withContext(Dispatchers.Default) { CrownsEngine.generate(args.difficulty, args.seed, newPlayer) }
     }
     val p = puzzle
     if (p == null) { SpatialLoading(); return }
-    CrownsBoard(args, p)
+    CrownsBoard(args, p, onWin = { CrownsOnboarding.recordWin(store) })
 }
 
 @Composable
-private fun CrownsBoard(args: SpatialArgs, puzzle: CrownsPuzzle) {
+private fun CrownsBoard(args: SpatialArgs, puzzle: CrownsPuzzle, onWin: () -> Unit = {}) {
     val n = puzzle.n
     val saved = rememberSaveable(args.seed) { mutableStateOf<String?>(null) }
     val game = remember(puzzle) { CrownsState(puzzle).also { g -> saved.value?.let { g.restore(it) } } }
@@ -118,6 +123,7 @@ private fun CrownsBoard(args: SpatialArgs, puzzle: CrownsPuzzle) {
     LaunchedEffect(done) {
         if (done) {
             if (showResult) { win.snapTo(1f) } else {
+                onWin() // once per board: showResult is saved, so a rotation takes the branch above
                 win.animateTo(1f, tween(1100))
                 showResult = true
             }
