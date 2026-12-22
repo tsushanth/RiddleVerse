@@ -12,14 +12,26 @@ from PIL import Image, ImageFilter
 
 HALF_W, HALF_H = 896, 1024
 FULL_W, FULL_H = HALF_W * 2, HALF_H
-PHONE_CSS_W = 390                      # the whole 1792 px picture is drawn about this wide on a 390 px phone
-PHONE_SCALE = PHONE_CSS_W / FULL_W     # css px per source px (about 0.218)
+# Width the whole 1792 px picture is actually drawn at on a 390x844 phone (puzzleverseai.com /puzzle/find_differences,
+# measured with Playwright 2026-12-22: 308x176 css px, so each half is 154 px wide). Desktop 1280x800 draws it 622 px.
+PHONE_CSS_W = 308
+PHONE_SCALE = PHONE_CSS_W / FULL_W     # css px per source px (about 0.172)
+
+
+def set_phone_width(css_w):
+    """Re-measure support: validate against another on-screen picture width."""
+    global PHONE_CSS_W, PHONE_SCALE
+    PHONE_CSS_W = css_w
+    PHONE_SCALE = css_w / FULL_W
 EDGE_MARGIN = 40                       # source px a difference box keeps from every edge of its half
 BOX_GAP = 24                           # source px between any two difference boxes
 DIFF_THRESHOLD = 28                    # per-channel change (0..255) that counts as visibly changed
 
 # Minimum changed area at phone size, in css px^2, per difficulty: about 12x12, 8x8 and 5.5x5.5.
 MIN_PHONE_AREA = {'easy': 140, 'medium': 60, 'hard': 30}
+# Strongest single change at phone size (0..255, after the eye-blur) each difference must reach, so a small Hard
+# difference is a clear spot rather than a faint smear. Easy and Medium are large enough that area alone decides.
+MIN_PHONE_PEAK = {'easy': 0, 'medium': 0, 'hard': 55}
 
 
 def to_full_percent(cx, cy):
@@ -76,6 +88,12 @@ def phone_area_in(dmap, sx, sy, box, threshold=DIFF_THRESHOLD):
     return int((sub > threshold).sum())
 
 
+def phone_peak_in(dmap, sx, sy, box):
+    x0, y0, x1, y1 = box
+    sub = dmap[int(y0 * sy):int(math.ceil(y1 * sy)), int(x0 * sx):int(math.ceil(x1 * sx))]
+    return int(sub.max()) if sub.size else 0
+
+
 def split(img):
     img = img.convert('RGB')
     return img.crop((0, 0, HALF_W, HALF_H)), img.crop((HALF_W, 0, FULL_W, FULL_H))
@@ -100,6 +118,9 @@ def validate_puzzle(img, diffs, difficulty, counts=None):
         area = phone_area_in(dmap, sx, sy, b)
         if area < MIN_PHONE_AREA[difficulty]:
             problems.append(f'diff {i} changes only {area} css px^2 at phone size (< {MIN_PHONE_AREA[difficulty]})')
+        peak = phone_peak_in(dmap, sx, sy, b)
+        if peak < MIN_PHONE_PEAK[difficulty]:
+            problems.append(f'diff {i} peak change {peak} at phone size is too faint (< {MIN_PHONE_PEAK[difficulty]})')
         cx, cy = centre(b)
         if abs(d['x'] - cx / HALF_W * 100) > 0.6 or abs(d['y'] - cy / HALF_H * 100) > 0.6:
             problems.append(f'diff {i} x/y does not match its box centre')

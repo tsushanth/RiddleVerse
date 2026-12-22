@@ -1,0 +1,383 @@
+{
+ "date": "2026-12-22",
+ "action": "replace Find Differences Hard rows in place (same ids and puzzleids)",
+ "ids": "1970973-1971022",
+ "rows": 50,
+ "generationType": "pillow_local_edits_v2",
+ "phone_css_width_measured": 308,
+ "desktop_css_width_measured": 622,
+ "difference_counts": {
+  "7": 48,
+  "8": 2
+ },
+ "edit_kinds": {
+  "add": 150,
+  "recolour": 146,
+  "mirror": 49,
+  "remove": 7
+ },
+ "backup": "runs/2026-12-22-hard-v1-backup.json",
+ "rollback": "runs/2026-12-22-hard-v2-rollback.sql",
+ "old_images_kept": true,
+ "easy_medium_untouched": {
+  "easy": 69,
+  "medium": 50,
+  "check": "md5 of id+question+status+hint identical before and after"
+ },
+ "live_check": {
+  "phone_390x844": "4 hard puzzles, all differences found, min visible 36 px (v1: 26), boxes 15-21 css px (v1: 13-15)",
+  "desktop_1280x800": "4 hard puzzles, all found, min visible 147 px"
+ },
+ "rows_detail": [
+  {
+   "id": 1970973,
+   "puzzleid": "ad48bbbe-6a92-5332-a585-4dd66730bdc9",
+   "old_image": "gen_diff_1797907781499_ad48bbbe.jpg",
+   "new_image": "gen_diff_h2_1797920000000_570e00c7.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970974,
+   "puzzleid": "e094b903-7fd6-5801-9f40-6e1133c2af7a",
+   "old_image": "gen_diff_1797907782499_e094b903.jpg",
+   "new_image": "gen_diff_h2_1797920100000_1816ff2f.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970975,
+   "puzzleid": "7224a7b0-73ab-5ab9-b21d-c1f80c322d85",
+   "old_image": "gen_diff_1797907783499_7224a7b0.jpg",
+   "new_image": "gen_diff_h2_1797920300000_9cbfada9.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970976,
+   "puzzleid": "a4ea29cf-237a-5159-ab25-4bebc0223c00",
+   "old_image": "gen_diff_1797907784499_a4ea29cf.jpg",
+   "new_image": "gen_diff_h2_1797920200000_8f0edae8.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970977,
+   "puzzleid": "142f0760-21bf-5bb7-a328-7f8adc1c7cde",
+   "old_image": "gen_diff_1797907785499_142f0760.jpg",
+   "new_image": "gen_diff_h2_1797920301000_8f4779ad.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970978,
+   "puzzleid": "47e03690-935b-5264-afd6-2623d1992bd6",
+   "old_image": "gen_diff_1797907786499_47e03690.jpg",
+   "new_image": "gen_diff_h2_1797920101000_d3cd2902.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970979,
+   "puzzleid": "72e114ab-e80b-5365-b450-5ee911e1cf26",
+   "old_image": "gen_diff_1797907787499_72e114ab.jpg",
+   "new_image": "gen_diff_h2_1797920201000_ece7ae29.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1970980,
+   "puzzleid": "403661b2-8f86-5103-b288-8d5cf3fc2d0a",
+   "old_image": "gen_diff_1797907788499_403661b2.jpg",
+   "new_image": "gen_diff_h2_1797920302000_d6520613.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970981,
+   "puzzleid": "ee26b0d1-336f-52a9-b4e0-535891e79e54",
+   "old_image": "gen_diff_1797907789499_ee26b0d1.jpg",
+   "new_image": "gen_diff_h2_1797920001000_5d063314.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970982,
+   "puzzleid": "22c51c70-4cef-5d58-b5f3-cbc2f5dd940e",
+   "old_image": "gen_diff_1797907790499_22c51c70.jpg",
+   "new_image": "gen_diff_h2_1797920002000_b399de9a.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970983,
+   "puzzleid": "b6b5086b-96dd-5cba-a6dd-b988ace7d292",
+   "old_image": "gen_diff_1797907791499_b6b5086b.jpg",
+   "new_image": "gen_diff_h2_1797920102000_22bf77a7.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970984,
+   "puzzleid": "f86d3739-95ec-583d-bca8-7c24fba4b478",
+   "old_image": "gen_diff_1797907792499_f86d3739.jpg",
+   "new_image": "gen_diff_h2_1797920202000_28be5fbc.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970985,
+   "puzzleid": "cfe77d0a-a139-533e-9c1f-902d914e1aea",
+   "old_image": "gen_diff_1797907793499_cfe77d0a.jpg",
+   "new_image": "gen_diff_h2_1797920303000_4229779f.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970986,
+   "puzzleid": "0050ce1f-0cb5-5b1f-a183-4dc1eb7b9e1a",
+   "old_image": "gen_diff_1797907794499_0050ce1f.jpg",
+   "new_image": "gen_diff_h2_1797920003000_a655bc0e.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970987,
+   "puzzleid": "ddbff07e-7f8e-5655-b20f-b0e97c213281",
+   "old_image": "gen_diff_1797907795499_ddbff07e.jpg",
+   "new_image": "gen_diff_h2_1797920004000_61cae634.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970988,
+   "puzzleid": "31ced3bb-7a99-5e64-a7e2-c754a7f4702d",
+   "old_image": "gen_diff_1797907796499_31ced3bb.jpg",
+   "new_image": "gen_diff_h2_1797920203000_25145050.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970989,
+   "puzzleid": "96cd4689-b53e-52e4-805e-7ef8ad87fc89",
+   "old_image": "gen_diff_1797907797499_96cd4689.jpg",
+   "new_image": "gen_diff_h2_1797920304000_eb834b28.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970990,
+   "puzzleid": "19eb0d8a-5096-585d-a9bb-6416ba7e7d4f",
+   "old_image": "gen_diff_1797907798499_19eb0d8a.jpg",
+   "new_image": "gen_diff_h2_1797920305000_38e808be.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970991,
+   "puzzleid": "90a83f4c-6b71-59b5-b8af-d83acd870b01",
+   "old_image": "gen_diff_1797907799499_90a83f4c.jpg",
+   "new_image": "gen_diff_h2_1797920005000_76299c95.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970992,
+   "puzzleid": "1fcef979-1312-5a8f-90fa-7954d33996f9",
+   "old_image": "gen_diff_1797907800499_1fcef979.jpg",
+   "new_image": "gen_diff_h2_1797920103000_35f60724.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970993,
+   "puzzleid": "0d688eea-f692-5dae-b5df-51288709f3be",
+   "old_image": "gen_diff_1797907801499_0d688eea.jpg",
+   "new_image": "gen_diff_h2_1797920204000_fdc978f1.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970994,
+   "puzzleid": "4e1b51b3-a6eb-5ead-9527-af6f588ca647",
+   "old_image": "gen_diff_1797907802499_4e1b51b3.jpg",
+   "new_image": "gen_diff_h2_1797920104000_dd1b07f6.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970995,
+   "puzzleid": "9bd1d697-f19b-59e4-987b-4e26c6daf892",
+   "old_image": "gen_diff_1797907803499_9bd1d697.jpg",
+   "new_image": "gen_diff_h2_1797920006000_b4198ff0.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970996,
+   "puzzleid": "99911191-6632-5f9f-90e6-26a56b63e73a",
+   "old_image": "gen_diff_1797907804499_99911191.jpg",
+   "new_image": "gen_diff_h2_1797920205000_83a5f4d1.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970997,
+   "puzzleid": "705b1304-097f-59ba-b6f6-ff824050debe",
+   "old_image": "gen_diff_1797907805499_705b1304.jpg",
+   "new_image": "gen_diff_h2_1797920306000_f3b2f370.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970998,
+   "puzzleid": "6b0130f4-b96c-5ea3-822f-46678cf2a5d5",
+   "old_image": "gen_diff_1797907806499_6b0130f4.jpg",
+   "new_image": "gen_diff_h2_1797920007000_b59a53fb.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1970999,
+   "puzzleid": "503ab618-685f-581a-847e-3c498db611b2",
+   "old_image": "gen_diff_1797907807499_503ab618.jpg",
+   "new_image": "gen_diff_h2_1797920206000_096cc46b.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971000,
+   "puzzleid": "28c5fcdd-b473-5c6d-9b8d-f5eeef8aaf51",
+   "old_image": "gen_diff_1797907808499_28c5fcdd.jpg",
+   "new_image": "gen_diff_h2_1797920008000_92eab3b4.jpg",
+   "differences": 8
+  },
+  {
+   "id": 1971001,
+   "puzzleid": "44428730-f45a-50f5-a24f-c6dcf17e4f12",
+   "old_image": "gen_diff_1797907809499_44428730.jpg",
+   "new_image": "gen_diff_h2_1797920307000_c6cbc6ce.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971002,
+   "puzzleid": "2f99052b-2072-567b-9724-8be652e00376",
+   "old_image": "gen_diff_1797907810499_2f99052b.jpg",
+   "new_image": "gen_diff_h2_1797920009000_c640174f.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971003,
+   "puzzleid": "fead47af-b227-58d1-a6eb-a7b3c35faf42",
+   "old_image": "gen_diff_1797907811499_fead47af.jpg",
+   "new_image": "gen_diff_h2_1797920105000_021e65e3.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971004,
+   "puzzleid": "280e27c6-8575-546d-8840-46edf4af2dab",
+   "old_image": "gen_diff_1797907812499_280e27c6.jpg",
+   "new_image": "gen_diff_h2_1797920207000_0612cd93.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971005,
+   "puzzleid": "82e0eb10-6b02-51c6-b933-5a6f153613df",
+   "old_image": "gen_diff_1797907813499_82e0eb10.jpg",
+   "new_image": "gen_diff_h2_1797920308000_bb6084a6.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971006,
+   "puzzleid": "7e4ccc61-a8df-5027-b9d5-6a65944afcc9",
+   "old_image": "gen_diff_1797907814499_7e4ccc61.jpg",
+   "new_image": "gen_diff_h2_1797920106000_da93f6bc.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971007,
+   "puzzleid": "202d9d12-0c94-542c-9499-f89e2be9f09c",
+   "old_image": "gen_diff_1797907815499_202d9d12.jpg",
+   "new_image": "gen_diff_h2_1797920208000_fb6b4f97.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971008,
+   "puzzleid": "8dcbd8a5-13ae-5cca-871f-4058219f4ace",
+   "old_image": "gen_diff_1797907816499_8dcbd8a5.jpg",
+   "new_image": "gen_diff_h2_1797920309000_1305102e.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971009,
+   "puzzleid": "dd45d76f-2a7b-59e5-ac40-5dade750204b",
+   "old_image": "gen_diff_1797907817499_dd45d76f.jpg",
+   "new_image": "gen_diff_h2_1797920010000_cd9cd592.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971010,
+   "puzzleid": "00f47e83-4131-5875-b766-0cc886b55699",
+   "old_image": "gen_diff_1797907818499_00f47e83.jpg",
+   "new_image": "gen_diff_h2_1797920107000_6058c083.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971011,
+   "puzzleid": "a068331f-973e-5db2-917c-6d1731b44aea",
+   "old_image": "gen_diff_1797907819499_a068331f.jpg",
+   "new_image": "gen_diff_h2_1797920310000_ae0196c8.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971012,
+   "puzzleid": "c1741c5d-7462-51c2-baad-b955a39730dd",
+   "old_image": "gen_diff_1797907820499_c1741c5d.jpg",
+   "new_image": "gen_diff_h2_1797920011000_5e706e1d.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971013,
+   "puzzleid": "95cf7420-686d-5827-a556-9e7a6454d363",
+   "old_image": "gen_diff_1797907821499_95cf7420.jpg",
+   "new_image": "gen_diff_h2_1797920108000_745ed91b.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971014,
+   "puzzleid": "e103580b-daff-5172-ad71-dc9295d783dd",
+   "old_image": "gen_diff_1797907822499_e103580b.jpg",
+   "new_image": "gen_diff_h2_1797920012000_24bc175c.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971015,
+   "puzzleid": "65b8c57d-74b2-53b7-a2c4-0f6efff9127e",
+   "old_image": "gen_diff_1797907823499_65b8c57d.jpg",
+   "new_image": "gen_diff_h2_1797920209000_d55ca7f3.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971016,
+   "puzzleid": "da386400-6c52-5c7a-badd-b08a1b713cec",
+   "old_image": "gen_diff_1797907824499_da386400.jpg",
+   "new_image": "gen_diff_h2_1797920013000_2b77cdef.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971017,
+   "puzzleid": "32df6a98-a78d-5fc9-ad43-b0cb7678cd29",
+   "old_image": "gen_diff_1797907825499_32df6a98.jpg",
+   "new_image": "gen_diff_h2_1797920109000_7c655cbd.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971018,
+   "puzzleid": "8b38360d-48e2-5d79-a047-49af2e76d333",
+   "old_image": "gen_diff_1797907826499_8b38360d.jpg",
+   "new_image": "gen_diff_h2_1797920311000_4d1a73af.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971019,
+   "puzzleid": "910d0e6c-03cf-5733-ba16-cdf84af6166e",
+   "old_image": "gen_diff_1797907827499_910d0e6c.jpg",
+   "new_image": "gen_diff_h2_1797920110000_e13dd5f2.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971020,
+   "puzzleid": "090f9e7c-dd79-5b45-868e-1eb46dcc51c9",
+   "old_image": "gen_diff_1797907828499_090f9e7c.jpg",
+   "new_image": "gen_diff_h2_1797920210000_91ca002e.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971021,
+   "puzzleid": "e7f90df5-1934-57b3-909d-b052d12d808e",
+   "old_image": "gen_diff_1797907829499_e7f90df5.jpg",
+   "new_image": "gen_diff_h2_1797920211000_c76286a8.jpg",
+   "differences": 7
+  },
+  {
+   "id": 1971022,
+   "puzzleid": "3080d24d-6e61-5087-a1be-0b0f6567eb34",
+   "old_image": "gen_diff_1797907830499_3080d24d.jpg",
+   "new_image": "gen_diff_h2_1797920312000_5ba21caa.jpg",
+   "differences": 7
+  }
+ ]
+}
