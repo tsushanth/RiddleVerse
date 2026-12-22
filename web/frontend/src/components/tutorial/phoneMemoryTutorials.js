@@ -1,5 +1,5 @@
 // How-to-play tutorials for the phone games ported to the web: Memory Pairs, Image Vortex, Symbol Swipe, Pinball Physics
-// and Color Shape Match.
+// Color Shape Match and Music Match.
 // Same classic board format as tutorialData.js (see README.md): one lit control per step, text that only explains.
 
 const cell = (v, tone = '') => ({ v, tone })
@@ -105,7 +105,27 @@ const colorMatching = {
   ],
 }
 
+const musicMatch = {
+  slug: 'musicidentification',
+  title: 'Music Match',
+  board: { kind: 'plain', rows: 2, cols: 2, cells: [cell('▶ Song #1'), cell('Yellow - Coldplay'), cell('▶ Song #2'), cell('Hello - Adele')] },
+  steps: [
+    { say: 'The left column holds song samples, the right column their titles in a different order. Each sample is a 30-second preview.', focus: [0, 2] },
+    {
+      say: 'Tap the play button on Song #1 to hear it. Tap the sample itself to select it.',
+      tap: { cell: 0, set: { 0: cell('■ Song #1', 'right') }, ok: 'The sample is selected. Tap it again to unselect it.' },
+      pointer: 'Tap Song #1',
+    },
+    {
+      say: 'It was Hello by Adele. Tap that title, then press Match.',
+      tap: { cell: 3, set: { 0: blank, 3: cell('Hello - Adele ✓', 'right') }, ok: 'A right match removes the sample and its title. A wrong one costs points, and you try again.' },
+      pointer: 'Tap Hello - Adele',
+    },
+    { say: 'Match every sample before the countdown ends to win; time left adds points. Previews come from Deezer or Apple Music. A preview that will not play is left out together with its title.' },
+  ],
+}
+
 export const PHONE_MEMORY_TUTORIALS = {
   memorypreviouspair: memoryPairs, imagevortex: imageVortex,
-  symbolswipe: symbolSwipe, pinballdeflector: pinball, colormatching: colorMatching,
+  symbolswipe: symbolSwipe, pinballdeflector: pinball, colormatching: colorMatching, musicidentification: musicMatch,
 }

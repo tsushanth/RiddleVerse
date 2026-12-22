@@ -12,7 +12,7 @@ import {
   Minus, Divide, Percent, BarChart3, Tag, Receipt,
   CreditCard, ArrowLeftRight, Eye, Image, ListOrdered,
   Shapes, SquareStack, Triangle, FlipHorizontal, RefreshCw,
-  SplitSquareHorizontal, CopySlash
+  SplitSquareHorizontal, CopySlash, Music
 } from 'lucide-react'
 
 // Puzzle category definitions
@@ -132,6 +132,7 @@ if (!puzzleCategories.some((c) => c.id === 'general')) puzzleCategories.push({ i
 puzzleCategories.find((c) => c.id === 'general').puzzles.push({ type: 'imagematch', name: 'Image Match', icon: Eye, color: '#ec4899', description: 'match image to text' })
 
 puzzleCategories.push({ id: 'reaction', title: 'Reaction', puzzles: [{ type: 'symbolswipe', name: 'Symbol Swipe', icon: ArrowLeftRight, color: '#f59e0b', description: 'Swipe each symbol to its side' }] }) // phone Reaction group
+puzzleCategories.push({ id: 'audio', title: 'Audio', puzzles: [{ type: 'musicidentification', name: 'Music Match', icon: Music, color: '#8b5cf6', description: 'Match each song preview to its title' }] }) // phone Audio group
 puzzleCategories.find((c) => c.id === 'spatial').puzzles.push({ type: 'trail', name: 'Trail', icon: Map, color: '#7c3aed', description: 'Draw one line through every square' }) // web/game-trail
 
 // --- web classic puzzles (feat/web-puzzles-classic) ---
