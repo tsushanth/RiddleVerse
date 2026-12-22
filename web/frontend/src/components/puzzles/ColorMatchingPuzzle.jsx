@@ -87,16 +87,16 @@ export default function ColorMatchingPuzzle({ puzzle, onAnswer }) {
         <span>Score {score}</span>
       </div>
       <p className="text-white text-center font-semibold">Does the text meaning match the shape color?</p>
-      <div className="rounded-2xl bg-white/90 p-6 flex flex-col items-center gap-4" data-testid="cm-card">
-        <SymbolShape shape={challenge.shapeType} color={challenge.shapeColor} size={120} title={`${challenge.shapeColorName.toLowerCase()} ${challenge.shapeType}`} />
-        <p className="text-4xl font-black tracking-wide" style={{ color: challenge.ink, WebkitTextStroke: '1px rgba(0,0,0,0.35)' }} data-testid="cm-word">{challenge.word}</p>
+      <div className="rounded-2xl bg-white/90 p-4 sm:p-6 flex flex-col items-center gap-2 sm:gap-4" data-testid="cm-card">
+        <SymbolShape shape={challenge.shapeType} color={challenge.shapeColor} size={96} title={`${challenge.shapeColorName.toLowerCase()} ${challenge.shapeType}`} />
+        <p className="text-3xl sm:text-4xl font-black tracking-wide" style={{ color: challenge.ink, WebkitTextStroke: '1px rgba(0,0,0,0.35)' }} data-testid="cm-word">{challenge.word}</p>
         <p className={`h-6 font-semibold ${feedback?.ok ? 'text-green-700' : 'text-red-700'}`} aria-live="polite">
           {feedback ? (feedback.ok ? 'Correct!' : `Wrong! Lives: ${lives}`) : ''}
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" onClick={() => answer(false)} disabled={!!feedback || !!over} className="py-4 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xl font-bold disabled:opacity-60">NO</button>
-        <button type="button" onClick={() => answer(true)} disabled={!!feedback || !!over} className="py-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xl font-bold disabled:opacity-60">YES</button>
+        <button type="button" onClick={() => answer(false)} disabled={!!feedback || !!over} className="py-3 sm:py-4 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xl font-bold disabled:opacity-60">NO</button>
+        <button type="button" onClick={() => answer(true)} disabled={!!feedback || !!over} className="py-3 sm:py-4 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xl font-bold disabled:opacity-60">YES</button>
       </div>
     </div>
   )

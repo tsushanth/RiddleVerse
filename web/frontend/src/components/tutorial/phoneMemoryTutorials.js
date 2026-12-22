@@ -57,13 +57,13 @@ const symbolSwipe = {
     {
       say: 'The card in the middle shows a star. Swipe it to the left, press the left arrow key, or tap the left button.',
       tap: { cell: 0, set: { 1: cell('✓') }, ok: 'Right swipes add points, and a streak of right swipes multiplies them.' },
-      pointer: 'Send the star left',
+      pointer: 'Tap the left side for the star',
     },
     {
       say: 'The next card shows a square, so it goes to the right side.',
       apply: { 1: cell('■') },
       tap: { cell: 2, set: { 1: cell('✓') } },
-      pointer: 'Send the square right',
+      pointer: 'Tap the right side for the square',
     },
     { say: 'A swipe to the wrong side costs a life. Sort every card before the countdown ends to win. Harder levels show more cards and give less time and fewer lives.' },
   ],
