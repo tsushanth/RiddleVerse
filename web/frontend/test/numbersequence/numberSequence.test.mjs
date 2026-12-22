@@ -143,3 +143,11 @@ test('the page always gets a drawable puzzle: readable rows are kept, missing or
   assert.notEqual(bad.puzzleId, 'srv-bad', 'and skipped for a generated one')
   assert.ok(normalizeNumberSequence(bad))
 })
+
+test('the page builds Number Sequence through playableNumberSequence even when the server call throws', async () => {
+  const { readFileSync } = await import('node:fs')
+  const page = readFileSync(new URL('../../src/pages/PuzzlePage.jsx', import.meta.url), 'utf8')
+  const branch = page.slice(page.indexOf("if (type === 'numbersequence') {"))
+  assert.match(branch, /^if \(type === 'numbersequence'\) \{\s*const next = await loadNextPuzzle\(\)\.catch\(\(\) => null\)\s*return playableNumberSequence\(next, difficulty/)
+  assert.ok(page.indexOf("if (type === 'numbersequence') {") < page.indexOf('const next = await loadNextPuzzle()\n'), 'before the general path, so a throw never reaches onError')
+})
