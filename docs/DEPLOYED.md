@@ -1,5 +1,19 @@
 # Deployed releases (Play)
 
+## 2026-12-22 05:39 UTC Web: quiz-web-frontend v122 (PR #323, main e55e680)
+- v121 -> v122 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main e55e680, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAE3XSMY9W29KT05P3GVV5QR`. The deployed `web/` tree (e765d3f) equals origin/main's at e55e680. `git log afe58ff..e55e680 -- web` held only #323. Frontend only: no backend change, no secret, no migration, no data seeded.
+- Three phone games, each generated in the browser for the chosen level. On the phone all three fall back to the "average" difficulty table (Beginner..Expert: 60/50/40/35/30 s, 5/4/3/2/2 lives), mapped onto Easy..Master here.
+  - Symbol Swipe (`symbolswipe`, new Reaction group): send each card to its symbol's side by dragging, with the arrow keys or with the side buttons. 10-30 cards; streak multiplier up to x5.
+  - Pinball Physics (`pinballdeflector`, Memory & Focus): memorize the deflectors, then tap the edge spot where the ball leaves. 4x4 to 8x8 boards, 2-6 deflectors. Boards whose ball leaves through its own entry are redrawn; on the phone those boards have no answer you can tap.
+  - Color Shape Match (`colormatching`, Memory & Focus): YES/NO, does the word name the colour of the shape. 8-20 challenges. The timer pauses during the 1.5 s feedback; on the phone, Expert cannot be finished because 20 x 1.5 s uses up the whole 30 s. The web's `colorshapematching` (Shape Match, a card-flip game) is a different game and is unchanged.
+- Verified live (cache-busted, throwaway Firebase account deleted afterwards, `/auth/google` and score writes intercepted, alerts Worker blocked from the first request: 0 requests made) at 1280x800 and 390x844, each game opened from its home tile:
+  - Symbol Swipe on Easy and Hard (drag, keys and buttons).
+  - Pinball on 3 Easy boards (one deliberately wrong, shown as "Incorrect") and 3 Expert 7x7 boards.
+  - Color Shape Match on Easy and Master.
+  - Every expected win ended "Correct! +10". Headers and tab titles show the phone names. No horizontal overflow, 0 page errors.
+  - Frontend `npm test`: 733/733 on the branch before the final rebase; after it, 749/751. The 2 failures were the trail timing tests at load average 83.
+- Rollback: `flyctl releases rollback 121 -a quiz-web-frontend`.
+
 ## 2026-12-22 05:32 UTC Web: quiz-web-frontend v121 (PR #321, main afe58ff)
 - v120 -> v121 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main afe58ff, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAE3QGSEBPNS8D0Y26KS0JZZ`. The deployed `web/` tree (f3dccce) equals origin/main's. Ships #321 and #322 (Word Search, already merged by another session). Frontend only: no backend change, no secret, no migration, no data seeded.
 - #321: Number Sequence catches a failed server call (the legacy `fetch-next-puzzle-ios` reply goes through `response.json()`, so a non-JSON 429 page or a network error threw, went to `onError`, and the page showed "This puzzle could not be loaded"). It now gets a generated sequence, the same as when there are no rows. One of 100 live rounds on v118 stalled this way.
