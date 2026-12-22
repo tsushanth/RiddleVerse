@@ -38,7 +38,7 @@ export const contextSwitch = {
       look: ['header', 'streak', 'result'],
     },
     {
-      say: 'Around the card: the coin counter and the trophy counter at the top each grow by 10 for every right answer. The Difficulty card has Easy selected; the four locked levels show a lock and 5, 10, 20 and 50 coins. The streak badge counts right answers in a row. Press Play now to start.',
+      say: 'Around the card: the coin counter and the trophy counter at the top each grow by 10 for every right answer. The Difficulty card has Easy selected; Medium, Hard, Expert and Master are one tap away. The streak badge counts right answers in a row. Press Play now to start.',
       look: ['header', 'difficulty', 'streak'],
     },
   ],

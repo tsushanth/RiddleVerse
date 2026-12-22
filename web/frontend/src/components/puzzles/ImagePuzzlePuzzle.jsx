@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Check, RotateCcw, Move, Maximize2, X } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
+import { scaledTimeLimit } from './imagepuzzle/levelGrid.js'
 
 /**
  * ImagePuzzlePuzzle — DB type "imagepuzzle"
@@ -16,13 +17,15 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
 
   const theme = parsed?.theme || parsed?.description || 'Image Puzzle'
   const imageUrl = parsed?.imageUrl || ''
-  const gridSize = parsed?.gridSize || 3
-  const totalPieces = parsed?.totalPieces || gridSize * gridSize
+  // levelGridSize: the page cuts the picture finer on Expert and Master (imagepuzzle/levelGrid.js)
+  const storedGrid = parsed?.gridSize || 3
+  const gridSize = puzzle.levelGridSize || storedGrid
+  const totalPieces = puzzle.levelGridSize ? gridSize * gridSize : (parsed?.totalPieces || gridSize * gridSize)
   const pieceSize = parsed?.pieceSize || 100
   const gameSettings = parsed?.gameSettings || {}
   const puzzleMetadata = parsed?.puzzleMetadata || {}
   const correctAssembly = answerParsed?.correctAssembly || []
-  const timeLimit = parsed?.timeLimit || 140000
+  const timeLimit = puzzle.levelGridSize ? scaledTimeLimit(parsed?.timeLimit, storedGrid, gridSize) : (parsed?.timeLimit || 140000)
   const declaredAspect = Number(parsed?.imageWidth) > 0 && Number(parsed?.imageHeight) > 0
     ? Number(parsed.imageWidth) / Number(parsed.imageHeight)
     : null
@@ -59,7 +62,7 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
     setSelectedPiece(null)
     setSubmitted(false)
     setIsCorrect(null)
-  }, [puzzle.puzzleId])
+  }, [puzzle.puzzleId, pieceCount])
 
   const handlePieceClick = (index) => {
     if (submitted) return
@@ -92,7 +95,7 @@ export default function ImagePuzzlePuzzle({ puzzle, onAnswer }) {
     }
   }
 
-  const timerStr = puzzle.timer || `${Math.floor(timeLimit / 60000)}:${String((timeLimit % 60000) / 1000).padStart(2, '0')}`
+  const timerStr = (!puzzle.levelGridSize && puzzle.timer) || `${Math.floor(timeLimit / 60000)}:${String((timeLimit % 60000) / 1000).padStart(2, '0')}`
 
   // If no image or image fails, show number-based sliding puzzle
   const useNumberMode = !imageUrl || imageError

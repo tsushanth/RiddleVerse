@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import ShareButton from '../components/ShareButton'
 import DifficultySelector from '../components/DifficultySelector'
+import { initialLevel, saveLevel } from '../utils/savedLevel'
+import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
 import { readDailyCache, writeDailyCache } from '../utils/dailyCache'
@@ -143,8 +145,12 @@ export default function PuzzlePage() {
   const [score, setScore] = useState(parseInt(localStorage.getItem('userScore') || '0'))
   const [streak, setStreak] = useState(0)
   const [coinAnimation, setCoinAnimation] = useState(false)
-  const [difficulty, setDifficulty] = useState(1)
-  const unlockedLevels = parseInt(localStorage.getItem('unlockedLevels') || '1')
+  // Every level is open; the page reopens on the level last chosen for this game.
+  const [difficulty, setDifficultyState] = useState(() => initialLevel(() => localStorage, type))
+  const setDifficulty = useCallback((level) => {
+    setDifficultyState(level)
+    saveLevel(() => localStorage, type, level)
+  }, [type])
 
   /**
    * Serve the next puzzle from the daily cache (localStorage) or fetch from server.
@@ -163,6 +169,20 @@ export default function PuzzlePage() {
         if (own) return own
       } catch (err) {
         console.warn('Anagram bank unavailable, using the server set:', err)
+      }
+    }
+
+    // Image puzzle: every distinct picture of the chosen difficulty once, in a shuffled order kept on this device, before any
+    // repeats (imagepuzzle/imagePuzzleSource.js). The day's set below cycled 5 puzzles with a modulo, so the same pictures came
+    // back in a loop, and the server's per-player queue walks rows with many copies of one picture (medium: 13,177 rows, 504
+    // pictures). If the pool cannot be reached, fall through to the day's set.
+    if (type === 'imagepuzzle') {
+      try {
+        const { nextImagePuzzle } = await import('../components/puzzles/imagepuzzle/imagePuzzleSource.js')
+        const own = await nextImagePuzzle(diff)
+        if (own) return own
+      } catch (err) {
+        console.warn('Image puzzle pool unavailable, using the day set:', err)
       }
     }
 
@@ -189,12 +209,12 @@ export default function PuzzlePage() {
     }
 
     // Final fallback — legacy single-puzzle endpoint
-    const legacy = await api.fetchNextPuzzle(type)
+    const legacy = await api.fetchNextPuzzle(type, { difficulty: diff })
     if (legacy.success && legacy.puzzleData) return legacy.puzzleData
     // The web tile's name can differ from the type the puzzles are stored under (Cryptoword: the backend's type is 'crypto')
     const stored = STORED_AS[type]
     if (stored) {
-      const alt = await api.fetchNextPuzzle(stored)
+      const alt = await api.fetchNextPuzzle(stored, { difficulty: diff })
       if (alt.success && alt.puzzleData) return alt.puzzleData
     }
     return null
@@ -202,7 +222,11 @@ export default function PuzzlePage() {
 
   // Fetch puzzle mutation (wraps loadNextPuzzle)
   const fetchPuzzleMutation = useMutation({
-    mutationFn: loadNextPuzzle,
+    // Image puzzle: Expert and Master cut the picture finer than its stored board (levelGrid.js), whichever source served it
+    mutationFn: async () => {
+      const next = await loadNextPuzzle()
+      return type === 'imagepuzzle' ? withLevelGrid(next, difficulty) : next
+    },
     onSuccess: (data) => {
       if (data) {
         setPuzzle(data)
@@ -342,7 +366,7 @@ export default function PuzzlePage() {
         {/* Compact difficulty: its own row on phones and tablets, in the header line on wide screens */}
         {compact && (
           <div className="order-last w-full lg:order-none lg:w-auto">
-            <DifficultySelector compact currentLevel={difficulty} onSelect={setDifficulty} unlockedLevels={unlockedLevels} />
+            <DifficultySelector compact currentLevel={difficulty} onSelect={setDifficulty} />
           </div>
         )}
 
@@ -384,7 +408,6 @@ export default function PuzzlePage() {
         <DifficultySelector
           currentLevel={difficulty}
           onSelect={setDifficulty}
-          unlockedLevels={unlockedLevels}
         />
       )}
 
