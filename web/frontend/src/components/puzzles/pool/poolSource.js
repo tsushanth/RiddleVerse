@@ -5,7 +5,7 @@
 import { nextBagIndex } from '../imagepuzzle/imagePuzzleBag.js'
 
 export const POOL_TYPES = new Set([
-  'letterset', 'uniqueobject', 'memorystory', 'wordsnake', 'memoryretention', 'wordsearch', 'memorypreviouspair', 'math',
+  'letterset', 'uniqueobject', 'memorystory', 'wordsnake', 'memoryretention', 'wordsearch', 'math',
   'wordprefix', 'antonyms', 'trivia', 'synonyms', 'memorysequencing', 'memoryprevioussingle', 'realorai', 'crossword',
   'sentencetransitions', 'conversion',
 ])
