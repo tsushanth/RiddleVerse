@@ -1,24 +1,17 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Lightbulb } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField, fuzzyMatch } from './puzzleUtils'
+import { numericMatch } from './storedShapes'
+import { normalizeNumberSequence } from './numberSequenceData'
+import { PuzzleDataProblem } from './PuzzleFallback'
 
 export default function NumberSequencePuzzle({ puzzle, onAnswer }) {
-  const parsed = parseJsonField(puzzle.question)
-
-  // Extract sequence - could be array or comma-separated string
-  let sequence = []
-  if (Array.isArray(parsed)) {
-    sequence = parsed
-  } else if (parsed?.sequence) {
-    sequence = parsed.sequence
-  } else if (typeof puzzle.question === 'string') {
-    // Try to extract numbers from text like "2, 4, 8, 16, ?"
-    sequence = puzzle.question.match(/-?\d+\.?\d*/g)?.map(Number) || []
-  }
-
-  const correctAnswer = puzzle.answer?.toString() || ''
+  // Reads every known row shape (numberSequenceData.js). The page already swaps an unreadable or missing row for a
+  // generated sequence; null here still never draws an empty "?" row.
+  const data = useMemo(() => normalizeNumberSequence(puzzle), [puzzle])
+  const sequence = data?.sequence || []
+  const correctAnswer = data?.answer || ''
   const [input, setInput] = useState('')
   const [showHint, setShowHint] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -29,7 +22,8 @@ export default function NumberSequencePuzzle({ puzzle, onAnswer }) {
     if (!input.trim() || submitted) return
     setSubmitted(true)
 
-    const correct = fuzzyMatch(input.trim(), correctAnswer)
+    // by value: the old text match passed 12346 for 12345 and 1.5 for 15
+    const correct = numericMatch(input.trim(), correctAnswer)
     setIsCorrect(correct)
     setTimeout(() => onAnswer(correct, input.trim()), 800)
   }
@@ -42,6 +36,10 @@ export default function NumberSequencePuzzle({ puzzle, onAnswer }) {
     }
   }
 
+  if (!data) {
+    return <PuzzleDataProblem puzzleType="numbersequence" puzzle={puzzle} detail="unreadable number sequence data" />
+  }
+
   return (
     <div className="space-y-5">
       <PuzzleTimer timerStr={puzzle.timer} onTimeUp={handleTimeUp} paused={submitted} />
@@ -51,7 +49,7 @@ export default function NumberSequencePuzzle({ puzzle, onAnswer }) {
       </p>
 
       {/* Sequence display */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2" data-testid="numseq-row">
         {sequence.map((num, i) => (
           <motion.div
             key={i}
@@ -60,22 +58,20 @@ export default function NumberSequencePuzzle({ puzzle, onAnswer }) {
             transition={{ delay: i * 0.1 }}
             className="flex items-center gap-2"
           >
-            <div className="w-14 h-14 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center">
-              <span className="text-white font-bold text-lg">{num}</span>
+            <div className="min-w-[3rem] h-12 px-2 sm:min-w-[3.5rem] sm:h-14 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center">
+              <span className="text-white font-bold text-base sm:text-lg" data-testid="numseq-term">{num}</span>
             </div>
-            {i < sequence.length - 1 && (
-              <span className="text-white/30 text-lg">,</span>
-            )}
+            {/* a comma after every number, so the blank slot follows one and nothing comes before the first number */}
+            <span className="text-white/30 text-lg">,</span>
           </motion.div>
         ))}
 
         {/* Blank slot */}
         <div className="flex items-center gap-2">
-          <span className="text-white/30 text-lg">,</span>
           <motion.div
             animate={submitted ? {} : { borderColor: ['rgba(168,85,247,0.3)', 'rgba(168,85,247,0.7)', 'rgba(168,85,247,0.3)'] }}
             transition={{ repeat: Infinity, duration: 2 }}
-            className={`w-14 h-14 rounded-xl border-2 border-dashed flex items-center justify-center ${
+            className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl border-2 border-dashed flex items-center justify-center ${
               submitted
                 ? isCorrect
                   ? 'bg-green-500/20 border-green-400'
@@ -83,7 +79,7 @@ export default function NumberSequencePuzzle({ puzzle, onAnswer }) {
                 : 'bg-white/5 border-purple-400/50'
             }`}
           >
-            <span className="text-white font-bold text-lg">?</span>
+            <span className="text-white font-bold text-lg" data-testid="numseq-blank">?</span>
           </motion.div>
         </div>
       </div>

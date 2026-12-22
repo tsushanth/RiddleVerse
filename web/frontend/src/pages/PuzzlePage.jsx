@@ -14,6 +14,8 @@ import { initialLevel, saveLevel } from '../utils/savedLevel'
 import { easierFallback } from '../utils/difficultyFallback.js'
 import { POOL_TYPES, nextPoolPuzzle } from '../components/puzzles/pool/poolSource.js'
 import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
+import { playableNumberSequence } from '../components/puzzles/numberSequenceData.js'
+import { reportWebFailure } from '../utils/failureReporter'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
 import { readDailyCache, writeDailyCache } from '../utils/dailyCache'
@@ -240,7 +242,15 @@ export default function PuzzlePage() {
     // Image puzzle: Expert and Master cut the picture finer than its stored board (levelGrid.js), whichever source served it
     mutationFn: async () => {
       const next = await loadNextPuzzle()
-      return type === 'imagepuzzle' ? withLevelGrid(next, difficulty) : next
+      if (type === 'imagepuzzle') return withLevelGrid(next, difficulty)
+      // Number Sequence: a readable server row, else a sequence generated for the chosen level (the server has none today),
+      // so the page never shows the empty placeholder (just ", ?"). An unreadable row is reported and skipped.
+      if (type === 'numbersequence') {
+        return playableNumberSequence(next, difficulty, {
+          onUnreadable: (row) => reportWebFailure('puzzle-data:numbersequence', new Error('unreadable number sequence row skipped'), { puzzleId: row?.puzzleId }),
+        })
+      }
+      return next
     },
     onSuccess: (data) => {
       if (data) {

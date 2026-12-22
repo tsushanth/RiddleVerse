@@ -45,7 +45,7 @@ test('image puzzle board per level: stored boards on 1-3, 5x5 on Expert, 6x6 on 
   assert.equal(scaledTimeLimit(140000, 4, 6), 315000)
   assert.equal(scaledTimeLimit(undefined, undefined, 6), 140000)
   const page = src('pages/PuzzlePage.jsx')
-  assert.match(page, /type === 'imagepuzzle' \? withLevelGrid\(next, difficulty\) : next/)
+  assert.match(page, /if \(type === 'imagepuzzle'\) return withLevelGrid\(next, difficulty\)/)
   const game = src('components/puzzles/ImagePuzzlePuzzle.jsx')
   assert.match(game, /const gridSize = puzzle\.levelGridSize \|\| storedGrid/)
   assert.match(game, /pieces\.every\(\(p, i\) => p === i\)/, 'answer checked on this device, so any cut is valid')
