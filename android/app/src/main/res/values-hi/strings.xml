@@ -437,6 +437,8 @@
     <string name="daily_settings_title">दैनिक पहेली</string>
     <string name="daily_settings_reminder">दैनिक रिमाइंडर</string>
     <string name="daily_settings_reminder_desc">दिन में एक नोटिफ़िकेशन, केवल तब जब आपने आज की पहेली हल न की हो।</string>
+    <string name="digest_settings_title">कम्युनिटी की नई पहेलियाँ</string>
+    <string name="digest_settings_desc">जब खिलाड़ी नई पहेलियाँ बनाते हैं, तो रोज़ एक सूचना।</string>
     <string name="daily_settings_blocked">इस फ़ोन पर RiddleVerse के नोटिफ़िकेशन बंद हैं।</string>
     <string name="daily_settings_open_settings">नोटिफ़िकेशन सेटिंग्स खोलें</string>
     <string name="daily_settings_time">रिमाइंडर का समय</string>

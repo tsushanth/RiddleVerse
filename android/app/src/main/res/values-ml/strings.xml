@@ -340,6 +340,8 @@
     <string name="daily_settings_title">ദൈനംദിന പസിൽ</string>
     <string name="daily_settings_reminder">ദൈനംദിന ഓർമ്മപ്പെടുത്തൽ</string>
     <string name="daily_settings_reminder_desc">ദിവസവും ഒരു അറിയിപ്പ്, ഇന്നത്തെ പസിൽ പരിഹരിച്ചിട്ടില്ലെങ്കിൽ മാത്രം.</string>
+    <string name="digest_settings_title">കമ്മ്യൂണിറ്റിയുടെ പുതിയ പസിലുകൾ</string>
+    <string name="digest_settings_desc">കളിക്കാർ പുതിയ പസിലുകൾ ഉണ്ടാക്കുമ്പോൾ ദിവസവും ഒരു അറിയിപ്പ്.</string>
     <string name="daily_settings_blocked">ഈ ഫോണിൽ RiddleVerse-നുള്ള അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു.</string>
     <string name="daily_settings_open_settings">അറിയിപ്പ് ക്രമീകരണം തുറക്കുക</string>
     <string name="daily_settings_time">ഓർമ്മപ്പെടുത്തൽ സമയം</string>

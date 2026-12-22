@@ -437,6 +437,8 @@
     <string name="daily_settings_title">Tägliches Rätsel</string>
     <string name="daily_settings_reminder">Tägliche Erinnerung</string>
     <string name="daily_settings_reminder_desc">Eine Benachrichtigung pro Tag, nur wenn du das heutige Rätsel noch nicht gelöst hast.</string>
+    <string name="digest_settings_title">Neue Community-Rätsel</string>
+    <string name="digest_settings_desc">Eine tägliche Benachrichtigung, wenn Spieler neue Rätsel erstellen.</string>
     <string name="daily_settings_blocked">Benachrichtigungen für RiddleVerse sind auf diesem Telefon blockiert.</string>
     <string name="daily_settings_open_settings">Benachrichtigungseinstellungen öffnen</string>
     <string name="daily_settings_time">Uhrzeit der Erinnerung</string>

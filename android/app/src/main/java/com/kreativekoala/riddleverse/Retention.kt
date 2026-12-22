@@ -253,6 +253,7 @@ fun DailyPuzzleSettingsSection() {
     var enabled by remember { mutableStateOf(DailyReminder.isEnabled(context)) }
     var hour by remember { mutableIntStateOf(DailyReminder.hour(context)) }
     var blocked by remember { mutableStateOf(false) }
+    var digest by remember { mutableStateOf(DigestPreference.isEnabled(context)) }
     val freezes = remember { DailyPuzzleStore.freezesLeft(context) }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -312,6 +313,20 @@ fun DailyPuzzleSettingsSection() {
                         ) { Text(hourLabel(context, h), fontSize = 13.sp, fontWeight = if (sel) FontWeight.ExtraBold else FontWeight.Normal, color = if (sel) RvOnTone else RvInk) }
                     }
                 }
+            }
+            // The server's daily push about newly created community puzzles (opt-out list on the server).
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.digest_settings_title), fontWeight = FontWeight.Medium, color = RvInk)
+                    Text(stringResource(R.string.digest_settings_desc), fontSize = 12.sp, color = RvInkSoft)
+                }
+                Switch(
+                    checked = digest,
+                    onCheckedChange = { want ->
+                        digest = want
+                        DigestPreference.setEnabled(context, want)
+                    },
+                )
             }
             Text(
                 stringResource(R.string.stats_streak_freezes_info, freezes, DailyStreakRules.MAX_FREEZES, DailyStreakRules.FREEZE_EVERY),

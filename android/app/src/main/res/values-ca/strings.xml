@@ -344,6 +344,8 @@
     <string name="daily_settings_title">Trencaclosques diari</string>
     <string name="daily_settings_reminder">Recordatori diari</string>
     <string name="daily_settings_reminder_desc">Una notificació al dia, només si no has resolt el trencaclosques d\'avui.</string>
+    <string name="digest_settings_title">Trencaclosques nous de la comunitat</string>
+    <string name="digest_settings_desc">Una notificació diària quan els jugadors creen trencaclosques nous.</string>
     <string name="daily_settings_blocked">Les notificacions de RiddleVerse estan bloquejades en aquest telèfon.</string>
     <string name="daily_settings_open_settings">Obre la configuració de notificacions</string>
     <string name="daily_settings_time">Hora del recordatori</string>

@@ -344,6 +344,8 @@
     <string name="daily_settings_title">Дневна загонетка</string>
     <string name="daily_settings_reminder">Дневни подсетник</string>
     <string name="daily_settings_reminder_desc">Једно обавештење дневно, само ако нисте решили данашњу загонетку.</string>
+    <string name="digest_settings_title">Нове загонетке заједнице</string>
+    <string name="digest_settings_desc">Дневно обавештење када играчи направе нове загонетке.</string>
     <string name="daily_settings_blocked">Обавештења су блокирана за RiddleVerse на овом телефону.</string>
     <string name="daily_settings_open_settings">Отвори подешавања обавештења</string>
     <string name="daily_settings_time">Време подсетника</string>

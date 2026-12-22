@@ -340,6 +340,8 @@
     <string name="daily_settings_title">ದೈನಂದಿನ ಒಗಟು</string>
     <string name="daily_settings_reminder">ದೈನಂದಿನ ಜ್ಞಾಪನೆ</string>
     <string name="daily_settings_reminder_desc">ದಿನಕ್ಕೆ ಒಂದು ಅಧಿಸೂಚನೆ, ನೀವು ಇಂದಿನ ಒಗಟನ್ನು ಬಿಡಿಸದಿದ್ದರೆ ಮಾತ್ರ.</string>
+    <string name="digest_settings_title">ಸಮುದಾಯದ ಹೊಸ ಒಗಟುಗಳು</string>
+    <string name="digest_settings_desc">ಆಟಗಾರರು ಹೊಸ ಒಗಟುಗಳನ್ನು ರಚಿಸಿದಾಗ ದಿನಕ್ಕೊಂದು ಅಧಿಸೂಚನೆ.</string>
     <string name="daily_settings_blocked">ಈ ಫೋನ್‌ನಲ್ಲಿ RiddleVerse ಗೆ ಅಧಿಸೂಚನೆಗಳನ್ನು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ.</string>
     <string name="daily_settings_open_settings">ಅಧಿಸೂಚನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
     <string name="daily_settings_time">ಜ್ಞಾಪನೆ ಸಮಯ</string>

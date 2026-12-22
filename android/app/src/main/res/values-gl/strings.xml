@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Crebacabezas diario</string>
     <string name="daily_settings_reminder">Lembrete diario</string>
     <string name="daily_settings_reminder_desc">Unha notificación ao día, só se aínda non resolveches o crebacabezas de hoxe.</string>
+    <string name="digest_settings_title">Novos crebacabezas da comunidade</string>
+    <string name="digest_settings_desc">Unha notificación diaria cando os xogadores crean novos crebacabezas.</string>
     <string name="daily_settings_blocked">As notificacións de RiddleVerse están bloqueadas neste teléfono.</string>
     <string name="daily_settings_open_settings">Abrir axustes de notificacións</string>
     <string name="daily_settings_time">Hora do lembrete</string>

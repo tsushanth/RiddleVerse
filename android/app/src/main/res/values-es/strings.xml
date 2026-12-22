@@ -441,6 +441,8 @@
     <string name="daily_settings_title">Acertijo diario</string>
     <string name="daily_settings_reminder">Recordatorio diario</string>
     <string name="daily_settings_reminder_desc">Una notificación al día, solo si aún no has resuelto el acertijo de hoy.</string>
+    <string name="digest_settings_title">Nuevos puzles de la comunidad</string>
+    <string name="digest_settings_desc">Una notificación diaria cuando los jugadores crean puzles nuevos.</string>
     <string name="daily_settings_blocked">Las notificaciones de RiddleVerse están bloqueadas en este teléfono.</string>
     <string name="daily_settings_open_settings">Abrir ajustes de notificaciones</string>
     <string name="daily_settings_time">Hora del recordatorio</string>

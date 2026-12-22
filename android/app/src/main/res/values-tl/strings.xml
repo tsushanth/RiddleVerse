@@ -429,6 +429,8 @@
     <string name="daily_settings_title">Palaisipan sa araw-araw</string>
     <string name="daily_settings_reminder">Pang-araw-araw na paalala</string>
     <string name="daily_settings_reminder_desc">Isang notification bawat araw, kung hindi mo pa nasasagot ang palaisipan ngayon.</string>
+    <string name="digest_settings_title">Mga bagong puzzle ng komunidad</string>
+    <string name="digest_settings_desc">Isang abiso araw-araw kapag gumawa ang mga manlalaro ng bagong puzzle.</string>
     <string name="daily_settings_blocked">Naka-block ang mga notification para sa RiddleVerse sa telepono na ito.</string>
     <string name="daily_settings_open_settings">Buksan ang mga setting ng notification</string>
     <string name="daily_settings_time">Oras ng paalala</string>

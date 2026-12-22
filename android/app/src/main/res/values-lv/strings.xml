@@ -344,6 +344,8 @@
     <string name="daily_settings_title">Dienas mīkla</string>
     <string name="daily_settings_reminder">Dienas atgādinājums</string>
     <string name="daily_settings_reminder_desc">Viens paziņojums dienā, tikai tad, ja neesi atrisinājis šodienas mīklu.</string>
+    <string name="digest_settings_title">Jaunas kopienas mīklas</string>
+    <string name="digest_settings_desc">Ikdienas paziņojums, kad spēlētāji izveido jaunas mīklas.</string>
     <string name="daily_settings_blocked">Paziņojumi šajā tālrunī ir bloķēti lietotnei RiddleVerse.</string>
     <string name="daily_settings_open_settings">Atvērt paziņojumu iestatījumus</string>
     <string name="daily_settings_time">Atgādinājuma laiks</string>

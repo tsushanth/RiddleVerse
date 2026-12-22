@@ -30,6 +30,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         Log.d(TAG, "New FCM token received: $token")
 
         PushRegistration.send(this, token)
+        // A digest opt-out is keyed by token: tell the server again for the new one.
+        DigestPreference.onToken(this, token)
     }
 
     override fun onMessageReceived(remoteMessage: RemoteMessage) {

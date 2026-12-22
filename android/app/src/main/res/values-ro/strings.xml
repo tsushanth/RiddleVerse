@@ -345,6 +345,8 @@
     <string name="daily_settings_title">Puzzle zilnic</string>
     <string name="daily_settings_reminder">Memento zilnic</string>
     <string name="daily_settings_reminder_desc">O notificare pe zi, doar dacă nu ai rezolvat puzzle-ul de azi.</string>
+    <string name="digest_settings_title">Puzzle-uri noi din comunitate</string>
+    <string name="digest_settings_desc">O notificare zilnică atunci când jucătorii creează puzzle-uri noi.</string>
     <string name="daily_settings_blocked">Notificările sunt blocate pentru RiddleVerse pe acest telefon.</string>
     <string name="daily_settings_open_settings">Deschide setările de notificări</string>
     <string name="daily_settings_time">Ora mementoului</string>

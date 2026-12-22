@@ -340,6 +340,8 @@
     <string name="daily_settings_title">દૈનિક પઝલ</string>
     <string name="daily_settings_reminder">દૈનિક રિમાઇન્ડર</string>
     <string name="daily_settings_reminder_desc">દિવસમાં એક નોટિફિકેશન, ફક્ત જો તમે આજની પઝલ ઉકેલી ન હોય તો.</string>
+    <string name="digest_settings_title">સમુદાયની નવી કોયડાઓ</string>
+    <string name="digest_settings_desc">ખેલાડીઓ નવી કોયડાઓ બનાવે ત્યારે દરરોજ એક સૂચના.</string>
     <string name="daily_settings_blocked">આ ફોન પર RiddleVerse માટે નોટિફિકેશન બ્લૉક કરેલા છે.</string>
     <string name="daily_settings_open_settings">નોટિફિકેશન સેટિંગ્સ ખોલો</string>
     <string name="daily_settings_time">રિમાઇન્ડરનો સમય</string>

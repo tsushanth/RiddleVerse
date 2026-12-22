@@ -349,6 +349,8 @@
     <string name="daily_settings_title">Щоденна головоломка</string>
     <string name="daily_settings_reminder">Щоденне нагадування</string>
     <string name="daily_settings_reminder_desc">Одне сповіщення на день, лише якщо ви не розв\'язали сьогоднішню головоломку.</string>
+    <string name="digest_settings_title">Нові головоломки спільноти</string>
+    <string name="digest_settings_desc">Щоденне сповіщення, коли гравці створюють нові головоломки.</string>
     <string name="daily_settings_blocked">Сповіщення для RiddleVerse на цьому телефоні заблоковано.</string>
     <string name="daily_settings_open_settings">Відкрити налаштування сповіщень</string>
     <string name="daily_settings_time">Час нагадування</string>

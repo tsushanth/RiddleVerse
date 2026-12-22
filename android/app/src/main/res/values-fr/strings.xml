@@ -441,6 +441,8 @@
     <string name="daily_settings_title">Puzzle du jour</string>
     <string name="daily_settings_reminder">Rappel quotidien</string>
     <string name="daily_settings_reminder_desc">Une notification par jour, seulement si vous n\'avez pas résolu le puzzle du jour.</string>
+    <string name="digest_settings_title">Nouvelles énigmes de la communauté</string>
+    <string name="digest_settings_desc">Une notification par jour quand des joueurs créent de nouvelles énigmes.</string>
     <string name="daily_settings_blocked">Les notifications sont bloquées pour RiddleVerse sur ce téléphone.</string>
     <string name="daily_settings_open_settings">Ouvrir les paramètres de notification</string>
     <string name="daily_settings_time">Heure du rappel</string>

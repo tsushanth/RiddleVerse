@@ -340,6 +340,8 @@
     <string name="daily_settings_title">రోజువారీ పజిల్</string>
     <string name="daily_settings_reminder">రోజువారీ రిమైండర్</string>
     <string name="daily_settings_reminder_desc">రోజుకు ఒక నోటిఫికేషన్, మీరు ఈ రోజు పజిల్ పూర్తి చేయకపోతేనే.</string>
+    <string name="digest_settings_title">కమ్యూనిటీ కొత్త పజిల్స్</string>
+    <string name="digest_settings_desc">ఆటగాళ్లు కొత్త పజిల్స్ సృష్టించినప్పుడు రోజుకు ఒక నోటిఫికేషన్.</string>
     <string name="daily_settings_blocked">ఈ ఫోన్‌లో RiddleVerse కోసం నోటిఫికేషన్లు బ్లాక్ చేయబడ్డాయి.</string>
     <string name="daily_settings_open_settings">నోటిఫికేషన్ సెట్టింగ్స్ తెరవండి</string>
     <string name="daily_settings_time">రిమైండర్ సమయం</string>

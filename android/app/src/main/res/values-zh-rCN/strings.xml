@@ -427,6 +427,8 @@
     <string name="daily_settings_title">每日谜题</string>
     <string name="daily_settings_reminder">每日提醒</string>
     <string name="daily_settings_reminder_desc">每天一条通知，仅在你尚未解开今日谜题时发送。</string>
+    <string name="digest_settings_title">社区新谜题</string>
+    <string name="digest_settings_desc">玩家创建新谜题时，每天通知一次。</string>
     <string name="daily_settings_blocked">此手机已屏蔽 RiddleVerse 的通知。</string>
     <string name="daily_settings_open_settings">打开通知设置</string>
     <string name="daily_settings_time">提醒时间</string>

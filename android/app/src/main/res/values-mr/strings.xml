@@ -340,6 +340,8 @@
     <string name="daily_settings_title">दैनिक कोडे</string>
     <string name="daily_settings_reminder">दैनिक स्मरणपत्र</string>
     <string name="daily_settings_reminder_desc">दिवसातून एक सूचना, फक्त तुम्ही आजचे कोडे सोडवले नसेल तरच.</string>
+    <string name="digest_settings_title">समुदायाची नवीन कोडी</string>
+    <string name="digest_settings_desc">खेळाडू नवीन कोडी तयार करतात तेव्हा दररोज एक सूचना.</string>
     <string name="daily_settings_blocked">या फोनवर RiddleVerse साठी सूचना ब्लॉक केल्या आहेत.</string>
     <string name="daily_settings_open_settings">सूचना सेटिंग्ज उघडा</string>
     <string name="daily_settings_time">स्मरणपत्राची वेळ</string>

@@ -425,6 +425,8 @@
     <string name="daily_settings_title">Teka-teki harian</string>
     <string name="daily_settings_reminder">Peringatan harian</string>
     <string name="daily_settings_reminder_desc">Satu pemberitahuan sehari, hanya jika anda belum menyelesaikan teka-teki hari ini.</string>
+    <string name="digest_settings_title">Teka-teki baharu komuniti</string>
+    <string name="digest_settings_desc">Pemberitahuan harian apabila pemain mencipta teka-teki baharu.</string>
     <string name="daily_settings_blocked">Pemberitahuan disekat untuk RiddleVerse pada telefon ini.</string>
     <string name="daily_settings_open_settings">Buka tetapan pemberitahuan</string>
     <string name="daily_settings_time">Masa peringatan</string>

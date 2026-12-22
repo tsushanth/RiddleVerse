@@ -348,6 +348,8 @@
     <string name="daily_settings_title">החידה היומית</string>
     <string name="daily_settings_reminder">תזכורת יומית</string>
     <string name="daily_settings_reminder_desc">התראה אחת ביום, רק אם עדיין לא פתרתם את החידה של היום.</string>
+    <string name="digest_settings_title">חידות חדשות מהקהילה</string>
+    <string name="digest_settings_desc">התראה יומית כששחקנים יוצרים חידות חדשות.</string>
     <string name="daily_settings_blocked">ההתראות של RiddleVerse חסומות בטלפון הזה.</string>
     <string name="daily_settings_open_settings">פתיחת הגדרות ההתראות</string>
     <string name="daily_settings_time">שעת התזכורת</string>

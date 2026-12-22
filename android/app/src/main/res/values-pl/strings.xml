@@ -437,6 +437,8 @@
     <string name="daily_settings_title">Codzienna łamigłówka</string>
     <string name="daily_settings_reminder">Codzienne przypomnienie</string>
     <string name="daily_settings_reminder_desc">Jedno powiadomienie dziennie, tylko jeśli dzisiejsza łamigłówka nie została jeszcze rozwiązana.</string>
+    <string name="digest_settings_title">Nowe łamigłówki społeczności</string>
+    <string name="digest_settings_desc">Codzienne powiadomienie, gdy gracze tworzą nowe łamigłówki.</string>
     <string name="daily_settings_blocked">Powiadomienia z RiddleVerse są zablokowane na tym telefonie.</string>
     <string name="daily_settings_open_settings">Otwórz ustawienia powiadomień</string>
     <string name="daily_settings_time">Godzina przypomnienia</string>

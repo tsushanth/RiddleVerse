@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Дневен пъзел</string>
     <string name="daily_settings_reminder">Дневно напомняне</string>
     <string name="daily_settings_reminder_desc">Едно известие на ден, само ако не сте решили днешния пъзел.</string>
+    <string name="digest_settings_title">Нови пъзели от общността</string>
+    <string name="digest_settings_desc">Ежедневно известие, когато играчите създадат нови пъзели.</string>
     <string name="daily_settings_blocked">Известията за RiddleVerse са блокирани на този телефон.</string>
     <string name="daily_settings_open_settings">Отвори настройките за известия</string>
     <string name="daily_settings_time">Час на напомняне</string>

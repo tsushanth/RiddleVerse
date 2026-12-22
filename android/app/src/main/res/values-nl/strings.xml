@@ -431,6 +431,8 @@
     <string name="daily_settings_title">Dagelijkse puzzel</string>
     <string name="daily_settings_reminder">Dagelijkse herinnering</string>
     <string name="daily_settings_reminder_desc">Eén melding per dag, alleen als je de puzzel van vandaag nog niet hebt opgelost.</string>
+    <string name="digest_settings_title">Nieuwe puzzels uit de community</string>
+    <string name="digest_settings_desc">Eén melding per dag wanneer spelers nieuwe puzzels maken.</string>
     <string name="daily_settings_blocked">Meldingen zijn geblokkeerd voor RiddleVerse op deze telefoon.</string>
     <string name="daily_settings_open_settings">Meldingsinstellingen openen</string>
     <string name="daily_settings_time">Tijd van herinnering</string>

@@ -72,6 +72,8 @@ object PushRegistration {
                 HttpClientProvider.client.newCall(request).execute().use {
                     if (!it.isSuccessful) { sentForUid = null; Log.w(TAG, "Push token registration answered ${it.code}") }
                 }
+                // Retries a digest setting change that never reached the server (no-op when nothing is owed).
+                DigestPreference.onToken(app, token)
             } catch (e: Exception) {
                 sentForUid = null
                 Log.w(TAG, "Push registration failed: ${e.javaClass.simpleName}")

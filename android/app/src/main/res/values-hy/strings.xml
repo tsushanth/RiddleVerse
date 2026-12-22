@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Օրական հանելուկ</string>
     <string name="daily_settings_reminder">Օրական հիշեցում</string>
     <string name="daily_settings_reminder_desc">Օրական մեկ ծանուցում, միայն եթե այսօրվա հանելուկը չեք լուծել։</string>
+    <string name="digest_settings_title">Համայնքի նոր հանելուկներ</string>
+    <string name="digest_settings_desc">Օրական մեկ ծանուցում, երբ խաղացողները նոր հանելուկներ են ստեղծում։</string>
     <string name="daily_settings_blocked">Այս հեռախոսում RiddleVerse-ի ծանուցումները արգելափակված են։</string>
     <string name="daily_settings_open_settings">Բացել ծանուցումների կարգավորումները</string>
     <string name="daily_settings_time">Հիշեցման ժամը</string>

@@ -348,6 +348,8 @@
     <string name="daily_settings_title">Denná hádanka</string>
     <string name="daily_settings_reminder">Denná pripomienka</string>
     <string name="daily_settings_reminder_desc">Jedno upozornenie denne, len ak ste dnešnú hádanku ešte nevyriešili.</string>
+    <string name="digest_settings_title">Nové hádanky komunity</string>
+    <string name="digest_settings_desc">Denné upozornenie, keď hráči vytvoria nové hádanky.</string>
     <string name="daily_settings_blocked">Upozornenia sú pre RiddleVerse na tomto telefóne zablokované.</string>
     <string name="daily_settings_open_settings">Otvoriť nastavenia upozornení</string>
     <string name="daily_settings_time">Čas pripomienky</string>

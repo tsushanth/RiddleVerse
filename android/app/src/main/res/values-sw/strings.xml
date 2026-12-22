@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Fumbo la kila siku</string>
     <string name="daily_settings_reminder">Kikumbusho cha kila siku</string>
     <string name="daily_settings_reminder_desc">Arifa moja kwa siku, tu ikiwa bado hujatatua fumbo la leo.</string>
+    <string name="digest_settings_title">Mafumbo mapya ya jumuiya</string>
+    <string name="digest_settings_desc">Arifa moja kwa siku wachezaji wanapounda mafumbo mapya.</string>
     <string name="daily_settings_blocked">Arifa zimezuiwa kwa RiddleVerse kwenye simu hii.</string>
     <string name="daily_settings_open_settings">Fungua mipangilio ya arifa</string>
     <string name="daily_settings_time">Muda wa kikumbusho</string>

@@ -340,6 +340,8 @@
     <string name="daily_settings_title">Дневна загатка</string>
     <string name="daily_settings_reminder">Дневен потсетник</string>
     <string name="daily_settings_reminder_desc">Едно известување на ден, само ако не сте ја решиле денешната загатка.</string>
+    <string name="digest_settings_title">Нови загатки од заедницата</string>
+    <string name="digest_settings_desc">Дневно известување кога играчите создаваат нови загатки.</string>
     <string name="daily_settings_blocked">Известувањата за RiddleVerse се блокирани на овој телефон.</string>
     <string name="daily_settings_open_settings">Отвори поставки за известувања</string>
     <string name="daily_settings_time">Време на потсетникот</string>

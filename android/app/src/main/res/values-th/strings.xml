@@ -339,6 +339,8 @@
     <string name="daily_settings_title">ปริศนารายวัน</string>
     <string name="daily_settings_reminder">การเตือนรายวัน</string>
     <string name="daily_settings_reminder_desc">แจ้งเตือนวันละครั้ง เฉพาะเมื่อคุณยังไม่ได้ไขปริศนาวันนี้</string>
+    <string name="digest_settings_title">ปริศนาใหม่จากชุมชน</string>
+    <string name="digest_settings_desc">แจ้งเตือนวันละครั้งเมื่อผู้เล่นสร้างปริศนาใหม่</string>
     <string name="daily_settings_blocked">การแจ้งเตือนของ RiddleVerse ถูกบล็อกบนโทรศัพท์เครื่องนี้</string>
     <string name="daily_settings_open_settings">เปิดการตั้งค่าการแจ้งเตือน</string>
     <string name="daily_settings_time">เวลาเตือน</string>

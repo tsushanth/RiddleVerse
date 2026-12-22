@@ -348,6 +348,8 @@
     <string name="daily_settings_title">Штодзённая галаваломка</string>
     <string name="daily_settings_reminder">Штодзённае нагадванне</string>
     <string name="daily_settings_reminder_desc">Адно апавяшчэнне ў дзень, толькі калі вы яшчэ не вырашылі сённяшнюю галаваломку.</string>
+    <string name="digest_settings_title">Новыя галаваломкі супольнасці</string>
+    <string name="digest_settings_desc">Штодзённае апавяшчэнне, калі гульцы ствараюць новыя галаваломкі.</string>
     <string name="daily_settings_blocked">Апавяшчэнні для RiddleVerse на гэтым тэлефоне заблакіраваны.</string>
     <string name="daily_settings_open_settings">Адкрыць налады апавяшчэнняў</string>
     <string name="daily_settings_time">Час нагадвання</string>
