@@ -1,5 +1,13 @@
 # Deployed releases (Play)
 
+## 2026-12-22 02:13 UTC Backend: quiz-web-frontend v107 (PRs #293 and #289, main a58e5c2)
+- Outage fix. About 02:00 UTC every page answered 429 `{"error":"Too many admin requests..."}` (only `/api/health` was spared). Cause: `routes/admin.routes.js` is mounted at `/` and called `router.use(adminLimiter)` (1,000 per hour per address), so every request reaching it counted. Cleared at once with `flyctl apps restart quiz-web-frontend` (in-memory counters), then fixed for good.
+- v106 -> v107 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean clone of origin/main a58e5c2, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MADQT7Y7X8DA8ABXZF2PDG6A`. Backend tests not run before this deploy (owner asked for it now; both changes are small and #289 carries updated tests).
+- #293: `adminLimiter` now sits on the three admin routes only (`/api/regenerate-stuck-puzzle-sets`, `/api/cleanup-duplicates`, `/api/analyze-duplicates`).
+- #289: remix digest back to the 1,000 freshest devices (`TOKEN_MAX = 1000`) until an opt-out filter exists; paging from #282 stays.
+- Verified live: `/`, `/browse`, `/puzzle/imagepuzzle` and `/api/health` 200; on the machine, `TOKEN_MAX = 1000` and no `router.use(adminLimiter)` in `admin.routes.js`.
+- Rollback: `flyctl releases rollback 106 -a quiz-web-frontend` (brings the outage bug back).
+
 ## 2026-12-22 01:38 UTC Web: quiz-web-frontend v105 (PR #288, main 8177735)
 - v104 -> v105 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main 8177735, under `/tmp/quiz-web-deploy.lock` and `/tmp/rv-heavy.lock`. Image `deployment-01MADP5NFFDZNCGTZBE042SXM3`. The deployed `web/` tree (9b89ceb) equals origin/main's at 8177735. `git log 8982d82..8177735 -- web` holds only #288. Frontend only: no backend change, no secret, no migration, no data seeded.
 - #288: six phone games replace the web games in their slots (the old `/puzzle/<web key>` links play the new game; the phone keys are aliases): Word Crypto (`crypto`, the server's quotes), Discounts (`discounts`), Percentage (`percentages`), Tip Calculation (`mathtipping`), Purchasing (`purchasing`), all four generated in the browser, and Progressive Reveal (`progressiverevelation`, the phone's stored rows and Supabase pictures). Phone names in the heading and tab title. Delayed answers are cancelled when the puzzle changes.
