@@ -228,6 +228,7 @@ const OPEN = {
     'generation.routes.js': { '/generate-riddle': 'apps; generateRiddleGuard' },
     'leaderboard.routes.js': { '/update-score': 'web', '/puzzle/:puzzleId': 'apps' },
     'notificationConfig.routes.js': { '/test-notification': 'apps; capped in the handler' },
+    'playRtdn.routes.js': { '/play/rtdn': 'Google Pub/Sub push; OIDC token checked by verifyPushRequest' },
     'puzzleEndpoints.routes.js': { '/batch-fetch-puzzles': 'apps', '/check-answer': 'apps, web', '/request-puzzle-regeneration': 'iOS', '/update-puzzle-leaderboard': 'apps' },
     'puzzleMonitoring.routes.js': { '/': 'anonymous event ingest' },
     'pushCampaign.routes.js': { '/tick': 'tick secret header, constant time compare, closed for everyone while the secret is unset' },

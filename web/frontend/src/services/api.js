@@ -1,6 +1,6 @@
 import { getIdTokenOrNull } from './firebase'
 // API Base URL configuration
-const API_BASE_URL = import.meta.env.DEV
+export const API_BASE_URL = import.meta.env.DEV
   ? '' // Use Vite proxy in development
   : 'https://puzzleverseai.com'
 
