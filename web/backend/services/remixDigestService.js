@@ -9,7 +9,11 @@ import { sendEachInBatches, deactivateTokens } from './fcmBatch.js';
 export const DIGEST_TYPE = 'remix_digest';
 
 export const TOKEN_PAGE = 1000;
-export const TOKEN_MAX = 200000;
+// Cap on devices per digest: the 1,000 freshest, as before #282. The digest has no opt-out filter yet (there is no
+// server-side "notifications off" store: user_notification_preferences.puzzle_reminders=false only means the player
+// answered the reminder question, and user_notification_tokens.notifications_enabled is not in the production database),
+// so the reach stays where it was until one exists. Paging (fetchActiveTokens) stays for when this is raised.
+export const TOKEN_MAX = 1000;
 
 /**
  * Read every active FCM token in pages of TOKEN_PAGE, freshest first (last_used desc, ties by token so pages never
@@ -93,9 +97,8 @@ class RemixDigestService {
                 return;
             }
 
-            // Every active token, freshest first. The API returns at most 1,000 rows per request, so the list is read in
-            // pages; before this only the first 1,000 of about 21,000 devices were ever targeted. `count` records how many
-            // active tokens exist so any gap stays visible in the log row.
+            // Active tokens, freshest first, up to TOKEN_MAX (read in pages: the API returns at most 1,000 rows per request).
+            // `count` records how many active tokens exist so the gap stays visible in the log row.
             const { rows: tokenRows, count: activeTokens, error: tokensError } = await fetchActiveTokens(db);
 
             if (tokensError) {
