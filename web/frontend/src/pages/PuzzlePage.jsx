@@ -11,64 +11,15 @@ import {
 import ShareButton from '../components/ShareButton'
 import DifficultySelector from '../components/DifficultySelector'
 import { initialLevel, saveLevel } from '../utils/savedLevel'
+import { easierFallback } from '../utils/difficultyFallback.js'
 import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
 import { readDailyCache, writeDailyCache } from '../utils/dailyCache'
 
-// Puzzle type display names
-const puzzleTypeNames = {
-  trivia: 'Trivia',
-  anagram: 'Anagram',
-  storypuzzle: 'Story Puzzle',
-  math: 'Math',
-  riddle: 'Riddles',
-  riddles: 'Riddles',
-  qa: 'Q&A',
-  synonym: 'Synonym',
-  antonym: 'Antonym',
-  wordprefix: 'Word Prefix',
-  letterset: 'Letter Set',
-  wordsnake: 'Word Snake',
-  wordsearch: 'Word Search',
-  crossword: 'Crossword',
-  crypto: 'Cryptogram',
-  cryptoword: 'Cryptoword',
-  estimation: 'Estimation',
-  percentage: 'Percentage',
-  average: 'Average',
-  conversion: 'Conversion',
-  division: 'Division',
-  numbersequence: 'Number Sequence',
-  memoryretention: 'Memory',
-  memorysequencing: 'Sequencing',
-  memorystory: 'Story Memory',
-  memoryprevioussingle: 'N-Back Single',
-  memorypreviouspair: 'N-Back Pair',
-  imagepuzzle: 'Image Puzzle',
-  waldo: 'Find It',
-  oddoneout: 'Odd One Out',
-  symmetry: 'Symmetry',
-  uniqueobject: 'Unique Object',
-  geography_cities: 'Cities',
-  geography_countries: 'Countries',
-  multiplechoice: 'Multiple Choice',
-  daily: 'Daily Challenge',
-  jumble: 'Jumble',
-  synonymgrouping: 'Synonym Grouping',
-  antonymballoon: 'Antonym Balloons',
-  mathexpression: 'Math Expression',
-  sentencetransitions: 'Transitions',
-  progressivereveal: 'Progressive Reveal',
-  realorai: 'Real or AI?',
-  colortextmatching: 'Color Match',
-  // --- web grid puzzles (feat/web-puzzles-grid) ---
-  sudoku: 'Sudoku',
-  binarygrid: 'Binary Grid',
-  cagemath: 'Cage Math',
-  signgrid: 'Sign Grid',
-  // --- end web grid puzzles ---
-}
+// Puzzle type display names (utils/puzzleTitle.js: phone names, then web names; unknown keys are title-cased, never raw).
+// Game families merge their own names below.
+import { puzzleTypeNames, puzzleTitle } from '../utils/puzzleTitle.js'
 // --- web word puzzles (feat/web-puzzles-word) ---
 import { wordPuzzleNames, WORD_PUZZLE_TYPES } from '../components/puzzles/word/wordPuzzleRegistry.js'
 Object.assign(puzzleTypeNames, wordPuzzleNames)
@@ -134,10 +85,39 @@ function advanceProgress(type, difficulty) {
 // Component
 // ---------------------------------------------------------------------------
 
+// type+difficulty pairs whose day set came back empty this visit (asked once, not on every round)
+const emptyDaySets = new Set()
+
+/** Next puzzle from the day's set for one difficulty: the local cache, else the daily endpoint. Null when it has none. */
+async function dailyPuzzleFor(type, diff) {
+  const cached = readDailyCache(type, diff, todayUTC())
+  if (cached && cached.length > 0) {
+    const idx = getProgressIndex(type, diff) % cached.length
+    advanceProgress(type, diff)
+    return cached[idx]
+  }
+  const emptyKey = `${todayUTC()}:${type}:${diff}`
+  if (emptyDaySets.has(emptyKey)) return null
+  try {
+    const res = await api.fetchDailyPuzzles([type], diff)
+    if (res.success && res.puzzles?.[type]?.length > 0) {
+      writeDailyCache(res.date, res.puzzles, diff)
+      const puzzles = res.puzzles[type]
+      const idx = getProgressIndex(type, diff) % puzzles.length
+      advanceProgress(type, diff)
+      return puzzles[idx]
+    }
+    if (res.success) emptyDaySets.add(emptyKey)
+  } catch (err) {
+    console.warn('Daily endpoint failed, falling back to legacy:', err)
+  }
+  return null
+}
+
 export default function PuzzlePage() {
   const { type } = useParams()
   const navigate = useNavigate()
-  const { coins, addCoins, incrementStreak } = useGameContext()
+  const { coins, addCoins } = useGameContext()
 
   const [puzzle, setPuzzle] = useState(null)
   const [result, setResult] = useState(null) // 'correct' | 'incorrect' | 'showed' | null
@@ -146,6 +126,13 @@ export default function PuzzlePage() {
   const [streak, setStreak] = useState(0)
   const [coinAnimation, setCoinAnimation] = useState(false)
   // Every level is open; the page reopens on the level last chosen for this game.
+  const title = puzzleTitle(type, puzzleTypeNames)
+  useEffect(() => {
+    const before = document.title
+    document.title = `${title} | RiddleVerse`
+    return () => { document.title = before }
+  }, [title])
+
   const [difficulty, setDifficultyState] = useState(() => initialLevel(() => localStorage, type))
   const setDifficulty = useCallback((level) => {
     setDifficultyState(level)
@@ -186,26 +173,11 @@ export default function PuzzlePage() {
       }
     }
 
-    const cached = readDailyCache(type, diff, todayUTC())
-
-    if (cached && cached.length > 0) {
-      const idx = getProgressIndex(type, diff) % cached.length
-      advanceProgress(type, diff)
-      return cached[idx]
-    }
-
-    // Cache miss — fetch from new daily endpoint
-    try {
-      const res = await api.fetchDailyPuzzles([type], diff)
-      if (res.success && res.puzzles?.[type]?.length > 0) {
-        writeDailyCache(res.date, res.puzzles, diff)
-        const puzzles = res.puzzles[type]
-        const idx = getProgressIndex(type, diff) % puzzles.length
-        advanceProgress(type, diff)
-        return puzzles[idx]
-      }
-    } catch (err) {
-      console.warn('Daily endpoint failed, falling back to legacy:', err)
+    // The day's set for the chosen difficulty, else the nearest easier one that has puzzles: some games have none at a
+    // level (crossword has no hard puzzles), and with every level open that page would otherwise say it could not load.
+    for (const d of easierFallback(diff)) {
+      const found = await dailyPuzzleFor(type, d)
+      if (found) return found
     }
 
     // Final fallback — legacy single-puzzle endpoint
@@ -291,14 +263,11 @@ export default function PuzzlePage() {
     setScore(newScore)
     setStreak((prev) => prev + 1)
     localStorage.setItem('userScore', newScore.toString())
-    addCoins(10, `Correct answer: ${puzzleTypeNames[type] || type}`)
+    addCoins(10, `Correct answer: ${title}`)
     setCoinAnimation(true)
     setTimeout(() => setCoinAnimation(false), 2000)
-    if (type === 'daily') {
-      incrementStreak()
-    }
     trackEvent('puzzle_solved', { puzzle_type: type, score: newScore })
-  }, [score, type, addCoins, incrementStreak])
+  }, [score, type, addCoins])
 
   const handleIncorrect = useCallback(() => {
     setResult('incorrect')
@@ -360,7 +329,7 @@ export default function PuzzlePage() {
         </button>
 
         <h1 className="text-xl font-bold text-white">
-          {puzzleTypeNames[type] || type}
+          {title}
         </h1>
 
         {/* Compact difficulty: its own row on phones and tablets, in the header line on wide screens */}
@@ -550,7 +519,7 @@ export default function PuzzlePage() {
                 <div className="flex justify-center">
                   <ShareButton
                     title="RiddleVerse Challenge"
-                    text={`I scored ${score} on ${puzzleTypeNames[type] || type} in RiddleVerse! Can you beat me?`}
+                    text={`I scored ${score} on ${title} in RiddleVerse! Can you beat me?`}
                     url={`https://puzzleverseai.com/puzzle/${type}?challenge=true`}
                   />
                 </div>

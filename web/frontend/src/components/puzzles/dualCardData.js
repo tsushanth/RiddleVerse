@@ -38,11 +38,11 @@ export function normalizeDifficulty(d) {
     if (DIFFICULTIES.includes(s)) return s
     if (s === '1') return 'easy'
     if (s === '2') return 'medium'
-    if (s === '3') return 'hard'
+    if (s === '3' || s === '4' || s === '5') return 'hard'
     return 'medium'
   }
   if (d === 1) return 'easy'
-  if (d === 3) return 'hard'
+  if (d === 3 || d === 4 || d === 5) return 'hard' // Expert and Master: hardest tier
   return 'medium'
 }
 
