@@ -12,7 +12,11 @@
 //   * grid-neighbour matching uses the cell computed from the target's x/y percentages. The stored gridRow/gridCol/gridIndex
 //     are off by one (1-based) in many rows, which on the phone shifts the forgiving zone one cell down and right;
 //   * when a tap matches more than one target the nearest one is taken (the phone takes the first in list order);
-//   * Image Match options are shown in a shuffled order (stored rows always list the right answer first).
+//   * Image Match options are shown in a shuffled order (stored rows always list the right answer first);
+//   * Find Object is judged by distance in the picture's own pixels only (hitFindObject), and plays only the rows whose
+//     stored points were checked by eye to sit on their objects (findObjectVerified.js, served by visualSource.js).
+
+import { imageDistance } from './pictureGeometry.js'
 
 export const VISUAL_TYPES = ['find_object', 'waldopuzzle', 'find_differences', 'imagequestion', 'imagematch']
 export const isVisualType = (type) => VISUAL_TYPES.includes(String(type || '').toLowerCase())
@@ -147,6 +151,7 @@ export function normalizeFindObject(puzzle) {
   return {
     type: 'find_object',
     imageUrl: q.imageUrl,
+    // Stored as 1024x512 on every row; the files are 1024x1024. Layout and hit judging use the loaded picture's natural size.
     imageWidth: num(q.imageWidth, 1024),
     imageHeight: num(q.imageHeight, 512),
     theme: str(q.theme, 'Find the objects'),
@@ -157,30 +162,31 @@ export function normalizeFindObject(puzzle) {
   }
 }
 
-/** The phone's per-object tolerance (percent of the picture), from its size, confidence and instance count. */
-export function findObjectTolerance(t) {
-  let tol = t.tolerance + (t.size === 'large' ? 8 : t.size === 'small' ? 3 : 5)
-  if (t.confidence === 'excellent') tol += 3
-  else if (t.confidence === 'fair') tol -= 2
-  if (t.totalInstances > 1) tol += 5
-  return tol
-}
+/**
+ * How close (percent of the picture's longer side, measured in the picture's own pixels) a click must be to a Find Object
+ * target's stored point to find it. The stored points are a vision model's grid-cell guesses, so they sit on the object but
+ * rarely at its centre: 12 percent covers a click anywhere on a typical object (about a tenth of the picture wide) while a
+ * click on an object across the table misses.
+ */
+export const FIND_OBJECT_RADIUS = 12
 
 /**
- * Which unfound target a tap at (x, y) percent finds, or null. A target counts when the tap is within its tolerance or in
- * its grid cell or a neighbouring one (the phone's two checks); the nearest candidate wins.
+ * Which unfound target a click at (x, y), in percent of the picture's natural size, finds, or null. Judged in the
+ * picture's own coordinates: within FIND_OBJECT_RADIUS of one of the target's stored instances; the nearest one wins.
+ * `natural` is the picture's natural size (the Find Object files are 1024x1024; the rows' imageWidth/imageHeight say
+ * 1024x512 and are not used). Returns the click point, which is where the found marker is drawn.
+ *
+ * Deliberately not the phone's rule: the phone also accepts any click in the target's grid cell or a neighbouring one
+ * (3 x 3 cells of an 8 x 6 grid, over a third of the picture across) within a 31 percent radius, so a click almost
+ * anywhere found the nearest object, whatever was clicked.
  */
-export function hitFindObject(model, x, y, foundIds = []) {
-  const tap = cellAt(x, y, model.grid)
+export function hitFindObject(model, x, y, foundIds = [], natural = { w: 1, h: 1 }) {
   let best = null
   for (const t of model.targets) {
     if (foundIds.includes(t.id)) continue
-    const tol = findObjectTolerance(t)
     for (const inst of t.instances) {
-      const d = Math.hypot(inst.x - x, inst.y - y)
-      const c = cellAt(inst.x, inst.y, model.grid)
-      const near = Math.abs(c.row - tap.row) <= 1 && Math.abs(c.col - tap.col) <= 1
-      if ((near || d <= tol) && (!best || d < best.d)) best = { id: t.id, d, x: inst.x, y: inst.y }
+      const d = imageDistance({ x, y }, inst, natural?.w, natural?.h)
+      if (d <= FIND_OBJECT_RADIUS && (!best || d < best.d)) best = { id: t.id, d, x, y }
     }
   }
   return best
