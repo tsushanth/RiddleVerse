@@ -3,7 +3,6 @@ import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, formatTime } from './puzzleUtils'
 import { useTutorialOpen, activeNow } from '../../utils/tutorialPause.js'
-import { useTabTitle } from './phonememory/useTabTitle.js'
 import { ANIMALS, FIRST_SCREEN_MS, FEEDBACK_MS, levelOf, passed, pairMemoryScore, timeLimitSeconds } from './phonememory/memoryPairsLogic.js'
 
 /**
@@ -31,7 +30,6 @@ export default function MemoryPreviousPairPuzzle({ puzzle, onAnswer }) {
   const [done, setDone] = useState(null) // null | { win, score }
   const screenStart = useRef(activeNow())
   const helpOpen = useTutorialOpen()
-  useTabTitle('Memory Pairs')
   const stats = useRef({ correct: 0, bestStreak: 0, reactions: [] })
   stats.current = { correct, bestStreak, reactions }
 

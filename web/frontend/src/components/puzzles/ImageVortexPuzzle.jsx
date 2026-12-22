@@ -4,7 +4,6 @@ import { Heart } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { formatTime } from './puzzleUtils'
 import { useTutorialOpen, activeNow } from '../../utils/tutorialPause.js'
-import { useTabTitle } from './phonememory/useTabTitle.js'
 import {
   VORTEX_LEVELS, HEARTS, ADDING_MS, FEEDBACK_MS, vortexLevelOf, initialImages, addNewImages, tapImage, levelScore, layoutPositions,
 } from './phonememory/imageVortexLogic.js'
@@ -33,7 +32,6 @@ export default function ImageVortexPuzzle({ puzzle, onAnswer }) {
   const [result, setResult] = useState(null) // { win, message }
   const answerStart = useRef(activeNow())
   const helpOpen = useTutorialOpen()
-  useTabTitle('Image Vortex')
 
   useEffect(() => {
     setImages(initialImages(cfg.startingImages)); setRound(1); setPhase('answering'); setLeft(cfg.responseSeconds); setSelected([])
