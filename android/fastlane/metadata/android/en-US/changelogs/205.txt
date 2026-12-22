@@ -1,0 +1,2 @@
+Fixed City and Country Geography: answers now match the map, and your score depends on where you tap.
+After you tell us something isn't right, you can now email us and get a reply.
