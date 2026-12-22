@@ -201,4 +201,37 @@ class CrownsEngineTest {
         assertNotNull(SpatialPuzzles.tutorialContent("crowns"))
         assertTrue(SpatialPuzzles.categories.any { it.category == "crowns" })
     }
+
+    // ---------- new players start on 5x5 (CrownsOnboarding) ----------
+
+    private class MemStore : WordPuzzleKeyValueStore {
+        val m = HashMap<String, Int>()
+        override fun getInt(key: String, default: Int) = m[key] ?: default
+        override fun putInt(key: String, value: Int) { m[key] = value }
+    }
+
+    @Test fun newPlayerGetsEasiest5x5AtEveryDifficulty() {
+        for (d in listOf("Easy", "Medium", "Hard")) for (seed in 1L..20L) {
+            val p = CrownsEngine.generate(d, seed, newPlayer = true)
+            assertEquals("$d seed $seed size", 5, p.n)
+            assertTrue("$d seed $seed band ${p.band}", p.band <= 2)
+            assertValid(p, "$d seed $seed")
+        }
+    }
+
+    @Test fun returningPlayerGetsThePickedDifficulty() {
+        for (seed in 1L..10L) {
+            assertEquals(CrownsEngine.generate("Medium", seed).n, CrownsEngine.generate("Medium", seed, newPlayer = false).n)
+            assertEquals(7, CrownsEngine.generate("Medium", seed, newPlayer = false).n)
+        }
+    }
+
+    @Test fun newPlayerUntilTwoWins() {
+        val store = MemStore()
+        assertTrue(CrownsOnboarding.isNewPlayer(store))
+        CrownsOnboarding.recordWin(store)
+        assertTrue(CrownsOnboarding.isNewPlayer(store))
+        CrownsOnboarding.recordWin(store)
+        assertFalse(CrownsOnboarding.isNewPlayer(store))
+    }
 }

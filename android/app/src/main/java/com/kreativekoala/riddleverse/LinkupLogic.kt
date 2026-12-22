@@ -14,12 +14,18 @@ data class LinkupGroup(val tier: Int, val title: String, val words: List<String>
  * One puzzle. [groups] are ordered tier 1 (easy) to tier 4 (tricky). [redHerrings] are the words the author declared as
  * fitting a second group on purpose; the hint avoids them because they would give the wrong impression.
  */
-data class LinkupPuzzle(val id: String, val groups: List<LinkupGroup>, val redHerrings: Set<String> = emptySet()) {
+data class LinkupPuzzle(
+    val id: String,
+    val groups: List<LinkupGroup>,
+    val redHerrings: Set<String> = emptySet(),
+    /** Group indexes shown already solved when the puzzle opens (Easy: the trick group, see [LinkupEasy]). */
+    val presolved: List<Int> = emptyList()
+) {
     val words: List<String> get() = groups.flatMap { it.words }
 
     fun groupIndexOf(word: String): Int = groups.indexOfFirst { word in it.words }
 
-    fun toJson(seed: Long, difficulty: String) = JSONObject().apply {
+    fun toJson(seed: Long, difficulty: String, presolved: List<Int> = this.presolved) = JSONObject().apply {
         put("game", "linkup")
         put("id", id)
         put("groups", JSONArray().also { arr ->
@@ -28,6 +34,7 @@ data class LinkupPuzzle(val id: String, val groups: List<LinkupGroup>, val redHe
             }
         })
         put("herrings", JSONArray(redHerrings.sorted()))
+        if (presolved.isNotEmpty()) put("presolved", JSONArray(presolved))
         put("seed", seed); put("difficulty", difficulty)
     }
 
@@ -42,7 +49,9 @@ data class LinkupPuzzle(val id: String, val groups: List<LinkupGroup>, val redHe
             val herrings = HashSet<String>()
             o.optJSONArray("herrings")?.let { for (i in 0 until it.length()) herrings += it.getString(i) }
             o.optJSONArray("ambiguity")?.let { for (i in 0 until it.length()) herrings += it.getJSONObject(i).getString("word") }
-            return LinkupPuzzle(o.getString("id"), groups, herrings)
+            val presolved = ArrayList<Int>()
+            o.optJSONArray("presolved")?.let { for (i in 0 until it.length()) it.optInt(i, -1).takeIf { g -> g in groups.indices }?.let(presolved::add) }
+            return LinkupPuzzle(o.getString("id"), groups, herrings, presolved.distinct())
         }
     }
 }
@@ -96,7 +105,9 @@ object LinkupSelector {
 /** Per-install position in the bank sequence. Only a seed and a counter are stored (local, never sent anywhere). */
 class LinkupProgress(
     private val store: WordPuzzleKeyValueStore,
-    private val newSeed: () -> Int = { kotlin.random.Random.nextInt(1, Int.MAX_VALUE) }
+    private val newSeed: () -> Int = { kotlin.random.Random.nextInt(1, Int.MAX_VALUE) },
+    /** Easy walks its own (smaller) pool, so it keeps its own position and never moves the Medium/Hard one. */
+    private val cursorKey: String = KEY_CURSOR
 ) {
     fun installSeed(): Int {
         var s = store.getInt(KEY_SEED, 0)
@@ -104,18 +115,56 @@ class LinkupProgress(
         return s
     }
 
-    fun cursor(): Int = store.getInt(KEY_CURSOR, 0)
+    fun cursor(): Int = store.getInt(cursorKey, 0)
 
     /** Index of the next puzzle for a bank of [n]; advances the counter. */
     fun take(n: Int): Int {
         val c = cursor()
-        store.putInt(KEY_CURSOR, if (c == Int.MAX_VALUE) 0 else c + 1)
+        store.putInt(cursorKey, if (c == Int.MAX_VALUE) 0 else c + 1)
         return LinkupSelector.indexFor(installSeed(), n, c)
     }
 
-    private companion object {
-        const val KEY_SEED = "linkup_install_seed"
+    companion object {
+        private const val KEY_SEED = "linkup_install_seed"
         const val KEY_CURSOR = "linkup_cursor"
+        const val KEY_EASY_CURSOR = "linkup_easy_cursor"
+    }
+}
+
+/**
+ * Easy Linkup. Players on Easy never finished a puzzle (watcher check rv_type_never_completed, Dec 2026): every bank
+ * puzzle's hardest group is letter wordplay (hidden words, sounds-like, silent letters, anagrams...). Easy serves only
+ * puzzles whose hardest group is not such a trick group; when fewer than [MIN_NATURAL] exist (today: none), it serves the
+ * puzzles with exactly one trick group and shows that group already solved, so the player works on three plain groups.
+ */
+object LinkupEasy {
+    const val MIN_NATURAL = 30
+
+    private val TRICK = Regex(
+        "(?i)(hide |hidden|sounds? like|palindrom|silent |anagram|roman numeral|double letter|start with an? |end with an? |" +
+            "backwards|alphabetical|add [a-z] to|typed on|rhyme|homophone)"
+    )
+
+    fun isTrick(g: LinkupGroup): Boolean = TRICK.containsMatchIn(g.title)
+
+    fun isEasy(difficulty: String) = difficulty.trim().equals("easy", ignoreCase = true)
+
+    /** (bank index, group index to show solved or -1) for every puzzle Easy may serve. */
+    fun pool(bank: LinkupBank): List<Pair<Int, Int>> {
+        val natural = bank.puzzles.indices.filter { i ->
+            val p = bank.puzzles[i]
+            val top = p.groups.maxOf { it.tier }
+            p.groups.none { it.tier == top && isTrick(it) }
+        }
+        if (natural.size >= MIN_NATURAL) return natural.map { it to -1 }
+        return bank.puzzles.indices.mapNotNull { i ->
+            val tricks = bank.puzzles[i].groups.indices.filter { isTrick(bank.puzzles[i].groups[it]) }
+            when (tricks.size) {
+                0 -> i to -1
+                1 -> i to tricks[0]
+                else -> null
+            }
+        }
     }
 }
 
@@ -123,10 +172,22 @@ object LinkupGenerator {
     fun next(bank: LinkupBank, progress: LinkupProgress): LinkupPuzzle = bank.puzzles[progress.take(bank.puzzles.size)]
 
     /** JSON the screen renders. A puzzle is consumed when it is generated, so leaving it unfinished does not replay it. */
-    fun generateJson(context: Context, difficulty: String): String {
-        val progress = LinkupProgress(PrefsKeyValueStore(context))
+    fun generateJson(context: Context, difficulty: String): String =
+        generateJson(LinkupBank.get(context), PrefsKeyValueStore(context), difficulty)
+
+    fun generateJson(bank: LinkupBank, store: WordPuzzleKeyValueStore, difficulty: String): String {
+        if (LinkupEasy.isEasy(difficulty)) {
+            val pool = LinkupEasy.pool(bank)
+            if (pool.isNotEmpty()) {
+                val progress = LinkupProgress(store, cursorKey = LinkupProgress.KEY_EASY_CURSOR)
+                val cursor = progress.cursor()
+                val (index, solved) = pool[progress.take(pool.size)]
+                return bank.puzzles[index].toJson(cursor.toLong(), difficulty, if (solved >= 0) listOf(solved) else emptyList()).toString()
+            }
+        }
+        val progress = LinkupProgress(store)
         val cursor = progress.cursor()
-        val p = next(LinkupBank.get(context), progress)
+        val p = next(bank, progress)
         return p.toJson(cursor.toLong(), difficulty).toString()
     }
 }
@@ -183,6 +244,9 @@ object LinkupRules {
 
     /** Shape marker per tier so the tier is never conveyed by colour alone. */
     fun tierGlyph(tier: Int) = when (tier) { 1 -> "●"; 2 -> "▲"; 3 -> "■"; else -> "★" }
+
+    /** Opening state: groups the puzzle shows already solved (Easy) are in [LinkupState.solved]. */
+    fun initialState(p: LinkupPuzzle) = LinkupState(solved = p.presolved)
 
     fun isWon(s: LinkupState) = s.solved.size >= GROUPS
     fun isLost(s: LinkupState) = !isWon(s) && (s.mistakes >= MAX_MISTAKES || s.gaveUp)

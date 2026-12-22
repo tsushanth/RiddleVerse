@@ -47,7 +47,7 @@ fun LinkupScreen(
     val puzzle = remember(data) { LinkupPuzzle.fromJson(data) }
     val profile = remember(data) { LinkupRules.profile(data.optString("difficulty", "Medium")) }
 
-    var enc by rememberSaveable(puzzleJson) { mutableStateOf(LinkupState().encode()) }
+    var enc by rememberSaveable(puzzleJson) { mutableStateOf(LinkupRules.initialState(puzzle).encode()) }
     var reported by rememberSaveable(puzzleJson) { mutableStateOf(false) }
     var recorded by rememberSaveable(puzzleJson) { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
@@ -102,7 +102,8 @@ fun LinkupScreen(
         })
     ) {
         Text(
-            "Pick four tiles that share a link", fontSize = 13.sp, textAlign = TextAlign.Center,
+            if (puzzle.presolved.isEmpty()) "Pick four tiles that share a link"
+            else "Easy: the trickiest group is solved for you. Pick four tiles that share a link", fontSize = 13.sp, textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         val left = LinkupRules.mistakesLeft(state)

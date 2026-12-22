@@ -65,6 +65,10 @@ object CrownsEngine {
         return generate(n, seed, wantedBand(difficulty, n))
     }
 
+    /** [newPlayer] (see [CrownsOnboarding]): a 5x5 board at the easiest band, whatever difficulty was picked. */
+    fun generate(difficulty: String, seed: Long, newPlayer: Boolean): CrownsPuzzle =
+        if (newPlayer) generate(MIN_N, seed, 1..2) else generate(difficulty, seed)
+
     fun generate(n: Int, seed: Long, wanted: IntRange = 1..4): CrownsPuzzle {
         require(n in MIN_N..MAX_N) { "size $n out of range" }
         val rnd = Random(seed * 6364136223846793005L + n * 1442695040888963407L + 11)
@@ -508,4 +512,18 @@ class CrownsState(val puzzle: CrownsPuzzle) {
         hintsUsed = parts.getOrNull(1)?.toIntOrNull() ?: 0
         undoStack.clear()
     }
+}
+
+/**
+ * New Crowns players start on 5x5. Players almost never finished a Crowns board (watcher check rv_type_never_completed,
+ * Dec 2026): most left within 10-20 s of a 5x5-6x6 Easy or 7x7 Medium board. Until an install has won
+ * [NEW_PLAYER_WINS] boards, every board is 5x5 at the easiest band; after that the picked difficulty applies.
+ */
+object CrownsOnboarding {
+    const val NEW_PLAYER_WINS = 2
+    private const val KEY_WINS = "crowns_wins"
+
+    fun wins(store: WordPuzzleKeyValueStore) = store.getInt(KEY_WINS, 0)
+    fun isNewPlayer(store: WordPuzzleKeyValueStore) = wins(store) < NEW_PLAYER_WINS
+    fun recordWin(store: WordPuzzleKeyValueStore) = store.putInt(KEY_WINS, wins(store) + 1)
 }
