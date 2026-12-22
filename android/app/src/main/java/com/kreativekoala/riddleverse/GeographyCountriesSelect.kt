@@ -201,8 +201,7 @@ object GeographyCountryGridSystem {
         "fiji" to listOf(GridCell(2, 5)),
         "solomon_islands" to listOf(GridCell(1, 3), GridCell(1, 4)),
         "vanuatu" to listOf(GridCell(2, 4)),
-        "samoa" to listOf(GridCell(1, 6)),
-        "tonga" to listOf(GridCell(3, 6)),
+        // Samoa and Tonga are east of 180 degrees, off the Oceania picture: no mapping, so they are never asked.
     )
 
     fun getGridDimensions(continent: Continent): Pair<Int, Int> {
@@ -238,22 +237,25 @@ object GeographyCountryGridSystem {
         // Calculate "close enough" matches (adjacent or nearby cells)
         val closeMatches = calculateCloseMatches(selectedSet, correctSet)
 
-        // Forgiving scoring algorithm
-        val score = when {
+        // Each share needs at least one cell: rounding down made it 0 for a one-cell country, so any selection scored 45.
+        fun need(share: Double): Int = maxOf(1, (totalCorrect * share).toInt())
+
+        // Forgiving scoring algorithm (same tiers as the web game, web/frontend/.../mathgeo/geographyLogic.js scoreCountry)
+        val tierScore = when {
             // Perfect match
             selectedSet == correctSet -> 50
 
             // Most cells correct + some neighbors
-            exactMatches >= (totalCorrect * 0.7).toInt() -> 45
+            exactMatches >= need(0.7) -> 45
 
             // Majority correct or very close
-            (exactMatches + neighborMatches) >= (totalCorrect * 0.6).toInt() -> 40
+            (exactMatches + neighborMatches) >= need(0.6) -> 40
 
             // Half correct or reasonably close
-            (exactMatches + neighborMatches + closeMatches) >= (totalCorrect * 0.5).toInt() -> 35
+            (exactMatches + neighborMatches + closeMatches) >= need(0.5) -> 35
 
             // Some correct cells or good neighboring
-            exactMatches >= (totalCorrect * 0.4).toInt() || neighborMatches >= 2 -> 30
+            exactMatches >= need(0.4) || neighborMatches >= 2 -> 30
 
             // At least one correct or several close
             exactMatches >= 1 || (neighborMatches + closeMatches) >= 3 -> 25
@@ -269,6 +271,8 @@ object GeographyCountryGridSystem {
 
             else -> 5 // Participation points
         }
+        // Selecting most of the grid used to score 45 for any country: more than twice its cells plus one scores at most 15.
+        val score = if (selectedSet != correctSet && totalSelected > 2 * totalCorrect + 1) minOf(tierScore, 15) else tierScore
 
         // Generate encouraging feedback
         val accuracyText = when {

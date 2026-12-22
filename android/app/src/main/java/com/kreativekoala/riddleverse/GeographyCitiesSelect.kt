@@ -655,13 +655,12 @@ fun GeographyDragDropPuzzleScreen(
                                 isDragging = true
                                 dragOffset = Offset.Zero
                             },
-                            onDragEnd = { userLat, userLng ->
+                            onPlaced = { grid ->
                                 isDragging = false
                                 dragOffset = Offset.Zero
 
-                                // Use the new grid-based scoring system
-                                // You'll need to update this to use GridPlacementResult instead
-                                val result = calculatePlacementScore(city, userLat, userLng)
+                                // Score the cell the player tapped (was: the city's own coordinates, so every tap scored 50)
+                                val result = PlacementResult(score = grid.score, distance = if (grid.isCorrect) 0.0 else 100.0, accuracy = grid.accuracy)
                                 lastResult = result
                                 currentScore += result.score
                                 totalScore += result.score
@@ -1024,7 +1023,7 @@ private fun PrecisePlacementScreen(
     maxQuestions: Int,
     playerSuccessRate: Double = 0.5, // Pass this from your game state
     onDragStart: () -> Unit,
-    onDragEnd: (Double, Double) -> Unit,
+    onPlaced: (GridPlacementResult) -> Unit,
     onDragUpdate: (Offset) -> Unit
 ) {
     var selectedGridCell by remember { mutableStateOf<GridCell?>(null) }
@@ -1117,7 +1116,8 @@ private fun PrecisePlacementScreen(
                 hintCells = if (showHints) hintCells else emptyList(),
                 acceptableCells = if (showFeedback) GeographyGridSystem.getAcceptableCells(city.id, 1) else emptyList(),
                 onCellSelected = { gridCell ->
-                    if (!showFeedback) {
+                    // One tap per city: a second tap during the pause used to score again and skip a question
+                    if (!showFeedback && gridResult == null) {
                         selectedGridCell = gridCell
 
                         // Use adaptive scoring based on player performance
@@ -1128,17 +1128,10 @@ private fun PrecisePlacementScreen(
                         )
                         gridResult = result
 
-                        // Convert to placement result for compatibility
-                        val placementResult = PlacementResult(
-                            score = result.score,
-                            distance = if (result.isCorrect) 0.0 else 100.0,
-                            accuracy = result.accuracy
-                        )
-
                         // Trigger feedback and proceed
                         CoroutineScope(Dispatchers.Main).launch {
                             delay(2000)
-                            onDragEnd(city.latitude, city.longitude)
+                            onPlaced(result)
                         }
                     }
                 }
@@ -1761,45 +1754,7 @@ private fun CityCard(
     }
 }
 
-private fun calculatePlacementScore(
-    city: GeographyCity,
-    userLat: Double,
-    userLng: Double
-): PlacementResult {
-    val distance = calculateDistance(city.latitude, city.longitude, userLat, userLng)
 
-    val score = when {
-        distance <= 100 -> 50      // Perfect: within 100km
-        distance <= 300 -> 40      // Excellent: within 300km
-        distance <= 600 -> 25      // Good: within 600km
-        distance <= 1000 -> 10     // Fair: within 1000km
-        else -> 0                  // Poor: over 1000km
-    }
-
-    val accuracy = when {
-        distance <= 100 -> "Perfect!"
-        distance <= 300 -> "Excellent!"
-        distance <= 600 -> "Good!"
-        distance <= 1000 -> "Close!"
-        else -> "Try again!"
-    }
-
-    return PlacementResult(score, distance, accuracy)
-}
-
-private fun calculateDistance(lat1: Double, lng1: Double, lat2: Double, lng2: Double): Double {
-    val R = 6371.0 // Earth's radius in kilometers
-
-    val dLat = Math.toRadians(lat2 - lat1)
-    val dLng = Math.toRadians(lng2 - lng1)
-
-    val a = sin(dLat / 2) * sin(dLat / 2) +
-            cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
-            sin(dLng / 2) * sin(dLng / 2)
-
-    val c = 2 * atan2(sqrt(a), sqrt(1 - a))
-    return R * c
-}
 
 // Add this new composable for testing all cities at once
 @Composable
