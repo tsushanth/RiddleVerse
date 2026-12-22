@@ -153,3 +153,25 @@ export function loadLetterSetDictionary(baseUrl = '/word_puzzles/', fetchImpl = 
     })
   return cached
 }
+
+/**
+ * Ends the round once. Used by both the timer running out and the Finish Early button, so both score the same way:
+ * correct when at least one word was found, and the found words are the answer. `guard` is a ref ({ current }) that
+ * stays true after the first call, so a second call (the timer firing after Finish, or React calling the timer's
+ * updater twice) does nothing. Returns true only for the call that ended the round.
+ */
+export function finishRound(guard, foundWords, onAnswer) {
+  if (guard.current) return false
+  guard.current = true
+  const words = [...foundWords]
+  onAnswer(words.length > 0, words.join(', '))
+  return true
+}
+
+/** The medal line in the Finish Early? confirmation, worded as on the Android game. */
+export function earlyFinishMessage(found, targets) {
+  if (found >= targets.gold) return '🥇 Gold level achieved! Amazing work!'
+  if (found >= targets.silver) return '🥈 Silver level achieved! Going for gold?'
+  if (found >= targets.bronze) return '🥉 Bronze level achieved! Want to continue?'
+  return `Keep playing to reach bronze target (${targets.bronze} words)`
+}

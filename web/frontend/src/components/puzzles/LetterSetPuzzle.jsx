@@ -1,8 +1,8 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import {
-  authoredMap, buildValidWords, computeTargets, DEFAULT_TARGETS, judgeWord, loadLetterSetDictionary, MIN_WORD, wordPoints,
+  authoredMap, buildValidWords, computeTargets, DEFAULT_TARGETS, earlyFinishMessage, finishRound, judgeWord, loadLetterSetDictionary, MIN_WORD, wordPoints,
 } from './letterSetLogic'
 
 // Feedback shown after Submit (the dictionary decides what counts; see letterSetLogic.js).
@@ -83,12 +83,16 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
   const [score, setScore] = useState(0)
   const [lastResult, setLastResult] = useState(null)
   const [done, setDone] = useState(false)
+  const [confirmFinish, setConfirmFinish] = useState(false)
+  const finishedRef = useRef(false) // set by the first finish (timer or button); later finishes do nothing
 
   useEffect(() => {
     setInput([])
     setFoundWords([])
     setScore(0)
     setDone(false)
+    setConfirmFinish(false)
+    finishedRef.current = false
     setLastResult(null)
   }, [puzzle.puzzleId])
 
@@ -124,10 +128,14 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
 
   const handleClear = () => setInput([])
 
-  const handleTimeUp = () => {
+  // The timer running out and Finish Early end the round the same way (same scoring, same result screen).
+  const endRound = () => {
+    if (!finishRound(finishedRef, foundWords, onAnswer)) return
     setDone(true)
-    onAnswer(foundWords.length > 0, foundWords.join(', '))
+    setConfirmFinish(false)
+    setInput([])
   }
+  const handleTimeUp = endRound
 
   // Medal progress
   const medal = foundWords.length >= targets.gold ? 'gold' :
@@ -136,7 +144,49 @@ export default function LetterSetPuzzle({ puzzle, onAnswer }) {
 
   return (
     <div className="space-y-4">
-      <PuzzleTimer timerStr={puzzle.timer || '2:00'} onTimeUp={handleTimeUp} paused={done} />
+      <div className="flex items-center gap-3">
+        <div className="flex-1">
+          <PuzzleTimer timerStr={puzzle.timer || '2:00'} onTimeUp={handleTimeUp} paused={done} />
+        </div>
+        {!done && !confirmFinish && (
+          <button
+            onClick={() => setConfirmFinish(true)}
+            className="px-3 py-2 min-h-[40px] bg-white/10 border border-white/20 text-white/90 rounded-lg text-sm font-semibold hover:bg-white/20 whitespace-nowrap"
+            data-testid="letterset-finish"
+          >
+            Finish Early
+          </button>
+        )}
+      </div>
+
+      {/* Finish Early? confirmation (same wording as the Android game) */}
+      {confirmFinish && !done && (
+        <div
+          className="rounded-xl p-4 bg-white/5 border border-white/15 space-y-2 text-center"
+          role="dialog"
+          aria-label="Finish Early?"
+          data-testid="letterset-finish-confirm"
+        >
+          <p className="text-white font-bold">Finish Early?</p>
+          <p className="text-white/80 text-sm">You've found {foundWords.length} words so far!</p>
+          <p className="text-white/70 text-sm">{earlyFinishMessage(foundWords.length, targets)}</p>
+          <div className="flex justify-center gap-3 pt-1">
+            <button
+              onClick={() => setConfirmFinish(false)}
+              className="px-4 py-2 bg-white/10 text-white/90 rounded-lg text-sm"
+            >
+              Keep Playing
+            </button>
+            <button
+              onClick={endRound}
+              className="px-4 py-2 bg-green-500 text-white font-bold rounded-lg text-sm"
+              data-testid="letterset-finish-yes"
+            >
+              Yes, Finish
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="text-center space-y-2">
         <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">
