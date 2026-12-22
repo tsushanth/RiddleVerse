@@ -221,7 +221,9 @@ def edit_add(arr, box, rng, spec, det):
     layer = layer.resize((w, h), Image.LANCZOS)
     la = np.asarray(layer, dtype=np.float32)
     alpha = la[..., 3] / 255.0 * spec['strength'] if spec['strength'] < 1 else la[..., 3] / 255.0
-    return la[..., :3], alpha, f'A {colour_name(hue * 360)} {shape} appeared {where(box)}'
+    name = colour_name(hue * 360)
+    article = 'An' if name[0] in 'aeiou' else 'A'
+    return la[..., :3], alpha, f'{article} {name} {shape} appeared {where(box)}'
 
 
 def edit_mirror(arr, box, rng, spec, det):
