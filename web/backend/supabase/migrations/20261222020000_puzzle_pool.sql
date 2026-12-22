@@ -7,6 +7,7 @@
 -- A table refreshed one type and difficulty per call (refresh_puzzle_pool(type, difficulty), atomic per call), not one
 -- materialized view: rebuilding everything at once takes far longer than the API's 8 s statement timeout (one large type
 -- alone took 6-8 s cold). The daily 2 AM UTC cron refreshes every pair.
+-- Memory Pairs (memorypreviouspair) is not pooled: the page generates it in the browser (phonememory/localPuzzles.js).
 -- Additive and server (service role) only, like the puzzles table it reads.
 begin;
 
@@ -86,7 +87,7 @@ declare
     n integer;
 begin
     if p_type not in ('letterset', 'uniqueobject', 'memorystory', 'wordsnake', 'memoryretention', 'wordsearch',
-                      'memorypreviouspair', 'math', 'wordprefix', 'antonyms', 'trivia', 'synonyms', 'memorysequencing',
+                      'math', 'wordprefix', 'antonyms', 'trivia', 'synonyms', 'memorysequencing',
                       'memoryprevioussingle', 'realorai', 'crossword', 'sentencetransitions', 'conversion') then
         raise exception 'no puzzle pool for type %', p_type;
     end if;

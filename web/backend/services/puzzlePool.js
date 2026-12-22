@@ -4,7 +4,7 @@
 // Firestore). The image puzzle has its own pool (imagePuzzlePool.js: distinct by picture).
 export const LEVELS = new Set(['easy', 'medium', 'hard']);
 export const POOL_TYPES = new Set([
-    'letterset', 'uniqueobject', 'memorystory', 'wordsnake', 'memoryretention', 'wordsearch', 'memorypreviouspair', 'math',
+    'letterset', 'uniqueobject', 'memorystory', 'wordsnake', 'memoryretention', 'wordsearch', 'math',
     'wordprefix', 'antonyms', 'trivia', 'synonyms', 'memorysequencing', 'memoryprevioussingle', 'realorai', 'crossword',
     'sentencetransitions', 'conversion',
 ]);

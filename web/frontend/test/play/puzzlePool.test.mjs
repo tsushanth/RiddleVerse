@@ -44,7 +44,7 @@ test('same type list as the backend; geography and the image puzzle are not in i
   const kinds = [...migration.match(/p_type not in \(([\s\S]*?)\) then/)[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]).sort()
   assert.deepEqual(kinds, list, 'the refresh function accepts the same types')
   assert.match(migration, /p_type = 'wordsearch'[\s\S]*puzzle_pool_size_level\(public\.puzzle_pool_wordsearch_size/, 'word search is pooled by board size')
-  for (const t of ['geography_cities', 'geography_countries', 'imagepuzzle', 'anagram']) assert.ok(!POOL_TYPES.has(t), t)
+  for (const t of ['geography_cities', 'geography_countries', 'imagepuzzle', 'anagram', 'memorypreviouspair']) assert.ok(!POOL_TYPES.has(t), t)
 })
 
 test('the page asks the pool (chosen level, then easier) before the day set', () => {
