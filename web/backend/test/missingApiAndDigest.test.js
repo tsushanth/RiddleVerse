@@ -101,7 +101,7 @@ test('server.js mounts the missing-path router just before the web page catch-al
     assert.doesNotMatch(src.slice(missing, catchAll), /app\.(get|post|use)\(['"]\/api/);
 });
 
-function fakeDb({ claimError = null, tokens = ['t1', 't2', 't3'], active = 20956 } = {}) {
+function fakeDb({ claimError = null, tokens = ['t1', 't2', 't3'], active = 20956, optOuts = [], optOutError = null } = {}) {
     const writes = [];
     const deactivated = [];
     const tokenQuery = [];
@@ -110,7 +110,8 @@ function fakeDb({ claimError = null, tokens = ['t1', 't2', 't3'], active = 20956
         writes, deactivated, tokenQuery,
         from(table) {
             if (table === 'custom_games') return chain({ data: [{ id: 'g', title: 'T', creator_name: 'maker@example.test' }], error: null });
-            if (table === 'user_notification_tokens') return Object.assign(chain((a, b) => ({ data: tokens.slice(a, b + 1).map((fcm_token) => ({ fcm_token })), error: null, count: a === 0 ? active : null }), tokenQuery), {
+            if (table === 'push_opt_outs') return chain((a, b) => (optOutError ? { data: null, error: optOutError } : { data: optOuts.slice(a, b + 1), error: null }));
+            if (table === 'user_notification_tokens') return Object.assign(chain((a, b) => ({ data: tokens.slice(a, b + 1).map((fcm_token) => ({ fcm_token, user_id: `u-${fcm_token}` })), error: null, count: a === 0 ? active : null }), tokenQuery), {
                 update: (row) => ({ in: async (col, list) => { deactivated.push({ row, col, list }); return { error: null }; } }),
             });
             return {
@@ -147,10 +148,10 @@ test('digest: logs one row with real columns, records delivery, keeps the same a
     // Freshest tokens first, read in pages of 1,000 (one short page here, so one request).
     assert.deepEqual(db.tokenQuery.find((c) => c[0] === 'order').slice(1, 2), ['last_used']);
     assert.deepEqual(db.tokenQuery.filter((c) => c[0] === 'range'), [['range', 0, 999]]);
-    assert.deepEqual([updated.data.targeted, updated.data.active_tokens, updated.data.state], [3, 20956, 'done']);
+    assert.deepEqual([updated.data.targeted, updated.data.active_tokens, updated.data.state, updated.data.opted_out_skipped], [3, 20956, 'done', 0]);
 });
 
-test('digest: reaches the 1,000 freshest devices only, until an opt-out filter exists', async () => {
+test('digest: reaches the 1,000 freshest devices only (no opt-outs)', async () => {
     assert.equal(TOKEN_MAX, 1000);
     const all = Array.from({ length: 2500 }, (_, i) => `tok${i}`);
     const db = fakeDb({ tokens: all, active: 2500 });
@@ -162,6 +163,44 @@ test('digest: reaches the 1,000 freshest devices only, until an opt-out filter e
     assert.equal(fcm.sent.length, 2); // FCM takes 500 per call
     const [, [, updated]] = db.writes;
     assert.deepEqual([updated.data.targeted, updated.data.active_tokens], [1000, 2500]);
+});
+
+test('digest: opted-out devices and accounts are skipped before the 1,000 cap, which fills from the next freshest', async () => {
+    const all = Array.from({ length: 2500 }, (_, i) => `tok${i}`);
+    // tok0..tok4 off by device; tok5's account off; tok2000 is outside the first 1,000 anyway.
+    const optOuts = [
+        ...['tok0', 'tok1', 'tok2', 'tok3', 'tok4', 'tok2000'].map((subject) => ({ subject_kind: 'token', subject })),
+        { subject_kind: 'user', subject: 'u-tok5' },
+    ];
+    const db = fakeDb({ tokens: all, active: 2500, optOuts });
+    const fcm = fakeFcm();
+    await remixDigestService.sendDigest({ db, messaging: fcm.messaging, now: new Date('2026-01-04T18:00:00Z'), report: () => {} });
+    const sentTo = fcm.sent.flatMap((m) => m.tokens);
+    assert.equal(sentTo.length, 1000);
+    assert.deepEqual(sentTo, all.slice(6, 1006));
+    for (const t of ['tok0', 'tok4', 'tok5', 'tok2000']) assert.ok(!sentTo.includes(t), t);
+    // A second page is read only to fill the slots the opt-outs freed.
+    assert.deepEqual(db.tokenQuery.filter((c) => c[0] === 'range'), [['range', 0, 999], ['range', 1000, 1999]]);
+    const [, [, updated]] = db.writes;
+    assert.deepEqual([updated.data.targeted, updated.data.active_tokens, updated.data.opted_out_skipped], [1000, 2500, 6]);
+});
+
+test('digest: every device opted out sends nothing', async () => {
+    const db = fakeDb({ optOuts: ['t1', 't2', 't3'].map((subject) => ({ subject_kind: 'token', subject })) });
+    const fcm = fakeFcm();
+    await remixDigestService.sendDigest({ db, messaging: fcm.messaging, now: new Date('2026-01-05T18:00:00Z'), report: () => {} });
+    assert.equal(fcm.sent.length, 0);
+    assert.equal(db.writes.length, 0);
+});
+
+test('digest: unreadable opt-outs send nothing and report', async () => {
+    const db = fakeDb({ optOutError: { message: 'boom' } });
+    const fcm = fakeFcm();
+    const reports = [];
+    await remixDigestService.sendDigest({ db, messaging: fcm.messaging, now: new Date('2026-01-06T18:00:00Z'), report: (k, e) => reports.push(e.message) });
+    assert.equal(fcm.sent.length, 0);
+    assert.equal(db.writes.length, 0);
+    assert.deepEqual(reports, ['opt-out query failed; digest not sent']);
 });
 
 test('token paging: a higher cap reads every page once, so raising TOKEN_MAX later reaches every device', async () => {

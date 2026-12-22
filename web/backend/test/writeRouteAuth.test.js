@@ -211,6 +211,7 @@ const OPEN = {
         '/api/payouts/webhook': 'Stripe signature', '/register-fcm-token': 'apps; ownership rules in the handler',
         '/api/puzzles/check-answer': 'apps', '/api/game-score/:gameId': 'the play page', '/api/admin/silence-error': 'admin key checked in the handler',
         '/api/admin/unsilence-error': 'admin key checked in the handler', '/api/admin/clear-silences': 'admin key checked in the handler',
+        '/api/push-preferences/digest': 'apps; token holder or own sign-in, checked in the handler',
     },
     'account.routes.js': { '/delete-user-account': 'own sign-in or admin key, checked in the handler', '/save-user-preferences': 'iOS' },
     'auth.routes.js': { '/google': 'sign-in' },

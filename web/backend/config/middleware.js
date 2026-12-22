@@ -74,6 +74,17 @@ export const fcmTokenRegisterLimiter = rateLimit({
     legacyHeaders: false,
 });
 
+// Digest opt-out / opt-in (POST /api/push-preferences/digest): a settings switch, so far fewer calls than token registration.
+// Same client-IP key; generous enough for carriers that share one address across many players.
+export const digestPreferenceLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 60,
+    keyGenerator: rateLimitKey,
+    message: { error: 'Too many notification setting changes from this address, please try again later.' },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
 // Rate limiting for RiddleVerse app endpoints
 export const riddleVerseRateLimit = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
