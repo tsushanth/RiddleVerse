@@ -163,6 +163,10 @@ export default function PuzzlePage() {
     if (ported) return ported
     const phoneLocal = localPhonePuzzle(type, difficulty) // generated in the browser for the chosen level, as on the phone
     if (phoneLocal) return phoneLocal
+    // Logic (classic) games build their own boards in the browser and read only the level from the puzzle object
+    // (tierFromPuzzle: level 1..5 -> tier 0..4). A stored server row would carry a label instead ('easy' -> tier 1), so
+    // Flow Puzzle's old rows made Easy open the 6x6 board and Medium and Hard the same 8x8 one.
+    if (isClassicType(type)) return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
 
     // Anagram: served from the bundled word bank through a no-repeat selector (shuffle bag per page session, the last
     // words seen remembered across sessions). The server's day set is 10 puzzles with duplicate rows and its hints
