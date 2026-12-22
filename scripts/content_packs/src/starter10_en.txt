@@ -1,0 +1,20 @@
+#pack starter10_en
+#prefix s10en
+#lang en
+#kind mixed
+#weeks 0
+#source Original riddles written for this pack (no third-party riddle collection used). Ladders chosen from the game's own word list and checked by BFS.
+#review English: authored and read by the project; no native review needed.
+#match {"typoMinLen": 5}
+# riddle: tier | question | answer | alternates (;) | hint 1 | hint 2 | why        (tier "easy*" = starter)
+easy* | I am round and deep. You pour soup or cereal into me and eat with a spoon. What am I? | bowl | | I sit on the table at breakfast. | You can hold me with both hands. | A bowl is a deep round dish for soup, cereal and fruit.
+easy* | I am baked in an oven and sliced for sandwiches. You can toast me for breakfast. What am I? | bread | | You might spread jam on me. | A baker makes me every morning. | Bread is baked from dough and cut into slices.
+easy* | I float on the water and carry people across a lake. I have no wheels. What am I? | boat | ship | You might row me or sail me. | A fisherman needs me to go out on the sea. | A boat floats because it pushes water out of the way.
+easy* | I am round and I bounce. Kids kick me, throw me and catch me. What am I? | ball | | You play with me at the park. | A soccer match cannot start without me. | A ball is round, so it rolls and bounces easily.
+easy* | I am a small house made of cloth. You sleep in me when you go camping. What am I? | tent | | Poles hold me up in the grass. | Campers zip me shut at night. | A tent is a portable shelter made of cloth held up by poles.
+easy* | I am white and I come from a cow. You can pour me on your cereal. What am I? | milk | | You drink me from a glass. | Cats love to lap me up from a saucer. | Milk comes from cows and is full of calcium.
+# ladder: l | w1 > w2 > ... > wn
+l | hat > pat > pit > pig
+l | bag > bug > bun > sun
+l | bug > bag > bat > mat
+l | ear > car > cap > nap
