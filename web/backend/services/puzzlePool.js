@@ -55,7 +55,8 @@ export function createPuzzlePool({ supabase: injected, format: injectedFormat, n
         if (!slot) return { count: n, puzzle: null };
         const { data: row, error } = await supabase.from('puzzles').select('*').eq('puzzleid', slot.puzzleid).maybeSingle();
         if (error) throw new Error(`puzzle pool row: ${error.code || error.message}`);
-        return { count: n, puzzle: row ? format(row) : null };
+        // the pool's level, not the stored label (word search is pooled by board size: a 5x5 board stored as "hard" is easy)
+        return { count: n, puzzle: row ? { ...format(row), difficulty } : null };
     }
 
     // One call per type and difficulty: each rebuild stays well inside the API's 8 s statement timeout (the largest took
