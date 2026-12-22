@@ -56,6 +56,18 @@ export function limiterAddress(req, env = process.env) {
     return groups ? groups.slice(0, 4).join(':') + '::/64' : ip;
 }
 
+/**
+ * keyGenerator for every express-rate-limit limiter in the backend. express-rate-limit calls keyGenerator(req, res), so this
+ * wrapper drops the second argument (limiterAddress would read it as env). Without it req.ip is the Cloudflare edge, and one
+ * busy edge location fills a bucket for everyone behind it (the 2026-12-22 02:00 UTC whole-site 429).
+ *
+ * Spoofing: CF-Connecting-IP is believed only when Fly-Client-IP (set by Fly's proxy, not by the client) is a Cloudflare
+ * address, so a direct *.fly.dev call with a forged header is keyed on its own address. This is stricter than checking the Host
+ * header (Host is client-chosen and can be sent to fly.dev as puzzleverseai.com). A malformed header is ignored.
+ * IPv6 is keyed by /64 (limiterAddress), which is what express-rate-limit v8's ipKeyGenerator does; v7 has no such helper.
+ */
+export const rateLimitKey = (req) => limiterAddress(req);
+
 function expandV6(ip) {
     const [head, tail = ''] = ip.split('::');
     const h = head ? head.split(':') : [];

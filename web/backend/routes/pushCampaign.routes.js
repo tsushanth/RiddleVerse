@@ -8,6 +8,7 @@
 // the request carries PUSH_CAMPAIGN_TICK_SECRET (header below); an unset secret closes it for everyone.
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { rateLimitKey } from '../services/clientAddress.js';
 import { isAdminKey } from '../middleware/adminKey.js';
 import { reportFailure } from '../utils/failureReporter.js';
 import { campaignConfig, runTick, dryRun, validateTokens, resolveStalePending, staleReport, STALE_PENDING_HOURS } from '../services/pushCampaign.js';
@@ -19,7 +20,7 @@ export function createPushCampaignRouter({
     db, messaging, env = process.env, now = () => new Date(), report = reportFailure, log = console.log,
 } = {}) {
     const router = express.Router();
-    const opts = { windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'rate_limited' } };
+    const opts = { keyGenerator: rateLimitKey, windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'rate_limited' } };
     const limiter = rateLimit(opts); // requests that carry the secret
     const failLimiter = rateLimit(opts); // requests that do not: guessing the secret stays throttled per client
     const allowed = (req) => isAdminKey(req.headers[TICK_SECRET_HEADER], env.PUSH_CAMPAIGN_TICK_SECRET);
