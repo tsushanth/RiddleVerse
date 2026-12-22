@@ -1,5 +1,19 @@
 # Deployed releases (Play)
 
+## 2026-12-22 10:12 UTC Web: quiz-web-frontend v124 (PR #333, main d7f2df4)
+- v123 -> v124 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main d7f2df4, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAEKJ41VXX24SK3H8P6E57XV`. The deployed `web/` tree (0c71ac1) equals origin/main's at d7f2df4. `git log ee71428..d7f2df4 -- web` holds #333 and #329 (#329 touched only web build scripts and a test under `web/frontend/scripts` and `test/mathgeo`, nothing shipped). Frontend only: no backend change, no secret, no migration. Live bundle `index-B3SnbR-i.js`.
+- #333, Find Object and Find It:
+  - Answer points were rebuilt with OWLv2 (google/owlv2-base-patch16-ensemble), run on this Mac (no paid API). Each object name was asked together with about 200 look-alike names. A picture is kept only when every object is found with a clear score, no look-alike or other target scores higher on the same spot, there is no near-tie elsewhere, and no two names are within 12 percent. 8 pictures were rejected after checking by eye. Tools: `tools/scene-points/`.
+  - Both games play only `scenePoints.js` (a lazy chunk), from an on-device shuffle bag, and never fetch rows. Find Object: 473 easy (16 of them checked by hand), 11 medium, 2 hard. Find It: 39 easy, 11 medium, 0 hard. A level with no pictures uses the nearest difficulty.
+  - Find It now uses the Find Object hit rule: within 12 percent of the longer side, in natural pixels, with the marker at the click.
+  - Precision, checked by eye on zoomed crops:
+    - Find Object, held-out random 30 pictures: 153/156 points on their objects.
+    - The 16 hand rows: 32/32 points on their objects.
+    - Find It, every accepted picture: 65/68 points. The 3 misses were removed.
+- Data: 954 `puzzles` rows (738 find_object, 216 waldopuzzle) were updated in place in the shape the Android app reads (x/y, 0-based grid cells, allValidInstances, totalInstancesOfType; xPercent/yPercent/grid for Find It), tagged `pointsSource: owlv2-20261221`. Every column was backed up first to `backups.puzzles_scene_points_20261221`. Rollback: `tools/scene-points/rollback.sql`. No deletes, no Firestore.
+- Verified live after the deploy (cache-busted, existing keychain test account, score writes intercepted, alerts Worker blocked: 0 calls, 0 score writes, 0 server calls for either game). At 1280x800, 1920x1080 and 390x844, for each game: 10/10 clicks on accepted objects registered and ticked the right name, with the marker within 1 px of the click; 5/5 clicks at least 25 percent from every point were rejected. Frontend `npm test` 757/757. Screenshots: `~/Documents/reports/find-image-click-1221/live-scene-*`.
+- Rollback: `flyctl releases rollback 123 -a quiz-web-frontend` (web), `tools/scene-points/rollback.sql` (rows).
+
 ## 2026-12-22 06:47 UTC Web: quiz-web-frontend v123 (PR #330, main d06a59a)
 - v122 -> v123 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main d06a59a, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAE7YT271KJW7G2S3VZKAWEA`. The deployed `web/` tree (ccc1bbe) equals origin/main's at d06a59a. `git diff e55e680..d06a59a -- web` holds only #330. Frontend only: no backend change, no secret, no migration, no data changed. Live bundle `index-BmpiTMBP.js`.
 - #330, Find Object (owner report: "the green appears someplace else, other than where i clicked, and it is not the right object"):
