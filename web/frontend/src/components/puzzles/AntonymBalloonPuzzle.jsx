@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, shuffle } from './puzzleUtils'
+import { layoutBalloons, PILL_H, STRING_H } from './antonymBalloonLayout'
 
 const balloonColors = [
   'from-red-500 to-pink-500',
@@ -50,6 +51,24 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
   const [popped, setPopped] = useState(new Set())
   const [wrongPair, setWrongPair] = useState(null)
   const [solved, setSolved] = useState(false)
+  // Layout seed for this puzzle and the area's measured width: each balloon has its own grid cell (antonymBalloonLayout.js)
+  const [seed, setSeed] = useState(1)
+  const [areaWidth, setAreaWidth] = useState(0)
+  const areaRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const el = areaRef.current
+    if (!el) return undefined
+    const measure = () => setAreaWidth(el.clientWidth)
+    measure()
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure)
+      return () => window.removeEventListener('resize', measure)
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     const allWords = pairs.flat()
@@ -57,14 +76,17 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
       id: i,
       word,
       color: balloonColors[i % balloonColors.length],
-      x: Math.random() * 60 + 20,
-      y: Math.random() * 50 + 20,
+      floatSecs: 2 + Math.random(),
     }))
     setBalloons(shuffled)
+    setSeed(Math.floor(Math.random() * 2 ** 31) + 1)
     setPopped(new Set())
     setSelectedBalloon(null)
     setSolved(false)
   }, [puzzle.puzzleId])
+
+  // Popped balloons leave their cell empty: the others do not move
+  const layout = useMemo(() => layoutBalloons(balloons.length, areaWidth, seed), [balloons.length, areaWidth, seed])
 
   const findPairIndex = (w1, w2) => {
     return pairs.findIndex(
@@ -124,10 +146,17 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
       </div>
 
       {/* Balloon area */}
-      <div className="relative min-h-[300px] bg-white/5 rounded-2xl overflow-hidden">
+      <div
+        ref={areaRef}
+        data-testid="balloon-area"
+        className="relative bg-white/5 rounded-2xl overflow-hidden"
+        style={{ height: areaWidth ? layout.height : 300 }}
+      >
         <AnimatePresence>
-          {balloons.map((balloon) => {
+          {areaWidth > 0 && balloons.map((balloon, idx) => {
             if (popped.has(balloon.id)) return null
+            const box = layout.boxes[idx]
+            if (!box) return null
             const isSelected = selectedBalloon?.id === balloon.id
             const isWrong = wrongPair?.a === balloon.id || wrongPair?.b === balloon.id
 
@@ -142,21 +171,23 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
                 }}
                 exit={{ scale: 0, opacity: 0, transition: { duration: 0.3 } }}
                 transition={{
-                  y: { repeat: Infinity, duration: 2 + Math.random(), ease: 'easeInOut' },
+                  y: { repeat: Infinity, duration: balloon.floatSecs, ease: 'easeInOut' },
                 }}
                 onClick={() => handleTap(balloon)}
                 className="absolute"
-                style={{ left: `${balloon.x}%`, top: `${balloon.y}%`, transform: 'translate(-50%, -50%)' }}
+                aria-pressed={isSelected}
+                style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
               >
                 <div
-                  className={`px-4 py-3 rounded-2xl bg-gradient-to-b ${balloon.color} text-white font-bold text-sm shadow-lg transition-all ${
-                    isSelected ? 'ring-3 ring-white scale-110' : ''
-                  } ${isWrong ? 'ring-3 ring-red-400' : ''}`}
+                  className={`flex items-center justify-center px-1 rounded-2xl bg-gradient-to-b ${balloon.color} text-white font-bold shadow-lg transition-all ${
+                    balloon.word.length > 10 ? 'text-[10px]' : balloon.word.length > 7 ? 'text-xs' : 'text-sm'
+                  } leading-tight text-center ${isSelected ? 'ring-3 ring-white scale-110' : ''} ${isWrong ? 'ring-3 ring-red-400' : ''}`}
+                  style={{ height: PILL_H, overflowWrap: 'break-word' }}
                 >
-                  {balloon.word}
+                  <span className="line-clamp-2">{balloon.word}</span>
                 </div>
                 {/* Balloon string */}
-                <div className="w-px h-6 mx-auto bg-white/30" />
+                <div className="w-px mx-auto bg-white/30" style={{ height: STRING_H }} />
               </motion.button>
             )
           })}
