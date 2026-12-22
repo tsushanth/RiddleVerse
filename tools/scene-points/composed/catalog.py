@@ -1,0 +1,82 @@
+"""Object sprites (Noto Emoji 3D PNGs, Apache 2.0, googlefonts/noto-emoji) and the scene themes that use them.
+name -> codepoint file stem. Names are what the player is asked to find."""
+SPRITES = {
+    # kitchen
+    'spoon': '1f944', 'knife': '1f52a', 'salt shaker': '1f9c2', 'teapot': '1fad6', 'frying pan': '1f373',
+    'glass of milk': '1f95b', 'honey pot': '1f36f', 'apple': '1f34e', 'banana': '1f34c', 'carrot': '1f955',
+    'broccoli': '1f966', 'cheese': '1f9c0', 'bread': '1f35e', 'croissant': '1f950', 'cookie': '1f36a', 'donut': '1f369',
+    'cupcake': '1f9c1', 'egg': '1f95a', 'grapes': '1f347', 'strawberry': '1f353', 'pear': '1f350', 'lemon': '1f34b',
+    'cherries': '1f352', 'watermelon': '1f349', 'butter': '1f9c8', 'coconut': '1f965', 'coffee cup': '2615',
+    'tea cup': '1f375', 'drink cup': '1f964', 'baby bottle': '1f37c', 'chopsticks': '1f962', 'jar': '1fad9',
+    'pineapple': '1f34d', 'peach': '1f351', 'corn': '1f33d', 'green pepper': '1fad1', 'avocado': '1f951', 'pretzel': '1f968',
+    # desk
+    'pencil': '270f', 'pen': '1f58a', 'crayon': '1f58d', 'ruler': '1f4cf', 'triangle ruler': '1f4d0', 'scissors': '2702',
+    'paperclip': '1f4ce', 'pushpin': '1f4cc', 'notebook': '1f4d3', 'book': '1f4d5', 'phone': '1f4f1', 'laptop': '1f4bb',
+    'computer mouse': '1f5b1', 'keyboard': '2328', 'abacus': '1f9ee', 'alarm clock': '23f0', 'watch': '231a',
+    'glasses': '1f453', 'magnifying glass': '1f50d', 'light bulb': '1f4a1', 'candle': '1f56f', 'key': '1f511',
+    'envelope': '2709', 'calendar': '1f4c5', 'clipboard': '1f4cb', 'headphones': '1f3a7', 'camera': '1f4f7',
+    'microphone': '1f399', 'radio': '1f4fb', 'battery': '1f50b', 'floppy disk': '1f4be', 'magnet': '1f9f2',
+    'flashlight': '1f526', 'hourglass': '23f3', 'globe': '1f30d', 'compass': '1f9ed', 'map': '1f5fa',
+    'telephone': '260e', 'television': '1f4fa', 'printer': '1f5a8', 'game controller': '1f3ae', 'trophy': '1f3c6',
+    'medal': '1f3c5', 'briefcase': '1f4bc', 'wastebasket': '1f5d1',
+    # tools / garden
+    'hammer': '1f528', 'wrench': '1f527', 'screwdriver': '1fa9b', 'saw': '1fa9a', 'toolbox': '1f9f0', 'broom': '1f9f9',
+    'basket': '1f9fa', 'bucket': '1faa3', 'ladder': '1fa9c', 'axe': '1fa93', 'potted plant': '1fab4', 'cactus': '1f335',
+    'sunflower': '1f33b', 'tulip': '1f337', 'rose': '1f339', 'mushroom': '1f344', 'leaves': '1f343', 'snail': '1f40c',
+    'ladybug': '1f41e', 'butterfly': '1f98b', 'bee': '1f41d', 'nut and bolt': '1f529', 'chain': '26d3', 'shovel': '1fa8f',
+    'seedling': '1f331', 'gear': '2699',
+    # home
+    'soap': '1f9fc', 'toothbrush': '1faa5', 'sponge': '1f9fd', 'mirror': '1fa9e', 'chair': '1fa91', 'bed': '1f6cf',
+    'couch': '1f6cb', 'framed picture': '1f5bc', 'toilet paper': '1f9fb', 'lotion bottle': '1f9f4', 'safety pin': '1f9f7',
+    'thread': '1f9f5', 'yarn': '1f9f6', 'umbrella': '2602', 'lipstick': '1f484', 'ring': '1f48d', 'handbag': '1f45c',
+    'backpack': '1f392', 'sneaker': '1f45f', 'boot': '1f462', 'socks': '1f9e6', 'gloves': '1f9e4', 'scarf': '1f9e3',
+    't-shirt': '1f455', 'jeans': '1f456', 'top hat': '1f3a9', 'cap': '1f9e2', 'luggage': '1f9f3', 'bell': '1f514',
+    'lantern': '1f3ee', 'gift': '1f381', 'ribbon': '1f380', 'thermometer': '1f321', 'pill': '1f48a', 'bandage': '1fa79',
+    'door': '1f6aa', 'window': '1fa9f', 'plunger': '1faa0', 'bathtub': '1f6c1', 'teddy bear': '1f9f8',
+    # toys / music
+    'basketball': '1f3c0', 'soccer ball': '26bd', 'tennis racket': '1f3be', 'football': '1f3c8', 'baseball': '26be',
+    'die': '1f3b2', 'puzzle piece': '1f9e9', 'yo-yo': '1fa80', 'kite': '1fa81', 'balloon': '1f388',
+    'nesting doll': '1fa86', 'palette': '1f3a8', 'paintbrush': '1f58c', 'guitar': '1f3b8', 'trumpet': '1f3ba',
+    'drum': '1f941', 'violin': '1f3bb', 'saxophone': '1f3b7', 'skateboard': '1f6f9', 'roller skate': '1f6fc',
+    'boomerang': '1fa83', 'ping pong paddle': '1f3d3', 'dart board': '1f3af', 'bowling pins': '1f3b3', 'rocket': '1f680',
+    'toy car': '1f697', 'bicycle': '1f6b2', 'kick scooter': '1f6f4', 'magic wand': '1fa84', 'crown': '1f451',
+    'banjo': '1fa95', 'accordion': '1fa97', 'flute': '1fa88', 'maracas': '1fa87', 'joystick': '1f579', 'teddy': None,
+    'robot': '1f916', 'mirror ball': '1faa9', 'jigsaw': None, 'kite toy': None,
+}
+SPRITES = {k: v for k, v in SPRITES.items() if v}
+THEMES = {
+    'Busy Kitchen Table': ['spoon', 'knife', 'salt shaker', 'teapot', 'frying pan', 'glass of milk', 'honey pot', 'apple',
+        'banana', 'carrot', 'broccoli', 'cheese', 'bread', 'croissant', 'cookie', 'donut', 'cupcake', 'egg', 'grapes',
+        'strawberry', 'pear', 'lemon', 'cherries', 'watermelon', 'butter', 'coconut', 'coffee cup', 'drink cup',
+        'baby bottle', 'chopsticks', 'jar', 'pineapple', 'peach', 'corn', 'green pepper', 'avocado', 'pretzel'],
+    'Messy Study Desk': ['pencil', 'pen', 'crayon', 'ruler', 'triangle ruler', 'scissors', 'paperclip', 'pushpin',
+        'notebook', 'book', 'phone', 'laptop', 'computer mouse', 'keyboard', 'abacus', 'alarm clock', 'watch', 'glasses',
+        'magnifying glass', 'light bulb', 'candle', 'key', 'envelope', 'calendar', 'clipboard', 'headphones', 'camera',
+        'battery', 'floppy disk', 'magnet', 'hourglass', 'globe', 'compass', 'coffee cup', 'apple', 'trophy', 'medal',
+        'briefcase', 'calculator' if False else 'game controller'],
+    'Garden Shed': ['hammer', 'wrench', 'screwdriver', 'saw', 'toolbox', 'broom', 'basket', 'bucket', 'ladder', 'axe',
+        'potted plant', 'cactus', 'sunflower', 'tulip', 'rose', 'mushroom', 'leaves', 'snail', 'ladybug', 'butterfly', 'bee',
+        'nut and bolt', 'chain', 'shovel', 'seedling', 'gear', 'gloves', 'boot', 'flashlight', 'magnet',
+        'key', 'lantern', 'carrot', 'apple', 'umbrella'],
+    'Cluttered Bedroom': ['teddy bear', 'lamp' if False else 'lantern', 'book', 'alarm clock', 'glasses', 'sneaker', 'boot',
+        'socks', 'gloves', 'scarf', 't-shirt', 'jeans', 'top hat', 'cap', 'backpack', 'handbag', 'umbrella', 'lipstick',
+        'ring', 'mirror', 'chair', 'framed picture', 'guitar', 'headphones', 'phone', 'gift', 'ribbon', 'candle', 'kite',
+        'balloon', 'basketball', 'soccer ball', 'die', 'puzzle piece', 'yarn', 'thread', 'safety pin', 'crown', 'luggage',
+        'pill', 'thermometer', 'bandage', 'toothbrush', 'soap', 'lotion bottle', 'sponge', 'potted plant'],
+    'Toy Room Floor': ['teddy bear', 'basketball', 'soccer ball', 'tennis racket', 'football', 'baseball', 'die',
+        'puzzle piece', 'yo-yo', 'kite', 'balloon', 'nesting doll', 'palette', 'paintbrush', 'crayon', 'guitar', 'trumpet',
+        'drum', 'violin', 'saxophone', 'skateboard', 'roller skate', 'boomerang', 'ping pong paddle', 'dart board',
+        'bowling pins', 'rocket', 'toy car', 'bicycle', 'kick scooter', 'magic wand', 'crown', 'banjo', 'accordion', 'flute',
+        'maracas', 'joystick', 'robot', 'game controller', 'gift', 'ribbon', 'cupcake', 'cookie'],
+}
+# Never in the same picture as each other (look alike, or one name inside another's meaning)
+CONFUSE = [
+    {'pencil', 'pen', 'crayon', 'paintbrush'}, {'coffee cup', 'tea cup', 'drink cup', 'glass of milk', 'jar', 'baby bottle'},
+    {'phone', 'telephone'}, {'alarm clock', 'watch', 'hourglass'}, {'top hat', 'cap'}, {'book', 'notebook', 'calendar', 'clipboard'},
+    {'basketball', 'soccer ball', 'tennis racket', 'baseball', 'football'}, {'guitar', 'violin', 'banjo'},
+    {'trumpet', 'saxophone', 'flute'}, {'sneaker', 'boot', 'roller skate'}, {'lemon', 'pear', 'peach', 'apple'},
+    {'potted plant', 'cactus', 'seedling', 'leaves'}, {'rose', 'tulip', 'sunflower'}, {'ruler', 'triangle ruler'},
+    {'shovel', 'broom'}, {'wrench', 'screwdriver', 'hammer'}, {'joystick', 'game controller'}, {'yarn', 'thread'},
+    {'lantern', 'light bulb', 'candle'}, {'magnifying glass', 'glasses'}, {'cookie', 'donut', 'pretzel'},
+    {'bucket', 'basket'}, {'handbag', 'backpack', 'briefcase', 'luggage'}, {'die', 'puzzle piece'},
+]

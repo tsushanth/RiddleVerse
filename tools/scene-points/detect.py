@@ -119,9 +119,10 @@ def distractors(names, vocab, typ):
 
 
 def main():
-    manifest = json.load(open(WORK / "manifest.json"))
+    manifest = json.load(open(os.environ.get("MANIFEST") or (WORK / "manifest.json")))
     vocab = sorted({(o["name"]).lower() for e in manifest if e["type"] == "find_object"
-                    for o in (json.loads(e["objs"]) if isinstance(e["objs"], str) else e["objs"])})
+                    for o in (json.loads(e["objs"]) if isinstance(e["objs"], str) else e["objs"])}
+                   | set(json.load(open(os.environ["VOCAB"])) if os.environ.get("VOCAB") else []))
     only = os.environ.get("ONLY")  # comma list of urls (testing)
     if only:
         keep = set(only.split(","))
