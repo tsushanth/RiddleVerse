@@ -1,5 +1,16 @@
 # Deployed releases (Play)
 
+## 2026-12-22 06:47 UTC Web: quiz-web-frontend v123 (PR #330, main d06a59a)
+- v122 -> v123 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main d06a59a, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAE7YT271KJW7G2S3VZKAWEA`. The deployed `web/` tree (ccc1bbe) equals origin/main's at d06a59a. `git diff e55e680..d06a59a -- web` holds only #330. Frontend only: no backend change, no secret, no migration, no data changed. Live bundle `index-BmpiTMBP.js`.
+- #330, Find Object (owner report: "the green appears someplace else, other than where i clicked, and it is not the right object"):
+  - The picture was forced to the rows' stored 1024x512 shape; the files are 1024x1024, so it showed at half height. It now keeps its own shape. Clicks are measured on the drawn picture (`pictureGeometry.js`, letterbox aware).
+  - The found marker was drawn at the stored answer point. Find Object and Find It now draw it at the click, as the phone does. Find Differences is unchanged.
+  - Hits used the phone's grid-neighbour rule (3x3 cells of an 8x6 grid, or 31 percent), so a click almost anywhere ticked the nearest object. A hit now needs to be within 12 percent of the stored point, measured in the picture's pixels.
+  - The stored answer points are vision-model grid guesses. Checked by eye on 145 rows: about 1 Easy row in 4 has every point on its object, and almost no Medium or Hard row does. Find Object now plays only the 16 checked rows in `findObjectVerified.js`, at every level, from an on-device shuffle bag, and never fetches find_object rows. Supabase rows are unchanged.
+- Before (v122), probe at 1280x800, 1920x1080 and 390x844: the picture was drawn at 622x311 / 622x311 / 308x154 for a 1024x1024 file. A click 9 percent off an object ticked it, and the ring was drawn 63 / 63 / 31 px from the click.
+- Verified live after the deploy (cache-busted, existing keychain test account, score writes intercepted, alerts Worker blocked: 0 calls, 0 score writes, 0 find_object server calls). At each size: 10/10 clicks on the named objects registered, the right name was ticked, and the marker sat within 1 px of the click; 5/5 clicks at least 25 percent from every object were rejected, with the miss marker within 1 px. Find It ring at the click (0-1 px); Find Differences unchanged (1792x1024 shown at 622x355 / 308x176). Frontend `npm test` 757/757. Screenshots: `~/Documents/reports/find-image-click-1221/`.
+- Rollback: `flyctl releases rollback 122 -a quiz-web-frontend`.
+
 ## 2026-12-22 05:39 UTC Web: quiz-web-frontend v122 (PR #323, main e55e680)
 - v121 -> v122 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main e55e680, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAE3XSMY9W29KT05P3GVV5QR`. The deployed `web/` tree (e765d3f) equals origin/main's at e55e680. `git log afe58ff..e55e680 -- web` held only #323. Frontend only: no backend change, no secret, no migration, no data seeded.
 - Three phone games, each generated in the browser for the chosen level. On the phone all three fall back to the "average" difficulty table (Beginner..Expert: 60/50/40/35/30 s, 5/4/3/2/2 lives), mapped onto Easy..Master here.
