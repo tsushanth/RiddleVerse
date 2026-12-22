@@ -293,6 +293,11 @@ test('Memory Pairs: a browser-generated puzzle reads through the stored-shape re
   assert.match(textOf(render('imagevortex', L.localPhonePuzzle('imagevortex', 2))), /Tap the image to start/)
   assert.match(textOf(render('symbolswipe', L.localPhonePuzzle('symbolswipe', 1))), /Symbol Swipe|swipe/i)
   assert.match(textOf(render('pinballdeflector', L.localPhonePuzzle('pinballdeflector', 3))), /Memorize deflector positions/)
+  // Easy keeps the deflectors on the board while the player predicts (no memory step); Medium and up show them first.
+  const easy = render('pinballdeflector', L.localPhonePuzzle('pinballdeflector', 1))
+  assert.match(textOf(easy), /Select where the ball will end up/)
+  assert.equal((easy.match(/data-deflector=/g) || []).length, 2)
+  assert.equal((render('pinballdeflector', L.localPhonePuzzle('pinballdeflector', 3)).match(/data-deflector=/g) || []).length, 4)
   assert.match(textOf(render('colormatching', L.localPhonePuzzle('colormatching', 5))), /YES/)
 })
 
