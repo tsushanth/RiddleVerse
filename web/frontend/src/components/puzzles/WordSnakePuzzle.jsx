@@ -6,13 +6,10 @@ import {
   pressCell, enterCell, releaseGesture, checkSelection, nextCells, spell,
   nextHintWord, startCellFor,
 } from './wordSnakeLogic'
+import { BADGE_TONE, cellState, cellTone } from './wordGridTones'
 
 // Found words get a fill plus their list number in the corner, so a found word is never marked by colour alone.
-const PATH_COLORS = [
-  'bg-green-500/50', 'bg-blue-500/50', 'bg-purple-500/50',
-  'bg-yellow-500/50', 'bg-pink-500/50', 'bg-cyan-500/50',
-  'bg-orange-500/50', 'bg-teal-500/50',
-]
+// Cell colours are shared with Word Search (wordGridTones.js).
 
 const cellKey = (r, c) => `${r},${c}`
 
@@ -34,6 +31,7 @@ export default function WordSnakePuzzle({ puzzle, onAnswer }) {
   const foundRef = useRef([])
   const gesture = useRef({ active: false, moved: false, tapUndo: false })
   const timers = useRef([])
+  const lastPress = useRef(-Infinity) // time of the last pointer press, to skip the click that follows it
 
   const showWords = mode === MODE_SHOW
 
@@ -104,6 +102,7 @@ export default function WordSnakePuzzle({ puzzle, onAnswer }) {
   const handlePointerDown = (e, row, col) => {
     if (done || (e.pointerType === 'mouse' && e.button !== 0)) return
     e.preventDefault()
+    lastPress.current = performance.now()
     const r = pressCell(selRef.current, { row, col })
     gesture.current = { active: true, moved: false, tapUndo: r.tapUndo }
     setStatus(null)
@@ -119,9 +118,10 @@ export default function WordSnakePuzzle({ puzzle, onAnswer }) {
     if (next !== selRef.current) { gesture.current.moved = true; updateSel(next) }
   }
 
-  // Keyboard: Enter or Space on a letter acts as a tap. (A pointer click has detail > 0 and is already handled.)
+  // Keyboard: Enter or Space on a letter acts as a tap. A pointer press is already handled by the pointer events, and the
+  // click that follows it is skipped: a touch tap's click can arrive with detail 0, which used to undo the tap.
   const handleClick = (e, row, col) => {
-    if (e.detail !== 0 || done) return
+    if (e.detail !== 0 || done || (e.pointerType && e.pointerType !== '') || performance.now() - lastPress.current < 1000) return
     const r = pressCell(selRef.current, { row, col })
     const rel = releaseGesture(r.sel, { moved: false, tapUndo: r.tapUndo })
     setStatus(null)
@@ -181,9 +181,8 @@ export default function WordSnakePuzzle({ puzzle, onAnswer }) {
               const fp = foundIdxAt(r, c)
               const isHint = hintCell && hintCell.row === r && hintCell.col === c
               const isCandidate = candidates.some((n) => n.row === r && n.col === c)
-              let bg = 'bg-white/10'
-              if (fp) bg = PATH_COLORS[fp.idx % PATH_COLORS.length]
-              if (selIdx >= 0) bg = 'bg-green-500/60'
+              const state = cellState({ selected: selIdx >= 0, found: !!fp, hint: isHint })
+              const badge = BADGE_TONE[state]
               return (
                 <button
                   type="button"
@@ -197,14 +196,12 @@ export default function WordSnakePuzzle({ puzzle, onAnswer }) {
                   aria-pressed={selIdx >= 0}
                   onPointerDown={(e) => handlePointerDown(e, r, c)}
                   onClick={(e) => handleClick(e, r, c)}
-                  className={`relative aspect-square min-w-0 rounded-lg flex items-center justify-center text-xl font-bold text-white cursor-pointer transition-colors border ${bg} ${
-                    selIdx >= 0 ? 'border-white ring-2 ring-white' : isHint ? 'border-yellow-300 ring-4 ring-yellow-300' : isCandidate ? 'border-dashed border-white/70' : fp ? 'border-white/60' : 'border-white/10'
-                  }`}
+                  className={`relative aspect-square min-w-0 rounded-lg flex items-center justify-center text-xl font-bold cursor-pointer transition-colors border ${cellTone(state, isCandidate)}`}
                 >
                   {letter}
-                  {selIdx >= 0 && <span aria-hidden="true" className="absolute top-0.5 left-1 text-[10px] leading-none font-bold text-white/90">{selIdx + 1}</span>}
-                  {selIdx < 0 && fp && <span aria-hidden="true" className="absolute top-0.5 left-1 text-[10px] leading-none font-bold text-white/90">{fp.idx + 1}</span>}
-                  {isHint && selIdx < 0 && <span aria-hidden="true" className="absolute bottom-0.5 right-1 text-[10px] leading-none font-bold text-yellow-200">{'▶'}</span>}
+                  {selIdx >= 0 && <span aria-hidden="true" className={`absolute top-0.5 left-1 text-[10px] leading-none font-bold ${badge}`}>{selIdx + 1}</span>}
+                  {selIdx < 0 && fp && <span aria-hidden="true" className={`absolute top-0.5 left-1 text-[10px] leading-none font-bold ${badge}`}>{fp.idx + 1}</span>}
+                  {isHint && selIdx < 0 && <span aria-hidden="true" className={`absolute bottom-0.5 right-1 text-[10px] leading-none font-bold ${badge}`}>{'▶'}</span>}
                 </button>
               )
             })
