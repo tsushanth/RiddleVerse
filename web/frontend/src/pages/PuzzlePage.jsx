@@ -82,6 +82,9 @@ Object.assign(puzzleTypeNames, { linkup: 'Linkup' })
 // --- web spatial puzzles (feat/web-puzzles-spatial) ---
 Object.assign(puzzleTypeNames, { pixellogic: 'Pixel Logic', tubetint: 'Tube Tint', piecepack: 'Piece Pack', crateshift: 'Crate Shift', conduit: 'Conduit' })
 Object.assign(puzzleTypeNames, { trail: 'Trail' }) // web/game-trail
+// Phone-game ports (Word Crypto, Discounts, Percentage, Tip Calculation, Purchasing, Progressive Reveal): phone names, local puzzles
+import { phonePortNames, phonePortPuzzle, phonePortTitle } from '../components/puzzles/phoneports/phonePortsRegistry.js'
+Object.assign(puzzleTypeNames, phonePortNames)
 
 // Web puzzle type -> the type its puzzles are stored under, when the two differ (the daily set has none for the web name).
 const STORED_AS = { cryptoword: 'crypto' }
@@ -152,6 +155,8 @@ export default function PuzzlePage() {
    */
   const loadNextPuzzle = useCallback(async () => {
     const diff = difficultyLabel(difficulty)
+    const ported = phonePortPuzzle(type, difficulty) // played at the chosen level, as on the phone
+    if (ported) return ported
 
     // Anagram: served from the bundled word bank through a no-repeat selector (shuffle bag per page session, the last
     // words seen remembered across sessions). The server's day set is 10 puzzles with duplicate rows and its hints
@@ -253,6 +258,8 @@ export default function PuzzlePage() {
       }
     }
   })
+
+  useEffect(() => { if (phonePortNames[type]) document.title = phonePortTitle(type) }, [type])
 
   // Load initial puzzle (re-fetch when type or difficulty changes)
   useEffect(() => {
