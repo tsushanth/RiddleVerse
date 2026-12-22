@@ -25,6 +25,9 @@ import MemoryRetentionPuzzle from './MemoryRetentionPuzzle'
 import ImagePuzzlePuzzle from './ImagePuzzlePuzzle'
 import MemoryPreviousPairPuzzle from './MemoryPreviousPairPuzzle'
 import ImageVortexPuzzle from './ImageVortexPuzzle'
+import SymbolSwipePuzzle from './SymbolSwipePuzzle'
+import PinballDeflectorPuzzle from './PinballDeflectorPuzzle'
+import ColorMatchingPuzzle from './ColorMatchingPuzzle'
 import MemorySequencingPuzzle from './MemorySequencingPuzzle'
 import MemoryPreviousSinglePuzzle from './MemoryPreviousSinglePuzzle'
 // Bucket 2: Math puzzles (client-side generated)
@@ -97,6 +100,12 @@ const typeMap = {
   memoryPreviousPair: 'memorypreviouspair',
   imagevortex: 'imagevortex',
   imageVortex: 'imagevortex',
+  symbolswipe: 'symbolswipe',
+  symbolSwipe: 'symbolswipe',
+  pinballdeflector: 'pinballdeflector',
+  pinballDeflector: 'pinballdeflector',
+  colormatching: 'colormatching',
+  colorMatching: 'colormatching',
   memorysequencing: 'memorysequencing',
   memorySequencing: 'memorysequencing',
   memoryprevioussingle: 'memoryprevioussingle',
@@ -184,6 +193,9 @@ const renderers = {
   imagepuzzle: ImagePuzzlePuzzle,
   memorypreviouspair: MemoryPreviousPairPuzzle,
   imagevortex: ImageVortexPuzzle,
+  symbolswipe: SymbolSwipePuzzle,
+  pinballdeflector: PinballDeflectorPuzzle,
+  colormatching: ColorMatchingPuzzle,
   memorysequencing: MemorySequencingPuzzle,
   memoryprevioussingle: MemoryPreviousSinglePuzzle,
   // Bucket 2: Math

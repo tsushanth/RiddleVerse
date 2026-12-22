@@ -1,4 +1,5 @@
-// How-to-play tutorials for the phone memory games ported to the web: Memory Pairs and Image Vortex.
+// How-to-play tutorials for the phone games ported to the web: Memory Pairs, Image Vortex, Symbol Swipe, Pinball Physics
+// and Color Shape Match.
 // Same classic board format as tutorialData.js (see README.md): one lit control per step, text that only explains.
 
 const cell = (v, tone = '') => ({ v, tone })
@@ -47,4 +48,64 @@ const imageVortex = {
   ],
 }
 
-export const PHONE_MEMORY_TUTORIALS = { memorypreviouspair: memoryPairs, imagevortex: imageVortex }
+const symbolSwipe = {
+  slug: 'symbolswipe',
+  title: 'Symbol Swipe',
+  board: { kind: 'plain', rows: 1, cols: 3, cells: [cell('⬅ ★'), cell('★'), cell('■ ➡')] },
+  steps: [
+    { say: 'Each game picks two symbols: one belongs on the left side, the other on the right side. Here the star goes left and the square goes right.', focus: [0, 2] },
+    {
+      say: 'The card in the middle shows a star. Swipe it to the left, press the left arrow key, or tap the left button.',
+      tap: { cell: 0, set: { 1: cell('✓') }, ok: 'Right swipes add points, and a streak of right swipes multiplies them.' },
+      pointer: 'Tap the left side for the star',
+    },
+    {
+      say: 'The next card shows a square, so it goes to the right side.',
+      apply: { 1: cell('■') },
+      tap: { cell: 2, set: { 1: cell('✓') } },
+      pointer: 'Tap the right side for the square',
+    },
+    { say: 'A swipe to the wrong side costs a life. Sort every card before the countdown ends to win. Harder levels show more cards and give less time and fewer lives.' },
+  ],
+}
+
+const pinball = {
+  slug: 'pinballdeflector',
+  title: 'Pinball Physics',
+  board: { kind: 'plain', rows: 3, cols: 3, cells: [blank, cell('⬇'), blank, cell('○'), cell('/'), cell('○'), blank, cell('○'), blank] },
+  steps: [
+    { say: 'The board shows deflectors for a few seconds: here one slanted wall in the middle. Remember where each one is and which way it leans, because they hide before you answer.', focus: [4] },
+    {
+      say: 'The arrow at the top marks where the ball comes in, moving down. A wall leaning like / turns a falling ball to the left, so it leaves at the left side. Tap that exit.',
+      apply: { 4: blank },
+      tap: { cell: 3, set: { 3: cell('● ✓', 'right'), 4: cell('/') }, ok: 'The deflectors come back and the ball shows its path.' },
+      pointer: 'Tap the left exit',
+    },
+    { say: 'Each deflector turns the ball a quarter turn; a wall leaning like \\ turns it the other way. Harder levels use bigger boards, more deflectors and less time to memorize.' },
+  ],
+}
+
+const colorMatching = {
+  slug: 'colormatching',
+  title: 'Color Shape Match',
+  board: { kind: 'plain', rows: 1, cols: 3, cells: [cell('🔴 RED'), cell('NO'), cell('YES')] },
+  steps: [
+    {
+      say: 'The card shows a shape and a colour word. Here the circle is red and the word says RED, so the word names the colour of the shape. Tap YES.',
+      tap: { cell: 2, set: { 2: cell('YES ✓', 'right') }, ok: 'Right answers score points; faster answers and streaks score more.' },
+      pointer: 'Tap YES',
+    },
+    {
+      say: 'Now the square is green but the word says BLUE. The word does not name the colour of the shape, so tap NO.',
+      apply: { 0: cell('🟩 BLUE'), 2: cell('YES') },
+      tap: { cell: 1, set: { 1: cell('NO ✓', 'right') } },
+      pointer: 'Tap NO',
+    },
+    { say: 'On harder levels the word itself is printed in another ink to trick you: judge only by the shape. A wrong answer costs a life. The arrow keys and the Y and N keys work too.' },
+  ],
+}
+
+export const PHONE_MEMORY_TUTORIALS = {
+  memorypreviouspair: memoryPairs, imagevortex: imageVortex,
+  symbolswipe: symbolSwipe, pinballdeflector: pinball, colormatching: colorMatching,
+}
