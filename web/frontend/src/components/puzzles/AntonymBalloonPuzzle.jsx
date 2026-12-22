@@ -2,7 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, shuffle } from './puzzleUtils'
-import { layoutBalloons, PILL_H, STRING_H } from './antonymBalloonLayout'
+import { layoutBalloons, fontPxFor } from './antonymBalloonLayout'
 
 const balloonColors = [
   'from-red-500 to-pink-500',
@@ -54,20 +54,33 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
   // Layout seed for this puzzle and the area's measured width: each balloon has its own grid cell (antonymBalloonLayout.js)
   const [seed, setSeed] = useState(1)
   const [areaWidth, setAreaWidth] = useState(0)
+  // Room from the area's top to the bottom of the screen, less a fixed bottom nav (phones): a round fits without scrolling
+  const [maxHeight, setMaxHeight] = useState(0)
   const areaRef = useRef(null)
+  const measureRef = useRef(null)
 
   useLayoutEffect(() => {
     const el = areaRef.current
     if (!el) return undefined
-    const measure = () => setAreaWidth(el.clientWidth)
-    measure()
-    if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', measure)
-      return () => window.removeEventListener('resize', measure)
+    const measure = () => {
+      setAreaWidth(el.clientWidth)
+      const top = el.getBoundingClientRect().top + window.scrollY
+      let navH = 0
+      for (const nav of document.querySelectorAll('nav')) {
+        const r = nav.getBoundingClientRect()
+        // a bar pinned to the bottom edge (not a full-screen menu)
+        const bar = r.height > 0 && r.height < window.innerHeight / 3 && r.bottom >= window.innerHeight - 1
+        if (bar && getComputedStyle(nav).position === 'fixed') navH = Math.max(navH, r.height)
+      }
+      setMaxHeight(Math.max(200, window.innerHeight - navH - top - 8))
     }
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    return () => ro.disconnect()
+    measureRef.current = measure
+    measure()
+    window.addEventListener('resize', measure)
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    ro?.observe(el)
+    ro?.observe(document.body) // content above the area can load after it and push it down
+    return () => { window.removeEventListener('resize', measure); ro?.disconnect() }
   }, [])
 
   useEffect(() => {
@@ -85,8 +98,15 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
     setSolved(false)
   }, [puzzle.puzzleId])
 
+  // Measure again once the round has rendered: the area's top can still move while the page settles
+  useEffect(() => {
+    const t = setTimeout(() => measureRef.current?.(), 250)
+    return () => clearTimeout(t)
+  }, [puzzle.puzzleId, balloons.length])
+
   // Popped balloons leave their cell empty: the others do not move
-  const layout = useMemo(() => layoutBalloons(balloons.length, areaWidth, seed), [balloons.length, areaWidth, seed])
+  const layout = useMemo(() => layoutBalloons(balloons.length, areaWidth, seed, maxHeight), [balloons.length, areaWidth, seed, maxHeight])
+  const { pillH, stringH, float } = layout.size
 
   const findPairIndex = (w1, w2) => {
     return pairs.findIndex(
@@ -135,12 +155,15 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3 sm:space-y-5">
       <PuzzleTimer timerStr={puzzle.timer || '2:00'} onTimeUp={handleTimeUp} paused={solved} />
 
       <div className="text-center space-y-1">
         <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">
           Pop the Antonyms
+          <span className="normal-case tracking-normal text-white/70" data-testid="balloon-progress">
+            {' '}· {Math.floor(popped.size / 2)} / {pairs.length} pairs found
+          </span>
         </p>
         <p className="text-white/60 text-sm">Tap pairs of opposite words to pop them</p>
       </div>
@@ -149,6 +172,8 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
       <div
         ref={areaRef}
         data-testid="balloon-area"
+        data-max-height={Math.round(maxHeight)}
+        data-grid={`${layout.size.name} ${layout.cols}x${layout.rows}`}
         className="relative bg-white/5 rounded-2xl overflow-hidden"
         style={{ height: areaWidth ? layout.height : 300 }}
       >
@@ -167,7 +192,7 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
                 animate={{
                   scale: isWrong ? [1, 1.1, 0.9, 1] : 1,
                   opacity: 1,
-                  y: [0, -8, 0],
+                  y: [0, -float, 0],
                 }}
                 exit={{ scale: 0, opacity: 0, transition: { duration: 0.3 } }}
                 transition={{
@@ -179,24 +204,31 @@ export default function AntonymBalloonPuzzle({ puzzle, onAnswer }) {
                 style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
               >
                 <div
-                  className={`flex items-center justify-center px-1 rounded-2xl bg-gradient-to-b ${balloon.color} text-white font-bold shadow-lg transition-all ${
-                    balloon.word.length > 10 ? 'text-[10px]' : balloon.word.length > 7 ? 'text-xs' : 'text-sm'
-                  } leading-tight text-center ${isSelected ? 'ring-3 ring-white scale-110' : ''} ${isWrong ? 'ring-3 ring-red-400' : ''}`}
-                  style={{ height: PILL_H, overflowWrap: 'break-word' }}
+                  className={`flex items-center justify-center px-1 rounded-2xl bg-gradient-to-b ${balloon.color} text-white font-bold transition-all leading-tight text-center ${
+                    isSelected ? 'scale-110' : ''
+                  }`}
+                  style={{
+                    height: pillH,
+                    fontSize: fontPxFor(balloon.word, box.w),
+                    overflowWrap: 'break-word',
+                    // Selected: a white ring inside a dark ring, readable on every balloon colour and background; wrong pair: red
+                    boxShadow: isWrong
+                      ? '0 0 0 3px #f87171, 0 0 0 5px rgba(17, 24, 39, 0.9)'
+                      : isSelected
+                        ? '0 0 0 3px #ffffff, 0 0 0 5px rgba(17, 24, 39, 0.9)'
+                        : '0 6px 12px -4px rgba(0, 0, 0, 0.35)',
+                  }}
                 >
                   <span className="line-clamp-2">{balloon.word}</span>
                 </div>
                 {/* Balloon string */}
-                <div className="w-px mx-auto bg-white/30" style={{ height: STRING_H }} />
+                <div className="w-px mx-auto bg-white/30" style={{ height: stringH }} />
               </motion.button>
             )
           })}
         </AnimatePresence>
       </div>
 
-      <div className="text-center text-white/50 text-sm">
-        {Math.floor(popped.size / 2)} / {pairs.length} pairs found
-      </div>
     </div>
   )
 }

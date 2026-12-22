@@ -68,6 +68,21 @@ test('find_differences: stored per half, mapped onto the whole picture like the 
   assert.equal(V.hitDifference(m, far.x, far.y, []).id, far.id)
 })
 
+test('find_differences: generated Medium/Hard rows give each difference its own tap area', () => {
+  for (const [difficulty, min] of [['medium', 5], ['hard', 7]]) {
+    const row = rows[`find_differences:${difficulty}`]
+    assert.ok(row, `fixture for ${difficulty}`)
+    const m = V.normalizeFindDifferences(row)
+    assert.ok(m.targets.length >= min, `${difficulty} has at least ${min} differences`)
+    for (const t of m.targets) {
+      assert.ok(t.x > 50 && t.x < 100, 'on the right half')
+      assert.equal(V.hitDifference(m, t.x, t.y, [])?.id, t.id, 'a tap on a difference finds that difference')
+    }
+    // A tap on the matching spot of the left picture finds nothing (the phone only counts taps on the right half).
+    assert.equal(V.hitDifference(m, m.targets[0].x - 50, m.targets[0].y, []), null)
+  }
+})
+
 test('scores are the phone formulas', () => {
   assert.equal(V.scoreFindObject(3, 3, 2, 1), 100 - 4 - 3)
   assert.equal(V.scoreFindObject(0, 3, 50, 0), 0)
@@ -124,7 +139,8 @@ test('levels: Easy/Medium/Hard ask for those rows, Expert and Master play the ha
   assert.deepEqual(V.serverDifficultiesFor('find_object', 3), ['hard', 'medium', 'easy'])
   assert.deepEqual(V.serverDifficultiesFor('waldopuzzle', 5), ['hard', 'medium', 'easy'])
   assert.deepEqual(V.serverDifficultiesFor('imagematch', 4), ['medium', 'easy'])
-  assert.deepEqual(V.serverDifficultiesFor('find_differences', 3), ['easy'])
+  assert.deepEqual(V.serverDifficultiesFor('find_differences', 3), ['hard', 'medium', 'easy'])
+  assert.deepEqual(V.serverDifficultiesFor('find_differences', 2)[0], 'medium')
   assert.deepEqual([1, 2, 3, 4, 5].map((l) => V.levelSettings(l).maxHints), [3, 3, 3, 1, 0])
   assert.deepEqual([1, 2, 3, 4, 5].map((l) => V.levelSettings(l).timeScale), [1, 1, 1, 0.75, 0.5])
   assert.equal(V.levelOf({ difficulty: 4 }), 4)

@@ -267,7 +267,8 @@ test('every tutorial outside the public catalog is keyed by a PuzzleRenderer key
   }
   assert.equal(tutorialSlugFor('math', R.typeMap), 'trivia')
   assert.equal(tutorialSlugFor('oddoneout', R.typeMap), 'trivia')
-  assert.equal(tutorialSlugFor('geography_cities', R.typeMap), 'trivia')
+  assert.equal(tutorialSlugFor('geography_cities', R.typeMap), 'geographycities')
+  assert.equal(tutorialSlugFor('geography_countries', R.typeMap), 'geographycountries')
   assert.equal(tutorialSlugFor('multiplechoice', R.typeMap), 'trivia')
   assert.equal(tutorialSlugFor('daily', R.typeMap), 'trivia')
   assert.equal(tutorialSlugFor('synonyms', R.typeMap), 'synonymgrouping')

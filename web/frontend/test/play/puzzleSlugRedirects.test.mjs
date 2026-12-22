@@ -23,9 +23,9 @@ const SERVER_ONLY = new Set(['trivia', 'qa', 'anagram', 'antonymballoon', 'synon
 // Server-only names that are not home-page tiles but do get puzzles (the live sweep of every /puzzle name, signed in,
 // 2026-12-21, loaded each of these). Add a name here only after checking it loads on the live site.
 const SERVED_WITHOUT_TILE = new Set(['storypuzzle', 'jumble', 'math', 'oddoneout'])
-// Pending: still show the fallback, deliberately not redirected because their Android world-map games are being ported to
-// the web under these names. Remove each from here when its game ships.
-const PENDING_PORT = new Set(['geography_cities', 'geography_countries'])
+// Pending: names that still show the fallback because their Android game is being ported to the web under that name.
+// Remove each from here when its game ships. (geography_cities and geography_countries shipped: mathgeo/registry.jsx.)
+const PENDING_PORT = new Set([])
 
 test('each dead name goes to the closest game or page, query kept', () => {
   const cases = {
@@ -38,8 +38,8 @@ test('each dead name goes to the closest game or page, query kept', () => {
   }
   for (const [from, to] of Object.entries(cases)) assert.equal(puzzleRedirectPath(from), to, from)
   assert.equal(puzzleRedirectPath('multiplechoice', '?difficulty=hard'), '/puzzle/trivia?difficulty=hard')
-  assert.equal(puzzleRedirectPath('geography_cities'), null, 'pending its map game port')
-  assert.equal(puzzleRedirectPath('geography_countries'), null, 'pending its map game port')
+  assert.equal(puzzleRedirectPath('geography_cities'), null, 'its own map game (home tile)')
+  assert.equal(puzzleRedirectPath('geography_countries'), null, 'its own map game (home tile)')
   assert.equal(puzzleRedirectPath('riddles'), null)
   assert.equal(puzzleRedirectPath('imagepuzzle'), null)
   assert.equal(canonicalPuzzleSlug('constructor'), null, 'object prototype keys are not redirects')
