@@ -40,15 +40,21 @@ test('scene games are solvable: tapping each target where it is stored finds exa
   }
 })
 
-test('find_object: the phone tolerance and the neighbouring-cell rule', () => {
-  const t = { tolerance: 23, size: 'medium', confidence: 'excellent', totalInstances: 1 }
-  assert.equal(V.findObjectTolerance(t), 31)
-  assert.equal(V.findObjectTolerance({ ...t, size: 'large', confidence: 'fair', totalInstances: 2 }), 34)
-  const m = { grid: { rows: 6, cols: 8 }, targets: [{ id: 'a', x: 10, y: 10, tolerance: 5, size: 'small', confidence: 'good', totalInstances: 1, instances: [{ x: 10, y: 10 }] }] }
+test('find_object: judged by distance in the picture only; no grid-neighbour rule; the click point is returned', () => {
+  const m = { grid: { rows: 6, cols: 8 }, targets: [
+    { id: 'a', x: 10, y: 10, instances: [{ x: 10, y: 10 }] },
+    { id: 'b', x: 30, y: 10, instances: [{ x: 30, y: 10 }] },
+  ] }
+  assert.equal(V.FIND_OBJECT_RADIUS, 12)
+  assert.deepEqual(V.hitFindObject(m, 14, 13), { id: 'a', d: 5, x: 14, y: 13 }, 'on the object: found, marker at the click')
+  assert.equal(V.hitFindObject(m, 21, 21), null, 'the neighbouring grid cell no longer counts (15.6 away)')
   assert.equal(V.hitFindObject(m, 90, 90), null, 'far away misses')
-  assert.equal(V.hitFindObject(m, 20, 20)?.id, 'a', 'neighbouring cell counts')
-  assert.equal(V.hitFindObject(m, 40, 10), null, 'two cells away and outside tolerance misses')
-  assert.equal(V.hitFindObject(m, 10, 10, ['a']), null, 'already found')
+  assert.equal(V.hitFindObject(m, 22, 10)?.id, 'b', 'between two objects the nearer one wins')
+  assert.equal(V.hitFindObject(m, 10, 10, ['a']), null, 'already found, and b is 20 away')
+  // Distances are in the picture's own pixels: 13 percent down a 2:1 picture is 6.5 percent of its longer side.
+  assert.equal(V.hitFindObject(m, 10, 23), null, '13 down a square picture misses')
+  assert.equal(V.hitFindObject(m, 10, 23, [], { w: 1000, h: 500 })?.id, 'a', '13 down a 2:1 picture is found')
+  assert.equal(V.hitFindObject(m, 10, 23, [], { w: 1024, h: 1024 }), null, 'natural size of a square file: same as percent')
 })
 
 test('waldo: within 8 percent or within 2 grid cells; the nearest target wins', () => {
@@ -151,7 +157,7 @@ test('levels: Easy/Medium/Hard ask for those rows, Expert and Master play the ha
 
 test('source: asks the phone endpoint at the level difficulty, skips unplayable rows, falls back to a difficulty that has rows', async () => {
   const calls = []
-  const good = rows['find_object:hard']
+  const good = rows['waldopuzzle:hard'] || rowsOf('waldopuzzle')[0]
   const responses = { hard: [{ success: true, puzzleData: { puzzleId: 'bad', question: '{}' } }, { success: true, puzzleData: good }] }
   const fetchImpl = async (url) => {
     calls.push(url)
@@ -159,15 +165,47 @@ test('source: asks the phone endpoint at the level difficulty, skips unplayable 
     const body = (responses[d] || []).shift() || { success: false }
     return { ok: true, json: async () => body }
   }
-  const p = await nextVisualPuzzle('find_object', 4, fetchImpl)
+  const p = await nextVisualPuzzle('waldopuzzle', 4, fetchImpl)
   assert.equal(p.puzzleId, good.puzzleId)
   assert.equal(p.difficulty, 4, 'the page level travels with the puzzle')
   assert.equal(p.serverDifficulty, 'hard')
-  assert.ok(calls.every((u) => u.includes('/fetch-next-puzzle-ios/find_object?difficulty=')))
+  assert.ok(calls.every((u) => u.includes('/fetch-next-puzzle-ios/waldopuzzle?difficulty=')))
 
   const none = async (url) => ({ ok: !url.includes('hard'), status: 404, json: async () => ({ success: false }) })
   assert.equal(await nextVisualPuzzle('waldopuzzle', 3, none), null)
   assert.equal(await nextVisualPuzzle('trivia', 1, fetchImpl), null, 'only picture games')
   const thrower = async () => { throw new Error('offline') }
   assert.equal(await nextVisualPuzzle('imagematch', 1, thrower), null)
+})
+
+test('find_object plays only the verified rows, never the server, every one once before repeats', async () => {
+  const { verifiedFindObjectRows, verifiedFindObjectPuzzle, FIND_OBJECT_BAG_KEY } = await import('../../src/components/puzzles/visual/visualSource.js')
+  const rowsV = verifiedFindObjectRows()
+  assert.ok(rowsV.length >= 15, `verified pool size ${rowsV.length}`)
+  assert.equal(new Set(rowsV.map((r) => r.puzzleId)).size, rowsV.length, 'distinct puzzles')
+  assert.equal(new Set(rowsV.map((r) => r.imageUrl)).size, rowsV.length, 'distinct pictures')
+  for (const r of rowsV) {
+    assert.ok(Number.isInteger(r.rowId) && r.imageUrl.startsWith('https://uujjodxicvifmiwlimob.supabase.co/storage/'), `row ${r.rowId}`)
+    assert.ok(r.objects.length >= 3)
+    for (const o of r.objects) assert.ok(o.x >= 0 && o.x <= 100 && o.y >= 0 && o.y <= 100 && o.name, `${r.rowId} ${o.name}`)
+    for (const a of r.objects) for (const o of r.objects) if (a !== o) assert.ok(Math.hypot(a.x - o.x, a.y - o.y) >= V.FIND_OBJECT_RADIUS, `${r.rowId}: ${a.name} and ${o.name} too close to tell apart`)
+  }
+  const store = new Map(); const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) }
+  const calls = []
+  const fetchImpl = async (u) => { calls.push(u); return { ok: false } }
+  const seen = new Set()
+  for (let i = 0; i < rowsV.length; i++) {
+    const p = await nextVisualPuzzle('find_object', 1 + (i % 5), fetchImpl, storage)
+    assert.ok(p.verified && p.puzzleType === 'find_object')
+    const m = V.normalizeFindObject(p)
+    assert.ok(m, 'playable')
+    // solvable: a click on each stored point finds exactly that object
+    const found = []
+    for (const t of m.targets) { const h = V.hitFindObject(m, t.x, t.y, found, { w: 1024, h: 1024 }); assert.equal(h?.id, t.id); found.push(h.id) }
+    seen.add(p.puzzleId)
+  }
+  assert.equal(seen.size, rowsV.length, 'each verified puzzle once per round')
+  assert.deepEqual(calls, [], 'no server call for find_object')
+  assert.ok(store.has(FIND_OBJECT_BAG_KEY))
+  assert.equal(verifiedFindObjectPuzzle(2, storage, []), null, 'an empty list gives nothing (never a server row)')
 })

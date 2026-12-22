@@ -5,6 +5,7 @@ import { Lightbulb, Check } from 'lucide-react'
 import { PuzzleDataProblem } from '../PuzzleFallback'
 import { SCENE, levelOf, levelSettings } from './visualLogic.js'
 import { useCountdown, Clock, PictureFailed, Summary } from './visualCommon.jsx'
+import { clientToImagePercent, imagePercentToBoxPercent } from './pictureGeometry.js'
 
 const HINT_MS = 4000
 
@@ -17,6 +18,7 @@ export default function TapSceneGame({ type, puzzle, onAnswer }) {
 
 function Scene({ type, rules, model, level, onAnswer }) {
   const settings = levelSettings(level)
+  const isDiff = type === 'find_differences'
   const total = model.targets.length
   const timeLimit = Math.max(10, Math.round(model.timeLimit * settings.timeScale))
   const [loaded, setLoaded] = useState(false)
@@ -27,6 +29,7 @@ function Scene({ type, rules, model, level, onAnswer }) {
   const [hint, setHint] = useState(null)          // target shown by the hint marker
   const [miss, setMiss] = useState(null)          // last wrong tap, flashed briefly
   const [done, setDone] = useState(null)          // { passed, score, secondsLeft }
+  const [box, setBox] = useState(null)            // { w, h, nw, nh }: the <img> box and the picture's natural size
   const imgRef = useRef(null)
   const foundIds = found.map((f) => f.id)
 
@@ -51,16 +54,34 @@ function Scene({ type, rules, model, level, onAnswer }) {
     return () => clearTimeout(id)
   }, [miss])
 
+  // The <img> box and the picture's natural size, kept current so markers can be placed over the drawn picture.
+  const measure = useCallback(() => {
+    const img = imgRef.current
+    if (!img || !img.naturalWidth) return
+    const r = img.getBoundingClientRect()
+    setBox({ w: r.width, h: r.height, nw: img.naturalWidth, nh: img.naturalHeight })
+  }, [])
+  useEffect(() => {
+    if (!loaded) return undefined
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [loaded, measure])
+
   const onTap = (e) => {
     if (done || !loaded) return
-    const r = imgRef.current?.getBoundingClientRect()
-    if (!r || r.width === 0) return
-    const x = ((e.clientX - r.left) / r.width) * 100
-    const y = ((e.clientY - r.top) / r.height) * 100
-    if (x < 0 || x > 100 || y < 0 || y > 100) return
-    const hit = rules.hit(model, x, y, foundIds)
+    const img = imgRef.current
+    if (!img) return
+    // Click -> percent of the picture file, measured on the drawn picture (letterbox bands excluded).
+    const p = clientToImagePercent(e.clientX, e.clientY, img.getBoundingClientRect(), img.naturalWidth, img.naturalHeight)
+    if (!p) return
+    const { x, y } = p
+    const hit = rules.hit(model, x, y, foundIds, { w: img.naturalWidth, h: img.naturalHeight })
     if (hit) {
-      const next = [...found, { id: hit.id, x: hit.x, y: hit.y }]
+      // Find Object and Find It mark the spot that was clicked (as the phone does). Find Differences marks the stored
+      // difference on both halves of the picture.
+      const at = isDiff ? { x: hit.x, y: hit.y } : { x, y }
+      const next = [...found, { id: hit.id, ...at }]
       setFound(next)
       if (hint?.id === hit.id) setHint(null)
       if (next.length >= total) finish(next.length, left)
@@ -80,10 +101,12 @@ function Scene({ type, rules, model, level, onAnswer }) {
 
   if (failed) return <PictureFailed onSkip={() => onAnswer(false, 'Picture did not load')} />
 
-  const isDiff = type === 'find_differences'
-  const marker = (x, y, cls, key, label) => (
-    <span key={key} aria-label={label} className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none ${cls}`} style={{ left: `${x}%`, top: `${y}%` }} />
-  )
+  // Picture percent -> percent of the <img> box (they differ only if the box is letterboxed).
+  const place = (x, y) => (box ? imagePercentToBoxPercent(x, y, box.w, box.h, box.nw, box.nh) : { x, y })
+  const marker = (x, y, cls, key, label) => {
+    const at = place(x, y)
+    return <span key={key} aria-label={label} className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none ${cls}`} style={{ left: `${at.x}%`, top: `${at.y}%` }} />
+  }
   // A difference is drawn on both halves of the picture, like the phone.
   const mirrored = (x) => (x >= 50 ? x - 50 : x + 50)
   const missed = done ? model.targets.filter((t) => !foundIds.includes(t.id)) : []
@@ -117,8 +140,10 @@ function Scene({ type, rules, model, level, onAnswer }) {
             draggable={false}
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
-            className="block max-w-full h-auto max-h-[62vh] rounded-xl cursor-crosshair"
-            style={{ aspectRatio: `${model.imageWidth} / ${model.imageHeight}` }}
+            className="block max-w-full w-auto h-auto max-h-[62vh] object-contain rounded-xl cursor-crosshair"
+            // The picture keeps its own shape. The rows' imageWidth/imageHeight are not used for layout: every Find Object
+            // row says 1024x512 for a 1024x1024 file, which squashed the picture to half height.
+            style={loaded ? undefined : { minWidth: '12rem', minHeight: '12rem' }}
           />
           {!loaded && <p className="absolute inset-0 flex items-center justify-center text-white/70 text-sm">Loading picture...</p>}
           {isDiff && loaded && <span className="absolute top-0 bottom-0 left-1/2 w-px bg-white/30 pointer-events-none" />}
@@ -128,9 +153,10 @@ function Scene({ type, rules, model, level, onAnswer }) {
               {isDiff && marker(mirrored(f.x), f.y, 'w-9 h-9 border-[3px] border-green-400/70', `fm-${f.id}`, 'Found')}
             </span>
           ))}
-          {found.map((f) => (
-            <Check key={`c-${f.id}`} size={16} className="absolute -translate-x-1/2 -translate-y-1/2 text-green-300 pointer-events-none" style={{ left: `${f.x}%`, top: `${f.y}%` }} />
-          ))}
+          {found.map((f) => {
+            const at = place(f.x, f.y)
+            return <Check key={`c-${f.id}`} size={16} className="absolute -translate-x-1/2 -translate-y-1/2 text-green-300 pointer-events-none" style={{ left: `${at.x}%`, top: `${at.y}%` }} />
+          })}
           {hint && marker(hint.x, hint.y, 'w-12 h-12 border-[3px] border-yellow-300 bg-yellow-300/25 animate-pulse', 'hint', 'Hint')}
           {miss && marker(miss.x, miss.y, 'w-6 h-6 border-2 border-red-400 bg-red-400/30', `m-${miss.k}`, 'Miss')}
           {missed.map((t) => marker(t.x, t.y, 'w-10 h-10 border-[3px] border-dashed border-yellow-300', `x-${t.id}`, `Missed: ${t.name || t.description}`))}
