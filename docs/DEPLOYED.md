@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## 2026-12-22 04:33 UTC Web: quiz-web-frontend v114 (PR #310, main f4a3bff)
+- v113 -> v114 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean clone of origin/main f4a3bff (no local changes, HEAD == origin/main at deploy time), under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAE0E0EB9AVBJC107V9VA992`. `web/` tree 7ee876e at f4a3bff. The live index bundle (`index-Bgmw_H9f.js`) contains the new `balloon-area` code. v115 (#309, main 461d5c7) was deployed later on top of this and still contains it.
+- Pop the Antonyms (/puzzle/antonyms): each balloon now gets its own grid cell with a seeded offset inside it (`antonymBalloonLayout.js`, the same approach as the phone's grid). Before, balloons sat at random % positions with no collision check. Frontend only.
+- Live bounding-box check before (v113, 5 rounds per level and size): Easy 18 overlaps at 1280x800 and 37 at 390x844, Hard 111 and 188; matching pairs were stacked in most rounds; 8 balloons were outside the area on the phone. After (10 rounds each, Easy and Hard, at 1280x800, 390x844 and 360x740): 0 overlaps, 0 outside the area, every pair popped in every round, 0 page errors, alerts Worker blocked. Tests: 715/715 frontend, new test/word/antonymBalloonLayout.test.mjs 5/5.
+- Rollback: `flyctl releases rollback 113 -a quiz-web-frontend` (this also drops anything deployed after v114).
+
 ## 2026-12-22 04:38 UTC Web + data: quiz-web-frontend v115 (PR #309, main 461d5c7)
 - v114 -> v115 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main 461d5c7, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAE0N6WAQ2M2M3DP0ME8BR62`. `web/` tree 31bc297 at 461d5c7, which is origin/main's tip. It includes #310 (deployed as v114 by another session). No secret, no migration, no Firestore change.
 - #309: the web game now asks for Medium and Hard Find Differences rows (`visualLogic.js`); before this, every level fell back to Easy. Adds `tools/find-differences/` (local Pillow generator, validator, preview sheets, insert/rollback SQL).
