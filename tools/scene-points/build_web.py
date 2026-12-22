@@ -1,6 +1,6 @@
 """Write web/frontend/src/components/puzzles/visual/scenePoints.js from the accepted detections.
 
-usage: build_web.py <detections.acc.json> <hand16.json> <out scenePoints.js>
+usage: build_web.py <detections.acc.json> <hand16.json> <out scenePoints.js> [composed rows.json ...]
   detections.acc.json: final.json from finalize.py (accept3.py output of both games, minus hand rejects) ([{type, difficulty, url, theme, objs: [{id, name, points, score}]}])
   hand16.json: the 16 Find Object rows checked by eye on 2026-12-21 (rowId, puzzleId, theme, imageUrl, timeLimit, objects
                [{id, name, x, y}]); included as source "hand" unless the detector accepted the same picture.
@@ -40,6 +40,14 @@ for h in hand:
         'timeLimit': h['timeLimit'], 'source': 'hand',
         'objects': [{'id': o['id'], 'name': o['name'], 'points': [[r2(o['x']), r2(o['y'])]]} for o in h['objects']],
     })
+for f in sys.argv[4:]:  # composed pictures (gen/gen_sql.py rows.json with the inserted row ids added as "id")
+    for c in json.load(open(f)):
+        q = json.loads(c['question'])
+        out['find_object'].append({
+            'rowId': c['id'], 'puzzleId': c['puzzleid'], 'difficulty': c['difficulty'], 'theme': q['theme'], 'imageUrl': q['imageUrl'],
+            'timeLimit': q['timeLimit'], 'source': 'composed',
+            'objects': [{'id': o['id'], 'name': o['name'], 'points': [[r2(o['x']), r2(o['y'])]]} for o in q['objectsToFind']],
+        })
 for k in out:
     out[k].sort(key=lambda e: (e['difficulty'], e['rowId']))
 counts = {k: {d: sum(1 for e in v if e['difficulty'] == d) for d in ('easy', 'medium', 'hard')} for k, v in out.items()}
@@ -49,7 +57,8 @@ header = f"""// Find Object and Find It pictures whose answer points are trusted
 // about 200 look-alike names; a picture is here only when every named object was found with a clear score, no look-alike
 // or other name scored higher on the same spot, there was no near-tie elsewhere in the picture, and no two names are
 // closer than 12 percent (source "owlv2"); pictures rejected by eye are left out. Source "hand": 16 Find Object rows
-// checked by eye on 2026-12-21.
+// checked by eye on 2026-12-21. Source "composed": Find Object Medium/Hard pictures composed from Noto Emoji 3D sprites
+// (Apache 2.0) on 2026-12-22, each target's point recorded where it was placed and confirmed by the same detector.
 // rowId / puzzleId: the picture's first row in Supabase table puzzles. Counts: {json.dumps(counts)}
 export default """
 Path(sys.argv[3]).write_text(header + json.dumps(out, separators=(',', ':')).replace('},{', '},\n{') + '\n')
