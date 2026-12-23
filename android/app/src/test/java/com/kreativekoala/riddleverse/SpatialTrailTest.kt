@@ -344,7 +344,9 @@ class SpatialTrailTest {
     @Test fun completionNoteIsOneShot() {
         assertNull(TrailCompletionNote.take())
         TrailCompletionNote.set(4)
+        assertEquals(4, TrailCompletionNote.peek())
         assertEquals(4, TrailCompletionNote.take())
+        assertNull(TrailCompletionNote.peek())
         assertNull(TrailCompletionNote.take())
         TrailCompletionNote.set(0)
         assertEquals(0, TrailCompletionNote.take())

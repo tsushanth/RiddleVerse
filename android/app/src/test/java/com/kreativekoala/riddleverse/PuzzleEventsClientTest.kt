@@ -27,6 +27,17 @@ class PuzzleEventsClientTest {
         assertTrue(b.startsWith("""{"installId":"inst-1","platform":"android","appVersion":"1.2.3","events":[{"type":"complete","puzzleType":"sudoku","difficulty":"hard","sessionId":"s1","durationMs":5000,"score":7,"moves":3,"hintsUsed":1,"mistakes":2,"ts":$now}]}"""))
     }
 
+    @Test fun completeKeepsOnlyKnownReasonCodes() {
+        val c = client()
+        c.enqueue(ev("complete", "trail", err = TrailCompletionNote.REASON_UNCOVERED).copy(mistakes = 4))
+        c.enqueue(ev("complete", "trail", err = "free text from somewhere"))
+        c.enqueue(ev("start", "trail", err = TrailCompletionNote.REASON_UNCOVERED))
+        assertEquals(3, c.flush())
+        val b = sent[0].first
+        assertTrue(b, b.contains(""""mistakes":4,"errorMessage":"trail_finished_uncovered""""))
+        assertEquals(b, 1, Regex("errorMessage").findAll(b).count())
+    }
+
     @Test fun testLabDevicesSaySo() {
         val lab = PuzzleEventsClient("inst-1", "1.2.3", send = { b, t -> sent += b to t; status }, clock = { now }, testLab = true)
         lab.enqueue(ev()); lab.flush()
@@ -131,6 +142,26 @@ class PuzzleEventsClientTest {
         val c = client(); c.enqueue(ev()); enabled = false
         assertEquals(0, c.flush()); assertTrue(sent.isEmpty()); assertEquals(0, c.size)
         assertFalse(c.enqueue(ev())); assertEquals(0, c.size)
+    }
+
+    @Test fun trackerFinishCarriesMistakesAndReason() {
+        val t = PuzzleSessionTracker { now }
+        t.start("t1", "trail", "medium")
+        val f = t.finish("t1", "trail", "medium", true, 45, mistakes = 3, reason = "trail_finished_uncovered")!!
+        assertEquals("complete", f.type); assertEquals(3, f.mistakes); assertEquals("trail_finished_uncovered", f.errorMessage)
+        t.start("t2", "sudoku", "easy")
+        val g = t.finish("t2", "sudoku", "easy", true, 90)!!
+        assertNull(g.mistakes); assertNull(g.errorMessage)    // other games: unchanged
+    }
+
+    @Test fun trackerFinishCarriesMistakesAndReason() {
+        val t = PuzzleSessionTracker { now }
+        t.start("t1", "trail", "medium")
+        val f = t.finish("t1", "trail", "medium", true, 45, mistakes = 3, reason = TrailCompletionNote.REASON_UNCOVERED)!!
+        assertEquals("complete", f.type); assertEquals(3, f.mistakes); assertEquals("trail_finished_uncovered", f.errorMessage)
+        t.start("t2", "sudoku", "easy")
+        val g = t.finish("t2", "sudoku", "easy", true, 90)!!
+        assertNull(g.mistakes); assertNull(g.errorMessage)    // other games: unchanged
     }
 
     @Test fun trackerPairsStartCompleteAbandon() {

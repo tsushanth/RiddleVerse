@@ -564,4 +564,8 @@ object TrailCompletionNote {
     @Volatile private var uncovered: Int = -1
     fun set(uncoveredSquares: Int) { uncovered = uncoveredSquares.coerceAtLeast(0) }
     fun take(): Int? { val u = uncovered; uncovered = -1; return if (u >= 0) u else null }
+    /** Reads without clearing (the puzzle event is sent before the view model takes the note). */
+    fun peek(): Int? = uncovered.takeIf { it >= 0 }
+    /** Reason sent on the puzzle "complete" event when the line was finished with squares uncovered. */
+    const val REASON_UNCOVERED = "trail_finished_uncovered"
 }

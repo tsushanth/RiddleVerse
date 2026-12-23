@@ -96,11 +96,16 @@ object PuzzleEvents {
     /**
      * `complete` or `fail`. Reported when a word game shows its result, and again through PuzzleCompletionHandler on
      * Continue (which is the only report for the other games); the second report of one result is dropped.
+     * [mistakes] / [reason] are optional detail on the same event (stored as mistakes / error_message). Trail sends the
+     * uncovered squares of a finished line, and reason "trail_finished_uncovered" when the line was not perfect.
      */
-    fun puzzleFinished(puzzle: Puzzle?, fallbackType: String?, success: Boolean, score: Int) = guarded {
+    fun puzzleFinished(
+        puzzle: Puzzle?, fallbackType: String?, success: Boolean, score: Int,
+        mistakes: Int? = null, reason: String? = null
+    ) = guarded {
         InAppUpdate.noteGameEnded() // a calm moment for the optional update prompt, taken up when Home is back in front
         val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
-        val event = tracker.finish(key, type, diff, success, score) ?: return@guarded
+        val event = tracker.finish(key, type, diff, success, score, mistakes, reason) ?: return@guarded
         emit(event)
         if (success) Funnel.log("first_puzzle_completed")
     }

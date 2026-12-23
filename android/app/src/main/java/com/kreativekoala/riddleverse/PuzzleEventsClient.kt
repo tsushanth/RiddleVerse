@@ -47,6 +47,8 @@ class PuzzleEventsClient(
         const val MAX_ERROR_CHARS = 300
         /** Sharing and Telegram-promo events. share_sent needs a real puzzle type; deeplink_open may use "app"; telegram_cta is always "app". */
         val CHANNEL_TYPES = setOf("share_sent", "deeplink_open", "telegram_cta")
+        /** Fixed reason codes a "complete" event may carry in errorMessage (no free text). */
+        val FINISH_REASONS = setOf(TrailCompletionNote.REASON_UNCOVERED)
         private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES
         private val CHANNEL = Regex("^[a-z0-9_]{1,24}$")
         fun sanitizeChannel(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { CHANNEL.matches(it) }
@@ -146,7 +148,12 @@ class PuzzleEventsClient(
                     moves = event.moves?.coerceAtLeast(0),
                     hintsUsed = event.hintsUsed?.coerceAtLeast(0),
                     mistakes = event.mistakes?.coerceAtLeast(0),
-                    errorMessage = if (type == "error") sanitizeError(event.errorMessage) else null,
+                    // free text only on "error"; a "complete" may carry one of the fixed reason codes, nothing else
+                    errorMessage = when (type) {
+                        "error" -> sanitizeError(event.errorMessage)
+                        "complete" -> event.errorMessage?.takeIf { it in FINISH_REASONS }
+                        else -> null
+                    },
                     channel = if (channelType) sanitizeChannel(event.channel) else null
                 ).let {
                     if (funnel) it.copy(
@@ -245,7 +252,10 @@ class PuzzleSessionTracker(private val clock: () -> Long = { System.currentTimeM
     }
 
     @Synchronized
-    fun finish(key: String, puzzleType: String, difficulty: String?, success: Boolean, score: Int?): PuzzleEvent? {
+    fun finish(
+        key: String, puzzleType: String, difficulty: String?, success: Boolean, score: Int?,
+        mistakes: Int? = null, reason: String? = null
+    ): PuzzleEvent? {
         if (ended.size > 50) ended.clear()
         if (!ended.add(key)) return null
         val s = active.remove(key)
@@ -253,7 +263,7 @@ class PuzzleSessionTracker(private val clock: () -> Long = { System.currentTimeM
         return PuzzleEvent(
             if (success) "complete" else "fail", puzzleType, difficulty,
             s?.id ?: PuzzleEventsClient.newId(),
-            durationMs = s?.let { now - it.startedAt }, score = score, ts = now
+            durationMs = s?.let { now - it.startedAt }, score = score, mistakes = mistakes, errorMessage = reason, ts = now
         )
     }
 
