@@ -80,9 +80,16 @@ object RatingMoments {
     private const val K_SETTLED = "ask_settled"
     private const val K_YIELDS = "reminder_yields"
 
-    /** From RatingKit's event listener (AppStartup). */
+    /** From RatingKit's event listener (AppStartup), which runs on the main thread: the write goes to the startup thread. */
     fun onRatingEvent(context: Context, e: RatingEvent) {
-        if (settlesAsk(e)) context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(K_SETTLED, true).apply()
+        if (!settlesAsk(e)) return
+        val app = context.applicationContext
+        AppStartup.post { markAskSettled(app) }
+    }
+
+    /** Records that the ask is settled for this install (no more held-back offers). Disk: call off the main thread. */
+    fun markAskSettled(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(K_SETTLED, true).apply()
     }
 
     /**

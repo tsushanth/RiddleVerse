@@ -40,7 +40,9 @@ class RatingFirstTest {
     }
 
     @Test fun anAskSettlesIt() {
-        RatingMoments.onRatingEvent(ctx, RatingEvent.AskAttempted(Source.TRACK_ACTION, 1))
+        assertTrue(RatingMoments.settlesAsk(RatingEvent.AskAttempted(Source.TRACK_ACTION, 1)))
+        assertTrue(RatingMoments.settlesAsk(RatingEvent.FlowResult(Source.TRACK_ACTION, 1500, true)))
+        RatingMoments.markAskSettled(ctx)
         assertFalse(RatingMoments.takeReminderYield(ctx, true))
     }
 
@@ -48,7 +50,7 @@ class RatingFirstTest {
         for (r in listOf(BlockReason.COOLDOWN, BlockReason.MAX_ATTEMPTS, BlockReason.RETRY_LATER)) {
             assertTrue(RatingMoments.settlesAsk(RatingEvent.Blocked(Source.TRACK_ACTION, r)))
         }
-        RatingMoments.onRatingEvent(ctx, RatingEvent.Blocked(Source.TRACK_ACTION, BlockReason.COOLDOWN))
+        RatingMoments.markAskSettled(ctx)
         assertFalse(RatingMoments.takeReminderYield(ctx, true))
     }
 
@@ -69,8 +71,11 @@ class RatingFirstTest {
         assertTrue(daily.contains("!ratingFirst && Retention.shouldOfferReminder(context)"))
     }
 
-    @Test fun theListenerFeedsTheSettledFlag() =
+    @Test fun theListenerFeedsTheSettledFlagOffTheMainThread() {
         assertTrue(text("AppStartup.kt").contains("RatingMoments.onRatingEvent(application, e)"))
+        assertTrue(text("RatingMoments.kt").contains("AppStartup.post { markAskSettled(app) }"))
+        assertTrue(text("AppStartup.kt").contains("\"rating_moments\","))
+    }
 
     @Test fun enjoyStillComesOnlyAfterTheAsk() {
         val moments = text("RatingMoments.kt")
