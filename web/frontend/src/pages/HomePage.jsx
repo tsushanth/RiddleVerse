@@ -2,8 +2,6 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 import { useGameContext } from '../context/GameContext'
-import { useQuery } from '@tanstack/react-query'
-import { api } from '../services/api'
 import StreakBanner from '../components/StreakBanner'
 import {
   Brain, Lightbulb, BookOpen, Calculator, Globe, Puzzle,
@@ -165,13 +163,6 @@ export default function HomePage() {
   const { coins } = useGameContext()
   const navigate = useNavigate()
 
-  // Fetch user score
-  const { data: scoreData } = useQuery({
-    queryKey: ['userScore'],
-    queryFn: api.getUserScore,
-    retry: 1
-  })
-
   const handlePuzzleSelect = (puzzleType) => {
     navigate(`/puzzle/${puzzleType}`)
   }
@@ -198,7 +189,7 @@ export default function HomePage() {
             <div className="flex items-center gap-2 mt-1">
               <span className="text-lg">🏅</span>
               <span className="text-purple-300 font-semibold">
-                Score: {scoreData?.score || localStorage.getItem('userScore') || 0}
+                Score: {localStorage.getItem('userScore') || 0}
               </span>
             </div>
           </div>
