@@ -1,5 +1,32 @@
 # Deployed releases (Play)
 
+## 2026-12-23 00:18 UTC Web: Pinball Physics fix shipped in quiz-web-frontend v130 (PR #349, main 46a0926; v130 deployed from main c57028b)
+- No separate deploy. #349 was squash-merged to main as 46a0926. mathexpression-agent's v130 deploy (image `deployment-01MAG3YXAVDADT137PFZQH6RAD`, from a clean worktree at c57028b, which includes 46a0926) shipped it, under `/tmp/quiz-web-deploy.lock`. Its `web/` tree (4ee49e6) equalled origin/main's. Still live in v131/v132: bundle `index-CnHpLfVv.js` has the new strings.
+- **Owner report:** /puzzle/pinballdeflector "is not working": Easy, an empty 4x4 grid, an oval exit and a pill-shaped ball.
+- **Root cause:**
+  - No data problem: the board is generated in the browser (`phonequick/pinballLogic.js`), and the generator matches the phone.
+  - The web copied the phone's memorise-then-hide step (8 s on Easy, down to 3 s on Master), but:
+    - the 8 s started at mount, even with the board off screen;
+    - the only cue was a status line;
+    - the launcher and exits were hidden while memorising;
+    - the 60 s timer ran during the memorise step.
+    In the screenshot the deflectors had been hidden for about 30 s.
+  - The oval exit and pill ball came from implicit `auto` grid rows. The row holding the ball and launcher grew taller, and the `h-[70%]` exit and `h-1/3` ball stretched with it.
+- **Change (`PinballDeflectorPuzzle.jsx`):**
+  - Easy keeps the deflectors visible the whole time.
+  - Medium to Master memorise first, with a countdown line, a draining bar and "shown for Ns", and the launcher visible. The countdown starts only when 60% of the board is on screen. The puzzle timer runs only while the player is choosing.
+  - Answer replay: after a pick or a timeout, the ball slides from the launcher, bouncing off each deflector, to the real exit (220-420 ms per step, 7 s at most). The trail is highlighted. Then the correct exit is marked ✓ and a wrong pick ✗. With `prefers-reduced-motion` the full path shows at once, with no transition.
+  - Explicit grid rows, `aspect-square` exits, and a round ball overlay.
+  - The tutorial text now says that Easy keeps the deflectors visible.
+- **Live check:** headless Chrome on puzzleverseai.com/puzzle/pinballdeflector with the keychain test account. POSTs to `/api` were answered locally (none were made) and workers.dev was blocked.
+  - 150/150 passed: 10 puzzles per difficulty, Easy to Master, at each of 1280x800, 1920x1080 and 390x844. Half picked the independently computed exit (graded Correct), half another exit (graded Incorrect).
+  - Deflector counts were 2/3/4/5/6, and Easy showed them while guessing. The replay ball ended on the computed exit, the green tick was on it, and exits and ball were round (0 px skew). Reduced motion: transition `none`, full path shown.
+  - 0 page errors. The only console error was the existing 404 from `GET /api/user/score` (PR #353 addresses it).
+  - Before merge, the same matrix on a local build passed 150/150.
+  - Frontend `npm test`: 765/766. The one failure was the Crowns timing test, which ran under load.
+  - Screenshots: `~/Documents/reports/pinball-web-1222/{local,live}/`.
+- **Rollback:** revert 46a0926 and deploy. Rolling back to v129 would also drop #348/#350.
+
 ## 2026-12-23 00:12 UTC Web: quiz-web-frontend v129 (PR #347, main 231c773)
 - v128 -> v129 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 231c773, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAG3J81SMJCZAP9ZM2CF0FCS`. The deployed `web/` tree (4e8e873) equals origin/main's at 231c773. `git log 4197907..231c773 -- web` holds only #347. Frontend only. Live bundle `index-CtrCP3ad.js`. main later moved to 46a0926 (#349 Pinball), which is not in v129.
 - #347, Color Shape Match themes. There is a picker in the board's header row: Shapes (default, unchanged), Animals, Fruits & Food, Vehicles, Space, Sea Creatures, Sports, Weather and Bugs.
