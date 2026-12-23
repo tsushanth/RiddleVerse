@@ -1,5 +1,33 @@
 # Deployed releases (Play)
 
+## 2026-12-23 00:36 UTC Web: quiz-web-frontend v133 (PR #353, main a86d352)
+- v132 -> v133 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main a86d352, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAG54WBZ21CKP4BPXHYPWSED`. The deployed `web/` tree (d0d7cff) equals origin/main's at a86d352. Frontend only. Live bundle `index-B5uWDSDP.js`.
+- #353: removes the GET `/api/user/score` calls from GameContext and HomePage. The backend has never had that route, so every signed-in page load logged a 404 in the console (found in the v130 live check). No behaviour change: coins and streak were already local, and the Home score already fell back to localStorage.
+- **Live check:** Math Expression at 1280x800, 1920x1080 and 390x844, on all 5 levels, with one right and one wrong answer each: 30/30 passed, 0 console errors. Keychain test account; failure reporter 0 calls. The only writes were Cloudflare RUM and tag-manager beacons, all answered locally. Live bundle has no `api/user/score`.
+- **Rollback:** `flyctl releases rollback 132 -a quiz-web-frontend`.
+
+## 2026-12-23 00:20 UTC Web: quiz-web-frontend v130 (PR #350, main c57028b)
+- v129 -> v130 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main c57028b, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAG3YXAVDADT137PFZQH6RAD`. The deployed `web/` tree (4ee49e6) equals origin/main's at c57028b. It also carried Pinball #349 (46a0926). Frontend only. Live bundle `index-BsObUJ8O.js`.
+- #350, Math Expression (owner screenshot 12-22: Easy showed an empty "Solve it" card).
+  - **Root cause:** the server has no data for this type. `/api/puzzles/daily` returns `[]` at every level, `/fetch-next-puzzle-ios/mathexpression` returns 404, and the backend has no generator. PuzzlePage fell back to its placeholder (`question: ''`, `answer: ''`), so the card was blank and every answer was checked against ''. It was not a render bug or a field-name mismatch.
+  - **Fix:** a browser generator, `mathExpressionData.js`, with no server calls:
+    - Easy: one step.
+    - Medium: order of operations.
+    - Hard: exact division.
+    - Expert: brackets.
+    - Master: squares and nested brackets.
+  - Every answer is a whole number >= 0, and every step is whole.
+  - **Answer check:** compares numbers as numbers. `29.0`, `029` and `1,250` are accepted. `-29` and `2.9` no longer pass for 29; the old fuzzyMatch stripped `-` and `.`.
+  - The expression stays on one line on phones.
+  - No data was changed. No Firestore access.
+- **Tests:** frontend `npm test` 779/779. `test/mathexpression` checks 20 puzzles per level against an independent JavaScript evaluation of the shown text.
+- **Live check:** run at 1280x800, 1920x1080 and 390x844 on all 5 levels, with the keychain test account and writes guarded.
+  - Expression visible on one line, with no overflow.
+  - The right answer was marked Correct, and right+7 was marked wrong with the right answer shown: 30/30.
+  - One console error per page: a 404 from `/api/user/score`, app-wide, fixed in v133.
+  - Screenshots: `~/Documents/reports/mathexpression-1222/` (v133 run in `live/`).
+- **Rollback:** `flyctl releases rollback 129 -a quiz-web-frontend`.
+
 ## 2026-12-23 00:27 UTC Web: quiz-web-frontend v132 (PR #351, main f743bc5)
 - v131 -> v132 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main f743bc5, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAG4N5TFQEXZ4G8NQQ8JZY6P`. The deployed `web/` tree (420c48e) equals origin/main's at f743bc5. Frontend only. Live bundle `index-CnHpLfVv.js`.
 - #351, Letter Balloons (owner screenshot 12-22). The phone game is hangman with a balloon bunch and no letters on the balloons; the web keeps that. Fixes:

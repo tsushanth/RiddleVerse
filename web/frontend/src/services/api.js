@@ -138,13 +138,6 @@ export const api = {
     return response.json()
   },
 
-  async getUserScore() {
-    const response = await fetch(`${API_BASE_URL}/api/user/score`, {
-      method: 'GET',
-      headers: await getAuthHeaders()
-    })
-    return response.json()
-  },
 
   // Achievements
   async getAchievements() {
@@ -207,13 +200,6 @@ export const api = {
     })
     return response.json()
   },
-
-  async getStreak(userId) {
-    const response = await fetch(`${API_BASE_URL}/api/user/score`, {
-      headers: await getAuthHeaders()
-    })
-    return response.json()
-  }
 }
 
 export default api
