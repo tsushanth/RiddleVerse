@@ -147,16 +147,6 @@ class PuzzleEventsClientTest {
     @Test fun trackerFinishCarriesMistakesAndReason() {
         val t = PuzzleSessionTracker { now }
         t.start("t1", "trail", "medium")
-        val f = t.finish("t1", "trail", "medium", true, 45, mistakes = 3, reason = "trail_finished_uncovered")!!
-        assertEquals("complete", f.type); assertEquals(3, f.mistakes); assertEquals("trail_finished_uncovered", f.errorMessage)
-        t.start("t2", "sudoku", "easy")
-        val g = t.finish("t2", "sudoku", "easy", true, 90)!!
-        assertNull(g.mistakes); assertNull(g.errorMessage)    // other games: unchanged
-    }
-
-    @Test fun trackerFinishCarriesMistakesAndReason() {
-        val t = PuzzleSessionTracker { now }
-        t.start("t1", "trail", "medium")
         val f = t.finish("t1", "trail", "medium", true, 45, mistakes = 3, reason = TrailCompletionNote.REASON_UNCOVERED)!!
         assertEquals("complete", f.type); assertEquals(3, f.mistakes); assertEquals("trail_finished_uncovered", f.errorMessage)
         t.start("t2", "sudoku", "easy")
