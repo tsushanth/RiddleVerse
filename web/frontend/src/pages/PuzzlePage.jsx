@@ -175,6 +175,9 @@ export default function PuzzlePage() {
     // (tierFromPuzzle: level 1..5 -> tier 0..4). A stored server row would carry a label instead ('easy' -> tier 1), so
     // Flow Puzzle's old rows made Easy open the 6x6 board and Medium and Hard the same 8x8 one.
     if (isClassicType(type)) return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
+    // Letter Balloons picks its word in the browser from the level (as on the phone); the server has no rows for it, so the
+    // day-set and legacy calls only cost a round trip and a 404 in the console on every round.
+    if (type === 'letterballoons') return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
     // Music Match fetches its own round (stored phone puzzle + fresh Deezer / iTunes previews) for the chosen level; the day set
     // and legacy endpoint would hand it rows whose audio is an old uploaded copy.
     if (type === 'musicidentification' || type === 'multimatchmusic') return { puzzleId: `local-music-${Date.now()}`, puzzleType: 'musicidentification', difficulty, level: difficulty }

@@ -21,9 +21,25 @@ export function tier(word) {
   return n <= 6 ? 'easy' : n <= 8 ? 'medium' : 'hard'
 }
 
+const LEVELS = ['easy', 'medium', 'hard', 'expert', 'master']
+
+/** 'easy' | 'medium' | 'hard' | 'expert' | 'master' from a level number (1..5) or a label; anything else is medium. */
+export function levelName(difficulty) {
+  const n = Number(difficulty)
+  if (Number.isInteger(n) && n >= 1 && n <= 5) return LEVELS[n - 1]
+  const d = String(difficulty || '').toLowerCase()
+  return LEVELS.includes(d) ? d : 'medium'
+}
+
+/** Balloons per game: 8 / 7 / 6 on Easy / Medium / Hard (as on the phone), then 5 on Expert and 4 on Master. */
 export function lives(difficulty) {
-  const d = String(difficulty).toLowerCase()
-  return d === 'easy' ? 8 : d === 'hard' ? 6 : 7
+  return { easy: 8, medium: 7, hard: 6, expert: 5, master: 4 }[levelName(difficulty)]
+}
+
+/** Word-length tier for a level: Expert and Master use the long (hard) words with fewer balloons. */
+export function tierFor(difficulty) {
+  const d = levelName(difficulty)
+  return d === 'expert' || d === 'master' ? 'hard' : d
 }
 
 export function newGame(word, category, maxLives) {
@@ -65,8 +81,7 @@ export function generate(difficulty, seed) {
   const cats = Object.keys(CATEGORIES)
   const category = cats[rng.int(cats.length)]
   const all = CATEGORIES[category]
-  const d = String(difficulty).toLowerCase()
-  const t = d === 'easy' || d === 'hard' ? d : 'medium'
+  const t = tierFor(difficulty)
   const filtered = all.filter((w) => tier(w) === t)
   const words = filtered.length ? filtered : all
   const word = words[rng.int(words.length)]
