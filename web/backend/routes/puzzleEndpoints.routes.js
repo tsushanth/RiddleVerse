@@ -13,6 +13,7 @@ import {
     checkAnswer,
     listCustomPuzzles,
     fetchNextPuzzle,
+    findFirstValidPuzzleId,
     fetchRandomPuzzle,
     generateCustomPuzzles,
     fetchCustomPuzzle,
@@ -312,7 +313,11 @@ async function getPuzzleSequence(puzzleType, difficulty, currentPuzzleId, count)
         const puzzleIds = [];
         let wasReset = false;
 
+        // The head is the same one Next (fetchNextPuzzle) starts over at: puzzle_first_cache, else the earliest puzzle.
+        // (Earliest-by-time alone is mid-chain in some groups, e.g. crossword/easy, so a wrap used to skip the chain's start.)
         const firstPuzzleId = async () => {
+            const head = await findFirstValidPuzzleId(puzzleType, difficulty);
+            if (head) return head;
             const { data: firstPuzzle } = await supabase
                 .from('puzzles')
                 .select('puzzleid')
@@ -338,7 +343,10 @@ async function getPuzzleSequence(puzzleType, difficulty, currentPuzzleId, count)
                 .eq('puzzleid', cursor)
                 .limit(1);
 
-            if (!pathError && Array.isArray(pathData) && pathData.length === 0 && cursor !== currentPuzzleId) {
+            // A failed read is not the end of the chain: stop here rather than restart the player from the head
+            if (pathError) break;
+
+            if (Array.isArray(pathData) && pathData.length === 0 && cursor !== currentPuzzleId) {
                 warnPathOnce('dangling', puzzleType, difficulty, `${cursor} has no puzzle_path row`);
             }
 

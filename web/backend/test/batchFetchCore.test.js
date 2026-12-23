@@ -34,7 +34,9 @@ globalThis.fetch = async (url, init) => {
         const who = (u.searchParams.get('user_id') || '').replace('eq.', '');
         return json(db.progressByUser[who] ?? db.progress);
     }
+    if (table === 'puzzle_first_cache') return db.cacheHead ? json({ first_puzzleid: db.cacheHead }) : json({ code: 'PGRST116', message: 'no rows' }, 406);
     if (table === 'puzzle_path') {
+        if (db.pathError) return json({ message: 'path read failed' }, 500);
         const id = (u.searchParams.get('puzzleid') || '').replace('eq.', '');
         return json(next[id] ? [{ nextpuzzleid: next[id] }] : []);
     }
@@ -70,7 +72,7 @@ const server = http.createServer(app);
 await new Promise((r) => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}`;
 test.after(() => { server.close(); dailyPuzzleCache.redis.disconnect?.(); globalThis.fetch = realFetch; });
-const reset = () => { legacyPositions._clear(); db.progressByUser = {}; db.progressError = false; db.noPuzzles = false; _resetReadQuotaForTests(); fsCalls = 0; legacy = null; fsFails = false; db.progress = []; db.upserts = []; db.queries = []; };
+const reset = () => { db.cacheHead = null; db.pathError = false; legacyPositions._clear(); db.progressByUser = {}; db.progressError = false; db.noPuzzles = false; _resetReadQuotaForTests(); fsCalls = 0; legacy = null; fsFails = false; db.progress = []; db.upserts = []; db.queries = []; };
 const batch = async (userId = 'u1', types = ['math']) => (await realFetch(`${base}/batch-fetch-puzzles`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ userId, puzzleTypes: types, puzzlesPerType: 2 }) })).json();
 const ids = (b) => b.puzzleData.math.map((p) => p.puzzleid);
 const usedUpBudget = () => gateway.setShared({ others: { reads: 45_000, writes: 0, deletes: 0 } });
@@ -171,4 +173,28 @@ test('a self-loop or a loop back in puzzle_path ends the walk and starts over at
         db.upserts = [];
         assert.deepEqual(ids(await batch()), ['p6', 'p1']);
     } finally { next.p5 = 'p6'; next.p6 = 'p7'; }
+});
+
+// 2026-12-23: the wrap goes to the same head Next uses (puzzle_first_cache, else the earliest puzzle). Earliest-by-time alone is
+// mid-chain in some groups (crossword/easy), so a wrap there skipped the start of the chain.
+test('at the end of the chain the walk starts over at the puzzle_first_cache head when there is one, else the earliest puzzle', async () => {
+    reset();
+    db.progress = [{ puzzle_type: 'batch:math', current_puzzle_id: 'p6' }];
+    db.cacheHead = 'p5';
+    let b = await batch();
+    assert.deepEqual(ids(b), ['p7', 'p5']);
+    assert.deepEqual(b.resetNotification?.resetTypes, ['math']);
+    reset();
+    db.progress = [{ puzzle_type: 'batch:math', current_puzzle_id: 'p6' }];
+    assert.deepEqual(ids(await batch()), ['p7', 'p1']);
+});
+
+test('a failed puzzle_path read is not the end of the chain: no wrap, no reset, the position is not moved back', async () => {
+    reset();
+    db.progress = [{ puzzle_type: 'batch:math', current_puzzle_id: 'p5' }];
+    db.pathError = true;
+    const b = await batch();
+    assert.equal(b.resetNotification, undefined);
+    assert.deepEqual(b.puzzleData.math, []);
+    assert.equal(db.upserts.length, 0);
 });

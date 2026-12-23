@@ -27,7 +27,7 @@ import { maskEmail } from './puzzleLeaderboard.js';
 import { publicUserId, publicName } from '../utils/publicIdentity.js';
 import { DEFAULT_LANGUAGE, languageDirective } from '../utils/contentLanguage.js';
 import { pushLanguage, localizedPuzzlesReadyPush } from './pushText.js';
-import { checkNextPointer, warnPathOnce } from './puzzlePathGuard.js';
+import { nextInChain } from './puzzlePathGuard.js';
 
 
 
@@ -1091,7 +1091,7 @@ async function getFirstPuzzleIdFast(puzzleType, difficulty) {
 }
 
 /** The head of a type/difficulty: puzzle_first_cache if that puzzle still exists, else the earliest puzzle. */
-async function findFirstValidPuzzleId(puzzleType, difficulty) {
+export async function findFirstValidPuzzleId(puzzleType, difficulty) {
     const firstPuzzleId = await getFirstPuzzleIdFast(puzzleType, difficulty);
 
     if (firstPuzzleId) {
@@ -1212,245 +1212,124 @@ async function setPuzzleProgress(userId, puzzleType, difficulty, puzzleId) {
     }
 }
 
+// Next puzzle of a player's regular queue: one step along puzzle_path from the saved position.
+// Where the queue ends is decided by the chain alone: the player starts over from the head only when nextpuzzleid is NULL
+// (or the chain is broken and nothing later exists). Until 2026-12-23 it counted puzzles with a newer timestamp and started over
+// when fewer than 3 were left; rows appended out of timestamp order made that send players back to the head early
+// (anagram/medium at chain position 830 of 156,980, musicidentification/medium at 1,028 of 124,385, waldopuzzle/medium at 1,266
+// of 12,264), and it always skipped the last two puzzles of every chain. No "puzzles left" number is returned any more: no client
+// reads it, and a correct one would need the chain position of every row.
 export async function fetchNextPuzzle(userId, puzzleType, difficulty = "easy") {
-    let normalizedDifficulty = difficulty.toLowerCase();
-    const puzzleKey = `${puzzleType}_${normalizedDifficulty}`;
+    const normalizedDifficulty = difficulty.toLowerCase();
+    const type = puzzleType.toLowerCase();
 
     try {
-        const progressKey = puzzleKey;
         const currentProgressId = await getPuzzleProgress(userId, puzzleType, normalizedDifficulty);
 
-        // Enhanced puzzle validation and reset
         let currentPuzzle = null;
-        let progressWasReset = false;
-
         if (currentProgressId) {
             const { data: currentPuzzleData, error: currentPuzzleError } = await supabase
                 .from('puzzles')
                 .select('*')
                 .eq('puzzleid', currentProgressId)
                 .eq('difficulty', normalizedDifficulty)
-                .eq('type', puzzleType.toLowerCase())
+                .eq('type', type)
                 .limit(1);
 
-            if (currentPuzzleError || !currentPuzzleData?.[0]) {
-                progressWasReset = true;
+            if (currentPuzzleError) throw new Error(`puzzles read failed: ${currentPuzzleError.message}`);
+            if (!currentPuzzleData?.[0]) {
                 await setPuzzleProgress(userId, puzzleType, normalizedDifficulty, null);
-
                 await trackPuzzleReset(userId, puzzleType, normalizedDifficulty, 'validation_failed');
             } else {
                 currentPuzzle = currentPuzzleData[0];
             }
         }
 
-        // Calculate remaining puzzles
-        let remainingPuzzles = 0;
-        let totalPuzzles = 0;
+        const { count: totalCount } = await supabase
+            .from('puzzles')
+            .select('*', { count: 'exact', head: true })
+            .eq('type', type)
+            .eq('difficulty', normalizedDifficulty)
+            .not('puzzleid', 'is', null);
+        const totalPuzzles = totalCount || 0;
 
-        if (currentPuzzle && !progressWasReset) {
-            const { count } = await supabase
-                .from('puzzles')
-                .select('*', { count: 'exact', head: true })
-                .eq('type', puzzleType.toLowerCase())
-                .eq('difficulty', normalizedDifficulty)
-                .gt('timestamp', currentPuzzle.timestamp)
-                .not('puzzleid', 'is', null);
-
-            remainingPuzzles = count || 0;
-
-            const { count: totalCount } = await supabase
-                .from('puzzles')
-                .select('*', { count: 'exact', head: true })
-                .eq('type', puzzleType.toLowerCase())
-                .eq('difficulty', normalizedDifficulty)
-                .not('puzzleid', 'is', null);
-
-            totalPuzzles = totalCount || 0;
-        } else {
-            const { count } = await supabase
-                .from('puzzles')
-                .select('*', { count: 'exact', head: true })
-                .eq('type', puzzleType.toLowerCase())
-                .eq('difficulty', normalizedDifficulty)
-                .not('puzzleid', 'is', null);
-
-            totalPuzzles = count || 0;
-            remainingPuzzles = totalPuzzles;
-        }
-
-        // Handle complete puzzle exhaustion
-        if (remainingPuzzles === 0 && totalPuzzles === 0) {
-            return { 
-                success: false, 
+        if (totalPuzzles === 0) {
+            return {
+                success: false,
                 message: `No ${puzzleType}/${difficulty} puzzles found in database`,
                 error: "No puzzles available"
             };
         }
 
-        // Check if we should reset
-        const needsReset = remainingPuzzles < 3;
+        let nextPuzzle = null;
+        let reachedEnd = false;
 
-        if (needsReset) {
-            // Track the completion reset
-            const resetTrackingResult = await trackPuzzleReset(userId, puzzleType, normalizedDifficulty, 'completion');
+        if (currentPuzzle) {
+            const step = await nextInChain(supabase, { currentId: currentProgressId, type: puzzleType, difficulty: normalizedDifficulty });
 
-            // Reset current user to the beginning
-            await setPuzzleProgress(userId, puzzleType, normalizedDifficulty, null);
-
-            // Try cache lookup first, then validate it exists
-            const firstPuzzleId = await getFirstPuzzleIdFast(puzzleType, normalizedDifficulty);
-
-            if (firstPuzzleId) {
-                const { data: firstPuzzle, error: firstPuzzleError } = await supabase
+            if (step.status === 'next') {
+                nextPuzzle = step.puzzle;
+            } else if (step.status === 'end') {
+                reachedEnd = true;
+            } else {
+                // Broken chain (logged by the guard): move on to the next puzzle by time rather than repeat the start;
+                // the player rejoins the chain there. Only when nothing later exists does the queue go back to the head.
+                const { data: laterPuzzle } = await supabase
                     .from('puzzles')
                     .select('*')
-                    .eq('puzzleid', firstPuzzleId)
-                    .single();
-
-                if (firstPuzzle) {
-                    await setPuzzleProgress(userId, puzzleType, normalizedDifficulty, firstPuzzle.puzzleid);
-
-                    return {
-                        success: true,
-                        puzzleData: buildOldPuzzleFormat(firstPuzzle),
-                        remainingPuzzles: totalPuzzles - 1,
-                        resetMessage: `You've completed all ${totalPuzzles} ${puzzleType} puzzles! Starting over from the beginning. (Reset #${resetTrackingResult.resetCount || 1})`,
-                        totalPuzzles,
-                        wasReset: true,
-                        resetCount: resetTrackingResult.resetCount || 1,
-                        totalResets: resetTrackingResult.totalResets || 1
-                    };
-                }
-                // If cache returned a puzzle ID that doesn't exist, fall through to expensive query
+                    .eq('type', type)
+                    .eq('difficulty', normalizedDifficulty)
+                    .gt('timestamp', currentPuzzle.timestamp)
+                    .not('puzzleid', 'is', null)
+                    .order('timestamp', { ascending: true })
+                    .limit(1);
+                nextPuzzle = laterPuzzle?.[0] || null;
             }
+        }
 
-            // Fallback to expensive query if cache lookup fails or returned invalid puzzle
-            const { data: firstPuzzleData, error: firstPuzzleError } = await supabase
-                .from('puzzles')
-                .select('*')
-                .eq('type', puzzleType.toLowerCase())
-                .eq('difficulty', normalizedDifficulty)
-                .not('puzzleid', 'is', null)
-                .order('timestamp', { ascending: true })
-                .limit(1);
-
-            if (firstPuzzleData?.[0]) {
-                const puzzle = firstPuzzleData[0];
-
-                await setPuzzleProgress(userId, puzzleType, normalizedDifficulty, puzzle.puzzleid);
-
+        if (reachedEnd) {
+            // The real end of the chain: start over from the head
+            const resetTrackingResult = await trackPuzzleReset(userId, puzzleType, normalizedDifficulty, 'completion');
+            const headId = await findFirstValidPuzzleId(puzzleType, normalizedDifficulty);
+            const head = headId ? await fetchPuzzleRow(headId) : null;
+            if (!head) {
                 return {
-                    success: true,
-                    puzzleData: buildOldPuzzleFormat(puzzle),
-                    remainingPuzzles: totalPuzzles - 1,
-                    resetMessage: `You've completed all ${totalPuzzles} ${puzzleType} puzzles! Starting over from the beginning. (Reset #${resetTrackingResult.resetCount || 1})`,
-                    totalPuzzles,
-                    wasReset: true,
-                    resetCount: resetTrackingResult.resetCount || 1,
-                    totalResets: resetTrackingResult.totalResets || 1
-                };
-            } else {
-                return { 
-                    success: false, 
+                    success: false,
                     message: `No ${puzzleType}/${difficulty} puzzles found in database`,
                     error: "No puzzles available after reset attempt"
                 };
             }
+            await setPuzzleProgress(userId, puzzleType, normalizedDifficulty, head.puzzleid);
+            return {
+                success: true,
+                puzzleData: buildOldPuzzleFormat(head),
+                resetMessage: `You've completed all ${totalPuzzles} ${puzzleType} puzzles! Starting over from the beginning. (Reset #${resetTrackingResult.resetCount || 1})`,
+                totalPuzzles,
+                wasReset: true,
+                resetCount: resetTrackingResult.resetCount || 1,
+                totalResets: resetTrackingResult.totalResets || 1
+            };
         }
 
-        // Find next puzzle
-        let nextPuzzleId = null;
-
-        if (currentProgressId && currentPuzzle && !progressWasReset) {
-            const { data: pathData, error: pathError } = await supabase
-                .from('puzzle_path')
-                .select('nextpuzzleid')
-                .eq('puzzleid', currentProgressId)
-                .limit(1);
-
-            // A row pointing to itself is treated as the end of the chain (it used to hand the same puzzle back forever).
-            nextPuzzleId = checkNextPointer({
-                currentId: currentProgressId,
-                nextId: pathData?.[0]?.nextpuzzleid,
-                type: puzzleType,
-                difficulty: normalizedDifficulty,
-            });
-
-            if (nextPuzzleId) {
-                // Validate the next puzzle exists
-                const { data: nextPuzzleValidation, error: validationError } = await supabase
-                    .from('puzzles')
-                    .select('puzzleid')
-                    .eq('puzzleid', nextPuzzleId)
-                    .eq('difficulty', normalizedDifficulty)
-                    .eq('type', puzzleType.toLowerCase())
-                    .limit(1);
-
-                if (!nextPuzzleValidation?.[0]) {
-                    if (!validationError) {
-                        warnPathOnce('dangling', puzzleType, normalizedDifficulty, `row ${currentProgressId} points to puzzle ${nextPuzzleId}, which is missing or of another type/difficulty`);
-                    }
-                    nextPuzzleId = null;
-                }
-            }
-
-            // If no valid next puzzle found, find next logical one
-            if (!nextPuzzleId && remainingPuzzles > 0) {
-                const { data: nextLogicalPuzzle, error: logicalError } = await supabase
-                    .from('puzzles')
-                    .select('*')
-                    .eq('type', puzzleType.toLowerCase())
-                    .eq('difficulty', normalizedDifficulty)
-                    .gt('timestamp', currentPuzzle.timestamp)
-                    .order('timestamp', { ascending: true })
-                    .limit(1);
-
-                if (nextLogicalPuzzle?.[0]) {
-                    nextPuzzleId = nextLogicalPuzzle[0].puzzleid;
-                }
-            }
-
-            // Still nothing valid after this row (broken chain and no later puzzle): wrap to the head instead of failing.
-            if (!nextPuzzleId) {
-                nextPuzzleId = await findFirstValidPuzzleId(puzzleType, normalizedDifficulty);
-            }
-        } else {
-            nextPuzzleId = await findFirstValidPuzzleId(puzzleType, normalizedDifficulty);
+        if (!nextPuzzle) {
+            // No position yet (or it was invalid), or a broken chain with nothing later: the head
+            const headId = await findFirstValidPuzzleId(puzzleType, normalizedDifficulty);
+            nextPuzzle = headId ? await fetchPuzzleRow(headId) : null;
         }
 
-        // Final puzzle fetch
-        if (!nextPuzzleId) {
-            return { 
-                success: false, 
+        if (!nextPuzzle) {
+            return {
+                success: false,
                 message: "No next puzzle found in sequence",
-                error: "Puzzle sequence error",
-                remainingPuzzles
+                error: "Puzzle sequence error"
             };
         }
 
-        const { data: nextPuzzleData, error: nextPuzzleError } = await supabase
-            .from('puzzles')
-            .select('*')
-            .eq('puzzleid', nextPuzzleId)
-            .limit(1);
-
-        if (nextPuzzleError || !nextPuzzleData?.[0]) {
-            return { 
-                success: false, 
-                message: "Error fetching puzzle",
-                error: nextPuzzleError?.message || "Puzzle not found"
-            };
-        }
-
-        const puzzle = nextPuzzleData[0];
-
-        // Update progress
-        await setPuzzleProgress(userId, puzzleType, normalizedDifficulty, puzzle.puzzleid);
+        await setPuzzleProgress(userId, puzzleType, normalizedDifficulty, nextPuzzle.puzzleid);
 
         return {
             success: true,
-            puzzleData: buildOldPuzzleFormat(puzzle),
-            remainingPuzzles: Math.max(0, remainingPuzzles - 1),
+            puzzleData: buildOldPuzzleFormat(nextPuzzle),
             totalPuzzles
         };
 
@@ -1462,6 +1341,12 @@ export async function fetchNextPuzzle(userId, puzzleType, difficulty = "easy") {
             error: err.message
         };
     }
+}
+
+async function fetchPuzzleRow(puzzleId) {
+    const { data, error } = await supabase.from('puzzles').select('*').eq('puzzleid', puzzleId).limit(1);
+    if (error) throw new Error(`puzzles read failed for ${puzzleId}: ${error.message}`);
+    return data?.[0] || null;
 }
 
 
