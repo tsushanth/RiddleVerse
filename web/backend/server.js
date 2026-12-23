@@ -354,6 +354,10 @@ app.use('/api/push-campaign', createPushCampaignRouter({ db: supabase, messaging
 app.use("/api/puzzles", puzzleRoutes);
 app.use("/api/puzzles", dailyPuzzlesBulkRoutes); // GET /api/puzzles/daily
 app.use("/api/image-puzzles", imagePuzzlePoolRoutes); // web image puzzle: distinct pictures, shuffled on the device
+app.get("/api/image-pools", async (_req, res) => {   // what the checked image pools hold and how often they served (pool_hit vs live_fallback)
+    const { imagePools } = await import('./services/imagePools.js');
+    res.json({ success: true, ...imagePools.summary() });
+});
 app.use("/api/puzzle-pool", puzzlePoolRoutes); // other web games: distinct puzzles per type, shuffled on the device
 app.use("/api/music-match", musicMatchRoutes); // web Music Match: stored phone rounds, fresh Deezer / iTunes preview metadata (no audio)
 
