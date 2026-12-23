@@ -137,3 +137,36 @@ object WordRules {
 
     fun has(type: String?) = rulesRes(type) != null && !StepTutorialKeys.has(type)
 }
+
+/**
+ * "Tutorial seen" for a game, whatever key the entry path used: the catalog key (start screen), the puzzle's type (game
+ * screen) or the tutorial's dispatch key can differ for older games, so all three are checked and marked.
+ */
+object TutorialSeen {
+    private fun keys(type: String): Set<String> =
+        linkedSetOf(type.trim(), type.trim().lowercase(), TutorialRegistry.dispatchKey(type)).filter { it.isNotEmpty() }.toSet()
+
+    fun isSeen(prefs: TutorialPreferences, type: String) = keys(type).any { prefs.hasSeenTutorial(it) }
+    fun mark(prefs: TutorialPreferences, type: String) = keys(type).forEach { prefs.markTutorialSeen(it) }
+}
+
+/**
+ * Where a player reopens a game's tutorial during play (Android 210 owner rule: every game has one). The registry test
+ * fails when a catalog game has none.
+ */
+object PuzzleHelp {
+    enum class Entry { STEP_HEADER, WORD_HEADER, SPATIAL_HEADER, GRID_RULES, CLASSIC_HEADER, FLOATING, NONE }
+
+    fun entry(type: String?): Entry {
+        val t = type?.trim()?.lowercase().orEmpty()
+        return when {
+            t.isEmpty() || !TutorialRegistry.hasTutorial(t) -> Entry.NONE
+            StepTutorialKeys.has(t) -> Entry.STEP_HEADER
+            WordRules.has(t) || WordPuzzleRegistry.isWordPuzzleType(t) -> Entry.WORD_HEADER
+            SpatialPuzzles.isSpatial(t) -> Entry.SPATIAL_HEADER
+            GridPuzzleFactory.isGridType(t) -> Entry.GRID_RULES
+            ClassicPuzzles.isClassic(t) -> Entry.CLASSIC_HEADER
+            else -> Entry.FLOATING
+        }
+    }
+}

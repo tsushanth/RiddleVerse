@@ -226,7 +226,11 @@ fun TutorialHelpButton() {
 fun StepTutorialGate(type: String?, isDaily: Boolean = false, content: @Composable () -> Unit) {
     val key = StepTutorialKeys.keyFor(type)
     if (key == null) {
-        if (WordRules.has(type)) WordRulesGate(type!!.lowercase(), isDaily, content) else content()
+        when (PuzzleHelp.entry(type)) {
+            PuzzleHelp.Entry.WORD_HEADER -> if (WordRules.has(type)) WordRulesGate(type!!.lowercase(), isDaily, content) else content()
+            PuzzleHelp.Entry.SPATIAL_HEADER, PuzzleHelp.Entry.NONE -> content() // SpatialGameShell has its own How to play
+            else -> PuzzleHelpGate(type!!, isDaily, content)
+        }
         return
     }
     val context = LocalContext.current
@@ -280,6 +284,49 @@ private fun WordRulesGate(type: String, isDaily: Boolean, content: @Composable (
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
         ) {
             SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
+        }
+    }
+}
+
+/**
+ * Every other game (grid, classic and the older games): the game's own tutorial ([PuzzleTutorial], the same one the start
+ * screen shows) opens over the game on its first open whatever the entry path (free play, daily, puzzle path, deep link,
+ * Home cards), and again from the in-play "?". The game stays as it was underneath. Grid games reopen their rules from
+ * their own header button, classic games from the header "?" ([ClassicScaffold]); the others get a "?" in the top corner.
+ */
+@Composable
+private fun PuzzleHelpGate(type: String, isDaily: Boolean, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember { TutorialPreferences(context) }
+    var showing by rememberSaveable(type) { mutableStateOf(!TutorialSeen.isSeen(prefs, type) && prefs.isAutoTutorialEnabled()) }
+    var source by rememberSaveable(type) { mutableStateOf("in_game") }
+    val openHelp: () -> Unit = { source = "help"; showing = true }
+    Box(Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalTutorialHelp provides openHelp) { content() }
+        if (PuzzleHelp.entry(type) == PuzzleHelp.Entry.FLOATING) {
+            Surface(
+                shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), shadowElevation = 3.dp,
+                modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 56.dp, end = 8.dp)
+            ) {
+                IconButton(onClick = openHelp, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = stringResource(R.string.how_to_play),
+                        tint = MaterialTheme.colorScheme.onSurface)
+                }
+            }
+        }
+    }
+    if (showing) {
+        val track = rememberTutorialTracking(type, source, isDaily)
+        val close = { end: TutorialEnd ->
+            track(when (end) { TutorialEnd.DONE -> true; TutorialEnd.SKIP -> false; else -> null })
+            if (end != TutorialEnd.BACK) TutorialSeen.mark(prefs, type)
+            showing = false
+        }
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { close(TutorialEnd.SKIP) },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { PuzzleTutorial(type, close) }
         }
     }
 }

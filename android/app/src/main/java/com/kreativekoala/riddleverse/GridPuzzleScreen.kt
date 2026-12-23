@@ -138,6 +138,8 @@ fun GridPuzzleContent(
     var finished by rememberSaveable { mutableStateOf(false) }
     val isDaily = LocalPuzzleIsDaily.current
     val reportResult = LocalPuzzleResult.current
+    // In the game screen the header button reopens the game's tutorial (PuzzleHelpGate); elsewhere the rules dialog.
+    val tutorialHelp = LocalTutorialHelp.current
 
     LaunchedEffect(state.status) {
         while (state.status == GridStatus.PLAYING) {
@@ -159,7 +161,7 @@ fun GridPuzzleContent(
                 maxWidth.value / 2f, maxHeight.value, reservedH = (headerH + instructionH).value + 16f, hPad = 12f, minSide = 120f
             ).dp
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-                GridHeader(spec, state, level, onBack, headerH) { showRules = true }
+                GridHeader(spec, state, level, onBack, headerH) { tutorialHelp?.invoke() ?: run { showRules = true } }
                 if (starter) StarterInstruction()
                 Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) { GridBoard(spec, state, side) }
@@ -185,7 +187,7 @@ fun GridPuzzleContent(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            GridHeader(spec, state, level, onBack, headerH) { showRules = true }
+            GridHeader(spec, state, level, onBack, headerH) { tutorialHelp?.invoke() ?: run { showRules = true } }
             if (starter) StarterInstruction()
             Spacer(Modifier.height(8.dp))
             GridBoard(spec, state, side)
