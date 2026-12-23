@@ -284,8 +284,9 @@ fun AdaptiveSubtractionPuzzleScreen(
                 puzzleType = "subtraction",
                 competitiveInsight = competitiveInsight,
                 onBack = onBack,
-                challengeNumber = attempts + 1, // Current challenge number
-                totalChallenges = 5,
+                // No round limit here (play runs until hearts run out), so no "Challenge X of Y" counter.
+                challengeNumber = null,
+                totalChallenges = null,
                 onPause = { /* Add pause functionality if needed */ },
                 onHint = {
                     // Show hint if available for current difficulty

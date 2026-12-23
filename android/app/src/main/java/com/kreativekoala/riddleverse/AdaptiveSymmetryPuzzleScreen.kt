@@ -264,8 +264,9 @@ fun AdaptiveSymmetryPuzzleScreen(
                     puzzleType = "symmetry",
                     competitiveInsight = competitiveInsight,
                     onBack = onBack,
-                    challengeNumber = totalAnswers + 1,
-                    totalChallenges = 10, // Or whatever makes sense for symmetry puzzles
+                    // No round limit here (play runs until hearts run out), so no "Challenge X of Y" counter.
+                    challengeNumber = null,
+                    totalChallenges = null,
                     onPause = {
                         isTimerRunning = !isTimerRunning
                         Log.d(TAG, "Timer paused/resumed")
