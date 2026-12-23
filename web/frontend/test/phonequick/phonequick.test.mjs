@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { PHONE_LEVELS, unifiedScore, levelOf } from '../../src/components/puzzles/phonequick/phoneLevels.js'
 import { SYMBOLS, SWIPE_LEVELS, newSwipeGame, swipe, multiplierFor, swipeConfig } from '../../src/components/puzzles/phonequick/symbolSwipeLogic.js'
 import { PINBALL_LEVELS, generatePinball, simulate, entrySpot, edgeSpots, isRightExit, pinballScore, SLASH, BACKSLASH } from '../../src/components/puzzles/phonequick/pinballLogic.js'
-import { CM_LEVELS, generateChallenge, isRightAnswer, colorMatchConfig, CM_COLORS } from '../../src/components/puzzles/phonequick/colorMatchLogic.js'
+import { CM_LEVELS, generateChallenge, isRightAnswer, colorMatchConfig, CM_COLORS, CM_SIMILAR, CM_MAX_RUN } from '../../src/components/puzzles/phonequick/colorMatchLogic.js'
 
 function lcg(seed) { let s = seed >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296) }
 const LEVELS = [1, 2, 3, 4, 5]
@@ -81,21 +81,31 @@ test('Pinball: every generated board has a tappable exit on the edge, at every l
   assert.equal(pinballScore({ correct: false }), 0)
 })
 
-test('Color Shape Match: challenge scenarios per level and judging', () => {
+test('Color Shape Match: about half matches at every level, judged both ways', () => {
   assert.deepEqual(LEVELS.map((l) => CM_LEVELS[l].totalChallenges), [8, 10, 12, 15, 20])
   for (const l of LEVELS) {
-    const seen = new Set()
-    for (let seed = 1; seed <= 300; seed++) {
-      const c = generateChallenge(l, lcg(seed * 13 + l))
+    let yes = 0, no = 0, similar = 0, lure = 0, maxRun = 0, run = 0
+    const recent = []
+    const rng = lcg(l * 7919 + 1)
+    for (let i = 0; i < 2000; i++) {
+      const c = generateChallenge(l, rng, recent)
+      run = recent.length && recent[recent.length - 1] === c.isMatch ? run + 1 : 1
+      maxRun = Math.max(maxRun, run)
+      recent.push(c.isMatch)
       assert.equal(c.isMatch, c.word === c.shapeColorName, 'match exactly when the word names the shape colour')
-      if (c.isMatch && c.ink !== c.shapeColor) seen.add('ink')
-      if (!c.isMatch) seen.add('no')
+      if (c.isMatch) yes++
+      else {
+        no++
+        if (CM_SIMILAR[c.shapeColorName].includes(c.word)) similar++
+        if (c.ink === c.shapeColor) lure++
+      }
       assert.equal(isRightAnswer(c, c.isMatch), true)
       assert.equal(isRightAnswer(c, !c.isMatch), false)
     }
-    if (l === 1) assert.equal(seen.size, 0, 'Beginner: always a plain match (phone)')
-    if (l === 2) assert.deepEqual([...seen], ['ink'], 'Easy: matches, sometimes in another ink')
-    if (l >= 3) assert.equal(seen.size, 2)
+    assert.ok(yes / 2000 > 0.42 && yes / 2000 < 0.58, `level ${l}: ${yes} matches / ${no} no-matches`)
+    assert.ok(maxRun <= CM_MAX_RUN, `level ${l}: run of ${maxRun}`)
+    if (l === 1) assert.equal(lure, 0, 'Easy: a no-match word is never in the shape colour')
+    if (l >= 4) assert.ok(similar / no > 0.6 && lure / no > 0.4, `level ${l}: harder no-matches (${similar} similar, ${lure} lures of ${no})`)
   }
   assert.equal(CM_COLORS.length, 8)
   assert.equal(colorMatchConfig(5).lives, 2)

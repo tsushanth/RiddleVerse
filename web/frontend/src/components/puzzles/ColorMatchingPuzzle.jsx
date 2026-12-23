@@ -14,7 +14,13 @@ import { colorMatchConfig, generateChallenge, isRightAnswer, unifiedScore, FEEDB
 export default function ColorMatchingPuzzle({ puzzle, onAnswer }) {
   const level = puzzle?.level ?? puzzle?.difficulty
   const cfg = colorMatchConfig(level)
-  const [challenge, setChallenge] = useState(() => generateChallenge(level))
+  const history = useRef([]) // isMatch of each challenge shown so far (keeps long same-answer runs out)
+  const nextChallenge = () => {
+    const c = generateChallenge(level, Math.random, history.current)
+    history.current = [...history.current, c.isMatch]
+    return c
+  }
+  const [challenge, setChallenge] = useState(nextChallenge)
   const [number, setNumber] = useState(1)
   const [lives, setLives] = useState(cfg.lives)
   const [streak, setStreak] = useState(0)
@@ -26,7 +32,8 @@ export default function ColorMatchingPuzzle({ puzzle, onAnswer }) {
   const helpOpen = useTutorialOpen()
 
   useEffect(() => {
-    setChallenge(generateChallenge(level)); setNumber(1); setLives(cfg.lives); setStreak(0); setScore(0); setCorrect(0); setFeedback(null); setOver(null)
+    history.current = []
+    setChallenge(nextChallenge()); setNumber(1); setLives(cfg.lives); setStreak(0); setScore(0); setCorrect(0); setFeedback(null); setOver(null)
     start.current = activeNow()
   }, [puzzle?.puzzleId]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -59,7 +66,7 @@ export default function ColorMatchingPuzzle({ puzzle, onAnswer }) {
       if (lives <= 0) return setOver('lost')
       if (number >= cfg.totalChallenges) return setOver('won')
       setNumber((x) => x + 1)
-      setChallenge(generateChallenge(level))
+      setChallenge(nextChallenge())
       start.current = activeNow()
     }, FEEDBACK_MS)
     return () => clearTimeout(t)
