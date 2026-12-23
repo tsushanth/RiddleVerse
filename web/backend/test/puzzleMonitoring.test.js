@@ -380,3 +380,50 @@ test('web_play: does not change the puzzle summary starts/completes (counted by 
     const out = buildAdminPuzzles({ puzzles: [{ puzzleType: 'sudoku', starts: 3, completes: 1 }] }, { days: 7, platform: 'all' }, NOW);
     assert.equal(out.byPuzzle.find((p) => p.puzzleType === 'sudoku').starts, 3);
 });
+
+test('is_daily: stored only when the client sends a boolean; tutorial events carry their channel', () => {
+    const v = validatePayload({ installId: 'abc', platform: 'android', events: [
+        { type: 'complete', puzzleType: 'wordhive', difficulty: 'easy', isDaily: true, sessionId: 's1', score: 40 },
+        { type: 'start', puzzleType: 'sudoku', isDaily: false },
+        { type: 'start', puzzleType: 'sudoku' },
+        { type: 'hint', puzzleType: 'linkup', isDaily: 'yes' },
+        { type: 'tutorial_shown', puzzleType: 'wordhive', channel: 'in_game', isDaily: false },
+        { type: 'tutorial_dismissed', puzzleType: 'wordhive', channel: 'Bad Label!', durationMs: 4200 },
+    ] }, NOW);
+    assert.ok(v);
+    assert.equal(v.events[0].is_daily, true);
+    assert.equal(v.events[0].difficulty, 'easy');
+    assert.equal(v.events[1].is_daily, false);
+    assert.ok(!('is_daily' in v.events[2]));
+    assert.ok(!('is_daily' in v.events[3]));
+    assert.equal(v.events[4].channel, 'in_game');
+    assert.equal(v.events[5].channel, null);
+    assert.equal(v.events[5].duration_ms, 4200);
+    assert.ok(!('channel' in v.events[0])); // puzzle rows never carry channel
+});
+
+test('is_test_device: android rows say whether the app runs on a test device; web rows leave it out', async () => {
+    const s = await boot();
+    const android = { installId: 'abc', platform: 'android', events: [{ type: 'start', puzzleType: 'sudoku' }] };
+    await post(s.base, android);
+    await post(s.base, { ...android, testLab: true });
+    await post(s.base, good());
+    assert.deepEqual(s.client.inserted.map((r) => r.is_test_device), [false, true, undefined]);
+    s.close();
+});
+
+test('ingest: a database without is_daily / is_test_device still accepts the batch', async () => {
+    const inserted = [];
+    const client = {
+        from: () => ({ insert: async (rows) => {
+            for (const column of ['is_daily', 'is_test_device']) if (rows.some((r) => column in r)) return { error: { message: `Could not find the '${column}' column` } };
+            inserted.push(...rows);
+            return { error: null };
+        } }),
+    };
+    const s = await boot({ client });
+    const r = await post(s.base, { installId: 'abc', platform: 'android', testLab: true, events: [{ type: 'complete', puzzleType: 'sudoku', isDaily: true }] });
+    assert.equal(r.status, 202);
+    assert.equal(inserted.length, 1);
+    s.close();
+});

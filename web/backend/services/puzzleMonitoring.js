@@ -21,7 +21,11 @@ export const WEB_PLAY_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 export const PUSH_EVENT_TYPES = new Set(['push_received', 'push_opened']);
 export const CHANNEL_EVENT_TYPES = new Set(['share_sent', 'deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES]);
 const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', ...PUSH_EVENT_TYPES]); // may use the reserved puzzle_type 'app'
-export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES]);
+// Tutorial / rules screens (Android): tutorial_shown when one opens, tutorial_dismissed when it closes. `channel` = where it
+// opened (start, daily, in_game, help) on tutorial_shown, and how it closed (done, skip) on tutorial_dismissed;
+// duration_ms on tutorial_dismissed = time it was open.
+export const TUTORIAL_EVENT_TYPES = new Set(['tutorial_shown', 'tutorial_dismissed']);
+export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES, ...TUTORIAL_EVENT_TYPES]);
 const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
 // Install-funnel events (no puzzle): puzzle_type is the fixed placeholder 'app'; they carry funnelStep / daysSinceInstall only.
 // 'daily_solved' = one row per solved daily puzzle: days_since_install + score (= streak length after the solve).
@@ -121,6 +125,9 @@ export function validatePayload(body, now = Date.now()) {
             ...(funnelStep ? { funnel_step: funnelStep } : {}),
             ...(daysSinceInstall != null ? { days_since_install: daysSinceInstall } : {}),
         } : {
+            // is_daily (20261223120000): only when the client says, so older clients never reference the column.
+            ...(typeof e.isDaily === 'boolean' ? { is_daily: e.isDaily } : {}),
+            ...(TUTORIAL_EVENT_TYPES.has(e.type) ? { channel: typeof e.channel === 'string' && CHANNEL_RE.test(e.channel) ? e.channel : null } : {}),
             event_ts: eventTs,
             event_type: e.type,
             puzzle_type: e.puzzleType,
@@ -165,6 +172,8 @@ export function toRows(v, userId, traffic = null) {
     return v.events.map((e) => ({
         // Only set when known, so inserts keep working before the traffic column exists.
         ...(traffic ? { traffic } : {}),
+        // Android says whether it runs on a test device (Firebase Test Lab / Play pre-launch robot, test harness, monkey).
+        ...(v.platform === 'android' ? { is_test_device: v.testLab === true } : {}),
         // web_play_* rows are anonymous by design: never attach the signed-in uid.
         user_id: e.event_type && WEB_PLAY_EVENT_TYPES.has(e.event_type) ? null : (userId || null),
         install_id: v.installId,
