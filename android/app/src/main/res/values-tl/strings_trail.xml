@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">I-drag mula tuldok 1 papunta sa tuldok 2, pagkatapos sa 3, at iba pa, nang sunod-sunod. Hindi kailanman puwedeng tumawid sa pader ang linya. Daanan ang bawat parisukat nang eksaktong isang beses para sa perpektong iskor. Puwede ka ring tumapos nang maaga sa huling tuldok, para sa mas mababang iskor. I-drag pabalik sa linya para i-undo. Gamit ang screen reader, i-tap ang parisukat sa tabi ng dulo ng linya para pahabain ito.</string>
+    <string name="trail_status_next">Susunod ang tuldok %1$d sa %2$d. Daanan ang lahat ng parisukat para sa perpektong iskor.</string>
+    <string name="trail_finished_title">Tapos ang Landas</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Tapos na. Mga parisukat na hindi nadaanan: %1$d. Iskor %2$d</item>
+        <item quantity="other">Tapos na. Mga parisukat na hindi nadaanan: %1$d. Iskor %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Subukan ang perpektong linya</string>
+    <string name="trail_sr_finish_early">Huling tuldok. I-tap para tapusin ngayon kahit may mga parisukat na hindi nadaanan, para sa mas mababang iskor.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">1-р цэгээс 2-р цэг рүү, дараа нь 3 руу гэх мэтээр дарааллаар нь чирнэ үү. Шугам хэзээ ч ханыг давж болохгүй. Бүтэн оноо авахын тулд квадрат бүрээр яг нэг удаа дайрна уу. Сүүлийн цэг дээр эрт дуусгаж болно, гэхдээ оноо бага байна. Буцаахын тулд шугамын дагуу буцааж чирнэ үү. Дэлгэц уншигчтай үед шугамыг уртасгахын тулд түүний төгсгөлийн хажуугийн квадратыг товшино уу.</string>
+    <string name="trail_status_next">Дараагийн цэг %1$d / %2$d. Бүтэн оноо авахын тулд бүх квадратаар дайрна уу.</string>
+    <string name="trail_finished_title">Мөр дууслаа</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Дууслаа. Дайраагүй квадрат: %1$d. Оноо %2$d</item>
+        <item quantity="other">Дууслаа. Дайраагүй квадрат: %1$d. Оноо %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Төгс шугам оролдох</string>
+    <string name="trail_sr_finish_early">Сүүлийн цэг. Дайраагүй квадраттайгаар одоо дуусгахын тулд товшино уу, оноо бага байна.</string>
+</resources>

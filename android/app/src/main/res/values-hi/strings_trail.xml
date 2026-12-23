@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">बिंदु 1 से बिंदु 2 तक, फिर 3 तक, इसी तरह क्रम से खींचें। रेखा कभी दीवार पार नहीं कर सकती। पूरे स्कोर के लिए हर खाना ठीक एक बार ढकें। आप कम स्कोर के साथ आख़िरी बिंदु पर जल्दी भी ख़त्म कर सकते हैं। पूर्ववत करने के लिए रेखा पर पीछे खींचें। स्क्रीन रीडर के साथ, रेखा बढ़ाने के लिए उसके सिरे के पास वाले खाने पर टैप करें।</string>
+    <string name="trail_status_next">अगला बिंदु %1$d (कुल %2$d)। पूरे स्कोर के लिए सभी खाने ढकें।</string>
+    <string name="trail_finished_title">ट्रेल पूरा</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">पूरा हुआ। बिना ढके खाने: %1$d। स्कोर %2$d</item>
+        <item quantity="other">पूरा हुआ। बिना ढके खाने: %1$d। स्कोर %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">परफ़ेक्ट रेखा की कोशिश करें</string>
+    <string name="trail_sr_finish_early">आख़िरी बिंदु। बिना ढके खानों के साथ अभी ख़त्म करने के लिए टैप करें, स्कोर कम मिलेगा।</string>
+</resources>

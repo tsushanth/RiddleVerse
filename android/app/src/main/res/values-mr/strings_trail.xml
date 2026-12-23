@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">बिंदू 1 पासून बिंदू 2 पर्यंत, मग 3 पर्यंत, असे क्रमाने ओढा. रेषा कधीही भिंत ओलांडू शकत नाही. पूर्ण गुणांसाठी प्रत्येक चौकोन बरोबर एकदा व्यापा. कमी गुणांसह शेवटच्या बिंदूवर लवकरही संपवू शकता. पूर्ववत करण्यासाठी रेषेवरून मागे ओढा. स्क्रीन रीडर वापरताना, रेषा वाढवण्यासाठी तिच्या टोकाशेजारच्या चौकोनावर टॅप करा.</string>
+    <string name="trail_status_next">पुढचा बिंदू %1$d (एकूण %2$d). पूर्ण गुणांसाठी सर्व चौकोन व्यापा.</string>
+    <string name="trail_finished_title">ट्रेल पूर्ण</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">पूर्ण. न व्यापलेले चौकोन: %1$d. गुण %2$d</item>
+        <item quantity="other">पूर्ण. न व्यापलेले चौकोन: %1$d. गुण %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">परिपूर्ण रेषेचा प्रयत्न करा</string>
+    <string name="trail_sr_finish_early">शेवटचा बिंदू. न व्यापलेल्या चौकोनांसह आत्ताच संपवण्यासाठी टॅप करा, गुण कमी मिळतील.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Dra fra prikk 1 til prikk 2, så 3 og så videre, i rekkefølge. Linjen kan aldri krysse en vegg. Dekk hver rute nøyaktig én gang for full poengsum. Du kan også avslutte tidlig på den siste prikken, for lavere poengsum. Dra tilbake langs linjen for å angre. Med skjermleser trykker du på en rute ved siden av linjens ende for å forlenge den.</string>
+    <string name="trail_status_next">Prikk %1$d av %2$d er neste. Dekk alle rutene for full poengsum.</string>
+    <string name="trail_finished_title">Sti fullført</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Ferdig. Udekte ruter: %1$d. Poeng %2$d</item>
+        <item quantity="other">Ferdig. Udekte ruter: %1$d. Poeng %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Prøv en perfekt linje</string>
+    <string name="trail_sr_finish_early">Siste prikk. Trykk for å avslutte nå med udekte ruter, for lavere poengsum.</string>
+</resources>

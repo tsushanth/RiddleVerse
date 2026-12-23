@@ -124,13 +124,12 @@ class SpatialTrailTest {
         assertTrue(s.step(p.solution[0]))          // dragging back to the start leaves only the start
         assertEquals(1, s.length)
         assertFalse(s.step(p.solution[0]))         // the start itself cannot be re-entered
-        // entering the last dot early is refused
+        // the last dot is still refused while earlier dots are missing (dot order), even though it may now end the line early
         val last = p.waypoints.last()
         for (nb in listOf(last - 1, last + 1, last - p.n, last + p.n)) {
             if (nb in 0 until p.cells && p.adjacent(last, nb)) {
                 val t = TrailState(p)
-                // teleport-free check: canStep from a neighbour of the last dot is false while length < cells - 1
-                assertFalse(t.canStep(nb, last))
+                if (p.waypoints.size > 2) assertFalse(t.canStep(nb, last))
             }
         }
         // a dot out of order is refused: find dot 3 (index 2) and try to step onto it while only dot 1 is visited
@@ -228,5 +227,126 @@ class SpatialTrailTest {
         assertEquals(1, s.length); assertEquals(1, s.dotsVisited); assertEquals(p.solution[0], s.head)
         t.restore("garbage")                        // never crashes
         assertTrue(t.length >= 1)
+    }
+
+    // --- finishing on the last dot early (209) ---
+
+    @Test fun penaltyIsTenPercentPerUncoveredSquareWithA25PercentFloor() {
+        assertEquals(100, TrailEngine.penalizedScore(100, 0))
+        assertEquals(90, TrailEngine.penalizedScore(100, 1))
+        assertEquals(50, TrailEngine.penalizedScore(100, 5))
+        assertEquals(30, TrailEngine.penalizedScore(100, 7))
+        assertEquals(25, TrailEngine.penalizedScore(100, 8))   // 20% would be under the floor
+        assertEquals(25, TrailEngine.penalizedScore(100, 10))
+        assertEquals(25, TrailEngine.penalizedScore(100, 63))
+        // integer maths, rounded down, same answer every time
+        assertEquals(81, TrailEngine.penalizedScore(90, 1))    // 90 * 90 / 100 = 81
+        assertEquals(20, TrailEngine.penalizedScore(82, 9))    // 82 * 25 / 100 = 20.5 -> 20
+        assertEquals(TrailEngine.penalizedScore(73, 3), TrailEngine.penalizedScore(73, 3))
+        assertEquals(73, TrailEngine.penalizedScore(73, -1))   // nonsense counts never raise or cut the score
+        assertEquals(0, TrailEngine.penalizedScore(0, 4))
+        // the score never goes up as more squares are left
+        for (base in listOf(10, 57, 100, 130)) for (u in 1..40) {
+            assertTrue(TrailEngine.penalizedScore(base, u) <= TrailEngine.penalizedScore(base, u - 1))
+            assertTrue(TrailEngine.penalizedScore(base, u) >= base * 25 / 100)
+        }
+    }
+
+    /** Follows the solution through every dot but the last, then walks to the last dot by the shortest open route. */
+    private fun finishEarly(p: TrailPuzzle): TrailState? {
+        val s = TrailState(p)
+        val lastDot = p.waypoints.last()
+        val lastIdx = p.solution.indexOf(p.waypoints[p.waypoints.size - 2])
+        for (i in 1..lastIdx) assertTrue(s.step(p.solution[i]))
+        // breadth-first over free cells to the last dot
+        val prev = IntArray(p.cells) { -2 }
+        val q = ArrayDeque<Int>(); q.add(s.head); prev[s.head] = -1
+        while (q.isNotEmpty()) {
+            val c = q.removeFirst()
+            if (c == lastDot) break
+            for (nb in intArrayOf(c - 1, c + 1, c - p.n, c + p.n)) {
+                if (nb !in 0 until p.cells || prev[nb] != -2 || s.onPath(nb) || p.blocked(c, nb)) continue
+                if (p.dotAt(nb) >= 0 && nb != lastDot) continue
+                prev[nb] = c; q.add(nb)
+            }
+        }
+        if (prev[lastDot] == -2) return null
+        val route = ArrayList<Int>()
+        var c = lastDot
+        while (c != s.head) { route.add(c); c = prev[c] }
+        route.reverse()
+        for (cell in route) assertTrue(s.step(cell))
+        return s
+    }
+
+    @Test fun reachingTheLastDotEarlyFinishesWithAPenalty() {
+        var early = 0
+        for (seed in 1L..60L) {
+            val p = TrailEngine.generate(6, (seed % 3).toInt(), seed)
+            val s = finishEarly(p) ?: continue
+            if (s.length == p.cells) continue  // the shortest route happened to cover everything
+            early++
+            assertTrue(s.finished())
+            assertFalse(s.solved())
+            assertEquals(p.cells - s.length, s.uncovered())
+            assertEquals(TrailEngine.penalizedScore(s.score(), s.uncovered()), s.finalScore())
+            assertTrue(s.finalScore() < s.score())
+            // the line ends there: no further cell can be added
+            for (nb in 0 until p.cells) if (!s.onPath(nb)) assertFalse(s.canStep(s.head, nb))
+            assertFalse(s.step((0 until p.cells).first { !s.onPath(it) }))
+            // the finish survives save / restore
+            val t = TrailState(p); t.restore(s.encode())
+            assertTrue(t.finished()); assertEquals(s.uncovered(), t.uncovered())
+            // dragging back off the last dot reopens the line
+            assertTrue(s.undo()); assertFalse(s.finished())
+        }
+        assertTrue("no early finishes exercised", early > 20)
+    }
+
+    @Test fun perfectLineHasNoPenalty() {
+        val p = puzzle(); val s = TrailState(p)
+        for (i in 1 until p.cells) assertTrue(s.step(p.solution[i]))
+        assertTrue(s.finished()); assertTrue(s.solved())
+        assertEquals(0, s.uncovered())
+        assertEquals(s.score(), s.finalScore())
+    }
+
+    @Test fun tapPathFinishesEarlyTheSameWay() {
+        // TalkBack extends the line with tap(); the last dot must end it early there too
+        for (seed in 1L..30L) {
+            val p = TrailEngine.generate(6, (seed % 3).toInt(), seed)
+            val viaStep = finishEarly(p) ?: continue
+            if (viaStep.length == p.cells) continue
+            val cells = viaStep.pathCells()
+            val t = TrailState(p)
+            for (i in 1 until cells.size) assertTrue("seed $seed tap $i", t.tap(cells[i]))
+            assertTrue(t.finished()); assertFalse(t.solved())
+            assertEquals(viaStep.finalScore(), t.finalScore())
+            (0 until p.cells).firstOrNull { !t.onPath(it) && p.adjacent(t.head, it) }?.let { assertFalse(t.tap(it)) }
+            return
+        }
+        fail("no early finish found")
+    }
+
+    @Test fun aFlickPastTheLastDotDoesNotEndTheLine() {
+        // open 4x4, dots at 0 (start) and 2 (last): from 1, a flick to 3 would walk straight through the last dot
+        val open = TrailPuzzle(4, intArrayOf(0, 2), BooleanArray(16), BooleanArray(16), IntArray(16) { it }, 0, 0)
+        val s = TrailState(open)
+        assertTrue(s.step(1))
+        s.advanceTo(3)
+        assertFalse(s.finished())
+        assertFalse(s.onPath(2))
+        // aiming at the last dot itself does end the line, early
+        val t = TrailState(open); assertTrue(t.step(1)); assertTrue(t.advanceTo(2)); assertTrue(t.finished())
+        assertEquals(13, t.uncovered())
+    }
+
+    @Test fun completionNoteIsOneShot() {
+        assertNull(TrailCompletionNote.take())
+        TrailCompletionNote.set(4)
+        assertEquals(4, TrailCompletionNote.take())
+        assertNull(TrailCompletionNote.take())
+        TrailCompletionNote.set(0)
+        assertEquals(0, TrailCompletionNote.take())
     }
 }

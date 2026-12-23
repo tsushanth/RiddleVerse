@@ -7,7 +7,8 @@ import kotlin.math.max
 import kotlin.random.Random
 
 // --- trail (feat/game-trail) ---
-// Trail: draw ONE continuous line from dot 1 through the numbered dots in order, visiting every cell exactly once.
+// Trail: draw ONE continuous line from dot 1 through the numbered dots in order. Covering every cell exactly once is the
+// perfect finish; the line may also end on the last dot early, for a lower score ([TrailEngine.penalizedScore]).
 // Optional walls sit between neighbouring cells and the line can never cross them. Pure Kotlin, deterministic by seed.
 // Every generated puzzle has exactly one solution (verified by [TrailSolver], which counts solutions up to 2).
 
@@ -197,6 +198,22 @@ object TrailEngine {
     /** Per-solve and per-puzzle search budgets. Counted in nodes (not time) so generation stays deterministic. */
     private const val SOLVE_NODE_LIMIT = 30_000
     private const val REDUCE_NODE_BUDGET = 60_000
+
+    /** Each uncovered square costs this percent of the puzzle's score ... */
+    const val PENALTY_PERCENT_PER_SQUARE = 10
+    /** ... but a finished line always keeps at least this percent. */
+    const val PENALTY_FLOOR_PERCENT = 25
+
+    /**
+     * Score for a line that reached the last dot with [uncovered] squares not covered: [fullScore] less 10% of it per
+     * uncovered square, never below 25% of it. Integer maths, rounded down: 0 -> 100%, 1 -> 90%, 5 -> 50%, 8+ -> 25%.
+     */
+    fun penalizedScore(fullScore: Int, uncovered: Int): Int {
+        if (fullScore <= 0) return 0
+        if (uncovered <= 0) return fullScore
+        val pct = max(PENALTY_FLOOR_PERCENT, 100 - PENALTY_PERCENT_PER_SQUARE * uncovered)
+        return fullScore * pct / 100
+    }
 
     fun bandFor(difficulty: String): Int = when (difficulty.lowercase()) { "easy" -> 0; "hard" -> 2; else -> 1 }
 
@@ -423,9 +440,10 @@ class TrailState(val p: TrailPuzzle) {
     fun canStep(from: Int, to: Int): Boolean {
         if (p.blocked(from, to) || onPath[to]) return false
         val d = p.dotAt(to)
+        if (dotsVisited == totalDots) return false // the line already ends on the last dot
         if (d >= 0 && d != dotsVisited) return false // dots must be reached in order
-        // the last dot may only close the line once every other cell is covered
-        if (d == totalDots - 1 && length != m - 1) return false
+        // The last dot may close the line early (squares left uncovered): the puzzle is finished, for a lower score
+        // (see [TrailEngine.penalizedScore]). Covering every square first is the perfect finish.
         return true
     }
 
@@ -464,9 +482,11 @@ class TrailState(val p: TrailPuzzle) {
             val horiz = if (dc != 0) h + (if (dc > 0) 1 else -1) else -1
             val first = if (abs(dr) >= abs(dc)) vert else horiz
             val second = if (abs(dr) >= abs(dc)) horiz else vert
+            // the walk only steps onto the last dot when the finger is on it, so a flick past it does not end the line
+            fun ok(c: Int) = c >= 0 && canStep(h, c) && (c == target || p.dotAt(c) != totalDots - 1)
             val next = when {
-                first >= 0 && canStep(h, first) -> first
-                second >= 0 && canStep(h, second) -> second
+                ok(first) -> first
+                ok(second) -> second
                 else -> -1
             }
             if (next < 0) break
@@ -486,7 +506,17 @@ class TrailState(val p: TrailPuzzle) {
 
     fun reset() { clear(); resets++ }
 
-    fun solved(): Boolean = length == m && head == p.waypoints[totalDots - 1] && dotsVisited == totalDots
+    /** The line ends on the last dot (every dot in order). Perfect or not, the puzzle is finished. */
+    fun finished(): Boolean = dotsVisited == totalDots && head == p.waypoints[totalDots - 1]
+
+    /** Squares the line does not cover. */
+    fun uncovered(): Int = m - length
+
+    /** Finished with every square covered: the perfect line. */
+    fun solved(): Boolean = finished() && length == m
+
+    /** Score for a finished line: [score] less the uncovered-square penalty. */
+    fun finalScore(): Int = TrailEngine.penalizedScore(score(), uncovered())
 
     /** Number of leading cells that match the solution. */
     fun correctPrefix(): Int {
@@ -523,4 +553,15 @@ class TrailState(val p: TrailPuzzle) {
             resets = parts.getOrNull(2)?.toIntOrNull() ?: 0
         } catch (_: Exception) { clear() }
     }
+}
+
+/**
+ * One-shot note from the Trail screen to the completion flow: how many squares the finished line left uncovered. Set
+ * right before the screen reports success and taken (and cleared) by PuzzleViewModel.handlePuzzleCompletion, which
+ * applies the same penalty to the session score and adds `uncovered_count` / `perfect` to the completion event.
+ */
+object TrailCompletionNote {
+    @Volatile private var uncovered: Int = -1
+    fun set(uncoveredSquares: Int) { uncovered = uncoveredSquares.coerceAtLeast(0) }
+    fun take(): Int? { val u = uncovered; uncovered = -1; return if (u >= 0) u else null }
 }

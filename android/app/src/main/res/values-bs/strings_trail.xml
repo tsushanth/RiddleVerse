@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Povucite od tačke 1 do tačke 2, zatim do 3 i tako redom. Linija nikada ne može preći zid. Za savršen rezultat prođite kroz svako polje tačno jednom. Možete i ranije završiti na posljednjoj tački, uz manji rezultat. Povucite nazad duž linije da poništite. Uz čitač ekrana dodirnite polje pored kraja linije da je produžite.</string>
+    <string name="trail_status_next">Sljedeća tačka %1$d od %2$d. Prođite kroz sva polja za savršen rezultat.</string>
+    <string name="trail_finished_title">Trail završen</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Završeno. Nepokrivenih polja: %1$d. Rezultat %2$d</item>
+        <item quantity="few">Završeno. Nepokrivenih polja: %1$d. Rezultat %2$d</item>
+        <item quantity="other">Završeno. Nepokrivenih polja: %1$d. Rezultat %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Pokušajte savršenu liniju</string>
+    <string name="trail_sr_finish_early">Posljednja tačka. Dodirnite da završite sada s nepokrivenim poljima, uz manji rezultat.</string>
+</resources>

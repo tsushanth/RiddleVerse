@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">გადაათრიეთ წერტილი 1-დან წერტილ 2-მდე, შემდეგ 3-მდე და ასე შემდეგ, რიგით. ხაზი ვერასდროს გადაკვეთს კედელს. სრული ქულისთვის გაიარეთ თითოეული უჯრა ზუსტად ერთხელ. შეგიძლიათ ბოლო წერტილზე ადრეც დაასრულოთ, უფრო დაბალი ქულით. გასაუქმებლად ხაზის გასწვრივ უკან გადაათრიეთ. ეკრანის წამკითხველით შეეხეთ ხაზის ბოლოს მეზობელ უჯრას მის გასაგრძელებლად.</string>
+    <string name="trail_status_next">შემდეგი წერტილი %1$d / %2$d. სრული ქულისთვის გაიარეთ ყველა უჯრა.</string>
+    <string name="trail_finished_title">ბილიკი დასრულდა</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">დასრულდა. გაუვლელი უჯრები: %1$d. ქულა %2$d</item>
+        <item quantity="other">დასრულდა. გაუვლელი უჯრები: %1$d. ქულა %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">სცადეთ სრულყოფილი ხაზი</string>
+    <string name="trail_sr_finish_early">ბოლო წერტილი. შეეხეთ ახლავე დასასრულებლად გაუვლელი უჯრებით, უფრო დაბალი ქულით.</string>
+</resources>

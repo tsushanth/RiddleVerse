@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Проведите от точки 1 к точке 2, затем к 3 и так далее, по порядку. Линия никогда не может пересекать стену. Чтобы получить полный балл, пройдите каждую клетку ровно один раз. Можно также закончить на последней точке раньше, но балл будет ниже. Чтобы отменить, проведите назад вдоль линии. С программой чтения с экрана коснитесь клетки рядом с концом линии, чтобы продлить её.</string>
+    <string name="trail_status_next">Следующая точка %1$d из %2$d. Пройдите все клетки, чтобы получить полный балл.</string>
+    <string name="trail_finished_title">Тропа пройдена</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Готово. Непройденных клеток: %1$d. Баллы %2$d</item>
+        <item quantity="few">Готово. Непройденных клеток: %1$d. Баллы %2$d</item>
+        <item quantity="many">Готово. Непройденных клеток: %1$d. Баллы %2$d</item>
+        <item quantity="other">Готово. Непройденных клеток: %1$d. Баллы %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Попробовать идеальную линию</string>
+    <string name="trail_sr_finish_early">Последняя точка. Коснитесь, чтобы закончить сейчас с непройденными клетками, балл будет ниже.</string>
+</resources>

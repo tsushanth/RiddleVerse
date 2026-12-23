@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Vilkite nuo taško 1 iki taško 2, tada iki 3 ir taip toliau, iš eilės. Linija niekada negali kirsti sienos. Kad gautumėte visus taškus, pereikite kiekvieną langelį lygiai vieną kartą. Taip pat galite baigti anksčiau ant paskutinio taško, gaudami mažiau taškų. Norėdami anuliuoti, vilkite atgal išilgai linijos. Naudodami ekrano skaitytuvą, palieskite langelį šalia linijos galo, kad ją pratęstumėte.</string>
+    <string name="trail_status_next">Kitas taškas %1$d iš %2$d. Pereikite visus langelius, kad gautumėte visus taškus.</string>
+    <string name="trail_finished_title">Trail baigtas</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Baigta. Nepereitų langelių: %1$d. Taškai %2$d</item>
+        <item quantity="few">Baigta. Nepereitų langelių: %1$d. Taškai %2$d</item>
+        <item quantity="many">Baigta. Nepereitų langelių: %1$d. Taškai %2$d</item>
+        <item quantity="other">Baigta. Nepereitų langelių: %1$d. Taškai %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Bandykite tobulą liniją</string>
+    <string name="trail_sr_finish_early">Paskutinis taškas. Palieskite, kad baigtumėte dabar su nepereitais langeliais, gaudami mažiau taškų.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">اسحب من النقطة 1 إلى النقطة 2، ثم 3، وهكذا بالترتيب. لا يمكن للخط أن يعبر جدارًا أبدًا. غطِّ كل مربع مرة واحدة بالضبط لتحصل على نتيجة كاملة. يمكنك أيضًا الانتهاء عند النقطة الأخيرة مبكرًا، مقابل نتيجة أقل. اسحب للخلف على الخط للتراجع. مع قارئ الشاشة، انقر على مربع بجوار نهاية الخط لتمديده.</string>
+    <string name="trail_status_next">النقطة %1$d من %2$d هي التالية. غطِّ كل المربعات لنتيجة كاملة.</string>
+    <string name="trail_finished_title">انتهى المسار</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="zero">انتهى. المربعات غير المغطاة: %1$d. النتيجة %2$d</item>
+        <item quantity="one">انتهى. المربعات غير المغطاة: %1$d. النتيجة %2$d</item>
+        <item quantity="two">انتهى. المربعات غير المغطاة: %1$d. النتيجة %2$d</item>
+        <item quantity="few">انتهى. المربعات غير المغطاة: %1$d. النتيجة %2$d</item>
+        <item quantity="many">انتهى. المربعات غير المغطاة: %1$d. النتيجة %2$d</item>
+        <item quantity="other">انتهى. المربعات غير المغطاة: %1$d. النتيجة %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">حاول رسم خط كامل</string>
+    <string name="trail_sr_finish_early">النقطة الأخيرة. انقر للإنهاء الآن مع بقاء مربعات غير مغطاة، مقابل نتيجة أقل.</string>
+</resources>

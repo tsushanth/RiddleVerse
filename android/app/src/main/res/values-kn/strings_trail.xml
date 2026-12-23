@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">ಬಿಂದು 1 ರಿಂದ ಬಿಂದು 2 ಕ್ಕೆ, ನಂತರ 3 ಕ್ಕೆ, ಹೀಗೆ ಕ್ರಮವಾಗಿ ಎಳೆಯಿರಿ. ಗೆರೆ ಎಂದಿಗೂ ಗೋಡೆಯನ್ನು ದಾಟಲು ಸಾಧ್ಯವಿಲ್ಲ. ಪೂರ್ಣ ಅಂಕಕ್ಕಾಗಿ ಪ್ರತಿ ಚೌಕವನ್ನು ಸರಿಯಾಗಿ ಒಮ್ಮೆ ಆವರಿಸಿ. ಕಡಿಮೆ ಅಂಕದೊಂದಿಗೆ ಕೊನೆಯ ಬಿಂದುವಿನಲ್ಲಿ ಬೇಗನೆ ಮುಗಿಸಬಹುದು. ರದ್ದುಗೊಳಿಸಲು ಗೆರೆಯ ಉದ್ದಕ್ಕೂ ಹಿಂದಕ್ಕೆ ಎಳೆಯಿರಿ. ಸ್ಕ್ರೀನ್ ರೀಡರ್ ಬಳಸುವಾಗ, ಗೆರೆಯನ್ನು ವಿಸ್ತರಿಸಲು ಅದರ ತುದಿಯ ಪಕ್ಕದ ಚೌಕವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="trail_status_next">ಮುಂದಿನ ಬಿಂದು %1$d (ಒಟ್ಟು %2$d). ಪೂರ್ಣ ಅಂಕಕ್ಕಾಗಿ ಎಲ್ಲಾ ಚೌಕಗಳನ್ನು ಆವರಿಸಿ.</string>
+    <string name="trail_finished_title">ಟ್ರೇಲ್ ಮುಗಿದಿದೆ</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">ಮುಗಿದಿದೆ. ಆವರಿಸದ ಚೌಕಗಳು: %1$d. ಅಂಕ %2$d</item>
+        <item quantity="other">ಮುಗಿದಿದೆ. ಆವರಿಸದ ಚೌಕಗಳು: %1$d. ಅಂಕ %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">ಪರಿಪೂರ್ಣ ಗೆರೆಗೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="trail_sr_finish_early">ಕೊನೆಯ ಬಿಂದು. ಆವರಿಸದ ಚೌಕಗಳೊಂದಿಗೆ ಈಗಲೇ ಮುಗಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಂಕ ಕಡಿಮೆ ಸಿಗುತ್ತದೆ.</string>
+</resources>

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import org.json.JSONObject
 
 // --- spatial puzzles (feat/puzzles-spatial) ---
@@ -118,7 +119,10 @@ fun SpatialTutorialScreen(
     onTutorialComplete: () -> Unit,
     onTutorialSkipped: () -> Unit
 ) {
-    val content = SpatialPuzzles.tutorialContent(type) ?: run { onTutorialSkipped(); return }
+    val base = SpatialPuzzles.tutorialContent(type) ?: run { onTutorialSkipped(); return }
+    // Trail's how-to-play text is translated (the perfect-score rule changed in 209); the other games keep theirs
+    val trailInstruction = stringResource(R.string.trail_tutorial_instruction)
+    val content = if (type.lowercase() == TrailGame.TYPE) base.copy(instruction = trailInstruction) else base
     SimpleTutorialScreen(content = content, onComplete = onTutorialComplete, onSkip = onTutorialSkipped)
 }
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Пацягніце ад кропкі 1 да кропкі 2, потым да 3 і далей па парадку. Лінія ніколі не можа перасякаць сцяну. Каб атрымаць поўны бал, прайдзіце кожны квадрат роўна адзін раз. Можна таксама скончыць на апошняй кропцы раней, але бал будзе ніжэйшы. Каб адмяніць, пацягніце назад уздоўж лініі. З чытачом экрана дакраніцеся да квадрата побач з канцом лініі, каб падоўжыць яе.</string>
+    <string name="trail_status_next">Наступная кропка %1$d з %2$d. Каб атрымаць поўны бал, прайдзіце ўсе квадраты.</string>
+    <string name="trail_finished_title">Сцежка скончана</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Скончана. Непройдзеных квадратаў: %1$d. Бал %2$d</item>
+        <item quantity="few">Скончана. Непройдзеных квадратаў: %1$d. Бал %2$d</item>
+        <item quantity="many">Скончана. Непройдзеных квадратаў: %1$d. Бал %2$d</item>
+        <item quantity="other">Скончана. Непройдзеных квадратаў: %1$d. Бал %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Паспрабаваць ідэальную лінію</string>
+    <string name="trail_sr_finish_early">Апошняя кропка. Дакраніцеся, каб скончыць зараз з непройдзенымі квадратамі, бал будзе ніжэйшы.</string>
+</resources>

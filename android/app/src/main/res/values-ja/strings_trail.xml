@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">点1から点2、次に3と、順番にドラッグしてください。線は壁を越えられません。すべてのマスをちょうど1回ずつ通ると満点です。最後の点で早めに終えることもできますが、スコアは下がります。線に沿って戻ると取り消せます。スクリーンリーダー使用時は、線の端の隣のマスをタップすると線が伸びます。</string>
+    <string name="trail_status_next">次は点 %1$d / %2$d。すべてのマスを通ると満点です。</string>
+    <string name="trail_finished_title">トレイル終了</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="other">終了。通っていないマス：%1$d。スコア %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">完璧な線に挑戦</string>
+    <string name="trail_sr_finish_early">最後の点です。タップすると、通っていないマスを残したまま今終了します（スコアは下がります）。</string>
+</resources>

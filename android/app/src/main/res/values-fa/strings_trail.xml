@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">از نقطهٔ ۱ به نقطهٔ ۲، سپس ۳ و همین‌طور به ترتیب بکشید. خط هرگز نمی‌تواند از دیوار عبور کند. برای امتیاز کامل، از هر خانه دقیقاً یک بار عبور کنید. می‌توانید زودتر هم روی نقطهٔ آخر تمام کنید، با امتیاز کمتر. برای واگرد، روی خط به عقب بکشید. با صفحه‌خوان، روی خانهٔ کنار انتهای خط ضربه بزنید تا خط ادامه پیدا کند.</string>
+    <string name="trail_status_next">نقطهٔ بعدی %1$d از %2$d. برای امتیاز کامل از همهٔ خانه‌ها عبور کنید.</string>
+    <string name="trail_finished_title">مسیر تمام شد</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">تمام شد. خانه‌های پوشش‌داده‌نشده: %1$d. امتیاز %2$d</item>
+        <item quantity="other">تمام شد. خانه‌های پوشش‌داده‌نشده: %1$d. امتیاز %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">برای خط بی‌نقص تلاش کنید</string>
+    <string name="trail_sr_finish_early">نقطهٔ آخر. ضربه بزنید تا همین حالا با خانه‌های پوشش‌داده‌نشده تمام کنید، با امتیاز کمتر.</string>
+</resources>

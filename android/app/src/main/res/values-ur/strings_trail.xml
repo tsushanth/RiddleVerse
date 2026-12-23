@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">نقطہ 1 سے نقطہ 2 تک، پھر 3 تک، اسی طرح ترتیب سے کھینچیں۔ لکیر کبھی دیوار پار نہیں کر سکتی۔ پورے اسکور کے لیے ہر خانے سے ٹھیک ایک بار گزریں۔ آپ کم اسکور کے ساتھ آخری نقطے پر جلدی بھی ختم کر سکتے ہیں۔ واپس لینے کے لیے لکیر پر پیچھے کھینچیں۔ اسکرین ریڈر کے ساتھ، لکیر بڑھانے کے لیے اس کے سرے کے ساتھ والے خانے پر تھپتھپائیں۔</string>
+    <string name="trail_status_next">اگلا نقطہ %1$d (کل %2$d)۔ پورے اسکور کے لیے تمام خانوں سے گزریں۔</string>
+    <string name="trail_finished_title">راستہ مکمل</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">مکمل۔ جن خانوں سے نہیں گزرے: %1$d۔ اسکور %2$d</item>
+        <item quantity="other">مکمل۔ جن خانوں سے نہیں گزرے: %1$d۔ اسکور %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">بہترین لکیر کی کوشش کریں</string>
+    <string name="trail_sr_finish_early">آخری نقطہ۔ جن خانوں سے نہیں گزرے انہیں چھوڑ کر ابھی ختم کرنے کے لیے تھپتھپائیں، اسکور کم ہوگا۔</string>
+</resources>

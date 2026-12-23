@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Arrossega del punt 1 al punt 2, després al 3, i així successivament, en ordre. La línia no pot travessar mai una paret. Cobreix cada quadrat exactament una vegada per a una puntuació perfecta. També pots acabar abans a l\'últim punt, amb una puntuació més baixa. Arrossega enrere per la línia per desfer. Amb un lector de pantalla, toca un quadrat al costat del final de la línia per allargar-la.</string>
+    <string name="trail_status_next">Següent: punt %1$d de %2$d. Cobreix tots els quadrats per a una puntuació perfecta.</string>
+    <string name="trail_finished_title">Traç acabat</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Acabat. Quadrats sense cobrir: %1$d. Puntuació %2$d</item>
+        <item quantity="many">Acabat. Quadrats sense cobrir: %1$d. Puntuació %2$d</item>
+        <item quantity="other">Acabat. Quadrats sense cobrir: %1$d. Puntuació %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Intenta-ho amb una línia perfecta</string>
+    <string name="trail_sr_finish_early">Últim punt. Toca per acabar ara amb quadrats sense cobrir, amb una puntuació més baixa.</string>
+</resources>

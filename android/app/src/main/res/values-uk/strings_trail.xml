@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Проведіть від точки 1 до точки 2, потім до 3 і так далі, по черзі. Лінія ніколи не може перетинати стіну. Щоб отримати повний бал, пройдіть кожну клітинку рівно один раз. Можна також завершити на останній точці раніше, але бал буде нижчим. Щоб скасувати, проведіть назад уздовж лінії. З програмою зчитування з екрана торкніться клітинки поруч із кінцем лінії, щоб подовжити її.</string>
+    <string name="trail_status_next">Наступна точка %1$d з %2$d. Пройдіть усі клітинки, щоб отримати повний бал.</string>
+    <string name="trail_finished_title">Стежку пройдено</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Готово. Непройдених клітинок: %1$d. Бали %2$d</item>
+        <item quantity="few">Готово. Непройдених клітинок: %1$d. Бали %2$d</item>
+        <item quantity="many">Готово. Непройдених клітинок: %1$d. Бали %2$d</item>
+        <item quantity="other">Готово. Непройдених клітинок: %1$d. Бали %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Спробувати ідеальну лінію</string>
+    <string name="trail_sr_finish_early">Остання точка. Торкніться, щоб завершити зараз із непройденими клітинками, бал буде нижчим.</string>
+</resources>

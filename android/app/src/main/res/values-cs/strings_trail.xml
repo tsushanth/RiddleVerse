@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Táhněte od bodu 1 k bodu 2, pak ke 3 a tak dále, popořadě. Čára nikdy nesmí přejít přes zeď. Pro plné skóre projděte každé políčko přesně jednou. Můžete také skončit na posledním bodu dříve, za nižší skóre. Tažením zpět po čáře akci vrátíte. Se čtečkou obrazovky klepněte na políčko vedle konce čáry a prodlužte ji.</string>
+    <string name="trail_status_next">Další bod %1$d z %2$d. Pro plné skóre projděte všechna políčka.</string>
+    <string name="trail_finished_title">Stezka dokončena</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Hotovo. Nepokrytá políčka: %1$d. Skóre %2$d</item>
+        <item quantity="few">Hotovo. Nepokrytá políčka: %1$d. Skóre %2$d</item>
+        <item quantity="many">Hotovo. Nepokrytá políčka: %1$d. Skóre %2$d</item>
+        <item quantity="other">Hotovo. Nepokrytá políčka: %1$d. Skóre %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Zkusit dokonalou čáru</string>
+    <string name="trail_sr_finish_early">Poslední bod. Klepnutím skončíte hned s nepokrytými políčky, za nižší skóre.</string>
+</resources>

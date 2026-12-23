@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Քաշեք 1-ին կետից 2-րդ կետ, հետո 3-րդ և այդպես շարունակ՝ հերթականությամբ։ Գիծը երբեք չի կարող անցնել պատի միջով։ Լրիվ միավորի համար անցեք յուրաքանչյուր քառակուսով ճիշտ մեկ անգամ։ Կարող եք նաև ավելի շուտ ավարտել վերջին կետում՝ ավելի ցածր միավորով։ Չեղարկելու համար քաշեք գծով հետ։ Էկրանի ընթերցիչով հպեք գծի ծայրին կից քառակուսուն՝ այն երկարացնելու համար։</string>
+    <string name="trail_status_next">Հաջորդը՝ %1$d-րդ կետը %2$d-ից։ Լրիվ միավորի համար անցեք բոլոր քառակուսիներով։</string>
+    <string name="trail_finished_title">Արահետն ավարտված է</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Ավարտված է։ Չծածկված քառակուսիներ՝ %1$d։ Միավոր %2$d</item>
+        <item quantity="other">Ավարտված է։ Չծածկված քառակուսիներ՝ %1$d։ Միավոր %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Փորձեք կատարյալ գիծ</string>
+    <string name="trail_sr_finish_early">Վերջին կետ։ Հպեք՝ հիմա ավարտելու չծածկված քառակուսիներով, ավելի ցածր միավորով։</string>
+</resources>

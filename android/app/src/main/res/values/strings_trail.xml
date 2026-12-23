@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Drag from dot 1 to dot 2, then 3, and so on, in order. The line can never cross a wall. Cover every square exactly once for a perfect score. You can also end on the last dot early, for a lower score. Drag back along the line to undo. With a screen reader, tap a square next to the end of the line to extend it.</string>
+    <string name="trail_status_next">Dot %1$d of %2$d next. Cover every square for a perfect score.</string>
+    <string name="trail_finished_title">Trail finished</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Finished with %1$d square uncovered. Score %2$d</item>
+        <item quantity="other">Finished with %1$d squares uncovered. Score %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Try for a perfect line</string>
+    <string name="trail_sr_finish_early">Last dot. Tap to finish now with squares uncovered, for a lower score.</string>
+</resources>

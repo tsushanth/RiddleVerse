@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Przeciągnij od kropki 1 do kropki 2, potem do 3 i tak dalej, po kolei. Linia nigdy nie może przeciąć ściany. Aby zdobyć pełny wynik, przejdź przez każde pole dokładnie raz. Możesz też skończyć wcześniej na ostatniej kropce, za niższy wynik. Przeciągnij wstecz wzdłuż linii, aby cofnąć. Z czytnikiem ekranu dotknij pola obok końca linii, aby ją przedłużyć.</string>
+    <string name="trail_status_next">Następna kropka %1$d z %2$d. Przejdź przez wszystkie pola, aby zdobyć pełny wynik.</string>
+    <string name="trail_finished_title">Szlak ukończony</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Ukończono. Niepokryte pola: %1$d. Wynik %2$d</item>
+        <item quantity="few">Ukończono. Niepokryte pola: %1$d. Wynik %2$d</item>
+        <item quantity="many">Ukończono. Niepokryte pola: %1$d. Wynik %2$d</item>
+        <item quantity="other">Ukończono. Niepokryte pola: %1$d. Wynik %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Spróbuj idealnej linii</string>
+    <string name="trail_sr_finish_early">Ostatnia kropka. Dotknij, aby skończyć teraz z niepokrytymi polami, za niższy wynik.</string>
+</resources>

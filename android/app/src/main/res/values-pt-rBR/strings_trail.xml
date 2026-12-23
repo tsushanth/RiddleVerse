@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Arraste do ponto 1 ao ponto 2, depois ao 3, e assim por diante, em ordem. A linha nunca pode atravessar uma parede. Cubra cada quadrado exatamente uma vez para uma pontuação perfeita. Você também pode terminar antes no último ponto, com uma pontuação menor. Arraste de volta pela linha para desfazer. Com um leitor de tela, toque em um quadrado ao lado do fim da linha para estendê-la.</string>
+    <string name="trail_status_next">Próximo: ponto %1$d de %2$d. Cubra todos os quadrados para uma pontuação perfeita.</string>
+    <string name="trail_finished_title">Trilha concluída</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Concluído. Quadrados não cobertos: %1$d. Pontuação %2$d</item>
+        <item quantity="many">Concluído. Quadrados não cobertos: %1$d. Pontuação %2$d</item>
+        <item quantity="other">Concluído. Quadrados não cobertos: %1$d. Pontuação %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Tentar uma linha perfeita</string>
+    <string name="trail_sr_finish_early">Último ponto. Toque para terminar agora com quadrados não cobertos, com uma pontuação menor.</string>
+</resources>
