@@ -204,6 +204,14 @@ fun StepTutorialScreen(tutorial: StepTutorial, onComplete: () -> Unit, onSkip: (
     }
 }
 
+/**
+ * Set by [PuzzleHelpGate]. A game header that draws its own "?" (AdaptiveUnifiedHeader) claims it, and the gate then
+ * leaves out its floating corner "?" (which covered the header's last heart).
+ */
+class HelpHost(val puzzleType: String) { var headerClaimed by mutableStateOf(false) }
+
+val LocalHelpHost = compositionLocalOf<HelpHost?> { null }
+
 /** Set by [StepTutorialGate] for games with a step tutorial: game headers show a "?" that calls it. */
 val LocalTutorialHelp = compositionLocalOf<(() -> Unit)?> { null }
 
@@ -307,9 +315,10 @@ private fun PuzzleHelpGate(type: String, isDaily: Boolean, content: @Composable 
     var showing by rememberSaveable(type) { mutableStateOf(!TutorialSeen.isSeen(prefs, type) && prefs.isAutoTutorialEnabled()) }
     var source by rememberSaveable(type) { mutableStateOf("in_game") }
     val openHelp: () -> Unit = { source = "help"; showing = true }
+    val host = remember(type) { HelpHost(type) }
     Box(Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalTutorialHelp provides openHelp) { content() }
-        if (PuzzleHelp.entry(type) == PuzzleHelp.Entry.FLOATING) {
+        CompositionLocalProvider(LocalTutorialHelp provides openHelp, LocalHelpHost provides host) { content() }
+        if (PuzzleHelp.entry(type) == PuzzleHelp.Entry.FLOATING && !host.headerClaimed) {
             Surface(
                 shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), shadowElevation = 3.dp,
                 modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 56.dp, end = 8.dp)

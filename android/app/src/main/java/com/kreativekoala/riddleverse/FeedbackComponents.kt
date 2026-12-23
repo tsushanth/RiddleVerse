@@ -1,5 +1,7 @@
 package com.kreativekoala.riddleverse
 
+import androidx.compose.ui.graphics.compositeOver
+
 import com.kreativekoala.riddleverse.ui.theme.RvCoral
 import com.kreativekoala.riddleverse.ui.theme.RvCoralEdge
 import com.kreativekoala.riddleverse.ui.theme.RvError
@@ -399,7 +401,9 @@ fun EnhancedUniversalFeedbackOverlay(
                         .clickable { manager.hideFeedback() },
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (feedback.isCorrect) RvSuccess.copy(alpha = 0.15f) else RvError.copy(alpha = 0.15f)
+                        // Opaque (210): the 15% tint alone let the game show through, so "Correct answer: ..." was hard to read.
+                        containerColor = (if (feedback.isCorrect) RvSuccess.copy(alpha = 0.15f) else RvError.copy(alpha = 0.15f))
+                            .compositeOver(RvSurfaceRaised)
                     ),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {

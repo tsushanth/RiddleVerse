@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -237,6 +238,9 @@ fun AdaptiveUnifiedHeader(
                             )
                         }
                     }
+
+                    // In-play "?" (210): in the header instead of the gate's floating corner button
+                    HeaderHelpButtons()
                 }
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -623,4 +627,37 @@ fun calculateUnifiedAdaptiveScore(
     Log.d("UnifiedScore", "  Final: $finalScore")
 
     return maxOf(finalScore, basePoints / 4)
+}
+/**
+ * The game's "?" (and, for games whose tutorial has its own layout, the "Watch AI solve it" play button) inside the
+ * header, when [PuzzleHelpGate] provides help. Claims the gate's [HelpHost] so the floating corner "?" is not drawn.
+ */
+@Composable
+private fun HeaderHelpButtons() {
+    val host = LocalHelpHost.current ?: return
+    val help = LocalTutorialHelp.current ?: return
+    DisposableEffect(host) {
+        host.headerClaimed = true
+        onDispose { host.headerClaimed = false }
+    }
+    IconButton(onClick = help, modifier = Modifier.size(48.dp).background(RvSurface, CircleShape)) {
+        Icon(
+            Icons.AutoMirrored.Filled.HelpOutline, contentDescription = stringResource(R.string.how_to_play),
+            tint = RvInk, modifier = Modifier.size(22.dp)
+        )
+    }
+    val puzzleType = host.puzzleType // the catalog key the gate opened, not the header's internal name
+    val video = if (PuzzleTutorialLayout.isInteractive(puzzleType)) AiSolveVideos.urlFor(puzzleType) else null
+    if (video != null) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        IconButton(
+            onClick = { openAiSolveVideo(context, puzzleType, "help", video) },
+            modifier = Modifier.size(48.dp).background(RvSurface, CircleShape)
+        ) {
+            Icon(
+                Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.ai_solve_watch),
+                tint = RvInk, modifier = Modifier.size(22.dp)
+            )
+        }
+    }
 }
