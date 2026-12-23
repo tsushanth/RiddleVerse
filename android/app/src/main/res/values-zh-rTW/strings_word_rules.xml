@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">用這 7 個字母組成 4 個或更多字母的單字。每個單字都必須用到中間的字母，字母可以重複使用。達到目標等級即可解開謎題。用上全部 7 個字母的單字可獲得額外獎勵。</string>
+    <string name="word_rules_linkup">16 個單字裡藏著 4 組，每組 4 個。點選 4 個有共同關聯的單字，然後按「提交」。你可以犯 4 次錯。有些單字似乎能歸入不只一組，所以請找出最適合的那一組。</string>
+    <string name="word_rules_wordguess">在 6 次機會內猜出隱藏的 5 字母單字。每次猜測後，方塊會變色：綠色表示字母正確且位置正確，黃色表示單字中有這個字母但位置不對，灰色表示單字中沒有這個字母。</string>
+    <string name="word_rules_wordladder">每次改一個字母，把起始單字變成目標單字。點一下方塊，選一個新字母，然後按 ADD。每一步都必須是真實的單字。用盡量少的步數抵達目標。</string>
+    <string name="word_rules_letterballoons">一次猜一個字母，猜出隱藏的單字。每猜錯一個字母就會爆掉一顆氣球。在所有氣球爆掉之前猜出整個單字。類別就是你的線索。</string>
+    <string name="word_rules_riddle">閱讀謎語並輸入你的答案。大小寫、小的拼字錯誤和單複數都沒關係。提示會有幫助，但每次提示要花費一顆星。</string>
+</resources>

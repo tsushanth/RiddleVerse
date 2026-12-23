@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Bilda ord med 4 eller fler bokstäver av de 7 bokstäverna. Varje ord måste innehålla mittbokstaven, och bokstäver får användas igen. Nå målrangen för att lösa pusslet. Ett ord som använder alla 7 bokstäverna ger bonus.</string>
+    <string name="word_rules_linkup">16 ord döljer 4 grupper om 4. Tryck på 4 ord som har något gemensamt och tryck sedan på Skicka. Du får göra 4 misstag. Vissa ord verkar passa i mer än en grupp, så leta efter gruppen som passar bäst.</string>
+    <string name="word_rules_wordguess">Gissa det dolda ordet på 5 bokstäver på 6 försök. Efter varje gissning byter rutorna färg: grönt betyder rätt bokstav på rätt plats, gult betyder att bokstaven finns i ordet men på en annan plats, grått betyder att den inte finns i ordet.</string>
+    <string name="word_rules_wordladder">Gör om startordet till målordet en bokstav i taget. Tryck på en ruta, välj en ny bokstav och tryck sedan på ADD. Varje steg måste vara ett riktigt ord. Nå målet på så få steg som möjligt.</string>
+    <string name="word_rules_letterballoons">Gissa det dolda ordet en bokstav i taget. Varje fel bokstav spräcker en ballong. Hitta hela ordet innan alla ballonger har spruckit. Kategorin är din ledtråd.</string>
+    <string name="word_rules_riddle">Läs gåtan och skriv ditt svar. Versaler, små stavfel och plural spelar ingen roll. Ledtrådar hjälper, men varje ledtråd kostar en stjärna.</string>
+</resources>

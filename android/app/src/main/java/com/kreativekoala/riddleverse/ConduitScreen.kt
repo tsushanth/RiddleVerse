@@ -145,7 +145,7 @@ private fun ConduitBoard(args: SpatialArgs, puzzle: ConduitPuzzle) {
     if (done) {
         val s = game.score()
         SpatialResultDialog(
-            success = true, title = "All lit up!",
+            success = true, score = s, title = "All lit up!",
             detail = "${game.moves} rotations (par ${puzzle.par}).  Score $s",
             stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }
         )

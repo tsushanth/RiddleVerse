@@ -135,7 +135,7 @@ private fun TubeTintBoard(args: SpatialArgs, puzzle: TubeTintPuzzle) {
     if (done) {
         val s = game.score()
         SpatialResultDialog(
-            success = true, title = "Sorted!",
+            success = true, score = s, title = "Sorted!",
             detail = "${game.moves} moves.  Score $s",
             stars = when { game.hintsUsed == 0 && !game.extraTubeAdded -> 3; game.hintsUsed <= 1 -> 2; else -> 1 },
             primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }

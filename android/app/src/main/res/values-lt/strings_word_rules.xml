@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Iš 7 raidžių sudaryk 4 ar daugiau raidžių žodžius. Kiekviename žodyje turi būti vidurinė raidė, o raides galima naudoti pakartotinai. Pasiek tikslinį rangą, kad išspręstum galvosūkį. Žodis, kuriame panaudotos visos 7 raidės, duoda premiją.</string>
+    <string name="word_rules_linkup">16 žodžių slepia 4 grupes po 4. Bakstelėk 4 žodžius, kuriuos sieja bendras ryšys, tada paspausk Pateikti. Gali suklysti 4 kartus. Kai kurie žodžiai atrodo tinkantys daugiau nei vienai grupei, tad ieškok grupės, kuriai jie tinka geriausiai.</string>
+    <string name="word_rules_wordguess">Atspėk paslėptą 5 raidžių žodį per 6 bandymus. Po kiekvieno spėjimo langeliai pakeičia spalvą: žalia reiškia teisingą raidę teisingoje vietoje, geltona reiškia, kad raidė yra žodyje, bet kitoje vietoje, pilka reiškia, kad jos žodyje nėra.</string>
+    <string name="word_rules_wordladder">Paversk pradinį žodį tiksliniu žodžiu keisdamas po vieną raidę. Bakstelėk langelį, pasirink naują raidę, tada paspausk ADD. Kiekvienas žingsnis turi būti tikras žodis. Pasiek tikslą kuo mažiau žingsnių.</string>
+    <string name="word_rules_letterballoons">Atspėk paslėptą žodį po vieną raidę. Kiekviena neteisinga raidė susprogdina balioną. Rask visą žodį, kol nesusprogo visi balionai. Kategorija yra tavo užuomina.</string>
+    <string name="word_rules_riddle">Perskaityk mįslę ir įvesk atsakymą. Didžiosios raidės, smulkios rašybos klaidos ir daugiskaita nesvarbu. Užuominos padeda, bet kiekviena kainuoja vieną žvaigždutę.</string>
+</resources>

@@ -69,7 +69,17 @@ fun PuzzleScreen(
 
     // Route to appropriate screen based on puzzle type. Games with a step tutorial get it on first open (if the start
     // screen or the daily did not already show it) and a "?" in their header; every other game passes straight through.
-    StepTutorialGate(currentPuzzle.puzzleType) {
+    // Android 210: games report a result the moment it shows (LocalPuzzleResult) and each hint used (LocalPuzzleHint).
+    val typeName = viewModel.screenType.typeName
+    val reportResult: (Boolean, Int, Int?, String?) -> Unit = remember(currentPuzzle.puzzleId) {
+        { success, score, mistakes, reason -> PuzzleEvents.puzzleFinished(currentPuzzle, typeName, success, score, mistakes, reason) }
+    }
+    val reportHint: () -> Unit = remember(currentPuzzle.puzzleId) { { PuzzleEvents.hintUsed(currentPuzzle, typeName) } }
+    CompositionLocalProvider(
+        LocalPuzzleResult provides reportResult, LocalPuzzleHint provides reportHint,
+        LocalPuzzleIsDaily provides PuzzleEvents.isDaily(currentPuzzle)
+    ) {
+    StepTutorialGate(currentPuzzle.puzzleType, isDaily = PuzzleEvents.isDaily(currentPuzzle)) {
     when (viewModel.screenType) {
         PuzzleScreenType.SENTENCE_TRANSITIONS_SCREEN -> {
             SentenceTransitionsScreenWrapper(
@@ -661,6 +671,7 @@ fun PuzzleScreen(
         }
     }
     } // StepTutorialGate
+    } // CompositionLocalProvider (result, hint)
 
     // Show hint dialog
     if (viewModel.showHintDialog) {

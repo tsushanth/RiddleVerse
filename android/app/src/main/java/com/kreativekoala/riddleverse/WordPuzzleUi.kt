@@ -278,9 +278,10 @@ fun shareWordPuzzleText(context: Context, text: String) {
 
 /** Plain bordered chip button with a >= 48dp touch target. */
 @Composable
-fun WordActionButton(label: String, description: String = label, enabled: Boolean = true, onClick: () -> Unit) {
+fun WordActionButton(label: String, description: String = label, enabled: Boolean = true, isHint: Boolean = false, onClick: () -> Unit) {
+    val reportHint = LocalPuzzleHint.current // hint buttons say so, for the `hint` event
     OutlinedButton(
-        onClick = onClick, enabled = enabled,
+        onClick = { if (isHint) reportHint(); onClick() }, enabled = enabled,
         modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = description },
         shape = RoundedCornerShape(12.dp)
     ) { Text(label, fontSize = 14.sp, maxLines = 1) }

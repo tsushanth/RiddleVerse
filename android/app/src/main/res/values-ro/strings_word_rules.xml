@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Formează cuvinte de 4 sau mai multe litere din cele 7 litere. Fiecare cuvânt trebuie să folosească litera din centru, iar literele pot fi folosite din nou. Atinge rangul țintă pentru a rezolva puzzle-ul. Un cuvânt care folosește toate cele 7 litere aduce un bonus.</string>
+    <string name="word_rules_linkup">16 cuvinte ascund 4 grupuri de câte 4. Atinge 4 cuvinte care au o legătură, apoi apasă Trimite. Poți greși de 4 ori. Unele cuvinte par să se potrivească în mai multe grupuri, așa că caută grupul care se potrivește cel mai bine.</string>
+    <string name="word_rules_wordguess">Ghicește cuvântul ascuns de 5 litere din 6 încercări. După fiecare încercare, căsuțele își schimbă culoarea: verde înseamnă litera corectă pe locul corect, galben înseamnă că litera este în cuvânt, dar pe alt loc, gri înseamnă că nu este în cuvânt.</string>
+    <string name="word_rules_wordladder">Transformă cuvântul de start în cuvântul țintă, câte o literă pe rând. Atinge o căsuță, alege o literă nouă, apoi apasă ADD. Fiecare pas trebuie să fie un cuvânt real. Ajunge la țintă din cât mai puțini pași.</string>
+    <string name="word_rules_letterballoons">Ghicește cuvântul ascuns, câte o literă pe rând. Fiecare literă greșită sparge un balon. Găsește tot cuvântul înainte să se spargă toate baloanele. Categoria este indiciul tău.</string>
+    <string name="word_rules_riddle">Citește ghicitoarea și scrie răspunsul. Majusculele, micile greșeli de scriere și pluralul nu contează. Indiciile ajută, dar fiecare costă o stea.</string>
+</resources>

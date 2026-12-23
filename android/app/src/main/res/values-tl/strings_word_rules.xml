@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Bumuo ng mga salitang may 4 o higit pang letra mula sa 7 letra. Dapat gamitin ng bawat salita ang letra sa gitna, at puwedeng gamitin ulit ang mga letra. Abutin ang target na ranggo para malutas ang puzzle. May bonus ang salitang gumagamit ng lahat ng 7 letra.</string>
+    <string name="word_rules_linkup">Nagtatago ang 16 na salita ng 4 na grupo na may tig-4 na salita. I-tap ang 4 na salitang may iisang koneksyon, saka pindutin ang Isumite. Puwede kang magkamali nang 4 na beses. May mga salitang mukhang bagay sa higit sa isang grupo, kaya hanapin ang grupong pinakabagay.</string>
+    <string name="word_rules_wordguess">Hulaan ang nakatagong salitang may 5 letra sa loob ng 6 na subok. Pagkatapos ng bawat hula, nagbabago ang kulay ng mga tile: berde ay tamang letra sa tamang puwesto, dilaw ay nasa salita ang letra pero nasa ibang puwesto, abo ay wala ito sa salita.</string>
+    <string name="word_rules_wordladder">Gawing target na salita ang panimulang salita, isang letra sa bawat pagkakataon. I-tap ang isang tile, pumili ng bagong letra, saka pindutin ang ADD. Dapat totoong salita ang bawat hakbang. Abutin ang target sa pinakakaunting hakbang na kaya mo.</string>
+    <string name="word_rules_letterballoons">Hulaan ang nakatagong salita, isang letra sa bawat pagkakataon. Bawat maling letra ay nagpapaputok ng isang lobo. Hanapin ang buong salita bago pumutok ang lahat ng lobo. Ang kategorya ang iyong clue.</string>
+    <string name="word_rules_riddle">Basahin ang bugtong at i-type ang sagot mo. Hindi mahalaga ang malalaking titik, maliliit na mali sa baybay, at anyong maramihan. Nakakatulong ang mga hint, pero bawat isa ay nagkakahalaga ng isang bituin.</string>
+</resources>

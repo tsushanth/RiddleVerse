@@ -91,7 +91,7 @@ fun LinkupScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val left = LinkupRules.hintsLeft(state, profile)
                 WordActionButton(
-                    "Hint ($left left)", "Hint: mark one tile of the easiest group. $left hints left", enabled = left > 0
+                    "Hint ($left left)", "Hint: mark one tile of the easiest group. $left hints left", enabled = left > 0, isHint = true
                 ) {
                     val (next, word) = LinkupRules.hint(puzzle, state, profile)
                     update(next)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Iz 7 črk sestavi besede s 4 ali več črkami. Vsaka beseda mora vsebovati sredinsko črko, črke pa lahko uporabiš večkrat. Doseži ciljni rang, da rešiš uganko. Beseda, ki uporabi vseh 7 črk, prinese bonus.</string>
+    <string name="word_rules_linkup">16 besed skriva 4 skupine po 4. Tapni 4 besede, ki jih nekaj povezuje, nato pritisni Pošlji. Narediš lahko 4 napake. Nekatere besede se zdijo primerne za več skupin, zato poišči skupino, ki se najbolje ujema.</string>
+    <string name="word_rules_wordguess">Ugani skrito besedo s 5 črkami v 6 poskusih. Po vsakem poskusu polja spremenijo barvo: zelena pomeni pravo črko na pravem mestu, rumena pomeni, da je črka v besedi, a na drugem mestu, siva pomeni, da je ni v besedi.</string>
+    <string name="word_rules_wordladder">Spremeni začetno besedo v ciljno besedo po eno črko naenkrat. Tapni polje, izberi novo črko, nato pritisni ADD. Vsak korak mora biti prava beseda. Do cilja pridi v čim manj korakih.</string>
+    <string name="word_rules_letterballoons">Ugani skrito besedo po eno črko naenkrat. Vsaka napačna črka poči en balon. Najdi celo besedo, preden počijo vsi baloni. Kategorija je tvoj namig.</string>
+    <string name="word_rules_riddle">Preberi uganko in vpiši odgovor. Velike črke, manjše tipkarske napake in množina niso pomembni. Namigi pomagajo, a vsak stane eno zvezdico.</string>
+</resources>

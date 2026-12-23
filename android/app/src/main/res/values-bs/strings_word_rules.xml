@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Slažite riječi od 4 ili više slova od 7 slova. Svaka riječ mora sadržavati srednje slovo, a slova se mogu ponovo koristiti. Dostignite ciljni rang da biste riješili zagonetku. Riječ koja koristi svih 7 slova donosi bonus.</string>
+    <string name="word_rules_linkup">16 riječi krije 4 grupe po 4. Dodirnite 4 riječi koje nešto povezuje, a zatim pritisnite Pošalji. Možete pogriješiti 4 puta. Neke riječi kao da odgovaraju u više grupa, zato tražite grupu koja najbolje odgovara.</string>
+    <string name="word_rules_wordguess">Pogodite skrivenu riječ od 5 slova u 6 pokušaja. Nakon svakog pokušaja polja mijenjaju boju: zelena znači tačno slovo na tačnom mjestu, žuta znači da je slovo u riječi, ali na drugom mjestu, siva znači da ga nema u riječi.</string>
+    <string name="word_rules_wordladder">Pretvorite početnu riječ u ciljnu, mijenjajući jedno po jedno slovo. Dodirnite polje, odaberite novo slovo, a zatim pritisnite ADD. Svaki korak mora biti prava riječ. Dođite do cilja u što manje koraka.</string>
+    <string name="word_rules_letterballoons">Pogodite skrivenu riječ slovo po slovo. Svako pogrešno slovo probuši balon. Pronađite cijelu riječ prije nego što puknu svi baloni. Kategorija je vaš trag.</string>
+    <string name="word_rules_riddle">Pročitajte zagonetku i upišite odgovor. Velika slova, sitne greške u pisanju i množina nisu bitni. Savjeti pomažu, ali svaki košta jednu zvjezdicu.</string>
+</resources>

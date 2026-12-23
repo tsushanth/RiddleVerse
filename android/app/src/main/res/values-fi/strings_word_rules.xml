@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Muodosta 7 kirjaimesta vähintään 4 kirjaimen sanoja. Jokaisessa sanassa on oltava keskimmäinen kirjain, ja kirjaimia saa käyttää uudelleen. Saavuta tavoitetaso ratkaistaksesi pulman. Sana, jossa on kaikki 7 kirjainta, antaa bonuksen.</string>
+    <string name="word_rules_linkup">16 sanaa kätkee 4 neljän sanan ryhmää. Napauta 4 sanaa, joilla on yhteinen tekijä, ja paina sitten Lähetä. Voit tehdä 4 virhettä. Jotkin sanat näyttävät sopivan useampaan ryhmään, joten etsi ryhmä, johon sana sopii parhaiten.</string>
+    <string name="word_rules_wordguess">Arvaa piilotettu 5 kirjaimen sana 6 yrityksellä. Jokaisen arvauksen jälkeen ruudut vaihtavat väriä: vihreä tarkoittaa oikeaa kirjainta oikeassa kohdassa, keltainen tarkoittaa, että kirjain on sanassa mutta eri kohdassa, harmaa tarkoittaa, ettei kirjain ole sanassa.</string>
+    <string name="word_rules_wordladder">Muuta aloitussana kohdesanaksi kirjain kerrallaan. Napauta ruutua, valitse uusi kirjain ja paina sitten ADD. Jokaisen vaiheen on oltava oikea sana. Pääse kohteeseen mahdollisimman vähin vaihein.</string>
+    <string name="word_rules_letterballoons">Arvaa piilotettu sana kirjain kerrallaan. Jokainen väärä kirjain puhkaisee ilmapallon. Löydä koko sana ennen kuin kaikki ilmapallot puhkeavat. Luokka on vihjeesi.</string>
+    <string name="word_rules_riddle">Lue arvoitus ja kirjoita vastauksesi. Isoilla kirjaimilla, pienillä kirjoitusvirheillä ja monikoilla ei ole väliä. Vihjeet auttavat, mutta jokainen maksaa yhden tähden.</string>
+</resources>

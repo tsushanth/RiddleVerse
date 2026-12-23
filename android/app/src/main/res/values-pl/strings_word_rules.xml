@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Układaj słowa z 4 lub więcej liter z 7 liter. Każde słowo musi zawierać środkową literę, a litery można używać ponownie. Osiągnij docelową rangę, aby rozwiązać zagadkę. Słowo z wszystkich 7 liter daje premię.</string>
+    <string name="word_rules_linkup">16 słów kryje 4 grupy po 4. Dotknij 4 słów, które coś łączy, a potem naciśnij Prześlij. Możesz popełnić 4 błędy. Niektóre słowa pasują pozornie do więcej niż jednej grupy, więc szukaj grupy, która pasuje najlepiej.</string>
+    <string name="word_rules_wordguess">Odgadnij ukryte 5-literowe słowo w 6 próbach. Po każdej próbie pola zmieniają kolor: zielony oznacza właściwą literę na właściwym miejscu, żółty oznacza, że litera jest w słowie, ale w innym miejscu, szary oznacza, że jej nie ma w słowie.</string>
+    <string name="word_rules_wordladder">Zmień słowo startowe w słowo docelowe, po jednej literze naraz. Dotknij pola, wybierz nową literę, a potem naciśnij ADD. Każdy krok musi być prawdziwym słowem. Dojdź do celu w jak najmniejszej liczbie kroków.</string>
+    <string name="word_rules_letterballoons">Odgadnij ukryte słowo litera po literze. Każda błędna litera przebija balon. Znajdź całe słowo, zanim pękną wszystkie balony. Kategoria jest Twoją wskazówką.</string>
+    <string name="word_rules_riddle">Przeczytaj zagadkę i wpisz odpowiedź. Wielkie litery, drobne literówki i liczba mnoga nie mają znaczenia. Podpowiedzi pomagają, ale każda kosztuje gwiazdkę.</string>
+</resources>

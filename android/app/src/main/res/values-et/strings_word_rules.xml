@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Moodusta 7 tähest vähemalt 4-tähelisi sõnu. Iga sõna peab sisaldama keskmist tähte ja tähti võib uuesti kasutada. Mõistatuse lahendamiseks jõua sihttasemele. Sõna, mis kasutab kõiki 7 tähte, annab boonuse.</string>
+    <string name="word_rules_linkup">16 sõna peidavad 4 rühma 4 sõnaga. Puuduta 4 sõna, millel on ühine seos, ja vajuta siis Esita. Võid teha 4 viga. Mõni sõna näib sobivat mitmesse rühma, seega otsi rühma, kuhu see sobib kõige paremini.</string>
+    <string name="word_rules_wordguess">Arva ära peidetud 5-täheline sõna 6 katsega. Pärast iga pakkumist muudavad ruudud värvi: roheline tähendab õiget tähte õiges kohas, kollane tähendab, et täht on sõnas, aga teises kohas, hall tähendab, et seda sõnas pole.</string>
+    <string name="word_rules_wordladder">Muuda algussõna sihtsõnaks üks täht korraga. Puuduta ruutu, vali uus täht ja vajuta siis ADD. Iga samm peab olema päris sõna. Jõua sihini võimalikult väheste sammudega.</string>
+    <string name="word_rules_letterballoons">Arva ära peidetud sõna üks täht korraga. Iga vale täht lõhub ühe õhupalli. Leia kogu sõna enne, kui kõik õhupallid lõhkevad. Kategooria on sinu vihje.</string>
+    <string name="word_rules_riddle">Loe mõistatust ja kirjuta oma vastus. Suurtähed, väikesed kirjavead ja mitmuse vormid ei loe. Vihjed aitavad, kuid iga vihje maksab ühe tähe.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Osatu 4 letra edo gehiagoko hitzak 7 letrekin. Hitz bakoitzak erdiko letra erabili behar du, eta letrak berriro erabil daitezke. Iritsi helburuko mailara puzzlea ebazteko. 7 letrak erabiltzen dituen hitzak hobaria ematen du.</string>
+    <string name="word_rules_linkup">16 hitzek 4ko 4 talde ezkutatzen dituzte. Ukitu lotura bat duten 4 hitz, eta sakatu Bidali. 4 akats egin ditzakezu. Hitz batzuk talde batean baino gehiagotan sartzen direla dirudi, beraz, bilatu ondoen egokitzen den taldea.</string>
+    <string name="word_rules_wordguess">Asmatu ezkutuko 5 letrako hitza 6 saiakeratan. Saiakera bakoitzaren ondoren laukiek kolorez aldatzen dute: berdeak esan nahi du letra zuzena leku zuzenean dagoela, horiak letra hitzean dagoela baina beste leku batean, eta grisak ez dagoela hitzean.</string>
+    <string name="word_rules_wordladder">Aldatu hasierako hitza helburuko hitz bihurtzeko, letraz letra. Ukitu lauki bat, aukeratu letra berri bat eta sakatu ADD. Urrats bakoitzak benetako hitza izan behar du. Iritsi helburura ahalik eta urrats gutxienetan.</string>
+    <string name="word_rules_letterballoons">Asmatu ezkutuko hitza letraz letra. Letra oker bakoitzak puxika bat lehertzen du. Aurkitu hitz osoa puxika guztiak lehertu baino lehen. Kategoria da zure pista.</string>
+    <string name="word_rules_riddle">Irakurri asmakizuna eta idatzi zure erantzuna. Letra larriek, idazketa akats txikiek eta pluralek ez dute garrantzirik. Pistek laguntzen dute, baina bakoitzak izar bat balio du.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Bilde aus den 7 Buchstaben Wörter mit 4 oder mehr Buchstaben. Jedes Wort muss den mittleren Buchstaben enthalten, und Buchstaben dürfen mehrfach verwendet werden. Erreiche den Zielrang, um das Rätsel zu lösen. Ein Wort mit allen 7 Buchstaben bringt einen Bonus.</string>
+    <string name="word_rules_linkup">16 Wörter verbergen 4 Gruppen zu je 4. Tippe 4 Wörter an, die etwas gemeinsam haben, und drücke dann auf Absenden. Du darfst 4 Fehler machen. Manche Wörter scheinen zu mehr als einer Gruppe zu passen, also suche die Gruppe, die am besten passt.</string>
+    <string name="word_rules_wordguess">Errate das versteckte Wort mit 5 Buchstaben in 6 Versuchen. Nach jedem Versuch ändern die Felder ihre Farbe: Grün heißt richtiger Buchstabe an der richtigen Stelle, Gelb heißt der Buchstabe kommt im Wort vor, aber an einer anderen Stelle, Grau heißt er kommt im Wort nicht vor.</string>
+    <string name="word_rules_wordladder">Verwandle das Startwort Buchstabe für Buchstabe in das Zielwort. Tippe auf ein Feld, wähle einen neuen Buchstaben und drücke dann ADD. Jeder Schritt muss ein echtes Wort sein. Erreiche das Ziel in so wenigen Schritten wie möglich.</string>
+    <string name="word_rules_letterballoons">Errate das versteckte Wort Buchstabe für Buchstabe. Jeder falsche Buchstabe lässt einen Ballon platzen. Finde das ganze Wort, bevor alle Ballons geplatzt sind. Die Kategorie ist dein Hinweis.</string>
+    <string name="word_rules_riddle">Lies das Rätsel und gib deine Antwort ein. Groß- und Kleinschreibung, kleine Tippfehler und Mehrzahl spielen keine Rolle. Tipps helfen, aber jeder kostet einen Stern.</string>
+</resources>

@@ -19,8 +19,11 @@ data class PuzzleEvent(
     val funnelStep: String? = null,
     /** Only for type "app_open": whole local days since install. */
     val daysSinceInstall: Int? = null,
-    /** Only for [PuzzleEventsClient.CHANNEL_TYPES]: a short label such as telegram, whatsapp, other, banner, result. */
-    val channel: String? = null
+    /** Only for [PuzzleEventsClient.CHANNEL_TYPES] and [PuzzleEventsClient.TUTORIAL_TYPES]: a short label such as telegram,
+     *  whatsapp, other, banner, result; for tutorials where it opened (start, daily, in_game, help) or how it closed (done, skip). */
+    val channel: String? = null,
+    /** Puzzle-scoped events only: true when the puzzle is the shared daily puzzle. Null = not stated. */
+    val isDaily: Boolean? = null
 )
 
 /**
@@ -49,7 +52,9 @@ class PuzzleEventsClient(
         val CHANNEL_TYPES = setOf("share_sent", "deeplink_open", "telegram_cta")
         /** Fixed reason codes a "complete" event may carry in errorMessage (no free text). */
         val FINISH_REASONS = setOf(TrailCompletionNote.REASON_UNCOVERED)
-        private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES
+        /** A tutorial or rules screen opened / closed (Android 210). They carry a puzzle type, channel and isDaily. */
+        val TUTORIAL_TYPES = setOf("tutorial_shown", "tutorial_dismissed")
+        private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES + TUTORIAL_TYPES
         private val CHANNEL = Regex("^[a-z0-9_]{1,24}$")
         fun sanitizeChannel(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { CHANNEL.matches(it) }
         /** Install-funnel event types. They carry the fixed puzzle type [APP_PUZZLE_TYPE] (puzzle_type is NOT NULL server side). */
@@ -130,6 +135,7 @@ class PuzzleEventsClient(
             val type = event.type
             val funnel = isFunnelType(type)
             val channelType = type in CHANNEL_TYPES
+            val tutorialType = type in TUTORIAL_TYPES
             val pt = when {
                 funnel || type == "telegram_cta" -> APP_PUZZLE_TYPE
                 // share_sent must name a real puzzle: "app" is reserved for install-level events (the server rejects it too).
@@ -154,10 +160,11 @@ class PuzzleEventsClient(
                         "complete" -> event.errorMessage?.takeIf { it in FINISH_REASONS }
                         else -> null
                     },
-                    channel = if (channelType) sanitizeChannel(event.channel) else null
+                    channel = if (channelType || tutorialType) sanitizeChannel(event.channel) else null,
+                    isDaily = if (channelType) null else event.isDaily
                 ).let {
                     if (funnel) it.copy(
-                        difficulty = null, moves = null, hintsUsed = null, mistakes = null, durationMs = null,
+                        isDaily = null, difficulty = null, moves = null, hintsUsed = null, mistakes = null, durationMs = null,
                         // daily_solved keeps its streak length in `score`; every other funnel event carries no score.
                         score = if (type == "daily_solved") it.score else null
                     ) else it
@@ -191,6 +198,7 @@ class PuzzleEventsClient(
             e.funnelStep?.let { sb.append(",\"funnelStep\":\"").append(esc(it)).append('"') }
             e.daysSinceInstall?.let { sb.append(",\"daysSinceInstall\":").append(it) }
             e.channel?.let { sb.append(",\"channel\":\"").append(esc(it)).append('"') }
+            e.isDaily?.let { sb.append(",\"isDaily\":").append(it) }
             sb.append(",\"ts\":").append(e.ts).append('}')
         }
         return sb.append("]}").toString()

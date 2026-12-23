@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">7개의 글자로 4글자 이상의 단어를 만드세요. 모든 단어에는 가운데 글자가 들어가야 하며, 글자는 다시 사용할 수 있습니다. 목표 등급에 도달하면 퍼즐이 풀립니다. 7개 글자를 모두 사용한 단어는 보너스를 받습니다.</string>
+    <string name="word_rules_linkup">16개의 단어 속에 4개씩 4개의 그룹이 숨어 있습니다. 공통점이 있는 단어 4개를 탭한 다음 제출를 누르세요. 4번까지 실수할 수 있습니다. 어떤 단어는 여러 그룹에 맞아 보이니, 가장 잘 맞는 그룹을 찾아보세요.</string>
+    <string name="word_rules_wordguess">숨겨진 5글자 단어를 6번 안에 맞히세요. 추측할 때마다 칸의 색이 바뀝니다. 초록색은 맞는 글자가 맞는 자리에 있다는 뜻, 노란색은 글자가 단어에 있지만 다른 자리에 있다는 뜻, 회색은 단어에 없다는 뜻입니다.</string>
+    <string name="word_rules_wordladder">시작 단어를 한 번에 한 글자씩 바꿔 목표 단어로 만드세요. 칸을 탭하고 새 글자를 고른 다음 ADD를 누르세요. 모든 단계는 실제 단어여야 합니다. 최대한 적은 단계로 목표에 도달하세요.</string>
+    <string name="word_rules_letterballoons">숨겨진 단어를 한 글자씩 맞히세요. 틀린 글자마다 풍선이 하나씩 터집니다. 모든 풍선이 터지기 전에 단어 전체를 찾으세요. 카테고리가 힌트입니다.</string>
+    <string name="word_rules_riddle">수수께끼를 읽고 답을 입력하세요. 대소문자, 사소한 철자 실수, 복수형은 상관없습니다. 힌트는 도움이 되지만 하나당 별 하나가 듭니다.</string>
+</resources>

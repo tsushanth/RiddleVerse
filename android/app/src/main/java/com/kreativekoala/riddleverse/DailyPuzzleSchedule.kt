@@ -44,8 +44,12 @@ object DailyPuzzleSchedule {
         // Left out on purpose: Linkup (running out of mistakes reveals the groups) and Riddles (a miss reveals the answer).
     )
 
-    /** Difficulty label handed to every generator. One fixed level keeps the puzzle identical for all players. */
-    const val DIFFICULTY = "Medium"
+    /**
+     * Difficulty label handed to every generator. One fixed level keeps the puzzle identical for all players.
+     * Easy since Android 210 (owner, 2026-12-23: "make the daily easy"): at Medium, real players finished Word Hive 0/14,
+     * Sign Grid 1/24 and Pixel Logic 1/19 dailies.
+     */
+    const val DIFFICULTY = "Easy"
 
     fun dayOf(epochMillis: Long): Long = Math.floorDiv(epochMillis, DAY_MS)
 

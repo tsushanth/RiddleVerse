@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Tunga maneno ya herufi 4 au zaidi kutoka kwa herufi 7. Kila neno lazima litumie herufi ya katikati, na herufi zinaweza kutumika tena. Fikia cheo lengwa ili kutatua fumbo. Neno linalotumia herufi zote 7 hupata bonasi.</string>
+    <string name="word_rules_linkup">Maneno 16 yanaficha makundi 4 ya maneno 4 kila moja. Gusa maneno 4 yenye uhusiano, kisha bonyeza Wasilisha. Unaweza kukosea mara 4. Baadhi ya maneno yanaonekana kufaa zaidi ya kundi moja, kwa hivyo tafuta kundi linalofaa zaidi.</string>
+    <string name="word_rules_wordguess">Kisia neno lililofichwa la herufi 5 kwa majaribio 6. Baada ya kila kisio, visanduku hubadilika rangi: kijani ina maana herufi sahihi mahali sahihi, njano ina maana herufi iko katika neno lakini mahali pengine, kijivu ina maana haipo katika neno.</string>
+    <string name="word_rules_wordladder">Badilisha neno la mwanzo kuwa neno lengwa, herufi moja kwa wakati mmoja. Gusa kisanduku, chagua herufi mpya, kisha bonyeza ADD. Kila hatua lazima iwe neno halisi. Fikia lengo kwa hatua chache kadiri uwezavyo.</string>
+    <string name="word_rules_letterballoons">Kisia neno lililofichwa herufi moja kwa wakati mmoja. Kila herufi isiyo sahihi hupasua puto moja. Tafuta neno zima kabla puto zote hazijapasuka. Kategoria ndiyo kidokezo chako.</string>
+    <string name="word_rules_riddle">Soma kitendawili na uandike jibu lako. Herufi kubwa, makosa madogo ya tahajia na wingi havijalishi. Vidokezo husaidia, lakini kila kimoja kinagharimu nyota moja.</string>
+</resources>

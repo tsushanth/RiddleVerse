@@ -133,8 +133,17 @@ fun GridPuzzleContent(
         spec.solution.contentHashCode(),
         saver = Saver<GridPlayState, IntArray>(save = { it.toSaved() }, restore = { GridPlayState(spec, starter).apply { restore(it) } })
     ) { GridPlayState(spec, starter).apply { if (starter) selectNextOpen() } }
-    var showRules by rememberSaveable { mutableStateOf(false) }
+    // Rules open by themselves on the first game of a grid type whose tutorial was never seen (not on the first-run
+    // starter board); closing them marks it seen. The header button opens them at any time.
+    val rulesCtx = androidx.compose.ui.platform.LocalContext.current
+    val tutorialPrefs = remember { TutorialPreferences(rulesCtx) }
+    var showRules by rememberSaveable {
+        mutableStateOf(!starter && !tutorialPrefs.hasSeenTutorial(spec.game.key) && tutorialPrefs.isAutoTutorialEnabled())
+    }
+    var rulesSource by rememberSaveable { mutableStateOf("in_game") }
     var finished by rememberSaveable { mutableStateOf(false) }
+    val isDaily = LocalPuzzleIsDaily.current
+    val reportResult = LocalPuzzleResult.current
 
     LaunchedEffect(state.status) {
         while (state.status == GridStatus.PLAYING) {
@@ -156,7 +165,7 @@ fun GridPuzzleContent(
                 maxWidth.value / 2f, maxHeight.value, reservedH = (headerH + instructionH).value + 16f, hPad = 12f, minSide = 120f
             ).dp
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-                GridHeader(spec, state, level, onBack, headerH) { showRules = true }
+                GridHeader(spec, state, level, onBack, headerH) { rulesSource = "help"; showRules = true }
                 if (starter) StarterInstruction()
                 Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) { GridBoard(spec, state, side) }
@@ -182,7 +191,7 @@ fun GridPuzzleContent(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            GridHeader(spec, state, level, onBack, headerH) { showRules = true }
+            GridHeader(spec, state, level, onBack, headerH) { rulesSource = "help"; showRules = true }
             if (starter) StarterInstruction()
             Spacer(Modifier.height(8.dp))
             GridBoard(spec, state, side)
@@ -196,16 +205,19 @@ fun GridPuzzleContent(
     }
 
     if (showRules) {
+        val track = rememberTutorialTracking(spec.game.key, rulesSource, isDaily)
+        val close = { done: Boolean -> track(done); if (!starter) tutorialPrefs.markTutorialSeen(spec.game.key); showRules = false }
         AlertDialog(
-            onDismissRequest = { showRules = false },
+            onDismissRequest = { close(false) },
             title = { Text(stringResource(R.string.xa_how_to_play_game, stringResource(spec.game.titleRes))) },
             text = { Text(stringResource(GridPuzzleFactory.rulesRes(spec.game))) },
-            confirmButton = { TextButton(onClick = { showRules = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.got_it)) } }
+            confirmButton = { TextButton(onClick = { close(true) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.got_it)) } }
         )
     }
 
     if (state.status != GridStatus.PLAYING && !finished) {
         val won = state.status == GridStatus.WON
+        LaunchedEffect(Unit) { reportResult(won, if (won) state.score() else 0, null, null) } // sent at solve time, not on Continue
         AlertDialog(
             // Back = Continue; tapping outside is ignored.
             onDismissRequest = { finished = true; onGameComplete(won, if (won) state.score() else 0) },
@@ -475,6 +487,7 @@ private fun SignOverlay(spec: GridSpec, modifier: Modifier) {
 
 @Composable
 private fun GridControls(state: GridPlayState, height: Dp) {
+    val reportHint = LocalPuzzleHint.current
     Row(Modifier.fillMaxWidth().height(height), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // The starter puzzle only needs the hint: a wrong digit is replaced by tapping another one.
         if (!state.forgiving) {
@@ -486,7 +499,7 @@ private fun GridControls(state: GridPlayState, height: Dp) {
                 state.notesMode = !state.notesMode
             }
         }
-        ControlButton(stringResource(R.string.grid_hint_count, state.hintsLeft), Icons.Filled.Lightbulb, enabled = state.hintsLeft > 0, modifier = Modifier.weight(1f)) { state.hint() }
+        ControlButton(stringResource(R.string.grid_hint_count, state.hintsLeft), Icons.Filled.Lightbulb, enabled = state.hintsLeft > 0, modifier = Modifier.weight(1f)) { reportHint(); state.hint() }
     }
 }
 

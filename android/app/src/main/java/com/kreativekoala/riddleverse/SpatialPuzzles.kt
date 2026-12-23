@@ -65,17 +65,29 @@ object SpatialPuzzles {
     fun generatePuzzle(type: String, difficulty: String): Puzzle {
         val t = type.lowercase()
         val seed = System.nanoTime() xor (System.currentTimeMillis() shl 7)
-        val q = JSONObject().put("seed", seed).put("difficulty", difficulty).put("game", t).toString()
+        val q = JSONObject().put("seed", seed).put("difficulty", difficulty).put("game", t)
+        // A player's first boards are easier (FirstGames); decided here, once, so the board never changes on rotation.
+        val starter = when (t) {
+            PIXEL_LOGIC -> FirstGames.pixelLogicStarterSize(difficulty)
+            CrownsGame.TYPE -> FirstGames.crownsStarterSize(difficulty)
+            else -> 0
+        }
+        if (starter > 0) q.put(STARTER_SIZE, starter)
         return Puzzle(
             puzzleId = "${t}_${System.currentTimeMillis()}",
             puzzleType = t,
-            question = q,
+            question = q.toString(),
             answer = "completed",
             hint = hintFor(t),
             difficulty = difficulty,
             options = emptyList()
         )
     }
+
+    /** Question JSON key: grid size of an easier first board (see [FirstGames]). */
+    const val STARTER_SIZE = "starterSize"
+
+    fun starterSizeOf(p: Puzzle): Int = try { JSONObject(p.question).optInt(STARTER_SIZE, 0) } catch (_: Exception) { 0 }
 
     fun seedOf(p: Puzzle): Long = try {
         JSONObject(p.question).getLong("seed")
@@ -162,7 +174,9 @@ fun SpatialPuzzleScreenWrapper(
             level = level,
             onFinished = { success, score -> handlePuzzleCompletion(success, true, score) },
             onBack = onBack,
-            type = SpatialPuzzles.typeFor(currentPuzzle.puzzleType, viewModel.screenType.typeName)
+            type = SpatialPuzzles.typeFor(currentPuzzle.puzzleType, viewModel.screenType.typeName),
+            starterSize = SpatialPuzzles.starterSizeOf(currentPuzzle),
+            daily = PuzzleEvents.isDaily(currentPuzzle)
         )
     }
     key(currentPuzzle.puzzleId) {

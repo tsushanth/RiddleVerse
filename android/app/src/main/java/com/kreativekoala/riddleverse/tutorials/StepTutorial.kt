@@ -223,17 +223,22 @@ fun TutorialHelpButton() {
  * Other games pass straight through.
  */
 @Composable
-fun StepTutorialGate(type: String?, content: @Composable () -> Unit) {
+fun StepTutorialGate(type: String?, isDaily: Boolean = false, content: @Composable () -> Unit) {
     val key = StepTutorialKeys.keyFor(type)
-    if (key == null) { content(); return }
+    if (key == null) {
+        if (WordRules.has(type)) WordRulesGate(type!!.lowercase(), isDaily, content) else content()
+        return
+    }
     val context = LocalContext.current
     val prefs = remember { TutorialPreferences(context) }
     var showing by rememberSaveable(key) { mutableStateOf(!prefs.hasSeenTutorial(key)) }
+    var source by rememberSaveable(key) { mutableStateOf("in_game") }
     LaunchedEffect(key) {
         if (showing) trackTutorial("tutorial_started", key, mapOf("source" to "in_game_first_open"))
     }
     val openHelp: () -> Unit = {
         trackTutorial("tutorial_started", key, mapOf("source" to "in_game_help"))
+        source = "help"
         showing = true
     }
     Box(Modifier.fillMaxSize()) {
@@ -243,9 +248,38 @@ fun StepTutorialGate(type: String?, content: @Composable () -> Unit) {
             if (tutorial == null) {
                 showing = false
             } else {
-                val done = { prefs.markTutorialSeen(key); showing = false }
-                StepTutorialScreen(tutorial, onComplete = done, onSkip = done)
+                val track = rememberTutorialTracking(key, source, isDaily)
+                val complete = { track(true); prefs.markTutorialSeen(key); showing = false }
+                val skip = { track(false); prefs.markTutorialSeen(key); showing = false }
+                StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
             }
+        }
+    }
+}
+
+/**
+ * Word games without a step tutorial: a short rules dialog, opened by the header "?" at any time, and by itself on the
+ * first game of the type when its tutorial was never seen (start screen, daily, Home cards, queues alike). Closing it
+ * marks the tutorial seen, so the start screen and the daily do not show it again.
+ */
+@Composable
+private fun WordRulesGate(type: String, isDaily: Boolean, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember { TutorialPreferences(context) }
+    var showing by rememberSaveable(type) { mutableStateOf(!prefs.hasSeenTutorial(type) && prefs.isAutoTutorialEnabled()) }
+    var source by rememberSaveable(type) { mutableStateOf("in_game") }
+    val openHelp: () -> Unit = { source = "help"; showing = true }
+    CompositionLocalProvider(LocalTutorialHelp provides openHelp) { content() }
+    if (showing) {
+        // Same presentation as the spatial games' How to play (SpatialGameShell): the tutorial card over the game.
+        val help = rememberWordTutorialContent(type)
+        val track = rememberTutorialTracking(type, source, isDaily)
+        val close = { done: Boolean -> track(done); prefs.markTutorialSeen(type); showing = false }
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { close(false) },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
         }
     }
 }

@@ -90,7 +90,7 @@ fun CodeCrackerScreen(
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 WordActionButton("Clear", "Clear your try") { currentEnc = "-".repeat(cfg.positions); selected = 0 }
-                WordActionButton("Hint (-20 pts)", "Reveal one position of the code", enabled = hintPos < 0) {
+                WordActionButton("Hint (-20 pts)", "Reveal one position of the code", enabled = hintPos < 0, isHint = true) {
                     val unsolved = (0 until cfg.positions).filter { p -> guesses.none { it[p] == puzzle.secret[p] } }.ifEmpty { listOf(0) }
                     hintPos = unsolved.first(); hints++
                 }

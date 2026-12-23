@@ -131,7 +131,19 @@ object WordPuzzleRegistry {
 
 @Composable
 fun WordPuzzleTutorialScreen(type: String, onTutorialComplete: () -> Unit, onTutorialSkipped: () -> Unit) {
-    SimpleTutorialScreen(content = WordPuzzleRegistry.tutorialContent(type), onComplete = onTutorialComplete, onSkip = onTutorialSkipped)
+    SimpleTutorialScreen(content = rememberWordTutorialContent(type), onComplete = onTutorialComplete, onSkip = onTutorialSkipped)
+}
+
+/**
+ * The word game's tutorial with its rules in the player's language ([WordRules], Android 210). The extra tip is only
+ * written in English, so other languages show the rules alone.
+ */
+@Composable
+fun rememberWordTutorialContent(type: String): SimpleTutorialContent {
+    val base = WordPuzzleRegistry.tutorialContent(type)
+    val rules = WordRules.rulesRes(type)?.let { androidx.compose.ui.res.stringResource(it) } ?: return base
+    val english = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "en"
+    return base.copy(instruction = rules, tip = if (english) base.tip else null)
 }
 
 /** Routes the current Puzzle to the right word game and reports completion once per puzzle. */

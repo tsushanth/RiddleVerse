@@ -44,5 +44,8 @@ object DailyPuzzleFactory {
         }
     }
 
-    private fun id(spec: DailyPuzzleSpec) = "daily_${spec.number}_${spec.type}"
+    /** Every daily puzzle id starts with this (telemetry uses it for is_daily). */
+    const val ID_PREFIX = "daily_"
+
+    private fun id(spec: DailyPuzzleSpec) = "$ID_PREFIX${spec.number}_${spec.type}"
 }

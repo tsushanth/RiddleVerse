@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">用这 7 个字母组成 4 个或更多字母的单词。每个单词都必须用到中间的字母，字母可以重复使用。达到目标等级即可解开谜题。用上全部 7 个字母的单词可获得额外奖励。</string>
+    <string name="word_rules_linkup">16 个单词里藏着 4 组，每组 4 个。点选 4 个有共同联系的单词，然后点按“提交”。你可以犯 4 次错。有些单词似乎能归入不止一组，所以请找出最合适的那一组。</string>
+    <string name="word_rules_wordguess">在 6 次机会内猜出隐藏的 5 字母单词。每次猜测后，方块会变色：绿色表示字母正确且位置正确，黄色表示单词中有这个字母但位置不对，灰色表示单词中没有这个字母。</string>
+    <string name="word_rules_wordladder">每次改一个字母，把起始单词变成目标单词。点按一个方块，选一个新字母，然后点按 ADD。每一步都必须是真实的单词。用尽可能少的步数到达目标。</string>
+    <string name="word_rules_letterballoons">一次猜一个字母，猜出隐藏的单词。每猜错一个字母就会爆掉一个气球。在所有气球爆掉之前猜出整个单词。类别就是你的线索。</string>
+    <string name="word_rules_riddle">阅读谜语并输入你的答案。大小写、小的拼写错误和单复数都没关系。提示会有帮助，但每次提示要花费一颗星。</string>
+</resources>

@@ -835,6 +835,10 @@ fun StartPuzzleScreen(
 
     // Existing tutorial logic
     if (showTutorial) {
+        // tutorial_shown / tutorial_dismissed for every tutorial this screen opens; the cards below only say "closed"
+        val tutorialTracker = rememberTutorialTracking(type, "start")
+        val tutorialActivity = context as? android.app.Activity
+        DisposableEffect(Unit) { onDispose { if (tutorialActivity?.isChangingConfigurations != true) tutorialTracker(null) } }
         when (TutorialRegistry.dispatchKey(type)) {
             // Step-by-step tutorials with a worked example (tutorials/StepTutorial.kt); before the group cards below.
             in StepTutorialKeys.VERSIONS.keys -> {

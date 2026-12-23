@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Forma palabras de 4 letras ou máis coas 7 letras. Cada palabra debe usar a letra central, e as letras pódense repetir. Alcanza o rango obxectivo para resolver o crebacabezas. Unha palabra que usa as 7 letras dá un bonus.</string>
+    <string name="word_rules_linkup">16 palabras agochan 4 grupos de 4. Toca 4 palabras que teñan algo en común e preme Enviar. Podes cometer 4 erros. Algunhas palabras parecen encaixar en máis dun grupo, así que busca o grupo que mellor encaixe.</string>
+    <string name="word_rules_wordguess">Adiviña a palabra agochada de 5 letras en 6 intentos. Despois de cada intento as casas cambian de cor: verde significa letra correcta no lugar correcto, amarelo significa que a letra está na palabra pero noutro lugar, gris significa que non está na palabra.</string>
+    <string name="word_rules_wordladder">Cambia a palabra inicial pola palabra obxectivo letra a letra. Toca unha casa, escolle unha letra nova e preme ADD. Cada paso debe ser unha palabra real. Chega ao obxectivo no menor número de pasos posible.</string>
+    <string name="word_rules_letterballoons">Adiviña a palabra agochada letra a letra. Cada letra incorrecta estoupa un globo. Atopa a palabra enteira antes de que estoupen todos os globos. A categoría é a túa pista.</string>
+    <string name="word_rules_riddle">Le a adiviña e escribe a túa resposta. As maiúsculas, os pequenos erros de ortografía e os plurais non importan. As pistas axudan, pero cada unha custa unha estrela.</string>
+</resources>

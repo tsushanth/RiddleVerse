@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Maak woorde van 4 of meer letters uit die 7 letters. Elke woord moet die middelste letter gebruik, en letters mag weer gebruik word. Bereik die doelrang om die raaisel op te los. \'n Woord wat al 7 letters gebruik, kry \'n bonus.</string>
+    <string name="word_rules_linkup">16 woorde verberg 4 groepe van 4. Tik op 4 woorde wat \'n skakel deel en druk dan Dien in. Jy mag 4 foute maak. Sommige woorde lyk asof hulle in meer as een groep pas, so soek die groep wat die beste pas.</string>
+    <string name="word_rules_wordguess">Raai die versteekte woord van 5 letters in 6 beurte. Na elke raaiskoot verander die blokkies van kleur: groen beteken die regte letter op die regte plek, geel beteken die letter is in die woord maar op \'n ander plek, grys beteken dit is nie in die woord nie.</string>
+    <string name="word_rules_wordladder">Verander die beginwoord een letter op \'n slag in die doelwoord. Tik op \'n blokkie, kies \'n nuwe letter en druk dan ADD. Elke stap moet \'n regte woord wees. Bereik die doel in so min stappe as moontlik.</string>
+    <string name="word_rules_letterballoons">Raai die versteekte woord een letter op \'n slag. Elke verkeerde letter laat \'n ballon bars. Vind die hele woord voordat al die ballonne bars. Die kategorie is jou leidraad.</string>
+    <string name="word_rules_riddle">Lees die raaisel en tik jou antwoord. Hoofletters, klein spelfoutjies en meervoude maak nie saak nie. Wenke help, maar elkeen kos \'n ster.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Forma paraules de 4 lletres o més amb les 7 lletres. Cada paraula ha de fer servir la lletra del centre, i les lletres es poden repetir. Arriba al rang objectiu per resoldre el trencaclosques. Una paraula que fa servir les 7 lletres dona un bonus.</string>
+    <string name="word_rules_linkup">16 paraules amaguen 4 grups de 4. Toca 4 paraules que tinguin alguna cosa en comú i prem Envia. Pots fer 4 errors. Algunes paraules semblen encaixar en més d\'un grup, així que busca el grup que encaixi millor.</string>
+    <string name="word_rules_wordguess">Endevina la paraula amagada de 5 lletres en 6 intents. Després de cada intent les caselles canvien de color: verd vol dir la lletra correcta al lloc correcte, groc vol dir que la lletra és a la paraula però en un altre lloc, gris vol dir que no hi és.</string>
+    <string name="word_rules_wordladder">Canvia la paraula inicial per la paraula objectiu lletra a lletra. Toca una casella, tria una lletra nova i prem ADD. Cada pas ha de ser una paraula real. Arriba a l\'objectiu en el mínim de passos possible.</string>
+    <string name="word_rules_letterballoons">Endevina la paraula amagada lletra a lletra. Cada lletra incorrecta rebenta un globus. Troba la paraula sencera abans que rebentin tots els globus. La categoria és la teva pista.</string>
+    <string name="word_rules_riddle">Llegeix l\'endevinalla i escriu la teva resposta. Les majúscules, les petites errades d\'ortografia i els plurals no importen. Les pistes ajuden, però cadascuna costa una estrella.</string>
+</resources>

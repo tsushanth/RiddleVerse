@@ -50,6 +50,7 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
 
         // These register their lifecycle hooks here (so the first activity start is seen) but do their SharedPreferences /
         // package-manager work on their own worker threads, queued in order.
+        FirstGames.init(this) // local counters for the easier first games (Android 210)
         PuzzleEvents.init(this)
         Funnel.init(this)
         Retention.init(this)

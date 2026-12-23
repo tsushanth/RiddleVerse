@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Bentuk perkataan 4 huruf atau lebih daripada 7 huruf. Setiap perkataan mesti menggunakan huruf tengah, dan huruf boleh digunakan semula. Capai kedudukan sasaran untuk menyelesaikan teka-teki. Perkataan yang menggunakan kesemua 7 huruf mendapat bonus.</string>
+    <string name="word_rules_linkup">16 perkataan menyembunyikan 4 kumpulan yang setiap satunya ada 4 perkataan. Ketik 4 perkataan yang mempunyai kaitan, kemudian tekan Hantar. Anda boleh membuat 4 kesilapan. Sesetengah perkataan nampak sesuai dengan lebih daripada satu kumpulan, jadi carilah kumpulan yang paling sesuai.</string>
+    <string name="word_rules_wordguess">Teka perkataan tersembunyi 5 huruf dalam 6 cubaan. Selepas setiap tekaan, petak bertukar warna: hijau bermaksud huruf betul di tempat yang betul, kuning bermaksud huruf ada dalam perkataan tetapi di tempat lain, kelabu bermaksud huruf tiada dalam perkataan.</string>
+    <string name="word_rules_wordladder">Tukar perkataan permulaan kepada perkataan sasaran, satu huruf pada satu masa. Ketik petak, pilih huruf baharu, kemudian tekan ADD. Setiap langkah mesti perkataan sebenar. Capai sasaran dengan langkah yang sesedikit mungkin.</string>
+    <string name="word_rules_letterballoons">Teka perkataan tersembunyi satu huruf pada satu masa. Setiap huruf yang salah meletupkan sebiji belon. Cari seluruh perkataan sebelum semua belon meletup. Kategori ialah petunjuk anda.</string>
+    <string name="word_rules_riddle">Baca teka-teki dan taip jawapan anda. Huruf besar, kesilapan ejaan kecil dan bentuk jamak tidak penting. Petunjuk membantu, tetapi setiap satu menggunakan sebutir bintang.</string>
+</resources>

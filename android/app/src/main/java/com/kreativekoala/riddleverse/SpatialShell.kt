@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -33,7 +34,11 @@ class SpatialArgs(
     val onFinished: (success: Boolean, score: Int) -> Unit,
     val onBack: () -> Unit,
     /** Spatial puzzle type (e.g. "tubetint"); picks the How to play content. Empty = no help button. */
-    val type: String = ""
+    val type: String = "",
+    /** > 0: one of a player's first boards of this type, built at this grid size instead of the difficulty's (Android 210). */
+    val starterSize: Int = 0,
+    /** The shared daily puzzle: the board must be the same for everyone, so no per-player adjustment applies. */
+    val daily: Boolean = false
 )
 
 /**
@@ -79,16 +84,18 @@ fun SpatialGameShell(
     val help = rememberSpatialTutorialContent(args.type)
     val helpCtx = androidx.compose.ui.platform.LocalContext.current
     var showHelp by androidx.compose.runtime.saveable.rememberSaveable(args.type) { mutableStateOf(false) }
+    var helpSource by androidx.compose.runtime.saveable.rememberSaveable(args.type) { mutableStateOf("in_game") }
     LaunchedEffect(args.type) {
         if (help != null && TutorialPreferences(helpCtx).shouldAutoShowTutorial(args.type)) showHelp = true
     }
     if (showHelp && help != null) {
-        val close = { showHelp = false; TutorialPreferences(helpCtx).markTutorialSeen(args.type) }
+        val track = rememberTutorialTracking(args.type, helpSource, args.daily) // tutorial_shown / tutorial_dismissed
+        val close = { done: Boolean -> track(done); showHelp = false; TutorialPreferences(helpCtx).markTutorialSeen(args.type) }
         androidx.compose.ui.window.Dialog(
-            onDismissRequest = close,
+            onDismissRequest = { close(false) },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            SimpleTutorialScreen(content = help, onComplete = close, onSkip = close)
+            SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
         }
     }
     val helpLabel = stringResource(R.string.how_to_play)
@@ -114,7 +121,7 @@ fun SpatialGameShell(
                 )
             }
             if (help != null) {
-                IconButton(onClick = { showHelp = true }, modifier = Modifier.size(48.dp)) {
+                IconButton(onClick = { helpSource = "help"; showHelp = true }, modifier = Modifier.size(48.dp)) {
                     Icon(Icons.AutoMirrored.Outlined.HelpOutline, contentDescription = helpLabel)
                 }
             }
@@ -181,8 +188,11 @@ fun SpatialAction(
         selected -> MaterialTheme.colorScheme.primary
         else -> MaterialTheme.colorScheme.onSurface
     }
+    // Every spatial game's hint button is the Lightbulb action: report it here instead of in each game.
+    val reportHint = LocalPuzzleHint.current
+    val isHint = icon == Icons.Filled.Lightbulb
     TextButton(
-        onClick = onClick,
+        onClick = { if (isHint) reportHint(); onClick() },
         enabled = enabled,
         modifier = Modifier.heightIn(min = 56.dp).widthIn(min = 56.dp),
         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
@@ -204,8 +214,15 @@ fun SpatialResultDialog(
     primaryLabel: String,
     onPrimary: () -> Unit,
     secondaryLabel: String? = null,
-    onSecondary: () -> Unit = {}
+    onSecondary: () -> Unit = {},
+    /** The solve's score: when given, the result is reported now ([LocalPuzzleResult]), not when Continue is tapped. */
+    score: Int? = null,
+    /** Optional detail on that report (Trail: squares left uncovered, and its fixed reason code). */
+    mistakes: Int? = null,
+    reason: String? = null
 ) {
+    val report = LocalPuzzleResult.current
+    LaunchedEffect(Unit) { if (score != null) report(success, score, mistakes, reason) }
     AlertDialog(
         // Back = the primary button; tapping outside is ignored.
         onDismissRequest = onPrimary,

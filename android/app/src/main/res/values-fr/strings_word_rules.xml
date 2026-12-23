@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Forme des mots de 4 lettres ou plus avec les 7 lettres. Chaque mot doit contenir la lettre du centre, et les lettres peuvent être réutilisées. Atteins le rang visé pour résoudre le puzzle. Un mot qui utilise les 7 lettres rapporte un bonus.</string>
+    <string name="word_rules_linkup">16 mots cachent 4 groupes de 4. Touche 4 mots qui ont un lien, puis appuie sur Envoyer. Tu as droit à 4 erreurs. Certains mots semblent aller dans plusieurs groupes, alors cherche le groupe qui convient le mieux.</string>
+    <string name="word_rules_wordguess">Devine le mot caché de 5 lettres en 6 essais. Après chaque essai, les cases changent de couleur : vert signifie la bonne lettre à la bonne place, jaune signifie que la lettre est dans le mot mais ailleurs, gris signifie qu\'elle n\'est pas dans le mot.</string>
+    <string name="word_rules_wordladder">Transforme le mot de départ en mot cible, une lettre à la fois. Touche une case, choisis une nouvelle lettre, puis appuie sur ADD. Chaque étape doit être un vrai mot. Atteins la cible en le moins d\'étapes possible.</string>
+    <string name="word_rules_letterballoons">Devine le mot caché, une lettre à la fois. Chaque mauvaise lettre fait éclater un ballon. Trouve le mot entier avant que tous les ballons n\'éclatent. La catégorie est ton indice.</string>
+    <string name="word_rules_riddle">Lis la devinette et tape ta réponse. Les majuscules, les petites fautes d\'orthographe et les pluriels ne comptent pas. Les indices aident, mais chacun coûte une étoile.</string>
+</resources>

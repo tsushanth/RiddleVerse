@@ -91,9 +91,14 @@ fun CrownsScreen(args: SpatialArgs) {
     val context = LocalContext.current
     val store = remember { PrefsKeyValueStore(context) }
     // Decided once per board (kept across rotation) so the same seed always rebuilds the same board.
-    val newPlayer = rememberSaveable(args.seed) { CrownsOnboarding.isNewPlayer(store) }
+    // The daily is the same board for everyone, so the new-player board never replaces it.
+    val newPlayer = rememberSaveable(args.seed) { !args.daily && CrownsOnboarding.isNewPlayer(store) }
     val puzzle by produceState<CrownsPuzzle?>(null, args.seed, args.difficulty, newPlayer) {
-        value = withContext(Dispatchers.Default) { CrownsEngine.generate(args.difficulty, args.seed, newPlayer) }
+        value = withContext(Dispatchers.Default) {
+            // First Medium boards (args.starterSize, Android 210): a smaller grid with the easiest logic.
+            if (!newPlayer && args.starterSize > 0) CrownsEngine.generate(args.starterSize, args.seed, 1..2)
+            else CrownsEngine.generate(args.difficulty, args.seed, newPlayer)
+        }
     }
     val p = puzzle
     if (p == null) { SpatialLoading(); return }
@@ -197,7 +202,7 @@ private fun CrownsBoard(args: SpatialArgs, puzzle: CrownsPuzzle, onWin: () -> Un
     if (showResult) {
         val s = game.score()
         SpatialResultDialog(
-            success = true, title = "Crowned!",
+            success = true, score = s, title = "Crowned!",
             detail = "Hints used: ${game.hintsUsed}.  Score $s",
             stars = game.stars(),
             primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }
