@@ -92,7 +92,10 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     var gamesPlayedThisSession by remember { mutableStateOf(0) }
 
     // Game state
-    var currentChallenge by remember { mutableStateOf(generateAdaptiveChallenge(adaptiveConfig)) }
+    val recentMatches = remember { mutableListOf<Boolean>() } // earlier answers' kinds, for the 3-in-a-row cap
+    var currentChallenge by remember {
+        mutableStateOf(generateAdaptiveChallenge(adaptiveConfig).also { recentMatches.add(it.isCorrectMatch) })
+    }
     var challengeNumber by remember { mutableStateOf(1) }
     var totalScore by remember { mutableStateOf(0) }
     var challengeStartTime by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -114,7 +117,8 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     LaunchedEffect(currentDifficultyLevel) {
         if (gamesPlayedThisSession > 0) {
             val newConfig = generateAdaptiveColorShapeConfig(currentDifficultyLevel)
-            currentChallenge = generateAdaptiveChallenge(newConfig)
+            recentMatches.clear()
+            currentChallenge = generateAdaptiveChallenge(newConfig).also { recentMatches.add(it.isCorrectMatch) }
             challengeNumber = 1
             currentHearts = currentDifficultyLevel.livesAllowed
             timeLeft = currentDifficultyLevel.timeLimit
@@ -226,7 +230,7 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
 
     fun handleAnswer(userAnsweredYes: Boolean) {
         val timeSpent = System.currentTimeMillis() - challengeStartTime
-        val isCorrect = userAnsweredYes == currentChallenge.isCorrectMatch
+        val isCorrect = isColorMatchAnswerRight(currentChallenge, userAnsweredYes)
 
         totalAnswers++
         if (isCorrect) {
@@ -283,7 +287,8 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
                 onGameComplete(true, totalScore)
             } else {
                 challengeNumber++
-                currentChallenge = generateAdaptiveChallenge(adaptiveConfig)
+                currentChallenge = generateAdaptiveChallenge(adaptiveConfig, recentMatches)
+                    .also { recentMatches.add(it.isCorrectMatch) }
                 challengeStartTime = System.currentTimeMillis()
             }
         }
@@ -742,66 +747,104 @@ fun generateAdaptiveColorShapeConfig(difficulty: DifficultyManager.DifficultyLev
     }
 }
 
-// Challenge generation
-fun generateAdaptiveChallenge(config: AdaptiveColorShapeConfig): ColorShapeChallenge {
-    val colors = listOf(
-        Color.Red to "RED",
-        Color.Blue to "BLUE",
-        Color.Green to "GREEN",
-        Color.Yellow to "YELLOW",
-        Color.Magenta to "PURPLE",
-        RvSun to "ORANGE",
-        Color(0xFFFFC0CB) to "PINK",
-        Color(0xFF8B4513) to "BROWN"
-    )
+// Challenge generation (same design as the web's colorMatchLogic.js, PR #348)
 
+/** The game's colours and the names shown for them. */
+internal val COLOR_MATCH_COLORS: List<Pair<Color, String>> = listOf(
+    Color.Red to "RED",
+    Color.Blue to "BLUE",
+    Color.Green to "GREEN",
+    Color.Yellow to "YELLOW",
+    Color.Magenta to "PURPLE",
+    RvSun to "ORANGE",
+    Color(0xFFFFC0CB) to "PINK",
+    Color(0xFF8B4513) to "BROWN"
+)
+
+/** Colours that are easy to confuse with each one; used for the harder no-match words at higher levels. */
+internal val COLOR_MATCH_SIMILAR: Map<String, List<String>> = mapOf(
+    "RED" to listOf("ORANGE", "PINK", "BROWN"),
+    "BLUE" to listOf("PURPLE", "GREEN"),
+    "GREEN" to listOf("YELLOW", "BLUE"),
+    "YELLOW" to listOf("ORANGE", "GREEN"),
+    "PURPLE" to listOf("PINK", "BLUE"),
+    "ORANGE" to listOf("YELLOW", "RED", "BROWN"),
+    "PINK" to listOf("PURPLE", "RED"),
+    "BROWN" to listOf("ORANGE", "RED")
+)
+
+/** At most this many YES (or NO) answers in a row, so a short game never turns into all matches or all no-matches. */
+internal const val COLOR_MATCH_MAX_RUN = 3
+
+/** YES is right exactly when the word names the shape's colour; the word's ink does not matter. */
+internal fun isColorMatchAnswerRight(challenge: ColorShapeChallenge, saidYes: Boolean): Boolean =
+    saidYes == challenge.isCorrectMatch
+
+fun generateAdaptiveChallenge(
+    config: AdaptiveColorShapeConfig,
+    recent: List<Boolean> = emptyList(),
+    random: Random = Random.Default
+): ColorShapeChallenge = generateColorMatchChallenge(config.complexityLevel, recent, random)
+
+/**
+ * One challenge. Every level is about half matches and half no-matches, picked at random (this used to make only
+ * matches on Beginner/Easy and about 2/3 matches above). [recent] holds earlier isCorrectMatch values; after
+ * [COLOR_MATCH_MAX_RUN] of the same answer the other kind is forced.
+ *
+ * Difficulty rises with the complexity level (1 Beginner .. 5 Expert):
+ *  - 1: a match is the word in its own colour; a no-match word is written in its own (different) colour.
+ *  - 2: inks start to vary (half of the matches use another ink).
+ *  - 3: matches always use another ink (Stroop); half of the no-match words are a similar hue (RED vs ORANGE).
+ *  - 4 / 5: 70% / 90% of no-match words are a similar hue, often written in the shape's own colour, so the ink
+ *    looks right while the word is wrong.
+ */
+internal fun generateColorMatchChallenge(
+    complexityLevel: Int,
+    recent: List<Boolean>,
+    random: Random
+): ColorShapeChallenge {
+    val cx = complexityLevel.coerceIn(1, 5)
+    val colors = COLOR_MATCH_COLORS
+    val (shapeColor, shapeName) = colors[random.nextInt(colors.size)]
     val shapes = ShapeType.values()
+    val shapeType = shapes[random.nextInt(shapes.size)]
+    val others = colors.filter { it.second != shapeName }
+    fun <T> List<T>.pick(): T = this[random.nextInt(size)]
 
-    val shapeColorPair = colors.random()
-    val shapeColor = shapeColorPair.first
-    val shapeColorName = shapeColorPair.second
-    val shapeType = shapes.random()
+    var isMatch = random.nextDouble() < 0.5
+    val tail = recent.takeLast(COLOR_MATCH_MAX_RUN)
+    if (tail.size == COLOR_MATCH_MAX_RUN && tail.all { it == tail[0] }) isMatch = !tail[0]
 
-    // Generate challenge based on complexity level
-    val scenario = when (config.complexityLevel) {
-        1 -> 0 // Always matches for beginners
-        2 -> Random.nextInt(2) // 50/50 for easy
-        else -> Random.nextInt(3) // Full complexity for medium+
+    if (isMatch) {
+        val otherInk = cx >= 3 || (cx == 2 && random.nextDouble() < 0.5)
+        return ColorShapeChallenge(
+            shapeColor = shapeColor,
+            shapeType = shapeType,
+            colorNameText = shapeName,
+            colorNameFontColor = if (otherInk) others.pick().first else shapeColor,
+            isCorrectMatch = true
+        )
     }
 
-    return when (scenario) {
-        0 -> {
-            // Correct color name in correct font color (MATCH)
-            ColorShapeChallenge(
-                shapeColor = shapeColor,
-                shapeType = shapeType,
-                colorNameText = shapeColorName,
-                colorNameFontColor = shapeColor,
-                isCorrectMatch = true
-            )
-        }
-        1 -> {
-            // Correct color name in wrong font color (STILL A MATCH - text content matters)
-            val wrongFontColor = colors.filter { it.first != shapeColor }.random().first
-            ColorShapeChallenge(
-                shapeColor = shapeColor,
-                shapeType = shapeType,
-                colorNameText = shapeColorName,
-                colorNameFontColor = wrongFontColor,
-                isCorrectMatch = true
-            )
-        }
-        else -> {
-            // Wrong color name (NO MATCH)
-            val wrongColorName = colors.filter { it.second != shapeColorName }.random().second
-            val fontColor = colors.random().first
-            ColorShapeChallenge(
-                shapeColor = shapeColor,
-                shapeType = shapeType,
-                colorNameText = wrongColorName,
-                colorNameFontColor = fontColor,
-                isCorrectMatch = false
-            )
-        }
+    val similarChance = doubleArrayOf(0.0, 0.0, 0.0, 0.5, 0.7, 0.9)[cx]
+    val word = if (random.nextDouble() < similarChance) {
+        val name = COLOR_MATCH_SIMILAR.getValue(shapeName).pick()
+        colors.first { it.second == name }
+    } else {
+        others.pick()
     }
+    val ink = when (cx) {
+        1 -> word.first // word and ink agree, both clearly another colour
+        2 -> if (random.nextDouble() < 0.5) word.first else colors.pick().first
+        3 -> colors.pick().first
+        // Stroop lure: the ink matches the shape while the word is wrong
+        else -> if (random.nextDouble() < (if (cx == 4) 0.5 else 0.7)) shapeColor else colors.pick().first
+    }
+    return ColorShapeChallenge(
+        shapeColor = shapeColor,
+        shapeType = shapeType,
+        colorNameText = word.second,
+        colorNameFontColor = ink,
+        isCorrectMatch = false
+    )
 }
