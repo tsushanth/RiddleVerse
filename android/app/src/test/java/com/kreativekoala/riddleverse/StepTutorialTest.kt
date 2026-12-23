@@ -173,7 +173,7 @@ class StepTutorialPreferencesTest {
         assertTrue("before the word-puzzle card", stepBranch < start.indexOf("in WordPuzzleRegistry.TYPES ->"))
         assertTrue("before the spatial card", stepBranch < start.indexOf("in SpatialPuzzles.TYPES -> {"))
         assertTrue("daily", "stepTutorialFor(spec.type)" in src("DailyPuzzleActivity.kt"))
-        assertTrue("in-game first open + help", "StepTutorialGate(currentPuzzle.puzzleType)" in src("PuzzleScreen.kt"))
+        assertTrue("in-game first open + help", "StepTutorialGate(currentPuzzle.puzzleType" in src("PuzzleScreen.kt"))
         assertTrue("word header ?", "TutorialHelpButton()" in src("WordPuzzleUi.kt"))
         assertTrue("spatial header ?", "TutorialHelpButton()" in src("SpatialShell.kt"))
     }

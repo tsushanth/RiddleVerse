@@ -133,14 +133,8 @@ fun GridPuzzleContent(
         spec.solution.contentHashCode(),
         saver = Saver<GridPlayState, IntArray>(save = { it.toSaved() }, restore = { GridPlayState(spec, starter).apply { restore(it) } })
     ) { GridPlayState(spec, starter).apply { if (starter) selectNextOpen() } }
-    // Rules open by themselves on the first game of a grid type whose tutorial was never seen (not on the first-run
-    // starter board); closing them marks it seen. The header button opens them at any time.
-    val rulesCtx = androidx.compose.ui.platform.LocalContext.current
-    val tutorialPrefs = remember { TutorialPreferences(rulesCtx) }
-    var showRules by rememberSaveable {
-        mutableStateOf(!starter && !tutorialPrefs.hasSeenTutorial(spec.game.key) && tutorialPrefs.isAutoTutorialEnabled())
-    }
-    var rulesSource by rememberSaveable { mutableStateOf("in_game") }
+    // Rules from the header button; the first-run tutorial is shown by the start screen and the daily.
+    var showRules by rememberSaveable { mutableStateOf(false) }
     var finished by rememberSaveable { mutableStateOf(false) }
     val isDaily = LocalPuzzleIsDaily.current
     val reportResult = LocalPuzzleResult.current
@@ -165,7 +159,7 @@ fun GridPuzzleContent(
                 maxWidth.value / 2f, maxHeight.value, reservedH = (headerH + instructionH).value + 16f, hPad = 12f, minSide = 120f
             ).dp
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-                GridHeader(spec, state, level, onBack, headerH) { rulesSource = "help"; showRules = true }
+                GridHeader(spec, state, level, onBack, headerH) { showRules = true }
                 if (starter) StarterInstruction()
                 Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) { GridBoard(spec, state, side) }
@@ -191,7 +185,7 @@ fun GridPuzzleContent(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            GridHeader(spec, state, level, onBack, headerH) { rulesSource = "help"; showRules = true }
+            GridHeader(spec, state, level, onBack, headerH) { showRules = true }
             if (starter) StarterInstruction()
             Spacer(Modifier.height(8.dp))
             GridBoard(spec, state, side)
@@ -205,8 +199,8 @@ fun GridPuzzleContent(
     }
 
     if (showRules) {
-        val track = rememberTutorialTracking(spec.game.key, rulesSource, isDaily)
-        val close = { done: Boolean -> track(done); if (!starter) tutorialPrefs.markTutorialSeen(spec.game.key); showRules = false }
+        val track = rememberTutorialTracking(spec.game.key, "help", isDaily)
+        val close = { done: Boolean -> track(done); showRules = false }
         AlertDialog(
             onDismissRequest = { close(false) },
             title = { Text(stringResource(R.string.xa_how_to_play_game, stringResource(spec.game.titleRes))) },
