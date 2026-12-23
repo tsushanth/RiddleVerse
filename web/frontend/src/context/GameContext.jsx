@@ -57,23 +57,8 @@ export function GameProvider({ children }) {
     localStorage.setItem('lastPlayDate', lastPlayDate)
   }, [lastPlayDate])
 
-  // Fetch from server on mount
-  useEffect(() => {
-    async function fetchServerData() {
-      try {
-        const data = await api.getUserScore()
-        if (data && typeof data.coins === 'number') {
-          setCoins(prev => Math.max(prev, data.coins))
-        }
-        if (data && typeof data.streak === 'number') {
-          setStreak(prev => Math.max(prev, data.streak))
-        }
-      } catch {
-        // Use local values as fallback
-      }
-    }
-    fetchServerData()
-  }, [])
+  // Coins and streak are kept on this device. (The page used to GET /api/user/score on mount, but the backend has never had
+  // that route: every signed-in page load logged a 404 in the console and nothing was ever read from it.)
 
   const addCoins = useCallback((amount, description = 'Earned coins') => {
     setCoins(prev => {
