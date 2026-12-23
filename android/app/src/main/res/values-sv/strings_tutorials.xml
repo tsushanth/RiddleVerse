@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Varje pussel visar en prenumeration: vad du betalar och hur ofta. Räkna ut vad den kostar på ett år och tryck på rätt summa. Exempel: 10 i månaden är 10 × 12 = 120 per år.</string>
     <string name="tut_purchasing_tip">Dagligen × 365, veckovis × 52, månadsvis × 12, kvartalsvis × 4. Ledtrådar hjälper, men sänker din poäng.</string>
     <string name="starter_instruction">Tryck på en siffra för att fylla den markerade rutan. Varje rad, kolumn och liten box behöver 1, 2, 3 och 4.</string>
+    <string name="tut_cc_s1_title">En hemlig färgkod</string>
+    <string name="tut_cc_s1_body">En kod med %1$d färgade pinnar är gömd (%2$d på svår nivå). Varje färg har också en egen symbol. På lätt nivå upprepas ingen färg; på medel och svår kan en färg förekomma mer än en gång.</string>
+    <string name="tut_cc_s2_title">Gissa</string>
+    <string name="tut_cc_s2_body">Tryck på en ruta och tryck sedan på en färg för att fylla den. När alla pinnar är fyllda trycker du på Kontrollera.</string>
+    <string name="tut_cc_s3_title">Läs återkopplingen</string>
+    <string name="tut_cc_s3_body">Koden är blå, röd, grön, lila, och du gissar röd, blå, grön, gul. Grön står på rätt plats: %1$d mörk pinne. Röd och blå finns i koden men på andra platser: %2$d ljusa pinnar. Gul finns inte i koden.</string>
+    <string name="tut_cc_legend_dark">Mörk pinne: rätt färg, rätt plats</string>
+    <string name="tut_cc_legend_light">Ljus pinne: rätt färg, fel plats</string>
+    <string name="tut_cc_legend_note">Återkopplingen räknar pinnar. Den säger inte vilka pinnar det är.</string>
+    <string name="tut_cc_secret_label">Hemlig kod (gömd i spelet)</string>
+    <string name="tut_cc_guess_label">Din gissning</string>
+    <string name="tut_cc_s4_title">Använd ledtrådarna</string>
+    <string name="tut_cc_s4_body">Byt plats på röd och blå och prova orange sist: %1$d mörka pinnar, så bara den sista är fel. Lägg lila där: %2$d mörka pinnar. Löst på %3$d försök!</string>
+    <string name="tut_cc_s5_title">Försök, tips och poäng</string>
+    <string name="tut_cc_s5_body">Du har %1$d försök. Knappen Tips visar färgen på en pinne, en gång per pussel, och kostar %2$d poäng. Du får %3$d poäng plus %4$d för varje återstående försök, så det här exemplet ger %5$d poäng.</string>
+    <string name="tut_crowns_s1_title">En krona per rad, kolumn och färg</string>
+    <string name="tut_crowns_s1_body">Placera exakt en krona i varje rad, varje kolumn och varje färgat område. Den här brädan behöver %1$d kronor.</string>
+    <string name="tut_crowns_s2_title">Kronor rör aldrig varandra</string>
+    <string name="tut_crowns_s2_body">Två kronor får inte röra varandra, inte ens i ett hörn. Kronor som bryter mot en regel har en röd kontur.</string>
+    <string name="tut_crowns_s3_title">Tryck för att markera</string>
+    <string name="tut_crowns_s3_body">Tryck en gång på en ruta för ett X (där kan ingen krona stå), två gånger för en krona och en tredje gång för att tömma den. Ångra tar tillbaka ditt senaste tryck.</string>
+    <string name="tut_crowns_tap_1">1 tryck: X</string>
+    <string name="tut_crowns_tap_2">2 tryck: krona</string>
+    <string name="tut_crowns_tap_3">3 tryck: tom</string>
+    <string name="tut_crowns_s4_title">Lös steg för steg</string>
+    <string name="tut_crowns_s4_body">Det orange området ligger helt på översta raden, så kronan på översta raden måste vara orange. Efter varje krona markerar du X på dess rad, kolumn, färg och rutorna runt den. Leta sedan efter en rad, kolumn eller färg med bara en ruta kvar.</string>
+    <string name="tut_crowns_s5_title">Tips och poäng</string>
+    <string name="tut_crowns_s5_body">Tips placerar en korrekt krona eller tar bort en felaktig. Du får %1$d poäng för varje rad på brädet, minus %2$d för varje tips. Ett %3$d×%3$d-bräde som löses utan tips ger %4$d poäng och 3 stjärnor.</string>
 </resources>

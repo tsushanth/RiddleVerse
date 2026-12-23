@@ -95,6 +95,7 @@ fun SpatialGameShell(
                 modifier = Modifier.padding(end = 12.dp).semantics { contentDescription = status },
                 maxLines = 1
             )
+            TutorialHelpButton() // "?" only for games with a step tutorial (LocalTutorialHelp)
         }
     }
 

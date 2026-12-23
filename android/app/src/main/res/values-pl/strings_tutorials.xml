@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Każda łamigłówka pokazuje subskrypcję: ile płacisz i jak często. Policz, ile kosztuje przez rok, i stuknij pasującą sumę. Przykład: 10 miesięcznie to 10 × 12 = 120 rocznie.</string>
     <string name="tut_purchasing_tip">Codziennie × 365, tygodniowo × 52, miesięcznie × 12, kwartalnie × 4. Podpowiedzi pomagają, ale obniżają wynik.</string>
     <string name="starter_instruction">Dotknij liczby, aby wypełnić zaznaczone pole. Każdy wiersz, kolumna i mały kwadrat musi zawierać 1, 2, 3 i 4.</string>
+    <string name="tut_cc_s1_title">Tajny kod kolorów</string>
+    <string name="tut_cc_s1_body">Ukryty kod ma pionków: %1$d (na trudnym: %2$d). Każdy kolor ma też swój symbol. Na łatwym poziomie żaden kolor się nie powtarza; na średnim i trudnym kolor może pojawić się więcej niż raz.</string>
+    <string name="tut_cc_s2_title">Zgadnij</string>
+    <string name="tut_cc_s2_body">Dotknij pole, a potem kolor, żeby je wypełnić. Gdy wszystkie pionki będą na miejscu, naciśnij Sprawdź.</string>
+    <string name="tut_cc_s3_title">Przeczytaj wskazówki</string>
+    <string name="tut_cc_s3_body">Załóżmy, że kod to: niebieski, czerwony, zielony, fioletowy, a ty zgadujesz: czerwony, niebieski, zielony, żółty. Zielony jest na właściwym miejscu. Ciemnych pionków: %1$d. Czerwony i niebieski są w kodzie, ale na innych miejscach. Jasnych pionków: %2$d. Żółtego w kodzie nie ma.</string>
+    <string name="tut_cc_legend_dark">Ciemny pionek: dobry kolor, dobre miejsce</string>
+    <string name="tut_cc_legend_light">Jasny pionek: dobry kolor, złe miejsce</string>
+    <string name="tut_cc_legend_note">Wskazówki liczą pionki. Nie mówią, które to pionki.</string>
+    <string name="tut_cc_secret_label">Tajny kod (ukryty w grze)</string>
+    <string name="tut_cc_guess_label">Twoje przypuszczenie</string>
+    <string name="tut_cc_s4_title">Wykorzystaj tropy</string>
+    <string name="tut_cc_s4_body">Zamień czerwony z niebieskim i na końcu spróbuj pomarańczowego. Ciemnych pionków: %1$d, więc błędny jest tylko ostatni. Wstaw tam fioletowy: ciemnych pionków: %2$d. Złamane w %3$d próbach!</string>
+    <string name="tut_cc_s5_title">Próby, podpowiedź i wynik</string>
+    <string name="tut_cc_s5_body">Masz prób: %1$d. Przycisk Podpowiedź pokazuje kolor jednego pionka, raz na zagadkę, i kosztuje %2$d pkt. Dostajesz %3$d pkt plus %4$d pkt za każdą pozostałą próbę, więc ten przykład daje %5$d pkt.</string>
+    <string name="tut_crowns_s1_title">Jedna korona w każdym wierszu, kolumnie i kolorze</string>
+    <string name="tut_crowns_s1_body">Umieść dokładnie jedną koronę w każdym wierszu, każdej kolumnie i każdym kolorowym obszarze. Ta plansza wymaga koron: %1$d.</string>
+    <string name="tut_crowns_s2_title">Korony się nie dotykają</string>
+    <string name="tut_crowns_s2_body">Dwie korony nie mogą się dotykać, nawet rogiem. Korony łamiące zasadę są obrysowane na czerwono.</string>
+    <string name="tut_crowns_s3_title">Dotknij, aby zaznaczyć</string>
+    <string name="tut_crowns_s3_body">Jedno dotknięcie daje X (tam nie może być korony), dwa dają koronę, a trzecie czyści pole. Cofnij cofa ostatnie dotknięcie.</string>
+    <string name="tut_crowns_tap_1">1 dotknięcie: X</string>
+    <string name="tut_crowns_tap_2">2 dotknięcia: korona</string>
+    <string name="tut_crowns_tap_3">3 dotknięcia: puste</string>
+    <string name="tut_crowns_s4_title">Rozwiązuj krok po kroku</string>
+    <string name="tut_crowns_s4_body">Pomarańczowy obszar leży w całości w górnym wierszu, więc korona w górnym wierszu musi być pomarańczowa. Po każdej koronie zaznacz X w jej wierszu, kolumnie, kolorze i na sąsiednich polach. Potem szukaj wiersza, kolumny lub koloru, w którym została tylko jedna wolna kratka.</string>
+    <string name="tut_crowns_s5_title">Podpowiedzi i wynik</string>
+    <string name="tut_crowns_s5_body">Podpowiedź stawia poprawną koronę albo usuwa błędną. Za każdy wiersz planszy dostajesz %1$d pkt, minus %2$d pkt za każdą podpowiedź. Plansza %3$d×%3$d rozwiązana bez podpowiedzi daje %4$d pkt i 3 gwiazdki.</string>
 </resources>

@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Jedes Rätsel zeigt ein Abo: was du zahlst und wie oft. Rechne aus, was es in einem Jahr kostet, und tippe auf die passende Summe. Beispiel: 10 im Monat sind 10 × 12 = 120 im Jahr.</string>
     <string name="tut_purchasing_tip">Täglich × 365, wöchentlich × 52, monatlich × 12, vierteljährlich × 4. Hinweise helfen, senken aber deine Punktzahl.</string>
     <string name="starter_instruction">Tippe auf eine Zahl, um das markierte Feld zu füllen. Jede Zeile, Spalte und jeder kleine Block braucht 1, 2, 3 und 4.</string>
+    <string name="tut_cc_s1_title">Ein geheimer Farbcode</string>
+    <string name="tut_cc_s1_body">Ein Code aus %1$d farbigen Stiften ist versteckt (%2$d bei Schwer). Jede Farbe hat außerdem ein eigenes Symbol. Bei Leicht kommt keine Farbe doppelt vor; bei Mittel und Schwer kann eine Farbe mehrmals auftauchen.</string>
+    <string name="tut_cc_s2_title">Mach einen Rateversuch</string>
+    <string name="tut_cc_s2_body">Tippe auf einen Platz und dann auf eine Farbe, um ihn zu füllen. Wenn alle Stifte gesetzt sind, drücke auf Prüfen.</string>
+    <string name="tut_cc_s3_title">Lies das Feedback</string>
+    <string name="tut_cc_s3_body">Angenommen, der Code ist Blau, Rot, Grün, Lila, und du rätst Rot, Blau, Grün, Gelb. Grün steht an der richtigen Stelle: %1$d dunkler Stift. Rot und Blau sind im Code, aber an anderen Stellen: %2$d helle Stifte. Gelb ist nicht im Code.</string>
+    <string name="tut_cc_legend_dark">Dunkler Stift: richtige Farbe, richtiger Platz</string>
+    <string name="tut_cc_legend_light">Heller Stift: richtige Farbe, falscher Platz</string>
+    <string name="tut_cc_legend_note">Das Feedback zählt die Stifte. Es sagt nicht, welche Stifte es sind.</string>
+    <string name="tut_cc_secret_label">Geheimer Code (im Spiel verborgen)</string>
+    <string name="tut_cc_guess_label">Dein Rateversuch</string>
+    <string name="tut_cc_s4_title">Nutze die Hinweise</string>
+    <string name="tut_cc_s4_body">Tausche Rot und Blau und probiere am Ende Orange: %1$d dunkle Stifte, also ist nur der letzte Stift falsch. Setze dort Lila ein: %2$d dunkle Stifte. In %3$d Versuchen geknackt!</string>
+    <string name="tut_cc_s5_title">Versuche, Tipp und Punktzahl</string>
+    <string name="tut_cc_s5_body">Du hast %1$d Versuche. Der Tipp-Button zeigt die Farbe eines Stifts, einmal pro Rätsel, und kostet %2$d Punkte. Deine Punktzahl ist %3$d plus %4$d für jeden übrigen Versuch, also erzielt dieses Beispiel %5$d Punkte.</string>
+    <string name="tut_crowns_s1_title">Eine Krone pro Zeile, Spalte und Farbe</string>
+    <string name="tut_crowns_s1_body">Platziere genau eine Krone in jeder Zeile, jeder Spalte und jedem farbigen Bereich. Dieses Spielfeld braucht %1$d Kronen.</string>
+    <string name="tut_crowns_s2_title">Kronen berühren sich nie</string>
+    <string name="tut_crowns_s2_body">Zwei Kronen dürfen sich nicht berühren, auch nicht an einer Ecke. Kronen, die gegen eine Regel verstoßen, sind rot umrandet.</string>
+    <string name="tut_crowns_s3_title">Tippen zum Markieren</string>
+    <string name="tut_crowns_s3_body">Tippe ein Feld einmal für ein X (dort kann keine Krone hin), zweimal für eine Krone und ein drittes Mal zum Leeren. Rückgängig nimmt deine letzte Berührung zurück.</string>
+    <string name="tut_crowns_tap_1">1-mal tippen: X</string>
+    <string name="tut_crowns_tap_2">2-mal tippen: Krone</string>
+    <string name="tut_crowns_tap_3">3-mal tippen: leer</string>
+    <string name="tut_crowns_s4_title">Schritt für Schritt lösen</string>
+    <string name="tut_crowns_s4_body">Der orange Bereich liegt komplett in der obersten Zeile, also muss die Krone dieser Zeile orange sein. Markiere nach jeder Krone ein X in ihrer Zeile, ihrer Spalte, ihrer Farbe und den umliegenden Feldern. Suche dann nach einer Zeile, Spalte oder Farbe mit nur noch einem freien Feld.</string>
+    <string name="tut_crowns_s5_title">Tipps und Punktzahl</string>
+    <string name="tut_crowns_s5_body">Der Tipp setzt eine richtige Krone oder entfernt eine falsche. Du erhältst %1$d Punkte für jede Zeile des Spielfelds, minus %2$d pro Tipp. Ein %3$d×%3$d-Spielfeld ohne Tipps gelöst ergibt %4$d Punkte und 3 Sterne.</string>
 </resources>

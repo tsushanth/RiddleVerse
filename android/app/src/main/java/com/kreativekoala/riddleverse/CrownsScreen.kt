@@ -281,7 +281,7 @@ private fun CrownCell(
     )
 }
 
-private fun DrawScope.drawCrown(s: Float, fill: Color) {
+internal fun DrawScope.drawCrown(s: Float, fill: Color) {
     val p = Path().apply {
         moveTo(s * 0.2f, s * 0.74f)
         lineTo(s * 0.2f, s * 0.32f)

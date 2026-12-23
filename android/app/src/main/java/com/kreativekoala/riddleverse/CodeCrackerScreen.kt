@@ -27,11 +27,11 @@ import androidx.compose.ui.res.stringResource
 
 // --- word puzzles (feat/puzzles-word) --- "Code Cracker": deduce a hidden colour code
 
-private val pegColors = listOf(
+internal val pegColors = listOf(
     Color(0xFFFF6B6B), Color(0xFF3AA0FF), Color(0xFF2DC98E), Color(0xFFFFD34D), Color(0xFFB27AF0), Color(0xFFFF8C00)
 )
-private val pegSymbols = listOf("▲", "■", "●", "◆", "★", "✚") // triangle square circle diamond star plus
-private val pegInk = Color(0xFF231B4A)
+internal val pegSymbols = listOf("▲", "■", "●", "◆", "★", "✚") // triangle square circle diamond star plus
+internal val pegInk = Color(0xFF231B4A)
 
 /** Rules text (3 lines) + current-try row (48) + label + message + palette (48) + gap + buttons (48) + slack. */
 private const val CODE_CRACKER_FIXED_DP = 270f

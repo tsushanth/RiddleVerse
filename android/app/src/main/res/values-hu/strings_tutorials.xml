@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Minden feladvány egy előfizetést mutat: mennyit fizetsz és milyen gyakran. Számold ki, mennyibe kerül egy évre, és koppints a megfelelő összegre. Példa: havi 10 az 10 × 12 = évi 120.</string>
     <string name="tut_purchasing_tip">Naponta × 365, hetente × 52, havonta × 12, negyedévente × 4. A tippek segítenek, de csökkentik a pontszámod.</string>
     <string name="starter_instruction">Koppints egy számra a kiemelt mező kitöltéséhez. Minden sorban, oszlopban és kis négyzetben szerepelnie kell az 1, 2, 3 és 4 számnak.</string>
+    <string name="tut_cc_s1_title">Titkos színkód</string>
+    <string name="tut_cc_s1_body">A rejtett kódban %1$d színes korong van (Nehéz szinten %2$d). Minden színnek saját jele is van. Könnyű szinten nem ismétlődik szín; Közepes és Nehéz szinten egy szín többször is előfordulhat.</string>
+    <string name="tut_cc_s2_title">Tippelj!</string>
+    <string name="tut_cc_s2_body">Koppints egy mezőre, majd egy színre a kitöltéséhez. Ha minden korong ki van töltve, nyomd meg az Ellenőrzés gombot.</string>
+    <string name="tut_cc_s3_title">Értelmezd a visszajelzést</string>
+    <string name="tut_cc_s3_body">Tegyük fel, hogy a kód: kék, piros, zöld, lila, te pedig piros, kék, zöld, sárga színt tippelsz. A zöld a helyes helyen van: %1$d sötét korong. A piros és a kék benne van a kódban, de máshol: %2$d világos korong. A sárga nincs benne a kódban.</string>
+    <string name="tut_cc_legend_dark">Sötét korong: helyes szín, helyes hely</string>
+    <string name="tut_cc_legend_light">Világos korong: helyes szín, rossz hely</string>
+    <string name="tut_cc_legend_note">A visszajelzés a korongokat számolja. Nem mondja meg, melyik korongokról van szó.</string>
+    <string name="tut_cc_secret_label">Titkos kód (a játékban rejtve)</string>
+    <string name="tut_cc_guess_label">A tipped</string>
+    <string name="tut_cc_s4_title">Használd a nyomokat</string>
+    <string name="tut_cc_s4_body">Cseréld fel a pirosat és a kéket, és a végén próbáld ki a narancsot: %1$d sötét korong, így csak az utolsó korong téves. Oda tedd a lilát: %2$d sötét korong. %3$d próbálkozásból megfejtve!</string>
+    <string name="tut_cc_s5_title">Próbálkozások, tipp és pontszám</string>
+    <string name="tut_cc_s5_body">%1$d próbálkozásod van. A Tipp gomb egy korong színét mutatja, feladványonként egyszer, és %2$d pontba kerül. %3$d pontot kapsz, plusz %4$d pontot minden megmaradt próbálkozásért, így ez a példa %5$d pontot ér.</string>
+    <string name="tut_crowns_s1_title">Egy korona soronként, oszloponként és színenként</string>
+    <string name="tut_crowns_s1_body">Pontosan egy korona kerüljön minden sorba, minden oszlopba és minden színes területre. Ehhez a táblához %1$d korona kell.</string>
+    <string name="tut_crowns_s2_title">A koronák sosem érnek egymáshoz</string>
+    <string name="tut_crowns_s2_body">Két korona nem érintkezhet, sarokban sem. A szabályt sértő koronák piros körvonalat kapnak.</string>
+    <string name="tut_crowns_s3_title">Koppintás a jelöléshez</string>
+    <string name="tut_crowns_s3_body">Egy koppintás X-et tesz a mezőre (oda nem kerülhet korona), kettő koronát tesz, a harmadik pedig törli. A Visszavonás az utolsó koppintásodat vonja vissza.</string>
+    <string name="tut_crowns_tap_1">1 koppintás: X</string>
+    <string name="tut_crowns_tap_2">2 koppintás: korona</string>
+    <string name="tut_crowns_tap_3">3 koppintás: üres</string>
+    <string name="tut_crowns_s4_title">Oldd meg lépésenként</string>
+    <string name="tut_crowns_s4_body">A narancs terület teljesen a legfelső sorban van, ezért a legfelső sor koronájának narancsnak kell lennie. Minden korona után jelölj X-et a sorában, oszlopában, színében és a körülötte lévő mezőkön. Ezután keress olyan sort, oszlopot vagy színt, amelyben már csak egy mező maradt.</string>
+    <string name="tut_crowns_s5_title">Tippek és pontszám</string>
+    <string name="tut_crowns_s5_body">A Tipp egy helyes koronát tesz le, vagy eltávolít egy rosszat. A tábla minden sorához %1$d pontot kapsz, minden tippért pedig %2$d pontot levonnak. Tipp nélkül megoldott %3$d×%3$d-as tábla %4$d pontot ér és 3 csillagot kap.</string>
 </resources>

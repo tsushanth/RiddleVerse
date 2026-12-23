@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Setiap teka-teki menunjukkan langganan: berapa yang anda bayar dan berapa kerap. Kira kosnya selama setahun dan ketik jumlah yang sepadan. Contoh: 10 sebulan ialah 10 × 12 = 120 setahun.</string>
     <string name="tut_purchasing_tip">Harian × 365, mingguan × 52, bulanan × 12, suku tahunan × 4. Petunjuk membantu, tetapi menurunkan skor anda.</string>
     <string name="starter_instruction">Ketik nombor untuk mengisi petak yang diserlahkan. Setiap baris, lajur dan kotak kecil perlu ada 1, 2, 3 dan 4.</string>
+    <string name="tut_cc_s1_title">Kod warna rahsia</string>
+    <string name="tut_cc_s1_body">Kod %1$d bidak berwarna disembunyikan (%2$d pada Sukar). Setiap warna juga mempunyai simbol tersendiri. Pada Mudah, tiada warna berulang; pada Sederhana dan Sukar, sesuatu warna boleh muncul lebih daripada sekali.</string>
+    <string name="tut_cc_s2_title">Buat tekaan</string>
+    <string name="tut_cc_s2_body">Ketik satu slot, kemudian ketik warna untuk mengisinya. Apabila semua bidak telah diisi, tekan Semak.</string>
+    <string name="tut_cc_s3_title">Baca maklum balas</string>
+    <string name="tut_cc_s3_body">Katakan kod itu Biru, Merah, Hijau, Ungu dan anda meneka Merah, Biru, Hijau, Kuning. Hijau berada di tempat yang betul: %1$d bidak gelap. Merah dan Biru ada dalam kod tetapi di tempat lain: %2$d bidak cerah. Kuning tidak ada dalam kod.</string>
+    <string name="tut_cc_legend_dark">Bidak gelap: warna betul, tempat betul</string>
+    <string name="tut_cc_legend_light">Bidak cerah: warna betul, tempat salah</string>
+    <string name="tut_cc_legend_note">Maklum balas mengira bidak. Ia tidak memberitahu bidak yang mana.</string>
+    <string name="tut_cc_secret_label">Kod rahsia (tersembunyi dalam permainan)</string>
+    <string name="tut_cc_guess_label">Tekaan anda</string>
+    <string name="tut_cc_s4_title">Gunakan petunjuk</string>
+    <string name="tut_cc_s4_body">Tukar Merah dan Biru dan cuba Oren di hujung: %1$d bidak gelap, jadi hanya bidak terakhir yang salah. Letakkan Ungu di situ: %2$d bidak gelap. Dipecahkan dalam %3$d cubaan!</string>
+    <string name="tut_cc_s5_title">Cubaan, petunjuk dan skor</string>
+    <string name="tut_cc_s5_body">Anda mempunyai %1$d cubaan. Butang Petunjuk menunjukkan warna satu bidak, sekali bagi setiap teka-teki, dan memerlukan %2$d mata. Anda mendapat %3$d mata ditambah %4$d untuk setiap cubaan yang tinggal, jadi contoh ini mendapat %5$d mata.</string>
+    <string name="tut_crowns_s1_title">Satu mahkota setiap baris, lajur dan warna</string>
+    <string name="tut_crowns_s1_body">Letakkan tepat satu mahkota di setiap baris, setiap lajur dan setiap kawasan berwarna. Papan ini memerlukan %1$d mahkota.</string>
+    <string name="tut_crowns_s2_title">Mahkota tidak pernah bersentuhan</string>
+    <string name="tut_crowns_s2_body">Dua mahkota tidak boleh bersentuhan, walaupun di sudut. Mahkota yang melanggar peraturan digariskan dengan warna merah.</string>
+    <string name="tut_crowns_s3_title">Ketik untuk menanda</string>
+    <string name="tut_crowns_s3_body">Ketik sekali untuk X (tiada mahkota boleh diletakkan di situ), dua kali untuk mahkota, dan kali ketiga untuk mengosongkannya. Buat Asal membatalkan ketikan terakhir anda.</string>
+    <string name="tut_crowns_tap_1">1 ketikan: X</string>
+    <string name="tut_crowns_tap_2">2 ketikan: mahkota</string>
+    <string name="tut_crowns_tap_3">3 ketikan: kosong</string>
+    <string name="tut_crowns_s4_title">Selesaikan langkah demi langkah</string>
+    <string name="tut_crowns_s4_body">Kawasan oren terletak sepenuhnya di baris atas, jadi mahkota baris atas mesti oren. Selepas setiap mahkota, tandakan X pada barisnya, lajurnya, warnanya dan petak di sekelilingnya. Kemudian cari baris, lajur atau warna dengan hanya satu petak yang tinggal.</string>
+    <string name="tut_crowns_s5_title">Petunjuk dan skor</string>
+    <string name="tut_crowns_s5_body">Petunjuk meletakkan mahkota yang betul atau mengeluarkan mahkota yang salah. Anda mendapat %1$d mata untuk setiap baris papan, tolak %2$d untuk setiap petunjuk. Papan %3$d×%3$d yang diselesaikan tanpa petunjuk mendapat %4$d mata dan 3 bintang.</string>
 </resources>

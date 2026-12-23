@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Her bulmaca bir abonelik gösterir: ne kadar ve ne sıklıkla ödediğiniz. Bir yıllık maliyeti hesaplayın ve doğru toplama dokunun. Örnek: ayda 10, 10 × 12 = yılda 120 eder.</string>
     <string name="tut_purchasing_tip">Günlük × 365, haftalık × 52, aylık × 12, üç aylık × 4. İpuçları yardımcı olur ama puanınızı düşürür.</string>
     <string name="starter_instruction">Vurgulanan kareyi doldurmak için bir sayıya dokunun. Her satırda, sütunda ve küçük kutuda 1, 2, 3 ve 4 bulunmalı.</string>
+    <string name="tut_cc_s1_title">Gizli bir renk kodu</string>
+    <string name="tut_cc_s1_body">%1$d renkli pulun oluşan bir kod gizlidir (Zor modda %2$d). Her rengin ayrıca kendi sembolü vardır. Kolay modda hiçbir renk tekrarlanmaz; Orta ve Zor modda bir renk birden fazla kez çıkabilir.</string>
+    <string name="tut_cc_s2_title">Tahminde bulunun</string>
+    <string name="tut_cc_s2_body">Bir yuvaya dokunun, ardından onu doldurmak için bir renge dokunun. Tüm pullar dolduğunda Kontrol et düğmesine basın.</string>
+    <string name="tut_cc_s3_title">Geri bildirimi okuyun</string>
+    <string name="tut_cc_s3_body">Kod Mavi, Kırmızı, Yeşil, Mor olsun ve sen Kırmızı, Mavi, Yeşil, Sarı tahmin et. Yeşil doğru yerde: %1$d koyu pul. Kırmızı ve Mavi kodda var ama başka yerlerde: %2$d açık pul. Sarı kodda yok.</string>
+    <string name="tut_cc_legend_dark">Koyu pul: doğru renk, doğru yer</string>
+    <string name="tut_cc_legend_light">Açık pul: doğru renk, yanlış yer</string>
+    <string name="tut_cc_legend_note">Geri bildirim pulları sayar. Hangi pullar olduklarını söylemez.</string>
+    <string name="tut_cc_secret_label">Gizli kod (oyunda gizli)</string>
+    <string name="tut_cc_guess_label">Tahminin</string>
+    <string name="tut_cc_s4_title">İpuçlarını kullanın</string>
+    <string name="tut_cc_s4_body">Kırmızı ile Mavi\'yi değiştirin ve sona Turuncu deneyin: %1$d koyu pul, bu yüzden yalnızca son pul yanlış. Oraya Mor koyun: %2$d koyu pul. %3$d denemede çözüldü!</string>
+    <string name="tut_cc_s5_title">Denemeler, ipucu ve puan</string>
+    <string name="tut_cc_s5_body">%1$d deneme hakkınız var. İpucu düğmesi bir pulun rengini gösterir; her bulmacada bir kez kullanılabilir ve %2$d puana mal olur. Puanınız %3$d artı kalan her deneme için %4$d; bu yüzden bu örnek %5$d puan alır.</string>
+    <string name="tut_crowns_s1_title">Her satır, sütun ve renk için bir taç</string>
+    <string name="tut_crowns_s1_body">Her satıra, her sütuna ve her renkli alana tam olarak bir taç yerleştirin. Bu tahtada %1$d taç gerekiyor.</string>
+    <string name="tut_crowns_s2_title">Taçlar birbirine dokunmaz</string>
+    <string name="tut_crowns_s2_body">İki taç birbirine dokunamaz, köşegen olarak bile. Kurala aykırı taçlar kırmızı çerçeveyle gösterilir.</string>
+    <string name="tut_crowns_s3_title">İşaretlemek için dokunun</string>
+    <string name="tut_crowns_s3_body">Bir kareye bir kez dokunursanız X olur (oraya taç konamaz), iki kez dokunursanız taç olur, üçüncü dokunuşta temizlenir. Geri al son dokunuşunuzu geri alır.</string>
+    <string name="tut_crowns_tap_1">1 dokunuş: X</string>
+    <string name="tut_crowns_tap_2">2 dokunuş: taç</string>
+    <string name="tut_crowns_tap_3">3 dokunuş: boş</string>
+    <string name="tut_crowns_s4_title">Adım adım çözün</string>
+    <string name="tut_crowns_s4_body">Turuncu alan tamamen en üst satırda, bu yüzden en üst satırdaki taç turuncu olmalı. Her tacın ardından, satırına, sütununa, rengine ve çevresindeki karelere X koyun. Sonra yalnızca bir karesi kalan bir satır, sütun ya da renk arayın.</string>
+    <string name="tut_crowns_s5_title">İpuçları ve puan</string>
+    <string name="tut_crowns_s5_body">İpucu doğru bir taç yerleştirir ya da yanlış bir tacı kaldırır. Tahtanın her satırı için %1$d puan kazanırsınız, her ipucu için %2$d puan düşer. İpucu kullanmadan çözülen %3$d×%3$d tahta %4$d puan verir ve 3 yıldız kazandırır.</string>
 </resources>

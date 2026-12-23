@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Katra mīkla rāda abonementu: cik maksājat un cik bieži. Aprēķiniet, cik tas izmaksā gadā, un pieskarieties atbilstošajai kopsummai. Piemērs: 10 mēnesī ir 10 × 12 = 120 gadā.</string>
     <string name="tut_purchasing_tip">Dienā × 365, nedēļā × 52, mēnesī × 12, ceturksnī × 4. Mājieni palīdz, bet samazina jūsu rezultātu.</string>
     <string name="starter_instruction">Pieskarieties skaitlim, lai aizpildītu iezīmēto rūtiņu. Katrā rindā, kolonnā un mazajā blokā jābūt 1, 2, 3 un 4.</string>
+    <string name="tut_cc_s1_title">Noslēpts krāsu kods</string>
+    <string name="tut_cc_s1_body">Paslēpts %1$d krāsainu tapiņu kods (grūtajā līmenī – %2$d). Katrai krāsai ir arī sava zīme. Vieglajā līmenī krāsas neatkārtojas; vidējā un grūtajā līmenī viena krāsa var parādīties vairāk nekā vienreiz.</string>
+    <string name="tut_cc_s2_title">Izdari minējumu</string>
+    <string name="tut_cc_s2_body">Pieskaries tukšai vietai un pēc tam krāsai, lai to aizpildītu. Kad visi tapiņi ir aizpildīti, nospied Pārbaudīt.</string>
+    <string name="tut_cc_s3_title">Izlasi atsauksmi</string>
+    <string name="tut_cc_s3_body">Pieņem, ka kods ir zila, sarkana, zaļa, violeta, un tu minēji sarkana, zila, zaļa, dzeltena. Zaļā ir pareizajā vietā: %1$d tumšs tapiņš. Sarkana un zila kodā ir, bet citās vietās: %2$d gaiši tapiņi. Dzeltenās kodā nav.</string>
+    <string name="tut_cc_legend_dark">Tumšs tapiņš: pareiza krāsa, pareiza vieta</string>
+    <string name="tut_cc_legend_light">Gaišs tapiņš: pareiza krāsa, nepareiza vieta</string>
+    <string name="tut_cc_legend_note">Atsauksmē tiek skaitīti tapiņi. Tajā nav norādīts, kuri tie ir.</string>
+    <string name="tut_cc_secret_label">Slepenais kods (spēlē paslēpts)</string>
+    <string name="tut_cc_guess_label">Tavs minējums</string>
+    <string name="tut_cc_s4_title">Izmanto norādes</string>
+    <string name="tut_cc_s4_body">Samaini sarkano un zilo un beigās izmēģini oranžo: %1$d tumši tapiņi, tāpēc nepareizs ir tikai pēdējais. Tur ieliec violetu: %2$d tumši tapiņi. Atrisināts %3$d mēģinājumos!</string>
+    <string name="tut_cc_s5_title">Mēģinājumi, padoms un punkti</string>
+    <string name="tut_cc_s5_body">Tev ir %1$d mēģinājumi. Pogā Padoms reizi katrā uzdevumā parādās viena tapiņa krāsa, un tā maksā %2$d punktus. Tu iegūsti %3$d punktus un papildus %4$d par katru atlikušo mēģinājumu, tāpēc šis piemērs iegūst %5$d punktus.</string>
+    <string name="tut_crowns_s1_title">Viena kronis katrā rindā, kolonnā un krāsā</string>
+    <string name="tut_crowns_s1_body">Novieto tieši vienu kroni katrā rindā, katrā kolonnā un katrā krāsainajā laukumā. Šim dēlim vajag %1$d kroņus.</string>
+    <string name="tut_crowns_s2_title">Kroņi nekad nesaskaras</string>
+    <string name="tut_crowns_s2_body">Divi kroņi nedrīkst saskarties, pat stūrī. Kroņi, kas pārkāpj noteikumus, ir apvilkti sarkanā krāsā.</string>
+    <string name="tut_crowns_s3_title">Pieskaries, lai atzīmētu</string>
+    <string name="tut_crowns_s3_body">Vienu reizi pieskaries kvadrātam – dabūsi X (tur kronis nevar stāvēt), divas reizes – kronis, trešo reizi – tas tiks notīrīts. Atsaukt atceļ tavu pēdējo pieskārienu.</string>
+    <string name="tut_crowns_tap_1">1 pieskiens: X</string>
+    <string name="tut_crowns_tap_2">2 pieskārieni: kronis</string>
+    <string name="tut_crowns_tap_3">3 pieskārieni: tukšs</string>
+    <string name="tut_crowns_s4_title">Atrisini soli pa solim</string>
+    <string name="tut_crowns_s4_body">Oranžais laukums atrodas pilnībā augšējā rindā, tāpēc augšējās rindas kronim jābūt oranžam. Pēc katra kroņa atzīmē X tā rindā, kolonnā, krāsā un apkārtējos kvadrātos. Pēc tam meklē rindu, kolonnu vai krāsu, kurā palicis tikai viens kvadrāts.</string>
+    <string name="tut_crowns_s5_title">Padomi un punkti</string>
+    <string name="tut_crowns_s5_body">Padoms novieto pareizu kroni vai noņem nepareizu. Par katru dēļa rindu iegūsti %1$d punktus, mīnus %2$d par katru padomu. %3$d×%3$d dēlis, kas atrisināts bez padomiem, iegūst %4$d punktus un 3 zvaigznes.</string>
 </resources>

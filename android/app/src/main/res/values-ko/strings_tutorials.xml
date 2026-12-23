@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">각 퍼즐에는 구독이 표시됩니다. 얼마를 얼마나 자주 내는지 알려 줍니다. 1년 동안의 비용을 계산해서 맞는 합계를 누르세요. 예: 월 10이면 10 × 12 = 연 120입니다.</string>
     <string name="tut_purchasing_tip">매일 × 365, 매주 × 52, 매월 × 12, 분기마다 × 4. 힌트는 도움이 되지만 점수가 줄어듭니다.</string>
     <string name="starter_instruction">숫자를 눌러 강조 표시된 칸을 채우세요. 모든 가로줄, 세로줄, 작은 상자에 1, 2, 3, 4가 들어가야 합니다.</string>
+    <string name="tut_cc_s1_title">비밀 색상 코드</string>
+    <string name="tut_cc_s1_body">색 핀 %1$d개로 된 코드가 숨겨져 있습니다(어려움에서는 %2$d개). 모든 색에는 고유한 기호도 있습니다. 쉬움에서는 같은 색이 반복되지 않고, 보통과 어려움에서는 같은 색이 여러 번 나올 수 있습니다.</string>
+    <string name="tut_cc_s2_title">추측해 보세요</string>
+    <string name="tut_cc_s2_body">칸을 누른 다음 색을 눌러 채우세요. 모든 핀이 채워지면 확인을 누르세요.</string>
+    <string name="tut_cc_s3_title">피드백 읽기</string>
+    <string name="tut_cc_s3_body">정답 코드가 파랑, 빨강, 초록, 보라라고 합시다. 여러분이 빨강, 파랑, 초록, 노랑이라고 추측했다면, 초록은 정확한 자리에 있으므로 진한 핀 %1$d개입니다. 빨강과 파랑은 코드에 있지만 다른 자리에 있으므로 밝은 핀 %2$d개입니다. 노랑은 코드에 없습니다.</string>
+    <string name="tut_cc_legend_dark">진한 핀: 색과 자리가 모두 맞음</string>
+    <string name="tut_cc_legend_light">밝은 핀: 색은 맞지만 자리가 틀림</string>
+    <string name="tut_cc_legend_note">피드백은 핀의 개수만 셉니다. 어느 핀인지는 알려주지 않습니다.</string>
+    <string name="tut_cc_secret_label">비밀 코드 (게임에서 숨겨짐)</string>
+    <string name="tut_cc_guess_label">나의 추측</string>
+    <string name="tut_cc_s4_title">단서 활용하기</string>
+    <string name="tut_cc_s4_body">빨강과 파랑을 바꾸고 마지막에 주황을 시도해 보세요: 진한 핀 %1$d개이므로 마지막 핀만 틀렸습니다. 거기에 보라를 놓으세요: 진한 핀 %2$d개. %3$d번 만에 풀었습니다!</string>
+    <string name="tut_cc_s5_title">시도 횟수, 힌트 및 점수</string>
+    <string name="tut_cc_s5_body">시도 기회는 %1$d번입니다. 힌트 버튼은 퍼즐당 한 번 핀 하나의 색을 보여주며 %2$d점이 듭니다. 점수는 %3$d점에 남은 시도 한 번당 %4$d점을 더한 것이므로, 이 예시의 점수는 %5$d점입니다.</string>
+    <string name="tut_crowns_s1_title">행, 열, 색마다 하나의 왕관</string>
+    <string name="tut_crowns_s1_body">모든 행, 모든 열, 모든 색깔 영역에 왕관을 정확히 하나씩 놓으세요. 이 보드에는 왕관 %1$d개가 필요합니다.</string>
+    <string name="tut_crowns_s2_title">왕관끼리는 닿지 않습니다</string>
+    <string name="tut_crowns_s2_body">두 왕관은 모서리라도 닿으면 안 됩니다. 규칙을 어긴 왕관은 빨간색 테두리로 표시됩니다.</string>
+    <string name="tut_crowns_s3_title">탭해서 표시하기</string>
+    <string name="tut_crowns_s3_body">칸을 한 번 누르면 X(그곳에는 왕관을 놓을 수 없음), 두 번 누르면 왕관, 세 번 누르면 지워집니다. 실행 취소는 마지막 탭을 되돌립니다.</string>
+    <string name="tut_crowns_tap_1">1번 탭: X</string>
+    <string name="tut_crowns_tap_2">2번 탭: 왕관</string>
+    <string name="tut_crowns_tap_3">3번 탭: 비움</string>
+    <string name="tut_crowns_s4_title">단계별로 풀기</string>
+    <string name="tut_crowns_s4_body">주황색 영역이 완전히 맨 위 행에 있으므로, 맨 위 행의 왕관은 주황색이어야 합니다. 왕관을 놓을 때마다 그 행, 열, 색깔, 주변 칸에 X를 표시하세요. 그런 다음 남은 칸이 하나뿐인 행, 열 또는 색깔을 찾으세요.</string>
+    <string name="tut_crowns_s5_title">힌트와 점수</string>
+    <string name="tut_crowns_s5_body">힌트는 올바른 왕관을 놓거나 잘못된 왕관을 제거합니다. 보드의 행마다 %1$d점을 얻고, 힌트 하나당 %2$d점을 뺍니다. 힌트 없이 푼 %3$d×%3$d 보드는 %4$d점을 받고 별 3개를 얻습니다.</string>
 </resources>

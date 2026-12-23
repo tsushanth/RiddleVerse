@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Fiecare puzzle arată un abonament: cât plătești și cât de des. Calculează cât costă într-un an și atinge totalul potrivit. Exemplu: 10 pe lună înseamnă 10 × 12 = 120 pe an.</string>
     <string name="tut_purchasing_tip">Zilnic × 365, săptămânal × 52, lunar × 12, trimestrial × 4. Indiciile ajută, dar îți scad scorul.</string>
     <string name="starter_instruction">Atingeți un număr pentru a completa căsuța evidențiată. Fiecare rând, coloană și pătrat mic are nevoie de 1, 2, 3 și 4.</string>
+    <string name="tut_cc_s1_title">Un cod secret de culori</string>
+    <string name="tut_cc_s1_body">Un cod din %1$d pioni colorați este ascuns (%2$d la Greu). Fiecare culoare are și propriul simbol. La Ușor, nicio culoare nu se repetă; la Mediu și Greu, o culoare poate apărea de mai multe ori.</string>
+    <string name="tut_cc_s2_title">Fă o ghicire</string>
+    <string name="tut_cc_s2_body">Atinge un spațiu, apoi atinge o culoare ca să-l umpli. Când toți pionii sunt puși, apasă Verifică.</string>
+    <string name="tut_cc_s3_title">Citește indiciile</string>
+    <string name="tut_cc_s3_body">Să presupunem căifrul codului este Albastru, Roșu, Verde, Mov, iar tu ghicești Roșu, Albastru, Verde, Galben. Verde e pe locul corect. Pioni închiși: %1$d. Roșu și Albastru sunt în cod, dar în alte locuri. Pioni deschiși: %2$d. Galben nu e în cod.</string>
+    <string name="tut_cc_legend_dark">Pion închis: culoare corectă, loc corect</string>
+    <string name="tut_cc_legend_light">Pion deschis: culoare corectă, loc greșit</string>
+    <string name="tut_cc_legend_note">Indiciile numără pionii. Nu spun care sunt aceia.</string>
+    <string name="tut_cc_secret_label">Cod secret (ascuns în joc)</string>
+    <string name="tut_cc_guess_label">Ghicirea ta</string>
+    <string name="tut_cc_s4_title">Folosește indiciile</string>
+    <string name="tut_cc_s4_body">Schimbă Roșu cu Albastru și încearcă Portocaliu la final. Pioni închiși: %1$d, deci doar ultimul pion e greșit. Pune Mov acolo. Pioni închiși: %2$d. Ai spart codul în %3$d încercări!</string>
+    <string name="tut_cc_s5_title">Încercări, indiciu și scor</string>
+    <string name="tut_cc_s5_body">Încercări: %1$d. Butonul Indiciu arată culoarea unui pion, o dată pe joc, și costă %2$d puncte. Primești %3$d puncte plus %4$d pentru fiecare încercare rămasă, deci acest exemplu face %5$d puncte.</string>
+    <string name="tut_crowns_s1_title">O coroană pe rând, coloană și culoare</string>
+    <string name="tut_crowns_s1_body">Pune exact o coroană pe fiecare rând, fiecare coloană și fiecare zonă colorată. Această tablă are nevoie de %1$d coroane.</string>
+    <string name="tut_crowns_s2_title">Coroanele nu se ating niciodată</string>
+    <string name="tut_crowns_s2_body">Două coroane nu se pot atinge, nici măcar în colț. Coroanele care încalcă o regulă sunt conturate cu roșu.</string>
+    <string name="tut_crowns_s3_title">Atinge ca să marchezi</string>
+    <string name="tut_crowns_s3_body">Atinge un pătrat o dată pentru un X (nicio coroană nu poate fi acolo), de două ori pentru o coroană, și a treia oară ca să-l golești. Anulează îți anulează ultima atingere.</string>
+    <string name="tut_crowns_tap_1">1 atingere: X</string>
+    <string name="tut_crowns_tap_2">2 atingeri: coroană</string>
+    <string name="tut_crowns_tap_3">3 atingeri: gol</string>
+    <string name="tut_crowns_s4_title">Rezolvă pas cu pas</string>
+    <string name="tut_crowns_s4_body">Zona portocalie se află în întregime pe rândul de sus, deci coroana de pe rândul de sus trebuie să fie portocalie. După fiecare coroană, marchează X pe rândul ei, pe coloana ei, pe culoarea ei și pe pătratele din jur. Apoi caută un rând, o coloană sau o culoare cu un singur pătrat rămas.</string>
+    <string name="tut_crowns_s5_title">Indicii și scor</string>
+    <string name="tut_crowns_s5_body">Indiciu pune o coroană corectă sau scoate una greșită. Primești %1$d puncte pentru fiecare rând al tablei, minus %2$d pentru fiecare indiciu. O tablă %3$d×%3$d rezolvată fără indicii face %4$d puncte și câștigă 3 stele.</string>
 </resources>

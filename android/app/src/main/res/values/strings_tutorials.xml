@@ -11,4 +11,34 @@
     <string name="tut_purchasing_instruction">Each puzzle shows a subscription: what you pay and how often. Work out what it costs in one year and tap the matching total. Example: 10 a month is 10 × 12 = 120 a year.</string>
     <string name="tut_purchasing_tip">Daily × 365, weekly × 52, monthly × 12, quarterly × 4. Hints help, but they lower your score.</string>
     <string name="starter_instruction">Tap a number to fill the highlighted square. Every row, column and small box needs 1, 2, 3 and 4.</string>
+    <!-- Code Cracker step tutorial (tutorials/CodeCrackerTutorial.kt). Example code: Blue, Red, Green, Purple. -->
+    <string name="tut_cc_s1_title">A secret colour code</string>
+    <string name="tut_cc_s1_body">A code of %1$d coloured pegs is hidden (%2$d on Hard). Every colour also has its own symbol. On Easy no colour repeats; on Medium and Hard a colour can appear more than once.</string>
+    <string name="tut_cc_s2_title">Make a guess</string>
+    <string name="tut_cc_s2_body">Tap a slot, then tap a colour to fill it. When every peg is filled, press Check.</string>
+    <string name="tut_cc_s3_title">Read the feedback</string>
+    <string name="tut_cc_s3_body">Say the code is Blue, Red, Green, Purple and you guess Red, Blue, Green, Yellow. Green is in the right place: %1$d dark peg. Red and Blue are in the code but in other places: %2$d light pegs. Yellow is not in the code.</string>
+    <string name="tut_cc_legend_dark">Dark peg: right colour, right place</string>
+    <string name="tut_cc_legend_light">Light peg: right colour, wrong place</string>
+    <string name="tut_cc_legend_note">The feedback counts pegs. It does not say which pegs they are.</string>
+    <string name="tut_cc_secret_label">Secret code (hidden in the game)</string>
+    <string name="tut_cc_guess_label">Your guess</string>
+    <string name="tut_cc_s4_title">Use the clues</string>
+    <string name="tut_cc_s4_body">Swap Red and Blue and try Orange at the end: %1$d dark pegs, so only the last peg is wrong. Put Purple there: %2$d dark pegs. Cracked in %3$d tries!</string>
+    <string name="tut_cc_s5_title">Tries, hint and score</string>
+    <string name="tut_cc_s5_body">You have %1$d tries. The Hint button shows the colour of one peg, once per puzzle, and costs %2$d points. You score %3$d points plus %4$d for every try left, so this example scores %5$d.</string>
+    <!-- Crowns step tutorial (tutorials/CrownsTutorial.kt). Example regions: orange, sky blue, green, blue. -->
+    <string name="tut_crowns_s1_title">One crown per row, column and colour</string>
+    <string name="tut_crowns_s1_body">Place exactly one crown in every row, every column and every coloured area. This board needs %1$d crowns.</string>
+    <string name="tut_crowns_s2_title">Crowns never touch</string>
+    <string name="tut_crowns_s2_body">Two crowns may not touch, not even at a corner. Crowns that break a rule are outlined in red.</string>
+    <string name="tut_crowns_s3_title">Tap to mark</string>
+    <string name="tut_crowns_s3_body">Tap a square once for an X (no crown can go there), twice for a crown, and a third time to clear it. Undo takes back your last tap.</string>
+    <string name="tut_crowns_tap_1">1 tap: X</string>
+    <string name="tut_crowns_tap_2">2 taps: crown</string>
+    <string name="tut_crowns_tap_3">3 taps: empty</string>
+    <string name="tut_crowns_s4_title">Solve it step by step</string>
+    <string name="tut_crowns_s4_body">The orange area lies entirely in the top row, so the top row\'s crown must be orange. After each crown, mark X on its row, its column, its colour and the squares around it. Then look for a row, column or colour with only one square left.</string>
+    <string name="tut_crowns_s5_title">Hints and score</string>
+    <string name="tut_crowns_s5_body">Hint places a correct crown, or removes a wrong one. You score %1$d points for each row of the board, minus %2$d for each hint. A %3$d×%3$d board solved without hints scores %4$d and earns 3 stars.</string>
 </resources>

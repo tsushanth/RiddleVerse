@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Hver þraut sýnir áskrift: hvað þú borgar og hversu oft. Reiknaðu hvað hún kostar á einu ári og ýttu á samsvarandi heildarupphæð. Dæmi: 10 á mánuði er 10 × 12 = 120 á ári.</string>
     <string name="tut_purchasing_tip">Daglega × 365, vikulega × 52, mánaðarlega × 12, ársfjórðungslega × 4. Vísbendingar hjálpa en lækka stigin þín.</string>
     <string name="starter_instruction">Ýttu á tölu til að fylla í merkta reitinn. Hver röð, dálkur og lítill kassi þarf að innihalda 1, 2, 3 og 4.</string>
+    <string name="tut_cc_s1_title">Leynilegur litakóði</string>
+    <string name="tut_cc_s1_body">Falinn er kóði úr %1$d lituðum pinnum (%2$d á erfiðu stigi). Hver litur hefur líka sitt eigið tákn. Á auðveldu stigi endurtekur enginn litur sig; á miðlungs og erfiðu stigi getur sami litur komið oftar en einu sinni fyrir.</string>
+    <string name="tut_cc_s2_title">Giskaðu</string>
+    <string name="tut_cc_s2_body">Pikkaðu á reit og pikkaðu svo á lit til að fylla hann. Þegar allir pinnar eru fylltir skaltu ýta á Athuga.</string>
+    <string name="tut_cc_s3_title">Lestu endurgjöfina</string>
+    <string name="tut_cc_s3_body">Segjum sem dæmi að kóðinn sé Blár, Rauður, Grænn, Fjólublár og þú giskir á Rauður, Blár, Grænn, Gulur. Grænn er á réttum stað: %1$d dökkur pinni. Rauður og Blár eru í kóðanum en á öðrum stöðum: %2$d ljósir pinnar. Gulur er ekki í kóðanum.</string>
+    <string name="tut_cc_legend_dark">Dökkur pinni: rétt litur, réttur staður</string>
+    <string name="tut_cc_legend_light">Ljós pinni: rétt litur, rangur staður</string>
+    <string name="tut_cc_legend_note">Endurgjöfin telur pinna. Hún segir ekki hvaða pinnar þetta eru.</string>
+    <string name="tut_cc_secret_label">Leynilegur kóði (falinn í leiknum)</string>
+    <string name="tut_cc_guess_label">Giskið þitt</string>
+    <string name="tut_cc_s4_title">Notaðu vísbendingarnar</string>
+    <string name="tut_cc_s4_body">Skiptu um Rauðan og Bláan og prófaðu Appelsínugulan aftast: %1$d dökkir pinnar, svo aðeins síðasti pinninn er rangur. Settu Fjólubláan þangað: %2$d dökkir pinnar. Leyst á %3$d tilraunum!</string>
+    <string name="tut_cc_s5_title">Tilraunir, vísbending og stig</string>
+    <string name="tut_cc_s5_body">Þú hefur %1$d tilraunir. Vísbendingarhnappurinn sýnir lit eins pinna, einu sinni í hverri þraut, og kostar %2$d stig. Þú færð %3$d stig auk %4$d fyrir hverja ótekna tilraun, þannig að þetta dæmi gefur %5$d stig.</string>
+    <string name="tut_crowns_s1_title">Ein kóróna í hverri röð, hverjum dálki og hverjum lit</string>
+    <string name="tut_crowns_s1_body">Settu nákvæmlega eina kórónu í hverja röð, hvern dálk og hvert litaða svæði. Þetta borð þarf %1$d kórónur.</string>
+    <string name="tut_crowns_s2_title">Kórónur snertast aldrei</string>
+    <string name="tut_crowns_s2_body">Tvær kórónur mega ekki snertast, ekki einu sinni á horni. Kórónur sem brjóta reglu eru auðkenndar með rauðum útlínum.</string>
+    <string name="tut_crowns_s3_title">Pikkaðu til að merkja</string>
+    <string name="tut_crowns_s3_body">Pikkaðu einu sinni á reit fyrir X (þangað má enginn kóróna fara), tvisvar fyrir kórónu og í þriðja sinn til að hreinsa hann. Afturkalla tekur til baka síðustu snertingu.</string>
+    <string name="tut_crowns_tap_1">1 snerting: X</string>
+    <string name="tut_crowns_tap_2">2 snertingar: kóróna</string>
+    <string name="tut_crowns_tap_3">3 snertingar: tómt</string>
+    <string name="tut_crowns_s4_title">Leystu þetta skref fyrir skref</string>
+    <string name="tut_crowns_s4_body">Appelsínugula svæðið liggur alveg í efstu röðinni, svo kóróna efstu raðarinnar hlýtur að vera appelsínugul. Eftir hverja kórónu skaltu merkja X í röðinni, dálknum, litnum og reitunum í kring. Leitaðu síðan að röð, dálki eða lit þar sem aðeins einn reitur er eftir.</string>
+    <string name="tut_crowns_s5_title">Vísbendingar og stig</string>
+    <string name="tut_crowns_s5_body">Vísbending setur rétta kórónu eða fjarlægir ranga. Þú færð %1$d stig fyrir hverja röð borðsins, mínus %2$d fyrir hverja vísbendingu. %3$d×%3$d borð sem er leyst án vísbendinga gefur %4$d stig og 3 stjörnur.</string>
 </resources>

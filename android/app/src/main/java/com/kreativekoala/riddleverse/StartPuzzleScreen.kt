@@ -836,6 +836,12 @@ fun StartPuzzleScreen(
     // Existing tutorial logic
     if (showTutorial) {
         when (TutorialRegistry.dispatchKey(type)) {
+            // Step-by-step tutorials with a worked example (tutorials/StepTutorial.kt); before the group cards below.
+            in StepTutorialKeys.VERSIONS.keys -> {
+                val done = { showTutorial = false; tutorialPrefs.markTutorialSeen(type) }
+                val tutorial = remember(type) { stepTutorialFor(type) }
+                if (tutorial != null) StepTutorialScreen(tutorial, onComplete = done, onSkip = done) else done()
+            }
             // --- word puzzles (feat/puzzles-word) ---
             in WordPuzzleRegistry.TYPES -> {
                 WordPuzzleTutorialScreen(

@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Chaque énigme montre un abonnement : ce que vous payez et à quelle fréquence. Calculez son coût sur un an et touchez le bon total. Exemple : 10 par mois, c\'est 10 × 12 = 120 par an.</string>
     <string name="tut_purchasing_tip">Par jour × 365, par semaine × 52, par mois × 12, par trimestre × 4. Les indices aident, mais baissent votre score.</string>
     <string name="starter_instruction">Touchez un chiffre pour remplir la case en surbrillance. Chaque ligne, colonne et petit carré doit contenir 1, 2, 3 et 4.</string>
+    <string name="tut_cc_s1_title">Un code couleur secret</string>
+    <string name="tut_cc_s1_body">Un code de %1$d pions colorés est caché (%2$d en difficile). Chaque couleur a aussi son propre symbole. En facile, aucune couleur ne se répète ; en moyen et en difficile, une couleur peut apparaître plusieurs fois.</string>
+    <string name="tut_cc_s2_title">Faites une supposition</string>
+    <string name="tut_cc_s2_body">Touchez un emplacement, puis touchez une couleur pour le remplir. Une fois tous les pions placés, appuyez sur Vérifier.</string>
+    <string name="tut_cc_s3_title">Lisez le retour</string>
+    <string name="tut_cc_s3_body">Imaginons que le code soit Bleu, Rouge, Vert, Violet et que vous proposiez Rouge, Bleu, Vert, Jaune. Vert est à la bonne place : %1$d pion foncé. Rouge et Bleu sont dans le code mais à d\'autres places : %2$d pions clairs. Jaune n\'est pas dans le code.</string>
+    <string name="tut_cc_legend_dark">Pion foncé : bonne couleur, bonne place</string>
+    <string name="tut_cc_legend_light">Pion clair : bonne couleur, mauvaise place</string>
+    <string name="tut_cc_legend_note">Le retour compte les pions. Il n\'indique pas lesquels ils sont.</string>
+    <string name="tut_cc_secret_label">Code secret (caché dans le jeu)</string>
+    <string name="tut_cc_guess_label">Votre proposition</string>
+    <string name="tut_cc_s4_title">Utilisez les indices</string>
+    <string name="tut_cc_s4_body">Inversez Rouge et Bleu et essayez Orange à la fin : %1$d pions foncés, donc seul le dernier pion est faux. Mettez Violet à cet endroit : %2$d pions foncés. Trouvé en %3$d essais !</string>
+    <string name="tut_cc_s5_title">Essais, indice et score</string>
+    <string name="tut_cc_s5_body">Vous avez %1$d essais. Le bouton Indice révèle la couleur d\'un pion, une fois par énigme, et coûte %2$d points. Votre score est de %3$d points plus %4$d par essai restant, donc cet exemple obtient %5$d points.</string>
+    <string name="tut_crowns_s1_title">Une couronne par ligne, colonne et couleur</string>
+    <string name="tut_crowns_s1_body">Placez exactement une couronne dans chaque ligne, chaque colonne et chaque zone colorée. Ce plateau nécessite %1$d couronnes.</string>
+    <string name="tut_crowns_s2_title">Les couronnes ne se touchent jamais</string>
+    <string name="tut_crowns_s2_body">Deux couronnes ne peuvent pas se toucher, pas même par un coin. Les couronnes qui enfreignent une règle sont entourées de rouge.</string>
+    <string name="tut_crowns_s3_title">Touchez pour marquer</string>
+    <string name="tut_crowns_s3_body">Touchez une case une fois pour une croix X (aucune couronne ne peut y aller), deux fois pour une couronne, et une troisième fois pour l\'effacer. Annuler retire votre dernier geste.</string>
+    <string name="tut_crowns_tap_1">1 touche : X</string>
+    <string name="tut_crowns_tap_2">2 touches : couronne</string>
+    <string name="tut_crowns_tap_3">3 touches : vide</string>
+    <string name="tut_crowns_s4_title">Résolvez pas à pas</string>
+    <string name="tut_crowns_s4_body">La zone orange se trouve entièrement dans la ligne du haut, donc la couronne de cette ligne doit être orange. Après chaque couronne, marquez une croix X sur sa ligne, sa colonne, sa couleur et les cases autour. Cherchez ensuite une ligne, une colonne ou une couleur qui n\'a plus qu\'une seule case libre.</string>
+    <string name="tut_crowns_s5_title">Indices et score</string>
+    <string name="tut_crowns_s5_body">L\'indice place une couronne correcte ou retire une mauvaise. Vous obtenez %1$d points par ligne du plateau, moins %2$d par indice. Un plateau de %3$d×%3$d résolu sans indice rapporte %4$d points et 3 étoiles.</string>
 </resources>

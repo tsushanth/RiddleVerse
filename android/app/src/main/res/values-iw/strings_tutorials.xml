@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">כל חידה מציגה מנוי: כמה משלמים ובאיזו תדירות. חשבו כמה זה עולה בשנה אחת והקישו על הסכום המתאים. דוגמה: 10 בחודש הם 10 × 12 = 120 בשנה.</string>
     <string name="tut_purchasing_tip">יומי × 365, שבועי × 52, חודשי × 12, רבעוני × 4. רמזים עוזרים, אבל מורידים את הניקוד.</string>
     <string name="starter_instruction">הקישו על מספר כדי למלא את המשבצת המסומנת. בכל שורה, עמודה וריבוע קטן צריכים להופיע 1, 2, 3 ו-4.</string>
+    <string name="tut_cc_s1_title">קוד צבעים סודי</string>
+    <string name="tut_cc_s1_body">קוד של %1$d כדורים צבעוניים מוסתר (%2$d ברמה קשה). לכל צבע יש גם סמל משלו. ברמה קלה אין צבע שחוזר על עצמו; ברמה בינונית וקשה צבע יכול להופיע יותר מפעם אחת.</string>
+    <string name="tut_cc_s2_title">בצעו ניחוש</string>
+    <string name="tut_cc_s2_body">הקישו על משבצת, ואז הקישו על צבע כדי למלא אותה. כשכל הכדורים מלאים, לחצו על בדיקה.</string>
+    <string name="tut_cc_s3_title">קראו את המשוב</string>
+    <string name="tut_cc_s3_body">נניח שהקוד הוא כחול, אדום, ירוק, סגול, ואתם מנחשים אדום, כחול, ירוק, צהוב. ירוק נמצא במקום הנכון: %1$d כדור כהה. אדום וכחול נמצאים בקוד אבל במקומות אחרים: %2$d כדורים בהירים. צהוב לא נמצא בקוד.</string>
+    <string name="tut_cc_legend_dark">כדור כהה: הצבע הנכון, במקום הנכון</string>
+    <string name="tut_cc_legend_light">כדור בהיר: הצבע הנכון, במקום לא נכון</string>
+    <string name="tut_cc_legend_note">המשוב סופר כדורים. הוא לא אומר אילו כדורים הם.</string>
+    <string name="tut_cc_secret_label">קוד סודי (מוסתר במשחק)</string>
+    <string name="tut_cc_guess_label">הניחוש שלכם</string>
+    <string name="tut_cc_s4_title">השתמשו ברמזים</string>
+    <string name="tut_cc_s4_body">החליפו בין אדום לכחול ונסו כתום בסוף: %1$d כדורים כהים, ולכן רק הכדור האחרון שגוי. שימו שם סגול: %2$d כדורים כהים. פוצחתם ב-%3$d ניסיונות!</string>
+    <string name="tut_cc_s5_title">ניסיונות, רמז וניקוד</string>
+    <string name="tut_cc_s5_body">יש לכם %1$d ניסיונות. לחצן הרמז מציג את הצבע של כדור אחד, פעם אחת לכל חידה, ועולה %2$d נקודות. אתם צוברים %3$d נקודות בתוספת %4$d על כל ניסיון שנותר, ולכן הדוגמה הזו צוברת %5$d נקודות.</string>
+    <string name="tut_crowns_s1_title">כתר אחד בכל שורה, עמודה וצבע</string>
+    <string name="tut_crowns_s1_body">שימו בדיוק כתר אחד בכל שורה, בכל עמודה ובכל אזור צבעוני. הלוח הזה דורש %1$d כתרים.</string>
+    <string name="tut_crowns_s2_title">כתרים לעולם לא נוגעים זה בזה</string>
+    <string name="tut_crowns_s2_body">שני כתרים לא יכולים להיגע זה בזה, גם לא בפינה. כתרים שמפרים כלל מסומנים במתאר אדום.</string>
+    <string name="tut_crowns_s3_title">הקישו לסימון</string>
+    <string name="tut_crowns_s3_body">הקישו פעם אחת על משבצת כדי לסמן X (אי אפשר להניח שם כתר), פעמיים לכתר, ופעם שלישית כדי לנקות. ביטול מחזיר את ההקשה האחרונה שלכם.</string>
+    <string name="tut_crowns_tap_1">הקשה 1: X</string>
+    <string name="tut_crowns_tap_2">2 הקשות: כתר</string>
+    <string name="tut_crowns_tap_3">3 הקשות: ריק</string>
+    <string name="tut_crowns_s4_title">פתרו צעד אחר צעד</string>
+    <string name="tut_crowns_s4_body">האזור הכתום נמצא כולו בשורה העליונה, ולכן הכתר של השורה העליונה חייב להיות כתום. אחרי כל כתר, סמנו X בשורה שלו, בעמודה שלו, בצבע שלו ובמשבצות שסביבו. אחר כך חפשו שורה, עמודה או צבע שנותרה בהם משבצת אחת בלבד.</string>
+    <string name="tut_crowns_s5_title">רמזים וניקוד</string>
+    <string name="tut_crowns_s5_body">רמז מניח כתר נכון או מסיר כתר שגוי. אתם צוברים %1$d נקודות על כל שורה בלוח, בניכוי %2$d על כל רמז. לוח בגודל %3$d×%3$d שנפתר ללא רמזים צובר %4$d נקודות ומרוויח 3 כוכבים.</string>
 </resources>

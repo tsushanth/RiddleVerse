@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Kila fumbo linaonyesha usajili: unacholipa na mara ngapi. Kokotoa gharama yake kwa mwaka mmoja kisha ugonge jumla inayolingana. Mfano: 10 kwa mwezi ni 10 × 12 = 120 kwa mwaka.</string>
     <string name="tut_purchasing_tip">Kila siku × 365, kila wiki × 52, kila mwezi × 12, kila robo mwaka × 4. Vidokezo husaidia, lakini hupunguza alama zako.</string>
     <string name="starter_instruction">Gusa nambari ili kujaza kisanduku kilichoangaziwa. Kila safu mlalo, safu wima na boksi dogo linahitaji 1, 2, 3 na 4.</string>
+    <string name="tut_cc_s1_title">Msimbo wa siri wa rangi</string>
+    <string name="tut_cc_s1_body">Msimbo wa vijiti %1$d vya rangi umefichwa (%2$d katika kiwango Kigumu). Kila rangi pia ina alama yake. Katika kiwango Rahisi hakuna rangi inayorudiwa; katika kiwango cha Kati na Kigumu rangi inaweza kuonekana zaidi ya mara moja.</string>
+    <string name="tut_cc_s2_title">Kisia</string>
+    <string name="tut_cc_s2_body">Gusa nafasi, kisha gusa rangi ili kuijaza. Vijiti vyote vikijazwa, bonyeza Angalia.</string>
+    <string name="tut_cc_s3_title">Soma maoni</string>
+    <string name="tut_cc_s3_body">Msimbo ni bluu, nyekundu, kijani, zambarau, nawe unakisia nyekundu, bluu, kijani, njano. Kijani kiko mahali sahihi: vijiti %1$d vyeusi. Nyekundu na bluu ziko kwenye msimbo lakini mahali pengine: vijiti %2$d vyepesi. Njano haipo kwenye msimbo.</string>
+    <string name="tut_cc_legend_dark">Kijiti cheusi: rangi sahihi, mahali sahihi</string>
+    <string name="tut_cc_legend_light">Kijiti chepesi: rangi sahihi, mahali pasipo sahihi</string>
+    <string name="tut_cc_legend_note">Maoni yanahesabu vijiti. Hayasemi ni vijiti vipi.</string>
+    <string name="tut_cc_secret_label">Msimbo wa siri (umefichwa mchezoni)</string>
+    <string name="tut_cc_guess_label">Kisio lako</string>
+    <string name="tut_cc_s4_title">Tumia vidokezo</string>
+    <string name="tut_cc_s4_body">Badilisha nyekundu na bluu, kisha jaribu chungwa mwishoni: vijiti %1$d vyeusi, kwa hiyo kimoja cha mwisho tu ni kibaya. Weka zambarau hapo: vijiti %2$d vyeusi. Imetatuliwa katika majaribio %3$d!</string>
+    <string name="tut_cc_s5_title">Majaribio, kidokezo na alama</string>
+    <string name="tut_cc_s5_body">Una majaribio %1$d. Kitufe cha Kidokezo kinaonyesha rangi ya kijiti kimoja, mara moja kwa kila fumbo, na kinagharimu pointi %2$d. Unapata pointi %3$d pamoja na %4$d kwa kila jaribio lililobaki, kwa hiyo mfano huu unapata pointi %5$d.</string>
+    <string name="tut_crowns_s1_title">Taji moja kwa kila safu, safu wima na rangi</string>
+    <string name="tut_crowns_s1_body">Weka taji moja tu kwenye kila safu, kila safu wima na kila eneo lenye rangi. Ubao huu unahitaji taji %1$d.</string>
+    <string name="tut_crowns_s2_title">Taji hazigusani kamwe</string>
+    <string name="tut_crowns_s2_body">Taji mbili haziruhusiwi kugusana, hata kwenye kona. Taji zinazokiuka kanuni zimezungushiwa mstari mwekundu.</string>
+    <string name="tut_crowns_s3_title">Gusa kuweka alama</string>
+    <string name="tut_crowns_s3_body">Gusa mraba mara moja kwa X (hapo hakuna taji inayoweza kuwekwa), mara mbili kwa taji, na mara ya tatu ili kufuta. Tendua huondoa mguso wako wa mwisho.</string>
+    <string name="tut_crowns_tap_1">Mguso 1: X</string>
+    <string name="tut_crowns_tap_2">Miguso 2: taji</string>
+    <string name="tut_crowns_tap_3">Miguso 3: tupu</string>
+    <string name="tut_crowns_s4_title">Tatua hatua kwa hatua</string>
+    <string name="tut_crowns_s4_body">Eneo la chungwa liko kabisa kwenye safu ya juu, kwa hiyo taji ya safu ya juu lazima iwe ya chungwa. Baada ya kila taji, weka X kwenye safu yake, safu wima yake, rangi yake na mraba zinazoizunguka. Kisha tafuta safu, safu wima au rangi yenye mraba mmoja tu uliobaki.</string>
+    <string name="tut_crowns_s5_title">Vidokezo na alama</string>
+    <string name="tut_crowns_s5_body">Kidokezo huweka taji sahihi au huondoa taji isiyo sahihi. Unapata pointi %1$d kwa kila safu ya ubao, ukitoa %2$d kwa kila kidokezo. Ubao wa %3$d×%3$d uliotatuliwa bila vidokezo hupata pointi %4$d na nyota 3.</string>
 </resources>

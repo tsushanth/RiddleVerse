@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Elke raaisel wys \'n intekening: wat jy betaal en hoe gereeld. Bereken wat dit in een jaar kos en tik op die ooreenstemmende totaal. Voorbeeld: 10 per maand is 10 × 12 = 120 per jaar.</string>
     <string name="tut_purchasing_tip">Daagliks × 365, weekliks × 52, maandeliks × 12, kwartaalliks × 4. Wenke help, maar verlaag jou telling.</string>
     <string name="starter_instruction">Tik op \'n getal om die gemerkte blokkie te vul. Elke ry, kolom en klein blok het 1, 2, 3 en 4 nodig.</string>
+    <string name="tut_cc_s1_title">\'n Geheime kleurkode</string>
+    <string name="tut_cc_s1_body">\'n Kode van %1$d gekleurde pennetjies is verborge (%2$d op Moeilik). Elke kleur het ook sy eie simbool. Op Maklik herhaal geen kleur nie; op Gemiddeld en Moeilik kan \'n kleur meer as een keer voorkom.</string>
+    <string name="tut_cc_s2_title">Maak \'n raai</string>
+    <string name="tut_cc_s2_body">Tik op \'n gleuf, tik dan op \'n kleur om dit te vul. Wanneer elke pen gevul is, druk Kontroleer.</string>
+    <string name="tut_cc_s3_title">Lees die terugvoer</string>
+    <string name="tut_cc_s3_body">Die kode is Blou, Rooi, Groen, Pers, en jy raai Rooi, Blou, Groen, Geel. Groen is op die regte plek: %1$d donker pen. Rooi en Blou is in die kode, maar op ander plekke: %2$d ligte pennetjies. Geel is nie in die kode nie.</string>
+    <string name="tut_cc_legend_dark">Donker pen: regte kleur, regte plek</string>
+    <string name="tut_cc_legend_light">Ligte pen: regte kleur, verkeerde plek</string>
+    <string name="tut_cc_legend_note">Die terugvoer tel die pennetjies. Dit sê nie watter pennetjies dit is nie.</string>
+    <string name="tut_cc_secret_label">Geheime kode (verborge in die spel)</string>
+    <string name="tut_cc_guess_label">Jou raai</string>
+    <string name="tut_cc_s4_title">Gebruik die leidrade</string>
+    <string name="tut_cc_s4_body">Ruil Rooi en Blou om en probeer Oranje aan die einde: %1$d donker pennetjies, so slegs die laaste pen is verkeerd. Sit Pers daar: %2$d donker pennetjies. Gekraak in %3$d pogings!</string>
+    <string name="tut_cc_s5_title">Pogings, wenk en telling</string>
+    <string name="tut_cc_s5_body">Jy het %1$d pogings. Die Wenk-knoppie wys die kleur van een pen, een keer per raaisel, en kos %2$d punte. Jy kry %3$d punte plus %4$d vir elke poging wat oorbly, so hierdie voorbeeld tel %5$d.</string>
+    <string name="tut_crowns_s1_title">Een kroon per ry, kolom en kleur</string>
+    <string name="tut_crowns_s1_body">Plaas presies een kroon in elke ry, elke kolom en elke gekleurde gebied. Hierdie bord het %1$d kronen nodig.</string>
+    <string name="tut_crowns_s2_title">Kronen raak nooit aan mekaar nie</string>
+    <string name="tut_crowns_s2_body">Twee kronen mag nie aan mekaar raak nie, selfs nie op \'n hoek nie. Kronen wat \'n reël breek, word met rooi omlyn.</string>
+    <string name="tut_crowns_s3_title">Tik om te merk</string>
+    <string name="tut_crowns_s3_body">Tik een keer op \'n vierkant vir \'n X (daar kan geen kroon kom nie), twee keer vir \'n kroon, en \'n derde keer om dit leeg te maak. Ongedaan maak neem jou laaste tik terug.</string>
+    <string name="tut_crowns_tap_1">1 tik: X</string>
+    <string name="tut_crowns_tap_2">2 tikke: kroon</string>
+    <string name="tut_crowns_tap_3">3 tikke: leeg</string>
+    <string name="tut_crowns_s4_title">Los dit stap vir stap op</string>
+    <string name="tut_crowns_s4_body">Die oranje gebied lê heeltemal in die boonste ry, so die boonste ry se kroon moet oranje wees. Na elke kroon, merk X op sy ry, sy kolom, sy kleur en die vierkante rondom. Soek dan na \'n ry, kolom of kleur met net een vierkant oor.</string>
+    <string name="tut_crowns_s5_title">Wenke en telling</string>
+    <string name="tut_crowns_s5_body">Wenk plaas \'n korrekte kroon, of verwyder \'n verkeerde een. Jy kry %1$d punte vir elke ry op die bord, minus %2$d vir elke wenk. \'n %3$d×%3$d-bord wat sonder wenke opgelos word, tel %4$d en verdien 3 sterre.</string>
 </resources>

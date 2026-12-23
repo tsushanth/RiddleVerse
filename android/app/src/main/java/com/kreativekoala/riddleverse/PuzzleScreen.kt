@@ -67,7 +67,9 @@ fun PuzzleScreen(
         }
     }
 
-    // Route to appropriate screen based on puzzle type
+    // Route to appropriate screen based on puzzle type. Games with a step tutorial get it on first open (if the start
+    // screen or the daily did not already show it) and a "?" in their header; every other game passes straight through.
+    StepTutorialGate(currentPuzzle.puzzleType) {
     when (viewModel.screenType) {
         PuzzleScreenType.SENTENCE_TRANSITIONS_SCREEN -> {
             SentenceTransitionsScreenWrapper(
@@ -658,6 +660,7 @@ fun PuzzleScreen(
             )
         }
     }
+    } // StepTutorialGate
 
     // Show hint dialog
     if (viewModel.showHintDialog) {

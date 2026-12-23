@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Ogni puzzle mostra un abbonamento: quanto paghi e ogni quanto. Calcola quanto costa in un anno e tocca il totale giusto. Esempio: 10 al mese sono 10 × 12 = 120 all\'anno.</string>
     <string name="tut_purchasing_tip">Giornaliero × 365, settimanale × 52, mensile × 12, trimestrale × 4. Gli indizi aiutano, ma abbassano il punteggio.</string>
     <string name="starter_instruction">Tocca un numero per riempire la casella evidenziata. Ogni riga, colonna e riquadro piccolo deve contenere 1, 2, 3 e 4.</string>
+    <string name="tut_cc_s1_title">Un codice segreto di colori</string>
+    <string name="tut_cc_s1_body">Un codice di %1$d pedine colorate è nascosto (%2$d in Difficile). Ogni colore ha anche un proprio simbolo. In Facile nessun colore si ripete; in Medio e Difficile un colore può comparire più di una volta.</string>
+    <string name="tut_cc_s2_title">Fai un tentativo</string>
+    <string name="tut_cc_s2_body">Tocca uno slot, poi tocca un colore per riempirlo. Quando tutte le pedine sono piazzate, premi Verifica.</string>
+    <string name="tut_cc_s3_title">Leggi il riscontro</string>
+    <string name="tut_cc_s3_body">Supponi che il codice sia Blu, Rosso, Verde, Viola e tu provi Rosso, Blu, Verde, Giallo. Il Verde è al posto giusto: %1$d pedina scura. Rosso e Blu sono nel codice ma in altri posti: %2$d pedine chiare. Il Giallo non è nel codice.</string>
+    <string name="tut_cc_legend_dark">Pedina scura: colore giusto, posto giusto</string>
+    <string name="tut_cc_legend_light">Pedina chiara: colore giusto, posto sbagliato</string>
+    <string name="tut_cc_legend_note">Il riscontro conta le pedine. Non dice quali pedine siano.</string>
+    <string name="tut_cc_secret_label">Codice segreto (nascosto nel gioco)</string>
+    <string name="tut_cc_guess_label">Il tuo tentativo</string>
+    <string name="tut_cc_s4_title">Usa gli indizi</string>
+    <string name="tut_cc_s4_body">Scambia Rosso e Blu e prova l\'Arancione in fondo: %1$d pedine scure, quindi solo l\'ultima è sbagliata. Metti il Viola lì: %2$d pedine scure. Decifrato in %3$d tentativi!</string>
+    <string name="tut_cc_s5_title">Tentativi, suggerimento e punteggio</string>
+    <string name="tut_cc_s5_body">Hai %1$d tentativi. Il pulsante Suggerimento mostra il colore di una pedina, una volta per enigma, e costa %2$d punti. Ottieni %3$d punti più %4$d per ogni tentativo rimasto, quindi questo esempio fa %5$d punti.</string>
+    <string name="tut_crowns_s1_title">Una corona per riga, colonna e colore</string>
+    <string name="tut_crowns_s1_body">Metti esattamente una corona in ogni riga, colonna e area colorata. Questa griglia richiede %1$d corone.</string>
+    <string name="tut_crowns_s2_title">Le corone non si toccano mai</string>
+    <string name="tut_crowns_s2_body">Due corone non possono toccarsi, nemmeno in un angolo. Le corone che violano una regola sono evidenziate in rosso.</string>
+    <string name="tut_crowns_s3_title">Tocca per segnare</string>
+    <string name="tut_crowns_s3_body">Tocca una casella una volta per una X (lì non può andare nessuna corona), due volte per una corona e una terza volta per cancellarla. Annulla riporta indietro l\'ultimo tocco.</string>
+    <string name="tut_crowns_tap_1">1 tocco: X</string>
+    <string name="tut_crowns_tap_2">2 tocchi: corona</string>
+    <string name="tut_crowns_tap_3">3 tocchi: vuoto</string>
+    <string name="tut_crowns_s4_title">Risolvila passo dopo passo</string>
+    <string name="tut_crowns_s4_body">L\'area arancione si trova interamente nella riga in alto, quindi la corona della riga in alto deve essere arancione. Dopo ogni corona, segna una X sulla sua riga, sulla sua colonna, sul suo colore e sulle caselle intorno. Poi cerca una riga, una colonna o un colore con una sola casella rimasta.</string>
+    <string name="tut_crowns_s5_title">Suggerimenti e punteggio</string>
+    <string name="tut_crowns_s5_body">Suggerimento posiziona una corona corretta o rimuove una sbagliata. Ottieni %1$d punti per ogni riga della griglia, meno %2$d per ogni suggerimento. Una griglia %3$d×%3$d risolta senza suggerimenti fa %4$d punti e ti fa guadagnare 3 stelle.</string>
 </resources>

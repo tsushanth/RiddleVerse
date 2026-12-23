@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Vsaka uganka prikaže naročnino: koliko plačate in kako pogosto. Izračunajte, koliko stane v enem letu, in tapnite ustrezen znesek. Primer: 10 na mesec je 10 × 12 = 120 na leto.</string>
     <string name="tut_purchasing_tip">Dnevno × 365, tedensko × 52, mesečno × 12, četrtletno × 4. Namigi pomagajo, vendar znižajo vaš rezultat.</string>
     <string name="starter_instruction">Tapnite število, da izpolnite označeno polje. Vsaka vrstica, vsak stolpec in vsak majhen kvadrat mora vsebovati 1, 2, 3 in 4.</string>
+    <string name="tut_cc_s1_title">Skrita barvna koda</string>
+    <string name="tut_cc_s1_body">Skrita je koda iz %1$d barvnih kroglic (na težki stopnji %2$d). Vsaka barva ima tudi svoj simbol. Na lahki stopnji se nobena barva ne ponovi; na srednji in težki se lahko barva pojavi večkrat.</string>
+    <string name="tut_cc_s2_title">Ugibaj</string>
+    <string name="tut_cc_s2_body">Dotakni se mesta, nato barve, s katero ga zapolniš. Ko so vse kroglice zapolnjene, pritisni Preveri.</string>
+    <string name="tut_cc_s3_title">Preberi povratne informacije</string>
+    <string name="tut_cc_s3_body">Koda je: modra, rdeča, zelena, vijolična, ti pa ugibaš: rdeča, modra, zelena, rumena. Zelena je na pravem mestu: %1$d temna kroglica. Rdeča in modra sta v kodi, a na drugih mestih: %2$d svetle kroglice. Rumena v kodi ni.</string>
+    <string name="tut_cc_legend_dark">Temna kroglica: prava barva, pravo mesto</string>
+    <string name="tut_cc_legend_light">Svetla kroglica: prava barva, napačno mesto</string>
+    <string name="tut_cc_legend_note">Povratne informacije štejejo kroglice. Ne povedo, katere kroglice so.</string>
+    <string name="tut_cc_secret_label">Skrita koda (v igri skrita)</string>
+    <string name="tut_cc_guess_label">Tvoj poskus</string>
+    <string name="tut_cc_s4_title">Uporabi namige</string>
+    <string name="tut_cc_s4_body">Zamenjaj rdečo in modro ter na koncu poskusi oranžno: %1$d temne kroglice, zato je napačna samo zadnja. Tja daj vijolično: %2$d temne kroglice. Rešeno v %3$d poskusih!</string>
+    <string name="tut_cc_s5_title">Poskusi, namig in točke</string>
+    <string name="tut_cc_s5_body">Imaš %1$d poskusov. Gumb Namig pokaže barvo ene kroglice, enkrat na uganko, in stane %2$d točk. Dobiš %3$d točk plus %4$d za vsak preostali poskus, zato ta primer dobi %5$d točk.</string>
+    <string name="tut_crowns_s1_title">En kronica v vsaki vrstici, stolpcu in barvnem območju</string>
+    <string name="tut_crowns_s1_body">V vsako vrstico, vsak stolpec in vsako barvno območje postavi natanko eno krono. Število potrebnih kron na tej plošči: %1$d.</string>
+    <string name="tut_crowns_s2_title">Krone se nikoli ne dotikajo</string>
+    <string name="tut_crowns_s2_body">Dve kroni se ne smeta dotikati, niti z vogalom. Krone, ki kršijo pravilo, so obrobljene z rdečo.</string>
+    <string name="tut_crowns_s3_title">Dotikaj se za označevanje</string>
+    <string name="tut_crowns_s3_body">Polje se dotakni enkrat za X (tja krona ne more), dvakrat za krono in tretjič za izbris. Razveljavi povrne zadnji dotik.</string>
+    <string name="tut_crowns_tap_1">1 dotik: X</string>
+    <string name="tut_crowns_tap_2">2 dotika: kruna</string>
+    <string name="tut_crowns_tap_3">3 dotiki: prazno</string>
+    <string name="tut_crowns_s4_title">Rešuj korak za korakom</string>
+    <string name="tut_crowns_s4_body">Oranžno območje leži v celoti v zgornji vrstici, zato mora biti kruna v zgornji vrstici oranžna. Po vsaki kruni označi X v njeni vrstici, stolpcu, barvi in okoliških poljih. Nato poišči vrstico, stolpec ali barvo, v kateri je ostalo samo eno polje.</string>
+    <string name="tut_crowns_s5_title">Namigi in točke</string>
+    <string name="tut_crowns_s5_body">Namig postavi pravilno krono ali odstrani napačno. Za vsako vrstico plošče dobiš %1$d točk, za vsak namig se odšteje %2$d. Plošča %3$d×%3$d, rešena brez namigov, prinese %4$d točk in 3 zvezdice.</string>
 </resources>

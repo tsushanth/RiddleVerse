@@ -79,7 +79,9 @@ private fun DailyPuzzleRoot(day: Long, onClose: () -> Unit) {
 
     if (showTutorial) {
         val done = { tutorialPrefs.markTutorialSeen(spec.type); showTutorial = false }
+        val step = remember(spec.type) { stepTutorialFor(spec.type) }
         when {
+            step != null -> StepTutorialScreen(step, onComplete = done, onSkip = done)
             GridGame.fromKey(spec.type) != null -> GridTutorialScreen(spec.type, onTutorialComplete = done, onTutorialSkipped = done)
             spec.type in SpatialPuzzles.TYPES -> SpatialTutorialScreen(spec.type, onTutorialComplete = done, onTutorialSkipped = done)
             else -> WordPuzzleTutorialScreen(spec.type, onTutorialComplete = done, onTutorialSkipped = done)

@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Igarkizun bakoitzak harpidetza bat erakusten du: zenbat ordaintzen duzun eta noiz behin. Kalkulatu zenbat kostatzen den urtebetean eta ukitu dagokion guztizkoa. Adibidea: hilean 10 = 10 × 12 = 120 urtean.</string>
     <string name="tut_purchasing_tip">Egunekoa × 365, astekoa × 52, hilekoa × 12, hiruhilekoa × 4. Aholkuek lagunduko dute, baina zure puntuazioa jaisten dute.</string>
     <string name="starter_instruction">Ukitu zenbaki bat nabarmendutako laukia betetzeko. Errenkada, zutabe eta koadro txiki bakoitzak 1, 2, 3 eta 4 behar ditu.</string>
+    <string name="tut_cc_s1_title">Kode sekretu kolorea</string>
+    <string name="tut_cc_s1_body">%1$d kolore-pieza duen kode bat dago ezkutuan (Zailean %2$d). Kolore bakoitzak sinbolo propioa ere badu. Erraza mailan kolore bat ere ez da errepikatzen; Ertaina eta Zaila mailetan, kolore bat behin baino gehiagotan agertu daiteke.</string>
+    <string name="tut_cc_s2_title">Egin susmo bat</string>
+    <string name="tut_cc_s2_body">Sakatu laukia, eta gero kolore bat sakatu betetzeko. Pieza guztiak beteta daudenean, sakatu Egiaztatu.</string>
+    <string name="tut_cc_s3_title">Irakurri emaitzak</string>
+    <string name="tut_cc_s3_body">Demagun kodea Urdina, Gorria, Berdea, Morea dela, eta zuk Gorria, Urdina, Berdea, Horia asmatzen duzula. Berdea leku egokian dago: %1$d pieza ilun. Gorria eta Urdina kodean daude, baina beste lekuetan: %2$d pieza argi. Horia ez dago kodean.</string>
+    <string name="tut_cc_legend_dark">Pieza iluna: kolore zuzena, leku zuzena</string>
+    <string name="tut_cc_legend_light">Pieza argia: kolore zuzena, leku okerra</string>
+    <string name="tut_cc_legend_note">Emaitzek piezak zenbatzen dituzte. Ez dute esaten zein diren.</string>
+    <string name="tut_cc_secret_label">Kode sekretua (jokoan ezkutuan)</string>
+    <string name="tut_cc_guess_label">Zure susmoa</string>
+    <string name="tut_cc_s4_title">Erabili pistak</string>
+    <string name="tut_cc_s4_body">Trukatu Gorria eta Urdina, eta saiatu Laranja amaieran: %1$d pieza ilun, beraz azkenekoa bakarrik dago gaizki. Jarri hor Morea: %2$d pieza ilun. %3$d saiakeratan asmatuta!</string>
+    <string name="tut_cc_s5_title">Saiakerak, pista eta puntuazioa</string>
+    <string name="tut_cc_s5_body">%1$d saiakera dituzu. Pista botoiak pieza baten kolorea erakusten du, partidako behin, eta %2$d puntu balio du. %3$d puntu jasotzen dituzu, gainera saiakera bakoitzeko geratzen zaizunagatik %4$d, beraz adibide honek %5$d puntu lortzen ditu.</string>
+    <string name="tut_crowns_s1_title">Errenkada, zutabe eta kolore bakoitzeko koroa bat</string>
+    <string name="tut_crowns_s1_body">Jarri koroa bat zehatz-mehatz errenkada, zutabe eta kolore-eremu bakoitzean. Taula honek %1$d koroa behar ditu.</string>
+    <string name="tut_crowns_s2_title">Koroek ez dute elkar ukitzen</string>
+    <string name="tut_crowns_s2_body">Bi koroek ezin dute elkar ukitu, ez izkinan ere. Arau bat hausten duten koroak gorriz marraztuta daude.</string>
+    <string name="tut_crowns_s3_title">Sakatu markatzeko</string>
+    <string name="tut_crowns_s3_body">Sakatu laukia behin X bat jartzeko (ezin da koroarik jarri han), behin gehiago koroa jartzeko, eta hirugarrenez garbitzeko. Desegin azken sakatzea desegiten du.</string>
+    <string name="tut_crowns_tap_1">1 sakatze: X</string>
+    <string name="tut_crowns_tap_2">2 sakatze: koroa</string>
+    <string name="tut_crowns_tap_3">3 sakatze: hutsik</string>
+    <string name="tut_crowns_s4_title">Konpondu pausoz pauso</string>
+    <string name="tut_crowns_s4_body">Laranja eremua goiko errenkada osoan dago, beraz goiko errenkadako koroak laranja izan behar du. Koroa bakoitzaren ondoren, markatu X bat bere errenkadan, zutabean, kolorean eta inguruko laukietan. Ondoren, bilatu lauki bakarra geratzen den errenkada, zutabe edo kolorea.</string>
+    <string name="tut_crowns_s5_title">Pistak eta puntuazioa</string>
+    <string name="tut_crowns_s5_body">Pista botoiak koroa zuzena jartzen du edo okerra kentzen du. Taulako errenkada bakoitzeko %1$d puntu lortzen dituzu, pista bakoitzeko %2$d kenduta. Pistarik gabe ebatzitako %3$d×%3$d taulak %4$d puntu balio du eta 3 izar irabazten ditu.</string>
 </resources>

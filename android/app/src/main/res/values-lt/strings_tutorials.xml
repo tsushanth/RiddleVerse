@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Kiekvienas galvosūkis rodo prenumeratą: kiek mokate ir kaip dažnai. Apskaičiuokite, kiek tai kainuoja per metus, ir bakstelėkite atitinkamą sumą. Pavyzdys: 10 per mėnesį yra 10 × 12 = 120 per metus.</string>
     <string name="tut_purchasing_tip">Kasdien × 365, kas savaitę × 52, kas mėnesį × 12, kas ketvirtį × 4. Užuominos padeda, bet sumažina jūsų rezultatą.</string>
     <string name="starter_instruction">Bakstelėkite skaičių, kad užpildytumėte paryškintą langelį. Kiekvienoje eilutėje, stulpelyje ir mažame kvadrate turi būti 1, 2, 3 ir 4.</string>
+    <string name="tut_cc_s1_title">Slaptas spalvų kodas</string>
+    <string name="tut_cc_s1_body">Paslėptas %1$d spalvotų kaiščių kodas (sunkiame lygyje – %2$d). Kiekviena spalva turi ir savo simbolį. Lengvame lygyje spalvos nesikartoja; vidutiniame ir sunkiame viena spalva gali pasirodyti daugiau nei kartą.</string>
+    <string name="tut_cc_s2_title">Padaryk spėjimą</string>
+    <string name="tut_cc_s2_body">Paspausk laisvą vietą, tada paspausk spalvą, kad ją užpildytum. Kai visi kaiščiai užpildyti, paspausk Tikrinti.</string>
+    <string name="tut_cc_s3_title">Perskaityk atsakymą</string>
+    <string name="tut_cc_s3_body">Tarkime, kodas yra mėlyna, raudona, žalia, violetinė, o tu spėji raudona, mėlyna, žalia, geltona. Žalia yra teisingoje vietoje: %1$d tamsus kaištis. Raudona ir mėlyna kode yra, bet kitose vietose: %2$d šviesūs kaiščiai. Geltonos kode nėra.</string>
+    <string name="tut_cc_legend_dark">Tamsus kaištis: teisinga spalva, teisinga vieta</string>
+    <string name="tut_cc_legend_light">Šviesus kaištis: teisinga spalva, neteisinga vieta</string>
+    <string name="tut_cc_legend_note">Atsakyme skaičiuojami kaiščiai. Jame nenurodoma, kurie tai kaiščiai.</string>
+    <string name="tut_cc_secret_label">Slaptas kodas (žaidime paslėptas)</string>
+    <string name="tut_cc_guess_label">Tavo spėjimas</string>
+    <string name="tut_cc_s4_title">Naudok užuominas</string>
+    <string name="tut_cc_s4_body">Sukeisk raudoną ir mėlyną ir pabandyk oranžinę gale: %1$d tamsūs kaiščiai, todėl klaidinga tik paskutinė. Ten padėk violetinę: %2$d tamsūs kaiščiai. Įminta per %3$d bandymus!</string>
+    <string name="tut_cc_s5_title">Bandymai, užuomina ir taškai</string>
+    <string name="tut_cc_s5_body">Tau duota %1$d bandymų. Užuominos mygtukas parodo vieno kaiščio spalvą, vieną kartą per galvosūkį, ir kainuoja %2$d taškų. Surenki %3$d taškų ir po %4$d už kiekvieną likusį bandymą, todėl šis pavyzdys surenka %5$d taškų.</string>
+    <string name="tut_crowns_s1_title">Po vieną karūną kiekvienoje eilutėje, stulpelyje ir spalvoje</string>
+    <string name="tut_crowns_s1_body">Padėk tiksliai po vieną karūną kiekvienoje eilutėje, kiekviename stulpelyje ir kiekvienoje spalvotoje srityje. Šiai lentai reikia %1$d karūnų.</string>
+    <string name="tut_crowns_s2_title">Karūnos niekada nesiliečia</string>
+    <string name="tut_crowns_s2_body">Dvi karūnos negali liestis, net kampu. Karūnos, pažeidžiančios taisykles, apibrėžiamos raudonai.</string>
+    <string name="tut_crowns_s3_title">Bakstelėk, kad pažymėtum</string>
+    <string name="tut_crowns_s3_body">Vieną kartą bakstelėk langelį – gausi X (į jį karūnos dėti negalima), du kartus – karūną, trečią kartą – išvalysi. Anuliuoti atšaukia paskutinį bakstelėjimą.</string>
+    <string name="tut_crowns_tap_1">1 bakstelėjimas: X</string>
+    <string name="tut_crowns_tap_2">2 bakstelėjimai: karūna</string>
+    <string name="tut_crowns_tap_3">3 bakstelėjimai: tuščias</string>
+    <string name="tut_crowns_s4_title">Spręsk žingsnis po žingsnio</string>
+    <string name="tut_crowns_s4_body">Oranžinė sritis visa yra viršutinėje eilutėje, todėl viršutinės eilutės karūna turi būti oranžinė. Po kiekvienos karūnos pažymėk X jos eilutėje, stulpelyje, spalvoje ir aplink esančiuose langeliuose. Tada ieškok eilutės, stulpelio ar spalvos, kurioje liko tik vienas langelis.</string>
+    <string name="tut_crowns_s5_title">Užuominos ir taškai</string>
+    <string name="tut_crowns_s5_body">Užuomina padeda teisingą karūną arba pašalina neteisingą. Už kiekvieną lentos eilutę gauni %1$d taškų, o už kiekvieną užuominą atimama %2$d. Lenta %3$d×%3$d, išspręsta be užuominų, surenka %4$d taškų ir įgyja 3 žvaigždutes.</string>
 </resources>

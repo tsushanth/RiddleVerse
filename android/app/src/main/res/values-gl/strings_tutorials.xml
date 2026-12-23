@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Cada crebacabezas mostra unha subscrición: canto pagas e con que frecuencia. Calcula canto custa nun ano e toca o total correspondente. Exemplo: 10 ao mes son 10 × 12 = 120 ao ano.</string>
     <string name="tut_purchasing_tip">Diario × 365, semanal × 52, mensual × 12, trimestral × 4. As pistas axudan, pero baixan a túa puntuación.</string>
     <string name="starter_instruction">Toca un número para encher a cela marcada. Cada fila, columna e caixa pequena precisa o 1, o 2, o 3 e o 4.</string>
+    <string name="tut_cc_s1_title">Un código secreto de cores</string>
+    <string name="tut_cc_s1_body">Hai un código oculto de %1$d fichas de cor (%2$d en Difícil). Cada cor tamén ten o seu propio símbolo. En Fácil non se repite ningunha cor; en Medio e Difícil, unha cor pode aparecer máis dunha vez.</string>
+    <string name="tut_cc_s2_title">Fai unha conxectura</string>
+    <string name="tut_cc_s2_body">Toca unha casilla e logo toca unha cor para enchela. Cando todas as fichas estean cheas, preme Comprobar.</string>
+    <string name="tut_cc_s3_title">Le os resultados</string>
+    <string name="tut_cc_s3_body">Supón que o código é Azul, Vermello, Verde, Morado e ti propós Vermello, Azul, Verde, Amarelo. O Verde está no lugar correcto: %1$d ficha escura. O Vermello e o Azul están no código pero noutros lugares: %2$d fichas claras. O Amarelo non está no código.</string>
+    <string name="tut_cc_legend_dark">Ficha escura: cor correcta, lugar correcto</string>
+    <string name="tut_cc_legend_light">Ficha clara: cor correcta, lugar incorrecto</string>
+    <string name="tut_cc_legend_note">Os resultados contan as fichas. Non indican cales son.</string>
+    <string name="tut_cc_secret_label">Código secreto (oculto no xogo)</string>
+    <string name="tut_cc_guess_label">A túa conxectura</string>
+    <string name="tut_cc_s4_title">Usa as pistas</string>
+    <string name="tut_cc_s4_body">Intercambia Vermello e Azul e proba Laranxa ao final: %1$d fichas escuras, así que só a última está mal. Pon alí Morado: %2$d fichas escuras. ¡Descuberto en %3$d intentos!</string>
+    <string name="tut_cc_s5_title">Intentos, pista e puntuación</string>
+    <string name="tut_cc_s5_body">Tes %1$d intentos. O botón Pista mostra a cor dunha ficha, unha vez por crebacabezas, e custa %2$d puntos. Obtés %3$d puntos máis %4$d por cada intento que che quede, así que este exemplo puntúa %5$d.</string>
+    <string name="tut_crowns_s1_title">Unha coroa por fila, columna e cor</string>
+    <string name="tut_crowns_s1_body">Coloca exactamente unha coroa en cada fila, en cada columna e en cada zona de cor. Este taboleiro necesita %1$d coroas.</string>
+    <string name="tut_crowns_s2_title">As coroas non se tocan</string>
+    <string name="tut_crowns_s2_body">Dúas coroas non poden tocarse, nin sequera nunha esquina. As coroas que rompen unha regra márcanse cun contorno vermello.</string>
+    <string name="tut_crowns_s3_title">Toca para marcar</string>
+    <string name="tut_crowns_s3_body">Toca unha casilla unha vez para poñer unha X (ningunha coroa pode ir alí), dúas veces para unha coroa, e unha terceira vez para borrala. Desfacer desfai o teu último toque.</string>
+    <string name="tut_crowns_tap_1">1 toque: X</string>
+    <string name="tut_crowns_tap_2">2 toques: coroa</string>
+    <string name="tut_crowns_tap_3">3 toques: baleira</string>
+    <string name="tut_crowns_s4_title">Resolve paso a paso</string>
+    <string name="tut_crowns_s4_body">A zona laranxa está enteiramente na fila superior, así que a coroa da fila superior debe ser laranxa. Despois de cada coroa, marca cunha X a súa fila, columna, cor e as casillas ao redor. Logo busca unha fila, columna ou cor con só unha casilla libre.</string>
+    <string name="tut_crowns_s5_title">Pistas e puntuación</string>
+    <string name="tut_crowns_s5_body">O botón Pista coloca unha coroa correcta ou quita unha incorrecta. Obtés %1$d puntos por cada fila do taboleiro, menos %2$d por cada pista. Un taboleiro %3$d×%3$d resolto sen pistas puntúa %4$d e gaña 3 estrelas.</string>
 </resources>

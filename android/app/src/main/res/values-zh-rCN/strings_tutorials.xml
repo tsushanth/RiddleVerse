@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">每道题会显示一项订阅：你付多少钱，多久付一次。算出一年的总费用，然后点按匹配的总数。例如：每月 10 就是 10 × 12 = 每年 120。</string>
     <string name="tut_purchasing_tip">每天 × 365，每周 × 52，每月 × 12，每季度 × 4。提示有帮助，但会降低你的得分。</string>
     <string name="starter_instruction">点按数字填入高亮的格子。每一行、每一列和每个小宫格都要有 1、2、3、4。</string>
+    <string name="tut_cc_s1_title">一个秘密颜色密码</string>
+    <string name="tut_cc_s1_body">一组 %1$d 个彩色钉子的密码被隐藏了（困难模式为 %2$d 个）。每种颜色还有自己的符号。简单模式下颜色不重复；中等和困难模式下，同一种颜色可以出现多次。</string>
+    <string name="tut_cc_s2_title">猜一猜</string>
+    <string name="tut_cc_s2_body">点击一个格子，再点击一种颜色来填充。所有钉子都填好后，点击检查。</string>
+    <string name="tut_cc_s3_title">看懂反馈</string>
+    <string name="tut_cc_s3_body">假设密码是蓝色、红色、绿色、紫色，你猜的是红色、蓝色、绿色、黄色。绿色位置正确：%1$d 个深色钉子。红色和蓝色在密码中，但位置不对：%2$d 个浅色钉子。黄色不在密码中。</string>
+    <string name="tut_cc_legend_dark">深色钉子：颜色对，位置对</string>
+    <string name="tut_cc_legend_light">浅色钉子：颜色对，位置错</string>
+    <string name="tut_cc_legend_note">反馈只统计钉子的数量，不会说明具体是哪些钉子。</string>
+    <string name="tut_cc_secret_label">秘密密码（在游戏中隐藏）</string>
+    <string name="tut_cc_guess_label">你的猜测</string>
+    <string name="tut_cc_s4_title">善用线索</string>
+    <string name="tut_cc_s4_body">交换红色和蓝色，并在末尾尝试橙色：%1$d 个深色钉子，所以只有最后一个钉子错了。把紫色放在那里：%2$d 个深色钉子。%3$d 次尝试破解成功！</string>
+    <string name="tut_cc_s5_title">次数、提示和分数</string>
+    <string name="tut_cc_s5_body">你有 %1$d 次尝试机会。提示按钮会显示一个钉子的颜色，每个谜题只能用一次，需要消耗 %2$d 分。你的基础分为 %3$d 分，每剩余一次尝试再加 %4$d 分，因此本例得分为 %5$d 分。</string>
+    <string name="tut_crowns_s1_title">每行、每列、每种颜色各一个皇冠</string>
+    <string name="tut_crowns_s1_body">在每一行、每一列和每个彩色区域中恰好放置一个皇冠。本棋盘需要 %1$d 个皇冠。</string>
+    <string name="tut_crowns_s2_title">皇冠不能相邻</string>
+    <string name="tut_crowns_s2_body">两个皇冠不能相邻，哪怕只是对角相接也不行。违反规则的皇冠会用红色轮廓标示。</string>
+    <string name="tut_crowns_s3_title">点击标记</string>
+    <string name="tut_crowns_s3_body">点击一个方格一次会标记 X（该处不能放皇冠），点击两次放置皇冠，第三次则清除。撤销会收回你的上一次点击。</string>
+    <string name="tut_crowns_tap_1">点击 1 次：X</string>
+    <string name="tut_crowns_tap_2">点击 2 次：皇冠</string>
+    <string name="tut_crowns_tap_3">点击 3 次：空白</string>
+    <string name="tut_crowns_s4_title">逐步解题</string>
+    <string name="tut_crowns_s4_body">橙色区域完全位于最上面一行，因此最上面一行的皇冠必须是橙色的。每放一个皇冠后，就在它所在的行、列、颜色区域以及周围的方格上标记 X。然后寻找只剩一个方格可选的行、列或颜色区域。</string>
+    <string name="tut_crowns_s5_title">提示和分数</string>
+    <string name="tut_crowns_s5_body">提示会放置一个正确的皇冠，或移除一个错误的皇冠。棋盘每一行可得 %1$d 分，每使用一次提示扣 %2$d 分。%3$d×%3$d 的棋盘在不使用提示的情况下完成，可得 %4$d 分并获得 3 星。</string>
 </resources>

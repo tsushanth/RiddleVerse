@@ -39,8 +39,13 @@ object CodeCrackerRules {
     fun consistent(candidate: List<Int>, history: List<Pair<List<Int>, CodeFeedback>>): Boolean =
         history.all { (g, fb) -> feedback(candidate, g) == fb }
 
+    const val BASE_SCORE = 50
+    const val POINTS_PER_TRY_LEFT = 12
+    const val HINT_COST = 20
+    const val MIN_SCORE = 10
+
     fun score(triesUsed: Int, maxTries: Int, hintsUsed: Int): Int =
-        (50 + (maxTries - triesUsed) * 12 - hintsUsed * 20).coerceAtLeast(10)
+        (BASE_SCORE + (maxTries - triesUsed) * POINTS_PER_TRY_LEFT - hintsUsed * HINT_COST).coerceAtLeast(MIN_SCORE)
 
     val colorNames = listOf("Red", "Blue", "Green", "Yellow", "Purple", "Orange")
 }
