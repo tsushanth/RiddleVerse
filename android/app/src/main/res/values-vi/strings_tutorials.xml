@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Mỗi câu đố hiển thị một gói đăng ký: bạn trả bao nhiêu và bao lâu một lần. Hãy tính chi phí trong một năm và chạm vào tổng đúng. Ví dụ: 10 mỗi tháng là 10 × 12 = 120 mỗi năm.</string>
     <string name="tut_purchasing_tip">Hằng ngày × 365, hằng tuần × 52, hằng tháng × 12, hằng quý × 4. Gợi ý có ích nhưng làm giảm điểm của bạn.</string>
     <string name="starter_instruction">Chạm vào một số để điền ô được tô sáng. Mỗi hàng, cột và ô nhỏ đều cần có 1, 2, 3 và 4.</string>
+    <string name="tut_cc_s1_title">Mã màu bí mật</string>
+    <string name="tut_cc_s1_body">Một mã gồm %1$d chốt màu đang được giấu (%2$d ở chế độ Khó). Mỗi màu cũng có biểu tượng riêng. Ở chế độ Dễ, không màu nào lặp lại; ở chế độ Vừa và Khó, một màu có thể xuất hiện nhiều lần.</string>
+    <string name="tut_cc_s2_title">Đoán thử</string>
+    <string name="tut_cc_s2_body">Chạm vào một ô, rồi chạm vào một màu để điền vào. Khi đã điền đủ mọi chốt, nhấn Kiểm tra.</string>
+    <string name="tut_cc_s3_title">Đọc phản hồi</string>
+    <string name="tut_cc_s3_body">Giả sử mã là Xanh dương, Đỏ, Xanh lá, Tím và bạn đoán Đỏ, Xanh dương, Xanh lá, Vàng. Xanh lá đúng vị trí: %1$d chốt tối. Đỏ và Xanh dương có trong mã nhưng ở vị trí khác: %2$d chốt sáng. Vàng không có trong mã.</string>
+    <string name="tut_cc_legend_dark">Chốt tối: đúng màu, đúng vị trí</string>
+    <string name="tut_cc_legend_light">Chốt sáng: đúng màu, sai vị trí</string>
+    <string name="tut_cc_legend_note">Phản hồi chỉ đếm số chốt. Nó không cho biết đó là những chốt nào.</string>
+    <string name="tut_cc_secret_label">Mã bí mật (được giấu trong trò chơi)</string>
+    <string name="tut_cc_guess_label">Phỏng đoán của bạn</string>
+    <string name="tut_cc_s4_title">Dùng các manh mối</string>
+    <string name="tut_cc_s4_body">Đổi chỗ Đỏ và Xanh dương, rồi thử Cam ở cuối: %1$d chốt tối, nên chỉ chốt cuối là sai. Đặt Tím vào đó: %2$d chốt tối. Đã giải được sau %3$d lượt!</string>
+    <string name="tut_cc_s5_title">Lượt, gợi ý và điểm</string>
+    <string name="tut_cc_s5_body">Bạn có %1$d lượt. Nút Gợi ý hiện màu của một chốt, mỗi câu đố dùng một lần và tốn %2$d điểm. Bạn được %3$d điểm cộng thêm %4$d điểm cho mỗi lượt còn lại, nên ví dụ này được %5$d điểm.</string>
+    <string name="tut_crowns_s1_title">Một vương miện mỗi hàng, cột và màu</string>
+    <string name="tut_crowns_s1_body">Đặt đúng một vương miện vào mỗi hàng, mỗi cột và mỗi vùng màu. Bảng này cần %1$d vương miện.</string>
+    <string name="tut_crowns_s2_title">Vương miện không chạm nhau</string>
+    <string name="tut_crowns_s2_body">Hai vương miện không được chạm nhau, kể cả ở góc. Vương miện vi phạm luật được viền đỏ.</string>
+    <string name="tut_crowns_s3_title">Chạm để đánh dấu</string>
+    <string name="tut_crowns_s3_body">Chạm một ô một lần để đặt X (không vương miện nào được đặt ở đó), hai lần để đặt vương miện, và lần thứ ba để xóa. Hoàn tác sẽ hủy lần chạm cuối của bạn.</string>
+    <string name="tut_crowns_tap_1">1 lần chạm: X</string>
+    <string name="tut_crowns_tap_2">2 lần chạm: vương miện</string>
+    <string name="tut_crowns_tap_3">3 lần chạm: trống</string>
+    <string name="tut_crowns_s4_title">Giải từng bước</string>
+    <string name="tut_crowns_s4_body">Vùng màu cam nằm hoàn toàn ở hàng trên cùng, nên vương miện ở hàng trên cùng phải là màu cam. Sau mỗi vương miện, đánh dấu X lên hàng, cột, màu của nó và các ô xung quanh. Sau đó tìm một hàng, cột hoặc màu chỉ còn một ô.</string>
+    <string name="tut_crowns_s5_title">Gợi ý và điểm</string>
+    <string name="tut_crowns_s5_body">Gợi ý đặt một vương miện đúng, hoặc gỡ một vương miện sai. Bạn được %1$d điểm cho mỗi hàng của bảng, trừ %2$d cho mỗi gợi ý. Bảng %3$d×%3$d giải được không dùng gợi ý sẽ được %4$d điểm và 3 sao.</string>
 </resources>

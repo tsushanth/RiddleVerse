@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Setiap teka-teki menampilkan langganan: berapa yang Anda bayar dan seberapa sering. Hitung biayanya selama satu tahun dan ketuk total yang cocok. Contoh: 10 per bulan adalah 10 × 12 = 120 per tahun.</string>
     <string name="tut_purchasing_tip">Harian × 365, mingguan × 52, bulanan × 12, per kuartal × 4. Petunjuk membantu, tetapi menurunkan skor Anda.</string>
     <string name="starter_instruction">Ketuk angka untuk mengisi kotak yang disorot. Setiap baris, kolom, dan kotak kecil harus berisi 1, 2, 3, dan 4.</string>
+    <string name="tut_cc_s1_title">Kode warna rahasia</string>
+    <string name="tut_cc_s1_body">Kode tersembunyi terdiri dari %1$d pion berwarna (%2$d pada tingkat Sulit). Setiap warna juga punya simbolnya sendiri. Pada tingkat Mudah tidak ada warna yang berulang; pada tingkat Sedang dan Sulit, satu warna bisa muncul lebih dari sekali.</string>
+    <string name="tut_cc_s2_title">Tebak kodenya</string>
+    <string name="tut_cc_s2_body">Ketuk kotak, lalu ketuk warna untuk mengisinya. Setelah semua pion terisi, tekan Periksa.</string>
+    <string name="tut_cc_s3_title">Baca umpan baliknya</string>
+    <string name="tut_cc_s3_body">Misalnya kodenya Biru, Merah, Hijau, Ungu dan kamu menebak Merah, Biru, Hijau, Kuning. Hijau berada di posisi yang tepat: %1$d pion gelap. Merah dan Biru ada di kode, tetapi di posisi lain: %2$d pion terang. Kuning tidak ada di kode.</string>
+    <string name="tut_cc_legend_dark">Pion gelap: warna benar, posisi benar</string>
+    <string name="tut_cc_legend_light">Pion terang: warna benar, posisi salah</string>
+    <string name="tut_cc_legend_note">Umpan balik menghitung jumlah pion. Umpan balik tidak memberi tahu pion mana yang dimaksud.</string>
+    <string name="tut_cc_secret_label">Kode rahasia (tersembunyi dalam permainan)</string>
+    <string name="tut_cc_guess_label">Tebakanmu</string>
+    <string name="tut_cc_s4_title">Gunakan petunjuk</string>
+    <string name="tut_cc_s4_body">Tukar Merah dan Biru, lalu coba Oranye di posisi terakhir: %1$d pion gelap, jadi hanya pion terakhir yang salah. Letakkan Ungu di sana: %2$d pion gelap. Berhasil dipecahkan dalam %3$d percobaan!</string>
+    <string name="tut_cc_s5_title">Percobaan, petunjuk, dan skor</string>
+    <string name="tut_cc_s5_body">Kamu punya %1$d percobaan. Tombol Petunjuk menampilkan warna satu pion, sekali per teka-teki, dan biayanya %2$d poin. Kamu mendapat %3$d poin ditambah %4$d untuk setiap percobaan yang tersisa, jadi contoh ini mendapat %5$d poin.</string>
+    <string name="tut_crowns_s1_title">Satu mahkota per baris, kolom, dan warna</string>
+    <string name="tut_crowns_s1_body">Letakkan tepat satu mahkota di setiap baris, setiap kolom, dan setiap area berwarna. Papan ini membutuhkan %1$d mahkota.</string>
+    <string name="tut_crowns_s2_title">Mahkota tidak boleh bersentuhan</string>
+    <string name="tut_crowns_s2_body">Dua mahkota tidak boleh bersentuhan, bahkan di sudut. Mahkota yang melanggar aturan diberi garis tepi merah.</string>
+    <string name="tut_crowns_s3_title">Ketuk untuk menandai</string>
+    <string name="tut_crowns_s3_body">Ketuk kotak sekali untuk memberi X (tidak ada mahkota yang bisa diletakkan di situ), dua kali untuk mahkota, dan ketiga kalinya untuk mengosongkannya. Batalkan mengembalikan ketukan terakhirmu.</string>
+    <string name="tut_crowns_tap_1">1 ketukan: X</string>
+    <string name="tut_crowns_tap_2">2 ketukan: mahkota</string>
+    <string name="tut_crowns_tap_3">3 ketukan: kosong</string>
+    <string name="tut_crowns_s4_title">Pecahkan langkah demi langkah</string>
+    <string name="tut_crowns_s4_body">Area oranye sepenuhnya berada di baris paling atas, sehingga mahkota di baris paling atas harus oranye. Setelah setiap mahkota, beri tanda X pada barisnya, kolomnya, warnanya, dan kotak-kotak di sekitarnya. Kemudian cari baris, kolom, atau warna yang hanya tersisa satu kotak.</string>
+    <string name="tut_crowns_s5_title">Petunjuk dan skor</string>
+    <string name="tut_crowns_s5_body">Petunjuk meletakkan mahkota yang benar atau menghapus mahkota yang salah. Kamu mendapat %1$d poin untuk setiap baris papan, dikurangi %2$d untuk setiap petunjuk. Papan %3$d×%3$d yang dipecahkan tanpa petunjuk mendapat %4$d poin dan 3 bintang.</string>
 </resources>

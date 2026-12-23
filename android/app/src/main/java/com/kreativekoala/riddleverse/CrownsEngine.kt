@@ -494,7 +494,7 @@ class CrownsState(val puzzle: CrownsPuzzle) {
         return Hint(best, false)
     }
 
-    fun score(): Int = (n * 40 - hintsUsed * 30).coerceAtLeast(10)
+    fun score(): Int = (n * POINTS_PER_ROW - hintsUsed * HINT_COST).coerceAtLeast(10)
 
     fun stars(): Int = when {
         hintsUsed == 0 -> 3
@@ -511,6 +511,11 @@ class CrownsState(val puzzle: CrownsPuzzle) {
         for (i in body.indices) cells[i] = (body[i] - '0').coerceIn(0, 2)
         hintsUsed = parts.getOrNull(1)?.toIntOrNull() ?: 0
         undoStack.clear()
+    }
+
+    companion object {
+        const val POINTS_PER_ROW = 40
+        const val HINT_COST = 30
     }
 }
 

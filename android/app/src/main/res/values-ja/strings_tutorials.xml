@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">各パズルでは、サブスクリプションの支払い額と頻度が表示されます。1年間の合計を計算して、一致する合計をタップします。例: 月10なら 10 × 12 = 年120です。</string>
     <string name="tut_purchasing_tip">毎日 × 365、毎週 × 52、毎月 × 12、四半期ごと × 4。ヒントは役立ちますが、スコアが下がります。</string>
     <string name="starter_instruction">数字をタップして、ハイライトされたマスを埋めましょう。各行、各列、各ブロックに 1、2、3、4 が入ります。</string>
+    <string name="tut_cc_s1_title">秘密のカラーコード</string>
+    <string name="tut_cc_s1_body">%1$d 個の色付きピンのコードが隠されています（ハードでは %2$d 個）。各色には固有の記号もあります。イージーでは同じ色は使われず、ミディアムとハードでは同じ色が複数回出ることがあります。</string>
+    <string name="tut_cc_s2_title">予想してみよう</string>
+    <string name="tut_cc_s2_body">スロットをタップし、次に色をタップして埋めます。すべてのピンが埋まったら「確認」を押してください。</string>
+    <string name="tut_cc_s3_title">フィードバックの読み方</string>
+    <string name="tut_cc_s3_body">コードが青、赤、緑、紫だとして、赤、青、緑、黄と予想したとします。緑は正しい位置にあり、濃いピンが %1$d 個。赤と青はコードに含まれていますが別の位置にあり、薄いピンが %2$d 個。黄はコードに含まれていません。</string>
+    <string name="tut_cc_legend_dark">濃いピン：正しい色、正しい位置</string>
+    <string name="tut_cc_legend_light">薄いピン：正しい色、間違った位置</string>
+    <string name="tut_cc_legend_note">フィードバックはピンの数を示すだけです。どのピンかは示しません。</string>
+    <string name="tut_cc_secret_label">秘密のコード（ゲーム中は非表示）</string>
+    <string name="tut_cc_guess_label">あなたの予想</string>
+    <string name="tut_cc_s4_title">手がかりを活用しよう</string>
+    <string name="tut_cc_s4_body">赤と青を入れ替え、最後にオレンジを試します：濃いピンが %1$d 個。最後のピンだけが間違っています。そこに紫を置くと、濃いピンが %2$d 個。%3$d 回の試行で解読！</string>
+    <string name="tut_cc_s5_title">挑戦回数、ヒント、スコア</string>
+    <string name="tut_cc_s5_body">挑戦回数は %1$d 回です。ヒントボタンは、パズルごとに1回だけ1つのピンの色を表示し、%2$d 点かかります。スコアは %3$d 点に、残りの挑戦回数1回ごとに %4$d 点を加えたものです。この例のスコアは %5$d 点です。</string>
+    <string name="tut_crowns_s1_title">各行、各列、各色にクラウンは1つ</string>
+    <string name="tut_crowns_s1_body">すべての行、列、色の領域に、クラウンをちょうど1つずつ置きます。このボードには %1$d 個のクラウンが必要です。</string>
+    <string name="tut_crowns_s2_title">クラウン同士は接しない</string>
+    <string name="tut_crowns_s2_body">2つのクラウンは、角でも接してはいけません。ルールに反するクラウンは赤い枠で示されます。</string>
+    <string name="tut_crowns_s3_title">タップでマーク</string>
+    <string name="tut_crowns_s3_body">マスを1回タップすると X（そこにクラウンは置けません）、2回でクラウン、3回で消去します。「元に戻す」で直前のタップを取り消せます。</string>
+    <string name="tut_crowns_tap_1">1回タップ: X</string>
+    <string name="tut_crowns_tap_2">2回タップ: クラウン</string>
+    <string name="tut_crowns_tap_3">3回タップ: 空</string>
+    <string name="tut_crowns_s4_title">ステップごとに解こう</string>
+    <string name="tut_crowns_s4_body">オレンジの領域はすべて一番上の行にあるので、一番上の行のクラウンはオレンジでなければなりません。クラウンを置くたびに、その行、列、色、そして周囲のマスに X を付けます。次に、残りのマスが1つだけの行、列、または色を探します。</string>
+    <string name="tut_crowns_s5_title">ヒントとスコア</string>
+    <string name="tut_crowns_s5_body">ヒントは、正しいクラウンを置くか、間違ったクラウンを取り除きます。ボードの行ごとに %1$d 点を獲得し、ヒント1回につき %2$d 点を差し引きます。ヒントを使わずに %3$d×%3$d のボードを解くと %4$d 点になり、星3つを獲得できます。</string>
 </resources>

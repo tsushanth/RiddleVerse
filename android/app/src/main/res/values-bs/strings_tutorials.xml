@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Svaka zagonetka prikazuje pretplatu: koliko plaćate i koliko često. Izračunajte koliko košta za godinu dana i dodirnite odgovarajući ukupni iznos. Primjer: 10 mjesečno je 10 × 12 = 120 godišnje.</string>
     <string name="tut_purchasing_tip">Dnevno × 365, sedmično × 52, mjesečno × 12, kvartalno × 4. Nagovještaji pomažu, ali smanjuju vaš rezultat.</string>
     <string name="starter_instruction">Dodirnite broj da popunite označeno polje. Svaki red, kolona i mali okvir trebaju sadržavati 1, 2, 3 i 4.</string>
+    <string name="tut_cc_s1_title">Tajni kod boja</string>
+    <string name="tut_cc_s1_body">Skriven je kod od %1$d obojenih kuglica (%2$d na teškom nivou). Svaka boja ima i svoj simbol. Na lakom nivou se nijedna boja ne ponavlja; na srednjem i teškom boja se može pojaviti više puta.</string>
+    <string name="tut_cc_s2_title">Napravite pretpostavku</string>
+    <string name="tut_cc_s2_body">Dodirnite polje, pa dodirnite boju da ga popunite. Kad su sve kuglice popunjene, pritisnite Provjeri.</string>
+    <string name="tut_cc_s3_title">Pročitajte povratne informacije</string>
+    <string name="tut_cc_s3_body">Recimo da je kod plava, crvena, zelena, ljubičasta, a vi pretpostavite crvena, plava, zelena, žuta. Zelena je na pravom mjestu: %1$d tamna kuglica. Crvena i plava su u kodu, ali na drugim mjestima: %2$d svijetle kuglice. Žuta nije u kodu.</string>
+    <string name="tut_cc_legend_dark">Tamna kuglica: prava boja, pravo mjesto</string>
+    <string name="tut_cc_legend_light">Svijetla kuglica: prava boja, pogrešno mjesto</string>
+    <string name="tut_cc_legend_note">Povratne informacije broje kuglice. Ne kažu koje su to kuglice.</string>
+    <string name="tut_cc_secret_label">Tajni kod (skriven u igri)</string>
+    <string name="tut_cc_guess_label">Vaša pretpostavka</string>
+    <string name="tut_cc_s4_title">Iskoristite tragove</string>
+    <string name="tut_cc_s4_body">Zamijenite crvenu i plavu i na kraju isprobajte narandžastu: %1$d tamne kuglice, pa je pogrešna samo posljednja. Tu stavite ljubičastu: %2$d tamne kuglice. Riješeno u %3$d pokušaja!</string>
+    <string name="tut_cc_s5_title">Pokušaji, savjet i bodovi</string>
+    <string name="tut_cc_s5_body">Imate %1$d pokušaja. Dugme Savjet pokazuje boju jedne kuglice, jednom po zagonetki, i košta %2$d bodova. Dobijete %3$d bodova plus %4$d za svaki preostali pokušaj, pa ovaj primjer daje %5$d bodova.</string>
+    <string name="tut_crowns_s1_title">Jedna kruna po redu, koloni i boji</string>
+    <string name="tut_crowns_s1_body">Postavite tačno jednu krunu u svaki red, svaku kolonu i svako obojeno područje. Ova tabla treba %1$d kruna.</string>
+    <string name="tut_crowns_s2_title">Krune se nikad ne dodiruju</string>
+    <string name="tut_crowns_s2_body">Dvije krune ne smiju se dodirivati, ni u uglu. Krune koje krše pravilo označene su crvenim obrubom.</string>
+    <string name="tut_crowns_s3_title">Dodirnite za oznaku</string>
+    <string name="tut_crowns_s3_body">Jednim dodirom polje dobija X (tu ne može ići kruna), dvostrukim dodirom kruna, a trećim se briše. Poništi vraća vaš posljednji dodir.</string>
+    <string name="tut_crowns_tap_1">1 dodir: X</string>
+    <string name="tut_crowns_tap_2">2 dodira: kruna</string>
+    <string name="tut_crowns_tap_3">3 dodira: prazno</string>
+    <string name="tut_crowns_s4_title">Riješite korak po korak</string>
+    <string name="tut_crowns_s4_body">Narandžasto područje leži u potpunosti u gornjem redu, pa kruna u gornjem redu mora biti narandžasta. Nakon svake krune označite X u njenom redu, koloni, boji i poljima oko nje. Zatim tražite red, kolonu ili boju u kojoj je preostalo samo jedno polje.</string>
+    <string name="tut_crowns_s5_title">Savjeti i bodovi</string>
+    <string name="tut_crowns_s5_body">Savjet postavlja tačnu krunu ili uklanja pogrešnu. Za svaki red table dobijete %1$d bodova, minus %2$d za svaki savjet. Tabla %3$d×%3$d riješena bez savjeta donosi %4$d bodova i 3 zvjezdice.</string>
 </resources>

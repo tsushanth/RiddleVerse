@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Jokainen tehtävä näyttää tilauksen: mitä maksat ja kuinka usein. Laske, paljonko se maksaa vuodessa, ja napauta oikeaa summaa. Esimerkki: 10 kuukaudessa on 10 × 12 = 120 vuodessa.</string>
     <string name="tut_purchasing_tip">Päivittäin × 365, viikoittain × 52, kuukausittain × 12, neljännesvuosittain × 4. Vihjeet auttavat, mutta laskevat pisteitäsi.</string>
     <string name="starter_instruction">Täytä korostettu ruutu napauttamalla numeroa. Jokaisella rivillä, sarakkeessa ja pienessä ruudukossa on oltava 1, 2, 3 ja 4.</string>
+    <string name="tut_cc_s1_title">Salainen värikoodi</string>
+    <string name="tut_cc_s1_body">Piilossa on %1$d värillisen nappulan koodi (vaikeassa tilassa %2$d). Jokaisella värillä on myös oma symbolinsa. Helpossa tilassa väriä ei toisteta; keskitasolla ja vaikeassa tilassa sama väri voi esiintyä useammin kuin kerran.</string>
+    <string name="tut_cc_s2_title">Tee arvaus</string>
+    <string name="tut_cc_s2_body">Napauta ruutua ja valitse sitten väri sen täyttämiseksi. Kun kaikki nappulat on täytetty, paina Tarkista.</string>
+    <string name="tut_cc_s3_title">Lue palaute</string>
+    <string name="tut_cc_s3_body">Oletetaan, että koodi on Sininen, Punainen, Vihreä, Violetti, ja arvaat Punainen, Sininen, Vihreä, Keltainen. Vihreä on oikeassa paikassa: %1$d tumma nappula. Punainen ja Sininen ovat koodissa, mutta muissa paikoissa: %2$d vaaleaa nappulaa. Keltainen ei ole koodissa.</string>
+    <string name="tut_cc_legend_dark">Tumma nappula: oikea väri, oikea paikka</string>
+    <string name="tut_cc_legend_light">Vaalea nappula: oikea väri, väärä paikka</string>
+    <string name="tut_cc_legend_note">Palaute laskee nappulat. Se ei kerro, mitkä nappulat ne ovat.</string>
+    <string name="tut_cc_secret_label">Salainen koodi (piilotettu pelissä)</string>
+    <string name="tut_cc_guess_label">Arvauksesi</string>
+    <string name="tut_cc_s4_title">Hyödynnä vihjeitä</string>
+    <string name="tut_cc_s4_body">Vaihda Punainen ja Sininen keskenään ja kokeile Oranssia viimeisenä: %1$d tummaa nappulaa, joten vain viimeinen on väärin. Laita siihen Violetti: %2$d tummaa nappulaa. Ratkaistu %3$d yrityksellä!</string>
+    <string name="tut_cc_s5_title">Yritykset, vihje ja pisteet</string>
+    <string name="tut_cc_s5_body">Sinulla on %1$d yritystä. Vihje-painike näyttää yhden nappulan värin, kerran pulmaa kohden, ja maksaa %2$d pistettä. Saat %3$d pistettä ja lisäksi %4$d jokaisesta jäljellä olevasta yrityksestä, joten tämä esimerkki antaa %5$d pistettä.</string>
+    <string name="tut_crowns_s1_title">Yksi kruunu per rivi, sarake ja väri</string>
+    <string name="tut_crowns_s1_body">Aseta täsmälleen yksi kruunu jokaiselle riville, jokaiseen sarakkeeseen ja jokaiselle värialueelle. Tämä pelilauta tarvitsee %1$d kruunua.</string>
+    <string name="tut_crowns_s2_title">Kruunut eivät kosketa toisiaan</string>
+    <string name="tut_crowns_s2_body">Kaksi kruunua ei saa koskettaa toisiaan, ei edes kulmittain. Sääntöjä rikkovat kruunut on merkitty punaisella reunuksella.</string>
+    <string name="tut_crowns_s3_title">Napauta merkitäksesi</string>
+    <string name="tut_crowns_s3_body">Napauta ruutua kerran saadaksesi X:n (kruunua ei voi laittaa sinne), kahdesti saadaksesi kruunun ja kolmannen kerran tyhjentääksesi sen. Kumoa palauttaa viimeisen napautuksesi.</string>
+    <string name="tut_crowns_tap_1">1 napautus: X</string>
+    <string name="tut_crowns_tap_2">2 napautusta: kruunu</string>
+    <string name="tut_crowns_tap_3">3 napautusta: tyhjä</string>
+    <string name="tut_crowns_s4_title">Ratkaise askel kerrallaan</string>
+    <string name="tut_crowns_s4_body">Oranssi alue on kokonaan ylimmällä rivillä, joten ylimmän rivin kruunun täytyy olla oranssi. Jokaisen kruunun jälkeen merkitse X sen riville, sarakkeeseen, väriin ja ympäröiviin ruutuihin. Etsi sitten rivi, sarake tai väri, jossa on jäljellä vain yksi ruutu.</string>
+    <string name="tut_crowns_s5_title">Vihjeet ja pisteet</string>
+    <string name="tut_crowns_s5_body">Vihje asettaa oikean kruunun tai poistaa väärän. Saat %1$d pistettä jokaisesta laudan rivistä, josta vähennetään %2$d jokaisesta vihjeestä. Ilman vihjeitä ratkaistu %3$d×%3$d lauta antaa %4$d pistettä ja ansaitsee 3 tähteä.</string>
 </resources>

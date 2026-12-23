@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Hvert puslespil viser et abonnement: hvad du betaler, og hvor ofte. Regn ud, hvad det koster på ét år, og tryk på det rigtige beløb. Eksempel: 10 om måneden er 10 × 12 = 120 om året.</string>
     <string name="tut_purchasing_tip">Dagligt × 365, ugentligt × 52, månedligt × 12, kvartalsvis × 4. Hints hjælper, men de sænker din score.</string>
     <string name="starter_instruction">Tryk på et tal for at udfylde det markerede felt. Hver række, kolonne og lille boks skal have 1, 2, 3 og 4.</string>
+    <string name="tut_cc_s1_title">En hemmelig farvekode</string>
+    <string name="tut_cc_s1_body">En kode med %1$d farvede brikker er skjult (%2$d på Svær). Hver farve har også sit eget symbol. På Let gentager ingen farve sig; på Mellem og Svær kan en farve optræde mere end én gang.</string>
+    <string name="tut_cc_s2_title">Gæt en kode</string>
+    <string name="tut_cc_s2_body">Tryk på en plads, og tryk derefter på en farve for at udfylde den. Når alle brikker er udfyldt, tryk på Tjek.</string>
+    <string name="tut_cc_s3_title">Læs feedbacken</string>
+    <string name="tut_cc_s3_body">Sig at koden er blå, rød, grøn, lilla, og du gætter rød, blå, grøn, gul. Grøn står på det rigtige sted: %1$d mørk brik. Rød og blå er i koden, men på andre pladser: %2$d lyse brikker. Gul er ikke i koden.</string>
+    <string name="tut_cc_legend_dark">Mørk brik: rigtig farve, rigtigt sted</string>
+    <string name="tut_cc_legend_light">Lys brik: rigtig farve, forkert sted</string>
+    <string name="tut_cc_legend_note">Feedbacken tæller brikker. Den siger ikke, hvilke brikker det er.</string>
+    <string name="tut_cc_secret_label">Hemmelig kode (skjult i spillet)</string>
+    <string name="tut_cc_guess_label">Dit gæt</string>
+    <string name="tut_cc_s4_title">Brug ledetrådene</string>
+    <string name="tut_cc_s4_body">Byt om på rød og blå, og prøv orange til sidst: %1$d mørke brikker, så kun den sidste er forkert. Sæt lilla der: %2$d mørke brikker. Løst på %3$d forsøg!</string>
+    <string name="tut_cc_s5_title">Forsøg, hint og point</string>
+    <string name="tut_cc_s5_body">Du har %1$d forsøg. Hint-knappen viser farven på én brik, én gang pr. gåde, og koster %2$d point. Du får %3$d point plus %4$d for hvert forsøg, du har tilbage, så dette eksempel giver %5$d point.</string>
+    <string name="tut_crowns_s1_title">En krone pr. række, kolonne og farve</string>
+    <string name="tut_crowns_s1_body">Placer præcis én krone i hver række, hver kolonne og hvert farvede område. Dette bræt kræver %1$d kroner.</string>
+    <string name="tut_crowns_s2_title">Kroner rører aldrig hinanden</string>
+    <string name="tut_crowns_s2_body">To kroner må ikke røre hinanden, heller ikke i et hjørne. Kroner, der bryder en regel, er markeret med rød kant.</string>
+    <string name="tut_crowns_s3_title">Tryk for at markere</string>
+    <string name="tut_crowns_s3_body">Tryk én gang på et felt for at få et X (ingen krone kan stå der), to gange for en krone, og en tredje gang for at rydde det. Fortryd tager dit sidste tryk tilbage.</string>
+    <string name="tut_crowns_tap_1">1 tryk: X</string>
+    <string name="tut_crowns_tap_2">2 tryk: krone</string>
+    <string name="tut_crowns_tap_3">3 tryk: tom</string>
+    <string name="tut_crowns_s4_title">Løs det trin for trin</string>
+    <string name="tut_crowns_s4_body">Det orange område ligger helt i den øverste række, så kronen i den øverste række skal være orange. Efter hver krone markerer du et X i dens række, kolonne, farve og felterne omkring den. Led derefter efter en række, kolonne eller farve med kun ét felt tilbage.</string>
+    <string name="tut_crowns_s5_title">Hints og point</string>
+    <string name="tut_crowns_s5_body">Hint placerer en korrekt krone eller fjerner en forkert. Du får %1$d point for hver række på brættet, minus %2$d for hvert hint. Et %3$d×%3$d bræt løst uden hints giver %4$d point og 3 stjerner.</string>
 </resources>

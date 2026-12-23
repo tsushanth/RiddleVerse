@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Cada puzle muestra una suscripción: cuánto pagas y con qué frecuencia. Calcula cuánto cuesta en un año y toca el total correcto. Ejemplo: 10 al mes son 10 × 12 = 120 al año.</string>
     <string name="tut_purchasing_tip">Diario × 365, semanal × 52, mensual × 12, trimestral × 4. Las pistas ayudan, pero bajan tu puntuación.</string>
     <string name="starter_instruction">Toca un número para rellenar la casilla resaltada. Cada fila, columna y recuadro pequeño necesita 1, 2, 3 y 4.</string>
+    <string name="tut_cc_s1_title">Un código secreto de colores</string>
+    <string name="tut_cc_s1_body">Hay un código oculto de %1$d fichas de colores (%2$d en Difícil). Cada color también tiene su propio símbolo. En Fácil, ningún color se repite; en Medio y Difícil, un color puede aparecer más de una vez.</string>
+    <string name="tut_cc_s2_title">Haz un intento</string>
+    <string name="tut_cc_s2_body">Toca una casilla y luego toca un color para rellenarla. Cuando todas las fichas estén llenas, pulsa Comprobar.</string>
+    <string name="tut_cc_s3_title">Lee los resultados</string>
+    <string name="tut_cc_s3_body">Imagina que el código es Azul, Rojo, Verde, Morado y tú pruebas Rojo, Azul, Verde, Amarillo. Verde está en el lugar correcto: %1$d ficha oscura. Rojo y Azul están en el código, pero en otros lugares: %2$d fichas claras. Amarillo no está en el código.</string>
+    <string name="tut_cc_legend_dark">Ficha oscura: color correcto, lugar correcto</string>
+    <string name="tut_cc_legend_light">Ficha clara: color correcto, lugar incorrecto</string>
+    <string name="tut_cc_legend_note">Los resultados cuentan las fichas. No indican cuáles son.</string>
+    <string name="tut_cc_secret_label">Código secreto (oculto en el juego)</string>
+    <string name="tut_cc_guess_label">Tu intento</string>
+    <string name="tut_cc_s4_title">Usa las pistas</string>
+    <string name="tut_cc_s4_body">Intercambia Rojo y Azul y prueba Naranja al final: %1$d fichas oscuras, así que solo la última está mal. Pon Morado ahí: %2$d fichas oscuras. ¡Descifrado en %3$d intentos!</string>
+    <string name="tut_cc_s5_title">Intentos, pista y puntuación</string>
+    <string name="tut_cc_s5_body">Tienes %1$d intentos. El botón Pista muestra el color de una ficha, una vez por partida, y cuesta %2$d puntos. Obtienes %3$d puntos más %4$d por cada intento que te quede, así que este ejemplo puntúa %5$d.</string>
+    <string name="tut_crowns_s1_title">Una corona por fila, columna y color</string>
+    <string name="tut_crowns_s1_body">Coloca exactamente una corona en cada fila, en cada columna y en cada zona de color. Este tablero necesita %1$d coronas.</string>
+    <string name="tut_crowns_s2_title">Las coronas nunca se tocan</string>
+    <string name="tut_crowns_s2_body">Dos coronas no pueden tocarse, ni siquiera en una esquina. Las coronas que incumplen una regla se marcan con un borde rojo.</string>
+    <string name="tut_crowns_s3_title">Toca para marcar</string>
+    <string name="tut_crowns_s3_body">Toca una casilla una vez para poner una X (ninguna corona puede ir ahí), dos veces para poner una corona y una tercera vez para borrarla. Deshacer revierte tu último toque.</string>
+    <string name="tut_crowns_tap_1">1 toque: X</string>
+    <string name="tut_crowns_tap_2">2 toques: corona</string>
+    <string name="tut_crowns_tap_3">3 toques: vacía</string>
+    <string name="tut_crowns_s4_title">Resuélvelo paso a paso</string>
+    <string name="tut_crowns_s4_body">La zona naranja está por completo en la fila superior, así que la corona de la fila superior debe ser naranja. Tras cada corona, marca con una X su fila, su columna, su color y las casillas de alrededor. Luego busca una fila, columna o color con una sola casilla libre.</string>
+    <string name="tut_crowns_s5_title">Pistas y puntuación</string>
+    <string name="tut_crowns_s5_body">Pista coloca una corona correcta o quita una incorrecta. Obtienes %1$d puntos por cada fila del tablero, menos %2$d por cada pista. Un tablero de %3$d×%3$d resuelto sin pistas puntúa %4$d y gana 3 estrellas.</string>
 </resources>

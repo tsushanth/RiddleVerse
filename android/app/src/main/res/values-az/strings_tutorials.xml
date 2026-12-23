@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Hər tapmaca bir abunəliyi göstərir: nə qədər və nə qədər tez-tez ödəyirsiniz. Onun bir illik dəyərini hesablayın və uyğun cəmə toxunun. Nümunə: ayda 10 ildə 10 × 12 = 120 edir.</string>
     <string name="tut_purchasing_tip">Gündəlik × 365, həftəlik × 52, aylıq × 12, rüblük × 4. İpucular kömək edir, amma xalınızı azaldır.</string>
     <string name="starter_instruction">Vurğulanmış xananı doldurmaq üçün rəqəmə toxunun. Hər sətir, sütun və kiçik blok 1, 2, 3 və 4 rəqəmlərini ehtiva etməlidir.</string>
+    <string name="tut_cc_s1_title">Gizli rəng kodu</string>
+    <string name="tut_cc_s1_body">%1$d rəngli fişkadan ibarət kod gizlədilib (Çətində %2$d). Hər rəngin öz simvolu da var. Asanda heç bir rəng təkrarlanmır; Ortada və Çətində isə rəng birdən çox görünə bilər.</string>
+    <string name="tut_cc_s2_title">Təxmin et</string>
+    <string name="tut_cc_s2_body">Bir xanaya toxunun, sonra onu doldurmaq üçün rənginə toxunun. Bütün fişkalar dolduqda Yoxla düyməsinə basın.</string>
+    <string name="tut_cc_s3_title">Rəyi oxuyun</string>
+    <string name="tut_cc_s3_body">Tutaq ki, kod Mavi, Qırmızı, Yaşıl, Bənövşəyidir və siz Qırmızı, Mavi, Yaşıl, Sarı təxmin edirsiniz. Yaşıl düzgün yerdədir: %1$d tünd fişka. Qırmızı və Mavi kodda var, amma başqa yerdədir: %2$d açıq fişka. Sarı kodda yoxdur.</string>
+    <string name="tut_cc_legend_dark">Tünd fişka: düzgün rəng, düzgün yer</string>
+    <string name="tut_cc_legend_light">Açıq fişka: düzgün rəng, yanlış yer</string>
+    <string name="tut_cc_legend_note">Rəy fişkaları sayır. Hansı fişkalar olduğunu demir.</string>
+    <string name="tut_cc_secret_label">Gizli kod (oyunda gizlidir)</string>
+    <string name="tut_cc_guess_label">Təxmininiz</string>
+    <string name="tut_cc_s4_title">İpucları istifadə edin</string>
+    <string name="tut_cc_s4_body">Qırmızı ilə Mavini yer dəyişdirin və sonda Narıncını sınayın: %1$d tünd fişka, deməli yalnız son fişka səhvdir. Oraya Bənövşəyi qoyun: %2$d tünd fişka. %3$d cəhddə tapıldı!</string>
+    <string name="tut_cc_s5_title">Cəhdlər, göstəriş və xal</string>
+    <string name="tut_cc_s5_body">Sizin %1$d cəhdiniz var. Göstəriş düyməsi hər tapşırıqda bir dəfə bir fişkanın rəngini göstərir və %2$d xala başa gəlir. Siz %3$d xal və qalan hər cəhd üçün %4$d xal alırsınız, buna görə bu nümunə %5$d xal toplayır.</string>
+    <string name="tut_crowns_s1_title">Hər sətir, sütun və rəng üçün bir tac</string>
+    <string name="tut_crowns_s1_body">Hər sətirə, hər sütuna və hər rəngli sahəyə dəqiq bir tac qoyun. Bu lövhə %1$d tac tələb edir.</string>
+    <string name="tut_crowns_s2_title">Taclar heç vaxt toxunmur</string>
+    <string name="tut_crowns_s2_body">İki tac bir-birinə toxuna bilməz, hətta künc də olsa. Qaydanı pozan taclar qırmızı konturla göstərilir.</string>
+    <string name="tut_crowns_s3_title">Toxunaraq işarələyin</string>
+    <string name="tut_crowns_s3_body">Kvadrata bir dəfə toxunsanız X olur (orada tac ola bilməz), iki dəfə — tac, üçüncü dəfə isə təmizlənir. Geri al son toxunuşunuzu geri qaytarır.</string>
+    <string name="tut_crowns_tap_1">1 toxunuş: X</string>
+    <string name="tut_crowns_tap_2">2 toxunuş: tac</string>
+    <string name="tut_crowns_tap_3">3 toxunuş: boş</string>
+    <string name="tut_crowns_s4_title">Addım-addım həll edin</string>
+    <string name="tut_crowns_s4_body">Narıncı sahə tamamilə yuxarı sətirdə yerləşir, ona görə yuxarı sətirin tacı narıncı olmalıdır. Hər tacdan sonra onun sətirinə, sütununa, rənginə və ətrafındakı kvadratlara X qoyun. Sonra yalnız bir kvadratı qalmış sətir, sütun və ya rəng axtarın.</string>
+    <string name="tut_crowns_s5_title">Göstərişlər və xal</string>
+    <string name="tut_crowns_s5_body">Göstəriş düzgün tacı qoyur və ya yanlış tacı silir. Lövhənin hər sətiri üçün %1$d xal qazanırsınız, hər göstəriş üçün %2$d çıxılır. Göstərişsiz həll edilmiş %3$d×%3$d lövhə %4$d xal verir və 3 ulduz qazandırır.</string>
 </resources>

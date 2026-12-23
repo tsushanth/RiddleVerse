@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Elke puzzel toont een abonnement: wat je betaalt en hoe vaak. Reken uit wat het in een jaar kost en tik op het juiste totaal. Voorbeeld: 10 per maand is 10 × 12 = 120 per jaar.</string>
     <string name="tut_purchasing_tip">Dagelijks × 365, wekelijks × 52, maandelijks × 12, per kwartaal × 4. Hints helpen, maar verlagen je score.</string>
     <string name="starter_instruction">Tik op een cijfer om het gemarkeerde vakje te vullen. Elke rij, kolom en klein blok heeft 1, 2, 3 en 4 nodig.</string>
+    <string name="tut_cc_s1_title">Een geheime kleurcode</string>
+    <string name="tut_cc_s1_body">Een code van %1$d gekleurde pinnen is verborgen (%2$d bij Moeilijk). Elke kleur heeft ook een eigen symbool. Bij Makkelijk komt geen kleur twee keer voor; bij Gemiddeld en Moeilijk kan een kleur vaker voorkomen.</string>
+    <string name="tut_cc_s2_title">Doe een gok</string>
+    <string name="tut_cc_s2_body">Tik op een vakje en tik daarna op een kleur om het te vullen. Als alle pinnen gevuld zijn, druk je op Controleren.</string>
+    <string name="tut_cc_s3_title">Lees de feedback</string>
+    <string name="tut_cc_s3_body">Stel dat de code Blauw, Rood, Groen, Paars is en je raadt Rood, Blauw, Groen, Geel. Groen staat op de juiste plek: %1$d donkere pin. Rood en Blauw zitten in de code maar op andere plekken: %2$d lichte pinnen. Geel zit niet in de code.</string>
+    <string name="tut_cc_legend_dark">Donkere pin: juiste kleur, juiste plek</string>
+    <string name="tut_cc_legend_light">Lichte pin: juiste kleur, verkeerde plek</string>
+    <string name="tut_cc_legend_note">De feedback telt pinnen. Er staat niet bij welke pinnen het zijn.</string>
+    <string name="tut_cc_secret_label">Geheime code (verborgen in het spel)</string>
+    <string name="tut_cc_guess_label">Jouw gok</string>
+    <string name="tut_cc_s4_title">Gebruik de aanwijzingen</string>
+    <string name="tut_cc_s4_body">Wissel Rood en Blauw om en probeer Oranje aan het eind: %1$d donkere pinnen, dus alleen de laatste pin is fout. Zet Paars daar: %2$d donkere pinnen. Gekraakt in %3$d pogingen!</string>
+    <string name="tut_cc_s5_title">Pogingen, hint en score</string>
+    <string name="tut_cc_s5_body">Je hebt %1$d pogingen. De Hint-knop toont de kleur van één pin, één keer per puzzel, en kost %2$d punten. Je scoort %3$d punten plus %4$d voor elke overgebleven poging, dus dit voorbeeld scoort %5$d.</string>
+    <string name="tut_crowns_s1_title">Één kroon per rij, kolom en kleur</string>
+    <string name="tut_crowns_s1_body">Plaats precies één kroon in elke rij, elke kolom en elk gekleurd gebied. Dit bord heeft %1$d kronen nodig.</string>
+    <string name="tut_crowns_s2_title">Kronen raken elkaar nooit</string>
+    <string name="tut_crowns_s2_body">Twee kronen mogen elkaar niet raken, zelfs niet op een hoek. Kronen die een regel breken, krijgen een rode rand.</string>
+    <string name="tut_crowns_s3_title">Tik om te markeren</string>
+    <string name="tut_crowns_s3_body">Tik één keer op een vakje voor een X (daar kan geen kroon komen), twee keer voor een kroon, en een derde keer om het leeg te maken. Ongedaan maken haalt je laatste tik terug.</string>
+    <string name="tut_crowns_tap_1">1 tik: X</string>
+    <string name="tut_crowns_tap_2">2 tikken: kroon</string>
+    <string name="tut_crowns_tap_3">3 tikken: leeg</string>
+    <string name="tut_crowns_s4_title">Los het stap voor stap op</string>
+    <string name="tut_crowns_s4_body">Het oranje gebied ligt helemaal in de bovenste rij, dus de kroon in de bovenste rij moet oranje zijn. Zet na elke kroon een X in zijn rij, zijn kolom, zijn kleur en de vakjes eromheen. Zoek daarna naar een rij, kolom of kleur met nog maar één vakje over.</string>
+    <string name="tut_crowns_s5_title">Hints en score</string>
+    <string name="tut_crowns_s5_body">Hint zet een juiste kroon neer of verwijdert een foute. Je scoort %1$d punten voor elke rij van het bord, min %2$d voor elke hint. Een bord van %3$d×%3$d zonder hints opgelost scoort %4$d en levert 3 sterren op.</string>
 </resources>

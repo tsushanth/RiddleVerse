@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Cada quebra-cabeça mostra uma assinatura: quanto você paga e com que frequência. Calcule quanto custa em um ano e toque no total certo. Exemplo: 10 por mês são 10 × 12 = 120 por ano.</string>
     <string name="tut_purchasing_tip">Diário × 365, semanal × 52, mensal × 12, trimestral × 4. As dicas ajudam, mas reduzem sua pontuação.</string>
     <string name="starter_instruction">Toque em um número para preencher o quadrado destacado. Cada linha, coluna e bloco pequeno precisa de 1, 2, 3 e 4.</string>
+    <string name="tut_cc_s1_title">Um código secreto de cores</string>
+    <string name="tut_cc_s1_body">Um código de %1$d pinos coloridos está escondido (%2$d no Difícil). Cada cor também tem seu próprio símbolo. No Fácil nenhuma cor se repete; no Médio e no Difícil, uma cor pode aparecer mais de uma vez.</string>
+    <string name="tut_cc_s2_title">Faça um palpite</string>
+    <string name="tut_cc_s2_body">Toque em um espaço e depois em uma cor para preenchê-lo. Quando todos os pinos estiverem preenchidos, toque em Verificar.</string>
+    <string name="tut_cc_s3_title">Leia o feedback</string>
+    <string name="tut_cc_s3_body">Imagine que o código é Azul, Vermelho, Verde, Roxo e você palpita Vermelho, Azul, Verde, Amarelo. Verde está no lugar certo. Pinos escuros: %1$d. Vermelho e Azul estão no código, mas em outros lugares. Pinos claros: %2$d. Amarelo não está no código.</string>
+    <string name="tut_cc_legend_dark">Pino escuro: cor certa, lugar certo</string>
+    <string name="tut_cc_legend_light">Pino claro: cor certa, lugar errado</string>
+    <string name="tut_cc_legend_note">O feedback conta os pinos. Ele não diz quais pinos são.</string>
+    <string name="tut_cc_secret_label">Código secreto (escondido no jogo)</string>
+    <string name="tut_cc_guess_label">Seu palpite</string>
+    <string name="tut_cc_s4_title">Use as pistas</string>
+    <string name="tut_cc_s4_body">Troque Vermelho e Azul e tente Laranja na última posição. Pinos escuros: %1$d, então só o último pino está errado. Coloque Roxo ali. Pinos escuros: %2$d. Decifrado em %3$d tentativas!</string>
+    <string name="tut_cc_s5_title">Tentativas, dica e pontuação</string>
+    <string name="tut_cc_s5_body">Você tem %1$d tentativas. O botão Dica mostra a cor de um pino, uma vez por desafio, e custa %2$d pontos. Você pontua %3$d pontos mais %4$d por cada tentativa restante, então este exemplo faz %5$d pontos.</string>
+    <string name="tut_crowns_s1_title">Uma coroa por linha, coluna e cor</string>
+    <string name="tut_crowns_s1_body">Coloque exatamente uma coroa em cada linha, em cada coluna e em cada área colorida. Este tabuleiro precisa de %1$d coroas.</string>
+    <string name="tut_crowns_s2_title">As coroas nunca se tocam</string>
+    <string name="tut_crowns_s2_body">Duas coroas não podem se tocar, nem mesmo na diagonal. Coroas que quebram uma regra ficam com contorno vermelho.</string>
+    <string name="tut_crowns_s3_title">Toque para marcar</string>
+    <string name="tut_crowns_s3_body">Toque em um quadrado uma vez para um X (nenhuma coroa pode ir ali), duas vezes para uma coroa, e uma terceira vez para limpar. Desfazer cancela seu último toque.</string>
+    <string name="tut_crowns_tap_1">1 toque: X</string>
+    <string name="tut_crowns_tap_2">2 toques: coroa</string>
+    <string name="tut_crowns_tap_3">3 toques: vazio</string>
+    <string name="tut_crowns_s4_title">Resolva passo a passo</string>
+    <string name="tut_crowns_s4_body">A área laranja fica inteiramente na linha de cima, então a coroa dessa linha deve ser laranja. Depois de cada coroa, marque X na sua linha, coluna, cor e nos quadrados ao redor. Depois procure uma linha, coluna ou cor com apenas um quadrado restante.</string>
+    <string name="tut_crowns_s5_title">Dicas e pontuação</string>
+    <string name="tut_crowns_s5_body">A Dica coloca uma coroa correta ou remove uma errada. Você ganha %1$d pontos por cada linha do tabuleiro, menos %2$d por cada dica. Um tabuleiro %3$d×%3$d resolvido sem dicas faz %4$d pontos e ganha 3 estrelas.</string>
 </resources>

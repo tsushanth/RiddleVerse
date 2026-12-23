@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Çdo enigmë shfaq një abonim: çfarë paguan dhe sa shpesh. Llogarit sa kushton në një vit dhe prek totalin që përputhet. Shembull: 10 në muaj është 10 × 12 = 120 në vit.</string>
     <string name="tut_purchasing_tip">Ditore × 365, javore × 52, mujore × 12, tremujore × 4. Këshillat ndihmojnë, por ulin rezultatin tënd.</string>
     <string name="starter_instruction">Prek një numër për të plotësuar katrorin e theksuar. Çdo rresht, kolonë dhe kuti e vogël ka nevojë për 1, 2, 3 dhe 4.</string>
+    <string name="tut_cc_s1_title">Një kod i fshehtë me ngjyra</string>
+    <string name="tut_cc_s1_body">Një kod prej %1$d kunjash me ngjyra është i fshehur (%2$d në nivelin e vështirë). Çdo ngjyrë ka edhe simbolin e vet. Në nivelin e lehtë asnjë ngjyrë nuk përsëritet; në nivelet e mesme dhe të vështira një ngjyrë mund të shfaqet më shumë se një herë.</string>
+    <string name="tut_cc_s2_title">Bëj një hamendësim</string>
+    <string name="tut_cc_s2_body">Prek një vend, pastaj prek një ngjyrë për ta plotësuar. Kur të gjitha kunjat janë plotësuar, shtyp Kontrollo.</string>
+    <string name="tut_cc_s3_title">Lexo përgjigjen</string>
+    <string name="tut_cc_s3_body">Kodi është: blu, e kuqe, jeshile, vjollcë, ndërsa ti hamendëson: e kuqe, blu, jeshile, e verdhë. Jeshile është në vendin e duhur: %1$d kunjë e errët. E kuqja dhe blu janë në kod, por në vende të tjera: %2$d kunja të çelëta. E verdhë nuk është në kod.</string>
+    <string name="tut_cc_legend_dark">Kunjë e errët: ngjyra e saktë, vendi i saktë</string>
+    <string name="tut_cc_legend_light">Kunjë e çelët: ngjyra e saktë, vendi i gabuar</string>
+    <string name="tut_cc_legend_note">Përgjigja numëron kunjat. Nuk tregon cilat kunja janë.</string>
+    <string name="tut_cc_secret_label">Kodi i fshehtë (i fshehur në lojë)</string>
+    <string name="tut_cc_guess_label">Hamendësimi yt</string>
+    <string name="tut_cc_s4_title">Përdor shenjat</string>
+    <string name="tut_cc_s4_body">Ndrysho vendet e kuqes dhe blusë dhe në fund provo portokalli: %1$d kunja të errëta, pra vetëm kunja e fundit është gabim. Vendose vjollcën atje: %2$d kunja të errëta. Zgjidhur në %3$d përpjekje!</string>
+    <string name="tut_cc_s5_title">Përpjekjet, ndihma dhe pikët</string>
+    <string name="tut_cc_s5_body">Ke %1$d përpjekje. Butoni Ndihmë tregon ngjyrën e një kunje, një herë për enigmë, dhe kushton %2$d pikë. Merr %3$d pikë plus %4$d për çdo përpjekje të mbetur, kështu që ky shembull merr %5$d pikë.</string>
+    <string name="tut_crowns_s1_title">Një kurorë për çdo rresht, kolonë dhe ngjyrë</string>
+    <string name="tut_crowns_s1_body">Vendos saktësisht një kurorë në çdo rresht, çdo kolonë dhe çdo zonë me ngjyrë. Kjo tabelë kërkon %1$d kurorë.</string>
+    <string name="tut_crowns_s2_title">Kurorat nuk prekin njëra-tjetrën</string>
+    <string name="tut_crowns_s2_body">Dy kurora nuk lejohen të prekin njëra-tjetrën, as në qoshe. Kurorat që shkelin një rregull janë të përvijuara me të kuqe.</string>
+    <string name="tut_crowns_s3_title">Prek për të shënuar</string>
+    <string name="tut_crowns_s3_body">Prek një katror një herë për një X (aty nuk mund të vendoset kurorë), dy herë për kurorë dhe një herë të tretë për ta pastruar. Zhbëj merr mbrapsht prekjen e fundit.</string>
+    <string name="tut_crowns_tap_1">1 prekje: X</string>
+    <string name="tut_crowns_tap_2">2 prekje: kurorë</string>
+    <string name="tut_crowns_tap_3">3 prekje: bosh</string>
+    <string name="tut_crowns_s4_title">Zgjidhe hap pas hapi</string>
+    <string name="tut_crowns_s4_body">Zona portokalli ndodhet tërësisht në rreshtin e sipërm, prandaj kurora e rreshtit të sipërm duhet të jetë portokalli. Pas çdo kurore, shëno X në rreshtin e saj, kolonën, ngjyrën dhe katrorët përreth. Pastaj kërko një rresht, kolonë ose ngjyrë me vetëm një katror të mbetur.</string>
+    <string name="tut_crowns_s5_title">Ndihmat dhe pikët</string>
+    <string name="tut_crowns_s5_body">Ndihma vendos një kurorë të saktë ose heq një të gabuar. Merr %1$d pikë për çdo rresht të tabelës, duke zbritur %2$d për çdo ndihmë. Një tabelë %3$d×%3$d e zgjidhur pa ndihma jep %4$d pikë dhe 3 yje.</string>
 </resources>

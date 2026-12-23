@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Každá hádanka ukazuje předplatné: kolik platíte a jak často. Spočítejte, kolik stojí za rok, a klepněte na odpovídající součet. Příklad: 10 měsíčně je 10 × 12 = 120 ročně.</string>
     <string name="tut_purchasing_tip">Denně × 365, týdně × 52, měsíčně × 12, čtvrtletně × 4. Nápovědy pomáhají, ale snižují skóre.</string>
     <string name="starter_instruction">Klepnutím na číslo vyplňte zvýrazněné políčko. Každý řádek, sloupec i malý čtverec musí obsahovat 1, 2, 3 a 4.</string>
+    <string name="tut_cc_s1_title">Tajný barevný kód</string>
+    <string name="tut_cc_s1_body">Je skryt kód z %1$d barevných kolíků (%2$d v obtížném režimu). Každá barva má také svůj vlastní symbol. V lehkém režimu se žádná barva neopakuje; ve středním a těžkém se barva může objevit víckrát.</string>
+    <string name="tut_cc_s2_title">Udělej tip</string>
+    <string name="tut_cc_s2_body">Klepni na pole a pak klepnutím na barvu ho vyplň. Až jsou všechny kolíky vyplněné, stiskni Zkontrolovat.</string>
+    <string name="tut_cc_s3_title">Přečti zpětnou vazbu</string>
+    <string name="tut_cc_s3_body">Řekněme, že kód je modrá, červená, zelená, fialová, a ty tipuješ červená, modrá, zelená, žlutá. Zelená je na správném místě: %1$d tmavý kolík. Červená a modrá jsou v kódu, ale na jiných místech: %2$d světlé kolíky. Žlutá v kódu není.</string>
+    <string name="tut_cc_legend_dark">Tmavý kolík: správná barva, správné místo</string>
+    <string name="tut_cc_legend_light">Světlý kolík: správná barva, špatné místo</string>
+    <string name="tut_cc_legend_note">Zpětná vazba počítá kolíky. Neříká, které kolíky to jsou.</string>
+    <string name="tut_cc_secret_label">Tajný kód (ve hře skrytý)</string>
+    <string name="tut_cc_guess_label">Tvůj tip</string>
+    <string name="tut_cc_s4_title">Využij nápovědy</string>
+    <string name="tut_cc_s4_body">Prohoď červenou a modrou a na konci zkus oranžovou: %1$d tmavé kolíky, takže špatný je jen poslední. Tam dej fialovou: %2$d tmavé kolíky. Vyřešeno na %3$d pokusů!</string>
+    <string name="tut_cc_s5_title">Pokusy, nápověda a skóre</string>
+    <string name="tut_cc_s5_body">Máš %1$d pokusů. Tlačítko Nápověda ukáže barvu jednoho kolíku, jednou za hádanku, a stojí %2$d bodů. Získáš %3$d bodů plus %4$d za každý zbývající pokus, takže tento příklad má skóre %5$d.</string>
+    <string name="tut_crowns_s1_title">Jedna koruna v každém řádku, sloupci a barvě</string>
+    <string name="tut_crowns_s1_body">Umísti přesně jednu korunu do každého řádku, každého sloupce a každé barevné oblasti. Tato hra potřebuje %1$d korun.</string>
+    <string name="tut_crowns_s2_title">Koruny se nikdy nedotýkají</string>
+    <string name="tut_crowns_s2_body">Dvě koruny se nesmí dotýkat, ani rohem. Koruny, které porušují pravidlo, jsou orámovány červeně.</string>
+    <string name="tut_crowns_s3_title">Klepnutím označ</string>
+    <string name="tut_crowns_s3_body">Jedním klepnutím na pole dostaneš X (tam nemůže být koruna), dvěma koruna a třetím se pole vyprázdní. Zpět vrátí tvé poslední klepnutí.</string>
+    <string name="tut_crowns_tap_1">1 klepnutí: X</string>
+    <string name="tut_crowns_tap_2">2 klepnutí: koruna</string>
+    <string name="tut_crowns_tap_3">3 klepnutí: prázdné</string>
+    <string name="tut_crowns_s4_title">Řeš krok za krokem</string>
+    <string name="tut_crowns_s4_body">Oranžová oblast leží celá v horním řádku, takže koruna v horním řádku musí být oranžová. Po každé koruně označ X v jejím řádku, sloupci, barvě a okolních polích. Pak hledej řádek, sloupec nebo barvu, kde zbývá jen jedno pole.</string>
+    <string name="tut_crowns_s5_title">Nápovědy a skóre</string>
+    <string name="tut_crowns_s5_body">Nápověda umístí správnou korunu nebo odstraní špatnou. Za každý řádek hrací plochy dostaneš %1$d bodů, minus %2$d za každou nápovědu. Plocha %3$d×%3$d vyřešená bez nápověd dá %4$d bodů a 3 hvězdičky.</string>
 </resources>

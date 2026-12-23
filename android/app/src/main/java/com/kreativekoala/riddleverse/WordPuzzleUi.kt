@@ -107,6 +107,7 @@ fun WordPuzzleScaffold(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(levelLabel, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                TutorialHelpButton() // "?" only for games with a step tutorial (LocalTutorialHelp)
             }
             androidx.compose.runtime.CompositionLocalProvider(
                 LocalWordViewport provides viewport,

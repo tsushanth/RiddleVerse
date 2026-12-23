@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Iga mõistatus näitab tellimust: mida maksad ja kui sageli. Arvuta, kui palju see maksab aastas, ja puuduta sobivat kogusummat. Näide: 10 kuus on 10 × 12 = 120 aastas.</string>
     <string name="tut_purchasing_tip">Päevas × 365, nädalas × 52, kuus × 12, kvartalis × 4. Vihjed aitavad, kuid vähendavad tulemust.</string>
     <string name="starter_instruction">Puuduta numbrit, et täita esiletõstetud ruut. Igas reas, veerus ja väikeses ruudus peavad olema 1, 2, 3 ja 4.</string>
+    <string name="tut_cc_s1_title">Salajane värvikood</string>
+    <string name="tut_cc_s1_body">Peidetud on %1$d värvilise nupu kood (rasketasemel %2$d). Igal värvil on ka oma sümbol. Lihtsal tasemel ükski värv ei kordu; keskmisel ja rasketasemel võib värv esineda mitu korda.</string>
+    <string name="tut_cc_s2_title">Tee oma pakkumine</string>
+    <string name="tut_cc_s2_body">Puuduta lahtrit ja seejärel värvi, et see täita. Kui kõik nupud on täidetud, vajuta Kontrolli.</string>
+    <string name="tut_cc_s3_title">Loe tagasisidet</string>
+    <string name="tut_cc_s3_body">Oletame, et kood on Sinine, Punane, Roheline, Lilla, ja sina pakud Punane, Sinine, Roheline, Kollane. Roheline on õiges kohas: %1$d tume nupp. Punane ja Sinine on koodis, aga teistes kohtades: %2$d heledat nuppu. Kollane koodis ei ole.</string>
+    <string name="tut_cc_legend_dark">Tume nupp: õige värv, õige koht</string>
+    <string name="tut_cc_legend_light">Hele nupp: õige värv, vale koht</string>
+    <string name="tut_cc_legend_note">Tagasiside loeb nuppe. See ei näita, millised nupud need on.</string>
+    <string name="tut_cc_secret_label">Salajane kood (mängus peidetud)</string>
+    <string name="tut_cc_guess_label">Sinu pakkumine</string>
+    <string name="tut_cc_s4_title">Kasuta vihjeid</string>
+    <string name="tut_cc_s4_body">Vaheta Punane ja Sinine ning proovi lõpus Oranži: %1$d tumedat nuppu, seega on vale ainult viimane nupp. Pane sinna Lilla: %2$d tumedat nuppu. Lahendatud %3$d katsega!</string>
+    <string name="tut_cc_s5_title">Katsed, vihje ja punktid</string>
+    <string name="tut_cc_s5_body">Sul on %1$d katset. Vihje-nupp näitab ühe nupu värvi, üks kord mängu kohta, ja maksab %2$d punkti. Saad %3$d punkti pluss %4$d iga alles jäänud katse eest, seega see näide annab %5$d punkti.</string>
+    <string name="tut_crowns_s1_title">Üks kroon igas reas, veerus ja värvis</string>
+    <string name="tut_crowns_s1_body">Aseta täpselt üks kroon igasse ritta, igasse veergu ja igasse värvilisse alasse. See laud vajab %1$d krooni.</string>
+    <string name="tut_crowns_s2_title">Kroonid ei puutu kokku</string>
+    <string name="tut_crowns_s2_body">Kaks krooni ei tohi puutuda kokku, isegi nurga puhul mitte. Reegli rikkuvad kroonid on punase äärisega.</string>
+    <string name="tut_crowns_s3_title">Puuduta märkimiseks</string>
+    <string name="tut_crowns_s3_body">Puuduta ruutu üks kord, et saada X (sinna ei saa ükski kroon minna), kaks korda krooni jaoks ja kolmandat korda tühjendamiseks. Võta tagasi tühistab viimase puudutuse.</string>
+    <string name="tut_crowns_tap_1">1 puudutus: X</string>
+    <string name="tut_crowns_tap_2">2 puudutust: kroon</string>
+    <string name="tut_crowns_tap_3">3 puudutust: tühi</string>
+    <string name="tut_crowns_s4_title">Lahenda samm-sammult</string>
+    <string name="tut_crowns_s4_body">Oranž ala asub täielikult ülemises reas, seega peab ülemise rea kroon olema oranž. Pärast iga krooni märgi X-ga selle rida, veerg, värv ja nende ümbritsevad ruudud. Seejärel otsi rida, veergu või värvi, kus on alles ainult üks ruut.</string>
+    <string name="tut_crowns_s5_title">Vihjed ja punktid</string>
+    <string name="tut_crowns_s5_body">Vihje-nupp paneb õige krooni või eemaldab vale. Saad %1$d punkti iga laua rea eest, millest lahutatakse %2$d iga vihje eest. Ilma vihjeteta lahendatud %3$d×%3$d laud annab %4$d punkti ja teenib 3 tärni.</string>
 </resources>

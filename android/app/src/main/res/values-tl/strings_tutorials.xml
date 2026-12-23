@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">Ipinapakita ng bawat puzzle ang isang subscription: magkano ang binabayad mo at gaano kadalas. Kalkulahin kung magkano ito sa isang taon at i-tap ang tamang kabuuan. Halimbawa: 10 kada buwan ay 10 × 12 = 120 kada taon.</string>
     <string name="tut_purchasing_tip">Araw-araw × 365, lingguhan × 52, buwanan × 12, kada quarter × 4. Nakakatulong ang mga pahiwatig, pero binabawasan nito ang iyong iskor.</string>
     <string name="starter_instruction">I-tap ang isang numero para punan ang naka-highlight na kahon. Kailangan ng bawat hanay, kolum, at maliit na kahon ang 1, 2, 3 at 4.</string>
+    <string name="tut_cc_s1_title">Isang lihim na kodigo ng kulay</string>
+    <string name="tut_cc_s1_body">May nakatagong kodigo ng %1$d na kulay na peg (%2$d sa Hard). May sariling simbolo rin ang bawat kulay. Sa Easy, walang inuulit na kulay; sa Medium at Hard, maaaring lumitaw nang higit sa isang beses ang isang kulay.</string>
+    <string name="tut_cc_s2_title">Hulaan mo</string>
+    <string name="tut_cc_s2_body">I-tap ang isang slot, saka i-tap ang kulay para punan ito. Kapag napuno na ang lahat ng peg, pindutin ang Suriin.</string>
+    <string name="tut_cc_s3_title">Basahin ang feedback</string>
+    <string name="tut_cc_s3_body">Sabihin nating ang kodigo ay Asul, Pula, Berde, Lila at ang hula mo ay Pula, Asul, Berde, Dilaw. Nasa tamang lugar ang Berde: %1$d madilim na peg. Nasa kodigo ang Pula at Asul pero nasa ibang lugar: %2$d maliwanag na peg. Wala sa kodigo ang Dilaw.</string>
+    <string name="tut_cc_legend_dark">Madilim na peg: tamang kulay, tamang lugar</string>
+    <string name="tut_cc_legend_light">Maliwanag na peg: tamang kulay, maling lugar</string>
+    <string name="tut_cc_legend_note">Binibilang ng feedback ang mga peg. Hindi nito sinasabi kung aling mga peg ang mga ito.</string>
+    <string name="tut_cc_secret_label">Lihim na kodigo (nakatago sa laro)</string>
+    <string name="tut_cc_guess_label">Ang hula mo</string>
+    <string name="tut_cc_s4_title">Gamitin ang mga clue</string>
+    <string name="tut_cc_s4_body">Palitan ang Pula at Asul at subukan ang Kahel sa dulo: %1$d madilim na peg, kaya ang huling peg lang ang mali. Ilagay ang Lila doon: %2$d madilim na peg. Nahulaan sa %3$d na subok!</string>
+    <string name="tut_cc_s5_title">Mga subok, pahiwatig, at iskor</string>
+    <string name="tut_cc_s5_body">May %1$d na subok ka. Ipinapakita ng button na Pahiwatig ang kulay ng isang peg, isang beses lang bawat puzzle, at nagkakahalaga ng %2$d puntos. Ang iskor mo ay %3$d puntos kasama ang %4$d sa bawat natitirang subok, kaya ang halimbawang ito ay may iskor na %5$d.</string>
+    <string name="tut_crowns_s1_title">Isang korona bawat hilera, hanay, at kulay</string>
+    <string name="tut_crowns_s1_body">Maglagay ng eksaktong isang korona sa bawat hilera, bawat hanay, at bawat may kulay na bahagi. Kailangan ng board na ito ang %1$d na korona.</string>
+    <string name="tut_crowns_s2_title">Hindi nagdidikit ang mga korona</string>
+    <string name="tut_crowns_s2_body">Hindi maaaring magdikit ang dalawang korona, kahit sa sulok. Ang mga koronang lumalabag sa panuntunan ay may pulang balangkas.</string>
+    <string name="tut_crowns_s3_title">I-tap para markahan</string>
+    <string name="tut_crowns_s3_body">I-tap nang isang beses ang isang parisukat para sa X (walang korona ang maaaring ilagay doon), dalawang beses para sa korona, at pangatlong beses para burahin ito. Ibinabalik ng I-undo ang huli mong tap.</string>
+    <string name="tut_crowns_tap_1">1 tap: X</string>
+    <string name="tut_crowns_tap_2">2 tap: korona</string>
+    <string name="tut_crowns_tap_3">3 tap: walang laman</string>
+    <string name="tut_crowns_s4_title">Lutasin nang hakbang-hakbang</string>
+    <string name="tut_crowns_s4_body">Nasa pinakaitaas na hilera ang buong kahel na bahagi, kaya dapat kahel ang korona ng pinakaitaas na hilera. Pagkatapos ng bawat korona, markahan ng X ang hilera, hanay, kulay, at mga katabing parisukat nito. Pagkatapos, maghanap ng hilera, hanay, o kulay na may isang parisukat na lang ang natitira.</string>
+    <string name="tut_crowns_s5_title">Mga hint at iskor</string>
+    <string name="tut_crowns_s5_body">Naglalagay ang Pahiwatig ng tamang korona, o nag-aalis ng maling korona. Nakakakuha ka ng %1$d puntos sa bawat hilera ng board, minus %2$d sa bawat pahiwatig. Ang %3$d×%3$d na board na nalutas nang walang pahiwatig ay may iskor na %4$d at nakakakuha ng 3 bituin.</string>
 </resources>

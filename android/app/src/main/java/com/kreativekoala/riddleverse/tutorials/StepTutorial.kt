@@ -1,0 +1,251 @@
+package com.kreativekoala.riddleverse
+
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/**
+ * Step-by-step first-open tutorials with a worked example (Code Cracker, Crowns, ...).
+ *
+ * Where they show:
+ *  - StartPuzzleScreen, on the first launch of the game and from its "?" icon (dispatched before the older cards);
+ *  - DailyPuzzleActivity, when the daily is one of these games;
+ *  - inside the game itself ([StepTutorialGate] in PuzzleScreen) when the game was opened without passing the start
+ *    screen's tutorial, plus a "?" button in the game's header ([LocalTutorialHelp]) to read it again at any time.
+ * All share one "seen" flag per game ([StepTutorialKeys.prefKey]), so the tutorial shows once, whichever way in.
+ */
+object StepTutorialKeys {
+    /**
+     * Game key -> tutorial version. Raising a version shows the tutorial once more to players who saw the older one
+     * (version 2 for both: their earlier one-card text was marked seen without most players ever reading it).
+     */
+    val VERSIONS: Map<String, Int> = linkedMapOf(
+        WordPuzzleRegistry.CODE_CRACKER to 2,
+        CrownsGame.TYPE to 2,
+    )
+
+    /** The game key a step tutorial is registered under, or null. Accepts catalog keys in any case. */
+    fun keyFor(type: String?): String? {
+        val t = type.orEmpty().trim().lowercase()
+        return t.takeIf { it in VERSIONS }
+    }
+
+    fun has(type: String?): Boolean = keyFor(type) != null
+
+    /** SharedPreferences key in tutorial_prefs for "seen", or null when the game has no step tutorial. */
+    fun prefKey(type: String?): String? = keyFor(type)?.let { "tutorial_seen_${it}_v${VERSIONS.getValue(it)}" }
+}
+
+/** One page of a step tutorial. [bodyArgs] fill %1$d-style placeholders in [bodyRes]. */
+class StepTutorialStep(
+    @StringRes val titleRes: Int,
+    @StringRes val bodyRes: Int,
+    val bodyArgs: List<Any> = emptyList(),
+    val illustration: (@Composable () -> Unit)? = null,
+)
+
+class StepTutorial(
+    val type: String,
+    val emoji: String,
+    @StringRes val titleRes: Int,
+    val colors: List<Color>,
+    val steps: List<StepTutorialStep>,
+)
+
+/** The step tutorial for [type], or null. */
+fun stepTutorialFor(type: String?): StepTutorial? = when (StepTutorialKeys.keyFor(type)) {
+    WordPuzzleRegistry.CODE_CRACKER -> codeCrackerTutorial()
+    CrownsGame.TYPE -> crownsTutorial()
+    else -> null
+}
+
+private fun trackTutorial(event: String, type: String, extra: Map<String, Any> = emptyMap()) {
+    try {
+        AnalyticsManager.getInstance()?.track(AnalyticsEvent(event, mapOf("puzzle_type" to type) + extra))
+    } catch (_: Exception) {
+    }
+}
+
+/** Full-screen step tutorial. Blocks taps to whatever is underneath; system Back closes it (counts as skip). */
+@Composable
+fun StepTutorialScreen(tutorial: StepTutorial, onComplete: () -> Unit, onSkip: () -> Unit) {
+    var index by rememberSaveable(tutorial.type) { mutableIntStateOf(0) }
+    val steps = tutorial.steps
+    val step = steps[index.coerceIn(0, steps.lastIndex)]
+    val last = index >= steps.lastIndex
+    val skip = {
+        trackTutorial("tutorial_skipped", tutorial.type, mapOf("step" to index + 1, "steps" to steps.size))
+        onSkip()
+    }
+    val complete = {
+        trackTutorial("tutorial_completed", tutorial.type, mapOf("steps" to steps.size))
+        onComplete()
+    }
+    BackHandler { if (index > 0) index-- else skip() }
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(tutorial.colors))
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
+    ) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(32.dp))
+            Text(tutorial.emoji, fontSize = 44.sp)
+            Text(
+                stringResource(tutorial.titleRes), fontSize = 24.sp, fontWeight = FontWeight.Bold,
+                color = Color.White, textAlign = TextAlign.Center
+            )
+            Text(
+                stringResource(R.string.create_tutorial_step_of, index + 1, steps.size),
+                fontSize = 13.sp, color = Color.White.copy(alpha = 0.85f)
+            )
+            Spacer(Modifier.height(12.dp))
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Column(Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        stringResource(step.titleRes), fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                        color = Color(0xFF231B4A), textAlign = TextAlign.Center,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                    step.illustration?.let {
+                        Spacer(Modifier.height(12.dp))
+                        it()
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        stringResource(step.bodyRes, *step.bodyArgs.toTypedArray()),
+                        fontSize = 15.sp, lineHeight = 22.sp, color = Color(0xFF333333), textAlign = TextAlign.Center
+                    )
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                steps.indices.forEach { i ->
+                    Box(
+                        Modifier.size(if (i == index) 10.dp else 8.dp).clip(CircleShape)
+                            .background(Color.White.copy(alpha = if (i == index) 1f else 0.45f))
+                    )
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (index > 0) {
+                    OutlinedButton(
+                        onClick = { index-- },
+                        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                    ) { Text(stringResource(R.string.back), fontSize = 16.sp) }
+                }
+                Button(
+                    onClick = { if (last) complete() else index++ },
+                    modifier = Modifier.weight(if (index > 0) 1.6f else 1f).heightIn(min = 52.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.White),
+                    shape = RoundedCornerShape(26.dp)
+                ) {
+                    Text(
+                        stringResource(if (last) R.string.got_it_lets_play else R.string.next),
+                        fontSize = 16.sp, fontWeight = FontWeight.Bold, color = tutorial.colors.first(),
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+            if (!last) {
+                TextButton(onClick = skip, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.skip_tutorial), color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp)
+                }
+            }
+        }
+        IconButton(
+            onClick = skip,
+            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp).size(48.dp)
+        ) {
+            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.skip), tint = Color.White)
+        }
+    }
+}
+
+/** Set by [StepTutorialGate] for games with a step tutorial: game headers show a "?" that calls it. */
+val LocalTutorialHelp = compositionLocalOf<(() -> Unit)?> { null }
+
+/** The "?" a game header shows when [LocalTutorialHelp] is set. Draws nothing otherwise. */
+@Composable
+fun TutorialHelpButton() {
+    val help = LocalTutorialHelp.current ?: return
+    IconButton(onClick = help, modifier = Modifier.size(48.dp)) {
+        Icon(
+            Icons.AutoMirrored.Filled.HelpOutline, contentDescription = stringResource(R.string.how_to_play),
+            tint = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+/**
+ * Wraps a game screen. For games with a step tutorial: shows it over the game the first time (unless the start
+ * screen or the daily already showed it), and lets the header "?" open it again without losing the game in progress.
+ * Other games pass straight through.
+ */
+@Composable
+fun StepTutorialGate(type: String?, content: @Composable () -> Unit) {
+    val key = StepTutorialKeys.keyFor(type)
+    if (key == null) { content(); return }
+    val context = LocalContext.current
+    val prefs = remember { TutorialPreferences(context) }
+    var showing by rememberSaveable(key) { mutableStateOf(!prefs.hasSeenTutorial(key)) }
+    LaunchedEffect(key) {
+        if (showing) trackTutorial("tutorial_started", key, mapOf("source" to "in_game_first_open"))
+    }
+    val openHelp: () -> Unit = {
+        trackTutorial("tutorial_started", key, mapOf("source" to "in_game_help"))
+        showing = true
+    }
+    Box(Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalTutorialHelp provides openHelp) { content() }
+        if (showing) {
+            val tutorial = remember(key) { stepTutorialFor(key) }
+            if (tutorial == null) {
+                showing = false
+            } else {
+                val done = { prefs.markTutorialSeen(key); showing = false }
+                StepTutorialScreen(tutorial, onComplete = done, onSkip = done)
+            }
+        }
+    }
+}

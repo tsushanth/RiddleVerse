@@ -13,14 +13,17 @@ class TutorialPreferences(private val context: Context) {
      * Check if user has seen tutorial for a specific puzzle type
      */
     fun hasSeenTutorial(puzzleType: String): Boolean {
-        return prefs.getBoolean("tutorial_seen_$puzzleType", false)
+        return prefs.getBoolean(seenKey(puzzleType), false)
     }
+
+    /** Step tutorials keep a versioned flag shared by every entry point (see [StepTutorialKeys]); others the old one. */
+    private fun seenKey(puzzleType: String): String = StepTutorialKeys.prefKey(puzzleType) ?: "tutorial_seen_$puzzleType"
 
     /**
      * Mark tutorial as seen for a specific puzzle type
      */
     fun markTutorialSeen(puzzleType: String) {
-        prefs.edit().putBoolean("tutorial_seen_$puzzleType", true).apply()
+        prefs.edit().putBoolean(seenKey(puzzleType), true).apply()
     }
 
     /**
@@ -41,7 +44,7 @@ class TutorialPreferences(private val context: Context) {
      * Reset specific puzzle type tutorial
      */
     fun resetTutorialForPuzzleType(puzzleType: String) {
-        prefs.edit().remove("tutorial_seen_$puzzleType").apply()
+        prefs.edit().remove(seenKey(puzzleType)).apply()
     }
 
     /**

@@ -12,4 +12,32 @@
     <string name="tut_purchasing_instruction">Cada trencaclosques mostra una subscripció: què pagues i cada quan. Calcula quant costa en un any i toca el total corresponent. Exemple: 10 al mes són 10 × 12 = 120 a l\'any.</string>
     <string name="tut_purchasing_tip">Diari × 365, setmanal × 52, mensual × 12, trimestral × 4. Les pistes ajuden, però redueixen la puntuació.</string>
     <string name="starter_instruction">Toca un número per omplir la casella ressaltada. Cada fila, columna i requadre petit necessita l\'1, el 2, el 3 i el 4.</string>
+    <string name="tut_cc_s1_title">Un codi secret de colors</string>
+    <string name="tut_cc_s1_body">S\'amaga un codi de %1$d fitxes de colors (%2$d en difícil). Cada color també té el seu propi símbol. En fàcil, cap color es repeteix; en mitjà i difícil, un color pot aparèixer més d\'una vegada.</string>
+    <string name="tut_cc_s2_title">Fes una suposició</string>
+    <string name="tut_cc_s2_body">Toca una casella i, després, toca un color per omplir-la. Quan totes les fitxes estiguin omplertes, prem Comprova.</string>
+    <string name="tut_cc_s3_title">Llegeix la resposta</string>
+    <string name="tut_cc_s3_body">Digues que el codi és blau, vermell, verd, lila, i tu suposes vermell, blau, verd, groc. El verd és al lloc correcte: %1$d fitxa fosca. El vermell i el blau són al codi però en altres llocs: %2$d fitxes clares. El groc no és al codi.</string>
+    <string name="tut_cc_legend_dark">Fitxa fosca: color correcte, lloc correcte</string>
+    <string name="tut_cc_legend_light">Fitxa clara: color correcte, lloc incorrecte</string>
+    <string name="tut_cc_legend_note">La resposta compta les fitxes. No diu quines fitxes són.</string>
+    <string name="tut_cc_secret_label">Codi secret (amagat al joc)</string>
+    <string name="tut_cc_guess_label">La teva suposició</string>
+    <string name="tut_cc_s4_title">Usa les pistes</string>
+    <string name="tut_cc_s4_body">Intercanvia el vermell i el blau i prova el taronja al final: %1$d fitxes fosques, així que només l\'última és incorrecta. Posa-hi el lila: %2$d fitxes fosques. Resolt en %3$d intents!</string>
+    <string name="tut_cc_s5_title">Intents, pista i puntuació</string>
+    <string name="tut_cc_s5_body">Tens %1$d intents. El botó Pista mostra el color d\'una fitxa, una vegada per trencaclosques, i costa %2$d punts. Puntues %3$d punts més %4$d per cada intent que et quedi, així que aquest exemple puntua %5$d.</string>
+    <string name="tut_crowns_s1_title">Una corona per fila, columna i color</string>
+    <string name="tut_crowns_s1_body">Col·loca exactament una corona a cada fila, cada columna i cada àrea de color. Aquest tauler necessita %1$d corones.</string>
+    <string name="tut_crowns_s2_title">Les corones mai es toquen</string>
+    <string name="tut_crowns_s2_body">Dues corones no es poden tocar, ni tan sols en una cantonada. Les corones que trenquen una norma es marquen amb un contorn vermell.</string>
+    <string name="tut_crowns_s3_title">Toca per marcar</string>
+    <string name="tut_crowns_s3_body">Toca una casella una vegada per posar-hi una X (no hi pot anar cap corona), dues vegades per una corona, i una tercera vegada per esborrar-la. Desfés desfà el teu últim toc.</string>
+    <string name="tut_crowns_tap_1">1 toc: X</string>
+    <string name="tut_crowns_tap_2">2 tocs: corona</string>
+    <string name="tut_crowns_tap_3">3 tocs: buit</string>
+    <string name="tut_crowns_s4_title">Resol-ho pas a pas</string>
+    <string name="tut_crowns_s4_body">L\'àrea taronja està tota a la fila de dalt, així que la corona de la fila de dalt ha de ser taronja. Després de cada corona, marca una X a la seva fila, la seva columna, el seu color i les caselles del voltant. Després busca una fila, columna o color amb només una casella lliure.</string>
+    <string name="tut_crowns_s5_title">Pistes i puntuació</string>
+    <string name="tut_crowns_s5_body">La pista col·loca una corona correcta o treu una d\'incorrecta. Puntues %1$d punts per cada fila del tauler, menys %2$d per cada pista. Un tauler de %3$d×%3$d resolt sense pistes puntua %4$d i aconsegueix 3 estrelles.</string>
 </resources>

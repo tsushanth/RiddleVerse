@@ -11,4 +11,32 @@
     <string name="tut_purchasing_instruction">يعرض كل لغز اشتراكاً: ما تدفعه وكم مرة. احسب تكلفته في سنة واحدة واضغط على المجموع المطابق. مثال: 10 شهرياً تساوي 10 × 12 = 120 في السنة.</string>
     <string name="tut_purchasing_tip">يومياً × 365، أسبوعياً × 52، شهرياً × 12، كل ثلاثة أشهر × 4. التلميحات تساعد لكنها تخفض نتيجتك.</string>
     <string name="starter_instruction">اضغط على رقم لملء المربع المميز. يجب أن يحتوي كل صف وعمود ومربع صغير على 1 و2 و3 و4.</string>
+    <string name="tut_cc_s1_title">شفرة ألوان سرية</string>
+    <string name="tut_cc_s1_body">شفرة من %1$d دبابيس ملونة مخفية (%2$d في الصعب). لكل لون أيضاً رمز خاص به. في السهل لا يتكرر أي لون، وفي المتوسط والصعب قد يظهر اللون أكثر من مرة.</string>
+    <string name="tut_cc_s2_title">خمّن</string>
+    <string name="tut_cc_s2_body">اضغط على خانة، ثم اضغط على لون لملئها. عندما تُملأ كل الدبابيس، اضغط تحقق.</string>
+    <string name="tut_cc_s3_title">اقرأ التغذية الراجعة</string>
+    <string name="tut_cc_s3_body">لنفترض أن الشفرة هي أزرق، أحمر، أخضر، بنفسجي، وأنت تخمّن أحمر، أزرق، أخضر، أصفر. الأخضر في مكانه الصحيح: %1$d دبوس داكن. الأحمر والأزرق موجودان في الشفرة لكن في أماكن أخرى: %2$d دبابيس فاتحة. الأصفر غير موجود في الشفرة.</string>
+    <string name="tut_cc_legend_dark">دبوس داكن: اللون صحيح والمكان صحيح</string>
+    <string name="tut_cc_legend_light">دبوس فاتح: اللون صحيح والمكان خاطئ</string>
+    <string name="tut_cc_legend_note">التغذية الراجعة تحسب الدبابيس، ولا تحدد أيها هي.</string>
+    <string name="tut_cc_secret_label">الشفرة السرية (مخفية في اللعبة)</string>
+    <string name="tut_cc_guess_label">تخمينك</string>
+    <string name="tut_cc_s4_title">استخدم الدلائل</string>
+    <string name="tut_cc_s4_body">بدّل الأحمر والأزرق، وجرّب البرتقالي في النهاية: %1$d دبابيس داكنة، لذا الدبوس الأخير وحده خاطئ. ضع البنفسجي هناك: %2$d دبابيس داكنة. تم كسر الشفرة في %3$d محاولات!</string>
+    <string name="tut_cc_s5_title">المحاولات والتلميح والنقاط</string>
+    <string name="tut_cc_s5_body">لديك %1$d محاولات. زر التلميح يُظهر لون دبوس واحد، مرة واحدة لكل لغز، ويكلّف %2$d نقطة. تحصل على %3$d نقطة إضافة إلى %4$d عن كل محاولة متبقية، لذا يحصل هذا المثال على %5$d نقطة.</string>
+    <string name="tut_crowns_s1_title">تاج واحد لكل صف وعمود ولون</string>
+    <string name="tut_crowns_s1_body">ضع تاجاً واحداً بالضبط في كل صف وكل عمود وكل منطقة ملونة. تحتاج هذه اللوحة إلى %1$d تيجان.</string>
+    <string name="tut_crowns_s2_title">التيجان لا تتلامس أبداً</string>
+    <string name="tut_crowns_s2_body">لا يجوز أن يتلامس تاجان، ولا حتى من الزاوية. التيجان التي تكسر قاعدة يكون لها إطار أحمر.</string>
+    <string name="tut_crowns_s3_title">اضغط للتعليم</string>
+    <string name="tut_crowns_s3_body">اضغط على المربع مرة لوضع X (لا يمكن أن يوضع تاج هناك)، ومرتين لوضع تاج، ومرة ثالثة لمسحه. تراجع يلغي آخر ضغطة لك.</string>
+    <string name="tut_crowns_tap_1">ضغطة واحدة: X</string>
+    <string name="tut_crowns_tap_2">ضغطتان: تاج</string>
+    <string name="tut_crowns_tap_3">3 ضغطات: فارغ</string>
+    <string name="tut_crowns_s4_title">احلّها خطوة بخطوة</string>
+    <string name="tut_crowns_s4_body">المنطقة البرتقالية تقع بالكامل في الصف العلوي، لذا يجب أن يكون تاج الصف العلوي برتقالياً. بعد كل تاج، ضع X في صفه وعموده ولونه والمربعات المحيطة به. ثم ابحث عن صف أو عمود أو لون لم يبقَ فيه سوى مربع واحد.</string>
+    <string name="tut_crowns_s5_title">التلميحات والنقاط</string>
+    <string name="tut_crowns_s5_body">التلميح يضع تاجاً صحيحاً، أو يزيل تاجاً خاطئاً. تحصل على %1$d نقطة عن كل صف في اللوحة، مطروحاً منها %2$d عن كل تلميح. لوحة %3$d×%3$d تُحل دون تلميحات تمنحك %4$d نقطة وثلاث نجوم.</string>
 </resources>
