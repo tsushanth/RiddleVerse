@@ -13,7 +13,12 @@ class PuzzleCompletionHandler(
 
     fun handlePuzzleCompletion(isCorrect: Boolean, inTime: Boolean = true, score: Int = 0) {
         Log.d(TAG, "🎯 Puzzle completed - correct: $isCorrect, inTime: $inTime")
-        PuzzleEvents.puzzleFinished(viewModel.getCurrentPuzzle(), viewModel.screenType.typeName, isCorrect, score)
+        // Trail: how many squares the finished line left uncovered (read here, taken by the view model below)
+        val trailUncovered = TrailCompletionNote.peek()
+        PuzzleEvents.puzzleFinished(
+            viewModel.getCurrentPuzzle(), viewModel.screenType.typeName, isCorrect, score,
+            mistakes = trailUncovered, reason = if ((trailUncovered ?: 0) > 0) TrailCompletionNote.REASON_UNCOVERED else null
+        )
 
         // Track answer in viewModel for ALL answers (correct AND incorrect)
         // This handles: media cleanup, timing, score, stats recording, streaks, analytics
