@@ -34,10 +34,20 @@ object RatingMoments {
     fun countsAsSuccess(isResult: Boolean, correctAnswers: Int, cutShort: Boolean): Boolean =
         isResult && correctAnswers > 0 && !cutShort
 
+    /**
+     * Any finished set, even one with no right answer, is a completed action for "Enjoying RiddleVerse?": a bad round is exactly
+     * when we want to hear from the player. A set that ended on a failure (cut short) is not. The review ask keeps [countsAsSuccess].
+     */
+    fun countsForEnjoy(isResult: Boolean, cutShort: Boolean): Boolean = isResult && !cutShort
+
     fun recordSolve(context: Context) {
         AppStartup.ensureRatingKit()
         RatingKit.recordSuccess(context)
-        // Same success moment counts towards "Enjoying RiddleVerse?" (3 sets on 3 days, or 5 sets).
+        recordEnjoyAction(context)
+    }
+
+    /** A completed action for "Enjoying RiddleVerse?" only (library rule: eligible after any finished action this session). */
+    fun recordEnjoyAction(context: Context) {
         com.kreativekoala.enjoy.Enjoy.recordSuccess(context)
     }
 

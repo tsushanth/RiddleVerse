@@ -5,9 +5,11 @@ import com.kreativekoala.enjoy.Enjoy
 import com.kreativekoala.riddleverse.lifecycle.FeedbackSignals
 
 /**
- * App glue for "Enjoying RiddleVerse?" (RatingKit-Android `:enjoy`). The module owns eligibility (3 good sets on 3 different
- * days, or 5 in total; once per install; never after an answer or two dismissals) and keeps apart from the Play review ask and
- * the WhatsNew card. This adds RiddleVerse's own "What kept you away?" check-in: one question per session either way.
+ * App glue for "Enjoying RiddleVerse?" (RatingKit-Android `:enjoy`). The module owns eligibility: after any finished set or
+ * first daily solve from the first one ([RatingMoments.recordSolve] / [RatingMoments.recordEnjoyAction]), only in a session that
+ * recorded one, at most once per session; Yes waits 14 days, No 3 days, a dismissal only until the next session. It keeps apart
+ * from the Play review ask and the WhatsNew card. This adds RiddleVerse's own "What kept you away?" check-in: one question per
+ * session either way.
  *
  * Called only from the calm moment of [AskForRatingWhenSettled] (result screens with no account nudge or reminder offer)
  * and the Home retry, always after `RatingKit.askIfPending`. The answer never decides whether Play's review card shows.

@@ -155,6 +155,11 @@ class DailyCompletionActivity : AppCompatActivity() {
             cutShort = intent.getBooleanExtra(RatingMoments.EXTRA_CUT_SHORT, false),
         )
         if (solveCounts) RatingMoments.recordSolve(this)
+        else if (savedInstanceState == null && RatingMoments.countsForEnjoy(
+                isResult = completionType is CompletionType.Success,
+                cutShort = intent.getBooleanExtra(RatingMoments.EXTRA_CUT_SHORT, false),
+            )
+        ) RatingMoments.recordEnjoyAction(this) // a finished set with no right answer: Enjoy only, never the review ask
         // The first good results give the review ask the screen: the reminder offer and the account nudge wait (RatingMoments.MAX_YIELDS).
         ratingFirst = savedInstanceState?.getBoolean(KEY_RATING_FIRST) ?: RatingMoments.takeReminderYield(this, solveCounts)
         offerReminder = solved && !ratingFirst && Retention.shouldOfferReminder(this)

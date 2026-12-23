@@ -34,4 +34,22 @@ class EnjoyPromptTest {
             assertTrue(p, Regex("[a-z0-9_]{1,40}").matches(p))
         }
     }
+
+    @Test fun everyFinishedSetIsAnEnjoyActionButOnlyGoodOnesAskForAReview() {
+        assertTrue(RatingMoments.countsForEnjoy(isResult = true, cutShort = false))
+        assertFalse(RatingMoments.countsForEnjoy(isResult = true, cutShort = true))
+        assertFalse(RatingMoments.countsForEnjoy(isResult = false, cutShort = false))
+        assertFalse(RatingMoments.countsAsSuccess(isResult = true, correctAnswers = 0, cutShort = false))
+        val completion = File(src, "DailyCompletionScreen.kt").readText()
+        assertTrue(completion.contains("if (solveCounts) RatingMoments.recordSolve(this)"))
+        assertTrue(completion.contains("RatingMoments.recordEnjoyAction(this)"))
+        val moments = File(src, "RatingMoments.kt").readText()
+        assertTrue(moments.contains("RatingKit.recordSuccess(context)\n        recordEnjoyAction(context)"))
+        assertTrue(File(src, "DailyPuzzleActivity.kt").readText().contains("RatingMoments.recordSolve(context)"))
+    }
+
+    @Test fun noEligibilityOverrides() {
+        val app = File(src, "MyApplication.kt").readText()
+        for (k in listOf("minSuccesses", "minDistinctDays", "totalSuccesses")) assertFalse(k, app.contains(k))
+    }
 }
