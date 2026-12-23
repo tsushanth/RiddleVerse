@@ -258,14 +258,12 @@ export default function PuzzlePage() {
           onUnreadable: (row) => reportWebFailure('puzzle-data:numbersequence', new Error('unreadable number sequence row skipped'), { puzzleId: row?.puzzleId }),
         })
       }
-      // Math Expression: the server has no rows for it (2026-12-22), so the page got its empty placeholder and the card was
-      // blank. A readable row whose answer checks out is played; otherwise an expression is generated for the chosen level.
-      if (typeMap[type] === 'mathexpression') {
-        const next = await loadNextPuzzle().catch(() => null)
-        return playableMathExpression(next, difficulty, {
-          onUnreadable: (row) => reportWebFailure('puzzle-data:mathexpression', new Error('unreadable math expression row skipped'), { puzzleId: row?.puzzleId }),
-        })
-      }
+      // Math Expression: the server has no rows and no generator for it (2026-12-22: the day set is [] at every level and
+      // /fetch-next-puzzle-ios answers 404), so the page got its empty placeholder and the card was blank. The expression is
+      // generated in the browser for the chosen level, with no server calls: those only returned nothing, logged a 404, and a
+      // slow reply for the previous level could land after the new one. If rows are ever stored, pass the row in here instead
+      // of null: playableMathExpression plays a row only when its answer checks out.
+      if (typeMap[type] === 'mathexpression') return playableMathExpression(null, difficulty)
       const next = await loadNextPuzzle()
       if (type === 'imagepuzzle') return withLevelGrid(next, difficulty)
       return next

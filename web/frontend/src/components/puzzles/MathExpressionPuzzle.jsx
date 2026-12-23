@@ -43,8 +43,9 @@ export default function MathExpressionPuzzle({ puzzle, onAnswer }) {
       </p>
 
       {/* Math expression display */}
-      <div className="bg-white/10 rounded-2xl p-6 text-center border border-white/15">
-        <p className="text-white text-2xl font-bold leading-relaxed font-mono">{question}</p>
+      {/* One line on phones too: a wrapped "((12 − 6) ÷ 3 +" / "8) × 5" reads as two expressions */}
+      <div className="bg-white/10 rounded-2xl px-3 py-5 sm:p-6 text-center border border-white/15 overflow-x-auto">
+        <p className="text-white text-lg sm:text-2xl font-bold leading-relaxed font-mono whitespace-nowrap">{question}</p>
       </div>
 
       {showHint && puzzle.hint && (
