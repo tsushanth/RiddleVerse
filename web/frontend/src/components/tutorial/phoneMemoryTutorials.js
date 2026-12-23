@@ -74,7 +74,7 @@ const pinball = {
   title: 'Pinball Physics',
   board: { kind: 'plain', rows: 3, cols: 3, cells: [blank, cell('⬇'), blank, cell('○'), cell('/'), cell('○'), blank, cell('○'), blank] },
   steps: [
-    { say: 'The board shows deflectors for a few seconds: here one slanted wall in the middle. Remember where each one is and which way it leans, because they hide before you answer.', focus: [4] },
+    { say: 'The board shows deflectors for a few seconds: here one slanted wall in the middle. On Easy they stay on the board. From Medium up they show for a few seconds with a countdown and then hide, so remember where each one is and which way it leans.', focus: [4] },
     {
       say: 'The arrow at the top marks where the ball comes in, moving down. A wall leaning like / turns a falling ball to the left, so it leaves at the left side. Tap that exit.',
       apply: { 4: blank },
