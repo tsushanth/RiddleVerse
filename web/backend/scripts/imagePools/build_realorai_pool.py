@@ -1,4 +1,4 @@
-"""Build the Real or AI pool (web/backend/data/imagePools/realorai.json + public/pool-images/realorai/*.jpg).
+"""Build the Real or AI pool (web/backend/data/imagePools/realorai.json + data/imagePools/images/realorai/*.jpg).
 
 Input: the stored Real or AI pairs (Pixabay photo + DALL-E variation, already in Supabase storage), downloaded to
 <work>/img/NNN_A.jpg / NNN_B.jpg with their puzzle JSON in <work>/items.json, and the visual QA verdicts
@@ -18,7 +18,7 @@ items = json.loads((work / 'items.json').read_text())
 verdicts = {v['n']: v for f in sorted(work.glob('verdict_*.json')) for v in json.loads(f.read_text())}
 groups = json.loads((work / 'groups.json').read_text())
 EXTRA_DROPS = {53: 'QA: coin flip (confidence 2, no clear tell)'}
-out_img = backend / 'public' / 'pool-images' / 'realorai'
+out_img = backend / 'data' / 'imagePools' / 'images' / 'realorai'
 out_img.mkdir(parents=True, exist_ok=True)
 SIZE = (960, 640)
 TIER = {'easy': 0, 'medium': 1, 'hard': 2}

@@ -399,6 +399,8 @@ app.get('/.well-known/assetlinks.json', (req, res) => {
 app.use(createPlayPagesRouter({ onHit: createPageHitRecorder({ getClient: () => supabase, limiter: createHitLimiter() }) }));
 
 // Static files
+// Pictures of the checked image game pools (services/imagePools.js); content-hashed or id-named, so they never change.
+app.use("/pool-images", express.static(path.join(__dirname, "data", "imagePools", "images"), { maxAge: "30d", immutable: true, fallthrough: false }));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(cors({ origin: "https://quiz-web-frontend.fly.dev" }));
 

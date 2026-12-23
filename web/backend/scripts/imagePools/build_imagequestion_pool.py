@@ -2,7 +2,7 @@
 
 Every scene is a list of objects (type, colour, position) drawn with iq_icons.py; every question's answer is computed
 from that list, so it is right by construction. Objects never overlap and stay inside the frame. Output:
-  web/backend/data/imagePools/imagequestion.json and web/backend/public/pool-images/imagequestion/<id>.webp
+  web/backend/data/imagePools/imagequestion.json and web/backend/data/imagePools/images/imagequestion/<id>.webp
   plus contact sheets (scene + questions + answers) in <work>/sheets for the visual check.
 usage: python3.13 build_imagequestion_pool.py <work dir> <repo web/backend dir> [easy medium hard counts]
 """
@@ -15,7 +15,7 @@ from iq_icons import ICONS, COLORS, INTRINSIC, plural
 work, backend = Path(sys.argv[1]), Path(sys.argv[2])
 counts = dict(zip(['easy', 'medium', 'hard'], map(int, sys.argv[3:6]))) if len(sys.argv) > 5 else {'easy': 160, 'medium': 150, 'hard': 110}
 W, H = 1024, 768
-out_img = backend / 'public' / 'pool-images' / 'imagequestion'; out_img.mkdir(parents=True, exist_ok=True)
+out_img = backend / 'data' / 'imagePools' / 'images' / 'imagequestion'; out_img.mkdir(parents=True, exist_ok=True)
 (work / 'sheets').mkdir(parents=True, exist_ok=True)
 
 THEMES = {

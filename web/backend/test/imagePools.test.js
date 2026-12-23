@@ -114,7 +114,7 @@ test('shipped pools: Real or AI pairs are well formed and their pictures exist',
         assert.ok(['image_a', 'image_b'].includes(it.answer.correctAnswer));
         assert.equal(it.answer.imageDetails[it.answer.correctAnswer].type, 'real');
         assert.match(it.question.description, /real photo/);
-        for (const k of ['imageA', 'imageB']) assert.ok(fs.existsSync(path.join(ROOT, 'public', it.question[k].url)), it.question[k].url);
+        for (const k of ['imageA', 'imageB']) assert.ok(fs.existsSync(path.join(ROOT, 'data', 'imagePools', 'images', it.question[k].url.replace('/pool-images/', ''))), it.question[k].url);
         for (const k of ['puzzleId', 'category', 'displayCategory', 'subjectName', 'instructions', 'expertClues', 'timeLimit']) assert.ok(k in it.question, k);
         // the clues shown before answering must not name the answer side
         assert.doesNotMatch(JSON.stringify(it.question.expertClues), /Image [AB]/);
@@ -126,7 +126,7 @@ test('shipped pools: every Image Questions answer is one of its options, exactly
     const data = loadPoolFile('imagequestion');
     assert.ok(data.items.length >= 300);
     for (const it of data.items) {
-        assert.ok(fs.existsSync(path.join(ROOT, 'public', it.question.imageUrl)), it.question.imageUrl);
+        assert.ok(fs.existsSync(path.join(ROOT, 'data', 'imagePools', 'images', it.question.imageUrl.replace('/pool-images/', ''))), it.question.imageUrl);
         assert.equal(it.question.totalQuestions, it.question.questions.length);
         for (const q of it.question.questions) {
             assert.equal(q.options.filter((o) => o === q.answer).length, 1, `${it.id}: ${q.question}`);

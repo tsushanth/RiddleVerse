@@ -1,7 +1,7 @@
 # Image game pools (built 2026-12-23)
 
 Checked, pre-built puzzles for the image games, served before the stored/live path. Code: `web/backend/services/imagePools.js`.
-Data: `web/backend/data/imagePools/<type>.json`. Pictures: `web/backend/public/pool-images/<type>/` (served by the backend at
+Data: `web/backend/data/imagePools/<type>.json`. Pictures: `web/backend/data/imagePools/images/<type>/` (served by the backend at
 `https://puzzleverseai.com/pool-images/...`). Build scripts: `web/backend/scripts/imagePools/`.
 
 | Game | Items | How checked |
