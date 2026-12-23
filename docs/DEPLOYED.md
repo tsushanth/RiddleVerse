@@ -1,5 +1,17 @@
 # Deployed releases (Play)
 
+## 2026-12-23 00:27 UTC Web: quiz-web-frontend v132 (PR #351, main f743bc5)
+- v131 -> v132 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main f743bc5, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAG4N5TFQEXZ4G8NQQ8JZY6P`. The deployed `web/` tree (420c48e) equals origin/main's at f743bc5. Frontend only. Live bundle `index-CnHpLfVv.js`.
+- #351, Letter Balloons (owner screenshot 12-22). The phone game is hangman with a balloon bunch and no letters on the balloons; the web keeps that. Fixes:
+  - **Layout:** the keyboard was below the fold at 1280x800 (bottom 847 px) and its last row sat under the tab bar at 390x844. The bunch and keys now size to the window, as on the phone, and Hint sits beside the status line. `Keyboard` has an optional `keyHeight`.
+  - **Levels:** Expert and Master were the same game as Hard (6 balloons). They now have 5 and 4 balloons, with long words. Easy, Medium and Hard keep 8/7/6.
+  - **Pops:** a wrong guess bursts the balloon (scale, rays, "POP!") and leaves a torn scrap instead of a faint "+".
+  - **Long words:** tiles shrink, so 13 letters fit a phone.
+  - **Console:** no more 404 from `/fetch-next-puzzle-ios/letterballoons` every round. The server has no rows, so rounds are made in the browser.
+- **Tests:** frontend `npm test` 780/780.
+- **Live check:** run at 5 levels x 1280x800, 1920x1080 and 390x844 (15 runs), with the keychain test account and score writes intercepted. Every run had a full win and a full loss. Each wrong guess popped a balloon and the counter went from N down to 0. The keyboard fit every time (765/800, 783/1080, 717/768 above the tab bar). A sample of 30 words all fit their categories. The game logged no console errors; the only error was the site-wide `/api/user/score` 404, which is not from this game. Screenshots: `~/Documents/reports/letterballoons-1222/live-v132/`.
+- **Rollback:** `flyctl releases rollback 131 -a quiz-web-frontend`.
+
 ## 2026-12-23 00:18 UTC Web: Pinball Physics fix shipped in quiz-web-frontend v130 (PR #349, main 46a0926; v130 deployed from main c57028b)
 - No separate deploy. #349 was squash-merged to main as 46a0926. mathexpression-agent's v130 deploy (image `deployment-01MAG3YXAVDADT137PFZQH6RAD`, from a clean worktree at c57028b, which includes 46a0926) shipped it, under `/tmp/quiz-web-deploy.lock`. Its `web/` tree (4ee49e6) equalled origin/main's. Still live in v131/v132: bundle `index-CnHpLfVv.js` has the new strings.
 - **Owner report:** /puzzle/pinballdeflector "is not working": Easy, an empty 4x4 grid, an oval exit and a pill-shaped ball.
