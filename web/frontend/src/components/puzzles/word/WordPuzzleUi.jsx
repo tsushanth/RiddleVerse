@@ -176,7 +176,9 @@ export function usePhysicalKeys(handler, enabled = true) {
 
 const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
 
-export function Keyboard({ keyStates = {}, onLetter, onDelete, onEnter, enterLabel = 'ENTER', showActions = true }) {
+/** keyHeight (px, optional) overrides the default 48px key height, for games that shrink the keys to fit the screen. */
+export function Keyboard({ keyStates = {}, onLetter, onDelete, onEnter, enterLabel = 'ENTER', showActions = true, keyHeight }) {
+  const keyStyle = keyHeight ? { height: keyHeight } : undefined
   const keyCls = (c) => {
     const st = keyStates[c]
     return st ? TILE_COLORS[st] : 'bg-white/20 border-white/20 text-white hover:bg-white/30'
@@ -190,20 +192,20 @@ export function Keyboard({ keyStates = {}, onLetter, onDelete, onEnter, enterLab
       {ROWS.map((row, ri) => (
         <div key={row} className="flex justify-center gap-1">
           {ri === 2 && showActions && (
-            <button type="button" data-wordkey="1" onClick={onEnter} aria-label={enterLabel === 'ENTER' ? 'Enter' : enterLabel}
+            <button type="button" data-wordkey="1" onClick={onEnter} aria-label={enterLabel === 'ENTER' ? 'Enter' : enterLabel} style={keyStyle}
               className="flex-[1.6] min-w-0 h-12 rounded-md bg-white/30 border border-white/30 text-white text-xs font-bold touch-manipulation">
               {enterLabel}
             </button>
           )}
           {[...row].map((c) => (
-            <button key={c} type="button" data-wordkey="1" onClick={() => onLetter(c)} aria-label={label(c)}
+            <button key={c} type="button" data-wordkey="1" onClick={() => onLetter(c)} aria-label={label(c)} style={keyStyle}
               className={`flex-1 min-w-0 h-12 rounded-md border text-sm font-bold touch-manipulation ${keyCls(c)}`}>
               {c.toUpperCase()}
               {keyStates[c] && <span aria-hidden="true" className="ml-0.5 text-[9px] align-top">{GLYPH[keyStates[c]]}</span>}
             </button>
           ))}
           {ri === 2 && showActions && (
-            <button type="button" data-wordkey="1" onClick={onDelete} aria-label="Delete"
+            <button type="button" data-wordkey="1" onClick={onDelete} aria-label="Delete" style={keyStyle}
               className="flex-[1.6] min-w-0 h-12 rounded-md bg-white/30 border border-white/30 text-white text-base font-bold touch-manipulation">
               {'⌫'}
             </button>

@@ -47,3 +47,16 @@ test('generation deterministic; lives per difficulty', () => {
   }
   assert.ok(cats.size >= 10)
 })
+test('five levels: Expert and Master use long words with fewer balloons than Hard', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(lb.lives), [8, 7, 6, 5, 4])
+  assert.deepEqual(['Easy', 'medium', 'HARD', 'expert', 'Master'].map(lb.lives), [8, 7, 6, 5, 4])
+  assert.equal(lb.levelName(undefined), 'medium'); assert.equal(lb.levelName('9'), 'medium')
+  for (const [lv, t] of [[1, 'easy'], [2, 'medium'], [3, 'hard'], [4, 'hard'], [5, 'hard']]) {
+    for (let i = 0; i < 60; i++) {
+      const p = lb.generate(lv, i * 7919 + lv)
+      assert.equal(lb.tier(p.word), t, `${lv} ${p.word}`)
+      assert.ok(lb.CATEGORIES[p.category].includes(p.word))
+      assert.equal(p.lives, lb.lives(lv))
+    }
+  }
+})
