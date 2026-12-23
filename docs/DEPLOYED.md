@@ -1,5 +1,23 @@
 # Deployed releases (Play)
 
+## 2026-12-23 00:12 UTC Web: quiz-web-frontend v129 (PR #347, main 231c773)
+- v128 -> v129 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 231c773, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAG3J81SMJCZAP9ZM2CF0FCS`. The deployed `web/` tree (4e8e873) equals origin/main's at 231c773. `git log 4197907..231c773 -- web` holds only #347. Frontend only. Live bundle `index-CtrCP3ad.js`. main later moved to 46a0926 (#349 Pinball), which is not in v129.
+- #347, Color Shape Match themes. There is a picker in the board's header row: Shapes (default, unchanged), Animals, Fruits & Food, Vehicles, Space, Sea Creatures, Sports, Weather and Bugs.
+  - Each theme maps the six shapes to six emoji by index, so matching (colour plus symbol) is unchanged. On emoji themes the colour is a 4px ring with a tinted disc behind the emoji.
+  - The choice is saved in localStorage `rv_colorshape_theme`, and `?theme=<id>` overrides it. Picking a theme rewrites the URL so the link can be shared.
+  - Cards have aria-labels ("Red elephant", "..., matched", "Card 3, hidden").
+  - The game's existing analytics events carry `theme`.
+  - Fix in the same PR: the page passes levels 1-5, but the generator only knew 'easy'/'hard', so every level was 4x4. Now Easy is 3x3, Medium 4x4, and Hard/Expert/Master 5x5.
+  - Frontend `npm test`: 770/771. The one failure needs an `android/` fixture, which is not in the sparse checkout.
+- **Live check:** headless Chrome on puzzleverseai.com, all 9 themes × Easy/Hard × 1280x800, 1920x1080 and 390x844 (54 runs). The session was a fake browser-only Firebase user, with POSTs and analytics blocked, so 0 writes and 0 events.
+  - All 54 won, and every board was fully on screen with no page scroll. Lowest board edge: 5x5 at 730 of 800 px on desktop and 612 of 844 px on phone.
+  - The picker matched `?theme`, the labels were right, and a theme picked in the dropdown survived a reload.
+  - 0 page errors. The remaining console errors were the test's blocked requests, 404 `/api/user/score` for the fake uid, and the existing 404 from `/fetch-next-puzzle-ios/colorshapematching` (it has no stored rows; this was already true on v128).
+  - Before merge, the same matrix plus Medium passed on a local build: 60/60.
+  - Screenshots: `~/Documents/reports/colorshape-themes-1222/`.
+- **Known limit:** `/puzzle/*` needs sign-in. A logged-out visitor who opens a `?theme=` link lands on /welcome, and the parameter is lost.
+- **Rollback:** `flyctl releases rollback 128 -a quiz-web-frontend`.
+
 ## 2026-12-22 17:05 UTC Web: quiz-web-frontend v128 (PR #342, main 4197907)
 - v127 -> v128 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 4197907, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAFBK00H6748ZM441MD3F68V`. The deployed `web/` tree (b2cad74) equals origin/main's at 4197907. `git log f7d9c73..4197907 -- web` holds only #342. Frontend data only (scenePoints.js). Live bundle `index-Jryhpcj1.js`.
 - #342 adds 304 new Find Object pictures: Medium 137 and Hard 167. The web now has Find Object Medium 148 and Hard 169 pictures, up from 11 and 2.
