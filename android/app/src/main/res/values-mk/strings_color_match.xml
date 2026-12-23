@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Дали зборот ја именува бојата на обликот?</string>
+    <string name="csm_reminder">Прочитај го зборот. Не обрнувај внимание на бојата на буквите.</string>
+    <string name="csm_correct">Точно</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Зборот вели %1$s, а обликот е %2$s, па одговорот беше %3$s.</string>
+    <string name="csm_ink_hint">Гледај што вели зборот, а не во која боја е напишан.</string>
+    <string name="csm_no">НЕ</string>
+    <string name="csm_tutorial_rule">Над обоен облик се појавува име на боја. Дали ЗБОРОТ ја именува бојата на обликот? Допри ДА или НЕ. Бојата на буквите е замка, затоа не обрнувај внимание на неа.</string>
+    <string name="csm_tutorial_yes">Пример за ДА: зборот BLUE, напишан со црвено, над син облик. Зборот вели сино и обликот е син.</string>
+    <string name="csm_tutorial_no">Пример за НЕ: зборот GREEN, напишан со црвено, над црвен облик. Бојата на буквите одговара на обликот, но зборот вели зелено.</string>
+</resources>

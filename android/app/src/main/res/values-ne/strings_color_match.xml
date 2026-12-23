@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">के शब्दले आकारको रङ बताउँछ?</string>
+    <string name="csm_reminder">शब्द पढ्नुहोस्। यसको मसीको रङलाई बेवास्ता गर्नुहोस्।</string>
+    <string name="csm_correct">सही</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">शब्दले %1$s भन्छ र आकार %2$s छ, त्यसैले उत्तर %3$s थियो।</string>
+    <string name="csm_ink_hint">शब्दले के भन्छ त्यो हेर्नुहोस्, कुन रङमा छापिएको छ त्यो होइन।</string>
+    <string name="csm_no">होइन</string>
+    <string name="csm_tutorial_rule">रङीन आकारमाथि एउटा रङको नाम देखिन्छ। के शब्दले आकारको रङ बताउँछ? हो वा होइन थिच्नुहोस्। शब्द छापिएको मसीको रङ एउटा पासो हो, त्यसैले त्यसलाई बेवास्ता गर्नुहोस्।</string>
+    <string name="csm_tutorial_yes">हो को उदाहरण: रातो मसीमा छापिएको BLUE शब्द, निलो आकारमाथि। शब्दले निलो भन्छ र आकार निलो छ।</string>
+    <string name="csm_tutorial_no">होइन को उदाहरण: रातो मसीमा छापिएको GREEN शब्द, रातो आकारमाथि। मसी आकारसँग मिल्छ, तर शब्दले हरियो भन्छ।</string>
+</resources>

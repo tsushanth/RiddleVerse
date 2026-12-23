@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Le mot indique-t-il la couleur de la forme ?</string>
+    <string name="csm_reminder">Lis le mot. Ignore la couleur de l\'encre.</string>
+    <string name="csm_correct">Correct</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Le mot dit %1$s et la forme est %2$s, donc la réponse était %3$s.</string>
+    <string name="csm_ink_hint">Fie-toi à ce que dit le mot, pas à la couleur dans laquelle il est écrit.</string>
+    <string name="csm_no">NON</string>
+    <string name="csm_tutorial_rule">Un nom de couleur apparaît au-dessus d\'une forme colorée. Le MOT indique-t-il la couleur de la forme ? Touche OUI ou NON. La couleur de l\'encre est un piège, alors ignore-la.</string>
+    <string name="csm_tutorial_yes">Exemple de OUI : le mot BLUE, écrit en rouge, au-dessus d\'une forme bleue. Le mot dit bleu et la forme est bleue.</string>
+    <string name="csm_tutorial_no">Exemple de NON : le mot GREEN, écrit en rouge, au-dessus d\'une forme rouge. L\'encre correspond à la forme, mais le mot dit vert.</string>
+</resources>

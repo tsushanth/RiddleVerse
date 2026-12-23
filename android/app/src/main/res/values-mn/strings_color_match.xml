@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Үг дүрсийн өнгийг нэрлэж байна уу?</string>
+    <string name="csm_reminder">Үгийг унш. Үсгийн өнгийг бүү тоо.</string>
+    <string name="csm_correct">Зөв</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Үг %1$s гэж байна, дүрс %2$s байна, тиймээс хариулт %3$s байсан.</string>
+    <string name="csm_ink_hint">Үг юу гэж байгааг хар, ямар өнгөөр бичигдсэнийг биш.</string>
+    <string name="csm_no">ҮГҮЙ</string>
+    <string name="csm_tutorial_rule">Өнгөт дүрсийн дээр өнгөний нэр гарч ирнэ. ҮГ дүрсийн өнгийг нэрлэж байна уу? ТИЙМ эсвэл ҮГҮЙ дар. Үсгийн өнгө бол урхи, тиймээс бүү тоо.</string>
+    <string name="csm_tutorial_yes">ТИЙМ жишээ: улаан өнгөөр бичсэн BLUE үг цэнхэр дүрсийн дээр. Үг цэнхэр гэж байна, дүрс цэнхэр.</string>
+    <string name="csm_tutorial_no">ҮГҮЙ жишээ: улаан өнгөөр бичсэн GREEN үг улаан дүрсийн дээр. Үсгийн өнгө дүрстэй таарч байгаа ч үг ногоон гэж байна.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Sier ordet fargen på figuren?</string>
+    <string name="csm_reminder">Les ordet. Se bort fra fargen på bokstavene.</string>
+    <string name="csm_correct">Riktig</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Ordet sier %1$s og figuren er %2$s, så svaret var %3$s.</string>
+    <string name="csm_ink_hint">Gå etter hva ordet sier, ikke fargen det er skrevet i.</string>
+    <string name="csm_no">NEI</string>
+    <string name="csm_tutorial_rule">Et fargeord vises over en farget figur. Sier ORDET fargen på figuren? Trykk JA eller NEI. Fargen ordet er skrevet i, er en felle, så se bort fra den.</string>
+    <string name="csm_tutorial_yes">JA-eksempel: ordet BLUE, skrevet i rødt, over en blå figur. Ordet sier blå, og figuren er blå.</string>
+    <string name="csm_tutorial_no">NEI-eksempel: ordet GREEN, skrevet i rødt, over en rød figur. Fargen passer med figuren, men ordet sier grønn.</string>
+</resources>

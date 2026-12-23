@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Cuvântul numește culoarea formei?</string>
+    <string name="csm_reminder">Citește cuvântul. Ignoră culoarea literelor.</string>
+    <string name="csm_correct">Corect</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Cuvântul spune %1$s, iar forma este %2$s, deci răspunsul era %3$s.</string>
+    <string name="csm_ink_hint">Ține cont de ce spune cuvântul, nu de culoarea în care e scris.</string>
+    <string name="csm_no">NU</string>
+    <string name="csm_tutorial_rule">Deasupra unei forme colorate apare numele unei culori. CUVÂNTUL numește culoarea formei? Atinge DA sau NU. Culoarea literelor este o capcană, așa că ignor-o.</string>
+    <string name="csm_tutorial_yes">Exemplu de DA: cuvântul BLUE, scris cu roșu, deasupra unei forme albastre. Cuvântul spune albastru și forma este albastră.</string>
+    <string name="csm_tutorial_no">Exemplu de NU: cuvântul GREEN, scris cu roșu, deasupra unei forme roșii. Culoarea literelor se potrivește cu forma, dar cuvântul spune verde.</string>
+</resources>

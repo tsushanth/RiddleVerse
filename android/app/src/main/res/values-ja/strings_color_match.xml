@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">文字は図形の色を表していますか？</string>
+    <string name="csm_reminder">文字を読み、文字の色は無視してください。</string>
+    <string name="csm_correct">正解</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">文字は %1$s、図形は %2$s なので、答えは %3$s でした。</string>
+    <string name="csm_ink_hint">文字の色ではなく、何と書いてあるかで判断してください。</string>
+    <string name="csm_no">いいえ</string>
+    <string name="csm_tutorial_rule">色のついた図形の上に色の名前が表示されます。その文字は図形の色を表していますか？「はい」か「いいえ」をタップしてください。文字の色はひっかけなので無視してください。</string>
+    <string name="csm_tutorial_yes">「はい」の例：赤い文字の BLUE の下に青い図形。文字は青を表し、図形も青です。</string>
+    <string name="csm_tutorial_no">「いいえ」の例：赤い文字の GREEN の下に赤い図形。文字の色は図形と同じですが、文字は緑を表しています。</string>
+</resources>

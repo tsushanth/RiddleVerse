@@ -6,6 +6,8 @@ import android.util.Log
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -86,8 +88,13 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     var gameCompleted by remember { mutableStateOf(false) }
     var gameStarted by remember { mutableStateOf(true) }
     var showFeedback by remember { mutableStateOf(false) }
-    var feedbackMessage by remember { mutableStateOf("") }
-    var feedbackColor by remember { mutableStateOf(Color.Red) }
+    // What the last answer was, so the feedback card can say what happened (210: the card used to be empty).
+    var lastAnswer by remember { mutableStateOf<ColorMatchAnswer?>(null) }
+    // Per-game telemetry (210): wrong answers, and how many of them followed the ink instead of the word.
+    var wrongAnswers by remember { mutableStateOf(0) }
+    var inkTrapMisses by remember { mutableStateOf(0) }
+    val reportResult = LocalPuzzleResult.current
+    var resultReported by remember { mutableStateOf(false) }
     var currentStreak by remember { mutableStateOf(0) }
     var gamesPlayedThisSession by remember { mutableStateOf(0) }
 
@@ -103,6 +110,15 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     var sessionStartTime by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var correctAnswers by remember { mutableStateOf(0) }
     var totalAnswers by remember { mutableStateOf(0) }
+
+    /** Ends the game: reports the result once, the moment it is known (with wrong answers and ink traps), then hands over. */
+    fun finishGame(success: Boolean) {
+        if (!resultReported) {
+            resultReported = true
+            reportResult(success, totalScore, wrongAnswers, colorMatchInkTrapReason(inkTrapMisses))
+        }
+        onGameComplete(success, totalScore)
+    }
 
 
 
@@ -232,6 +248,9 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
         val timeSpent = System.currentTimeMillis() - challengeStartTime
         val isCorrect = isColorMatchAnswerRight(currentChallenge, userAnsweredYes)
 
+        val answer = ColorMatchAnswer.of(currentChallenge, userAnsweredYes)
+        lastAnswer = answer
+
         totalAnswers++
         if (isCorrect) {
             correctAnswers++
@@ -241,6 +260,8 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
         } else {
             currentStreak = 0
             currentHearts = maxOf(0, currentHearts - 1)
+            wrongAnswers++
+            if (answer.inkTrap) inkTrapMisses++
         }
 
         recordPerformance(isCorrect, timeSpent)
@@ -267,7 +288,7 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
             currentDifficulty = currentDifficultyLevel
         ) { result ->
             sessionResult = result
-            onGameComplete(challengeNumber > totalChallenges, totalScore)
+            finishGame(challengeNumber > totalChallenges)
         }
     }
 
@@ -276,15 +297,16 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
     // Auto-advance effect after showing feedback
     LaunchedEffect(showFeedback) {
         if (showFeedback) {
-            delay(1500L)
+            // A wrong answer stays up longer (2.5 s) so its explanation can be read (210).
+            delay(colorMatchFeedbackMs(lastAnswer?.correct != false))
             showFeedback = false
 
             if (currentHearts == 0) {
                 gameCompleted = true
-                onGameComplete(false, totalScore)
+                finishGame(false)
             } else if (challengeNumber >= totalChallenges) {
                 gameCompleted = true
-                onGameComplete(true, totalScore)
+                finishGame(true)
             } else {
                 challengeNumber++
                 currentChallenge = generateAdaptiveChallenge(adaptiveConfig, recentMatches)
@@ -294,7 +316,7 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
         }
     }
 
-    // Timer countdown. It stops during the 1.5 s answer feedback: on Expert, 20 feedback pauses alone were the whole
+    // Timer countdown. It stops during the answer feedback (1.5 s, or 2.5 s after a wrong answer): on Expert, 20 feedback pauses alone were the whole
     // 30 s, so the level could not be finished (fixed in 206).
     LaunchedEffect(gameStarted, isPaused, gameCompleted, showFeedback) {
         if (colorMatchClockRuns(gameStarted, isPaused, gameCompleted, showFeedback)) {
@@ -325,16 +347,31 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
                 }
 
                 gameCompleted = true
-                onGameComplete(false, totalScore)
+                finishGame(false)
             }
         }
     }
 
-    Column(
+    // Fits every phone (210): everything above the answer row scrolls, and the YES/NO row (or the feedback card) is
+    // pinned at the bottom, so large fonts, split screen and short phones can never push the buttons off screen.
+    // The shape box also shrinks on short windows.
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .background(RvSurface)
+    ) {
+    val shapeBox = colorMatchShapeBoxDp(maxHeight.value).dp
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
             .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Enhanced header with adaptive difficulty info
@@ -432,18 +469,25 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
             trackColor = RvOutline
         )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(if (shapeBox < 200.dp) 16.dp else 32.dp))
 
-        // Instructions
+        // Instructions: the real rule, plus the reminder that the ink is a decoy (210)
         Text(
-            text = "Does the text meaning match the shape color?",
+            text = stringResource(R.string.csm_question),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             color = RvInk
         )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.csm_reminder),
+            fontSize = 14.sp,
+            textAlign = TextAlign.Center,
+            color = RvInkSoft
+        )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(if (shapeBox < 200.dp) 16.dp else 32.dp))
 
         // Color name text (if present)
         currentChallenge.colorNameText?.let { colorText ->
@@ -458,22 +502,23 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
             Spacer(modifier = Modifier.height(24.dp))
         }
 
-        // Shape display
+        // Shape display (200 dp on tall windows, smaller on short ones)
         Box(
             modifier = Modifier
-                .size(200.dp)
+                .size(shapeBox)
                 .background(RvSurfaceRaised, RoundedCornerShape(16.dp))
-                .padding(32.dp),
+                .padding(shapeBox * 0.16f),
             contentAlignment = Alignment.Center
         ) {
             ShapeDisplay(
                 shapeType = currentChallenge.shapeType,
                 color = currentChallenge.shapeColor,
-                modifier = Modifier.size(120.dp)
+                modifier = Modifier.size(shapeBox * 0.6f)
             )
         }
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(16.dp))
+    }
 
         // Answer buttons
         if (!showFeedback) {
@@ -499,7 +544,7 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
                         Text("✗", fontSize = 24.sp, color = RvInk)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "NO",
+                            text = stringResource(R.string.csm_no),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = RvInk
@@ -537,12 +582,26 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
             }
         }
 
-        // Feedback display
+        // Feedback display: says what happened (210)
         if (showFeedback) {
+            val answer = lastAnswer
+            val feedbackColor = if (answer?.correct != false) RvSuccess else RvError
+            val feedbackMessage = when {
+                answer == null || answer.correct -> stringResource(R.string.csm_correct)
+                else -> {
+                    val explain = stringResource(
+                        R.string.csm_wrong_explain,
+                        answer.word,
+                        answer.shapeColorName,
+                        stringResource(if (answer.rightAnswerYes) R.string.yes else R.string.csm_no)
+                    )
+                    if (answer.inkTrap) explain + "\n" + stringResource(R.string.csm_ink_hint) else explain
+                }
+            }
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(100.dp),
+                    .heightIn(min = 100.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = feedbackColor.copy(alpha = 0.1f)
                 ),
@@ -550,14 +609,14 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
             ) {
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
                         .padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
                         text = feedbackMessage,
-                        fontSize = 18.sp,
+                        fontSize = if (answer?.correct != false) 18.sp else 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = feedbackColor,
                         textAlign = TextAlign.Center
@@ -572,7 +631,8 @@ fun AdaptiveColorShapeMatchingPuzzleScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
+    }
     }
 }
 
@@ -775,6 +835,48 @@ internal val COLOR_MATCH_SIMILAR: Map<String, List<String>> = mapOf(
 
 /** At most this many YES (or NO) answers in a row, so a short game never turns into all matches or all no-matches. */
 internal const val COLOR_MATCH_MAX_RUN = 3
+
+/**
+ * One answer, for the feedback card and telemetry. [inkTrap]: the answer was wrong and matches what the INK says
+ * (the ink matched the shape but the word did not, or the reverse), i.e. the player went by the ink.
+ */
+internal data class ColorMatchAnswer(
+    val correct: Boolean,
+    val rightAnswerYes: Boolean,
+    val word: String,
+    val shapeColorName: String,
+    val inkTrap: Boolean
+) {
+    companion object {
+        fun of(challenge: ColorShapeChallenge, saidYes: Boolean): ColorMatchAnswer {
+            val correct = isColorMatchAnswerRight(challenge, saidYes)
+            val inkMatchesShape = challenge.colorNameFontColor == challenge.shapeColor
+            return ColorMatchAnswer(
+                correct = correct,
+                rightAnswerYes = challenge.isCorrectMatch,
+                word = challenge.colorNameText.orEmpty(),
+                shapeColorName = colorMatchName(challenge.shapeColor),
+                inkTrap = !correct && inkMatchesShape != challenge.isCorrectMatch
+            )
+        }
+    }
+}
+
+/** The on-screen name of one of the game's colours (the same words the game shows). */
+internal fun colorMatchName(color: Color): String = COLOR_MATCH_COLORS.firstOrNull { it.first == color }?.second.orEmpty()
+
+/** Feedback time: 1.5 s after a right answer, 2.5 s after a wrong one so the explanation can be read. */
+internal fun colorMatchFeedbackMs(correct: Boolean): Long = if (correct) 1500L else 2500L
+
+/** Shape box side in dp for a window [heightDp] tall: 200 on tall windows, down to 96 on very short ones. */
+internal fun colorMatchShapeBoxDp(heightDp: Float): Float = (heightDp * 0.28f).coerceIn(96f, 200f)
+
+/**
+ * Reason code on the game's complete/fail event: "ink_trap_N" when N (1..99) wrong answers followed the ink colour
+ * instead of the word, null when none did. A fixed format, never free text.
+ */
+internal fun colorMatchInkTrapReason(inkTrapMisses: Int): String? =
+    if (inkTrapMisses <= 0) null else "ink_trap_${inkTrapMisses.coerceAtMost(99)}"
 
 /** YES is right exactly when the word names the shape's colour; the word's ink does not matter. */
 internal fun isColorMatchAnswerRight(challenge: ColorShapeChallenge, saidYes: Boolean): Boolean =

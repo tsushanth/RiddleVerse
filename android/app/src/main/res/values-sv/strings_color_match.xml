@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Säger ordet formens färg?</string>
+    <string name="csm_reminder">Läs ordet. Strunta i textens färg.</string>
+    <string name="csm_correct">Rätt</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Ordet säger %1$s och formen är %2$s, så svaret var %3$s.</string>
+    <string name="csm_ink_hint">Gå efter vad ordet säger, inte färgen det är skrivet i.</string>
+    <string name="csm_no">NEJ</string>
+    <string name="csm_tutorial_rule">Ett färgord visas ovanför en färgad form. Säger ORDET formens färg? Tryck JA eller NEJ. Färgen ordet är skrivet i är en fälla, så strunta i den.</string>
+    <string name="csm_tutorial_yes">JA-exempel: ordet BLUE, skrivet i rött, ovanför en blå form. Ordet säger blå och formen är blå.</string>
+    <string name="csm_tutorial_no">NEJ-exempel: ordet GREEN, skrivet i rött, ovanför en röd form. Färgen matchar formen, men ordet säger grön.</string>
+</resources>

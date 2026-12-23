@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Czy słowo nazywa kolor kształtu?</string>
+    <string name="csm_reminder">Przeczytaj słowo. Nie patrz na kolor liter.</string>
+    <string name="csm_correct">Dobrze</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Słowo mówi %1$s, a kształt jest %2$s, więc odpowiedź to %3$s.</string>
+    <string name="csm_ink_hint">Kieruj się tym, co mówi słowo, a nie kolorem, którym jest napisane.</string>
+    <string name="csm_no">NIE</string>
+    <string name="csm_tutorial_rule">Nad kolorowym kształtem pojawia się nazwa koloru. Czy SŁOWO nazywa kolor kształtu? Dotknij TAK lub NIE. Kolor liter to pułapka, więc go ignoruj.</string>
+    <string name="csm_tutorial_yes">Przykład TAK: słowo BLUE napisane na czerwono nad niebieskim kształtem. Słowo mówi niebieski i kształt jest niebieski.</string>
+    <string name="csm_tutorial_no">Przykład NIE: słowo GREEN napisane na czerwono nad czerwonym kształtem. Kolor liter pasuje do kształtu, ale słowo mówi zielony.</string>
+</resources>

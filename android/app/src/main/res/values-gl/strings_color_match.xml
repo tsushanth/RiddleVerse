@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">A palabra nomea a cor da forma?</string>
+    <string name="csm_reminder">Le a palabra. Ignora a cor da tinta.</string>
+    <string name="csm_correct">Correcto</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">A palabra di %1$s e a forma é %2$s, así que a resposta era %3$s.</string>
+    <string name="csm_ink_hint">Fíxate no que di a palabra, non na cor na que está escrita.</string>
+    <string name="csm_no">NON</string>
+    <string name="csm_tutorial_rule">Aparece unha palabra de cor sobre unha forma de cor. A PALABRA nomea a cor da forma? Toca SI ou NON. A cor da tinta é unha trampa, así que ignóraa.</string>
+    <string name="csm_tutorial_yes">Exemplo de SI: a palabra BLUE, escrita en vermello, sobre unha forma azul. A palabra di azul e a forma é azul.</string>
+    <string name="csm_tutorial_no">Exemplo de NON: a palabra GREEN, escrita en vermello, sobre unha forma vermella. A tinta coincide coa forma, pero a palabra di verde.</string>
+</resources>

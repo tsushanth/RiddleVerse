@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Ці называе слова колер фігуры?</string>
+    <string name="csm_reminder">Чытай слова. Не зважай на колер літар.</string>
+    <string name="csm_correct">Правільна</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Слова кажа %1$s, а фігура %2$s, таму адказ быў %3$s.</string>
+    <string name="csm_ink_hint">Глядзі, што кажа слова, а не якім колерам яно надрукавана.</string>
+    <string name="csm_no">НЕ</string>
+    <string name="csm_tutorial_rule">Над каляровай фігурай з\'яўляецца назва колеру. Ці называе СЛОВА колер фігуры? Націсні ТАК або НЕ. Колер, якім надрукавана слова, — пастка, не зважай на яго.</string>
+    <string name="csm_tutorial_yes">Прыклад ТАК: слова BLUE чырвонымі літарамі над сіняй фігурай. Слова кажа «сіні», і фігура сіняя.</string>
+    <string name="csm_tutorial_no">Прыклад НЕ: слова GREEN чырвонымі літарамі над чырвонай фігурай. Колер літар супадае з фігурай, але слова кажа «зялёны».</string>
+</resources>

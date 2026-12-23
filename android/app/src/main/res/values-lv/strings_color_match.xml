@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Vai vārds nosauc figūras krāsu?</string>
+    <string name="csm_reminder">Izlasi vārdu. Neskaties uz burtu krāsu.</string>
+    <string name="csm_correct">Pareizi</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Vārds saka %1$s, un figūra ir %2$s, tāpēc atbilde bija %3$s.</string>
+    <string name="csm_ink_hint">Skaties, ko saka vārds, nevis kādā krāsā tas ir uzrakstīts.</string>
+    <string name="csm_no">NĒ</string>
+    <string name="csm_tutorial_rule">Virs krāsainas figūras parādās krāsas nosaukums. Vai VĀRDS nosauc figūras krāsu? Pieskaries JĀ vai NĒ. Burtu krāsa ir slazds, tāpēc neņem to vērā.</string>
+    <string name="csm_tutorial_yes">JĀ piemērs: vārds BLUE, uzrakstīts sarkanā krāsā, virs zilas figūras. Vārds saka zils, un figūra ir zila.</string>
+    <string name="csm_tutorial_no">NĒ piemērs: vārds GREEN, uzrakstīts sarkanā krāsā, virs sarkanas figūras. Burtu krāsa sakrīt ar figūru, bet vārds saka zaļš.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">La parola indica il colore della forma?</string>
+    <string name="csm_reminder">Leggi la parola. Ignora il colore dell\'inchiostro.</string>
+    <string name="csm_correct">Corretto</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">La parola dice %1$s e la forma è %2$s, quindi la risposta era %3$s.</string>
+    <string name="csm_ink_hint">Basati su ciò che dice la parola, non sul colore in cui è scritta.</string>
+    <string name="csm_no">NO</string>
+    <string name="csm_tutorial_rule">Sopra una forma colorata appare il nome di un colore. La PAROLA indica il colore della forma? Tocca SÌ o NO. Il colore dell\'inchiostro è una trappola, quindi ignoralo.</string>
+    <string name="csm_tutorial_yes">Esempio di SÌ: la parola BLUE, scritta in rosso, sopra una forma blu. La parola dice blu e la forma è blu.</string>
+    <string name="csm_tutorial_no">Esempio di NO: la parola GREEN, scritta in rosso, sopra una forma rossa. L\'inchiostro corrisponde alla forma, ma la parola dice verde.</string>
+</resources>

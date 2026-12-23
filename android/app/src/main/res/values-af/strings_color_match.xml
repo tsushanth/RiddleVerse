@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Benoem die woord die vorm se kleur?</string>
+    <string name="csm_reminder">Lees die woord. Ignoreer sy inkkleur.</string>
+    <string name="csm_correct">Korrek</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Die woord sê %1$s en die vorm is %2$s, so die antwoord was %3$s.</string>
+    <string name="csm_ink_hint">Gaan volgens wat die woord sê, nie die kleur waarin dit gedruk is nie.</string>
+    <string name="csm_no">NEE</string>
+    <string name="csm_tutorial_rule">\'n Kleurwoord verskyn bo \'n gekleurde vorm. Benoem die WOORD die vorm se kleur? Tik JA of NEE. Die ink waarin die woord gedruk is, is \'n strik, so ignoreer dit.</string>
+    <string name="csm_tutorial_yes">JA-voorbeeld: die woord BLUE, in rooi ink gedruk, bo \'n blou vorm. Die woord sê blou en die vorm is blou.</string>
+    <string name="csm_tutorial_no">NEE-voorbeeld: die woord GREEN, in rooi ink gedruk, bo \'n rooi vorm. Die ink pas by die vorm, maar die woord sê groen.</string>
+</resources>

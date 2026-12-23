@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Pojmenovává slovo barvu tvaru?</string>
+    <string name="csm_reminder">Přečti slovo. Barvu písma ignoruj.</string>
+    <string name="csm_correct">Správně</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Slovo říká %1$s a tvar je %2$s, takže odpověď byla %3$s.</string>
+    <string name="csm_ink_hint">Řiď se tím, co slovo říká, ne barvou, kterou je napsané.</string>
+    <string name="csm_no">NE</string>
+    <string name="csm_tutorial_rule">Nad barevným tvarem se objeví název barvy. Pojmenovává SLOVO barvu tvaru? Klepni na ANO nebo NE. Barva písma je past, tak ji ignoruj.</string>
+    <string name="csm_tutorial_yes">Příklad ANO: slovo BLUE napsané červeně nad modrým tvarem. Slovo říká modrá a tvar je modrý.</string>
+    <string name="csm_tutorial_no">Příklad NE: slovo GREEN napsané červeně nad červeným tvarem. Barva písma odpovídá tvaru, ale slovo říká zelená.</string>
+</resources>

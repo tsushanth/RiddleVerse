@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Արդյո՞ք բառը նշում է պատկերի գույնը։</string>
+    <string name="csm_reminder">Կարդա բառը։ Անտեսիր տառերի գույնը։</string>
+    <string name="csm_correct">Ճիշտ է</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Բառն ասում է %1$s, իսկ պատկերը %2$s է, ուստի պատասխանը %3$s էր։</string>
+    <string name="csm_ink_hint">Նայիր, թե ինչ է ասում բառը, ոչ թե ինչ գույնով է գրված։</string>
+    <string name="csm_no">ՈՉ</string>
+    <string name="csm_tutorial_rule">Գունավոր պատկերի վերևում հայտնվում է գույնի անուն։ Արդյո՞ք ԲԱՌԸ նշում է պատկերի գույնը։ Սեղմիր ԱՅՈ կամ ՈՉ։ Տառերի գույնը թակարդ է, այնպես որ անտեսիր այն։</string>
+    <string name="csm_tutorial_yes">ԱՅՈ-ի օրինակ՝ BLUE բառը՝ կարմիր տառերով, կապույտ պատկերի վերևում։ Բառն ասում է կապույտ, և պատկերը կապույտ է։</string>
+    <string name="csm_tutorial_no">ՈՉ-ի օրինակ՝ GREEN բառը՝ կարմիր տառերով, կարմիր պատկերի վերևում։ Տառերի գույնը համընկնում է պատկերին, բայց բառն ասում է կանաչ։</string>
+</resources>

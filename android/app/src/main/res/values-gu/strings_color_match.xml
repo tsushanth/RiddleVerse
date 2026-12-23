@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">શું શબ્દ આકારનો રંગ કહે છે?</string>
+    <string name="csm_reminder">શબ્દ વાંચો. તેની શાહીના રંગને અવગણો.</string>
+    <string name="csm_correct">સાચું</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">શબ્દ %1$s કહે છે અને આકાર %2$s છે, તેથી જવાબ %3$s હતો.</string>
+    <string name="csm_ink_hint">શબ્દ શું કહે છે તે જુઓ, તે કયા રંગમાં છપાયેલો છે તે નહીં.</string>
+    <string name="csm_no">ના</string>
+    <string name="csm_tutorial_rule">રંગીન આકારની ઉપર એક રંગનું નામ દેખાય છે. શું શબ્દ આકારનો રંગ કહે છે? હા અથવા ના દબાવો. શબ્દ જે શાહીમાં છપાયેલો છે તે એક જાળ છે, તેથી તેને અવગણો.</string>
+    <string name="csm_tutorial_yes">હા નું ઉદાહરણ: લાલ શાહીમાં છપાયેલો BLUE શબ્દ, વાદળી આકારની ઉપર. શબ્દ વાદળી કહે છે અને આકાર વાદળી છે.</string>
+    <string name="csm_tutorial_no">ના નું ઉદાહરણ: લાલ શાહીમાં છપાયેલો GREEN શબ્દ, લાલ આકારની ઉપર. શાહી આકાર સાથે મેળ ખાય છે, પણ શબ્દ લીલો કહે છે.</string>
+</resources>

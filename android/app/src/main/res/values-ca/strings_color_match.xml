@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">La paraula diu el color de la forma?</string>
+    <string name="csm_reminder">Llegeix la paraula. No et fixis en el color de la tinta.</string>
+    <string name="csm_correct">Correcte</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">La paraula diu %1$s i la forma és %2$s, així que la resposta era %3$s.</string>
+    <string name="csm_ink_hint">Fixa\'t en el que diu la paraula, no en el color amb què està escrita.</string>
+    <string name="csm_no">NO</string>
+    <string name="csm_tutorial_rule">Apareix el nom d\'un color sobre una forma de color. La PARAULA diu el color de la forma? Toca SÍ o NO. El color de la tinta és una trampa, així que no en facis cas.</string>
+    <string name="csm_tutorial_yes">Exemple de SÍ: la paraula BLUE, escrita en vermell, sobre una forma blava. La paraula diu blau i la forma és blava.</string>
+    <string name="csm_tutorial_no">Exemple de NO: la paraula GREEN, escrita en vermell, sobre una forma vermella. La tinta coincideix amb la forma, però la paraula diu verd.</string>
+</resources>

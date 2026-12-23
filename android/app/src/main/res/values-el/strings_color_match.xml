@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Λέει η λέξη το χρώμα του σχήματος;</string>
+    <string name="csm_reminder">Διάβασε τη λέξη. Αγνόησε το χρώμα των γραμμάτων.</string>
+    <string name="csm_correct">Σωστό</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Η λέξη λέει %1$s και το σχήμα είναι %2$s, άρα η απάντηση ήταν %3$s.</string>
+    <string name="csm_ink_hint">Κοίτα τι λέει η λέξη, όχι με τι χρώμα είναι γραμμένη.</string>
+    <string name="csm_no">ΟΧΙ</string>
+    <string name="csm_tutorial_rule">Μια λέξη χρώματος εμφανίζεται πάνω από ένα χρωματιστό σχήμα. Λέει η ΛΕΞΗ το χρώμα του σχήματος; Πάτα ΝΑΙ ή ΟΧΙ. Το χρώμα των γραμμάτων είναι παγίδα, γι\' αυτό αγνόησέ το.</string>
+    <string name="csm_tutorial_yes">Παράδειγμα ΝΑΙ: η λέξη BLUE με κόκκινα γράμματα πάνω από μπλε σχήμα. Η λέξη λέει μπλε και το σχήμα είναι μπλε.</string>
+    <string name="csm_tutorial_no">Παράδειγμα ΟΧΙ: η λέξη GREEN με κόκκινα γράμματα πάνω από κόκκινο σχήμα. Το χρώμα των γραμμάτων ταιριάζει με το σχήμα, αλλά η λέξη λέει πράσινο.</string>
+</resources>

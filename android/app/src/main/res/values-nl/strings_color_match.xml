@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Noemt het woord de kleur van de vorm?</string>
+    <string name="csm_reminder">Lees het woord. Negeer de kleur van de letters.</string>
+    <string name="csm_correct">Goed</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Het woord zegt %1$s en de vorm is %2$s, dus het antwoord was %3$s.</string>
+    <string name="csm_ink_hint">Let op wat het woord zegt, niet op de kleur waarin het staat.</string>
+    <string name="csm_no">NEE</string>
+    <string name="csm_tutorial_rule">Boven een gekleurde vorm verschijnt een kleurwoord. Noemt het WOORD de kleur van de vorm? Tik op JA of NEE. De kleur van de letters is een valkuil, dus negeer die.</string>
+    <string name="csm_tutorial_yes">Voorbeeld van JA: het woord BLUE in rode letters boven een blauwe vorm. Het woord zegt blauw en de vorm is blauw.</string>
+    <string name="csm_tutorial_no">Voorbeeld van NEE: het woord GREEN in rode letters boven een rode vorm. De letterkleur past bij de vorm, maar het woord zegt groen.</string>
+</resources>

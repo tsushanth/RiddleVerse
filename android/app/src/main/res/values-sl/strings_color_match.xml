@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Ali beseda poimenuje barvo lika?</string>
+    <string name="csm_reminder">Preberi besedo. Ne meni se za barvo črk.</string>
+    <string name="csm_correct">Pravilno</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Beseda pravi %1$s, lik pa je %2$s, zato je bil odgovor %3$s.</string>
+    <string name="csm_ink_hint">Glej, kaj pravi beseda, ne s katero barvo je napisana.</string>
+    <string name="csm_no">NE</string>
+    <string name="csm_tutorial_rule">Nad barvnim likom se pojavi ime barve. Ali BESEDA poimenuje barvo lika? Tapni DA ali NE. Barva črk je past, zato se zanjo ne meni.</string>
+    <string name="csm_tutorial_yes">Primer za DA: beseda BLUE, napisana z rdečo, nad modrim likom. Beseda pravi modra in lik je moder.</string>
+    <string name="csm_tutorial_no">Primer za NE: beseda GREEN, napisana z rdečo, nad rdečim likom. Barva črk se ujema z likom, a beseda pravi zelena.</string>
+</resources>

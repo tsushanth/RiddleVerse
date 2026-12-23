@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">ასახელებს თუ არა სიტყვა ფიგურის ფერს?</string>
+    <string name="csm_reminder">წაიკითხე სიტყვა. ნუ მიაქცევ ყურადღებას ასოების ფერს.</string>
+    <string name="csm_correct">სწორია</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">სიტყვა ამბობს %1$s, ფიგურის ფერია %2$s, ამიტომ პასუხი იყო %3$s.</string>
+    <string name="csm_ink_hint">მიჰყევი იმას, რასაც სიტყვა ამბობს, და არა იმ ფერს, რომლითაც დაწერილია.</string>
+    <string name="csm_no">არა</string>
+    <string name="csm_tutorial_rule">ფერადი ფიგურის ზემოთ ჩნდება ფერის სახელი. ასახელებს თუ არა სიტყვა ფიგურის ფერს? დააჭირე დიახ ან არა. ასოების ფერი მახეა, ამიტომ ნუ მიაქცევ მას ყურადღებას.</string>
+    <string name="csm_tutorial_yes">დიახ-ის მაგალითი: სიტყვა BLUE, დაწერილი წითლად, ლურჯი ფიგურის ზემოთ. სიტყვა ამბობს ლურჯს და ფიგურა ლურჯია.</string>
+    <string name="csm_tutorial_no">არა-ს მაგალითი: სიტყვა GREEN, დაწერილი წითლად, წითელი ფიგურის ზემოთ. ასოების ფერი ემთხვევა ფიგურას, მაგრამ სიტყვა ამბობს მწვანეს.</string>
+</resources>

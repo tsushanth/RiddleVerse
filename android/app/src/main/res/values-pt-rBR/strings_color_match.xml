@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">A palavra diz a cor da forma?</string>
+    <string name="csm_reminder">Leia a palavra. Ignore a cor da tinta.</string>
+    <string name="csm_correct">Correto</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">A palavra diz %1$s e a forma é %2$s, então a resposta era %3$s.</string>
+    <string name="csm_ink_hint">Considere o que a palavra diz, não a cor em que ela está escrita.</string>
+    <string name="csm_no">NÃO</string>
+    <string name="csm_tutorial_rule">Uma palavra de cor aparece acima de uma forma colorida. A PALAVRA diz a cor da forma? Toque em SIM ou NÃO. A cor da tinta é uma armadilha, então ignore.</string>
+    <string name="csm_tutorial_yes">Exemplo de SIM: a palavra BLUE, escrita em vermelho, acima de uma forma azul. A palavra diz azul e a forma é azul.</string>
+    <string name="csm_tutorial_no">Exemplo de NÃO: a palavra GREEN, escrita em vermelho, acima de uma forma vermelha. A tinta combina com a forma, mas a palavra diz verde.</string>
+</resources>

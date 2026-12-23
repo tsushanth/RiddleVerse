@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Kertooko sana kuvion värin?</string>
+    <string name="csm_reminder">Lue sana. Älä välitä tekstin väristä.</string>
+    <string name="csm_correct">Oikein</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Sanassa lukee %1$s ja kuvio on %2$s, joten vastaus oli %3$s.</string>
+    <string name="csm_ink_hint">Katso, mitä sanassa lukee, älä sitä, millä värillä se on kirjoitettu.</string>
+    <string name="csm_no">EI</string>
+    <string name="csm_tutorial_rule">Värillisen kuvion yläpuolella näkyy värin nimi. Kertooko SANA kuvion värin? Napauta KYLLÄ tai EI. Tekstin väri on ansa, joten älä välitä siitä.</string>
+    <string name="csm_tutorial_yes">KYLLÄ-esimerkki: sana BLUE punaisella tekstillä sinisen kuvion yläpuolella. Sanassa lukee sininen ja kuvio on sininen.</string>
+    <string name="csm_tutorial_no">EI-esimerkki: sana GREEN punaisella tekstillä punaisen kuvion yläpuolella. Tekstin väri sopii kuvioon, mutta sanassa lukee vihreä.</string>
+</resources>

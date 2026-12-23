@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Hitzak irudiaren kolorea esaten du?</string>
+    <string name="csm_reminder">Irakurri hitza. Ez begiratu letren koloreari.</string>
+    <string name="csm_correct">Zuzena</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Hitzak %1$s dio eta irudia %2$s da, beraz erantzuna %3$s zen.</string>
+    <string name="csm_ink_hint">Begiratu hitzak zer dioen, ez zer koloretan idatzita dagoen.</string>
+    <string name="csm_no">EZ</string>
+    <string name="csm_tutorial_rule">Koloretako irudi baten gainean kolore baten izena agertzen da. HITZAK irudiaren kolorea esaten du? Sakatu BAI edo EZ. Letren kolorea tranpa bat da, beraz ez egin kasurik.</string>
+    <string name="csm_tutorial_yes">BAI adibidea: BLUE hitza, gorriz idatzita, irudi urdin baten gainean. Hitzak urdina dio eta irudia urdina da.</string>
+    <string name="csm_tutorial_no">EZ adibidea: GREEN hitza, gorriz idatzita, irudi gorri baten gainean. Letren kolorea irudiarekin bat dator, baina hitzak berdea dio.</string>
+</resources>

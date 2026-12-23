@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">کیا لفظ شکل کے رنگ کا نام بتاتا ہے؟</string>
+    <string name="csm_reminder">لفظ پڑھیں۔ اس کی سیاہی کے رنگ کو نظر انداز کریں۔</string>
+    <string name="csm_correct">درست</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">لفظ %1$s کہتا ہے اور شکل %2$s ہے، اس لیے جواب %3$s تھا۔</string>
+    <string name="csm_ink_hint">یہ دیکھیں کہ لفظ کیا کہتا ہے، یہ نہیں کہ وہ کس رنگ میں چھپا ہے۔</string>
+    <string name="csm_no">نہیں</string>
+    <string name="csm_tutorial_rule">ایک رنگین شکل کے اوپر کسی رنگ کا نام دکھائی دیتا ہے۔ کیا لفظ شکل کے رنگ کا نام بتاتا ہے؟ ہاں یا نہیں دبائیں۔ لفظ کی سیاہی کا رنگ ایک جال ہے، اس لیے اسے نظر انداز کریں۔</string>
+    <string name="csm_tutorial_yes">ہاں کی مثال: سرخ سیاہی میں لکھا لفظ BLUE، نیلی شکل کے اوپر۔ لفظ نیلا کہتا ہے اور شکل نیلی ہے۔</string>
+    <string name="csm_tutorial_no">نہیں کی مثال: سرخ سیاہی میں لکھا لفظ GREEN، سرخ شکل کے اوپر۔ سیاہی شکل سے ملتی ہے، لیکن لفظ سبز کہتا ہے۔</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Je, neno linataja rangi ya umbo?</string>
+    <string name="csm_reminder">Soma neno. Puuza rangi ya wino wake.</string>
+    <string name="csm_correct">Sahihi</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Neno linasema %1$s na umbo ni %2$s, kwa hiyo jibu lilikuwa %3$s.</string>
+    <string name="csm_ink_hint">Fuata kile neno linasema, si rangi ya wino wake.</string>
+    <string name="csm_no">HAPANA</string>
+    <string name="csm_tutorial_rule">Neno la rangi linaonekana juu ya umbo lenye rangi. Je, NENO linataja rangi ya umbo? Gusa NDIYO au HAPANA. Rangi ya wino wa neno ni mtego, kwa hiyo ipuuze.</string>
+    <string name="csm_tutorial_yes">Mfano wa NDIYO: neno BLUE, limeandikwa kwa wino mwekundu, juu ya umbo la buluu. Neno linasema buluu na umbo ni la buluu.</string>
+    <string name="csm_tutorial_no">Mfano wa HAPANA: neno GREEN, limeandikwa kwa wino mwekundu, juu ya umbo jekundu. Wino unalingana na umbo, lakini neno linasema kijani.</string>
+</resources>

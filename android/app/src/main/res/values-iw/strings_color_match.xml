@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">האם המילה אומרת את צבע הצורה?</string>
+    <string name="csm_reminder">קראו את המילה. התעלמו מצבע הדיו.</string>
+    <string name="csm_correct">נכון</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">המילה אומרת %1$s והצורה %2$s, לכן התשובה הייתה %3$s.</string>
+    <string name="csm_ink_hint">לכו לפי מה שהמילה אומרת, לא לפי הצבע שבו היא כתובה.</string>
+    <string name="csm_no">לא</string>
+    <string name="csm_tutorial_rule">מילת צבע מופיעה מעל צורה צבעונית. האם המילה אומרת את צבע הצורה? הקישו כן או לא. צבע הדיו של המילה הוא מלכודת, אז התעלמו ממנו.</string>
+    <string name="csm_tutorial_yes">דוגמה לתשובה כן: המילה BLUE, כתובה בדיו אדומה, מעל צורה כחולה. המילה אומרת כחול והצורה כחולה.</string>
+    <string name="csm_tutorial_no">דוגמה לתשובה לא: המילה GREEN, כתובה בדיו אדומה, מעל צורה אדומה. צבע הדיו תואם לצורה, אבל המילה אומרת ירוק.</string>
+</resources>

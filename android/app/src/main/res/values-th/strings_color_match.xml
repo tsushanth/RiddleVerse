@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">คำนี้บอกสีของรูปทรงหรือไม่</string>
+    <string name="csm_reminder">อ่านคำ ไม่ต้องสนใจสีของตัวอักษร</string>
+    <string name="csm_correct">ถูกต้อง</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">คำนี้คือ %1$s และรูปทรงเป็นสี %2$s คำตอบจึงเป็น %3$s</string>
+    <string name="csm_ink_hint">ดูที่ความหมายของคำ ไม่ใช่สีที่ใช้พิมพ์</string>
+    <string name="csm_no">ไม่ใช่</string>
+    <string name="csm_tutorial_rule">คำบอกสีจะปรากฏเหนือรูปทรงที่มีสี คำนี้บอกสีของรูปทรงหรือไม่ แตะ ใช่ หรือ ไม่ใช่ สีของตัวอักษรเป็นกับดัก จึงไม่ต้องสนใจ</string>
+    <string name="csm_tutorial_yes">ตัวอย่าง ใช่: คำ BLUE พิมพ์ด้วยสีแดง อยู่เหนือรูปทรงสีน้ำเงิน คำบอกว่าสีน้ำเงิน และรูปทรงเป็นสีน้ำเงิน</string>
+    <string name="csm_tutorial_no">ตัวอย่าง ไม่ใช่: คำ GREEN พิมพ์ด้วยสีแดง อยู่เหนือรูปทรงสีแดง สีตัวอักษรตรงกับรูปทรง แต่คำบอกว่าสีเขียว</string>
+</resources>

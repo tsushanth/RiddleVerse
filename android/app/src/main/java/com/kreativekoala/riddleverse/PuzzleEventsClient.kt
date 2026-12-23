@@ -52,6 +52,9 @@ class PuzzleEventsClient(
         val CHANNEL_TYPES = setOf("share_sent", "deeplink_open", "telegram_cta")
         /** Fixed reason codes a "complete" event may carry in errorMessage (no free text). */
         val FINISH_REASONS = setOf(TrailCompletionNote.REASON_UNCOVERED)
+        /** Color Shape Matching (210): "ink_trap_N" = N wrong answers that followed the ink colour, on complete or fail. */
+        private val INK_TRAP_REASON = Regex("^ink_trap_[1-9][0-9]?$")
+        fun isFinishReason(r: String?): Boolean = r != null && (r in FINISH_REASONS || INK_TRAP_REASON.matches(r))
         /** A tutorial or rules screen opened / closed (Android 210). They carry a puzzle type, channel and isDaily. */
         val TUTORIAL_TYPES = setOf("tutorial_shown", "tutorial_dismissed")
         private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES + TUTORIAL_TYPES
@@ -154,10 +157,10 @@ class PuzzleEventsClient(
                     moves = event.moves?.coerceAtLeast(0),
                     hintsUsed = event.hintsUsed?.coerceAtLeast(0),
                     mistakes = event.mistakes?.coerceAtLeast(0),
-                    // free text only on "error"; a "complete" may carry one of the fixed reason codes, nothing else
+                    // free text only on "error"; a "complete" or "fail" may carry one of the fixed reason codes, nothing else
                     errorMessage = when (type) {
                         "error" -> sanitizeError(event.errorMessage)
-                        "complete" -> event.errorMessage?.takeIf { it in FINISH_REASONS }
+                        "complete", "fail" -> event.errorMessage?.takeIf { isFinishReason(it) }
                         else -> null
                     },
                     channel = if (channelType || tutorialType) sanitizeChannel(event.channel) else null,

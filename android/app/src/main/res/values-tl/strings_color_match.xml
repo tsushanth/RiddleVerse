@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Tinutukoy ba ng salita ang kulay ng hugis?</string>
+    <string name="csm_reminder">Basahin ang salita. Huwag pansinin ang kulay ng tinta nito.</string>
+    <string name="csm_correct">Tama</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Ang salita ay %1$s at ang hugis ay %2$s, kaya ang sagot ay %3$s.</string>
+    <string name="csm_ink_hint">Sundin ang sinasabi ng salita, hindi ang kulay ng pagkakasulat nito.</string>
+    <string name="csm_no">HINDI</string>
+    <string name="csm_tutorial_rule">May salitang kulay na lumalabas sa itaas ng may kulay na hugis. Tinutukoy ba ng SALITA ang kulay ng hugis? I-tap ang OO o HINDI. Patibong ang kulay ng tinta ng salita, kaya huwag itong pansinin.</string>
+    <string name="csm_tutorial_yes">Halimbawa ng OO: ang salitang BLUE, nakasulat sa pulang tinta, sa itaas ng asul na hugis. Asul ang sinasabi ng salita at asul ang hugis.</string>
+    <string name="csm_tutorial_no">Halimbawa ng HINDI: ang salitang GREEN, nakasulat sa pulang tinta, sa itaas ng pulang hugis. Tugma ang tinta sa hugis, pero berde ang sinasabi ng salita.</string>
+</resources>

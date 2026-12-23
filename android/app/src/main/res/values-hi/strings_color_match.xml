@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">क्या शब्द आकृति के रंग का नाम बताता है?</string>
+    <string name="csm_reminder">शब्द पढ़ें। उसकी स्याही के रंग को अनदेखा करें।</string>
+    <string name="csm_correct">सही</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">शब्द %1$s कहता है और आकृति %2$s है, इसलिए जवाब %3$s था।</string>
+    <string name="csm_ink_hint">शब्द क्या कहता है उस पर ध्यान दें, वह किस रंग में छपा है उस पर नहीं।</string>
+    <string name="csm_no">नहीं</string>
+    <string name="csm_tutorial_rule">एक रंगीन आकृति के ऊपर किसी रंग का नाम दिखता है। क्या शब्द आकृति के रंग का नाम बताता है? हाँ या नहीं दबाएँ। शब्द जिस स्याही में छपा है, वह एक जाल है, इसलिए उसे अनदेखा करें।</string>
+    <string name="csm_tutorial_yes">हाँ का उदाहरण: लाल स्याही में छपा शब्द BLUE, नीली आकृति के ऊपर। शब्द नीला कहता है और आकृति नीली है।</string>
+    <string name="csm_tutorial_no">नहीं का उदाहरण: लाल स्याही में छपा शब्द GREEN, लाल आकृति के ऊपर। स्याही आकृति से मेल खाती है, लेकिन शब्द हरा कहता है।</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Назовава ли думата цвета на фигурата?</string>
+    <string name="csm_reminder">Прочети думата. Не гледай цвета на буквите.</string>
+    <string name="csm_correct">Правилно</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Думата казва %1$s, а фигурата е %2$s, затова отговорът беше %3$s.</string>
+    <string name="csm_ink_hint">Гледай какво казва думата, а не в какъв цвят е написана.</string>
+    <string name="csm_no">НЕ</string>
+    <string name="csm_tutorial_rule">Над цветна фигура се появява име на цвят. Назовава ли ДУМАТА цвета на фигурата? Натисни ДА или НЕ. Цветът на буквите е капан, затова не му обръщай внимание.</string>
+    <string name="csm_tutorial_yes">Пример за ДА: думата BLUE, написана в червено, над синя фигура. Думата казва синьо и фигурата е синя.</string>
+    <string name="csm_tutorial_no">Пример за НЕ: думата GREEN, написана в червено, над червена фигура. Цветът на буквите съвпада с фигурата, но думата казва зелено.</string>
+</resources>

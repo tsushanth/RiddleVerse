@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Kas sõna nimetab kujundi värvi?</string>
+    <string name="csm_reminder">Loe sõna. Ära vaata kirja värvi.</string>
+    <string name="csm_correct">Õige</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Sõna ütleb %1$s ja kujund on %2$s, seega vastus oli %3$s.</string>
+    <string name="csm_ink_hint">Lähtu sellest, mida sõna ütleb, mitte värvist, millega see on kirjutatud.</string>
+    <string name="csm_no">EI</string>
+    <string name="csm_tutorial_rule">Värvilise kujundi kohal on värvi nimi. Kas SÕNA nimetab kujundi värvi? Puuduta JAH või EI. Kirja värv on lõks, seega ära sellest hooli.</string>
+    <string name="csm_tutorial_yes">JAH-näide: sõna BLUE punases kirjas sinise kujundi kohal. Sõna ütleb sinine ja kujund on sinine.</string>
+    <string name="csm_tutorial_no">EI-näide: sõna GREEN punases kirjas punase kujundi kohal. Kirja värv sobib kujundiga, aga sõna ütleb roheline.</string>
+</resources>

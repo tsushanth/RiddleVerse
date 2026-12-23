@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Сөз пішіннің түсін атай ма?</string>
+    <string name="csm_reminder">Сөзді оқы. Әріптердің түсіне назар аударма.</string>
+    <string name="csm_correct">Дұрыс</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Сөз %1$s дейді, ал пішін %2$s, сондықтан жауап %3$s болды.</string>
+    <string name="csm_ink_hint">Сөздің не дейтініне қара, қандай түспен жазылғанына емес.</string>
+    <string name="csm_no">ЖОҚ</string>
+    <string name="csm_tutorial_rule">Түсті пішіннің үстінде түстің атауы пайда болады. СӨЗ пішіннің түсін атай ма? ИӘ немесе ЖОҚ түймесін бас. Әріптердің түсі — тұзақ, сондықтан оған назар аударма.</string>
+    <string name="csm_tutorial_yes">ИӘ мысалы: қызыл түспен жазылған BLUE сөзі көк пішіннің үстінде. Сөз көк дейді және пішін көк.</string>
+    <string name="csm_tutorial_no">ЖОҚ мысалы: қызыл түспен жазылған GREEN сөзі қызыл пішіннің үстінде. Әріп түсі пішінге сәйкес, бірақ сөз жасыл дейді.</string>
+</resources>

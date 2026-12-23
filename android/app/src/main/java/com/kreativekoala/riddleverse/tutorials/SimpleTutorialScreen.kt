@@ -657,8 +657,10 @@ fun ColorShapeMatchingTutorialScreen(
         content = SimpleTutorialContent(
             title = "Color Shape Matching",
             emoji = "🔷",
-            instruction = "Match shapes with their correct colors. Pay attention to BOTH the shape AND the color - both must match!",
-            tip = "Process one attribute at a time: first shape, then color.",
+            // 210: the real rule (word meaning vs shape colour; the ink is a decoy), with one YES and one NO example.
+            instruction = stringResource(R.string.csm_tutorial_rule) + "\n\n" +
+                stringResource(R.string.csm_tutorial_yes) + "\n\n" + stringResource(R.string.csm_tutorial_no),
+            tip = stringResource(R.string.csm_reminder),
             backgroundColor = listOf(Color(0xFFff6b6b), Color(0xFFfeca57))
         ),
         onComplete = onTutorialComplete,
