@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useLayoutEffect } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, shuffle } from './puzzleUtils'
-import { SHAPES, THEMES, currentTheme, saveTheme, symbolFor, cardLabel, gridSizeFor } from './colorShapeThemes'
+import { SHAPES, THEMES, COLORS, COLOR_NAMES, CARD_FACE, currentTheme, saveTheme, symbolFor, cardLabel, boardFor, timerFor, fitBoard } from './colorShapeThemes'
 
-const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316', '#ec4899', '#06b6d4']
-const COLOR_NAMES = ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange', 'Pink', 'Cyan']
+const GAP = 6
 
 function renderShape(shape, color, size = 40) {
   const s = size
@@ -34,7 +33,7 @@ function renderSymbol(glyph, color, size) {
   return (
     <div
       style={{
-        width: size, height: size, borderRadius: '50%', border: `4px solid ${color}`, backgroundColor: `${color}59`,
+        width: size, height: size, borderRadius: '50%', border: `${Math.max(3, Math.round(size / 14))}px solid ${color}`, backgroundColor: `${color}59`,
         display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box',
         fontSize: Math.round(size * 0.58), lineHeight: 1,
         fontFamily: '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',
@@ -45,11 +44,9 @@ function renderSymbol(glyph, color, size) {
   )
 }
 
-// The page passes its level (1..5); stored rows used labels. Easy 3x3, Medium 4x4, Hard and up 5x5.
+// The page passes its level (1..5); stored rows used labels. Every board is a full rectangle of pairs (boardFor).
 function generatePuzzle(difficulty = 'medium') {
-  const gridSize = gridSizeFor(difficulty)
-  const level = gridSize === 3 ? 'easy' : gridSize === 5 ? 'hard' : 'medium'
-  const pairCount = Math.floor((gridSize * gridSize) / 2)
+  const { cols, rows, pairs: pairCount } = boardFor(difficulty)
 
   // Generate pairs of color+shape combos
   const pairs = []
@@ -68,16 +65,28 @@ function generatePuzzle(difficulty = 'medium') {
 
   // Double them for matching pairs
   const cards = shuffle([...pairs, ...pairs].map((p, i) => ({ ...p, cardId: i })))
-    .slice(0, gridSize * gridSize) // trim if odd grid
 
   return {
     puzzleId: `local-csm-${Date.now()}`,
     puzzleType: 'colorshapematching',
-    question: JSON.stringify({ gridSize, cards }),
+    question: JSON.stringify({ cols, rows, cards }),
     answer: String(pairCount),
-    timer: level === 'easy' ? '1:00' : level === 'hard' ? '1:30' : '1:15',
+    timer: timerFor(pairCount),
     difficulty,
   }
+}
+
+// A stored board's shape: cols x rows, or a legacy square gridSize; anything that does not tile the cards is re-laid
+// as the nearest rectangle so no cell is left empty.
+function boardShape(parsed, count) {
+  let cols = Number(parsed?.cols) || Number(parsed?.gridSize) || 4
+  let rows = Number(parsed?.rows) || Math.ceil(count / cols)
+  if (cols * rows !== count && count > 0) {
+    cols = Math.ceil(Math.sqrt(count))
+    while (count % cols) cols++
+    rows = count / cols
+  }
+  return cols >= rows ? { cols, rows } : { cols: rows, rows: cols }
 }
 
 export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
@@ -85,8 +94,8 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
   const p = localPuzzle || puzzle
 
   const parsed = parseJsonField(p.question)
-  const gridSize = parsed?.gridSize || 4
   const cards = parsed?.cards || []
+  const board = boardShape(parsed, cards.length)
 
   const [flipped, setFlipped] = useState(new Set())
   const [matched, setMatched] = useState(new Set())
@@ -98,8 +107,31 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
   const [theme, setTheme] = useState(() => currentTheme())
   const onThemeChange = (e) => setTheme(saveTheme(e.target.value))
 
+  // Card size: the board fits the width of its box and the window height below its top (above the phone's bottom bar),
+  // so the whole board is on screen without scrolling; on a tall screen it is turned (more rows than columns).
+  const gridRef = useRef(null)
+  const [room, setRoom] = useState({ width: 320, height: 320 })
+  useLayoutEffect(() => {
+    const el = gridRef.current?.parentElement
+    if (!el) return undefined
+    const measure = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY
+      const nav = document.querySelector('nav.fixed')
+      const navH = nav && nav.getClientRects().length ? nav.getBoundingClientRect().height : 0
+      // 40px below the board: the puzzle card's own padding and a little air
+      const height = Math.max(160, window.innerHeight - top - navH - 40)
+      setRoom((r) => (r.width === el.clientWidth && r.height === height ? r : { width: el.clientWidth, height }))
+    }
+    measure()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    ro?.observe(el)
+    window.addEventListener('resize', measure)
+    return () => { ro?.disconnect(); window.removeEventListener('resize', measure) }
+  }, [cards.length])
+  const fit = fitBoard(board, room.width, room.height, GAP)
+
   useEffect(() => {
-    if (!puzzle.question && !puzzle.answer) {
+    if (!parseJsonField(puzzle.question)?.cards?.length) {
       setLocalPuzzle(generatePuzzle(puzzle.difficulty || 'medium'))
     }
     setFlipped(new Set())
@@ -148,16 +180,20 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
     }
   }
 
-  const handleTimeUp = () => {
+  // One stable callback for the timer: a new function each render restarted its 1 s tick on every flip, so steady
+  // clicking held the clock still.
+  const timeUpRef = useRef(null)
+  timeUpRef.current = () => {
     if (!done) {
       setDone(true)
       onAnswer(false, `${matched.size / 2} pairs found`)
     }
   }
+  const [handleTimeUp] = useState(() => () => timeUpRef.current?.())
 
   return (
     <div className="space-y-5">
-      <PuzzleTimer timerStr={p.timer || '1:15'} onTimeUp={handleTimeUp} paused={done} />
+      <PuzzleTimer timerStr={p.timer || timerFor(Math.floor(cards.length / 2))} onTimeUp={handleTimeUp} paused={done} />
 
       <div className="flex items-center justify-between">
         <select
@@ -174,17 +210,23 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
             </option>
           ))}
         </select>
-        <p className="text-white/50 text-xs">Moves: {moves} | Pairs: {matched.size / 2}/{Math.floor(cards.length / 2)}</p>
+        <p className="text-white/70 text-xs" data-testid="csm-progress">Moves: {moves} | Pairs: {matched.size / 2}/{Math.floor(cards.length / 2)}</p>
       </div>
 
       {/* Card grid */}
+      <div className="w-full">
       <div
+        ref={gridRef}
         className="mx-auto"
+        data-testid="csm-grid"
+        data-cols={fit.cols}
+        data-rows={fit.rows}
         style={{
           display: 'grid',
-          gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
-          gap: '6px',
-          maxWidth: `${Math.min(gridSize * 75, 360)}px`,
+          gridTemplateColumns: `repeat(${fit.cols}, ${fit.cell}px)`,
+          gridAutoRows: `${fit.cell}px`,
+          gap: `${GAP}px`,
+          width: 'max-content',
         }}
       >
         {cards.map((card, index) => {
@@ -193,23 +235,30 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
           const showFace = isFlipped || isMatched
           const label = cardLabel(theme, card)
           const { glyph } = symbolFor(theme, card.shape)
-          const faceSize = glyph ? (gridSize <= 3 ? 52 : gridSize === 4 ? 46 : 40) : (gridSize <= 3 ? 32 : 24)
+          const faceSize = Math.round(fit.cell * (glyph ? 0.8 : 0.56))
+          // Face down: a purple back with a clear "?". Turned now: dark face, amber ring and glow. Matched: dark face,
+          // green ring and a check badge. The dark face keeps every colour readable (CARD_FACE).
+          const state = isMatched ? 'matched' : isFlipped ? 'flipped' : 'hidden'
 
           return (
             <motion.button
               key={index}
               whileTap={!done && !showFace ? { scale: 0.9 } : {}}
+              animate={{ scale: state === 'flipped' ? 1.06 : 1 }}
               onClick={() => handleCardClick(index)}
               disabled={done}
               aria-label={showFace ? `${label}${isMatched ? ', matched' : ''}` : `Card ${index + 1}, hidden`}
               data-pair={card.id}
-              className={`aspect-square rounded-lg flex items-center justify-center transition-all ${
-                isMatched
-                  ? 'bg-green-500/20 border-2 border-green-400/50'
-                  : showFace
-                  ? 'bg-white/15 border-2 border-purple-400/50'
-                  : 'bg-white/10 border-2 border-white/20 hover:bg-white/20'
+              data-color={card.color}
+              data-state={state}
+              className={`relative rounded-lg flex items-center justify-center transition-colors ${
+                state === 'matched'
+                  ? 'border-[3px] border-emerald-400'
+                  : state === 'flipped'
+                  ? 'border-[3px] border-amber-300 shadow-[0_0_0_3px_rgba(252,211,77,0.45),0_0_16px_rgba(252,211,77,0.55)] z-10'
+                  : 'bg-gradient-to-br from-indigo-500/60 to-fuchsia-500/50 border-2 border-white/40 hover:border-white/80 hover:brightness-110'
               }`}
+              style={{ width: fit.cell, height: fit.cell, ...(showFace ? { backgroundColor: CARD_FACE } : {}) }}
             >
               {showFace ? (
                 <motion.div
@@ -221,11 +270,21 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
                   {glyph ? renderSymbol(glyph, card.color, faceSize) : renderShape(card.shape, card.color, faceSize)}
                 </motion.div>
               ) : (
-                <span className="text-white/30 text-lg">?</span>
+                <span className="text-white/80 font-bold select-none" style={{ fontSize: Math.round(fit.cell * 0.36) }}>?</span>
+              )}
+              {isMatched && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-1.5 -right-1.5 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shadow ring-2 ring-white/80"
+                  style={{ width: Math.max(16, Math.round(fit.cell * 0.3)), height: Math.max(16, Math.round(fit.cell * 0.3)), fontSize: Math.max(10, Math.round(fit.cell * 0.2)) }}
+                >
+                  {'\u2713'}
+                </span>
               )}
             </motion.button>
           )
         })}
+      </div>
       </div>
 
       {done && (
