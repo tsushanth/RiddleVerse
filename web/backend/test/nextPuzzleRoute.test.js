@@ -78,7 +78,9 @@ globalThis.fetch = async (url, init) => {
     }
     if (db.down) return json({ message: 'down' }, 500);
     if (table === 'puzzles') return reply(filtered(db.puzzles, params));
-    if (table === 'puzzle_path') return reply(filtered(Object.entries(db.path).map(([puzzleid, nextpuzzleid]) => ({ puzzleid, nextpuzzleid })), params).filter((r) => r.nextpuzzleid));
+    if (table === 'puzzle_path' && db.pathFails) return json({ message: 'path read failed' }, 500);
+    // The tail row exists with nextpuzzleid NULL, as in the real table (puzzle_path_single_endpoint)
+    if (table === 'puzzle_path') return reply(filtered(Object.entries(db.path).map(([puzzleid, nextpuzzleid]) => ({ puzzleid, nextpuzzleid })), params));
     return json({ code: 'PGRST116', message: 'no rows' }, wantsOne ? 406 : 200);     // puzzle_first_cache and anything else: empty
 };
 
@@ -206,8 +208,9 @@ test('a pool that is used up ends cleanly: it starts over, flagged, and never se
     await freshDay({ poolSize: 10, level: 'hard' });
     const got = await presses('marathon', 30, { level: 'hard' });
     assert.ok(got.every((b) => b.success === true && b.puzzleData?.puzzleId));
-    // The regular queue never serves the last two puzzles of a path (it starts over when fewer than 3 remain), so 8 of 10 come out first.
-    assert.equal(new Set(got.slice(0, 8).map(idOf)).size, 8);
+    // Every puzzle of the path comes out before it starts over (until 2026-12-23 the last two never did: it restarted when
+    // fewer than 3 newer puzzles were left).
+    assert.equal(new Set(got.slice(0, 10).map(idOf)).size, 10);
     assert.ok(got.some((b) => b.wasReset === true), 'the wrap was not flagged');
     for (let i = 1; i < got.length; i++) assert.notEqual(idOf(got[i]), idOf(got[i - 1]), `press ${i + 1} repeated press ${i}`);
 });
@@ -251,4 +254,87 @@ test('with Supabase down the app still gets a puzzle (the old rotation), not an 
     const b = await press('storm');
     assert.equal(b.success, true);
     assert.ok(todaysSet().includes(idOf(b)));
+});
+
+// 2026-12-23: the queue decided "fewer than 3 left, start over" by counting puzzles with a newer timestamp. Rows appended out of
+// timestamp order (anagram/medium: chain position 830 of 156,980 holds the newest puzzle) sent players back to the head there.
+// These run on a type without a day's set, so every press is the regular queue (signed in: the player's own; guest: the shared one).
+const QTYPE = 'waldopuzzle', QLEVEL = 'medium';
+const qid = (i) => `${QTYPE}-${QLEVEL}-${i}`;
+function seedQueue(n, timestampOf = (i) => i) {
+    db.progress.clear(); db.down = false; db.progressReadFails = false; db.progressWriteFails = false;
+    seed(QTYPE, QLEVEL, n);
+    for (const p of db.puzzles) {
+        if (p.type !== QTYPE || p.difficulty !== QLEVEL) continue;
+        const i = Number(p.puzzleid.split('-').pop());
+        p.timestamp = new Date(Date.UTC(2026, 0, 1, 0, timestampOf(i))).toISOString();
+    }
+}
+const qpress = (userId) => press(userId, { type: QTYPE, level: QLEVEL });
+async function qpresses(userId, n) { const out = []; for (let i = 0; i < n; i++) out.push(await qpress(userId)); return out; }
+const chainOrder = (n) => [...Array(n).keys()].map((i) => qid(i + 1));
+
+test('out-of-order timestamps do not restart the queue early: Next follows the chain to its real end (signed in)', async () => {
+    // Puzzle 3 of 12 is the newest; 11 and 12 are older than most (the head, puzzle 1, stays the oldest: with no puzzle_first_cache
+    // row the head is the earliest puzzle). The old check restarted right after puzzle 3.
+    seedQueue(12, (i) => (i === 1 ? 0 : i === 3 ? 500 : i === 11 ? 2 : i === 12 ? 3 : i + 10));
+    const got = await qpresses('chain-walker', 13);
+    assert.deepEqual(got.slice(0, 12).map(idOf), chainOrder(12), 'not the chain order');
+    assert.ok(got.slice(0, 12).every((b) => b.wasReset !== true), 'restarted before the end of the chain');
+    assert.equal(idOf(got[12]), qid(1));
+    assert.equal(got[12].wasReset, true);
+});
+
+test('the shared guest queue follows the chain the same way, out-of-order timestamps or not', async () => {
+    seedQueue(8, (i) => (i === 1 ? 0 : 100 - i * 7));                         // after the head, timestamps run backwards along the chain
+    const got = await qpresses(undefined, 9);
+    assert.deepEqual(got.slice(0, 8).map(idOf), chainOrder(8));
+    assert.equal(idOf(got[8]), qid(1));
+    assert.equal(got[8].wasReset, true);
+});
+
+test('the restart happens exactly where nextpuzzleid is NULL, every lap, and the count is the size of the pool', async () => {
+    seedQueue(5);
+    const got = await qpresses('laps', 15);
+    assert.deepEqual(got.map(idOf), [...chainOrder(5), ...chainOrder(5), ...chainOrder(5)]);
+    assert.deepEqual(got.map((b) => b.wasReset === true), [false, false, false, false, false, true, false, false, false, false, true, false, false, false, false]);
+    assert.ok(got.every((b) => b.totalPuzzles === 5));
+    assert.ok(got.every((b) => !('remainingPuzzles' in b)), 'a "puzzles left" number from timestamps came back');
+    assert.match(got[5].resetMessage, /all 5 waldopuzzle puzzles/);
+});
+
+test('a puzzle appended to the tail is served before the restart, even with an older timestamp than most', async () => {
+    seedQueue(4);
+    const first = (await qpresses('appender', 3)).map(idOf);
+    // What insertIntoPuzzlePath / auto_add_to_puzzle_path do: the old tail points to the new puzzle, which becomes the tail
+    const added = qid(99);
+    db.puzzles.push({ puzzleid: added, type: QTYPE, difficulty: QLEVEL, timestamp: new Date(Date.UTC(2026, 0, 1, 0, 1, 30)).toISOString(), question: 'q', answer: 'a', options: [], source: 'unit' });
+    db.path[qid(4)] = added; db.path[added] = null;
+    const rest = await qpresses('appender', 3);
+    assert.deepEqual([...first, ...rest.map(idOf)], [qid(1), qid(2), qid(3), qid(4), added, qid(1)]);
+    assert.equal(rest[1].wasReset, undefined);
+    assert.equal(rest[2].wasReset, true);
+});
+
+test('a row whose puzzle was deleted is skipped along the chain, not by time', async () => {
+    seedQueue(6, (i) => (i === 4 ? 999 : i));                                 // by time, 3 would be followed by 5; by the chain, by 4
+    db.puzzles = db.puzzles.filter((p) => p.puzzleid !== qid(3));             // 2 -> 3 (deleted, its path row left) -> 4
+    const got = (await qpresses('skipper', 6)).map(idOf);
+    assert.deepEqual(got, [qid(1), qid(2), qid(4), qid(5), qid(6), qid(1)]);
+});
+
+test('a failed puzzle_path read is not the end of the chain: the player keeps their place', async () => {
+    seedQueue(6);
+    await qpresses('steady', 3);
+    const key = `steady|${QTYPE}|${QLEVEL}`;
+    const saved = db.progress.get(key)?.current_puzzle_id;
+    db.pathFails = true;
+    try {
+        const res = await realFetch(`${base}/fetch-next-puzzle-ios/${QTYPE}?difficulty=${QLEVEL}&userId=steady&email=steady%40example.test`);
+        const body = await res.json();
+        assert.notEqual(body.wasReset, true);
+        assert.notEqual(body.puzzleData?.puzzleId, qid(1), 'a failed read sent the player back to the head');
+    } finally { db.pathFails = false; }
+    assert.equal(db.progress.get(key)?.current_puzzle_id, saved, 'the position moved on a failed read');
+    assert.equal(idOf(await qpress('steady')), qid(4));
 });

@@ -40,6 +40,47 @@ export function checkNextPointer({ currentId, nextId, visited = null, type, diff
     return nextId;
 }
 
+/** How many rows whose puzzle is gone (path rows left behind by a deleted puzzle) one step may skip over along the chain. */
+export const MAX_GHOST_HOPS = 20;
+
+/**
+ * One step along puzzle_path from `currentId`, decided by the chain alone (never by puzzle timestamps: 2026-12-23, rows appended
+ * out of timestamp order made the old "fewer than 3 newer puzzles, start over" check send anagram/medium players back to the head
+ * at chain position 830 of 156,980).
+ * Returns
+ *   { status: 'next', puzzle }   the next puzzle of the chain (full row); a row whose puzzle was deleted is skipped over
+ *   { status: 'end' }            nextpuzzleid is NULL: the real end of the chain, the only place a player starts over
+ *   { status: 'broken' }         no path row, a self-loop/cycle, or too many missing puzzles in a row (logged once per group)
+ * Throws when Supabase fails, so a failed read never looks like the end of the chain (that would restart the player).
+ * `client` is a supabase-js client.
+ */
+export async function nextInChain(client, { currentId, type, difficulty }) {
+    let cursor = String(currentId);
+    const seen = new Set([cursor]);
+    for (let hop = 0; hop <= MAX_GHOST_HOPS; hop++) {
+        const { data: pathRows, error: pathError } = await client.from('puzzle_path').select('nextpuzzleid').eq('puzzleid', cursor).limit(1);
+        if (pathError) throw new Error(`puzzle_path read failed for ${cursor}: ${pathError.message}`);
+        if (!Array.isArray(pathRows) || pathRows.length === 0) {
+            warnPathOnce('dangling', type, difficulty, `${cursor} has no puzzle_path row`);
+            return { status: 'broken' };
+        }
+        const raw = pathRows[0].nextpuzzleid;
+        if (raw === null || raw === undefined || raw === '') return { status: 'end' };
+        const nextId = checkNextPointer({ currentId: cursor, nextId: raw, visited: seen, type, difficulty });
+        if (!nextId) return { status: 'broken' };
+
+        const { data: puzzles, error: puzzleError } = await client.from('puzzles').select('*')
+            .eq('puzzleid', nextId).eq('type', String(type).toLowerCase()).eq('difficulty', difficulty).limit(1);
+        if (puzzleError) throw new Error(`puzzles read failed for ${nextId}: ${puzzleError.message}`);
+        if (puzzles?.[0]) return { status: 'next', puzzle: puzzles[0] };
+
+        warnPathOnce('dangling', type, difficulty, `row ${cursor} points to puzzle ${nextId}, which is missing or of another type/difficulty; skipping over it along the chain`);
+        seen.add(String(nextId));
+        cursor = String(nextId);
+    }
+    return { status: 'broken' };
+}
+
 /**
  * Take one row out of puzzle_path (e.g. before deleting its puzzle) and re-link the chain around it.
  * The predecessor gets the deleted row's next; it never ends up pointing to itself (a two-row loop A -> B -> A losing B used to

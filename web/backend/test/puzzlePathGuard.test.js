@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 
 const warnings = [];
 console.warn = (...a) => warnings.push(a.join(' '));
-const { checkNextPointer, warnPathOnce, unlinkFromPuzzlePath, _resetPathWarningsForTests } = await import('../services/puzzlePathGuard.js');
+const { checkNextPointer, warnPathOnce, unlinkFromPuzzlePath, nextInChain, MAX_GHOST_HOPS, _resetPathWarningsForTests } = await import('../services/puzzlePathGuard.js');
 
 test('a pointer to the current row is the end of the chain, and the warning is logged once per type/difficulty', () => {
     _resetPathWarningsForTests(); warnings.length = 0;
@@ -113,4 +113,68 @@ test('removing a row that has no puzzle_path row changes nothing', async () => {
     const r = await unlinkFromPuzzlePath(c, 'zzz');
     assert.equal(r.removed, false);
     assert.deepEqual(Object.fromEntries(c.table), { a: 'b', b: null });
+});
+
+// 2026-12-23: the end of a player's queue is decided by the chain (nextpuzzleid NULL), never by puzzle timestamps.
+/** A read-only stand-in for supabase-js: puzzle_path rows { puzzleid: next } and puzzles { puzzleid: row }. */
+function chainClient(path, puzzles, { pathFails = false } = {}) {
+    const reads = [];
+    return {
+        reads,
+        from(table) {
+            const filters = {};
+            const q = {
+                select() { return q; },
+                eq(col, val) { filters[col] = String(val); return q; },
+                limit() {
+                    reads.push(table);
+                    if (table === 'puzzle_path') {
+                        if (pathFails) return Promise.resolve({ data: null, error: { message: 'down' } });
+                        const id = filters.puzzleid;
+                        return Promise.resolve({ data: id in path ? [{ nextpuzzleid: path[id] }] : [], error: null });
+                    }
+                    const row = puzzles[filters.puzzleid];
+                    const ok = row && row.type === filters.type && row.difficulty === filters.difficulty;
+                    return Promise.resolve({ data: ok ? [row] : [], error: null });
+                },
+            };
+            return q;
+        },
+    };
+}
+const P = (id, timestamp = 0) => ({ puzzleid: id, type: 'anagram', difficulty: 'medium', timestamp });
+const step = (client, currentId) => nextInChain(client, { currentId, type: 'anagram', difficulty: 'medium' });
+
+test('nextInChain follows the pointer whatever the timestamps say, and only NULL is the end', async () => {
+    _resetPathWarningsForTests();
+    // b is the newest puzzle but sits second in the chain; c, the tail, is the oldest after the head
+    const client = chainClient({ a: 'b', b: 'c', c: null }, { a: P('a', 1), b: P('b', 999), c: P('c', 2) });
+    assert.deepEqual((await step(client, 'a')).puzzle.puzzleid, 'b');
+    assert.deepEqual((await step(client, 'b')).puzzle.puzzleid, 'c');
+    assert.deepEqual(await step(client, 'c'), { status: 'end' });
+});
+
+test('nextInChain skips rows whose puzzle was deleted along the chain, and a deleted tail is still the end', async () => {
+    _resetPathWarningsForTests(); warnings.length = 0;
+    const client = chainClient({ a: 'x', x: 'y', y: 'b', b: 'z', z: null }, { a: P('a'), b: P('b') });
+    assert.equal((await step(client, 'a')).puzzle.puzzleid, 'b');
+    assert.deepEqual(await step(client, 'b'), { status: 'end' });
+    assert.equal(warnings.filter((w) => /dangling in anagram\/medium/.test(w)).length, 1);
+});
+
+test('nextInChain reports a broken chain (no row, self-loop, cycle of ghosts, too many ghosts) instead of an end', async () => {
+    _resetPathWarningsForTests();
+    assert.deepEqual(await step(chainClient({}, { a: P('a') }), 'a'), { status: 'broken' });
+    assert.deepEqual(await step(chainClient({ a: 'a' }, { a: P('a') }), 'a'), { status: 'broken' });
+    assert.deepEqual(await step(chainClient({ a: 'x', x: 'a' }, { a: P('a') }), 'a'), { status: 'broken' });
+    const ghosts = {}; let prev = 'a';
+    for (let i = 0; i <= MAX_GHOST_HOPS + 1; i++) { ghosts[prev] = `g${i}`; prev = `g${i}`; }
+    ghosts[prev] = 'b';
+    const client = chainClient(ghosts, { a: P('a'), b: P('b') });
+    assert.deepEqual(await step(client, 'a'), { status: 'broken' });
+    assert.ok(client.reads.length <= 2 * (MAX_GHOST_HOPS + 1), 'the hop limit bounds the reads');
+});
+
+test('nextInChain throws on a failed read, so a database error never restarts a player', async () => {
+    await assert.rejects(step(chainClient({ a: 'b' }, { a: P('a'), b: P('b') }, { pathFails: true }), 'a'), /puzzle_path read failed/);
 });
