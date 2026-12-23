@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Narančasto područje nalazi se u potpunosti u gornjem retku, pa kruna u gornjem retku mora biti narančasta. Nakon svake krune označi X u njezinom retku, stupcu, boji i susjednim poljima. Zatim traži redak, stupac ili boju s preostalim samo jednim poljem.</string>
     <string name="tut_crowns_s5_title">Savjeti i bodovi</string>
     <string name="tut_crowns_s5_body">Savjet postavlja ispravnu krunu ili uklanja pogrešnu. Za svaki redak ploče dobivaš %1$d bodova, minus %2$d za svaki savjet. Ploča %3$d×%3$d riješena bez savjeta donosi %4$d bodova i 3 zvjezdice.</string>
+    <string name="tut_math_s1_title">Matematički zadatak, četiri odgovora</string>
+    <string name="tut_math_s1_body">Svako pitanje je matematički zadatak s četiri moguća odgovora, a samo je jedan točan. Lako koristi zbrajanje cijelih brojeva i kratke tekstualne zadatke; Srednje dodaje razlomke, decimalne brojeve i jednostavnu algebru; Teško uključuje jednadžbe, geometriju i statistiku.</string>
+    <string name="tut_math_question">Koliko je %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Prvo izračunaj</string>
+    <string name="tut_math_s2_body">Riješi zadatak prije nego što pogledaš odgovore: zbroji desetice (%1$d), zatim jedinice (%2$d) i spoji ih. Odgovor je %3$s, pa dodirni %3$s.</string>
+    <string name="tut_trivia_s1_title">Provjeri svoje znanje</string>
+    <string name="tut_trivia_s1_body">Svako pitanje je opće znanje o povijesti, znanosti, zemljopisu, knjigama i još mnogo čemu, s četiri moguća odgovora. Teže razine pitaju o manje poznatim činjenicama.</string>
+    <string name="tut_trivia_question">Koji je najveći planet u našem Sunčevom sustavu?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Zemlja</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Isključi pogrešne odgovore</string>
+    <string name="tut_trivia_s2_body">Nisi siguran? Precrtaj ono za što znaš da je netočno. Zemlja je premala, a Neptun je manji od Saturna. Saturn je ogroman, ali Jupiter je još veći, pa dodirni Jupiter. Još uvijek zapeo? Savjet prikazuje nagovještaj, na primjer: Ovaj planet poznat je po svojoj Velikoj crvenoj pjegi.</string>
+    <string name="tut_story_s1_title">Pročitaj cijelu priču</string>
+    <string name="tut_story_s1_body">Svako pitanje je kratka priča s zagonetkom na kraju i četiri moguća odgovora. Sve što treba nalazi se u priči, pa pročitaj svaki redak prije nego što pogledaš odgovore.</string>
+    <string name="tut_story_question">Mia ima %1$d naljepnica. Daje %2$d svojoj prijateljici Leo, a zatim kupi dvostruko više od onoga što je dala. Koliko naljepnica sada ima Mia?</string>
+    <string name="tut_story_s2_title">Prati tragove redom</string>
+    <string name="tut_story_s2_body">Uzmi jednu rečenicu po jednu. Nakon što je neke dala: %1$d − %2$d = %3$d. Dvostruko od onoga što je dala je %4$d. Zatim %3$d + %4$d = %5$d, pa dodirni %5$d.</string>
+    <string name="tut_mc_tap_title">Tvoj prvi dodir je tvoj odgovor</string>
+    <string name="tut_mc_tap_body">Ne postoji gumb Provjeri: odgovor koji dodirneš je konačan, zato budi siguran prije. Točan odgovor postaje zelen s kvačicom, pogrešan crven s križićem, a zatim slijedi sljedeće pitanje.</string>
+    <string name="tut_mc_right_example">Točan odgovor</string>
+    <string name="tut_mc_wrong_example">Pogrešan odgovor</string>
+    <string name="tut_mc_score_title">Vrijeme, savjet i bodovi</string>
+    <string name="tut_mc_score_body">Svako pitanje ima mjerač vremena od %1$d sekundi. Točan odgovor na razini Lako donosi %2$d bodova, na Srednje %3$d, a na Teško %4$d bodova, uz bonus za brzinu (najveći unutar %5$d sekundi, nikakav nakon %6$d) i bonus za niz od %7$d točnih odgovora zaredom. Pogrešan odgovor ne donosi bodove i prekida niz. Savjet prikazuje nagovještaj besplatno. Primjer: točan odgovor na razini Lako nakon %8$d sekundi donosi %9$d bodova.</string>
 </resources>

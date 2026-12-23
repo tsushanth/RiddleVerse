@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">La zone orange se trouve entièrement dans la ligne du haut, donc la couronne de cette ligne doit être orange. Après chaque couronne, marquez une croix X sur sa ligne, sa colonne, sa couleur et les cases autour. Cherchez ensuite une ligne, une colonne ou une couleur qui n\'a plus qu\'une seule case libre.</string>
     <string name="tut_crowns_s5_title">Indices et score</string>
     <string name="tut_crowns_s5_body">L\'indice place une couronne correcte ou retire une mauvaise. Vous obtenez %1$d points par ligne du plateau, moins %2$d par indice. Un plateau de %3$d×%3$d résolu sans indice rapporte %4$d points et 3 étoiles.</string>
+    <string name="tut_math_s1_title">Un problème de maths, quatre réponses</string>
+    <string name="tut_math_s1_body">Chaque question est un problème de maths avec quatre réponses possibles, dont une seule est juste. Facile utilise des sommes de nombres entiers et de courts problèmes ; Moyen ajoute les fractions, les décimaux et une algèbre simple ; Difficile comprend des équations, de la géométrie et des statistiques.</string>
+    <string name="tut_math_question">Combien font %1$d + %2$d ?</string>
+    <string name="tut_math_s2_title">Calcule d\'abord</string>
+    <string name="tut_math_s2_body">Résous-le avant de regarder les réponses : additionne les dizaines (%1$d), puis les unités (%2$d), et assemble le tout. La réponse est %3$s, alors touche %3$s.</string>
+    <string name="tut_trivia_s1_title">Teste tes connaissances</string>
+    <string name="tut_trivia_s1_body">Chaque question porte sur la culture générale : histoire, sciences, géographie, livres et bien plus, avec quatre réponses possibles. Les niveaux plus difficiles posent des questions sur des faits moins connus.</string>
+    <string name="tut_trivia_question">Quelle est la plus grande planète du système solaire ?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturne</string>
+    <string name="tut_trivia_opt_earth">La Terre</string>
+    <string name="tut_trivia_opt_neptune">Neptune</string>
+    <string name="tut_trivia_s2_title">Élimine les mauvaises réponses</string>
+    <string name="tut_trivia_s2_body">Pas sûr ? Barre ce que tu sais être faux. La Terre est bien trop petite, et Neptune ne fait pas le poids face à Saturne. Saturne est énorme, mais Jupiter dépasse encore Saturne en taille, alors touche Jupiter. Toujours bloqué ? Indice affiche un indice, par exemple : cette planète est connue pour sa Grande Tache rouge.</string>
+    <string name="tut_story_s1_title">Lis toute l\'histoire</string>
+    <string name="tut_story_s1_body">Chaque question est une courte histoire avec une énigme à la fin et quatre réponses possibles. Tout ce dont tu as besoin est dans l\'histoire, alors lis chaque ligne avant de regarder les réponses.</string>
+    <string name="tut_story_question">Mia a %1$d autocollants. Elle en donne %2$d à son ami Leo, puis en rachète deux fois autant qu\'elle en a donné. Combien d\'autocollants Mia a-t-elle maintenant ?</string>
+    <string name="tut_story_s2_title">Suis les indices dans l\'ordre</string>
+    <string name="tut_story_s2_body">Prends une phrase à la fois. Après en avoir donné une partie : %1$d − %2$d = %3$d. Deux fois ce qu\'elle a donné font %4$d. Puis %3$d + %4$d = %5$d, alors touche %5$d.</string>
+    <string name="tut_mc_tap_title">Ta première réponse est définitive</string>
+    <string name="tut_mc_tap_body">Il n\'y a pas de bouton Vérifier : la réponse sur laquelle tu touches est définitive, alors sois sûr de toi. Une bonne réponse devient verte avec une coche, une mauvaise devient rouge avec une croix, puis la question suivante arrive.</string>
+    <string name="tut_mc_right_example">Bonne réponse</string>
+    <string name="tut_mc_wrong_example">Mauvaise réponse</string>
+    <string name="tut_mc_score_title">Minuteur, indice et score</string>
+    <string name="tut_mc_score_body">Chaque question a un minuteur de %1$d secondes. Une bonne réponse rapporte %2$d points en Facile, %3$d en Moyen et %4$d en Difficile, plus un bonus de rapidité (maximum dans les %5$d secondes, aucun après %6$d) et un bonus de série à partir de %7$d bonnes réponses d\'affilée. Une mauvaise réponse ne rapporte rien et met fin à ta série. Indice affiche un indice gratuitement. Exemple : une bonne réponse en Facile après %8$d secondes rapporte %9$d points.</string>
 </resources>

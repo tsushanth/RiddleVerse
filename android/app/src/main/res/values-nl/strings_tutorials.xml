@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Het oranje gebied ligt helemaal in de bovenste rij, dus de kroon in de bovenste rij moet oranje zijn. Zet na elke kroon een X in zijn rij, zijn kolom, zijn kleur en de vakjes eromheen. Zoek daarna naar een rij, kolom of kleur met nog maar één vakje over.</string>
     <string name="tut_crowns_s5_title">Hints en score</string>
     <string name="tut_crowns_s5_body">Hint zet een juiste kroon neer of verwijdert een foute. Je scoort %1$d punten voor elke rij van het bord, min %2$d voor elke hint. Een bord van %3$d×%3$d zonder hints opgelost scoort %4$d en levert 3 sterren op.</string>
+    <string name="tut_math_s1_title">Een wiskundesom, vier antwoorden</string>
+    <string name="tut_math_s1_body">Elke vraag is een wiskundesom met vier mogelijke antwoorden, waarvan er maar één goed is. Makkelijk gebruikt optellingen met hele getallen en korte verhaaltjessommen; Gemiddeld voegt breuken, decimalen en eenvoudige algebra toe; Moeilijk heeft vergelijkingen, meetkunde en statistiek.</string>
+    <string name="tut_math_question">Wat is %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Reken het eerst uit</string>
+    <string name="tut_math_s2_body">Los het op voordat je naar de antwoorden kijkt: tel eerst de tientallen (%1$d) op, dan de eenheden (%2$d), en voeg ze samen. Het antwoord is %3$s, dus tik op %3$s.</string>
+    <string name="tut_trivia_s1_title">Test wat je weet</string>
+    <string name="tut_trivia_s1_body">Elke vraag is een algemene kennisvraag over geschiedenis, wetenschap, aardrijkskunde, boeken en meer, met vier mogelijke antwoorden. Moeilijkere niveaus vragen naar minder bekende feiten.</string>
+    <string name="tut_trivia_question">Wat is de grootste planeet van ons zonnestelsel?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturnus</string>
+    <string name="tut_trivia_opt_earth">Aarde</string>
+    <string name="tut_trivia_opt_neptune">Neptunus</string>
+    <string name="tut_trivia_s2_title">Schrap de foute antwoorden</string>
+    <string name="tut_trivia_s2_body">Niet zeker? Streep door wat je weet dat fout is. De Aarde is veel te klein, en Neptunus is kleiner dan Saturnus. Saturnus is enorm, maar Jupiter is nog groter, dus tik op Jupiter. Nog steeds vast? Hint toont een aanwijzing, zoals: deze planeet staat bekend om de Grote Rode Vlek.</string>
+    <string name="tut_story_s1_title">Lees het hele verhaal</string>
+    <string name="tut_story_s1_body">Elke vraag is een kort verhaal met een puzzel aan het eind en vier mogelijke antwoorden. Alles wat je nodig hebt staat in het verhaal, dus lees elke regel voordat je naar de antwoorden kijkt.</string>
+    <string name="tut_story_question">Mia heeft %1$d stickers. Ze geeft er %2$d aan haar vriend Leo en koopt daarna twee keer zoveel als ze weggaf. Hoeveel stickers heeft Mia nu?</string>
+    <string name="tut_story_s2_title">Volg de aanwijzingen in volgorde</string>
+    <string name="tut_story_s2_body">Neem één zin per keer. Na het weggeven van een deel: %1$d − %2$d = %3$d. Twee keer zoveel als ze weggaf is %4$d. Dan %3$d + %4$d = %5$d, dus tik op %5$d.</string>
+    <string name="tut_mc_tap_title">Je eerste tik is je antwoord</string>
+    <string name="tut_mc_tap_body">Er is geen Controleren-knop: het antwoord dat je aantikt is definitief, dus zorg eerst dat je zeker bent. Een goed antwoord wordt groen met een vinkje, een fout antwoord wordt rood met een kruisje, en daarna komt de volgende vraag.</string>
+    <string name="tut_mc_right_example">Goed antwoord</string>
+    <string name="tut_mc_wrong_example">Fout antwoord</string>
+    <string name="tut_mc_score_title">Timer, hint en score</string>
+    <string name="tut_mc_score_body">Elke vraag heeft een timer van %1$d seconden. Een goed antwoord levert %2$d punten op bij Makkelijk, %3$d bij Gemiddeld en %4$d bij Moeilijk, plus een snelheidsbonus (het hoogst binnen %5$d seconden, geen na %6$d seconden) en een reeksbonus vanaf %7$d goede antwoorden op rij. Een fout antwoord levert niets op en beëindigt je reeks. Hint toont gratis een aanwijzing. Voorbeeld: een goed antwoord bij Makkelijk na %8$d seconden levert %9$d punten op.</string>
 </resources>

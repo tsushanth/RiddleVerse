@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Eneo la chungwa liko kabisa kwenye safu ya juu, kwa hiyo taji ya safu ya juu lazima iwe ya chungwa. Baada ya kila taji, weka X kwenye safu yake, safu wima yake, rangi yake na mraba zinazoizunguka. Kisha tafuta safu, safu wima au rangi yenye mraba mmoja tu uliobaki.</string>
     <string name="tut_crowns_s5_title">Vidokezo na alama</string>
     <string name="tut_crowns_s5_body">Kidokezo huweka taji sahihi au huondoa taji isiyo sahihi. Unapata pointi %1$d kwa kila safu ya ubao, ukitoa %2$d kwa kila kidokezo. Ubao wa %3$d×%3$d uliotatuliwa bila vidokezo hupata pointi %4$d na nyota 3.</string>
+    <string name="tut_math_s1_title">Tatizo la hisabati, majibu manne</string>
+    <string name="tut_math_s1_body">Kila swali ni tatizo la hisabati lenye majibu manne yanayowezekana, na moja tu ni sahihi. Rahisi hutumia jumla za namba kamili na matatizo mafupi ya maneno. Kati huongeza sehemu, desimali na aljebra rahisi. Ngumu ina milinganyo, jiometri na takwimu.</string>
+    <string name="tut_math_question">Je, %1$d + %2$d ni nini?</string>
+    <string name="tut_math_s2_title">Likokotoe kwanza</string>
+    <string name="tut_math_s2_body">Litatue kabla ya kuangalia majibu: jumlisha makumi (%1$d), kisha moja (%2$d), kisha uziunganishe. Jibu ni %3$s, kwa hiyo gusa %3$s.</string>
+    <string name="tut_trivia_s1_title">Jaribu ulichojua</string>
+    <string name="tut_trivia_s1_body">Kila swali ni la maarifa ya jumla kuhusu historia, sayansi, jiografia, vitabu na mengineyo, lenye majibu manne yanayowezekana. Viwango vigumu huuliza ukweli usiojulikana sana.</string>
+    <string name="tut_trivia_question">Sayari kubwa zaidi katika mfumo wetu wa jua ni ipi?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Zohali</string>
+    <string name="tut_trivia_opt_earth">Dunia</string>
+    <string name="tut_trivia_opt_neptune">Neptune</string>
+    <string name="tut_trivia_s2_title">Ondoa majibu yasiyo sahihi</string>
+    <string name="tut_trivia_s2_body">Huna uhakika? Ondoa ulichojua si sahihi. Dunia ni ndogo mno, na Neptune ni ndogo kuliko Zohali. Zohali ni kubwa sana, lakini Jupiter ni kubwa zaidi, kwa hiyo gusa Jupiter. Bado umekwama? Kidokezo huonyesha dalili, kwa mfano: Sayari hii inajulikana kwa Doa Kubwa Jekundu lake.</string>
+    <string name="tut_story_s1_title">Soma hadithi nzima</string>
+    <string name="tut_story_s1_body">Kila swali ni hadithi fupi yenye fumbo mwishoni na majibu manne yanayowezekana. Kila unachohitaji kiko kwenye hadithi, kwa hiyo soma kila mstari kabla ya kuangalia majibu.</string>
+    <string name="tut_story_question">Mia ana vibandiko %1$d. Anampa rafiki yake Leo %2$d, kisha ananunua mara mbili ya alivyotoa. Mia sasa ana vibandiko vingapi?</string>
+    <string name="tut_story_s2_title">Fuata vidokezo kwa mpangilio</string>
+    <string name="tut_story_s2_body">Chukua sentensi moja kwa wakati. Baada ya kutoa baadhi: %1$d − %2$d = %3$d. Mara mbili ya alivyotoa ni %4$d. Kisha %3$d + %4$d = %5$d, kwa hiyo gusa %5$d.</string>
+    <string name="tut_mc_tap_title">Mguso wako wa kwanza ndio jibu lako</string>
+    <string name="tut_mc_tap_body">Hakuna kitufe cha Angalia: jibu unalogusa ndilo la mwisho, kwa hiyo hakikisha kwanza. Jibu sahihi hugeuka kijani chenye alama ya tiki, lisilo sahihi hugeuka jekundu chenye alama ya X, kisha swali linalofuata linakuja.</string>
+    <string name="tut_mc_right_example">Jibu sahihi</string>
+    <string name="tut_mc_wrong_example">Jibu lisilo sahihi</string>
+    <string name="tut_mc_score_title">Kipima muda, kidokezo na alama</string>
+    <string name="tut_mc_score_body">Kila swali lina kipima muda cha sekunde %1$d. Jibu sahihi la Rahisi hupata pointi %2$d, la Kati %3$d na la Ngumu %4$d, pamoja na bonasi ya kasi (kubwa zaidi ndani ya sekunde %5$d, hakuna baada ya sekunde %6$d) na bonasi ya mfululizo kuanzia majibu %7$d sahihi mfululizo. Jibu lisilo sahihi halipati pointi na huvunja mfululizo wako. Kidokezo huonyesha dalili bure. Mfano: jibu sahihi la Rahisi baada ya sekunde %8$d hupata pointi %9$d.</string>
 </resources>

@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Narandžasto područje leži u potpunosti u gornjem redu, pa kruna u gornjem redu mora biti narandžasta. Nakon svake krune označite X u njenom redu, koloni, boji i poljima oko nje. Zatim tražite red, kolonu ili boju u kojoj je preostalo samo jedno polje.</string>
     <string name="tut_crowns_s5_title">Savjeti i bodovi</string>
     <string name="tut_crowns_s5_body">Savjet postavlja tačnu krunu ili uklanja pogrešnu. Za svaki red table dobijete %1$d bodova, minus %2$d za svaki savjet. Tabla %3$d×%3$d riješena bez savjeta donosi %4$d bodova i 3 zvjezdice.</string>
+    <string name="tut_math_s1_title">Matematički zadatak, četiri odgovora</string>
+    <string name="tut_math_s1_body">Svako pitanje je matematički zadatak sa četiri moguća odgovora, a samo je jedan tačan. Lako koristi cijele brojeve i kratke tekstualne zadatke; Srednje dodaje razlomke, decimalne brojeve i jednostavnu algebru; Teško uključuje jednačine, geometriju i statistiku.</string>
+    <string name="tut_math_question">Koliko je %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Prvo riješi</string>
+    <string name="tut_math_s2_body">Riješi prije nego što pogledaš odgovore: saberi desetice (%1$d), zatim jedinice (%2$d) i spoji ih. Odgovor je %3$s, pa dodirni %3$s.</string>
+    <string name="tut_trivia_s1_title">Provjeri šta znaš</string>
+    <string name="tut_trivia_s1_body">Svako pitanje je iz opšte kulture: o historiji, nauci, geografiji, knjigama i još mnogo čemu, sa četiri moguća odgovora. Teži nivoi pitaju o manje poznatim činjenicama.</string>
+    <string name="tut_trivia_question">Koja je najveća planeta u Sunčevom sistemu?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Zemlja</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Isključi pogrešne odgovore</string>
+    <string name="tut_trivia_s2_body">Nisi siguran? Precrtaj ono što znaš da je pogrešno. Zemlja je previše mala, a Neptun je manji od Saturna. Saturn je ogroman, ali je Jupiter još veći, pa dodirni Jupiter. Još uvijek ne znaš? Savjet pokazuje nagovještaj, npr.: Ova planeta poznata je po svojoj Velikoj crvenoj pjegi.</string>
+    <string name="tut_story_s1_title">Pročitaj cijelu priču</string>
+    <string name="tut_story_s1_body">Svako pitanje je kratka priča sa zagonetkom na kraju i četiri moguća odgovora. Sve što treba nalazi se u priči, zato pročitaj svaki red prije nego pogledaš odgovore.</string>
+    <string name="tut_story_question">Mia ima %1$d naljepnica. Ona daje %2$d svom prijatelju Leu, a zatim kupuje dvostruko više nego što je dala. Koliko naljepnica sada ima Mia?</string>
+    <string name="tut_story_s2_title">Prati tragove redom</string>
+    <string name="tut_story_s2_body">Čitaj po jednu rečenicu. Nakon što je neke dala: %1$d − %2$d = %3$d. Dvostruko više od onoga što je dala je %4$d. Zatim %3$d + %4$d = %5$d, pa dodirni %5$d.</string>
+    <string name="tut_mc_tap_title">Prvi dodir je tvoj odgovor</string>
+    <string name="tut_mc_tap_body">Nema dugmeta Provjeri: odgovor na koji dodirneš je konačan, zato budi siguran prije. Tačan odgovor postaje zelen sa kvačicom, pogrešan crven sa krstićem, a zatim slijedi sljedeće pitanje.</string>
+    <string name="tut_mc_right_example">Tačan odgovor</string>
+    <string name="tut_mc_wrong_example">Pogrešan odgovor</string>
+    <string name="tut_mc_score_title">Tajmer, savjet i bodovi</string>
+    <string name="tut_mc_score_body">Svako pitanje ima tajmer od %1$d sekundi. Tačan odgovor donosi %2$d bodova na Lakom, %3$d na Srednjem i %4$d na Teškom, plus bonus za brzinu (najveći u roku od %5$d sekundi, nikakav nakon %6$d) i bonus za niz od %7$d tačnih odgovora zaredom. Pogrešan odgovor ne donosi ništa i prekida niz. Savjet pokazuje nagovještaj besplatno. Primjer: tačan odgovor na Lakom nivou nakon %8$d sekundi donosi %9$d bodova.</string>
 </resources>

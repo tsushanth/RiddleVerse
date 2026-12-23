@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">橙色區域完全位於最頂一行，因此最頂一行的皇冠必須是橙色。每放一頂皇冠後，就在它所在的行、列、顏色區域及周圍的方格上標記 X。然後尋找只剩一個方格的行、列或顏色區域。</string>
     <string name="tut_crowns_s5_title">提示和分數</string>
     <string name="tut_crowns_s5_body">提示會放置一頂正確的皇冠，或移除一頂錯誤的皇冠。棋盤每一行可得 %1$d 分，每使用一次提示扣 %2$d 分。%3$d×%3$d 的棋盤在不使用提示下完成，可得 %4$d 分並獲得 3 星。</string>
+    <string name="tut_math_s1_title">一條數學題，四個答案</string>
+    <string name="tut_math_s1_body">每題都是數學題，有四個可能答案，只有一個正確。簡單程度包括整數運算和簡短應用題；中等程度加入分數、小數和簡單代數；困難程度則有方程、幾何和統計。</string>
+    <string name="tut_math_question">%1$d + %2$d 等於多少？</string>
+    <string name="tut_math_s2_title">先計一計</string>
+    <string name="tut_math_s2_body">睇答案前先自己計：先加十位（%1$d），再加個位（%2$d），然後合併。答案係 %3$s，所以按 %3$s。</string>
+    <string name="tut_trivia_s1_title">測試你的知識</string>
+    <string name="tut_trivia_s1_body">每題都係常識題，涵蓋歷史、科學、地理、書籍等，有四個可能答案。難度越高，問題越冷門。</string>
+    <string name="tut_trivia_question">太陽系中最大的行星是哪一顆？</string>
+    <string name="tut_trivia_opt_jupiter">木星</string>
+    <string name="tut_trivia_opt_saturn">土星</string>
+    <string name="tut_trivia_opt_earth">地球</string>
+    <string name="tut_trivia_opt_neptune">海王星</string>
+    <string name="tut_trivia_s2_title">排除錯誤答案</string>
+    <string name="tut_trivia_s2_body">唔肯定？將你知道錯嘅選項劃走。地球太細，海王星又比土星細。土星好大，但木星更大，所以按木星。仲未搞掂？提示會畀你一個線索，例如：呢顆行星以其大紅斑見稱。</string>
+    <string name="tut_story_s1_title">讀完成個故事</string>
+    <string name="tut_story_s1_body">每題都係一個短故事，結尾有一條謎題，並有四個可能答案。所需嘅資料都喺故事入面，所以睇答案前要睇清楚每一句。</string>
+    <string name="tut_story_question">米婭有 %1$d 張貼紙。她送俾朋友利奧 %2$d 張，然後再買咗送出數量嘅兩倍。米婭而家有幾多張貼紙？</string>
+    <string name="tut_story_s2_title">按次序跟循線索</string>
+    <string name="tut_story_s2_body">每次讀一句。送出部分之後：%1$d − %2$d = %3$d。送出數量嘅兩倍係 %4$d。然後 %3$d + %4$d = %5$d，所以按 %5$d。</string>
+    <string name="tut_mc_tap_title">第一次按嘅就係你嘅答案</string>
+    <string name="tut_mc_tap_body">冇「檢查」按鈕：你按嘅答案即為最終答案，所以要先想清楚。正確答案會轉綠色並顯示剔號，錯誤答案會轉紅色並顯示叉號，然後會出現下一題。</string>
+    <string name="tut_mc_right_example">正確答案</string>
+    <string name="tut_mc_wrong_example">錯誤答案</string>
+    <string name="tut_mc_score_title">計時、提示同分數</string>
+    <string name="tut_mc_score_body">每題有 %1$d 秒計時。簡單程度答對得 %2$d 分，中等得 %3$d 分，困難得 %4$d 分，另加速度獎勵（%5$d 秒內最高，%6$d 秒後無）以及連續答對 %7$d 題起嘅連勝獎勵。答錯唔得分，並會中斷連勝。提示免費顯示一個線索。例子：簡單程度下於 %8$d 秒後答對，可得 %9$d 分。</string>
 </resources>

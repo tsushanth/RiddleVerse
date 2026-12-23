@@ -74,45 +74,9 @@ class PuzzleViewModel : ViewModel() {
     // 🚀 NEW: Score calculation based on difficulty, time, and correctness
     fun calculatePuzzleScore(difficulty: String, timeSpentSeconds: Int, isCorrect: Boolean, inTime: Boolean): Int {
         if (!isCorrect) return 0
-
-        val basePoints = when (difficulty.lowercase()) {
-            "easy" -> 50
-            "medium" -> 100
-            "hard" -> 150
-            "expert" -> 200
-            else -> 100
-        }
-
-        // Time bonus (faster completion = more points)
-        val timeBonus = when {
-            timeSpentSeconds <= 10 -> (basePoints * 0.6).toInt() // 60% bonus for very fast
-            timeSpentSeconds <= 20 -> (basePoints * 0.4).toInt() // 40% bonus for fast
-            timeSpentSeconds <= 30 -> (basePoints * 0.2).toInt() // 20% bonus for good time
-            timeSpentSeconds <= 45 -> (basePoints * 0.1).toInt() // 10% bonus for decent time
-            else -> 0 // No bonus for slow completion
-        }
-
-        // In-time penalty/bonus
-        val inTimeModifier = if (inTime) 0 else -(basePoints * 0.15).toInt() // -15% penalty for overtime
-
-        // Streak bonus
-        val streakBonus = when {
-            _streakCount.intValue >= 10 -> (basePoints * 0.3).toInt() // 30% bonus for 10+ streak
-            _streakCount.intValue >= 5 -> (basePoints * 0.2).toInt()  // 20% bonus for 5+ streak
-            _streakCount.intValue >= 3 -> (basePoints * 0.1).toInt()  // 10% bonus for 3+ streak
-            else -> 0
-        }
-
-        val finalScore = basePoints + timeBonus + inTimeModifier + streakBonus
-
-        Log.d("PuzzleViewModel", "🧮 Score calculation:")
-        Log.d("PuzzleViewModel", "  Base: $basePoints ($difficulty)")
-        Log.d("PuzzleViewModel", "  Time bonus: $timeBonus (${timeSpentSeconds}s)")
-        Log.d("PuzzleViewModel", "  In-time modifier: $inTimeModifier")
-        Log.d("PuzzleViewModel", "  Streak bonus: $streakBonus (${_streakCount.intValue} streak)")
-        Log.d("PuzzleViewModel", "  Final: $finalScore")
-
-        return maxOf(10, finalScore) // Minimum 10 points for any correct answer
+        val finalScore = PuzzleScoring.points(difficulty, timeSpentSeconds, inTime, _streakCount.intValue)
+        Log.d("PuzzleViewModel", "🧮 Score: $finalScore ($difficulty, ${timeSpentSeconds}s, inTime=$inTime, streak=${_streakCount.intValue})")
+        return finalScore
     }
 
     // 🚀 NEW: Update score when puzzle is completed

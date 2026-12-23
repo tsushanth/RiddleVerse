@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">オレンジの領域はすべて一番上の行にあるので、一番上の行のクラウンはオレンジでなければなりません。クラウンを置くたびに、その行、列、色、そして周囲のマスに X を付けます。次に、残りのマスが1つだけの行、列、または色を探します。</string>
     <string name="tut_crowns_s5_title">ヒントとスコア</string>
     <string name="tut_crowns_s5_body">ヒントは、正しいクラウンを置くか、間違ったクラウンを取り除きます。ボードの行ごとに %1$d 点を獲得し、ヒント1回につき %2$d 点を差し引きます。ヒントを使わずに %3$d×%3$d のボードを解くと %4$d 点になり、星3つを獲得できます。</string>
+    <string name="tut_math_s1_title">算数の問題、答えは4つ</string>
+    <string name="tut_math_s1_body">各問題は、答えの候補が4つある算数の問題です。正解は1つだけです。かんたんでは整数の足し算や短い文章題、ふつうでは分数、小数、簡単な代数が加わり、むずかしいでは方程式、図形、統計が出題されます。</string>
+    <string name="tut_math_question">%1$d + %2$d はいくつ？</string>
+    <string name="tut_math_s2_title">まずは計算しよう</string>
+    <string name="tut_math_s2_body">答えを見る前に解いてみましょう。十の位(%1$d)を足し、次に一の位(%2$d)を足して合わせます。答えは%3$dなので、%3$dをタップしましょう。</string>
+    <string name="tut_trivia_s1_title">知識を試そう</string>
+    <string name="tut_trivia_s1_body">各問題は、歴史、科学、地理、本などについての一般知識の問題で、答えの候補は4つです。難しいレベルほど、あまり知られていない事実が出題されます。</string>
+    <string name="tut_trivia_question">太陽系で一番大きい惑星はどれ？</string>
+    <string name="tut_trivia_opt_jupiter">木星</string>
+    <string name="tut_trivia_opt_saturn">土星</string>
+    <string name="tut_trivia_opt_earth">地球</string>
+    <string name="tut_trivia_opt_neptune">海王星</string>
+    <string name="tut_trivia_s2_title">間違いの答えを消去しよう</string>
+    <string name="tut_trivia_s2_body">自信がない？ 間違いだとわかるものは消しましょう。地球は小さすぎますし、海王星は土星より小さいです。土星は巨大ですが、木星はさらに大きいので、木星をタップしましょう。それでも困ったら、ヒントを押すと「この惑星は大赤斑で知られています」のような手がかりが表示されます。</string>
+    <string name="tut_story_s1_title">物語を最後まで読もう</string>
+    <string name="tut_story_s1_body">各問題は、最後に謎がある短い物語と、答えの候補4つからできています。必要な情報はすべて物語の中にあるので、答えを見る前に一行ずつ読みましょう。</string>
+    <string name="tut_story_question">ミアはシールを%1$d枚持っています。友だちのレオに%2$d枚あげたあと、あげた枚数の2倍を買いました。ミアは今シールを何枚持っていますか？</string>
+    <string name="tut_story_s2_title">手がかりを順番にたどろう</string>
+    <string name="tut_story_s2_body">文を一つずつ読みましょう。いくつかあげた後は、%1$d − %2$d = %3$d。あげた数の2倍は%4$dです。そして%3$d + %4$d = %5$dなので、%5$dをタップしましょう。</string>
+    <string name="tut_mc_tap_title">最初のタップが答えになります</string>
+    <string name="tut_mc_tap_body">「チェック」ボタンはありません。タップした答えが確定するので、先によく考えましょう。正解は緑色になりチェックマークが表示され、不正解は赤色になりバツ印が表示されます。そのあと次の問題に進みます。</string>
+    <string name="tut_mc_right_example">正解</string>
+    <string name="tut_mc_wrong_example">不正解</string>
+    <string name="tut_mc_score_title">タイマー、ヒント、スコア</string>
+    <string name="tut_mc_score_body">各問題には%1$d秒のタイマーがあります。正解はかんたんで%2$d点、ふつうで%3$d点、むずかしいで%4$d点がもらえ、さらに速く答えるほどボーナス（%5$d秒以内が最大、%6$d秒を過ぎるとなし）と、%7$d問連続で正解したときからの連続ボーナスがつきます。不正解は得点がなく、連続記録も途切れます。ヒントは無料で手がかりを表示します。例：かんたんで%8$d秒後に正解すると、%9$d点がもらえます。</string>
 </resources>

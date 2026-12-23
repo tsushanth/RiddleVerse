@@ -228,7 +228,7 @@ class CrownsTutorialRenderTest {
 /** Every step-tutorial string exists in every locale with the same placeholders as English. */
 class StepTutorialStringsTest {
     private val res: File = listOf("src/main/res", "android/app/src/main/res").map { File(it) }.first { it.isDirectory }
-    private val keyRe = Regex("""<string name="(tut_(?:cc|crowns)_[a-z0-9_]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
+    private val keyRe = Regex("""<string name="(tut_(?:cc|crowns|math|trivia|story|mc)_[a-z0-9_]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
     private val phRe = Regex("""%(\d+)\$[ds]""")
 
     private fun read(dir: File): Map<String, String> {

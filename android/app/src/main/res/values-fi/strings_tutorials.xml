@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Oranssi alue on kokonaan ylimmällä rivillä, joten ylimmän rivin kruunun täytyy olla oranssi. Jokaisen kruunun jälkeen merkitse X sen riville, sarakkeeseen, väriin ja ympäröiviin ruutuihin. Etsi sitten rivi, sarake tai väri, jossa on jäljellä vain yksi ruutu.</string>
     <string name="tut_crowns_s5_title">Vihjeet ja pisteet</string>
     <string name="tut_crowns_s5_body">Vihje asettaa oikean kruunun tai poistaa väärän. Saat %1$d pistettä jokaisesta laudan rivistä, josta vähennetään %2$d jokaisesta vihjeestä. Ilman vihjeitä ratkaistu %3$d×%3$d lauta antaa %4$d pistettä ja ansaitsee 3 tähteä.</string>
+    <string name="tut_math_s1_title">Matematiikan tehtävä, neljä vastausta</string>
+    <string name="tut_math_s1_body">Jokainen kysymys on matematiikan tehtävä, jossa on neljä vaihtoehtoa, ja vain yksi on oikein. Helpolla tasolla on kokonaislukulaskuja ja lyhyitä sanatehtäviä. Keskitasolla mukana ovat murtoluvut, desimaaliluvut ja yksinkertainen algebra. Vaikealla tasolla on yhtälöitä, geometriaa ja tilastotiedettä.</string>
+    <string name="tut_math_question">Mikä on %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Laske ensin</string>
+    <string name="tut_math_s2_body">Ratkaise tehtävä ennen kuin katsot vastauksia: laske yhteen kymmenet (%1$d), sitten ykköset (%2$d) ja yhdistä ne. Vastaus on %3$s, joten napauta vastausta %3$s.</string>
+    <string name="tut_trivia_s1_title">Koettele tietojasi</string>
+    <string name="tut_trivia_s1_body">Jokainen kysymys koskee yleistietoa historiasta, tieteestä, maantieteestä, kirjoista ja muualta, ja vaihtoehtoja on neljä. Vaikeammilla tasoilla kysytään vähemmän tunnettuja faktoja.</string>
+    <string name="tut_trivia_question">Mikä on aurinkokuntamme suurin planeetta?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturnus</string>
+    <string name="tut_trivia_opt_earth">Maa</string>
+    <string name="tut_trivia_opt_neptune">Neptunus</string>
+    <string name="tut_trivia_s2_title">Poista vääriä vastauksia</string>
+    <string name="tut_trivia_s2_body">Etkö ole varma? Yliviivaa vaihtoehdot, jotka tiedät vääriksi. Maa on aivan liian pieni, ja Neptunus on pienempi kuin Saturnus. Saturnus on valtava, mutta Jupiter on vielä suurempi, joten napauta Jupiteria. Jumissa vielä? Vihje näyttää vihjeen, esimerkiksi: Tämä planeetta tunnetaan Suuresta punaisesta pilkustaan.</string>
+    <string name="tut_story_s1_title">Lue koko tarina</string>
+    <string name="tut_story_s1_body">Jokainen kysymys on lyhyt tarina, jonka lopussa on pulma, ja vaihtoehtoja on neljä. Kaikki tarvittava tieto on tarinassa, joten lue jokainen rivi ennen kuin katsot vastauksia.</string>
+    <string name="tut_story_question">Mialla on %1$d tarraa. Hän antaa %2$d ystävälleen Leolle ja ostaa sitten kaksi kertaa niin monta kuin antoi pois. Montako tarraa Mialla on nyt?</string>
+    <string name="tut_story_s2_title">Seuraa vihjeitä järjestyksessä</string>
+    <string name="tut_story_s2_body">Käsittele yksi lause kerrallaan. Antamisen jälkeen: %1$d − %2$d = %3$d. Kaksi kertaa niin monta kuin hän antoi pois on %4$d. Sitten %3$d + %4$d = %5$d, joten napauta %5$d.</string>
+    <string name="tut_mc_tap_title">Ensimmäinen napautus on vastauksesi</string>
+    <string name="tut_mc_tap_body">Tarkista-painiketta ei ole: napauttamasi vastaus on lopullinen, joten varmista ensin. Oikea vastaus muuttuu vihreäksi ja saa rastin, väärä punaiseksi ja ristin, minkä jälkeen tulee seuraava kysymys.</string>
+    <string name="tut_mc_right_example">Oikea vastaus</string>
+    <string name="tut_mc_wrong_example">Väärä vastaus</string>
+    <string name="tut_mc_score_title">Ajastin, vihje ja pisteet</string>
+    <string name="tut_mc_score_body">Jokaisella kysymyksellä on %1$d sekunnin ajastin. Oikea vastaus tuo helpolla tasolla %2$d pistettä, keskitasolla %3$d ja vaikealla %4$d pistettä, lisäksi nopeusbonuksen (suurin, jos vastaat %5$d sekunnin sisällä, ei lainkaan %6$d sekunnin jälkeen) ja putkibonuksen, kun oikeita vastauksia on %7$d peräkkäin. Väärä vastaus ei tuo pisteitä ja katkaisee putken. Vihje näyttää vihjeen ilmaiseksi. Esimerkki: oikea vastaus helpolla tasolla %8$d sekunnin jälkeen tuo %9$d pistettä.</string>
 </resources>

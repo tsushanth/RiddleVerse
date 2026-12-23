@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">A narancs terület teljesen a legfelső sorban van, ezért a legfelső sor koronájának narancsnak kell lennie. Minden korona után jelölj X-et a sorában, oszlopában, színében és a körülötte lévő mezőkön. Ezután keress olyan sort, oszlopot vagy színt, amelyben már csak egy mező maradt.</string>
     <string name="tut_crowns_s5_title">Tippek és pontszám</string>
     <string name="tut_crowns_s5_body">A Tipp egy helyes koronát tesz le, vagy eltávolít egy rosszat. A tábla minden sorához %1$d pontot kapsz, minden tippért pedig %2$d pontot levonnak. Tipp nélkül megoldott %3$d×%3$d-as tábla %4$d pontot ér és 3 csillagot kap.</string>
+    <string name="tut_math_s1_title">Matematikai feladat, négy válasz</string>
+    <string name="tut_math_s1_body">Minden kérdés egy matematikai feladat négy lehetséges válasszal, de csak az egyik helyes. A Könnyű szint egész számos összeadásokat és rövid szöveges feladatokat tartalmaz; a Közepes szint törteket, tizedes törteket és egyszerű algebrát ad hozzá; a Nehéz szint egyenleteket, geometriát és statisztikát tartalmaz.</string>
+    <string name="tut_math_question">Mennyi %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Számolj ki először</string>
+    <string name="tut_math_s2_body">Oldd meg a feladatot, mielőtt megnézed a válaszokat: add össze a tízeseket (%1$d), majd az egyeseket (%2$d), és vond össze őket. A válasz %3$s, ezért koppints erre: %3$s.</string>
+    <string name="tut_trivia_s1_title">Teszteld a tudásod</string>
+    <string name="tut_trivia_s1_body">Minden kérdés történelemről, tudományról, földrajzról, könyvekről és egyebekről szóló általános műveltségi kérdés, négy lehetséges válasszal. A nehezebb szinteken kevésbé ismert tényekről kérdeznek.</string>
+    <string name="tut_trivia_question">Mi a legnagyobb bolygó a Naprendszerünkben?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Szaturnusz</string>
+    <string name="tut_trivia_opt_earth">Föld</string>
+    <string name="tut_trivia_opt_neptune">Neptunusz</string>
+    <string name="tut_trivia_s2_title">Zárd ki a rossz válaszokat</string>
+    <string name="tut_trivia_s2_body">Nem vagy biztos benne? Húzd át azokat, amelyekről tudod, hogy hibásak. A Föld túl kicsi, a Neptunusz pedig kisebb a Szaturnusznál. A Szaturnusz óriási, de a Jupiter még nagyobb, ezért koppints a Jupiterre. Még mindig elakadtál? A Tipp egy útmutatót ad, például: Ezt a bolygót a Nagy Vörös Foltjáról ismerik.</string>
+    <string name="tut_story_s1_title">Olvasd végig a történetet</string>
+    <string name="tut_story_s1_body">Minden kérdés egy rövid történet, a végén rejtvénnyel és négy lehetséges válasszal. Mindent, amire szükséged van, megtalálsz a történetben, ezért olvass el minden sort, mielőtt megnézed a válaszokat.</string>
+    <string name="tut_story_question">Miának %1$d matricája van. Ad %2$d-t a barátnőjének, Leonak, majd annak kétszeresét veszi, mint amennyit odaadott. Hány matricája van most Miának?</string>
+    <string name="tut_story_s2_title">Kövesd a nyomokat sorrendben</string>
+    <string name="tut_story_s2_body">Egyszerre egy mondatot olvass. Miután adott belőlük: %1$d − %2$d = %3$d. Az odaadott mennyiség kétszerese %4$d. Majd %3$d + %4$d = %5$d, ezért koppints erre: %5$d.</string>
+    <string name="tut_mc_tap_title">Az első koppintásod a válaszod</string>
+    <string name="tut_mc_tap_body">Nincs Ellenőrzés gomb: a megkoppintott válasz végleges, ezért előbb légy biztos benne. A helyes válasz zölddé válik és pipát kap, a helytelen pirossá válik és kereszttel jelölődik, majd jön a következő kérdés.</string>
+    <string name="tut_mc_right_example">Helyes válasz</string>
+    <string name="tut_mc_wrong_example">Helytelen válasz</string>
+    <string name="tut_mc_score_title">Időzítő, tipp és pontszám</string>
+    <string name="tut_mc_score_body">Minden kérdésnek %1$d másodperces az időzítője. Helyes válaszért Könnyű szinten %2$d pont jár, Közepesen %3$d, Nehézen %4$d pont, plusz gyorsasági bónusz (a legnagyobb %5$d másodpercen belül, %6$d másodperc után nincs) és sorozatbónusz %7$d egymást követő helyes válasz után. A helytelen válasz nem ad pontot, és megszakítja a sorozatot. A Tipp ingyen mutat egy útmutatót. Példa: egy helyes válasz Könnyű szinten %8$d másodperc után %9$d pontot ér.</string>
 </resources>
