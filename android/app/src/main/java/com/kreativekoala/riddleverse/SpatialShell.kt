@@ -80,15 +80,15 @@ fun SpatialGameShell(
     val helpCtx = androidx.compose.ui.platform.LocalContext.current
     var showHelp by androidx.compose.runtime.saveable.rememberSaveable(args.type) { mutableStateOf(false) }
     LaunchedEffect(args.type) {
-        if (help != null && com.kreativekoala.riddleverse.tutorials.TutorialPreferences(helpCtx).shouldAutoShowTutorial(args.type)) showHelp = true
+        if (help != null && TutorialPreferences(helpCtx).shouldAutoShowTutorial(args.type)) showHelp = true
     }
     if (showHelp && help != null) {
-        val close = { showHelp = false; com.kreativekoala.riddleverse.tutorials.TutorialPreferences(helpCtx).markTutorialSeen(args.type) }
+        val close = { showHelp = false; TutorialPreferences(helpCtx).markTutorialSeen(args.type) }
         androidx.compose.ui.window.Dialog(
             onDismissRequest = close,
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            com.kreativekoala.riddleverse.tutorials.SimpleTutorialScreen(content = help, onComplete = close, onSkip = close)
+            SimpleTutorialScreen(content = help, onComplete = close, onSkip = close)
         }
     }
     val helpLabel = stringResource(R.string.how_to_play)
