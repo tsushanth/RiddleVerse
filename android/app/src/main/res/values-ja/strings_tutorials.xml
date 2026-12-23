@@ -43,7 +43,7 @@
     <string name="tut_math_s1_body">各問題は、答えの候補が4つある算数の問題です。正解は1つだけです。かんたんでは整数の足し算や短い文章題、ふつうでは分数、小数、簡単な代数が加わり、むずかしいでは方程式、図形、統計が出題されます。</string>
     <string name="tut_math_question">%1$d + %2$d はいくつ？</string>
     <string name="tut_math_s2_title">まずは計算しよう</string>
-    <string name="tut_math_s2_body">答えを見る前に解いてみましょう。十の位(%1$d)を足し、次に一の位(%2$d)を足して合わせます。答えは%3$dなので、%3$dをタップしましょう。</string>
+    <string name="tut_math_s2_body">答えを見る前に解いてみましょう。十の位(%1$d)を足し、次に一の位(%2$d)を足して合わせます。答えは%3$sなので、%3$sをタップしましょう。</string>
     <string name="tut_trivia_s1_title">知識を試そう</string>
     <string name="tut_trivia_s1_body">各問題は、歴史、科学、地理、本などについての一般知識の問題で、答えの候補は4つです。難しいレベルほど、あまり知られていない事実が出題されます。</string>
     <string name="tut_trivia_question">太陽系で一番大きい惑星はどれ？</string>
