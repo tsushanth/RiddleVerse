@@ -82,6 +82,7 @@ object AppStartup {
             // Counters, reasons and timings only: tells us whether the review ask is ever reached.
             com.kreativekoala.ratingkit.RatingKit.setEventListener { e ->
                 AnalyticsManager.getInstance()?.track(AnalyticsEvent(e.analyticsName, e.analyticsParams))
+                RatingMoments.onRatingEvent(application, e)
             }
         }
         tikTok = OnceInit("TikTok") { TikTokHelper.initialize(application) }
@@ -113,7 +114,7 @@ object AppStartup {
     private val WARM_PREFS = listOf(
         "retention_v1", "daily_reminder_v1", "funnel_state", "puzzle_events",
         "app_prefs", "tutorial_prefs", "web_promo_banner", "puzzle_group_completion", "recent_puzzles",
-        "daily_streak_data", "daily_puzzle_v1",
+        "daily_streak_data", "daily_puzzle_v1", "rating_moments",
     )
 
     fun ensureExperimentManager(): Boolean = experimentManager.ensure()

@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -102,7 +103,9 @@ fun DailyResultScreen(record: DailySolveRecord, onDone: () -> Unit) {
     val card = remember(share) { DailyShareCard.render(context, share) }
     val now = rememberNowMillis()
     // Read before ReminderOfferCard counts itself as shown.
-    val reminderOffered = remember { Retention.shouldOfferReminder(context) }
+    // The first good results give the review ask the screen: the reminder offer waits (RatingMoments.MAX_YIELDS).
+    val ratingFirst = rememberSaveable { RatingMoments.takeReminderYield(context, solveJustRecorded = record.firstSolve) }
+    val reminderOffered = remember { !ratingFirst && Retention.shouldOfferReminder(context) }
     AskForRatingWhenSettled(EnjoyPrompt.PLACEMENT_DAILY_RESULT) { RatingMoments.busyReason(signupPromptDue = false, reminderOffered = reminderOffered) }
 
     Column(
@@ -156,7 +159,7 @@ fun DailyResultScreen(record: DailySolveRecord, onDone: () -> Unit) {
             modifier = Modifier.fillMaxWidth(), tone = RvToneSun,
         ) { Text(stringResource(R.string.daily_result_share_text), color = RvOnTone, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center) }
 
-        ReminderOfferCard()
+        if (!ratingFirst) ReminderOfferCard()
         TelegramPlayCard(variant = TelegramCardVariant.DAILY)
         SupporterOfferCard()
 

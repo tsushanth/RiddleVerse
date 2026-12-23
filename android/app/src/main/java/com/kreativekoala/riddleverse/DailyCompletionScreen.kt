@@ -57,6 +57,18 @@ class DailyCompletionActivity : AppCompatActivity() {
 
     private var offerReminder = false
 
+    // This result gives the review ask the screen (decided once per real launch, kept across rotation).
+    private var ratingFirst = false
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_RATING_FIRST, ratingFirst)
+    }
+
+    private companion object {
+        const val KEY_RATING_FIRST = "ratingFirst"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val streakDays = intent.getIntExtra("streakDays", 1)
@@ -137,16 +149,15 @@ class DailyCompletionActivity : AppCompatActivity() {
 
         // Right after a solve is when a reminder makes sense: this is where notification permission is asked.
         val solved = completionType is CompletionType.Success && (sessionStats?.correctAnswers ?: 0) > 0
-        offerReminder = solved && Retention.shouldOfferReminder(this)
-
-        if (savedInstanceState == null && RatingMoments.countsAsSuccess(
-                isResult = completionType is CompletionType.Success,
-                correctAnswers = sessionStats?.correctAnswers ?: 0,
-                cutShort = intent.getBooleanExtra(RatingMoments.EXTRA_CUT_SHORT, false),
-            )
-        ) {
-            RatingMoments.recordSolve(this)
-        }
+        val solveCounts = savedInstanceState == null && RatingMoments.countsAsSuccess(
+            isResult = completionType is CompletionType.Success,
+            correctAnswers = sessionStats?.correctAnswers ?: 0,
+            cutShort = intent.getBooleanExtra(RatingMoments.EXTRA_CUT_SHORT, false),
+        )
+        if (solveCounts) RatingMoments.recordSolve(this)
+        // The first good results give the review ask the screen: the reminder offer and the account nudge wait (RatingMoments.MAX_YIELDS).
+        ratingFirst = savedInstanceState?.getBoolean(KEY_RATING_FIRST) ?: RatingMoments.takeReminderYield(this, solveCounts)
+        offerReminder = solved && !ratingFirst && Retention.shouldOfferReminder(this)
 
         if (savedInstanceState == null && completionType is CompletionType.Success) {
             if (solved && intent.getBooleanExtra(FirstRun.EXTRA_IS_FIRST_RUN_PUZZLE, false)) Funnel.log(FunnelStep.FIRST_PUZZLE_COMPLETED)
@@ -154,7 +165,7 @@ class DailyCompletionActivity : AppCompatActivity() {
                 val state = GuestPrefs.recordSessionCompleted(this)
                 Funnel.log(FunnelStep.SESSION_COMPLETED_AS_GUEST, mapOf("completed_sessions" to state.completedSessions))
                 // One ask at a time: the account nudge waits for a later session while the reminder is being offered.
-                if (!offerReminder && SignupPromptPolicy.shouldShow(isGuest = true, s = state)) {
+                if (!offerReminder && !ratingFirst && SignupPromptPolicy.shouldShow(isGuest = true, s = state)) {
                     val shown = GuestPrefs.recordPromptShown(this)
                     guestPromptDue = true
                     Funnel.log(FunnelStep.SIGNUP_PROMPT_SHOWN, mapOf("nth" to shown.promptsShown))
