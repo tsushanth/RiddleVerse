@@ -175,7 +175,13 @@ class StepTutorialPreferencesTest {
         assertTrue("daily", "stepTutorialFor(spec.type)" in src("DailyPuzzleActivity.kt"))
         assertTrue("in-game first open + help", "StepTutorialGate(currentPuzzle.puzzleType)" in src("PuzzleScreen.kt"))
         assertTrue("word header ?", "TutorialHelpButton()" in src("WordPuzzleUi.kt"))
-        assertTrue("spatial header ?", "TutorialHelpButton()" in src("SpatialShell.kt"))
+        // Spatial header: ONE "?" (from #368) that opens the step tutorial when there is one, else the shell dialog;
+        // the shell's own dialog and auto-open are off for step-tutorial games so the tutorial never shows twice.
+        val shell = src("SpatialShell.kt")
+        assertTrue("spatial header ? routes to the step tutorial", "if (stepHelp != null) stepHelp() else showHelp = true" in shell)
+        assertTrue("shell dialog off for step games", "val help = if (stepHelp != null) null else rememberSpatialTutorialContent" in shell)
+        assertEquals("one help button in the spatial header", 1, Regex("HelpOutline, contentDescription").findAll(shell).count())
+        assertFalse("no second ?", "TutorialHelpButton()" in shell)
     }
 
     @Test fun gateShowsOnFirstOpenAndSkipMarksSeen() {
