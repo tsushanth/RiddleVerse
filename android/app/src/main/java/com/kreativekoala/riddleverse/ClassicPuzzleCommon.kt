@@ -207,7 +207,11 @@ fun ClassicResultDialog(
     headline: String,
     lines: List<String>,
     onContinue: () -> Unit,
+    /** Score of the result, reported the moment the dialog appears (see [LocalWordResult]). */
+    resultScore: Int = 0,
 ) {
+    val report = LocalWordResult.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { report(success, resultScore) }
     AlertDialog(
         // Back = the same as the button (Continue / Next puzzle). Tapping outside stays ignored so a stray touch cannot skip the result.
         onDismissRequest = onContinue,
@@ -238,12 +242,14 @@ fun ClassicPuzzleScreenWrapper(
     val level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/" +
         "${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}"
     val finish: (Boolean, Int) -> Unit = { success, score -> handlePuzzleCompletion(success, success, score) }
-    when (viewModel.screenType) {
-        PuzzleScreenType.TILE_MERGE_SCREEN -> TileMergeScreen(tier, level, onBack, finish)
-        PuzzleScreenType.SLIDE_TILES_SCREEN -> SlideTilesScreen(tier, level, onBack, finish)
-        PuzzleScreenType.LIGHT_FLIP_SCREEN -> LightFlipScreen(tier, level, onBack, finish)
-        PuzzleScreenType.SAFE_SWEEP_SCREEN -> SafeSweepScreen(tier, level, onBack, finish)
-        PuzzleScreenType.DISC_TOWER_SCREEN -> DiscTowerScreen(tier, level, onBack, finish)
-        else -> Unit
+    ProvideResultReport(currentPuzzle, viewModel.screenType.typeName) {
+        when (viewModel.screenType) {
+            PuzzleScreenType.TILE_MERGE_SCREEN -> TileMergeScreen(tier, level, onBack, finish)
+            PuzzleScreenType.SLIDE_TILES_SCREEN -> SlideTilesScreen(tier, level, onBack, finish)
+            PuzzleScreenType.LIGHT_FLIP_SCREEN -> LightFlipScreen(tier, level, onBack, finish)
+            PuzzleScreenType.SAFE_SWEEP_SCREEN -> SafeSweepScreen(tier, level, onBack, finish)
+            PuzzleScreenType.DISC_TOWER_SCREEN -> DiscTowerScreen(tier, level, onBack, finish)
+            else -> Unit
+        }
     }
 }

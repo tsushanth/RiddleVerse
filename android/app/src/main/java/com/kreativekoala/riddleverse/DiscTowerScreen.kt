@@ -157,6 +157,7 @@ fun DiscTowerScreen(tier: Int, level: String, onBack: () -> Unit, onFinish: (Boo
                 if (newBest) add(stringResource(R.string.xa_new_best))
             },
             onContinue = { if (!reported) { reported = true; onFinish(true, score) } },
+            resultScore = score,
         )
     }
 }

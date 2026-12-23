@@ -200,7 +200,7 @@ private fun CrownsBoard(args: SpatialArgs, puzzle: CrownsPuzzle, onWin: () -> Un
             success = true, title = "Crowned!",
             detail = "Hints used: ${game.hintsUsed}.  Score $s",
             stars = game.stars(),
-            primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }
+            primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }, resultScore = s
         )
     }
 }

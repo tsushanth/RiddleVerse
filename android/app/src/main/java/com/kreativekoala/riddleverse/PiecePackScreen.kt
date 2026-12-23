@@ -182,7 +182,7 @@ fun PiecePackScreen(args: SpatialArgs) {
                     success = true, title = "Target reached!",
                     detail = "Cleared ${game.linesCleared} lines with ${game.piecesPlaced} pieces.  Score $s",
                     stars = when { game.piecesLeft() >= cfg.pieceBudget / 3 -> 3; game.piecesLeft() >= cfg.pieceBudget / 6 -> 2; else -> 1 },
-                    primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }
+                    primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }, resultScore = s
                 )
             }
             PiecePackStatus.PLAYING -> {}

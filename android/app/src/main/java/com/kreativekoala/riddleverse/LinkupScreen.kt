@@ -60,7 +60,10 @@ fun LinkupScreen(
     val score = LinkupRules.score(state, profile)
     val tiles = remember(puzzle, state.solved, state.shuffle) { LinkupRules.available(puzzle, state) }
 
-    LaunchedEffect(finished) { if (finished && !recorded) { recorded = true; stats.record("linkup", won) } }
+    LaunchedEffect(finished) {
+        if (finished) PuzzleEvents.noteDetail(mistakes = state.mistakes, hints = state.hints)
+        if (finished && !recorded) { recorded = true; stats.record("linkup", won) }
+    }
 
     fun update(s: LinkupState) { enc = s.encode() }
 

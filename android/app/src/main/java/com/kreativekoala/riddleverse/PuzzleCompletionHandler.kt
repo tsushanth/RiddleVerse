@@ -13,11 +13,19 @@ class PuzzleCompletionHandler(
 
     fun handlePuzzleCompletion(isCorrect: Boolean, inTime: Boolean = true, score: Int = 0) {
         Log.d(TAG, "🎯 Puzzle completed - correct: $isCorrect, inTime: $inTime")
-        PuzzleEvents.puzzleFinished(viewModel.getCurrentPuzzle(), viewModel.screenType.typeName, isCorrect, score)
-
         // Track answer in viewModel for ALL answers (correct AND incorrect)
         // This handles: media cleanup, timing, score, stats recording, streaks, analytics
-        viewModel.handlePuzzleCompletion(context, isCorrect, inTime)
+        // The result event is sent right after, carrying the score the session awarded when the game passed none
+        // (every multiple-choice screen passes 0, which made all of their completions look worthless).
+        val scoreBefore = viewModel.getCurrentScore()
+        try {
+            viewModel.handlePuzzleCompletion(context, isCorrect, inTime)
+        } finally {
+            PuzzleEvents.puzzleFinished(
+                viewModel.getCurrentPuzzle(), viewModel.screenType.typeName, isCorrect,
+                ResultScore.forEvent(score, isCorrect, viewModel.getCurrentScore() - scoreBefore)
+            )
+        }
 
         Log.d(TAG, "📊 After viewModel tracking:")
         Log.d(TAG, "  Correct: ${viewModel.getCorrectAnswerCount()}/${viewModel.getTotalAnswerCount()}")
