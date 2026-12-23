@@ -16,6 +16,7 @@ import { easierFallback } from '../utils/difficultyFallback.js'
 import { POOL_TYPES, nextPoolPuzzle } from '../components/puzzles/pool/poolSource.js'
 import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
 import { playableNumberSequence } from '../components/puzzles/numberSequenceData.js'
+import { playableMathExpression } from '../components/puzzles/mathExpressionData.js'
 import { reportWebFailure } from '../utils/failureReporter'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
@@ -257,6 +258,12 @@ export default function PuzzlePage() {
           onUnreadable: (row) => reportWebFailure('puzzle-data:numbersequence', new Error('unreadable number sequence row skipped'), { puzzleId: row?.puzzleId }),
         })
       }
+      // Math Expression: the server has no rows and no generator for it (2026-12-22: the day set is [] at every level and
+      // /fetch-next-puzzle-ios answers 404), so the page got its empty placeholder and the card was blank. The expression is
+      // generated in the browser for the chosen level, with no server calls: those only returned nothing, logged a 404, and a
+      // slow reply for the previous level could land after the new one. If rows are ever stored, pass the row in here instead
+      // of null: playableMathExpression plays a row only when its answer checks out.
+      if (typeMap[type] === 'mathexpression') return playableMathExpression(null, difficulty)
       const next = await loadNextPuzzle()
       if (type === 'imagepuzzle') return withLevelGrid(next, difficulty)
       return next

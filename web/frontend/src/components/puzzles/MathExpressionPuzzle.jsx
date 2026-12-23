@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Check, Lightbulb } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { fuzzyMatch } from './puzzleUtils'
+import { answersMatch } from './mathExpressionData.js'
 
 export default function MathExpressionPuzzle({ puzzle, onAnswer }) {
   const question = typeof puzzle.question === 'string' ? puzzle.question : JSON.stringify(puzzle.question)
@@ -18,7 +19,9 @@ export default function MathExpressionPuzzle({ puzzle, onAnswer }) {
     if (!input.trim() || submitted) return
     setSubmitted(true)
 
-    const correct = fuzzyMatch(input.trim(), correctAnswer)
+    // Numbers are compared as numbers: fuzzyMatch strips '-' and '.' and accepts near misses ("1234" for "123")
+    const numeric = answersMatch(input.trim(), correctAnswer)
+    const correct = numeric === null ? fuzzyMatch(input.trim(), correctAnswer) : numeric
     setIsCorrect(correct)
     setTimeout(() => onAnswer(correct, input.trim()), 800)
   }
@@ -40,8 +43,9 @@ export default function MathExpressionPuzzle({ puzzle, onAnswer }) {
       </p>
 
       {/* Math expression display */}
-      <div className="bg-white/10 rounded-2xl p-6 text-center border border-white/15">
-        <p className="text-white text-2xl font-bold leading-relaxed font-mono">{question}</p>
+      {/* One line on phones too: a wrapped "((12 − 6) ÷ 3 +" / "8) × 5" reads as two expressions */}
+      <div className="bg-white/10 rounded-2xl px-3 py-5 sm:p-6 text-center border border-white/15 overflow-x-auto">
+        <p className="text-white text-lg sm:text-2xl font-bold leading-relaxed font-mono whitespace-nowrap">{question}</p>
       </div>
 
       {showHint && puzzle.hint && (

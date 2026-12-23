@@ -46,7 +46,7 @@ const KNOWN_GAPS = {
   subscription: 'stored as "purchasing" (never served) and a different game (yearly total); the page plays the local generator',
   numbersum: 'Android stub is plain text',
   numbersequence: 'no backend generator; Android builds a tap game',
-  mathexpression: 'no backend generator; Android generates on device',
+  mathexpression: 'no backend generator; the page generates an expression for the level (mathExpressionData.js, test/mathexpression)',
   triangledotmemory: 'Android config only',
   symmetry: 'Android draw game vs web pick-the-mirror',
   dualcard: 'Android stub, different game',
