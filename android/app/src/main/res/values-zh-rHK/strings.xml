@@ -441,4 +441,7 @@
     <string name="guest_save_yes">保存我的進度</string>
     <string name="guest_save_not_now">暫不</string>
     <string name="guest_save_never">不再詢問</string>
+    <string name="uo_not_the_odd_one">不是這個</string>
+    <string name="uo_times_up_heart">時間到！扣一顆心，計時器重新開始。</string>
+    <string name="uo_out_of_hearts_reveal">心心用完了。不同的那個已用綠色標出。</string>
 </resources>

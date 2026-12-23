@@ -354,4 +354,7 @@
     <string name="guest_save_yes">ನನ್ನ ಪ್ರಗತಿ ಉಳಿಸಿ</string>
     <string name="guest_save_not_now">ಈಗ ಬೇಡ</string>
     <string name="guest_save_never">ಮತ್ತೆ ಕೇಳಬೇಡಿ</string>
+    <string name="uo_not_the_odd_one">ಇದು ಬೇರೆಯದಲ್ಲ</string>
+    <string name="uo_times_up_heart">ಸಮಯ ಮುಗಿಯಿತು! ಒಂದು ಹೃದಯ ಹೋಯಿತು, ಟೈಮರ್ ಮತ್ತೆ ಆರಂಭವಾಗುತ್ತದೆ.</string>
+    <string name="uo_out_of_hearts_reveal">ಹೃದಯಗಳು ಮುಗಿದವು. ಬೇರೆಯದನ್ನು ಹಸಿರಿನಲ್ಲಿ ಗುರುತಿಸಲಾಗಿದೆ.</string>
 </resources>

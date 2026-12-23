@@ -359,4 +359,7 @@
     <string name="guest_save_yes">Salvează-mi progresul</string>
     <string name="guest_save_not_now">Nu acum</string>
     <string name="guest_save_never">Nu mă mai întreba</string>
+    <string name="uo_not_the_odd_one">Nu este cel diferit</string>
+    <string name="uo_times_up_heart">Timpul a expirat! Ai pierdut o inimă, iar cronometrul pornește din nou.</string>
+    <string name="uo_out_of_hearts_reveal">Nu mai ai inimi. Cel diferit este marcat cu verde.</string>
 </resources>

@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Запази напредъка ми</string>
     <string name="guest_save_not_now">Не сега</string>
     <string name="guest_save_never">Не питай отново</string>
+    <string name="uo_not_the_odd_one">Това не е различният</string>
+    <string name="uo_times_up_heart">Времето изтече! Загуби едно сърце и таймерът започва отначало.</string>
+    <string name="uo_out_of_hearts_reveal">Сърцата свършиха. Различният е отбелязан в зелено.</string>
 </resources>

@@ -362,4 +362,7 @@
     <string name="guest_save_yes">Išsaugoti mano pažangą</string>
     <string name="guest_save_not_now">Ne dabar</string>
     <string name="guest_save_never">Daugiau neklausti</string>
+    <string name="uo_not_the_odd_one">Tai ne išsiskiriantis</string>
+    <string name="uo_times_up_heart">Laikas baigėsi! Praradai vieną širdį, laikmatis prasideda iš naujo.</string>
+    <string name="uo_out_of_hearts_reveal">Širdys baigėsi. Išsiskiriantis pažymėtas žaliai.</string>
 </resources>

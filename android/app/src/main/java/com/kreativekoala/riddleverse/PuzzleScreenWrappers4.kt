@@ -220,25 +220,25 @@ fun UniqueObjectScreenWrapper(
     Log.d(TAG, "  Puzzle ID: ${currentPuzzle.puzzleId}")
     Log.d(TAG, "  Current puzzle number: ${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}")
 
-    // Use the adaptive version which handles its own puzzle generation and complexity management
-    AdaptiveUniqueObjectPuzzleScreen(
-        initialDifficulty = difficulty,
-        timer = "2:00", // This will be overridden by the adaptive system based on difficulty
-        hearts = 3, // This will be overridden by the adaptive system
-        level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
-        onSubmitAnswer = { isCorrect ->
-            Log.d(TAG, "📝 Adaptive unique object answer submitted: $isCorrect")
-            // The adaptive system handles answer evaluation internally
-        },
-        fetchNextPuzzle = { finalScore ->
-            Log.d(TAG, "🔄 Fetching next puzzle after adaptive unique object completion:")
-            Log.d(TAG, "   Final score: $finalScore")
-
-            // Determine success based on score (adaptive system provides this)
-            val success = finalScore > 0
-
-            handlePuzzleCompletion(success, success, finalScore)
-        },
-        onBack = onBack
-    )
+    // Use the adaptive version which handles its own puzzle generation and complexity management.
+    // Keyed per puzzle so a new puzzle always starts with a fresh board, hearts and timer.
+    key(currentPuzzle) {
+        // Solved or not comes from the screen itself; a solve can score 0 points and is still a solve.
+        var solved by remember { mutableStateOf(false) }
+        AdaptiveUniqueObjectPuzzleScreen(
+            initialDifficulty = difficulty,
+            timer = "2:00", // This will be overridden by the adaptive system based on difficulty
+            hearts = 3, // This will be overridden by the adaptive system
+            level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
+            onSubmitAnswer = { isCorrect ->
+                Log.d(TAG, "📝 Adaptive unique object answer submitted: $isCorrect")
+                solved = isCorrect
+            },
+            fetchNextPuzzle = { finalScore ->
+                Log.d(TAG, "🔄 Fetching next puzzle after adaptive unique object completion: score=$finalScore solved=$solved")
+                handlePuzzleCompletion(solved, solved, finalScore)
+            },
+            onBack = onBack
+        )
+    }
 }

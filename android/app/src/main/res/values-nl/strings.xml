@@ -445,4 +445,7 @@
     <string name="guest_save_yes">Mijn voortgang opslaan</string>
     <string name="guest_save_not_now">Niet nu</string>
     <string name="guest_save_never">Niet meer vragen</string>
+    <string name="uo_not_the_odd_one">Dat is niet de vreemde eend</string>
+    <string name="uo_times_up_heart">De tijd is om! Dat kost een hartje en de timer begint opnieuw.</string>
+    <string name="uo_out_of_hearts_reveal">Geen hartjes meer. De vreemde eend is groen gemarkeerd.</string>
 </resources>

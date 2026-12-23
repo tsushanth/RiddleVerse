@@ -443,4 +443,7 @@
     <string name="guest_save_yes">I-save ang progress ko</string>
     <string name="guest_save_not_now">Hindi muna</string>
     <string name="guest_save_never">Huwag nang magtanong ulit</string>
+    <string name="uo_not_the_odd_one">Hindi ito ang naiiba</string>
+    <string name="uo_times_up_heart">Ubos na ang oras! Nabawasan ka ng isang puso, at magsisimula ulit ang timer.</string>
+    <string name="uo_out_of_hearts_reveal">Ubos na ang puso. Ang naiiba ay may markang berde.</string>
 </resources>

@@ -354,4 +354,7 @@
     <string name="guest_save_yes">මගේ ප්‍රගතිය සුරකින්න</string>
     <string name="guest_save_not_now">දැන් නොවේ</string>
     <string name="guest_save_never">නැවත අසන්න එපා</string>
+    <string name="uo_not_the_odd_one">මෙය වෙනස් එක නොවේ</string>
+    <string name="uo_times_up_heart">කාලය අවසන්! එක් හදවතක් අහිමි විය, ටයිමරය නැවත ආරම්භ වේ.</string>
+    <string name="uo_out_of_hearts_reveal">හදවත් අවසන්. වෙනස් එක කොළ පාටින් සලකුණු කර ඇත.</string>
 </resources>

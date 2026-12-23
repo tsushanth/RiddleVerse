@@ -363,4 +363,7 @@
     <string name="guest_save_yes">Uložit můj pokrok</string>
     <string name="guest_save_not_now">Teď ne</string>
     <string name="guest_save_never">Příště se neptat</string>
+    <string name="uo_not_the_odd_one">Tohle není ten odlišný</string>
+    <string name="uo_times_up_heart">Čas vypršel! Přišel jsi o srdce a časovač začíná znovu.</string>
+    <string name="uo_out_of_hearts_reveal">Došla srdce. Odlišný předmět je označen zeleně.</string>
 </resources>

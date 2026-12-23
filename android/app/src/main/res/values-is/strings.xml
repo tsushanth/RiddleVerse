@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Vista framvinduna</string>
     <string name="guest_save_not_now">Ekki núna</string>
     <string name="guest_save_never">Ekki spyrja aftur</string>
+    <string name="uo_not_the_odd_one">Þetta er ekki sá sem sker sig úr</string>
+    <string name="uo_times_up_heart">Tíminn er búinn! Þú misstir hjarta og tímamælirinn byrjar upp á nýtt.</string>
+    <string name="uo_out_of_hearts_reveal">Engin hjörtu eftir. Sá sem sker sig úr er merktur með grænu.</string>
 </resources>

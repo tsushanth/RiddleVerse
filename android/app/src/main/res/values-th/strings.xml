@@ -353,4 +353,7 @@
     <string name="guest_save_yes">บันทึกความคืบหน้าของฉัน</string>
     <string name="guest_save_not_now">ไว้ทีหลัง</string>
     <string name="guest_save_never">ไม่ต้องถามอีก</string>
+    <string name="uo_not_the_odd_one">ไม่ใช่อันที่แตกต่าง</string>
+    <string name="uo_times_up_heart">หมดเวลา! เสียหัวใจหนึ่งดวง และตัวจับเวลาเริ่มใหม่</string>
+    <string name="uo_out_of_hearts_reveal">หัวใจหมดแล้ว อันที่แตกต่างถูกทำเครื่องหมายสีเขียวไว้</string>
 </resources>

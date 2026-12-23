@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Gem mine fremskridt</string>
     <string name="guest_save_not_now">Ikke nu</string>
     <string name="guest_save_never">Spørg ikke igen</string>
+    <string name="uo_not_the_odd_one">Det er ikke den, der skiller sig ud</string>
+    <string name="uo_times_up_heart">Tiden er gået! Det kostede et hjerte, og timeren starter forfra.</string>
+    <string name="uo_out_of_hearts_reveal">Ikke flere hjerter. Den, der skiller sig ud, er markeret med grønt.</string>
 </resources>

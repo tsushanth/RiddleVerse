@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Ruaj progresin tim</string>
     <string name="guest_save_not_now">Jo tani</string>
     <string name="guest_save_never">Mos pyet përsëri</string>
+    <string name="uo_not_the_odd_one">Nuk është ai ndryshe</string>
+    <string name="uo_times_up_heart">Koha mbaroi! Humbe një zemër dhe kohëmatësi rinis.</string>
+    <string name="uo_out_of_hearts_reveal">Mbarojnë zemrat. Ai ndryshe është shënuar me të gjelbër.</string>
 </resources>

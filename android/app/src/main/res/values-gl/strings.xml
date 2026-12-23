@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Gardar o meu progreso</string>
     <string name="guest_save_not_now">Agora non</string>
     <string name="guest_save_never">Non preguntar de novo</string>
+    <string name="uo_not_the_odd_one">Non é o diferente</string>
+    <string name="uo_times_up_heart">Acabouse o tempo! Perdes un corazón e o temporizador volve comezar.</string>
+    <string name="uo_out_of_hearts_reveal">Quedaches sen corazóns. O diferente está marcado en verde.</string>
 </resources>

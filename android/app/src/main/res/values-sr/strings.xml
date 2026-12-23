@@ -358,4 +358,7 @@
     <string name="guest_save_yes">Сачувај мој напредак</string>
     <string name="guest_save_not_now">Не сада</string>
     <string name="guest_save_never">Не питај поново</string>
+    <string name="uo_not_the_odd_one">Ово није онај другачији</string>
+    <string name="uo_times_up_heart">Време је истекло! Изгубио си једно срце, а тајмер креће испочетка.</string>
+    <string name="uo_out_of_hearts_reveal">Нема више срца. Другачији је означен зеленом бојом.</string>
 </resources>

@@ -355,4 +355,7 @@
     <string name="guest_save_yes">Αποθήκευση της προόδου μου</string>
     <string name="guest_save_not_now">Όχι τώρα</string>
     <string name="guest_save_never">Να μην ερωτηθώ ξανά</string>
+    <string name="uo_not_the_odd_one">Δεν είναι το διαφορετικό</string>
+    <string name="uo_times_up_heart">Τέλος χρόνου! Χάνεις μία καρδιά και το χρονόμετρο ξεκινά από την αρχή.</string>
+    <string name="uo_out_of_hearts_reveal">Τέλος οι καρδιές. Το διαφορετικό σημειώνεται με πράσινο.</string>
 </resources>

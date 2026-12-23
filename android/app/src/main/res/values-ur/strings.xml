@@ -355,4 +355,7 @@
     <string name="guest_save_yes">میری پیش رفت محفوظ کریں</string>
     <string name="guest_save_not_now">ابھی نہیں</string>
     <string name="guest_save_never">دوبارہ نہ پوچھیں</string>
+    <string name="uo_not_the_odd_one">یہ مختلف والا نہیں ہے</string>
+    <string name="uo_times_up_heart">وقت ختم! ایک دل کم ہو گیا، اور ٹائمر دوبارہ شروع ہوتا ہے۔</string>
+    <string name="uo_out_of_hearts_reveal">دل ختم ہو گئے۔ مختلف والے کو سبز رنگ سے نشان زد کیا گیا ہے۔</string>
 </resources>

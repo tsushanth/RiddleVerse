@@ -354,4 +354,7 @@
     <string name="guest_save_yes">ਮੇਰੀ ਪ੍ਰਗਤੀ ਸੇਵ ਕਰੋ</string>
     <string name="guest_save_not_now">ਹੁਣੇ ਨਹੀਂ</string>
     <string name="guest_save_never">ਦੁਬਾਰਾ ਨਾ ਪੁੱਛੋ</string>
+    <string name="uo_not_the_odd_one">ਇਹ ਵੱਖਰਾ ਨਹੀਂ ਹੈ</string>
+    <string name="uo_times_up_heart">ਸਮਾਂ ਖ਼ਤਮ! ਇੱਕ ਦਿਲ ਗਿਆ, ਅਤੇ ਟਾਈਮਰ ਮੁੜ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="uo_out_of_hearts_reveal">ਦਿਲ ਖ਼ਤਮ ਹੋ ਗਏ। ਵੱਖਰੇ ਨੂੰ ਹਰੇ ਰੰਗ ਨਾਲ ਦਰਸਾਇਆ ਗਿਆ ਹੈ।</string>
 </resources>

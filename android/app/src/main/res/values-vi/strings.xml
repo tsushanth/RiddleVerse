@@ -353,4 +353,7 @@
     <string name="guest_save_yes">Lưu tiến trình của tôi</string>
     <string name="guest_save_not_now">Để sau</string>
     <string name="guest_save_never">Không hỏi lại</string>
+    <string name="uo_not_the_odd_one">Không phải vật khác biệt</string>
+    <string name="uo_times_up_heart">Hết giờ! Bạn mất một trái tim và đồng hồ bắt đầu lại.</string>
+    <string name="uo_out_of_hearts_reveal">Hết tim rồi. Vật khác biệt được đánh dấu màu xanh lá.</string>
 </resources>

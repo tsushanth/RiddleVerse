@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Gorde nire aurrerapena</string>
     <string name="guest_save_not_now">Orain ez</string>
     <string name="guest_save_never">Ez galdetu berriro</string>
+    <string name="uo_not_the_odd_one">Ez da desberdina</string>
+    <string name="uo_times_up_heart">Denbora amaitu da! Bihotz bat galdu duzu eta tenporizadorea berriro hasten da.</string>
+    <string name="uo_out_of_hearts_reveal">Bihotzik gabe geratu zara. Desberdina berdez markatuta dago.</string>
 </resources>

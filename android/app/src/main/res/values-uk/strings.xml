@@ -363,4 +363,7 @@
     <string name="guest_save_yes">Зберегти мій прогрес</string>
     <string name="guest_save_not_now">Не зараз</string>
     <string name="guest_save_never">Більше не питати</string>
+    <string name="uo_not_the_odd_one">Це не зайвий предмет</string>
+    <string name="uo_times_up_heart">Час вийшов! Мінус одне серце, таймер починається знову.</string>
+    <string name="uo_out_of_hearts_reveal">Серця закінчилися. Зайвий предмет позначено зеленим.</string>
 </resources>

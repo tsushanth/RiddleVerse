@@ -355,4 +355,7 @@
     <string name="guest_save_yes">আমার অগ্রগতি সংরক্ষণ করুন</string>
     <string name="guest_save_not_now">এখন নয়</string>
     <string name="guest_save_never">আর জিজ্ঞেস করবেন না</string>
+    <string name="uo_not_the_odd_one">এটি আলাদাটি নয়</string>
+    <string name="uo_times_up_heart">সময় শেষ! একটি হার্ট কমেছে, টাইমার আবার শুরু হচ্ছে।</string>
+    <string name="uo_out_of_hearts_reveal">হার্ট শেষ। আলাদাটি সবুজ দিয়ে চিহ্নিত করা হয়েছে।</string>
 </resources>

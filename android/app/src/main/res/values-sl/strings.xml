@@ -362,4 +362,7 @@
     <string name="guest_save_yes">Shrani moj napredek</string>
     <string name="guest_save_not_now">Ne zdaj</string>
     <string name="guest_save_never">Ne sprašuj več</string>
+    <string name="uo_not_the_odd_one">To ni drugačen</string>
+    <string name="uo_times_up_heart">Čas je potekel! Izgubil si eno srce in časovnik se začne znova.</string>
+    <string name="uo_out_of_hearts_reveal">Srčkov je zmanjkalo. Drugačen je označen z zeleno.</string>
 </resources>

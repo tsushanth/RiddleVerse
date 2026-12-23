@@ -455,4 +455,7 @@
     <string name="guest_save_yes">Salva i miei progressi</string>
     <string name="guest_save_not_now">Non ora</string>
     <string name="guest_save_never">Non chiedermelo più</string>
+    <string name="uo_not_the_odd_one">Non è quello diverso</string>
+    <string name="uo_times_up_heart">Tempo scaduto! Perdi un cuore e il timer riparte.</string>
+    <string name="uo_out_of_hearts_reveal">Cuori finiti. Quello diverso è segnato in verde.</string>
 </resources>

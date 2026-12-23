@@ -354,4 +354,7 @@
     <string name="guest_save_yes">నా ప్రగతిని సేవ్ చేయండి</string>
     <string name="guest_save_not_now">ఇప్పుడు వద్దు</string>
     <string name="guest_save_never">మళ్లీ అడగవద్దు</string>
+    <string name="uo_not_the_odd_one">ఇది భిన్నమైనది కాదు</string>
+    <string name="uo_times_up_heart">సమయం ముగిసింది! ఒక హృదయం పోయింది, టైమర్ మళ్లీ మొదలవుతుంది.</string>
+    <string name="uo_out_of_hearts_reveal">హృదయాలు అయిపోయాయి. భిన్నమైనది ఆకుపచ్చలో గుర్తించబడింది.</string>
 </resources>

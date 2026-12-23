@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Ахицыг хадгалах</string>
     <string name="guest_save_not_now">Одоохондоо биш</string>
     <string name="guest_save_never">Дахин битгий асуу</string>
+    <string name="uo_not_the_odd_one">Энэ ялгаатай нь биш</string>
+    <string name="uo_times_up_heart">Хугацаа дууслаа! Нэг зүрх хасагдаж, цаг хэмжигч дахин эхэлнэ.</string>
+    <string name="uo_out_of_hearts_reveal">Зүрх дууслаа. Ялгаатайг нь ногооноор тэмдэглэсэн.</string>
 </resources>

@@ -355,4 +355,7 @@
     <string name="guest_save_yes">پیشرفتم را ذخیره کن</string>
     <string name="guest_save_not_now">حالا نه</string>
     <string name="guest_save_never">دوباره نپرس</string>
+    <string name="uo_not_the_odd_one">این مورد متفاوت نیست</string>
+    <string name="uo_times_up_heart">وقت تمام شد! یک قلب از دست دادی و زمان‌سنج دوباره شروع می‌شود.</string>
+    <string name="uo_out_of_hearts_reveal">قلب‌ها تمام شد. مورد متفاوت با رنگ سبز مشخص شده است.</string>
 </resources>

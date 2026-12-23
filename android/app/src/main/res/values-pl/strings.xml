@@ -451,4 +451,7 @@
     <string name="guest_save_yes">Zapisz moje postępy</string>
     <string name="guest_save_not_now">Nie teraz</string>
     <string name="guest_save_never">Nie pytaj ponownie</string>
+    <string name="uo_not_the_odd_one">To nie ten inny</string>
+    <string name="uo_times_up_heart">Czas minął! Tracisz serce, a minutnik startuje od nowa.</string>
+    <string name="uo_out_of_hearts_reveal">Koniec serc. Inny przedmiot jest zaznaczony na zielono.</string>
 </resources>

@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Stoor my vordering</string>
     <string name="guest_save_not_now">Nie nou nie</string>
     <string name="guest_save_never">Moenie weer vra nie</string>
+    <string name="uo_not_the_odd_one">Nie die vreemde een nie</string>
+    <string name="uo_times_up_heart">Tyd is om! Dit het \'n hartjie gekos, en die tydhouer begin oor.</string>
+    <string name="uo_out_of_hearts_reveal">Geen hartjies oor nie. Die vreemde een is groen gemerk.</string>
 </resources>

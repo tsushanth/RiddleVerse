@@ -362,4 +362,7 @@
     <string name="guest_save_yes">שמירת ההתקדמות</string>
     <string name="guest_save_not_now">לא עכשיו</string>
     <string name="guest_save_never">אל תשאלו שוב</string>
+    <string name="uo_not_the_odd_one">זה לא היוצא דופן</string>
+    <string name="uo_times_up_heart">נגמר הזמן! איבדת לב, והטיימר מתחיל מחדש.</string>
+    <string name="uo_out_of_hearts_reveal">נגמרו הלבבות. היוצא דופן מסומן בירוק.</string>
 </resources>

@@ -362,4 +362,7 @@
     <string name="guest_save_yes">Захаваць мой прагрэс</string>
     <string name="guest_save_not_now">Не зараз</string>
     <string name="guest_save_never">Больш не пытацца</string>
+    <string name="uo_not_the_odd_one">Гэта не лішні прадмет</string>
+    <string name="uo_times_up_heart">Час скончыўся! Мінус адно сэрца, таймер пачынаецца нанова.</string>
+    <string name="uo_out_of_hearts_reveal">Сэрцы скончыліся. Лішні прадмет пазначаны зялёным.</string>
 </resources>
