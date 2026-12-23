@@ -9,6 +9,7 @@ import { regenerationService } from '../services/regenerationService.js';
 import { PuzzleGenerator } from '../services/puzzleGeneration.js';
 import { supabase } from '../config/database.js';
 import { requireNotificationAdmin } from '../middleware/notificationAuth.js';
+import { unlinkFromPuzzlePath } from '../services/puzzlePathGuard.js';
 
 const router = express.Router();
 
@@ -324,33 +325,10 @@ router.post('/api/cleanup-duplicates', adminLimiter, requireNotificationAdmin, a
                         try {
                             const puzzleId = duplicate.puzzleid || duplicate.id;
 
-                            // Step 1: Get the puzzle_path entry for this puzzle to find its nextpuzzleid
-                            const { data: pathEntry } = await supabase
-                                .from('puzzle_path')
-                                .select('nextpuzzleid')
-                                .eq('puzzleid', puzzleId)
-                                .single();
-
-                            const nextId = pathEntry?.nextpuzzleid || null;
-
-                            // Step 2: Update any puzzle_path entries that point TO this puzzle
-                            // to instead point to this puzzle's next (skip over the deleted one)
-                            if (nextId) {
-                                const { error: updatePathError } = await supabase
-                                    .from('puzzle_path')
-                                    .update({ nextpuzzleid: nextId })
-                                    .eq('nextpuzzleid', puzzleId);
-
-                                if (updatePathError) {
-                                    console.warn(`Failed to update puzzle_path for ${puzzleId}: ${updatePathError.message}`);
-                                }
-                            }
-
-                            // Step 3: Delete the puzzle_path entry for the deleted puzzle
-                            await supabase
-                                .from('puzzle_path')
-                                .delete()
-                                .eq('puzzleid', puzzleId);
+                            // Steps 1-3: take the row out of puzzle_path, re-linking its predecessor to its next
+                            // (never to itself; see unlinkFromPuzzlePath)
+                            const unlink = await unlinkFromPuzzlePath(supabase, puzzleId);
+                            for (const warning of unlink.warnings) console.warn(warning);
 
                             // Step 4: Delete the puzzle itself
                             const { error: deleteError } = await supabase

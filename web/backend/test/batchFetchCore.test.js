@@ -160,3 +160,15 @@ test('past the cap the legacy read is an ordinary read: counted toward the budge
     assert.equal(fsCalls, EXEMPT_PER_MINUTE + 20);
     assert.equal(gateway.snapshot().thisMachine.reads - before, EXEMPT_PER_MINUTE + 20);
 });
+
+test('a self-loop or a loop back in puzzle_path ends the walk and starts over at the head once, instead of serving the same puzzle again', async () => {
+    reset();
+    db.progress = [{ puzzle_type: 'batch:math', current_puzzle_id: 'p5' }];
+    try {
+        next.p5 = 'p5';                                                  // before: ['p5', 'p5'] forever
+        assert.deepEqual(ids(await batch()), ['p1', 'p2']);              // starts over at the head (p1)
+        next.p5 = 'p6'; next.p6 = 'p5';                                  // two-row loop; before: ['p6', 'p5'], then p6, p5, ...
+        db.upserts = [];
+        assert.deepEqual(ids(await batch()), ['p6', 'p1']);
+    } finally { next.p5 = 'p6'; next.p6 = 'p7'; }
+});

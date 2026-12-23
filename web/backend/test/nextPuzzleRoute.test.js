@@ -212,6 +212,31 @@ test('a pool that is used up ends cleanly: it starts over, flagged, and never se
     for (let i = 1; i < got.length; i++) assert.notEqual(idOf(got[i]), idOf(got[i - 1]), `press ${i + 1} repeated press ${i}`);
 });
 
+// 2026-12-22: an Image Question row pointed to itself and Next returned that puzzle forever.
+async function brokenRowAfterTheSet(breakIt) {
+    await freshDay();
+    const set = todaysSet();
+    const k = [...Array(POOL).keys()].map((i) => i + 1).find((i) => i >= 2 && !set.includes(`${TYPE}-${LEVEL}-${i}`) && !set.includes(`${TYPE}-${LEVEL}-${i + 1}`));
+    const id = `${TYPE}-${LEVEL}-${k}`;
+    breakIt(id);
+    const got = (await presses(`broken-${Math.random()}`, SET + 10)).map(idOf);
+    return { got, id };
+}
+
+test('a puzzle_path row pointing to itself does not trap the player: Next moves on and never repeats', async () => {
+    const { got, id } = await brokenRowAfterTheSet((row) => { db.path[row] = row; });
+    assert.ok(got.includes(id), 'the broken row was never reached');
+    for (let i = 1; i < got.length; i++) assert.notEqual(got[i], got[i - 1], `press ${i + 1} repeated press ${i}`);
+    assert.equal(new Set(got).size, got.length, `repeats in ${got.join(', ')}`);
+});
+
+test('a puzzle_path row pointing to a deleted puzzle does not stop the player either', async () => {
+    const { got, id } = await brokenRowAfterTheSet((row) => { db.path[row] = `${TYPE}-${LEVEL}-deleted`; });
+    assert.ok(got.includes(id));
+    assert.ok(got.every(Boolean));
+    assert.equal(new Set(got).size, got.length, `repeats in ${got.join(', ')}`);
+});
+
 test('when the player\'s position cannot be read or saved, no puzzle is served from the set on a guess', async () => {
     await freshDay();
     db.progressReadFails = true;

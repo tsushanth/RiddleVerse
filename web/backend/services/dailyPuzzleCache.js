@@ -1,6 +1,7 @@
 // dailyPuzzleCache.js
 import Redis from 'ioredis';
 import { supabase } from '../config/database.js';
+import { checkNextPointer, warnPathOnce } from './puzzlePathGuard.js';
 
 const DAY_MS = 86_400_000;
 /** The app asks for 5 at a time (PuzzleQueueManager.fetchTodaysPuzzles); the window moves by that much per day. */
@@ -426,7 +427,7 @@ class DailyPuzzleCache {
   /**
    * Fetch puzzles from current global position
    */
-  async fetchPuzzlesFromCurrentPosition(puzzleType, difficulty, currentPuzzleId, count) {
+  async fetchPuzzlesFromCurrentPosition(puzzleType, difficulty, currentPuzzleId, count, wrapped = false) {
     if (!currentPuzzleId) {
       // Get start puzzle from cache_puzzle_start_id
       const startId = await this.getCacheStartId(puzzleType, difficulty);
@@ -439,9 +440,11 @@ class DailyPuzzleCache {
     try {
       const puzzles = [];
       let nextPuzzleId = currentPuzzleId;
+      const seen = new Set();
       
       // Follow the path chain to get the requested number of puzzles
       for (let i = 0; i < count && nextPuzzleId; i++) {
+        seen.add(String(nextPuzzleId));
         // Get the puzzle data
         const { data: puzzle, error: puzzleError } = await supabase
           .from('puzzles')
@@ -452,7 +455,8 @@ class DailyPuzzleCache {
           .single();
         
         if (puzzleError || !puzzle) {
-          console.warn(`Puzzle ${nextPuzzleId} not found, stopping chain traversal`);
+          warnPathOnce('dangling', puzzleType, difficulty, `puzzle ${nextPuzzleId} not found, chain treated as ended`);
+          nextPuzzleId = null;   // treat as the end of the chain: wrap to the start below
           break;
         }
         
@@ -468,11 +472,13 @@ class DailyPuzzleCache {
           .single();
         
         if (pathError || !pathRecord) {
-          console.warn(`Path record for ${nextPuzzleId} not found, stopping chain traversal`);
+          warnPathOnce('dangling', puzzleType, difficulty, `path record for ${nextPuzzleId} not found, chain treated as ended`);
+          nextPuzzleId = null;
           break;
         }
         
-        nextPuzzleId = pathRecord.nextpuzzleid;
+        // A pointer to itself or back into this walk counts as the end of the chain (services/puzzlePathGuard.js)
+        nextPuzzleId = checkNextPointer({ currentId: puzzle.puzzleid, nextId: pathRecord.nextpuzzleid, visited: seen, type: puzzleType, difficulty });
         
         // If nextpuzzleid is null, we've reached the end of the chain
         if (!nextPuzzleId) {
@@ -486,8 +492,8 @@ class DailyPuzzleCache {
         console.warn(`Only retrieved ${puzzles.length}/${count} puzzles, but chain continues`);
       }
       
-      // If we reached the end but still need more puzzles, wrap around from start
-      if (puzzles.length < count && !nextPuzzleId) {
+      // If we reached the end but still need more puzzles, wrap around from start (once: a broken chain must not recurse forever)
+      if (puzzles.length < count && !nextPuzzleId && !wrapped) {
         console.log(`Wrapping around to beginning for remaining ${count - puzzles.length} puzzles`);
         
         const startId = await this.getCacheStartId(puzzleType, difficulty);
@@ -496,7 +502,8 @@ class DailyPuzzleCache {
             puzzleType, 
             difficulty, 
             startId, 
-            count - puzzles.length
+            count - puzzles.length,
+            true
           );
           puzzles.push(...remainingPuzzles);
         }
@@ -590,13 +597,14 @@ class DailyPuzzleCache {
         .eq('difficulty', difficulty)
         .single();
       
-      if (!pathRecord || !pathRecord.nextpuzzleid) {
-        // Reached end of chain, wrap around to start
+      const nextId = checkNextPointer({ currentId: lastCachedPuzzle.puzzleid, nextId: pathRecord?.nextpuzzleid, type: puzzleType, difficulty });
+      if (!nextId) {
+        // Reached end of chain (or a row pointing to itself), wrap around to start
         console.log(`Reached end of puzzle chain after ${lastCachedPuzzle.puzzleid}, wrapping around`);
         return null;
       }
       
-      return pathRecord.nextpuzzleid;
+      return nextId;
       
     } catch (error) {
       console.error('Error calculating next global position from puzzle path:', error);

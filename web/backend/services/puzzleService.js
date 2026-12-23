@@ -27,6 +27,7 @@ import { maskEmail } from './puzzleLeaderboard.js';
 import { publicUserId, publicName } from '../utils/publicIdentity.js';
 import { DEFAULT_LANGUAGE, languageDirective } from '../utils/contentLanguage.js';
 import { pushLanguage, localizedPuzzlesReadyPush } from './pushText.js';
+import { checkNextPointer, warnPathOnce } from './puzzlePathGuard.js';
 
 
 
@@ -1089,6 +1090,36 @@ async function getFirstPuzzleIdFast(puzzleType, difficulty) {
     return data?.first_puzzleid;
 }
 
+/** The head of a type/difficulty: puzzle_first_cache if that puzzle still exists, else the earliest puzzle. */
+async function findFirstValidPuzzleId(puzzleType, difficulty) {
+    const firstPuzzleId = await getFirstPuzzleIdFast(puzzleType, difficulty);
+
+    if (firstPuzzleId) {
+        // Validate the cached puzzle ID actually exists
+        const { data: validationData } = await supabase
+            .from('puzzles')
+            .select('puzzleid')
+            .eq('puzzleid', firstPuzzleId)
+            .eq('type', puzzleType.toLowerCase())
+            .eq('difficulty', difficulty)
+            .limit(1);
+
+        if (validationData?.[0]) return firstPuzzleId;
+        // If cache returned invalid puzzle, fall through to expensive query
+    }
+
+    const { data: firstPuzzleData } = await supabase
+        .from('puzzles')
+        .select('puzzleid')
+        .eq('type', puzzleType.toLowerCase())
+        .eq('difficulty', difficulty)
+        .not('puzzleid', 'is', null)
+        .order('timestamp', { ascending: true })
+        .limit(1);
+
+    return firstPuzzleData?.[0]?.puzzleid || null;
+}
+
 async function trackPuzzleReset(userId, puzzleType, difficulty, resetReason = 'completion') {
     try {
         const resetEventRef = db.collection("puzzle_reset_events").doc();
@@ -1337,9 +1368,15 @@ export async function fetchNextPuzzle(userId, puzzleType, difficulty = "easy") {
                 .eq('puzzleid', currentProgressId)
                 .limit(1);
 
-            if (pathData?.[0]?.nextpuzzleid) {
-                nextPuzzleId = pathData[0].nextpuzzleid;
+            // A row pointing to itself is treated as the end of the chain (it used to hand the same puzzle back forever).
+            nextPuzzleId = checkNextPointer({
+                currentId: currentProgressId,
+                nextId: pathData?.[0]?.nextpuzzleid,
+                type: puzzleType,
+                difficulty: normalizedDifficulty,
+            });
 
+            if (nextPuzzleId) {
                 // Validate the next puzzle exists
                 const { data: nextPuzzleValidation, error: validationError } = await supabase
                     .from('puzzles')
@@ -1350,6 +1387,9 @@ export async function fetchNextPuzzle(userId, puzzleType, difficulty = "easy") {
                     .limit(1);
 
                 if (!nextPuzzleValidation?.[0]) {
+                    if (!validationError) {
+                        warnPathOnce('dangling', puzzleType, normalizedDifficulty, `row ${currentProgressId} points to puzzle ${nextPuzzleId}, which is missing or of another type/difficulty`);
+                    }
                     nextPuzzleId = null;
                 }
             }
@@ -1369,41 +1409,13 @@ export async function fetchNextPuzzle(userId, puzzleType, difficulty = "easy") {
                     nextPuzzleId = nextLogicalPuzzle[0].puzzleid;
                 }
             }
-        } else {
-            // Try cache lookup first, then validate it exists
-            const firstPuzzleId = await getFirstPuzzleIdFast(puzzleType, normalizedDifficulty);
 
-            if (firstPuzzleId) {
-                // Validate the cached puzzle ID actually exists
-                const { data: validationData, error: validationError } = await supabase
-                    .from('puzzles')
-                    .select('puzzleid')
-                    .eq('puzzleid', firstPuzzleId)
-                    .eq('type', puzzleType.toLowerCase())
-                    .eq('difficulty', normalizedDifficulty)
-                    .limit(1);
-
-                if (validationData?.[0]) {
-                    nextPuzzleId = firstPuzzleId;
-                }
-                // If cache returned invalid puzzle, fall through to expensive query
-            }
-
-            // Fallback to expensive query if cache fails or returned invalid puzzle
+            // Still nothing valid after this row (broken chain and no later puzzle): wrap to the head instead of failing.
             if (!nextPuzzleId) {
-                const { data: firstPuzzleData, error: firstError } = await supabase
-                    .from('puzzles')
-                    .select('puzzleid')
-                    .eq('type', puzzleType.toLowerCase())
-                    .eq('difficulty', normalizedDifficulty)
-                    .not('puzzleid', 'is', null)
-                    .order('timestamp', { ascending: true })
-                    .limit(1);
-
-                if (firstPuzzleData?.[0]) {
-                    nextPuzzleId = firstPuzzleData[0].puzzleid;
-                }
+                nextPuzzleId = await findFirstValidPuzzleId(puzzleType, normalizedDifficulty);
             }
+        } else {
+            nextPuzzleId = await findFirstValidPuzzleId(puzzleType, normalizedDifficulty);
         }
 
         // Final puzzle fetch
