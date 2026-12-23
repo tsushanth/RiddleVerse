@@ -1,0 +1,4660 @@
+{
+ "meta": {
+  "game": "realorai",
+  "question": "Which one is the real photo?",
+  "answerField": "answer.correctAnswer names the REAL image",
+  "built": "2026-12-23",
+  "items": 65,
+  "dropped": [
+   {
+    "n": 33,
+    "subject": "Suspension Bridge Architecture",
+    "reason": "Real side is a heavily edited composite (added moon, light rays, fog), not a plain photo."
+   },
+   {
+    "n": 45,
+    "subject": "Motorcycle Road",
+    "reason": "Real image (B) looks like a 3D render: clean CGI lighting and surfaces, not a photograph."
+   },
+   {
+    "n": 47,
+    "subject": "Suspension Bridge Architecture",
+    "reason": "Real image (A) is a heavy photo-manipulation (added moon, fog, light rays), not a plain photo."
+   },
+   {
+    "n": 53,
+    "subject": "Desert Sand Dunes",
+    "reason": "QA: coin flip (confidence 2, no clear tell)"
+   },
+   {
+    "n": 58,
+    "subject": "Hot Air Balloon Sky",
+    "reason": "Real image (B) is a digital composite (pasted balloon and birds over an edited sea), not a plain photo."
+   }
+  ],
+  "byDifficulty": {
+   "easy": 36,
+   "medium": 22,
+   "hard": 7
+  },
+  "round1": 35,
+  "imageBytes": 14600676
+ },
+ "items": [
+  {
+   "id": "roai_pool_554730bd60",
+   "difficulty": "medium",
+   "group": "photo0",
+   "question": {
+    "puzzleId": "roai_pool_554730bd60",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Golden Gate Bridge",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/5c5fb133dfe5030a.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/4c408cbd1bdf831f.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the cables smear into soft streaks and the deck lights blur together.",
+    "aiTell": "Image A: the vertical cables smear into soft streaks and the deck lights blur together.",
+    "realTell": "Image B: distinct shore lights, a clear road deck and a sharp tower."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760208174996_h4hmvvvzl",
+     "difficulty": "easy"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_08d7dc6e8d",
+   "difficulty": "easy",
+   "group": "photo1",
+   "question": {
+    "puzzleId": "roai_pool_08d7dc6e8d",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Fruit Salad Bowl",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/8c3de4559c73080c.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/975188d719bafbc2.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "silviarita"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the lettuce is mushy and the bowls at the edges turn into blurred blobs.",
+    "aiTell": "Image B: the lettuce is mushy and the blueberry dish and bowls at the edges are blurred blobs.",
+    "realTell": "Image A: many distinct bowls with sharp nuts, berries and wood grain."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760208239776_29yzezbqo",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_c3d7870c51",
+   "difficulty": "easy",
+   "group": "photo2",
+   "question": {
+    "puzzleId": "roai_pool_c3d7870c51",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Northern Lights Aurora",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/351a356fabff3429.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/dd5bc6cbf314e80a.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "nicos_fotowelt"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the village melts into smeared blobs of light instead of houses.",
+    "aiTell": "Image B: the village at the bottom melts into smeared blobs of colored light.",
+    "realTell": "Image A: separate red cabins on rocks, and pin-sharp stars."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760208270970_qzvjm5ygt",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_89293ef670",
+   "difficulty": "easy",
+   "group": "photo3",
+   "question": {
+    "puzzleId": "roai_pool_89293ef670",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Tropical Island Paradise",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/17f5a8dc4a55c459.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/cfc06c52e9afa94f.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Pexels"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the palm trees look painted, with brown smudges and odd trunks.",
+    "aiTell": "Image B: the palm trees are brown painterly smudges with odd trunks.",
+    "realTell": "Image A: crisp palm fronds and clear ripples in the water."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760208321371_06or2is70",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_9a845ba38e",
+   "difficulty": "easy",
+   "group": "photo4",
+   "question": {
+    "puzzleId": "roai_pool_9a845ba38e",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Contemporary Museum",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/f1fa0cbeaf882688.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/cf9ebda19685059c.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "OfotoRay"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the people melt into the desks and the objects are unrecognizable.",
+    "aiTell": "Image B: the people melt into the desks and the objects on them make no sense.",
+    "realTell": "Image A: clearly formed people sitting on benches behind a glass railing."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760208376270_wmdk68jv4",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_8d5856952b",
+   "difficulty": "medium",
+   "group": "photo5",
+   "question": {
+    "puzzleId": "roai_pool_8d5856952b",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Eiffel Tower Paris",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/648ca15d58779a30.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/c3ae83d26fe29d13.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the iron lattice is soft and the crossing beams do not line up cleanly.",
+    "aiTell": "Image A: the iron lattice is soft and its crossing beams do not line up cleanly.",
+    "realTell": "Image B: crisp, regular ironwork and windows along the platform."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760213089871_qd3t9df2b",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_718e4fde3e",
+   "difficulty": "easy",
+   "group": "photo6",
+   "question": {
+    "puzzleId": "roai_pool_718e4fde3e",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Taj Mahal India",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/2a0519e734878c57.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/88b7bc4fd82087f7.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "balajisrinivasan"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the carved and inlaid patterns turn to mush.",
+    "aiTell": "Image B: the inlaid patterns turn to mush and the arches are blurry.",
+    "realTell": "Image A: crisp floral inlay and a person standing on the terrace."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760213134925_3f0s2v2yq",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_7b8b338ea6",
+   "difficulty": "medium",
+   "group": "photo7",
+   "question": {
+    "puzzleId": "roai_pool_7b8b338ea6",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Sushi Plate Restaurant",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/da2bf9024c3638d9.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/571283060192e868.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Standpoint"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the salmon looks plastic and the chopstick appears to pass into the fish.",
+    "aiTell": "Image B: the salmon looks smooth and plastic and the chopstick seems to cut into the fish.",
+    "realTell": "Image A: detailed lemon and radish garnish and visible rice grains."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760213203226_97j9fztv7",
+     "difficulty": "easy"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_fb1dd1e01f",
+   "difficulty": "medium",
+   "group": "photo8",
+   "question": {
+    "puzzleId": "roai_pool_fb1dd1e01f",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Chocolate Cake Dessert",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/fd3ba26035cbbd51.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/bf5a966c419e4856.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Daria-Yakovleva"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the ladyfinger layers are shapeless blobs and the cocoa is smeared.",
+    "aiTell": "Image B: the ladyfingers are shapeless blobs and the cocoa swirl is smeared.",
+    "realTell": "Image A: sharp cocoa specks and clean chocolate drizzle lines."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760213262924_yl8af84q8",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_9ce9071d1c",
+   "difficulty": "hard",
+   "group": "photo9",
+   "question": {
+    "puzzleId": "roai_pool_9ce9071d1c",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Cherry Blossom Tree",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/b90d6cfbc0c041fd.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/85c99ff695980428.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "webandi"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the petals are too smooth and the stamens look sparse and pasted on.",
+    "aiTell": "Image B: petals are unnaturally smooth and the stamens look sparse and pasted on.",
+    "realTell": "Image A: a natural tangle of twigs, buds and leaves with fine stamens."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 2,
+    "source": {
+     "puzzleId": "which_is_real_1760213360226_3qiz8mv45",
+     "difficulty": "easy"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_5e2672e8ae",
+   "difficulty": "easy",
+   "group": "photo10",
+   "question": {
+    "puzzleId": "roai_pool_5e2672e8ae",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Burger Fries Meal",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/da5c91cfe11eda4e.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/da9bb0c99d9365bb.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "ozlemgezdiren"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the bun is neon pink with strange burn marks and a smeared surface.",
+    "aiTell": "Image B: the bun is neon pink with odd burn marks and a smeared texture.",
+    "realTell": "Image A: sesame seeds on the bun and real wood grain on the board."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760213535881_d5ye7vdqs",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_d8802555b6",
+   "difficulty": "easy",
+   "group": "photo11",
+   "question": {
+    "puzzleId": "roai_pool_d8802555b6",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Japanese Temple Garden",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/b36c8f910420ef9a.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/1dadb261f1439438.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the roof is warped and a strange purple object stands in the garden.",
+    "aiTell": "Image A: the roof is warped and a purple mushroom-like object stands in the garden.",
+    "realTell": "Image B: coherent stone lanterns, stairs and stone edging."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760213557423_uyp3mcg4j",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_94e2632f80",
+   "difficulty": "easy",
+   "group": "photo12",
+   "question": {
+    "puzzleId": "roai_pool_94e2632f80",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Motorcycle Road",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/2faf615d6e1727d6.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/70fec7057cb20f67.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Monoar_CGI_Artist"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the spokes and fork are garbled and the engine is a mushy shape.",
+    "aiTell": "Image B: the wheel spokes and front fork are garbled and the engine parts are mushy.",
+    "realTell": "Image A: a readable badge on the tank and a coherent frame and wheels."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760213538309_rj3upoynn",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_cd34762cbb",
+   "difficulty": "easy",
+   "group": "photo13",
+   "question": {
+    "puzzleId": "roai_pool_cd34762cbb",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Coffee Latte Art",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/4f6f01aebfd591d8.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/7c16e9e409ff80a6.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Engin_Akyurt"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the hands in the background are blurred and fused together.",
+    "aiTell": "Image B: the hands in the background are blurry and fused together.",
+    "realTell": "Image A: hands, pen and notebook are all clearly formed."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760213591125_bybbd4uu3",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_a097fa6e1c",
+   "difficulty": "easy",
+   "group": "photo2",
+   "question": {
+    "puzzleId": "roai_pool_a097fa6e1c",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Northern Lights Aurora",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/351a356fabff3429.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/99d29fe98903b38e.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "nicos_fotowelt"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the village melts into colored blobs instead of houses.",
+    "aiTell": "Image B: the village at the bottom melts into colored blobs of light.",
+    "realTell": "Image A: separate red cabins on rocks, and pin-sharp stars."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760213613214_sw5hc4biq",
+     "difficulty": "easy"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_af099e0944",
+   "difficulty": "easy",
+   "group": "photo15",
+   "question": {
+    "puzzleId": "roai_pool_af099e0944",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Sunset Beach Ocean",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/59537e9535459747.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/a17722d95231e217.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "JulianShen"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the pier structure is garbled and the reflections smear into streaks.",
+    "aiTell": "Image B: the pier legs and lamp posts are garbled and reflections smear into streaks.",
+    "realTell": "Image A: a clean pier with lamps and glints on the wet sand."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760213639630_hh6dnb76t",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_53bf6b879a",
+   "difficulty": "medium",
+   "group": "photo16",
+   "question": {
+    "puzzleId": "roai_pool_53bf6b879a",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Autumn Forest Path",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/937237d368420f0a.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/a72e6605575ecd65.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the trunks look painted and the leaves are smudged; Image B even shows a trail marker.",
+    "aiTell": "Image A: tree trunks look painted and the foliage is smudged.",
+    "realTell": "Image B: a red trail mark on a tree and fine bare twigs."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760213617771_22emlsslz",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_c87f1b3a08",
+   "difficulty": "easy",
+   "group": "photo17",
+   "question": {
+    "puzzleId": "roai_pool_c87f1b3a08",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Bicycle Park Path",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/763858c8105d8603.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/b59bb6f14b63c3c9.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "ClickerHappy"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the children and their bikes are malformed.",
+    "aiTell": "Image B: the children's bodies and bikes are malformed and the light is blown out.",
+    "realTell": "Image A: two clearly formed kids on bikes with matching shadows."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760213771486_cmlzjcxzf",
+     "difficulty": "easy"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_6939c8a384",
+   "difficulty": "easy",
+   "group": "photo13",
+   "question": {
+    "puzzleId": "roai_pool_6939c8a384",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Coffee Latte Art",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/4f6f01aebfd591d8.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/5c926d5f92f11348.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Engin_Akyurt"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the hands behind the cup are blurred and fused together.",
+    "aiTell": "Image B: the hands behind the cup are blurry and fused together.",
+    "realTell": "Image A: hands, pen and notebook are all clearly formed."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760214005860_r3sumnfhd",
+     "difficulty": "easy"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_d69bbbe415",
+   "difficulty": "medium",
+   "group": "photo19",
+   "question": {
+    "puzzleId": "roai_pool_d69bbbe415",
+    "type": "which_is_real",
+    "category": "animals",
+    "displayCategory": "Animals & Wildlife",
+    "subjectName": "Tiger Face Closeup",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/e32c298d08c46f7d.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/bbc7f4ecb6683831.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "garten-gg"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the fur looks airbrushed and the stripes are blotchy patches.",
+    "aiTell": "Image B: the fur looks airbrushed and the stripes are blotchy.",
+    "realTell": "Image A: individual fur hairs and fine whiskers are sharp."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760476091384_yiteqxu8j",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_8ed470b383",
+   "difficulty": "easy",
+   "group": "photo20",
+   "question": {
+    "puzzleId": "roai_pool_8ed470b383",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Classic Vintage Car",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/53f500177efb3c6e.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/25cc684147781f0f.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the badge has no lettering and the door looks rubbery.",
+    "aiTell": "Image A: the side badge is blank and the door panel looks rubbery.",
+    "realTell": "Image B: readable lettering on the side, a chain and a detailed mirror."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760476240823_x885lrbdm",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_3d79f6969b",
+   "difficulty": "easy",
+   "group": "photo21",
+   "question": {
+    "puzzleId": "roai_pool_3d79f6969b",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Airplane Flying Clouds",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/c865188d970c9fef.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/22eab2bf31898a4f.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Sinousxl"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the plane is malformed, with wings bent like a bird's.",
+    "aiTell": "Image B: the plane is malformed, with wings bent like a bird's.",
+    "realTell": "Image A: a small plane with a clear tail and straight wings."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760476398424_831z2pb7i",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_f0ff16e8d9",
+   "difficulty": "medium",
+   "group": "photo22",
+   "question": {
+    "puzzleId": "roai_pool_f0ff16e8d9",
+    "type": "which_is_real",
+    "category": "animals",
+    "displayCategory": "Animals & Wildlife",
+    "subjectName": "Red Fox Nature",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/851bdb5071bc35b2.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/a05ba6273deb4454.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the fur is overly smooth and the fox's head is cut off oddly.",
+    "aiTell": "Image A: the fur is overly smooth and the head is oddly cut off at the edge.",
+    "realTell": "Image B: the whole fox with natural legs, grass and shadow."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760476509722_6u3z8rjxp",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_9804a7f6c3",
+   "difficulty": "medium",
+   "group": "photo9",
+   "question": {
+    "puzzleId": "roai_pool_9804a7f6c3",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Cherry Blossom Tree",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/b90d6cfbc0c041fd.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/c6acd6ea2d38fcfa.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "webandi"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the petals are too smooth and the stamens are sparse and uneven.",
+    "aiTell": "Image B: petals are too smooth and the stamens are sparse and uneven.",
+    "realTell": "Image A: a natural tangle of twigs, buds and leaves with fine stamens."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760476583821_k7nkoq8z8",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_78322a28e5",
+   "difficulty": "easy",
+   "group": "photo24",
+   "question": {
+    "puzzleId": "roai_pool_78322a28e5",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Ancient Ruins Columns",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/df9ce5d49db605cc.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/da3874b502eb64a8.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "djedj"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the column tops are vague and the columns vary in width.",
+    "aiTell": "Image B: the column tops are vague and the columns vary in width.",
+    "realTell": "Image A: detailed carved column tops and a coherent roofline."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760476765338_9v3w3zr7n",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_d327a980f7",
+   "difficulty": "easy",
+   "group": "photo1",
+   "question": {
+    "puzzleId": "roai_pool_d327a980f7",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Fruit Salad Bowl",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/8c3de4559c73080c.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/c9e105a7ccdafb57.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "silviarita"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the food in the side bowls is mushy and hard to identify.",
+    "aiTell": "Image B: the bowl contents at the edges are mushy and hard to identify.",
+    "realTell": "Image A: many distinct bowls with sharp nuts, berries and wood grain."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760477623840_cmntpu111",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_716cf2411a",
+   "difficulty": "easy",
+   "group": "photo26",
+   "question": {
+    "puzzleId": "roai_pool_716cf2411a",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Pyramids Egypt Giza",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/c41d1b396ecc5e33.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/ad3d3c1c02051cb6.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "8moments"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the edges are fuzzy and the stone looks like noise instead of blocks.",
+    "aiTell": "Image B: the pyramid edges are fuzzy and the stone looks like noise, not blocks.",
+    "realTell": "Image A: distinct rows of stone blocks and rubble at the base."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760477622009_ohf6v5u3b",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_beb70ec6e7",
+   "difficulty": "hard",
+   "group": "photo27",
+   "question": {
+    "puzzleId": "roai_pool_beb70ec6e7",
+    "type": "which_is_real",
+    "category": "animals",
+    "displayCategory": "Animals & Wildlife",
+    "subjectName": "Owl Bird Perched",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/c495b0945145511f.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/b297d451c3138e8f.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the feather pattern is coarse and blotchy compared with the fine barring in Image B.",
+    "aiTell": "Image A: the feather pattern is coarse and blotchy, with a smooth pale patch on the chest.",
+    "realTell": "Image B: dense, fine feather barring with natural texture."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 2,
+    "source": {
+     "puzzleId": "which_is_real_1760477678471_7341p1wma",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_4d272db702",
+   "difficulty": "easy",
+   "group": "photo7",
+   "question": {
+    "puzzleId": "roai_pool_4d272db702",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Sushi Plate Restaurant",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/da2bf9024c3638d9.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/bade3a2de121daf0.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Standpoint"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the salmon looks plastic and the chopstick passes through it.",
+    "aiTell": "Image B: the salmon is smooth and plastic and the chopstick passes through it.",
+    "realTell": "Image A: detailed lemon and radish garnish and visible rice grains."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760477717869_zlfq7ofm2",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_74ebc87940",
+   "difficulty": "easy",
+   "group": "photo2",
+   "question": {
+    "puzzleId": "roai_pool_74ebc87940",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Northern Lights Aurora",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/11f6e6352726cf2f.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/351a356fabff3429.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the village melts into blobs of light instead of houses.",
+    "aiTell": "Image A: the village at the bottom melts into blobs of light.",
+    "realTell": "Image B: separate red cabins on rocks, and pin-sharp stars."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760477789256_jtom6j4t1",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_77c0826a38",
+   "difficulty": "easy",
+   "group": "photo21",
+   "question": {
+    "puzzleId": "roai_pool_77c0826a38",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Airplane Flying Clouds",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/c865188d970c9fef.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/bdaa9949c7388e63.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Sinousxl"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the plane is a bird-like shape with no clear tail.",
+    "aiTell": "Image B: the plane is a bird-like shape with no clear tail.",
+    "realTell": "Image A: a small plane with a clear tail and straight wings."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760477877470_7djosi3sf",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_3fc8ec7ddd",
+   "difficulty": "easy",
+   "group": "photo31",
+   "question": {
+    "puzzleId": "roai_pool_3fc8ec7ddd",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Statue Liberty New York",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/26d1b9e0cc9f52ea.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/2b763249933c4637.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Ronile"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the face is smeared and the robe melts at the left edge.",
+    "aiTell": "Image B: the face is smeared, the crown windows are uneven and the robe melts at left.",
+    "realTell": "Image A: a crisp face, even crown windows and clear drapery."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760478050256_sitilhk73",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_76de22b7a3",
+   "difficulty": "easy",
+   "group": "photo6",
+   "question": {
+    "puzzleId": "roai_pool_76de22b7a3",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Taj Mahal India",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/1412a2147a9629d0.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/2a0519e734878c57.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the carved and inlaid patterns turn to mush.",
+    "aiTell": "Image A: the inlaid patterns turn to mush and the arches are blurry.",
+    "realTell": "Image B: crisp floral inlay and a person standing on the terrace."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760477957998_9kf6h3baz",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_20480651fe",
+   "difficulty": "easy",
+   "group": "photo11",
+   "question": {
+    "puzzleId": "roai_pool_20480651fe",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Japanese Temple Garden",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/94d03de1a3f420cc.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/1dadb261f1439438.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the roof is wavy and melted.",
+    "aiTell": "Image A: the roof is wavy and melted and the garden objects are garbled.",
+    "realTell": "Image B: coherent stone lanterns, stairs and stone edging."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760478231071_j2fsvu13a",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_f55e9126f7",
+   "difficulty": "medium",
+   "group": "photo35",
+   "question": {
+    "puzzleId": "roai_pool_f55e9126f7",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Sailboat Ocean",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/17e58ae266d4c949.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/075021160ae5968b.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the sail has no mast or rigging and the hull planks smear together.",
+    "aiTell": "Image A has one huge sail with no mast or rigging and smeared hull planks.",
+    "realTell": "Image B shows crisp deck details, rigging and natural sea glitter."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760478167171_2lselxu12",
+     "difficulty": "medium"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_62719b6961",
+   "difficulty": "medium",
+   "group": "photo3",
+   "question": {
+    "puzzleId": "roai_pool_62719b6961",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Tropical Island Paradise",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/95314a37b97979a3.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/17f5a8dc4a55c459.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the palms melt into one painterly blob with no clear fronds.",
+    "aiTell": "Image A's palm trees are mushy and painterly, blending into one green blob.",
+    "realTell": "Image B shows distinct palm fronds and a clean horizon."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760478265556_svu2w5n7i",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_c055872e55",
+   "difficulty": "easy",
+   "group": "photo11",
+   "question": {
+    "puzzleId": "roai_pool_c055872e55",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Japanese Temple Garden",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/0ef2c2c9723dbf90.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/1dadb261f1439438.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the lantern, rocks and plants are lumpy and the roof edges warp.",
+    "aiTell": "Image A's stone lantern, rocks and roof edges are soft, lumpy and warped.",
+    "realTell": "Image B has sharp roof tiles, lanterns and a neat stone path."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760478383070_of247ivpm",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_6cbaf299b7",
+   "difficulty": "easy",
+   "group": "photo38",
+   "question": {
+    "puzzleId": "roai_pool_6cbaf299b7",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Waterfall Rainforest",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/20171063c46258c4.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/698789cd545546ae.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the rocks and water melt together like a painting.",
+    "aiTell": "Image A's rocks and water dissolve into a painterly blur.",
+    "realTell": "Image B shows defined ferns, mossy boulders and a silky stream."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760478383678_m8pehnwq9",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_d4cc8e0f63",
+   "difficulty": "medium",
+   "group": "photo39",
+   "question": {
+    "puzzleId": "roai_pool_d4cc8e0f63",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Desert Sand Dunes",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/9e1a83cc46a60053.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/2fc299ce707f1e91.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the feather's vane separates from its shaft near the sand.",
+    "aiTell": "Image A's feather vane detaches from the shaft near the sand, leaving a loose line.",
+    "realTell": "Image B shows fluffy down at the feather base and a matching shadow."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760478404057_hsb4t6bnv",
+     "difficulty": "medium"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_62567ddc05",
+   "difficulty": "medium",
+   "group": "photo26",
+   "question": {
+    "puzzleId": "roai_pool_62567ddc05",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Pyramids Egypt Giza",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/c41d1b396ecc5e33.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/775fcbec2971e8f4.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "8moments"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. Image B has no stone blocks, just a mottled smeared surface.",
+    "aiTell": "Image B has no stone block rows; its faces are mottled noise.",
+    "realTell": "Image A shows rows of stone blocks and rubble at the base."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561341134_hj7kd5a3j",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_3c0b117cd0",
+   "difficulty": "easy",
+   "group": "photo41",
+   "question": {
+    "puzzleId": "roai_pool_3c0b117cd0",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Steam Locomotive Train",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/4808e788680c7ba5.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/b022002a4a2ca059.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "WikiImages"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the train is smeared, the rails warp and the cab has no windows.",
+    "aiTell": "Image B is smeared like paint, rails and handrails warp, and cab windows are missing.",
+    "realTell": "Image A has a readable number plate, overhead wires and poles."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561339212_y846vo53w",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_460374c2b7",
+   "difficulty": "medium",
+   "group": "photo42",
+   "question": {
+    "puzzleId": "roai_pool_460374c2b7",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Modern Skyscraper City",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/1c07f5e30fe9430b.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/136b0c9b14864c3a.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the glass panels bend and smear and a dark patch floats on the facade.",
+    "aiTell": "Image A's facade panels bend and smear, with a dark patch floating on the glass.",
+    "realTell": "Image B has a regular window grid with consistent perspective."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561337630_vn25ufdn8",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_5b19bc1b55",
+   "difficulty": "hard",
+   "group": "photo22",
+   "question": {
+    "puzzleId": "roai_pool_5b19bc1b55",
+    "type": "which_is_real",
+    "category": "animals",
+    "displayCategory": "Animals & Wildlife",
+    "subjectName": "Red Fox Nature",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/a05ba6273deb4454.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/efb6ed4b8484ef71.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Leuchtpunkt"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the fur looks airbrushed and a white stripe runs oddly down the hind leg.",
+    "aiTell": "Image B has a strange white stripe down the hind leg and airbrushed fur.",
+    "realTell": "Image A shows detailed fur and a natural shadow on the grass."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760561332510_8rmzgj3s2",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_02ab75b3fe",
+   "difficulty": "easy",
+   "group": "photo41",
+   "question": {
+    "puzzleId": "roai_pool_02ab75b3fe",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Steam Locomotive Train",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/4808e788680c7ba5.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/2f99f1324bc8d5d6.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "WikiImages"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the number plate is blank and the train's sides melt into the smoke.",
+    "aiTell": "Image B's number plate is a blank orange block and the sides melt into smoke.",
+    "realTell": "Image A has a readable number plate, wires and poles."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561335511_kzbfiam7i",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_b813f20f81",
+   "difficulty": "easy",
+   "group": "photo46",
+   "question": {
+    "puzzleId": "roai_pool_b813f20f81",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Victorian House Exterior",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/3ddd9154b766f092.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/659b9bce18817394.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the windows are uneven and the porch posts bend.",
+    "aiTell": "Image A's window frames are uneven, porch posts warp and decorations are blobs.",
+    "realTell": "Image B shows straight lines, a curb, a street and a fence post."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561361458_5etphs6b0",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_e9b64cdfa9",
+   "difficulty": "medium",
+   "group": "photo24",
+   "question": {
+    "puzzleId": "roai_pool_e9b64cdfa9",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Ancient Ruins Columns",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/018eec9d347a00d4.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/df9ce5d49db605cc.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the column tops melt into the stone above them.",
+    "aiTell": "Image A's column tops melt into the beam above and the rubble blocks are soft.",
+    "realTell": "Image B shows crisp carved column tops and consistent perspective."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561394035_utrq5e453",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_428b91e9be",
+   "difficulty": "medium",
+   "group": "photo27",
+   "question": {
+    "puzzleId": "roai_pool_428b91e9be",
+    "type": "which_is_real",
+    "category": "animals",
+    "displayCategory": "Animals & Wildlife",
+    "subjectName": "Owl Bird Perched",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/b297d451c3138e8f.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/74edca8169b4ea61.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "304662"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. Image B's feathers are blotchy smudges with no fine pattern.",
+    "aiTell": "Image B's feathers are blotchy smudges with no fine barring.",
+    "realTell": "Image A shows fine barred feathers layered along the wing."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561394870_b4b9gi726",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_58814a9613",
+   "difficulty": "hard",
+   "group": "photo50",
+   "question": {
+    "puzzleId": "roai_pool_58814a9613",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Fresh Vegetables Market",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/dfce6453f7041d9b.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/255925e83aa08a28.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "PublicDomainPictures"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the stripes look airbrushed and the stems look painted on.",
+    "aiTell": "Image B's stripes are smooth airbrushed bands and the stems look painted on.",
+    "realTell": "Image A shows varied melons with pale ground spots and real stems."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760561394873_s30fb6bi8",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_9aee1d4774",
+   "difficulty": "easy",
+   "group": "photo38",
+   "question": {
+    "puzzleId": "roai_pool_9aee1d4774",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Waterfall Rainforest",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/698789cd545546ae.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/07b86862c2b4b2c5.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Atlantios"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the rocks, water and moss melt into a painterly blur.",
+    "aiTell": "Image B's rocks, water and moss dissolve into painterly mush.",
+    "realTell": "Image A shows defined ferns, boulders and a silky stream."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561392101_9jemvvhpu",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_6a29ecbf97",
+   "difficulty": "medium",
+   "group": "photo10",
+   "question": {
+    "puzzleId": "roai_pool_6a29ecbf97",
+    "type": "which_is_real",
+    "category": "food",
+    "displayCategory": "Food & Cuisine",
+    "subjectName": "Burger Fries Meal",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/da5c91cfe11eda4e.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/6f34578987acb493.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "ozlemgezdiren"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the bun has odd burnt blotches and the fries look like plastic.",
+    "aiTell": "Image B's bun has random charred blotches and the fries look waxy.",
+    "realTell": "Image A shows sesame seeds, seasoned fries and wood grain."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561428158_xx31ebmi5",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_61912d1e5e",
+   "difficulty": "medium",
+   "group": "photo54",
+   "question": {
+    "puzzleId": "roai_pool_61912d1e5e",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Colosseum Rome",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/34261e7d369c2c5b.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/ea2f092d51a71ab3.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the arches are uneven and the openings glow orange.",
+    "aiTell": "Image A's arches are uneven and the windows glow orange as if lit inside.",
+    "realTell": "Image B shows fences, people, a bird and an even row of arches."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561479724_v6fuauddh",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_9ed722636d",
+   "difficulty": "medium",
+   "group": "photo21",
+   "question": {
+    "puzzleId": "roai_pool_9ed722636d",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Airplane Flying Clouds",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/c865188d970c9fef.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/7448b6ab9b197236.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Sinousxl"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the aircraft has no tail and its wings bend like a bird's.",
+    "aiTell": "Image B's aircraft has no tail and its wings curve like a bird's.",
+    "realTell": "Image A shows a clear plane with a tail fin and straight wings."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561437738_lou0akipt",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_66616fd2fd",
+   "difficulty": "easy",
+   "group": "photo38",
+   "question": {
+    "puzzleId": "roai_pool_66616fd2fd",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Waterfall Rainforest",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/07c595f14218627b.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/698789cd545546ae.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the rocks and water melt into a painterly glow.",
+    "aiTell": "Image A's rocks and water dissolve into a painterly glow.",
+    "realTell": "Image B shows defined ferns, boulders and a silky stream."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561469135_vgiimwvz6",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_9227cb3d70",
+   "difficulty": "hard",
+   "group": "photo57",
+   "question": {
+    "puzzleId": "roai_pool_9227cb3d70",
+    "type": "which_is_real",
+    "category": "animals",
+    "displayCategory": "Animals & Wildlife",
+    "subjectName": "African Elephant",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/81a7135786d842dd.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/55af6ea90615a8d3.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "hbieser"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the tusk is soft and blunt and the other tusk turns into a lump.",
+    "aiTell": "Image B's tusk is soft and blunt with a stray white chip, and the far tusk is a fleshy lump.",
+    "realTell": "Image A shows crisp wrinkles and two clean tusks."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760561434681_ti0exg1u5",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_edab3b5aaa",
+   "difficulty": "hard",
+   "group": "photo9",
+   "question": {
+    "puzzleId": "roai_pool_edab3b5aaa",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Cherry Blossom Tree",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/cf2769e557f03667.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/b90d6cfbc0c041fd.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the stamens are tangled and the petals look airbrushed.",
+    "aiTell": "Image A's stamens are tangled and uneven and the petals are airbrushed smooth.",
+    "realTell": "Image B shows fine, even stamens and natural soft background blur."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760561500161_4uh9f33qu",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_68a03c1a35",
+   "difficulty": "medium",
+   "group": "photo26",
+   "question": {
+    "puzzleId": "roai_pool_68a03c1a35",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Pyramids Egypt Giza",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/de0e4f44f60e76be.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/c41d1b396ecc5e33.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. Image A has no stone blocks, just a mottled smeared surface.",
+    "aiTell": "Image A has no stone block rows; the face is mottled noise with an odd step.",
+    "realTell": "Image B shows rows of stone blocks and rubble at the base."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561517311_yyfjwnfiq",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_0fbc20a7d3",
+   "difficulty": "easy",
+   "group": "photo61",
+   "question": {
+    "puzzleId": "roai_pool_0fbc20a7d3",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Art Deco Building",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/60474734a99fa8da.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/eb710982ef16f005.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Michael_Kastelic"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the people are faceless smears and the door frames bend.",
+    "aiTell": "Image B's people are faceless smears and the door frames bend.",
+    "realTell": "Image A has detailed medallions, people with faces and a taxi outside."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561500159_e5s6urgjv",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_28bf7d9f4a",
+   "difficulty": "easy",
+   "group": "photo0",
+   "question": {
+    "puzzleId": "roai_pool_28bf7d9f4a",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Golden Gate Bridge",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/adaffbc8ca52b6df.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/4c408cbd1bdf831f.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the deck sags into the water and the lights smear.",
+    "aiTell": "Image A's bridge deck sags into the water and the cables and lights smear.",
+    "realTell": "Image B shows both towers, a straight deck and lights along the road."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561515150_21c9kz6pu",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_f0292da370",
+   "difficulty": "hard",
+   "group": "photo19",
+   "question": {
+    "puzzleId": "roai_pool_f0292da370",
+    "type": "which_is_real",
+    "category": "animals",
+    "displayCategory": "Animals & Wildlife",
+    "subjectName": "Tiger Face Closeup",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/014c1cc3300fa6a2.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/e32c298d08c46f7d.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the nose looks plastic and the whiskers are few and blurry.",
+    "aiTell": "Image A's nose is red and plastic, the stripes are blobby and there are few whiskers.",
+    "realTell": "Image B shows fine fur and many crisp whiskers."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 3,
+    "source": {
+     "puzzleId": "which_is_real_1760561503036_u9ohnidd9",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_5e37a4f1db",
+   "difficulty": "easy",
+   "group": "photo41",
+   "question": {
+    "puzzleId": "roai_pool_5e37a4f1db",
+    "type": "which_is_real",
+    "category": "transportation",
+    "displayCategory": "Vehicles & Transportation",
+    "subjectName": "Steam Locomotive Train",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/9680ba0928783c4b.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/4808e788680c7ba5.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the front is melted, the plate is blank and the rails warp.",
+    "aiTell": "Image A's front is melted with a blank plate and the rails warp.",
+    "realTell": "Image B has a readable number plate, wires and poles."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561515937_35mee1c5v",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_0c67cd7b68",
+   "difficulty": "medium",
+   "group": "photo3",
+   "question": {
+    "puzzleId": "roai_pool_0c67cd7b68",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Tropical Island Paradise",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/17f5a8dc4a55c459.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/a2e9b369a18618d4.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Pexels"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the trees are painterly blobs with no clear palm fronds.",
+    "aiTell": "Image B's trees are painterly blobs with no palm fronds.",
+    "realTell": "Image A shows crisp palm silhouettes."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561655535_5obrxt2lo",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_70fe38d9b9",
+   "difficulty": "easy",
+   "group": "photo2",
+   "question": {
+    "puzzleId": "roai_pool_70fe38d9b9",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Northern Lights Aurora",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/ca9b54ba1749580b.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/351a356fabff3429.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the village is a glowing smear and the houses melt into the rock.",
+    "aiTell": "Image A's village is glowing smears and the houses melt into the rock.",
+    "realTell": "Image B shows distinct red cabins, stars and rocks."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561673497_p8yl1hqdq",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_c57420f2e4",
+   "difficulty": "medium",
+   "group": "photo39",
+   "question": {
+    "puzzleId": "roai_pool_c57420f2e4",
+    "type": "which_is_real",
+    "category": "nature",
+    "displayCategory": "Natural Wonders",
+    "subjectName": "Desert Sand Dunes",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/2fc299ce707f1e91.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/c09e3935160a0a42.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "fotoblend"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the feather's shaft and vane split apart and the shadow floats.",
+    "aiTell": "Image B's feather shaft and vane do not join, and the shadow floats off the base.",
+    "realTell": "Image A shows fluffy down at the base and a matching shadow."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561673657_zees7nlkq",
+     "difficulty": "hard"
+    }
+   },
+   "round": 1
+  },
+  {
+   "id": "roai_pool_76f1dafc5d",
+   "difficulty": "medium",
+   "group": "photo31",
+   "question": {
+    "puzzleId": "roai_pool_76f1dafc5d",
+    "type": "which_is_real",
+    "category": "landmarks",
+    "displayCategory": "Famous Landmarks",
+    "subjectName": "Statue Liberty New York",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/26d1b9e0cc9f52ea.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/09ae2bca7f8a43ba.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_a",
+    "imageDetails": {
+     "image_a": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": "Ronile"
+     },
+     "image_b": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image A is the real photo. In Image B the face is lopsided and the nose and mouth are soft blobs.",
+    "aiTell": "Image B's face is lopsided with a soft blobby nose and mouth.",
+    "realTell": "Image A shows sharp facial features, crown windows and robe folds."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 4,
+    "source": {
+     "puzzleId": "which_is_real_1760561673906_qmdpc8a3q",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  },
+  {
+   "id": "roai_pool_72da2cf5fa",
+   "difficulty": "easy",
+   "group": "photo11",
+   "question": {
+    "puzzleId": "roai_pool_72da2cf5fa",
+    "type": "which_is_real",
+    "category": "architecture",
+    "displayCategory": "Architecture & Buildings",
+    "subjectName": "Japanese Temple Garden",
+    "description": "Which one is the real photo? The other image was made by AI.",
+    "imageA": {
+     "url": "/pool-images/realorai/b491baf7c4afc34d.jpg",
+     "position": "image_a"
+    },
+    "imageB": {
+     "url": "/pool-images/realorai/1dadb261f1439438.jpg",
+     "position": "image_b"
+    },
+    "instructions": {
+     "task": "Which one is the real photo?",
+     "method": "Compare fine details, textures, edges and lighting",
+     "scoring": "Pick the real photo to score.",
+     "tips": [
+      "Zoom in on fine structures such as cables, petals, fur or wheels",
+      "AI images often look smooth or smeared where a photo shows crisp detail",
+      "Check that edges and patterns stay consistent across the picture"
+     ]
+    },
+    "timeLimit": 90000,
+    "expertClues": {
+     "real": [
+      "Real photos have natural noise, uneven light and small imperfections",
+      "Look for details that stay consistent: text, edges, reflections, repeated patterns"
+     ],
+     "ai": [
+      "AI images often melt or merge fine structures (cables, fingers, petals, wheels)",
+      "Look for smeared textures, garbled text and shapes that fade into blur"
+     ]
+    },
+    "reasoningEnabled": false,
+    "communityLearning": false
+   },
+   "answer": {
+    "correctAnswer": "image_b",
+    "imageDetails": {
+     "image_b": {
+      "type": "real",
+      "source": "pixabay",
+      "photographer": null
+     },
+     "image_a": {
+      "type": "ai_generated",
+      "source": "dall-e-variation"
+     }
+    },
+    "explanation": "Image B is the real photo. In Image A the roof lines warp and the lanterns are lumpy.",
+    "aiTell": "Image A's roof lines warp and the lanterns and arch are lumpy.",
+    "realTell": "Image B shows crisp roof tiles, lanterns and a stone path."
+   },
+   "qa": {
+    "method": "blind visual check, then answer key",
+    "blindCorrect": true,
+    "confidence": 5,
+    "source": {
+     "puzzleId": "which_is_real_1760561661058_isxerytnc",
+     "difficulty": "hard"
+    }
+   },
+   "round": 2
+  }
+ ]
+}

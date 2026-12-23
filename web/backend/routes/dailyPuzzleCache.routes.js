@@ -9,6 +9,7 @@ import {
     updateCacheConfiguration
 } from '../services/dailyPuzzleCacheSetup.js';
 import { triggerAutoGenerationSafe } from '../services/puzzleService.js';
+import { imagePools } from '../services/imagePools.js';
 import { cacheScheduler } from '../services/cacheScheduler.js';
 import { PUZZLE_TYPES } from '../config/puzzleConfig.js';
 import { isAdminKey } from '../middleware/adminKey.js';
@@ -354,6 +355,27 @@ router.get("/todays-puzzles/:puzzleType", publicLimiter, async (req, res) => {
                     message: 'Count must be a number between 1 and 100',
                     error: 'invalid_count'
                 });
+            }
+        }
+
+        // Image games with a checked pool (services/imagePools.js): pool items first, the daily cache only when it has none.
+        if (imagePools.has(puzzleType)) {
+            try {
+                const poolPuzzles = await imagePools.pick({ type: puzzleType.toLowerCase(), difficulty: normalizedDifficulty, userId, count: requestedCount || 10, route: 'todays-puzzles' });
+                if (poolPuzzles.length) {
+                    return res.json({
+                        success: true,
+                        puzzles: poolPuzzles,
+                        remainingPuzzles: 0,
+                        totalPuzzles: poolPuzzles.length,
+                        metadata: { puzzleType, difficulty: normalizedDifficulty, totalAvailable: poolPuzzles.length, returned: poolPuzzles.length,
+                            requestedCount: requestedCount || 'all', source: 'image_pool', date: new Date().toISOString().split('T')[0],
+                            responseTime: Date.now() - startTime },
+                        message: `Today's ${puzzleType} puzzles`,
+                    });
+                }
+            } catch (e) {
+                console.error(`[${requestId}] image pool failed, using the daily cache: ${e.message}`);
             }
         }
 
