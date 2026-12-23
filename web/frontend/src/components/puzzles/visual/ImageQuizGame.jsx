@@ -65,12 +65,17 @@ function useDrawnRect(imgRef, wrapRef) {
   useLayoutEffect(() => {
     measure()
     const img = imgRef.current
-    if (!img || typeof ResizeObserver === 'undefined') return undefined
+    if (!img) return undefined
+    if (typeof ResizeObserver === 'undefined') { window.addEventListener('resize', measure); return () => window.removeEventListener('resize', measure) }
+    // load: also when the picture finished before React's onLoad was attached; the frame after, in case layout settles late
+    const onLoad = () => { measure(); requestAnimationFrame(measure) }
+    img.addEventListener('load', onLoad)
+    if (img.complete) onLoad()
     const ro = new ResizeObserver(measure)
     ro.observe(img)
     if (wrapRef.current) ro.observe(wrapRef.current)
     window.addEventListener('resize', measure)
-    return () => { ro.disconnect(); window.removeEventListener('resize', measure) }
+    return () => { img.removeEventListener('load', onLoad); ro.disconnect(); window.removeEventListener('resize', measure) }
   }, [measure, imgRef, wrapRef])
   return [rect, measure]
 }
