@@ -846,7 +846,7 @@ const mathExpression = {
     { say: 'Math shows an expression to work out in your head. Type the answer in the box and press Submit. The bar at the top is a countdown.', focus: [0] },
     { say: 'Brackets first: 3 + 4 is 7, and 7 × 6 is 42. Tap the box and type 42.', tap: { cell: 0, set: { 0: { v: '42', tone: 'typed' } }, ok: 'On a phone this opens the number keyboard.', pointer: 'Tap the answer box to type 42' } },
     { say: 'The answer is typed in. Submit sends it in to be checked.', tap: { cell: 1, set: { 0: { tone: 'right' }, 1: { v: 'Correct!', tone: 'right' } }, ok: 'The answer turns green and gets a tick.' } },
-    { say: 'If you are wrong, or the countdown ends first, the screen shows "Answer:" and the right number. A lightbulb button appears when the puzzle has a hint. Spaces and punctuation in your answer are ignored.' },
+    { say: 'If you are wrong, or the countdown ends first, the screen shows "Answer:" and the right number. A lightbulb button appears when the puzzle has a hint. The answer is checked as a number: spaces are ignored and 42.0 counts as 42.' },
   ],
 }
 

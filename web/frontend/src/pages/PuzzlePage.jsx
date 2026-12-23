@@ -16,6 +16,7 @@ import { easierFallback } from '../utils/difficultyFallback.js'
 import { POOL_TYPES, nextPoolPuzzle } from '../components/puzzles/pool/poolSource.js'
 import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
 import { playableNumberSequence } from '../components/puzzles/numberSequenceData.js'
+import { playableMathExpression } from '../components/puzzles/mathExpressionData.js'
 import { reportWebFailure } from '../utils/failureReporter'
 import PuzzleRenderer, { typeMap } from '../components/puzzles/PuzzleRenderer'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
@@ -255,6 +256,14 @@ export default function PuzzlePage() {
         const next = await loadNextPuzzle().catch(() => null)
         return playableNumberSequence(next, difficulty, {
           onUnreadable: (row) => reportWebFailure('puzzle-data:numbersequence', new Error('unreadable number sequence row skipped'), { puzzleId: row?.puzzleId }),
+        })
+      }
+      // Math Expression: the server has no rows for it (2026-12-22), so the page got its empty placeholder and the card was
+      // blank. A readable row whose answer checks out is played; otherwise an expression is generated for the chosen level.
+      if (typeMap[type] === 'mathexpression') {
+        const next = await loadNextPuzzle().catch(() => null)
+        return playableMathExpression(next, difficulty, {
+          onUnreadable: (row) => reportWebFailure('puzzle-data:mathexpression', new Error('unreadable math expression row skipped'), { puzzleId: row?.puzzleId }),
         })
       }
       const next = await loadNextPuzzle()

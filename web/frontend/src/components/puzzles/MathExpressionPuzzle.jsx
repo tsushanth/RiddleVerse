@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Check, Lightbulb } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { fuzzyMatch } from './puzzleUtils'
+import { answersMatch } from './mathExpressionData.js'
 
 export default function MathExpressionPuzzle({ puzzle, onAnswer }) {
   const question = typeof puzzle.question === 'string' ? puzzle.question : JSON.stringify(puzzle.question)
@@ -18,7 +19,9 @@ export default function MathExpressionPuzzle({ puzzle, onAnswer }) {
     if (!input.trim() || submitted) return
     setSubmitted(true)
 
-    const correct = fuzzyMatch(input.trim(), correctAnswer)
+    // Numbers are compared as numbers: fuzzyMatch strips '-' and '.' and accepts near misses ("1234" for "123")
+    const numeric = answersMatch(input.trim(), correctAnswer)
+    const correct = numeric === null ? fuzzyMatch(input.trim(), correctAnswer) : numeric
     setIsCorrect(correct)
     setTimeout(() => onAnswer(correct, input.trim()), 800)
   }
