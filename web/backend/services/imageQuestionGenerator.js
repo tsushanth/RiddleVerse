@@ -8,6 +8,7 @@
 import { recordAnthropicResponse, recordAnthropicAxiosError } from '../utils/llmUsageInstance.js';
 import axios from 'axios';
 import { generateImageB64 } from '../utils/openaiImage.js';
+import { displayName, giveawayReason, positionProblem, positionOf } from './imageQuestionRules.js';
 
 // ⚙️ Tunables (defaults prioritize accuracy > volume)
 const DEFAULT_OPTIONS = {
@@ -130,32 +131,10 @@ function generateLocationOptions(correctAnswer, numOptions = 4) {
   return shuffledOptions;
 }
 
-// Enhanced position detection with standardized naming
+// Position on the shared 3x3 grid (web/shared/imageGrid.mjs): exactly the thirds the player's overlay draws.
+// Callers must check positionProblem(bbox) first: a bbox near a grid line gets no position question.
 function detectGridPosition(bbox) {
-  const [x = 0, y = 0, w = 0, h = 0] = bbox || [];
-  const centerX = x + w / 2;
-  const centerY = y + h / 2;
-
-  // More precise grid detection with standardized names
-  let position;
-  
-  // Determine row
-  const row = centerY < 0.33 ? 0 : centerY < 0.67 ? 1 : 2;
-  // Determine column  
-  const col = centerX < 0.33 ? 0 : centerX < 0.67 ? 1 : 2;
-
-  // Map to standardized position names
-  const positionMap = [
-    ['Top Left', 'Top Center', 'Top Right'],        // row 0
-    ['Middle Left', 'Middle Center', 'Middle Right'], // row 1
-    ['Bottom Left', 'Bottom Center', 'Bottom Right']  // row 2
-  ];
-  
-  position = positionMap[row][col];
-  
-  console.log(`📍 Detected position: ${position} (${row},${col}) from bbox center (${centerX.toFixed(2)}, ${centerY.toFixed(2)})`);
-  
-  return position;
+  return positionOf(bbox);
 }
 
 const STRICT = { VISIBILITY:0.80, SAT_MIN:0.22, SEP_MIN:0.08, AREA_MIN:0.015, COLOR_UNIFORMITY:0.92 };
@@ -198,7 +177,7 @@ const SCENES = [
       { name: "white plate", count: 2, color: "white", position: "center of table" },
       { name: "silver fork", count: 2, color: "silver", position: "left of plates" },
       { name: "blue juice glass", count: 1, color: "blue", position: "top right" },
-      { name: "yellow orange", count: 1, color: "orange", position: "on left plate" },
+      { name: "red jam jar", count: 1, color: "red", position: "top left" },
       { name: "brown toast", count: 2, color: "brown", position: "on right plate" }
     ],
     background: "clean wooden table surface",
@@ -681,8 +660,15 @@ Return ONLY JSON:
 
     this.debugLog(`🎯 Building questions for ${objs.length} objects`);
 
+    // Ask about the template's full noun without its colour ("watering can", not "can"; never "yellow orange").
+    const nameOf = new Map((template?.requiredObjects || []).map(r => [String(r.name).split(' ').pop().toLowerCase(), displayName(r.name)]));
+    const verbOf = (name) => (/[^s]s$/i.test(name) ? 'are' : 'is');
+    const skipped = (kind, q, why) => { this.debugLog(`⏭️  Skipped ${kind} question "${q}": ${why}`, 'warning'); };
+
     for (const o of objs) {
       const inst = o.instances?.[0];
+      const name = nameOf.get(String(o.object_type || '').toLowerCase()) || String(o.object_type || '').toLowerCase();
+      const verb = verbOf(name);
       const visScore = (() => {
         const s = { excellent: 1, good: 0.8, fair: 0.5, poor: 0.2 };
         return (o.instances || []).length ? 
@@ -693,56 +679,62 @@ Return ONLY JSON:
       // Color questions (unchanged)
       if (options.askColor && sceneOK && visScore >= TH.VISIBILITY && sat >= TH.SAT_MIN) {
         const color = (inst?.color_label || '').toLowerCase();
-        if (color) {
-          const all = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'brown', 'black', 'white', 'gray'];
+        const all = ['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'brown', 'black', 'white', 'gray'];
+        const text = `What color ${verb} the ${name}?`;
+        const why = !all.includes(color) ? 'colour not in the answer list' : giveawayReason({ type: 'color', question: text, answer: color, object: name });
+        if (color && why) skipped('color', text, why);
+        if (color && !why) {
           const optionsList = [color, ...all.filter(c => c !== color).sort(() => Math.random() - 0.5).slice(0, 3)]
             .sort(() => Math.random() - 0.5);
           
           questions.push({
             id: questions.length + 1,
-            question: `What color is the ${o.object_type}?`,
+            question: text,
             answer: color,
             type: 'color',
             difficulty: 'easy',
             options: optionsList,
-            hint: `Look at the ${o.object_type}'s color`,
+            hint: `Look at the ${name}'s color`,
             confidence: 'high'
           });
         }
       }
 
       // ENHANCED: Location questions with verified hardcoded option distribution
-      if (options.askLocation && sceneOK && visScore >= TH.VISIBILITY && inst && bboxArea(inst) >= TH.AREA_MIN) {
+      const posWhy = inst ? positionProblem(inst.bbox) : 'no instance';
+      if (options.askLocation && sceneOK && visScore >= TH.VISIBILITY && inst && posWhy) skipped('location', name, posWhy);
+      if (options.askLocation && sceneOK && visScore >= TH.VISIBILITY && inst && !posWhy && bboxArea(inst) >= TH.AREA_MIN) {
         const detectedPosition = detectGridPosition(inst.bbox);
         
         // Generate well-distributed options using verified hardcoded lookup
         const smartOptions = generateLocationOptions(detectedPosition, 4);
         
-        this.debugLog(`📍 Location question for ${o.object_type}: ${detectedPosition}`);
+        this.debugLog(`📍 Location question for ${name}: ${detectedPosition}`);
         this.debugLog(`🎲 Generated verified options: ${smartOptions.join(', ')}`);
 
         questions.push({
           id: questions.length + 1,
-          question: `Where is the ${o.object_type} located?`,
+          question: `Where ${verb} the ${name} located?`,
           answer: detectedPosition,
           type: 'location',
           difficulty: 'easy',
           options: smartOptions,
-          hint: `Look at the ${o.object_type}'s position in the image`,
+          hint: `Split the picture into thirds: left, center or right, and top, middle or bottom`,
           confidence: 'high'
         });
       }
 
       // Counting questions (unchanged)
-      if (options.allowCounting) {
+      const countText = `How many ${name} are in the image?`;
+      if (options.allowCounting && !giveawayReason({ type: 'counting', question: countText, answer: '1', object: name })) {
         questions.push({
           id: questions.length + 1,
-          question: `How many ${o.object_type} are in the image?`,
+          question: countText,
           answer: '1',
           type: 'counting',
           difficulty: 'easy',
           options: ['1', '2', '3', '4'].sort(() => Math.random() - 0.5),
-          hint: `Count the ${o.object_type}`,
+          hint: `Count the ${name}`,
           confidence: 'high'
         });
       }
