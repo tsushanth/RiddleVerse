@@ -150,6 +150,11 @@ export async function insertIntoPuzzlePath(puzzleId, puzzleType, difficulty) {
     try {
         const currentEnd = await findPathEnd(puzzleType, difficulty);
 
+        // Already the tail: linking the end to the new puzzle would make it point to itself
+        if (currentEnd && String(currentEnd) === String(puzzleId)) {
+            return { success: true, alreadyInPath: true };
+        }
+
         if (currentEnd) {
             // Update the current end to point to the new puzzle
             const { error: updateError } = await supabase

@@ -28,6 +28,7 @@ import { pickNextPuzzle, createDailyProgress } from '../services/nextPuzzle.js';
 import { requireNotificationAdmin } from '../middleware/notificationAuth.js';
 import { publicUserId } from '../utils/publicIdentity.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
+import { checkNextPointer, warnPathOnce } from '../services/puzzlePathGuard.js';
 
 const router = express.Router();
 
@@ -309,10 +310,9 @@ router.post("/batch-fetch-puzzles", async (req, res) => {
 async function getPuzzleSequence(puzzleType, difficulty, currentPuzzleId, count) {
     try {
         const puzzleIds = [];
-        let nextPuzzleId = currentPuzzleId;
         let wasReset = false;
 
-        if (!nextPuzzleId) {
+        const firstPuzzleId = async () => {
             const { data: firstPuzzle } = await supabase
                 .from('puzzles')
                 .select('puzzleid')
@@ -321,58 +321,45 @@ async function getPuzzleSequence(puzzleType, difficulty, currentPuzzleId, count)
                 .not('puzzleid', 'is', null)
                 .order('timestamp', { ascending: true })
                 .limit(1);
+            return firstPuzzle?.[0]?.puzzleid || null;
+        };
 
-            nextPuzzleId = firstPuzzle?.[0]?.puzzleid;
-        }
+        // Follow puzzle_path from the player's position. A pointer to the current row, or back to a row already seen in this walk,
+        // counts as the end of the chain (services/puzzlePathGuard.js), so a broken chain wraps to the head once instead of
+        // returning one puzzle over and over.
+        let cursor = currentPuzzleId || await firstPuzzleId();
+        let seen = new Set(cursor ? [String(cursor)] : []);
+        let wrapped = false;
 
-        for (let i = 0; i < count && nextPuzzleId; i++) {
-            const { data: pathData } = await supabase
+        while (puzzleIds.length < count && cursor) {
+            const { data: pathData, error: pathError } = await supabase
                 .from('puzzle_path')
                 .select('nextpuzzleid')
-                .eq('puzzleid', nextPuzzleId)
+                .eq('puzzleid', cursor)
                 .limit(1);
 
-            const nextInPath = pathData?.[0]?.nextpuzzleid;
+            if (!pathError && Array.isArray(pathData) && pathData.length === 0 && cursor !== currentPuzzleId) {
+                warnPathOnce('dangling', puzzleType, difficulty, `${cursor} has no puzzle_path row`);
+            }
+
+            const nextInPath = checkNextPointer({
+                currentId: cursor, nextId: pathData?.[0]?.nextpuzzleid, visited: seen, type: puzzleType, difficulty,
+            });
 
             if (nextInPath) {
                 puzzleIds.push(nextInPath);
-                nextPuzzleId = nextInPath;
-            } else {
-                if (puzzleIds.length < count) {
-                    wasReset = true;
-
-                    const { data: firstPuzzle } = await supabase
-                        .from('puzzles')
-                        .select('puzzleid')
-                        .ilike('type', puzzleType)
-                        .eq('difficulty', difficulty)
-                        .not('puzzleid', 'is', null)
-                        .order('timestamp', { ascending: true })
-                        .limit(1);
-
-                    if (firstPuzzle?.[0]?.puzzleid) {
-                        nextPuzzleId = firstPuzzle[0].puzzleid;
-
-                        for (let j = puzzleIds.length; j < count && nextPuzzleId; j++) {
-                            const { data: pathData } = await supabase
-                                .from('puzzle_path')
-                                .select('nextpuzzleid')
-                                .eq('puzzleid', nextPuzzleId)
-                                .limit(1);
-
-                            const nextInPath = pathData?.[0]?.nextpuzzleid;
-
-                            if (nextInPath) {
-                                puzzleIds.push(nextInPath);
-                                nextPuzzleId = nextInPath;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+                seen.add(String(nextInPath));
+                cursor = nextInPath;
+                continue;
             }
+
+            // End of the chain: start over from the head (the head itself is served next), at most once per request
+            if (wrapped) break;
+            wrapped = true;
+            wasReset = true;
+            cursor = await firstPuzzleId();
+            seen = new Set(cursor ? [String(cursor)] : []);
+            if (cursor && String(cursor) !== String(currentPuzzleId) && !puzzleIds.map(String).includes(String(cursor))) puzzleIds.push(cursor);
         }
 
         return { puzzleIds, puzzleType, difficulty, wasReset };
