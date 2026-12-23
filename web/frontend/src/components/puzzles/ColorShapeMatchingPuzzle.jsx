@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, shuffle } from './puzzleUtils'
+import { SHAPES, THEMES, currentTheme, saveTheme, symbolFor, cardLabel, gridSizeFor } from './colorShapeThemes'
 
 const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316', '#ec4899', '#06b6d4']
 const COLOR_NAMES = ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange', 'Pink', 'Cyan']
-const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'star', 'hexagon']
 
 function renderShape(shape, color, size = 40) {
   const s = size
@@ -29,8 +29,26 @@ function renderShape(shape, color, size = 40) {
   }
 }
 
+// Emoji themes: the card's colour is the ring and tinted disc, the symbol sits on top (emoji cannot be recoloured).
+function renderSymbol(glyph, color, size) {
+  return (
+    <div
+      style={{
+        width: size, height: size, borderRadius: '50%', border: `4px solid ${color}`, backgroundColor: `${color}59`,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box',
+        fontSize: Math.round(size * 0.58), lineHeight: 1,
+        fontFamily: '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif',
+      }}
+    >
+      {glyph}
+    </div>
+  )
+}
+
+// The page passes its level (1..5); stored rows used labels. Easy 3x3, Medium 4x4, Hard and up 5x5.
 function generatePuzzle(difficulty = 'medium') {
-  const gridSize = difficulty === 'easy' ? 3 : difficulty === 'hard' ? 5 : 4
+  const gridSize = gridSizeFor(difficulty)
+  const level = gridSize === 3 ? 'easy' : gridSize === 5 ? 'hard' : 'medium'
   const pairCount = Math.floor((gridSize * gridSize) / 2)
 
   // Generate pairs of color+shape combos
@@ -57,7 +75,7 @@ function generatePuzzle(difficulty = 'medium') {
     puzzleType: 'colorshapematching',
     question: JSON.stringify({ gridSize, cards }),
     answer: String(pairCount),
-    timer: difficulty === 'easy' ? '1:00' : difficulty === 'hard' ? '1:30' : '1:15',
+    timer: level === 'easy' ? '1:00' : level === 'hard' ? '1:30' : '1:15',
     difficulty,
   }
 }
@@ -77,6 +95,8 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
   const [moves, setMoves] = useState(0)
   const [done, setDone] = useState(false)
   const [locked, setLocked] = useState(false)
+  const [theme, setTheme] = useState(() => currentTheme())
+  const onThemeChange = (e) => setTheme(saveTheme(e.target.value))
 
   useEffect(() => {
     if (!puzzle.question && !puzzle.answer) {
@@ -140,7 +160,20 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
       <PuzzleTimer timerStr={p.timer || '1:15'} onTimeUp={handleTimeUp} paused={done} />
 
       <div className="flex items-center justify-between">
-        <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">Shape Match</p>
+        <select
+          value={theme}
+          onChange={onThemeChange}
+          aria-label="Theme"
+          title="Theme"
+          data-testid="csm-theme"
+          className="bg-white/10 text-white text-sm rounded-lg border border-white/20 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-purple-400"
+        >
+          {THEMES.map((t) => (
+            <option key={t.id} value={t.id} style={{ color: '#111827', backgroundColor: '#ffffff' }}>
+              {t.icon} {t.label}
+            </option>
+          ))}
+        </select>
         <p className="text-white/50 text-xs">Moves: {moves} | Pairs: {matched.size / 2}/{Math.floor(cards.length / 2)}</p>
       </div>
 
@@ -158,6 +191,9 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
           const isFlipped = flipped.has(index)
           const isMatched = matched.has(index)
           const showFace = isFlipped || isMatched
+          const label = cardLabel(theme, card)
+          const { glyph } = symbolFor(theme, card.shape)
+          const faceSize = glyph ? (gridSize <= 3 ? 52 : gridSize === 4 ? 46 : 40) : (gridSize <= 3 ? 32 : 24)
 
           return (
             <motion.button
@@ -165,6 +201,8 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
               whileTap={!done && !showFace ? { scale: 0.9 } : {}}
               onClick={() => handleCardClick(index)}
               disabled={done}
+              aria-label={showFace ? `${label}${isMatched ? ', matched' : ''}` : `Card ${index + 1}, hidden`}
+              data-pair={card.id}
               className={`aspect-square rounded-lg flex items-center justify-center transition-all ${
                 isMatched
                   ? 'bg-green-500/20 border-2 border-green-400/50'
@@ -178,8 +216,9 @@ export default function ColorShapeMatchingPuzzle({ puzzle, onAnswer }) {
                   initial={{ rotateY: 90 }}
                   animate={{ rotateY: 0 }}
                   className="flex items-center justify-center"
+                  title={label}
                 >
-                  {renderShape(card.shape, card.color, gridSize <= 3 ? 32 : 24)}
+                  {glyph ? renderSymbol(glyph, card.color, faceSize) : renderShape(card.shape, card.color, faceSize)}
                 </motion.div>
               ) : (
                 <span className="text-white/30 text-lg">?</span>

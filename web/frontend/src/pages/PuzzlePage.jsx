@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useMutation } from '@tanstack/react-query'
 import { api } from '../services/api'
 import { trackEvent } from '../services/firebase'
+import { currentTheme as colorShapeTheme } from '../components/puzzles/colorShapeThemes.js'
 import { useGameContext } from '../context/GameContext'
 import {
   ArrowLeft, Trophy, Loader2, RefreshCw, SkipForward, Check, X
@@ -130,6 +131,9 @@ async function dailyPuzzleFor(type, diff) {
   }
   return null
 }
+
+// Color Shape Match: which symbol theme the player had on (Shapes, Animals, ...), on its game events.
+const themeParams = (type) => (type === 'colorshapematching' ? { theme: colorShapeTheme() } : {})
 
 export default function PuzzlePage() {
   const { type } = useParams()
@@ -262,7 +266,7 @@ export default function PuzzlePage() {
         setPuzzle(data)
         setResult(null)
         setUserAnswer('')
-        trackEvent('puzzle_loaded', { puzzle_type: type })
+        trackEvent('puzzle_loaded', { puzzle_type: type, ...themeParams(type) })
       } else {
         // No data — set a minimal puzzle object so client-side generators can take over
         setPuzzle({
@@ -325,13 +329,13 @@ export default function PuzzlePage() {
     addCoins(10, `Correct answer: ${title}`)
     setCoinAnimation(true)
     setTimeout(() => setCoinAnimation(false), 2000)
-    trackEvent('puzzle_solved', { puzzle_type: type, score: newScore })
+    trackEvent('puzzle_solved', { puzzle_type: type, score: newScore, ...themeParams(type) })
   }, [score, type, addCoins])
 
   const handleIncorrect = useCallback(() => {
     setResult('incorrect')
     setStreak(0)
-    trackEvent('puzzle_failed', { puzzle_type: type })
+    trackEvent('puzzle_failed', { puzzle_type: type, ...themeParams(type) })
   }, [type])
 
   /**
@@ -342,7 +346,7 @@ export default function PuzzlePage() {
     setUserAnswer(answer || '')
     if (showedAnswer) {
       setResult('showed')
-      trackEvent('answer_revealed', { puzzle_type: type })
+      trackEvent('answer_revealed', { puzzle_type: type, ...themeParams(type) })
     } else if (isCorrect) {
       handleCorrect()
     } else {
