@@ -101,4 +101,15 @@ class UniqueObjectRoundTest {
             assertFalse("$name has no GlobalScope auto-dismiss", src.contains("GlobalScope"))
         }
     }
+
+    @Test
+    fun header_showsNoChallengeCounter() {
+        val dir = listOf("src/main/java/com/kreativekoala/riddleverse", "app/src/main/java/com/kreativekoala/riddleverse")
+            .map(::File).first { it.isDirectory }
+        val src = File(dir, "AdaptiveUniqueObjectPuzzleScreen.kt").readText()
+        // One board per screen; the old counter showed taps ("Challenge 4 of 1").
+        assertTrue(src.contains("challengeNumber = null"))
+        assertTrue(src.contains("totalChallenges = null"))
+        assertFalse(src.contains("challengeNumber = attempts"))
+    }
 }

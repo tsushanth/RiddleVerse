@@ -287,8 +287,9 @@ fun AdaptiveUniqueObjectPuzzleScreen(
                     puzzleType = "uniqueObject",
                     competitiveInsight = competitiveInsight,
                     onBack = onBack,
-                    challengeNumber = attempts, // Fixed: Current attempt number
-                    totalChallenges = 1, // Fixed: Single challenge per session for unique object puzzles
+                    // One board per screen: no "Challenge X of Y" counter (it showed taps, e.g. "Challenge 4 of 1").
+                    challengeNumber = null,
+                    totalChallenges = null,
                     onPause = { /* Visual puzzles don't need pause functionality */ }, // Fixed: Optional pause
                     onHint = { /* Hints would give away the answer for visual puzzles */ } // Fixed: No hints for visual identification
                 ) }
