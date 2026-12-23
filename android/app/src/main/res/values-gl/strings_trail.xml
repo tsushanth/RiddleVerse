@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Arrastra do punto 1 ao punto 2, despois ao 3, e así sucesivamente, en orde. A liña nunca pode atravesar unha parede. Cobre cada cadrado exactamente unha vez para unha puntuación perfecta. Tamén podes rematar antes no último punto, cunha puntuación máis baixa. Arrastra cara atrás pola liña para desfacer. Cun lector de pantalla, toca un cadrado xunto ao final da liña para alongala.</string>
+    <string name="trail_status_next">Seguinte: punto %1$d de %2$d. Cobre todos os cadrados para unha puntuación perfecta.</string>
+    <string name="trail_finished_title">Trail rematado</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Rematado. Cadrados sen cubrir: %1$d. Puntuación %2$d</item>
+        <item quantity="other">Rematado. Cadrados sen cubrir: %1$d. Puntuación %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Tenta unha liña perfecta</string>
+    <string name="trail_sr_finish_early">Último punto. Toca para rematar agora con cadrados sen cubrir, cunha puntuación máis baixa.</string>
+</resources>

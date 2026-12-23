@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Dragðu frá punkti 1 að punkti 2, síðan 3 og svo framvegis, í röð. Línan má aldrei fara í gegnum vegg. Farðu í gegnum hvern reit nákvæmlega einu sinni til að fá fullt stig. Þú getur líka endað fyrr á síðasta punktinum, fyrir lægra stig. Dragðu til baka eftir línunni til að afturkalla. Með skjálesara skaltu ýta á reit við enda línunnar til að lengja hana.</string>
+    <string name="trail_status_next">Næst punktur %1$d af %2$d. Farðu í gegnum alla reiti til að fá fullt stig.</string>
+    <string name="trail_finished_title">Trail lokið</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Lokið. Reitir sem vantar: %1$d. Stig %2$d</item>
+        <item quantity="other">Lokið. Reitir sem vantar: %1$d. Stig %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Reyndu fullkomna línu</string>
+    <string name="trail_sr_finish_early">Síðasti punktur. Ýttu til að ljúka núna með reiti óhulda, fyrir lægra stig.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">ബിന്ദു 1 ൽ നിന്ന് ബിന്ദു 2 ലേക്ക്, പിന്നെ 3 ലേക്ക്, അങ്ങനെ ക്രമത്തിൽ വലിക്കുക. വര ഒരിക്കലും ഭിത്തി കടക്കാൻ പാടില്ല. പൂർണ്ണ സ്കോറിന് ഓരോ ചതുരവും കൃത്യം ഒരു തവണ മൂടുക. കുറഞ്ഞ സ്കോറോടെ അവസാന ബിന്ദുവിൽ നേരത്തെയും അവസാനിപ്പിക്കാം. പഴയപടിയാക്കാൻ വരയിലൂടെ പിന്നോട്ട് വലിക്കുക. സ്ക്രീൻ റീഡർ ഉപയോഗിക്കുമ്പോൾ, വര നീട്ടാൻ അതിന്റെ അറ്റത്തിനടുത്തുള്ള ചതുരത്തിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="trail_status_next">അടുത്തത് ബിന്ദു %1$d (ആകെ %2$d). പൂർണ്ണ സ്കോറിന് എല്ലാ ചതുരങ്ങളും മൂടുക.</string>
+    <string name="trail_finished_title">ട്രെയിൽ പൂർത്തിയായി</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">പൂർത്തിയായി. മൂടാത്ത ചതുരങ്ങൾ: %1$d. സ്കോർ %2$d</item>
+        <item quantity="other">പൂർത്തിയായി. മൂടാത്ത ചതുരങ്ങൾ: %1$d. സ്കോർ %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">തികഞ്ഞ വരയ്ക്ക് ശ്രമിക്കൂ</string>
+    <string name="trail_sr_finish_early">അവസാന ബിന്ദു. മൂടാത്ത ചതുരങ്ങളോടെ ഇപ്പോൾ അവസാനിപ്പിക്കാൻ ടാപ്പ് ചെയ്യുക, സ്കോർ കുറയും.</string>
+</resources>

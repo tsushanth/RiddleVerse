@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Húzz az 1-es ponttól a 2-esig, majd a 3-asig és így tovább, sorrendben. A vonal soha nem keresztezhet falat. A teljes pontszámhoz minden mezőn pontosan egyszer haladj át. Korábban is befejezheted az utolsó ponton, kevesebb pontért. Visszavonáshoz húzz vissza a vonalon. Képernyőolvasóval koppints a vonal vége melletti mezőre a meghosszabbításhoz.</string>
+    <string name="trail_status_next">Következő pont: %1$d / %2$d. A teljes pontszámhoz fedj le minden mezőt.</string>
+    <string name="trail_finished_title">Ösvény kész</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Kész. Lefedetlen mezők: %1$d. Pontszám %2$d</item>
+        <item quantity="other">Kész. Lefedetlen mezők: %1$d. Pontszám %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Próbálj tökéletes vonalat</string>
+    <string name="trail_sr_finish_early">Utolsó pont. Koppints, hogy most befejezd lefedetlen mezőkkel, kevesebb pontért.</string>
+</resources>

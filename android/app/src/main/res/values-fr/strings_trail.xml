@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Faites glisser du point 1 au point 2, puis au 3, et ainsi de suite, dans l\'ordre. La ligne ne peut jamais traverser un mur. Couvrez chaque case exactement une fois pour un score parfait. Vous pouvez aussi finir plus tôt sur le dernier point, pour un score plus bas. Revenez en arrière le long de la ligne pour annuler. Avec un lecteur d\'écran, touchez une case à côté de la fin de la ligne pour la prolonger.</string>
+    <string name="trail_status_next">Point suivant : %1$d sur %2$d. Couvrez toutes les cases pour un score parfait.</string>
+    <string name="trail_finished_title">Sentier terminé</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Terminé. Cases non couvertes : %1$d. Score %2$d</item>
+        <item quantity="many">Terminé. Cases non couvertes : %1$d. Score %2$d</item>
+        <item quantity="other">Terminé. Cases non couvertes : %1$d. Score %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Viser une ligne parfaite</string>
+    <string name="trail_sr_finish_early">Dernier point. Touchez pour finir maintenant avec des cases non couvertes, pour un score plus bas.</string>
+</resources>

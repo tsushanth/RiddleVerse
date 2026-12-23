@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">বিন্দু ১ থেকে বিন্দু ২-এ, তারপর ৩-এ, এভাবে ক্রমানুসারে টানুন। রেখা কখনো দেয়াল পার হতে পারবে না। পূর্ণ স্কোরের জন্য প্রতিটি ঘর ঠিক একবার ঢেকে দিন। কম স্কোরে আগেভাগে শেষ বিন্দুতেও শেষ করতে পারেন। আগের অবস্থায় ফিরতে রেখা বরাবর পেছনে টানুন। স্ক্রিন রিডার দিয়ে, রেখা বাড়াতে রেখার শেষের পাশের ঘরে ট্যাপ করুন।</string>
+    <string name="trail_status_next">পরের বিন্দু %1$d (মোট %2$d)। পূর্ণ স্কোরের জন্য সব ঘর ঢেকে দিন।</string>
+    <string name="trail_finished_title">ট্রেইল শেষ</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">শেষ। না-ঢাকা ঘর: %1$d। স্কোর %2$d</item>
+        <item quantity="other">শেষ। না-ঢাকা ঘর: %1$d। স্কোর %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">নিখুঁত রেখার চেষ্টা করুন</string>
+    <string name="trail_sr_finish_early">শেষ বিন্দু। না-ঢাকা ঘর রেখে এখনই শেষ করতে ট্যাপ করুন, স্কোর কম হবে।</string>
+</resources>

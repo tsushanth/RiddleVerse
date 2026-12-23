@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Sleep van kol 1 na kol 2, dan 3, en so aan, in volgorde. Die lyn kan nooit deur \'n muur gaan nie. Bedek elke blokkie presies een keer vir \'n perfekte telling. Jy kan ook vroeg op die laaste kol eindig, vir \'n laer telling. Sleep terug langs die lyn om te ontdoen. Met \'n skermleser, tik \'n blokkie langs die einde van die lyn om dit te verleng.</string>
+    <string name="trail_status_next">Kol %1$d van %2$d volgende. Bedek elke blokkie vir \'n perfekte telling.</string>
+    <string name="trail_finished_title">Trail klaar</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Klaar. Onbedekte blokkies: %1$d. Telling %2$d</item>
+        <item quantity="other">Klaar. Onbedekte blokkies: %1$d. Telling %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Probeer vir \'n perfekte lyn</string>
+    <string name="trail_sr_finish_early">Laaste kol. Tik om nou klaar te maak met onbedekte blokkies, vir \'n laer telling.</string>
+</resources>

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -30,7 +31,9 @@ class SpatialArgs(
     val difficulty: String,
     val level: String,
     val onFinished: (success: Boolean, score: Int) -> Unit,
-    val onBack: () -> Unit
+    val onBack: () -> Unit,
+    /** Spatial puzzle type (e.g. "tubetint"); picks the How to play content. Empty = no help button. */
+    val type: String = ""
 )
 
 /**
@@ -70,6 +73,26 @@ fun SpatialGameShell(
     controls: @Composable RowScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    // How to play: the same content as the first-run tutorial, over the game (the game's state stays as it is).
+    // It also opens by itself on the first game of a type whose tutorial was never seen, whatever the entry point
+    // (start screen, daily, Home cards, queues); closing it marks the tutorial seen.
+    val help = rememberSpatialTutorialContent(args.type)
+    val helpCtx = androidx.compose.ui.platform.LocalContext.current
+    var showHelp by androidx.compose.runtime.saveable.rememberSaveable(args.type) { mutableStateOf(false) }
+    LaunchedEffect(args.type) {
+        if (help != null && TutorialPreferences(helpCtx).shouldAutoShowTutorial(args.type)) showHelp = true
+    }
+    if (showHelp && help != null) {
+        val close = { showHelp = false; TutorialPreferences(helpCtx).markTutorialSeen(args.type) }
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = close,
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            SimpleTutorialScreen(content = help, onComplete = close, onSkip = close)
+        }
+    }
+    val helpLabel = stringResource(R.string.how_to_play)
+
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
     val sideBySide = com.kreativekoala.riddleverse.ui.rvSideBySide(maxWidth.value, maxHeight.value)
     val tooShort = com.kreativekoala.riddleverse.ui.rvIsShort(maxHeight.value)
@@ -89,6 +112,11 @@ fun SpatialGameShell(
                     fontSize = 12.sp, maxLines = 1,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+            if (help != null) {
+                IconButton(onClick = { showHelp = true }, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.AutoMirrored.Outlined.HelpOutline, contentDescription = helpLabel)
+                }
             }
             Text(
                 status, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,

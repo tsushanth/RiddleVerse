@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Σύρετε από την τελεία 1 στην τελεία 2, μετά στην 3 και ούτω καθεξής, με τη σειρά. Η γραμμή δεν μπορεί ποτέ να περάσει από τοίχο. Περάστε από κάθε τετράγωνο ακριβώς μία φορά για τέλειο σκορ. Μπορείτε επίσης να τελειώσετε νωρίτερα στην τελευταία τελεία, με χαμηλότερο σκορ. Σύρετε πίσω πάνω στη γραμμή για αναίρεση. Με αναγνώστη οθόνης, πατήστε ένα τετράγωνο δίπλα στο τέλος της γραμμής για να την επεκτείνετε.</string>
+    <string name="trail_status_next">Επόμενη τελεία %1$d από %2$d. Περάστε από όλα τα τετράγωνα για τέλειο σκορ.</string>
+    <string name="trail_finished_title">Το μονοπάτι ολοκληρώθηκε</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Ολοκληρώθηκε. Ακάλυπτα τετράγωνα: %1$d. Σκορ %2$d</item>
+        <item quantity="other">Ολοκληρώθηκε. Ακάλυπτα τετράγωνα: %1$d. Σκορ %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Δοκιμάστε για τέλεια γραμμή</string>
+    <string name="trail_sr_finish_early">Τελευταία τελεία. Πατήστε για να τελειώσετε τώρα με ακάλυπτα τετράγωνα, με χαμηλότερο σκορ.</string>
+</resources>

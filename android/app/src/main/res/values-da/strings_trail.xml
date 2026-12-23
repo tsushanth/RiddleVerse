@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Træk fra prik 1 til prik 2, så 3 og så videre, i rækkefølge. Linjen kan aldrig krydse en mur. Dæk hvert felt præcis én gang for at få fuld score. Du kan også slutte tidligt på den sidste prik, for en lavere score. Træk tilbage langs linjen for at fortryde. Med en skærmlæser kan du trykke på et felt ved siden af linjens ende for at forlænge den.</string>
+    <string name="trail_status_next">Prik %1$d af %2$d er næste. Dæk alle felter for fuld score.</string>
+    <string name="trail_finished_title">Trail færdig</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Færdig. Udækkede felter: %1$d. Score %2$d</item>
+        <item quantity="other">Færdig. Udækkede felter: %1$d. Score %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Prøv at lave en perfekt linje</string>
+    <string name="trail_sr_finish_early">Sidste prik. Tryk for at slutte nu med udækkede felter, for en lavere score.</string>
+</resources>

@@ -33,7 +33,9 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -43,19 +45,21 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 // --- trail (feat/game-trail) ---
-// Trail: drag one line from dot 1 through the dots in order, covering every cell once. Drag back to undo.
+// Trail: drag one line from dot 1 through the dots in order. Covering every cell once is the perfect finish; ending on
+// the last dot early also finishes the puzzle, for a lower score. Drag back to undo.
 
 /** Registry data for Trail; SpatialPuzzles.kt only forwards to this object. */
 object TrailGame {
     const val TYPE = "trail"
     const val SCREEN_OPTION = "Trail Screen"
-    const val HINT = "Start at dot 1 and join the dots in order, covering every square. Squares next to a wall have fewer ways through, so start there."
+    const val HINT = "Start at dot 1 and join the dots in order. Cover every square for a perfect score. Squares next to a wall have fewer ways through, so start there."
 
     val category = QuizCategory("Trail", "Draw one line through every square", Icons.Default.Route, TYPE, "Logic")
 
     val tutorial = SimpleTutorialContent(
         title = "Trail", emoji = "🧵",
-        instruction = "Drag from dot 1 to dot 2, then 3, and so on, in order. Your one line must pass through every square exactly once, and it can never cross a wall. Drag back along the line to undo. With a screen reader, tap a square next to the end of the line to extend it.",
+        // English fallback; SpatialTutorialScreen shows the translated R.string.trail_tutorial_instruction
+        instruction = "Drag from dot 1 to dot 2, then 3, and so on, in order. The line can never cross a wall. Cover every square exactly once for a perfect score. You can also end on the last dot early, for a lower score. Drag back along the line to undo. With a screen reader, tap a square next to the end of the line to extend it.",
         tip = "Squares in a corner or beside walls have only one or two ways through. Start there. Hint shows the next few squares.",
         backgroundColor = listOf(Color(0xFF7F00FF), Color(0xFFE100FF))
     )
@@ -90,7 +94,9 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
     }
 
     fun changed() { tick++; saved.value = game.encode(); hintCells = IntArray(0); message = "" }
-    LaunchedEffect(tick) { if (!done && game.solved()) done = true }
+    // Perfect or not, reaching the last dot finishes the puzzle. An imperfect finish says so right away (status line,
+    // announced by TalkBack), then shows its own result.
+    LaunchedEffect(tick) { if (!done && game.finished()) done = true }
     LaunchedEffect(done) {
         if (done) { win.animateTo(1f, tween(1400)); showResult = true }
     }
@@ -102,6 +108,8 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
     val colHint = scheme.tertiary
     val colDotDone = Color(0xFF2E7D32)
     val colGold = Color(0xFFFFC107)
+    val perfect = game.solved()
+    val colFinish = if (perfect) colGold else scheme.secondary // gold only for a perfect line
     val colDotOff = scheme.onSurface
     val colDotText = scheme.surface
     val paint = remember {
@@ -130,11 +138,18 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
             SpatialAction(Icons.Default.SkipNext, stringResource(R.string.skip)) { args.onFinished(false, 0) }
         }
     ) {
+        val statusLine = if (done && !perfect) {
+            ctx.resources.getQuantityString(R.plurals.trail_finished_uncovered, game.uncovered(), game.uncovered(), game.finalScore())
+        } else {
+            stringResource(R.string.trail_status_next, minOf(game.dotsVisited + 1, game.totalDots), game.totalDots) +
+                (if (message.isBlank()) "" else "  |  $message")
+        }
         Text(
-            "Dot ${minOf(game.dotsVisited + 1, game.totalDots)} of ${game.totalDots} next" + (if (message.isBlank()) "" else "  |  $message"),
-            fontSize = 12.sp, color = scheme.onSurfaceVariant, maxLines = 2,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
+            statusLine,
+            fontSize = 12.sp, color = if (done && !perfect) scheme.onSurface else scheme.onSurfaceVariant, maxLines = 3,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp).semantics { liveRegion = LiveRegionMode.Polite }
         )
+        val finishEarlyLabel = stringResource(R.string.trail_sr_finish_early)
         val desc = "Trail puzzle, ${p.n} by ${p.n}. ${game.length} of ${p.cells} squares covered. " +
             "Dot ${minOf(game.dotsVisited + 1, game.totalDots)} of ${game.totalDots} is next."
 
@@ -213,12 +228,12 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
                         if (p.wallE[i]) drawLine(colWall, Offset(x + cell, y + 2f), Offset(x + cell, y + cell - 2f), wallW, cap = StrokeCap.Round)
                         if (p.wallS[i]) drawLine(colWall, Offset(x + 2f, y + cell), Offset(x + cell - 2f, y + cell), wallW, cap = StrokeCap.Round)
                     }
-                    // win animation: a gold light runs along the finished line
+                    // finish animation: a light runs along the finished line (gold only for a perfect line)
                     if (win.value > 0f && cells.size > 1) {
                         val pm = PathMeasure(); pm.setPath(line, false)
                         val dist = pm.length * win.value
                         val seg = Path(); pm.getSegment(0f, dist, seg, true)
-                        drawPath(seg, colGold, style = Stroke(lineW * 0.8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        drawPath(seg, colFinish, style = Stroke(lineW * 0.8f, cap = StrokeCap.Round, join = StrokeJoin.Round))
                         drawCircle(Color.White, cell * (0.18f + 0.1f * (1f - win.value)), pm.getPosition(dist))
                     }
                     // dots
@@ -226,12 +241,12 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
                     for (k in 0 until p.waypoints.size) {
                         val o = center(p.waypoints[k])
                         val visited = k < game.dotsVisited
-                        val fill = if (win.value >= 1f) colGold else if (visited) colDotDone else colDotOff
+                        val fill = if (win.value >= 1f && perfect) colGold else if (visited) colDotDone else colDotOff
                         if (k == game.dotsVisited && !done) {
                             drawCircle(colHint, cell * 0.4f, o, style = Stroke(cell * 0.06f))
                         }
                         drawCircle(fill, cell * 0.3f, o)
-                        paint.color = if (win.value >= 1f) android.graphics.Color.BLACK else if (visited) android.graphics.Color.WHITE else colDotText.toArgb()
+                        paint.color = if (win.value >= 1f && perfect) android.graphics.Color.BLACK else if (visited) android.graphics.Color.WHITE else colDotText.toArgb()
                         val fm = paint.fontMetrics
                         drawContext.canvas.nativeCanvas.drawText("${k + 1}", o.x, o.y - (fm.ascent + fm.descent) / 2f, paint)
                     }
@@ -248,7 +263,7 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
                                         Modifier.weight(1f).fillMaxHeight()
                                             .semantics(mergeDescendants = true) {
                                                 role = Role.Button
-                                                contentDescription = describeSquare(p, game, i)
+                                                contentDescription = describeSquare(p, game, i, finishEarlyLabel)
                                             }
                                             .clickable(onClickLabel = "Extend the line to this square") {
                                                 if (!done) {
@@ -267,21 +282,36 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
     }
 
     if (done && showResult) {
-        val s = game.score()
-        SpatialResultDialog(
-            success = true, title = "Trail complete!",
-            detail = "Every square covered with one line. Score $s",
-            stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) },
-            secondaryLabel = stringResource(R.string.play_again),
-            onSecondary = {
-                scope.launch { win.snapTo(0f) }
-                game.reset(); done = false; showResult = false; changed()
-            }
-        )
+        val s = game.finalScore()
+        val uncovered = game.uncovered()
+        val restart = {
+            scope.launch { win.snapTo(0f) }
+            game.reset(); done = false; showResult = false; changed()
+        }
+        // Either way the puzzle counts as completed: same success path, the penalty is in the score.
+        val finish = { TrailCompletionNote.set(uncovered); args.onFinished(true, s) }
+        if (perfect) {
+            SpatialResultDialog(
+                success = true, title = "Trail complete!",
+                detail = "Every square covered with one line. Score $s",
+                stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = finish,
+                secondaryLabel = stringResource(R.string.play_again),
+                onSecondary = { restart() }
+            )
+        } else {
+            SpatialResultDialog(
+                success = true, title = stringResource(R.string.trail_finished_title),
+                detail = ctx.resources.getQuantityString(R.plurals.trail_finished_uncovered, uncovered, uncovered, s),
+                stars = 0, // no gold stars for an imperfect line
+                primaryLabel = stringResource(R.string.continue_label), onPrimary = finish,
+                secondaryLabel = stringResource(R.string.trail_try_perfect),
+                onSecondary = { restart() }
+            )
+        }
     }
 }
 
-private fun describeSquare(p: TrailPuzzle, g: TrailState, i: Int): String {
+private fun describeSquare(p: TrailPuzzle, g: TrailState, i: Int, finishEarlyLabel: String): String {
     val sb = StringBuilder("Row ${i / p.n + 1}, column ${i % p.n + 1}. ")
     val d = p.dotAt(i)
     if (d >= 0) sb.append("Dot ${d + 1}. ")
@@ -289,6 +319,8 @@ private fun describeSquare(p: TrailPuzzle, g: TrailState, i: Int): String {
         when {
             i == g.head -> "End of your line."
             g.onPath(i) -> "On your line. Tap to cut the line back to here."
+            // the last dot reached before every square is covered ends the line early: say so before the tap
+            p.adjacent(g.head, i) && g.canStep(g.head, i) && d == g.totalDots - 1 && g.length < p.cells - 1 -> finishEarlyLabel
             p.adjacent(g.head, i) && g.canStep(g.head, i) -> "Next to the end of your line. Tap to extend."
             else -> "Empty."
         }

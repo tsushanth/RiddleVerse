@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import org.json.JSONObject
 
 // --- spatial puzzles (feat/puzzles-spatial) ---
@@ -19,6 +20,13 @@ object SpatialPuzzles {
     const val CONDUIT = "conduit"
 
     val TYPES: Set<String> = linkedSetOf(PIXEL_LOGIC, TUBE_TINT, PIECE_PACK, CRATE_SHIFT, CONDUIT, TrailGame.TYPE, CrownsGame.TYPE) // trail, crowns
+
+    /** The spatial type of a puzzle: its puzzleType, else the type whose screen option is [screenTypeName], else "". */
+    fun typeFor(puzzleType: String?, screenTypeName: String?): String {
+        val t = puzzleType?.lowercase()
+        if (t != null && t in TYPES) return t
+        return TYPES.firstOrNull { screenOption(it) == screenTypeName }.orEmpty()
+    }
 
     fun isSpatial(type: String?): Boolean = type != null && type.lowercase() in TYPES
 
@@ -118,8 +126,19 @@ fun SpatialTutorialScreen(
     onTutorialComplete: () -> Unit,
     onTutorialSkipped: () -> Unit
 ) {
-    val content = SpatialPuzzles.tutorialContent(type) ?: run { onTutorialSkipped(); return }
+    val content = rememberSpatialTutorialContent(type) ?: run { onTutorialSkipped(); return }
     SimpleTutorialScreen(content = content, onComplete = onTutorialComplete, onSkip = onTutorialSkipped)
+}
+
+/**
+ * The tutorial content for a spatial puzzle type, as shown by the first-run tutorial and by the in-game How to play
+ * button; null for an unknown type. Trail's instruction is the translated one (its perfect-score rule changed in 209).
+ */
+@Composable
+fun rememberSpatialTutorialContent(type: String): SimpleTutorialContent? {
+    val trailInstruction = stringResource(R.string.trail_tutorial_instruction)
+    val base = SpatialPuzzles.tutorialContent(type) ?: return null
+    return if (type.lowercase() == TrailGame.TYPE) base.copy(instruction = trailInstruction) else base
 }
 
 /** Dispatch target for PuzzleScreen.kt. */
@@ -142,7 +161,8 @@ fun SpatialPuzzleScreenWrapper(
             difficulty = difficulty,
             level = level,
             onFinished = { success, score -> handlePuzzleCompletion(success, true, score) },
-            onBack = onBack
+            onBack = onBack,
+            type = SpatialPuzzles.typeFor(currentPuzzle.puzzleType, viewModel.screenType.typeName)
         )
     }
     key(currentPuzzle.puzzleId) {

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">ลากจากจุด 1 ไปจุด 2 แล้วไป 3 ตามลำดับไปเรื่อยๆ เส้นข้ามกำแพงไม่ได้เลย ผ่านทุกช่องเพียงครั้งเดียวพอดีเพื่อรับคะแนนเต็ม คุณยังจบที่จุดสุดท้ายก่อนได้ แต่คะแนนจะน้อยลง ลากย้อนกลับตามเส้นเพื่อเลิกทำ เมื่อใช้โปรแกรมอ่านหน้าจอ ให้แตะช่องที่อยู่ติดกับปลายเส้นเพื่อต่อเส้น</string>
+    <string name="trail_status_next">จุดถัดไป %1$d จาก %2$d ผ่านทุกช่องเพื่อรับคะแนนเต็ม</string>
+    <string name="trail_finished_title">เส้นทางเสร็จแล้ว</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="other">เสร็จแล้ว ช่องที่ยังไม่ผ่าน: %1$d คะแนน %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">ลองทำเส้นที่สมบูรณ์แบบ</string>
+    <string name="trail_sr_finish_early">จุดสุดท้าย แตะเพื่อจบตอนนี้โดยยังมีช่องที่ไม่ได้ผ่าน คะแนนจะน้อยลง</string>
+</resources>

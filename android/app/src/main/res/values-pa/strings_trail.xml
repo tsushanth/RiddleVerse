@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">ਬਿੰਦੂ 1 ਤੋਂ ਬਿੰਦੂ 2 ਤੱਕ, ਫਿਰ 3 ਤੱਕ, ਇਸੇ ਤਰ੍ਹਾਂ ਕ੍ਰਮ ਵਿੱਚ ਖਿੱਚੋ। ਲਾਈਨ ਕਦੇ ਵੀ ਕੰਧ ਪਾਰ ਨਹੀਂ ਕਰ ਸਕਦੀ। ਪੂਰੇ ਸਕੋਰ ਲਈ ਹਰ ਖਾਨਾ ਠੀਕ ਇੱਕ ਵਾਰ ਢੱਕੋ। ਤੁਸੀਂ ਘੱਟ ਸਕੋਰ ਨਾਲ ਆਖਰੀ ਬਿੰਦੂ ਤੇ ਜਲਦੀ ਵੀ ਖਤਮ ਕਰ ਸਕਦੇ ਹੋ। ਅਨਡੂ ਕਰਨ ਲਈ ਲਾਈਨ ਤੇ ਪਿੱਛੇ ਖਿੱਚੋ। ਸਕ੍ਰੀਨ ਰੀਡਰ ਨਾਲ, ਲਾਈਨ ਵਧਾਉਣ ਲਈ ਉਸਦੇ ਸਿਰੇ ਦੇ ਨਾਲ ਵਾਲੇ ਖਾਨੇ ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="trail_status_next">ਅਗਲਾ ਬਿੰਦੂ %1$d (ਕੁੱਲ %2$d)। ਪੂਰੇ ਸਕੋਰ ਲਈ ਸਾਰੇ ਖਾਨੇ ਢੱਕੋ।</string>
+    <string name="trail_finished_title">ਟ੍ਰੇਲ ਪੂਰਾ</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">ਪੂਰਾ। ਬਿਨਾਂ ਢੱਕੇ ਖਾਨੇ: %1$d। ਸਕੋਰ %2$d</item>
+        <item quantity="other">ਪੂਰਾ। ਬਿਨਾਂ ਢੱਕੇ ਖਾਨੇ: %1$d। ਸਕੋਰ %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">ਸੰਪੂਰਨ ਲਾਈਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="trail_sr_finish_early">ਆਖਰੀ ਬਿੰਦੂ। ਬਿਨਾਂ ਢੱਕੇ ਖਾਨਿਆਂ ਨਾਲ ਹੁਣੇ ਖਤਮ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ, ਸਕੋਰ ਘੱਟ ਮਿਲੇਗਾ।</string>
+</resources>

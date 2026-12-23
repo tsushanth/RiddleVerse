@@ -319,6 +319,9 @@ class PuzzleViewModel : ViewModel() {
             }
         }
 
+        // Trail only: squares a finished line left uncovered (null for every other game)
+        val trailUncovered = TrailCompletionNote.take()
+
         // Record timing
         recordPuzzleTime()
         _totalAnswers.intValue++
@@ -338,6 +341,7 @@ class PuzzleViewModel : ViewModel() {
             val timeSpent = getCurrentPuzzleTimeSeconds()
 
             val puzzleScore = calculatePuzzleScore(difficulty, timeSpent, isCorrect, inTime)
+                .let { if (trailUncovered != null) TrailEngine.penalizedScore(it, trailUncovered) else it }
             updateScore(puzzleScore)
 
             // Don't add to global score for custom puzzles (existing logic)
@@ -395,7 +399,9 @@ class PuzzleViewModel : ViewModel() {
 
         // Analytics tracking
         try {
-            AnalyticsManager.getInstance()?.track(AnalyticsEvent("puzzle_completed_enhanced", mapOf(
+            val trailProps: Map<String, Any> = if (trailUncovered != null)
+                mapOf("uncovered_count" to trailUncovered, "perfect" to (trailUncovered == 0)) else emptyMap()
+            AnalyticsManager.getInstance()?.track(AnalyticsEvent("puzzle_completed_enhanced", trailProps + mapOf(
                 "is_correct" to isCorrect,
                 "in_time" to inTime,
                 "score_earned" to if (isCorrect) _currentPuzzleScore.intValue else 0,

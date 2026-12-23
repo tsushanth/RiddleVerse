@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">புள்ளி 1 இலிருந்து புள்ளி 2 க்கு, பின்னர் 3 க்கு, இப்படி வரிசையாக இழுக்கவும். கோடு ஒருபோதும் சுவரைக் கடக்க முடியாது. முழு மதிப்பெண்ணுக்கு ஒவ்வொரு சதுரத்தையும் சரியாக ஒரு முறை கடக்கவும். குறைந்த மதிப்பெண்ணுடன் கடைசிப் புள்ளியில் முன்பே முடிக்கலாம். செயல்தவிர்க்க கோட்டின் வழியே பின்னோக்கி இழுக்கவும். திரை வாசிப்பானுடன், கோட்டை நீட்ட அதன் முனைக்கு அருகிலுள்ள சதுரத்தைத் தட்டவும்.</string>
+    <string name="trail_status_next">அடுத்தது புள்ளி %1$d (மொத்தம் %2$d). முழு மதிப்பெண்ணுக்கு எல்லா சதுரங்களையும் கடக்கவும்.</string>
+    <string name="trail_finished_title">ட்ரெயில் முடிந்தது</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">முடிந்தது. கடக்காத சதுரங்கள்: %1$d. மதிப்பெண் %2$d</item>
+        <item quantity="other">முடிந்தது. கடக்காத சதுரங்கள்: %1$d. மதிப்பெண் %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">சரியான கோட்டுக்கு முயலுங்கள்</string>
+    <string name="trail_sr_finish_early">கடைசிப் புள்ளி. கடக்காத சதுரங்களுடன் இப்போதே முடிக்கத் தட்டவும், மதிப்பெண் குறையும்.</string>
+</resources>

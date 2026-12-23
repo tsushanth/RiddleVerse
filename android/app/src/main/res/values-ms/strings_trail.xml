@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Seret dari titik 1 ke titik 2, kemudian 3, dan seterusnya, mengikut urutan. Garisan tidak boleh sekali-kali melintasi dinding. Liputi setiap petak tepat sekali untuk skor sempurna. Anda juga boleh tamat awal pada titik terakhir, dengan skor lebih rendah. Seret kembali sepanjang garisan untuk buat asal. Dengan pembaca skrin, ketik petak di sebelah hujung garisan untuk memanjangkannya.</string>
+    <string name="trail_status_next">Seterusnya titik %1$d daripada %2$d. Liputi semua petak untuk skor sempurna.</string>
+    <string name="trail_finished_title">Denai selesai</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="other">Selesai. Petak tidak diliputi: %1$d. Skor %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Cuba garisan sempurna</string>
+    <string name="trail_sr_finish_early">Titik terakhir. Ketik untuk tamat sekarang dengan petak yang belum diliputi, dengan skor lebih rendah.</string>
+</resources>

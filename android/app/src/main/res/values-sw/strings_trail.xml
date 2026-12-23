@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Buruta kutoka nukta 1 hadi nukta 2, kisha 3, na kuendelea, kwa mpangilio. Mstari hauwezi kamwe kuvuka ukuta. Pitia kila mraba mara moja tu ili kupata alama kamili. Unaweza pia kumaliza mapema kwenye nukta ya mwisho, kwa alama za chini. Buruta nyuma kwenye mstari ili kutendua. Ukitumia kisoma skrini, gusa mraba ulio karibu na mwisho wa mstari ili kuurefusha.</string>
+    <string name="trail_status_next">Inayofuata ni nukta %1$d kati ya %2$d. Pitia miraba yote kupata alama kamili.</string>
+    <string name="trail_finished_title">Trail imekamilika</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Imekamilika. Miraba isiyopitiwa: %1$d. Alama %2$d</item>
+        <item quantity="other">Imekamilika. Miraba isiyopitiwa: %1$d. Alama %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Jaribu mstari kamili</string>
+    <string name="trail_sr_finish_early">Nukta ya mwisho. Gusa kumaliza sasa ukiwa na miraba isiyopitiwa, kwa alama za chini.</string>
+</resources>

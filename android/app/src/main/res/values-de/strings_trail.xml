@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Ziehe von Punkt 1 zu Punkt 2, dann zu 3 und so weiter, der Reihe nach. Die Linie darf nie eine Wand kreuzen. Für die volle Punktzahl jedes Feld genau einmal abdecken. Du kannst auch früher auf dem letzten Punkt enden, für weniger Punkte. Ziehe auf der Linie zurück, um rückgängig zu machen. Mit einem Screenreader tippe auf ein Feld neben dem Ende der Linie, um sie zu verlängern.</string>
+    <string name="trail_status_next">Als Nächstes Punkt %1$d von %2$d. Deck jedes Feld ab für die volle Punktzahl.</string>
+    <string name="trail_finished_title">Pfad beendet</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Beendet. Nicht abgedeckte Felder: %1$d. Punkte %2$d</item>
+        <item quantity="other">Beendet. Nicht abgedeckte Felder: %1$d. Punkte %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Perfekte Linie versuchen</string>
+    <string name="trail_sr_finish_early">Letzter Punkt. Tippe, um jetzt mit nicht abgedeckten Feldern zu enden, für weniger Punkte.</string>
+</resources>

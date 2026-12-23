@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Arrastatu 1. puntutik 2. puntura, gero 3.era, eta horrela, ordenan. Lerroak ezin du inoiz horma bat zeharkatu. Puntuazio perfektua lortzeko, estali koadro bakoitza behin bakarrik. Azken puntuan lehenago ere amai dezakezu, puntuazio txikiagoarekin. Desegiteko, arrastatu atzera lerroan zehar. Pantaila-irakurgailuarekin, sakatu lerroaren amaieraren ondoko koadro bat luzatzeko.</string>
+    <string name="trail_status_next">Hurrengoa: %1$d. puntua (%2$d guztira). Estali koadro guztiak puntuazio perfektua lortzeko.</string>
+    <string name="trail_finished_title">Trail amaituta</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Amaituta. Estali gabeko koadroak: %1$d. Puntuazioa %2$d</item>
+        <item quantity="other">Amaituta. Estali gabeko koadroak: %1$d. Puntuazioa %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Saiatu lerro perfektu batekin</string>
+    <string name="trail_sr_finish_early">Azken puntua. Sakatu orain amaitzeko estali gabeko koadroekin, puntuazio txikiagoarekin.</string>
+</resources>

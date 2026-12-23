@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">बिन्दु 1 बाट बिन्दु 2 सम्म, त्यसपछि 3 सम्म, यसरी क्रमैसँग तान्नुहोस्। रेखाले कहिल्यै पर्खाल पार गर्न सक्दैन। पूरा अङ्कका लागि हरेक वर्ग ठ्याक्कै एक पटक ढाक्नुहोस्। कम अङ्कमा अन्तिम बिन्दुमा चाँडै पनि सक्न सक्नुहुन्छ। पूर्ववत गर्न रेखामा पछाडि तान्नुहोस्। स्क्रिन रिडरसँग, रेखा लम्ब्याउन यसको छेउको वर्गमा ट्याप गर्नुहोस्।</string>
+    <string name="trail_status_next">अर्को बिन्दु %1$d (जम्मा %2$d)। पूरा अङ्कका लागि सबै वर्ग ढाक्नुहोस्।</string>
+    <string name="trail_finished_title">ट्रेल सकियो</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">सकियो। नढाकिएका वर्ग: %1$d। अङ्क %2$d</item>
+        <item quantity="other">सकियो। नढाकिएका वर्ग: %1$d। अङ्क %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">उत्तम रेखाको प्रयास गर्नुहोस्</string>
+    <string name="trail_sr_finish_early">अन्तिम बिन्दु। नढाकिएका वर्ग राखेरै अहिले सक्न ट्याप गर्नुहोस्, अङ्क कम हुन्छ।</string>
+</resources>

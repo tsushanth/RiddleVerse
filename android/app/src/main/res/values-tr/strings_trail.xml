@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">1. noktadan 2. noktaya, sonra 3. noktaya ve böylece sırayla sürükleyin. Çizgi asla bir duvarı geçemez. Tam puan için her kareden tam bir kez geçin. Son noktada daha erken de bitirebilirsiniz, ancak puanınız düşük olur. Geri almak için çizgi boyunca geri sürükleyin. Ekran okuyucuyla, çizgiyi uzatmak için ucunun yanındaki kareye dokunun.</string>
+    <string name="trail_status_next">Sıradaki nokta %1$d / %2$d. Tam puan için tüm karelerden geçin.</string>
+    <string name="trail_finished_title">İz tamamlandı</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Bitti. Geçilmeyen kareler: %1$d. Puan %2$d</item>
+        <item quantity="other">Bitti. Geçilmeyen kareler: %1$d. Puan %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Kusursuz bir çizgi deneyin</string>
+    <string name="trail_sr_finish_early">Son nokta. Geçilmeyen karelerle şimdi bitirmek için dokunun, puanınız düşük olur.</string>
+</resources>

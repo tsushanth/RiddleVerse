@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Tërhiqni nga pika 1 te pika 2, pastaj te 3 e kështu me radhë. Vija nuk mund të kalojë kurrë përmes një muri. Për pikë të plota, mbuloni çdo katror saktësisht një herë. Mund të përfundoni edhe më herët te pika e fundit, me më pak pikë. Tërhiqni prapa përgjatë vijës për të zhbërë. Me lexues ekrani, prekni një katror pranë fundit të vijës për ta zgjatur.</string>
+    <string name="trail_status_next">Pika tjetër %1$d nga %2$d. Mbuloni të gjithë katrorët për pikë të plota.</string>
+    <string name="trail_finished_title">Trail përfundoi</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Përfundoi. Katrorë të pambuluar: %1$d. Pikë %2$d</item>
+        <item quantity="other">Përfundoi. Katrorë të pambuluar: %1$d. Pikë %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Provoni një vijë të përsosur</string>
+    <string name="trail_sr_finish_early">Pika e fundit. Prekni për të përfunduar tani me katrorë të pambuluar, me më pak pikë.</string>
+</resources>

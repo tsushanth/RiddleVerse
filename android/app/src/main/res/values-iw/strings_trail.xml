@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">גררו מנקודה 1 לנקודה 2, אחר כך ל-3 וכן הלאה, לפי הסדר. הקו אף פעם לא יכול לחצות קיר. כדי לקבל ניקוד מלא, עברו בכל ריבוע בדיוק פעם אחת. אפשר גם לסיים מוקדם בנקודה האחרונה, בניקוד נמוך יותר. גררו אחורה לאורך הקו כדי לבטל. עם קורא מסך, הקישו על ריבוע ליד סוף הקו כדי להאריך אותו.</string>
+    <string name="trail_status_next">הנקודה הבאה: %1$d מתוך %2$d. עברו בכל הריבועים לניקוד מלא.</string>
+    <string name="trail_finished_title">השביל הסתיים</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">הסתיים. ריבועים שלא כוסו: %1$d. ניקוד %2$d</item>
+        <item quantity="two">הסתיים. ריבועים שלא כוסו: %1$d. ניקוד %2$d</item>
+        <item quantity="many">הסתיים. ריבועים שלא כוסו: %1$d. ניקוד %2$d</item>
+        <item quantity="other">הסתיים. ריבועים שלא כוסו: %1$d. ניקוד %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">נסו קו מושלם</string>
+    <string name="trail_sr_finish_early">הנקודה האחרונה. הקישו כדי לסיים עכשיו עם ריבועים שלא כוסו, בניקוד נמוך יותר.</string>
+</resources>

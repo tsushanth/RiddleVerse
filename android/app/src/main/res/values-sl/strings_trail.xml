@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Povlecite od pike 1 do pike 2, nato do 3 in tako naprej, po vrsti. Črta nikoli ne sme prečkati zidu. Za popoln rezultat pojdite skozi vsak kvadratek natanko enkrat. Lahko končate tudi prej na zadnji piki, z nižjim rezultatom. Za razveljavitev povlecite nazaj po črti. Z bralnikom zaslona se dotaknite kvadratka ob koncu črte, da jo podaljšate.</string>
+    <string name="trail_status_next">Naslednja pika %1$d od %2$d. Za popoln rezultat pojdite skozi vse kvadratke.</string>
+    <string name="trail_finished_title">Trail končan</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Končano. Nepokriti kvadratki: %1$d. Rezultat %2$d</item>
+        <item quantity="two">Končano. Nepokriti kvadratki: %1$d. Rezultat %2$d</item>
+        <item quantity="few">Končano. Nepokriti kvadratki: %1$d. Rezultat %2$d</item>
+        <item quantity="other">Končano. Nepokriti kvadratki: %1$d. Rezultat %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Poskusite popolno črto</string>
+    <string name="trail_sr_finish_early">Zadnja pika. Dotaknite se, da končate zdaj z nepokritimi kvadratki, z nižjim rezultatom.</string>
+</resources>

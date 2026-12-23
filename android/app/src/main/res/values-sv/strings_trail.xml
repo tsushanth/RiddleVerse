@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Dra från punkt 1 till punkt 2, sedan 3 och så vidare, i ordning. Linjen kan aldrig korsa en vägg. Täck varje ruta exakt en gång för full poäng. Du kan också sluta tidigt på den sista punkten, för lägre poäng. Dra tillbaka längs linjen för att ångra. Med skärmläsare trycker du på en ruta bredvid linjens slut för att förlänga den.</string>
+    <string name="trail_status_next">Punkt %1$d av %2$d är nästa. Täck alla rutor för full poäng.</string>
+    <string name="trail_finished_title">Stig klar</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Klar. Otäckta rutor: %1$d. Poäng %2$d</item>
+        <item quantity="other">Klar. Otäckta rutor: %1$d. Poäng %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Försök med en perfekt linje</string>
+    <string name="trail_sr_finish_early">Sista punkten. Tryck för att sluta nu med otäckta rutor, för lägre poäng.</string>
+</resources>

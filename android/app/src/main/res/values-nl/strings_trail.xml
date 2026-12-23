@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Sleep van stip 1 naar stip 2, dan naar 3, enzovoort, op volgorde. De lijn mag nooit een muur kruisen. Bedek elk vakje precies één keer voor een perfecte score. Je kunt ook eerder eindigen op de laatste stip, voor een lagere score. Sleep terug langs de lijn om ongedaan te maken. Met een schermlezer tik je op een vakje naast het einde van de lijn om hem te verlengen.</string>
+    <string name="trail_status_next">Stip %1$d van %2$d is de volgende. Bedek alle vakjes voor een perfecte score.</string>
+    <string name="trail_finished_title">Pad klaar</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Klaar. Niet-bedekte vakjes: %1$d. Score %2$d</item>
+        <item quantity="other">Klaar. Niet-bedekte vakjes: %1$d. Score %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Probeer een perfecte lijn</string>
+    <string name="trail_sr_finish_early">Laatste stip. Tik om nu te eindigen met niet-bedekte vakjes, voor een lagere score.</string>
+</resources>

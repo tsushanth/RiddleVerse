@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">1-нүктеден 2-нүктеге, содан кейін 3-ке және т.с.с. ретімен сүйреңіз. Сызық ешқашан қабырғадан өте алмайды. Толық ұпай үшін әр шаршыдан дәл бір рет өтіңіз. Соңғы нүктеде ертерек те аяқтай аласыз, бірақ ұпай азырақ болады. Болдырмау үшін сызық бойымен кері сүйреңіз. Экран оқу құралымен сызықты ұзарту үшін оның соңына көрші шаршыны түртіңіз.</string>
+    <string name="trail_status_next">Келесі нүкте: %2$d ішінен %1$d. Толық ұпай үшін барлық шаршыдан өтіңіз.</string>
+    <string name="trail_finished_title">Із аяқталды</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Аяқталды. Өтілмеген шаршылар: %1$d. Ұпай %2$d</item>
+        <item quantity="other">Аяқталды. Өтілмеген шаршылар: %1$d. Ұпай %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Мінсіз сызыққа тырысыңыз</string>
+    <string name="trail_sr_finish_early">Соңғы нүкте. Өтілмеген шаршылармен қазір аяқтау үшін түртіңіз, ұпай азырақ болады.</string>
+</resources>

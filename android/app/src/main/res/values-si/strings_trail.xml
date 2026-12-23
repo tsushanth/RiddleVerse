@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">තිත 1 සිට තිත 2 දක්වා, ඉන්පසු 3 දක්වා, මෙලෙස අනුපිළිවෙලින් අදින්න. රේඛාවට කිසිවිටෙක බිත්තියක් තරණය කළ නොහැක. පූර්ණ ලකුණු සඳහා සෑම කොටුවක්ම හරියටම එක් වරක් ආවරණය කරන්න. අඩු ලකුණු සමඟ අවසාන තිතෙහි කලින්ද අවසන් කළ හැක. අහෝසි කිරීමට රේඛාව දිගේ ආපසු අදින්න. තිර කියවනයක් සමඟ, රේඛාව දිගු කිරීමට එහි කෙළවර අසල කොටුව තට්ටු කරන්න.</string>
+    <string name="trail_status_next">ඊළඟ තිත %1$d (මුළු %2$d). පූර්ණ ලකුණු සඳහා සියලු කොටු ආවරණය කරන්න.</string>
+    <string name="trail_finished_title">ට්‍රේල් අවසන්</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">අවසන්. ආවරණය නොකළ කොටු: %1$d. ලකුණු %2$d</item>
+        <item quantity="other">අවසන්. ආවරණය නොකළ කොටු: %1$d. ලකුණු %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">පරිපූර්ණ රේඛාවක් උත්සාහ කරන්න</string>
+    <string name="trail_sr_finish_early">අවසාන තිත. ආවරණය නොකළ කොටු සමඟ දැන්ම අවසන් කිරීමට තට්ටු කරන්න, ලකුණු අඩු වේ.</string>
+</resources>

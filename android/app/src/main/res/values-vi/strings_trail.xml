@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Kéo từ chấm 1 đến chấm 2, rồi 3, và cứ thế theo thứ tự. Đường kẻ không bao giờ được cắt qua tường. Đi qua mỗi ô đúng một lần để được điểm tối đa. Bạn cũng có thể kết thúc sớm ở chấm cuối, với điểm thấp hơn. Kéo ngược lại theo đường để hoàn tác. Khi dùng trình đọc màn hình, chạm vào ô cạnh đầu cuối của đường để kéo dài nó.</string>
+    <string name="trail_status_next">Chấm tiếp theo %1$d / %2$d. Đi qua mọi ô để được điểm tối đa.</string>
+    <string name="trail_finished_title">Đã xong Đường mòn</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="other">Đã xong. Ô chưa đi qua: %1$d. Điểm %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Thử một đường hoàn hảo</string>
+    <string name="trail_sr_finish_early">Chấm cuối. Chạm để kết thúc ngay với các ô chưa đi qua, điểm sẽ thấp hơn.</string>
+</resources>

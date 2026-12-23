@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Trascina dal punto 1 al punto 2, poi al 3 e così via, in ordine. La linea non può mai attraversare un muro. Copri ogni casella esattamente una volta per un punteggio perfetto. Puoi anche finire prima sull\'ultimo punto, con un punteggio più basso. Trascina all\'indietro lungo la linea per annullare. Con uno screen reader, tocca una casella accanto alla fine della linea per allungarla.</string>
+    <string name="trail_status_next">Prossimo: punto %1$d di %2$d. Copri tutte le caselle per un punteggio perfetto.</string>
+    <string name="trail_finished_title">Percorso finito</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Finito. Caselle non coperte: %1$d. Punteggio %2$d</item>
+        <item quantity="many">Finito. Caselle non coperte: %1$d. Punteggio %2$d</item>
+        <item quantity="other">Finito. Caselle non coperte: %1$d. Punteggio %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Prova una linea perfetta</string>
+    <string name="trail_sr_finish_early">Ultimo punto. Tocca per finire ora con caselle non coperte, con un punteggio più basso.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">점 1에서 점 2로, 그다음 3으로, 이렇게 순서대로 드래그하세요. 선은 절대 벽을 넘을 수 없습니다. 모든 칸을 정확히 한 번씩 지나면 만점입니다. 마지막 점에서 일찍 끝낼 수도 있지만 점수가 낮아집니다. 선을 따라 되돌아가면 실행 취소됩니다. 스크린 리더를 사용할 때는 선 끝 옆의 칸을 탭하면 선이 늘어납니다.</string>
+    <string name="trail_status_next">다음 점 %1$d / %2$d. 모든 칸을 지나면 만점입니다.</string>
+    <string name="trail_finished_title">트레일 종료</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="other">종료. 지나지 않은 칸: %1$d. 점수 %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">완벽한 선에 도전하기</string>
+    <string name="trail_sr_finish_early">마지막 점입니다. 탭하면 지나지 않은 칸이 남은 채로 지금 끝나며 점수가 낮아집니다.</string>
+</resources>

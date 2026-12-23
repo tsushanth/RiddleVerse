@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Trage de la punctul 1 la punctul 2, apoi la 3 și așa mai departe, în ordine. Linia nu poate traversa niciodată un perete. Acoperă fiecare pătrat exact o dată pentru un scor perfect. Poți termina și mai devreme pe ultimul punct, cu un scor mai mic. Trage înapoi de-a lungul liniei pentru a anula. Cu un cititor de ecran, atinge un pătrat de lângă capătul liniei pentru a o prelungi.</string>
+    <string name="trail_status_next">Urmează punctul %1$d din %2$d. Acoperă toate pătratele pentru un scor perfect.</string>
+    <string name="trail_finished_title">Traseu terminat</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Terminat. Pătrate neacoperite: %1$d. Scor %2$d</item>
+        <item quantity="few">Terminat. Pătrate neacoperite: %1$d. Scor %2$d</item>
+        <item quantity="other">Terminat. Pătrate neacoperite: %1$d. Scor %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Încearcă o linie perfectă</string>
+    <string name="trail_sr_finish_early">Ultimul punct. Atinge pentru a termina acum cu pătrate neacoperite, cu un scor mai mic.</string>
+</resources>

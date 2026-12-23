@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">从点 1 拖到点 2，再到 3，依次连下去。线永远不能穿过墙。每个方格恰好经过一次即可获得满分。你也可以提前在最后一个点结束，但得分较低。沿着线往回拖即可撤销。使用屏幕阅读器时，点按线尾旁边的方格即可延长。</string>
+    <string name="trail_status_next">下一个：第 %1$d 点（共 %2$d 点）。经过所有方格即可获得满分。</string>
+    <string name="trail_finished_title">一笔画完成</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="other">已完成。未经过的方格：%1$d。得分 %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">再试一次完美路线</string>
+    <string name="trail_sr_finish_early">最后一个点。点按即可现在结束，仍有方格未经过，得分较低。</string>
+</resources>

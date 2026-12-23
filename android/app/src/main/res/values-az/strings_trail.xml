@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">1-ci nöqtədən 2-ci nöqtəyə, sonra 3-cüyə və s. ardıcıllıqla sürüşdürün. Xətt heç vaxt divardan keçə bilməz. Tam xal üçün hər kvadratı düz bir dəfə örtün. Daha aşağı xal ilə son nöqtədə tez də bitirə bilərsiniz. Geri almaq üçün xətt boyunca geri sürüşdürün. Ekran oxuyucu ilə xətti uzatmaq üçün onun sonuna bitişik kvadrata toxunun.</string>
+    <string name="trail_status_next">Növbəti: %2$d nöqtədən %1$d-ci. Tam xal üçün bütün kvadratları örtün.</string>
+    <string name="trail_finished_title">Trail bitdi</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">Bitdi. Örtülməmiş kvadratlar: %1$d. Xal %2$d</item>
+        <item quantity="other">Bitdi. Örtülməmiş kvadratlar: %1$d. Xal %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Mükəmməl xətt üçün yenidən cəhd edin</string>
+    <string name="trail_sr_finish_early">Son nöqtə. Örtülməmiş kvadratlarla indi bitirmək üçün toxunun, daha aşağı xal ilə.</string>
+</resources>

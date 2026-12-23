@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Seret dari titik 1 ke titik 2, lalu 3, dan seterusnya, secara berurutan. Garis tidak pernah boleh melewati dinding. Tutupi setiap kotak tepat satu kali untuk skor sempurna. Kamu juga bisa berakhir lebih awal di titik terakhir, dengan skor lebih rendah. Seret mundur di sepanjang garis untuk membatalkan. Dengan pembaca layar, ketuk kotak di samping ujung garis untuk memperpanjangnya.</string>
+    <string name="trail_status_next">Berikutnya titik %1$d dari %2$d. Tutupi semua kotak untuk skor sempurna.</string>
+    <string name="trail_finished_title">Jejak selesai</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="other">Selesai. Kotak yang tidak tertutup: %1$d. Skor %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Coba garis sempurna</string>
+    <string name="trail_sr_finish_early">Titik terakhir. Ketuk untuk selesai sekarang dengan kotak yang belum tertutup, skornya lebih rendah.</string>
+</resources>

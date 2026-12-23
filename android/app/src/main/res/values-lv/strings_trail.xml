@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">Velc no punkta 1 uz punktu 2, tad uz 3 un tā tālāk, pēc kārtas. Līnija nekad nedrīkst šķērsot sienu. Lai iegūtu pilnu punktu skaitu, izej cauri katram kvadrātam tieši vienu reizi. Vari arī beigt agrāk uz pēdējā punkta, iegūstot mazāk punktu. Lai atsauktu, velc atpakaļ pa līniju. Ar ekrāna lasītāju pieskaries kvadrātam blakus līnijas galam, lai to pagarinātu.</string>
+    <string name="trail_status_next">Nākamais punkts %1$d no %2$d. Izej cauri visiem kvadrātiem, lai iegūtu pilnu punktu skaitu.</string>
+    <string name="trail_finished_title">Taka pabeigta</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="zero">Pabeigts. Neaizpildīti kvadrāti: %1$d. Punkti %2$d</item>
+        <item quantity="one">Pabeigts. Neaizpildīti kvadrāti: %1$d. Punkti %2$d</item>
+        <item quantity="other">Pabeigts. Neaizpildīti kvadrāti: %1$d. Punkti %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">Mēģini perfektu līniju</string>
+    <string name="trail_sr_finish_early">Pēdējais punkts. Pieskaries, lai beigtu tagad ar neaizpildītiem kvadrātiem, iegūstot mazāk punktu.</string>
+</resources>

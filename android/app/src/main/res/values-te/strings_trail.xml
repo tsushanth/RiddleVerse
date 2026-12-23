@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">బిందువు 1 నుండి బిందువు 2 కు, తర్వాత 3 కు, ఇలా వరుసగా లాగండి. గీత ఎప్పుడూ గోడను దాటలేదు. పూర్తి స్కోర్ కోసం ప్రతి చతురస్రాన్ని సరిగ్గా ఒకసారి కవర్ చేయండి. తక్కువ స్కోర్‌తో చివరి బిందువు వద్ద ముందుగానే ముగించవచ్చు. రద్దు చేయడానికి గీత వెంట వెనక్కి లాగండి. స్క్రీన్ రీడర్‌తో, గీతను పొడిగించడానికి దాని చివర పక్కన ఉన్న చతురస్రాన్ని నొక్కండి.</string>
+    <string name="trail_status_next">తర్వాత బిందువు %1$d (మొత్తం %2$d). పూర్తి స్కోర్ కోసం అన్ని చతురస్రాలను కవర్ చేయండి.</string>
+    <string name="trail_finished_title">ట్రైల్ పూర్తయింది</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">పూర్తయింది. కవర్ చేయని చతురస్రాలు: %1$d. స్కోర్ %2$d</item>
+        <item quantity="other">పూర్తయింది. కవర్ చేయని చతురస్రాలు: %1$d. స్కోర్ %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">పరిపూర్ణ గీత కోసం ప్రయత్నించండి</string>
+    <string name="trail_sr_finish_early">చివరి బిందువు. కవర్ చేయని చతురస్రాలతో ఇప్పుడే ముగించడానికి నొక్కండి, స్కోర్ తక్కువగా వస్తుంది.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trail: finishing on the last dot with squares uncovered (lower score). -->
+<resources>
+    <string name="trail_tutorial_instruction">બિંદુ 1 થી બિંદુ 2, પછી 3, એમ ક્રમમાં ખેંચો. લીટી ક્યારેય દીવાલ પાર કરી શકતી નથી. પૂરા સ્કોર માટે દરેક ચોરસ બરાબર એક વાર આવરી લો. તમે ઓછા સ્કોર સાથે છેલ્લા બિંદુ પર વહેલા પણ પૂરું કરી શકો છો. પૂર્વવત્ કરવા લીટી પર પાછા ખેંચો. સ્ક્રીન રીડર સાથે, લીટી લંબાવવા તેના છેડાની બાજુના ચોરસ પર ટૅપ કરો.</string>
+    <string name="trail_status_next">આગળ બિંદુ %1$d (કુલ %2$d). પૂરા સ્કોર માટે બધા ચોરસ આવરી લો.</string>
+    <string name="trail_finished_title">ટ્રેઇલ પૂરું</string>
+    <plurals name="trail_finished_uncovered">
+        <item quantity="one">પૂરું. આવરી ન લીધેલા ચોરસ: %1$d. સ્કોર %2$d</item>
+        <item quantity="other">પૂરું. આવરી ન લીધેલા ચોરસ: %1$d. સ્કોર %2$d</item>
+    </plurals>
+    <string name="trail_try_perfect">સંપૂર્ણ લીટી માટે પ્રયાસ કરો</string>
+    <string name="trail_sr_finish_early">છેલ્લું બિંદુ. આવરી ન લીધેલા ચોરસ સાથે હમણાં પૂરું કરવા ટૅપ કરો, સ્કોર ઓછો મળશે.</string>
+</resources>
