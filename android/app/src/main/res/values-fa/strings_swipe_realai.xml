@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">هر نماد را به سمت نماد مشابهش در چپ یا راست بکشید.</string>
+    <string name="ss_tutorial_tip">کشیدن اشتباه نقطه را قرمز می‌کند و یک جان می‌گیرد.</string>
+    <string name="ss_swipe_further">بیشتر بکشید</string>
+    <string name="ss_times_up">وقت تمام شد</string>
+    <string name="ss_out_of_lives">جانی باقی نمانده</string>
+    <string name="ss_sorted">%1$d/%2$d مرتب شد</string>
+    <string name="roai_question">کدام عکس واقعی است؟</string>
+    <string name="roai_bullet_pick">عکسی را که واقعی است انتخاب کنید</string>
+    <string name="roai_bullet_learn">از سرنخ‌های متخصصان یاد بگیرید</string>
+    <string name="roai_bonus">به دیگران کمک کنید یاد بگیرند! چرا فکر کردید این عکس واقعی است؟</string>
+    <string name="roai_right">چشم تیزبینی برای جزئیات! عکس واقعی را انتخاب کردید.</string>
+    <string name="roai_miss">عکس واقعی %1$s بود.</string>
+    <string name="roai_image_a">تصویر A</string>
+    <string name="roai_image_b">تصویر B</string>
+</resources>

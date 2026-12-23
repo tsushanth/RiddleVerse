@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Pyyhkäise jokainen symboli vasemmalla tai oikealla olevaa vastaavaa symbolia kohti.</string>
+    <string name="ss_tutorial_tip">Väärä pyyhkäisy muuttaa pisteen punaiseksi ja vie yhden elämän.</string>
+    <string name="ss_swipe_further">Pyyhkäise pidemmälle</string>
+    <string name="ss_times_up">Aika loppui</string>
+    <string name="ss_out_of_lives">Elämät loppuivat</string>
+    <string name="ss_sorted">%1$d/%2$d lajiteltu</string>
+    <string name="roai_question">Kumpi on oikea valokuva?</string>
+    <string name="roai_bullet_pick">Valitse se, joka on oikea valokuva</string>
+    <string name="roai_bullet_learn">Opi asiantuntijoiden vihjeistä</string>
+    <string name="roai_bonus">Auta muita oppimaan! Miksi ajattelit, että tämä oli oikea valokuva?</string>
+    <string name="roai_right">Tarkka silmä yksityiskohdille! Valitsit oikean valokuvan.</string>
+    <string name="roai_miss">Oikea valokuva oli %1$s.</string>
+    <string name="roai_image_a">Kuva A</string>
+    <string name="roai_image_b">Kuva B</string>
+</resources>

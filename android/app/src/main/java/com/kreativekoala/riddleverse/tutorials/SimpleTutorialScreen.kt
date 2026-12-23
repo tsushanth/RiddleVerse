@@ -219,8 +219,8 @@ fun SymbolSwipeTutorialScreen(
         content = SimpleTutorialContent(
             title = "Symbol Swipe",
             emoji = "👆",
-            instruction = "Swipe LEFT or RIGHT based on the symbol shown. Each symbol has a direction - learn the pattern and swipe fast!",
-            tip = "Watch the symbol-direction mapping at the start of each round.",
+            instruction = stringResource(R.string.ss_tutorial_rule),
+            tip = stringResource(R.string.ss_tutorial_tip),
             backgroundColor = listOf(Color(0xFF6a11cb), Color(0xFF2575fc))
         ),
         onComplete = onTutorialComplete,

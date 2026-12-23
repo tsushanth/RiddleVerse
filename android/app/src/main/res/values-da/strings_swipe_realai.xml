@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Stryg hvert symbol mod det matchende symbol til venstre eller højre.</string>
+    <string name="ss_tutorial_tip">Et forkert stryg gør prikken rød og koster et liv.</string>
+    <string name="ss_swipe_further">Stryg længere</string>
+    <string name="ss_times_up">Tiden er gået</string>
+    <string name="ss_out_of_lives">Ingen liv tilbage</string>
+    <string name="ss_sorted">%1$d/%2$d sorteret</string>
+    <string name="roai_question">Hvilket er det ægte foto?</string>
+    <string name="roai_bullet_pick">Vælg det, der er det ægte foto</string>
+    <string name="roai_bullet_learn">Lær af eksperternes ledetråde</string>
+    <string name="roai_bonus">Hjælp andre med at lære! Hvorfor troede du, at dette var det ægte foto?</string>
+    <string name="roai_right">Godt øje for detaljer! Du valgte det ægte foto.</string>
+    <string name="roai_miss">Det ægte foto var %1$s.</string>
+    <string name="roai_image_a">Billede A</string>
+    <string name="roai_image_b">Billede B</string>
+</resources>

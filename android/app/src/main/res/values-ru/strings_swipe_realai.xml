@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Смахните каждый символ к подходящему символу слева или справа.</string>
+    <string name="ss_tutorial_tip">Неверное смахивание делает точку красной и стоит одной жизни.</string>
+    <string name="ss_swipe_further">Смахните дальше</string>
+    <string name="ss_times_up">Время вышло</string>
+    <string name="ss_out_of_lives">Жизни закончились</string>
+    <string name="ss_sorted">Отсортировано %1$d/%2$d</string>
+    <string name="roai_question">Какое из них настоящее фото?</string>
+    <string name="roai_bullet_pick">Выберите настоящее фото</string>
+    <string name="roai_bullet_learn">Учитесь на подсказках экспертов</string>
+    <string name="roai_bonus">Помогите другим научиться! Почему вы решили, что это настоящее фото?</string>
+    <string name="roai_right">Отличное внимание к деталям! Вы выбрали настоящее фото.</string>
+    <string name="roai_miss">Настоящим фото было %1$s.</string>
+    <string name="roai_image_a">Изображение A</string>
+    <string name="roai_image_b">Изображение B</string>
+</resources>

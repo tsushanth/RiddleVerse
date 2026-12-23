@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Σύρε κάθε σύμβολο προς το αντίστοιχο σύμβολο αριστερά ή δεξιά.</string>
+    <string name="ss_tutorial_tip">Ένα λάθος σύρσιμο κάνει την κουκκίδα κόκκινη και κοστίζει μία ζωή.</string>
+    <string name="ss_swipe_further">Σύρε πιο μακριά</string>
+    <string name="ss_times_up">Τέλος χρόνου</string>
+    <string name="ss_out_of_lives">Τελείωσαν οι ζωές</string>
+    <string name="ss_sorted">%1$d/%2$d ταξινομημένα</string>
+    <string name="roai_question">Ποια είναι η πραγματική φωτογραφία;</string>
+    <string name="roai_bullet_pick">Διάλεξε την πραγματική φωτογραφία</string>
+    <string name="roai_bullet_learn">Μάθε από τις ενδείξεις των ειδικών</string>
+    <string name="roai_bonus">Βοήθησε άλλους να μάθουν! Γιατί πίστεψες ότι αυτή ήταν η πραγματική φωτογραφία;</string>
+    <string name="roai_right">Μάτι για τη λεπτομέρεια! Διάλεξες την πραγματική φωτογραφία.</string>
+    <string name="roai_miss">Η πραγματική φωτογραφία ήταν η %1$s.</string>
+    <string name="roai_image_a">Εικόνα A</string>
+    <string name="roai_image_b">Εικόνα B</string>
+</resources>

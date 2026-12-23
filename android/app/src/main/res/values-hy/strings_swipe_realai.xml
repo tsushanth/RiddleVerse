@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Սահեցրեք յուրաքանչյուր նշան դեպի ձախ կամ աջ կողմի համապատասխան նշանը։</string>
+    <string name="ss_tutorial_tip">Սխալ սահեցումը կետը կարմիր է դարձնում և խլում մեկ կյանք։</string>
+    <string name="ss_swipe_further">Սահեցրեք ավելի հեռու</string>
+    <string name="ss_times_up">Ժամանակը սպառվեց</string>
+    <string name="ss_out_of_lives">Կյանքերը վերջացան</string>
+    <string name="ss_sorted">Դասավորված է %1$d/%2$d</string>
+    <string name="roai_question">Ո՞րն է իրական լուսանկարը։</string>
+    <string name="roai_bullet_pick">Ընտրեք իրական լուսանկարը</string>
+    <string name="roai_bullet_learn">Սովորեք փորձագետների հուշումներից</string>
+    <string name="roai_bonus">Օգնեք ուրիշներին սովորել։ Ինչո՞ւ մտածեցիք, որ սա է իրական լուսանկարը։</string>
+    <string name="roai_right">Հիանալի ուշադրություն մանրուքներին։ Դուք ընտրեցիք իրական լուսանկարը։</string>
+    <string name="roai_miss">Իրական լուսանկարը %1$s-ն էր։</string>
+    <string name="roai_image_a">Պատկեր A</string>
+    <string name="roai_image_b">Պատկեր B</string>
+</resources>

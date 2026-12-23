@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Húzd az egyes szimbólumokat a bal vagy jobb oldali megfelelő szimbólum felé.</string>
+    <string name="ss_tutorial_tip">A rossz húzás pirosra színezi a pontot, és egy életbe kerül.</string>
+    <string name="ss_swipe_further">Húzd tovább</string>
+    <string name="ss_times_up">Lejárt az idő</string>
+    <string name="ss_out_of_lives">Elfogytak az életek</string>
+    <string name="ss_sorted">%1$d/%2$d rendezve</string>
+    <string name="roai_question">Melyik az igazi fotó?</string>
+    <string name="roai_bullet_pick">Válaszd ki az igazi fotót</string>
+    <string name="roai_bullet_learn">Tanulj a szakértők tippjeiből</string>
+    <string name="roai_bonus">Segíts másoknak tanulni! Miért gondoltad, hogy ez az igazi fotó?</string>
+    <string name="roai_right">Remek szem a részletekhez! Az igazi fotót választottad.</string>
+    <string name="roai_miss">Az igazi fotó a(z) %1$s volt.</string>
+    <string name="roai_image_a">A kép</string>
+    <string name="roai_image_b">B kép</string>
+</resources>

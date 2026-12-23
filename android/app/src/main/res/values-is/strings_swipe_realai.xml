@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Strjúktu hvert tákn í átt að samsvarandi tákni til vinstri eða hægri.</string>
+    <string name="ss_tutorial_tip">Rangt strok gerir punktinn rauðan og kostar eitt líf.</string>
+    <string name="ss_swipe_further">Strjúktu lengra</string>
+    <string name="ss_times_up">Tíminn er búinn</string>
+    <string name="ss_out_of_lives">Engin líf eftir</string>
+    <string name="ss_sorted">%1$d/%2$d flokkuð</string>
+    <string name="roai_question">Hvor er raunverulega myndin?</string>
+    <string name="roai_bullet_pick">Veldu þá sem er raunveruleg mynd</string>
+    <string name="roai_bullet_learn">Lærðu af vísbendingum sérfræðinganna</string>
+    <string name="roai_bonus">Hjálpaðu öðrum að læra! Af hverju hélstu að þetta væri raunverulega myndin?</string>
+    <string name="roai_right">Glöggt auga fyrir smáatriðum! Þú valdir raunverulegu myndina.</string>
+    <string name="roai_miss">Raunverulega myndin var %1$s.</string>
+    <string name="roai_image_a">Mynd A</string>
+    <string name="roai_image_b">Mynd B</string>
+</resources>

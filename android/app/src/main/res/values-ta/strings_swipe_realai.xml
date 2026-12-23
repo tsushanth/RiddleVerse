@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">ஒவ்வொரு குறியீட்டையும் இடது அல்லது வலதுபுறம் உள்ள பொருந்தும் குறியீட்டை நோக்கி ஸ்வைப் செய்யவும்.</string>
+    <string name="ss_tutorial_tip">தவறான ஸ்வைப் அதன் புள்ளியைச் சிவப்பாக்கி ஒரு உயிரை இழக்கச் செய்யும்.</string>
+    <string name="ss_swipe_further">இன்னும் தூரம் ஸ்வைப் செய்யவும்</string>
+    <string name="ss_times_up">நேரம் முடிந்தது</string>
+    <string name="ss_out_of_lives">உயிர்கள் தீர்ந்தன</string>
+    <string name="ss_sorted">%1$d/%2$d வரிசைப்படுத்தப்பட்டன</string>
+    <string name="roai_question">எது உண்மையான புகைப்படம்?</string>
+    <string name="roai_bullet_pick">உண்மையான புகைப்படத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="roai_bullet_learn">நிபுணர்களின் குறிப்புகளிலிருந்து கற்றுக்கொள்ளுங்கள்</string>
+    <string name="roai_bonus">மற்றவர்கள் கற்றுக்கொள்ள உதவுங்கள்! இது உண்மையான புகைப்படம் என்று ஏன் நினைத்தீர்கள்?</string>
+    <string name="roai_right">விவரங்களில் அருமையான கவனம்! நீங்கள் உண்மையான புகைப்படத்தைத் தேர்ந்தெடுத்தீர்கள்.</string>
+    <string name="roai_miss">உண்மையான புகைப்படம் %1$s.</string>
+    <string name="roai_image_a">படம் A</string>
+    <string name="roai_image_b">படம் B</string>
+</resources>

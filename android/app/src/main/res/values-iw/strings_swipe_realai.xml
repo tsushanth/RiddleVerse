@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">החליקו כל סמל לעבר הסמל התואם לו משמאל או מימין.</string>
+    <string name="ss_tutorial_tip">החלקה שגויה צובעת את הנקודה באדום ועולה בחיים אחד.</string>
+    <string name="ss_swipe_further">החליקו רחוק יותר</string>
+    <string name="ss_times_up">הזמן נגמר</string>
+    <string name="ss_out_of_lives">נגמרו החיים</string>
+    <string name="ss_sorted">%1$d/%2$d מוינו</string>
+    <string name="roai_question">איזו מהן היא התמונה האמיתית?</string>
+    <string name="roai_bullet_pick">בחרו את התמונה האמיתית</string>
+    <string name="roai_bullet_learn">למדו מהרמזים של המומחים</string>
+    <string name="roai_bonus">עזרו לאחרים ללמוד! למה חשבתם שזו התמונה האמיתית?</string>
+    <string name="roai_right">עין חדה לפרטים! בחרתם את התמונה האמיתית.</string>
+    <string name="roai_miss">התמונה האמיתית הייתה %1$s.</string>
+    <string name="roai_image_a">תמונה A</string>
+    <string name="roai_image_b">תמונה B</string>
+</resources>

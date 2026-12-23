@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Әр таңбаны сол немесе оң жақтағы сәйкес таңбаға қарай сырғытыңыз.</string>
+    <string name="ss_tutorial_tip">Қате сырғыту нүктені қызыл етеді және бір өміріңізді алады.</string>
+    <string name="ss_swipe_further">Әрі қарай сырғытыңыз</string>
+    <string name="ss_times_up">Уақыт бітті</string>
+    <string name="ss_out_of_lives">Өмір қалмады</string>
+    <string name="ss_sorted">%1$d/%2$d сұрыпталды</string>
+    <string name="roai_question">Қайсысы нақты фото?</string>
+    <string name="roai_bullet_pick">Нақты фото болғанын таңдаңыз</string>
+    <string name="roai_bullet_learn">Сарапшылардың кеңестерінен үйреніңіз</string>
+    <string name="roai_bonus">Басқаларға үйренуге көмектесіңіз! Неге мұны нақты фото деп ойладыңыз?</string>
+    <string name="roai_right">Ұсақ-түйекке зерек көз! Сіз нақты фотоны таңдадыңыз.</string>
+    <string name="roai_miss">Нақты фото %1$s болды.</string>
+    <string name="roai_image_a">Сурет A</string>
+    <string name="roai_image_b">Сурет B</string>
+</resources>

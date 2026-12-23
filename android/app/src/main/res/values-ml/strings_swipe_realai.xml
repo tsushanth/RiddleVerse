@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">ഓരോ ചിഹ്നവും ഇടത്തോ വലത്തോ ഉള്ള പൊരുത്തപ്പെടുന്ന ചിഹ്നത്തിലേക്ക് സ്വൈപ്പ് ചെയ്യുക.</string>
+    <string name="ss_tutorial_tip">തെറ്റായ സ്വൈപ്പ് അതിന്റെ കുത്ത് ചുവപ്പാക്കുകയും ഒരു ജീവൻ നഷ്ടപ്പെടുത്തുകയും ചെയ്യും.</string>
+    <string name="ss_swipe_further">കൂടുതൽ ദൂരം സ്വൈപ്പ് ചെയ്യുക</string>
+    <string name="ss_times_up">സമയം കഴിഞ്ഞു</string>
+    <string name="ss_out_of_lives">ജീവനുകൾ തീർന്നു</string>
+    <string name="ss_sorted">%1$d/%2$d തരംതിരിച്ചു</string>
+    <string name="roai_question">ഏതാണ് യഥാർത്ഥ ഫോട്ടോ?</string>
+    <string name="roai_bullet_pick">യഥാർത്ഥ ഫോട്ടോ തിരഞ്ഞെടുക്കുക</string>
+    <string name="roai_bullet_learn">വിദഗ്ധരുടെ സൂചനകളിൽ നിന്ന് പഠിക്കുക</string>
+    <string name="roai_bonus">മറ്റുള്ളവരെ പഠിക്കാൻ സഹായിക്കൂ! ഇതാണ് യഥാർത്ഥ ഫോട്ടോ എന്ന് നിങ്ങൾക്ക് തോന്നിയത് എന്തുകൊണ്ട്?</string>
+    <string name="roai_right">വിശദാംശങ്ങളിൽ മികച്ച ശ്രദ്ധ! നിങ്ങൾ യഥാർത്ഥ ഫോട്ടോ തിരഞ്ഞെടുത്തു.</string>
+    <string name="roai_miss">യഥാർത്ഥ ഫോട്ടോ %1$s ആയിരുന്നു.</string>
+    <string name="roai_image_a">ചിത്രം A</string>
+    <string name="roai_image_b">ചിത്രം B</string>
+</resources>

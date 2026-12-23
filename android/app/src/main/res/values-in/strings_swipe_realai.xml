@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Geser setiap simbol ke arah simbol yang cocok di kiri atau kanan.</string>
+    <string name="ss_tutorial_tip">Geseran yang salah membuat titiknya merah dan mengurangi satu nyawa.</string>
+    <string name="ss_swipe_further">Geser lebih jauh</string>
+    <string name="ss_times_up">Waktu habis</string>
+    <string name="ss_out_of_lives">Nyawa habis</string>
+    <string name="ss_sorted">%1$d/%2$d diurutkan</string>
+    <string name="roai_question">Mana foto yang asli?</string>
+    <string name="roai_bullet_pick">Pilih yang merupakan foto asli</string>
+    <string name="roai_bullet_learn">Belajar dari petunjuk para ahli</string>
+    <string name="roai_bonus">Bantu orang lain belajar! Mengapa menurutmu ini foto yang asli?</string>
+    <string name="roai_right">Jeli melihat detail! Kamu memilih foto yang asli.</string>
+    <string name="roai_miss">Foto aslinya adalah %1$s.</string>
+    <string name="roai_image_a">Gambar A</string>
+    <string name="roai_image_b">Gambar B</string>
+</resources>

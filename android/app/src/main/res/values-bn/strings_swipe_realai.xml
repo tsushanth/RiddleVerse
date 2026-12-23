@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">প্রতিটি চিহ্ন বাঁ বা ডানদিকে তার মিলে যাওয়া চিহ্নের দিকে সোয়াইপ করুন।</string>
+    <string name="ss_tutorial_tip">ভুল সোয়াইপে বিন্দুটি লাল হয়ে যায় এবং একটি জীবন চলে যায়।</string>
+    <string name="ss_swipe_further">আরও দূরে সোয়াইপ করুন</string>
+    <string name="ss_times_up">সময় শেষ</string>
+    <string name="ss_out_of_lives">আর কোনো জীবন নেই</string>
+    <string name="ss_sorted">%1$d/%2$d সাজানো হয়েছে</string>
+    <string name="roai_question">কোনটি আসল ছবি?</string>
+    <string name="roai_bullet_pick">যেটি আসল ছবি সেটি বেছে নিন</string>
+    <string name="roai_bullet_learn">বিশেষজ্ঞদের সূত্র থেকে শিখুন</string>
+    <string name="roai_bonus">অন্যদের শিখতে সাহায্য করুন! কেন আপনি ভাবলেন এটিই আসল ছবি?</string>
+    <string name="roai_right">খুঁটিনাটিতে দারুণ নজর! আপনি আসল ছবিটি বেছে নিয়েছেন।</string>
+    <string name="roai_miss">আসল ছবি ছিল %1$s।</string>
+    <string name="roai_image_a">ছবি A</string>
+    <string name="roai_image_b">ছবি B</string>
+</resources>

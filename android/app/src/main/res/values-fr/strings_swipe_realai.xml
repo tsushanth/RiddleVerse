@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Fais glisser chaque symbole vers le symbole correspondant à gauche ou à droite.</string>
+    <string name="ss_tutorial_tip">Un mauvais glissement rend son point rouge et coûte une vie.</string>
+    <string name="ss_swipe_further">Glisse plus loin</string>
+    <string name="ss_times_up">Temps écoulé</string>
+    <string name="ss_out_of_lives">Plus de vies</string>
+    <string name="ss_sorted">%1$d/%2$d triés</string>
+    <string name="roai_question">Laquelle est la vraie photo ?</string>
+    <string name="roai_bullet_pick">Choisis celle qui est la vraie photo</string>
+    <string name="roai_bullet_learn">Apprends grâce aux indices des experts</string>
+    <string name="roai_bonus">Aide les autres à apprendre ! Pourquoi as-tu pensé que c\'était la vraie photo ?</string>
+    <string name="roai_right">Quel sens du détail ! Tu as choisi la vraie photo.</string>
+    <string name="roai_miss">La vraie photo était %1$s.</string>
+    <string name="roai_image_a">Image A</string>
+    <string name="roai_image_b">Image B</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Veeg elk symbool naar het bijpassende symbool links of rechts.</string>
+    <string name="ss_tutorial_tip">Een verkeerde veeg kleurt de stip rood en kost een leven.</string>
+    <string name="ss_swipe_further">Veeg verder</string>
+    <string name="ss_times_up">De tijd is om</string>
+    <string name="ss_out_of_lives">Geen levens meer</string>
+    <string name="ss_sorted">%1$d/%2$d gesorteerd</string>
+    <string name="roai_question">Welke is de echte foto?</string>
+    <string name="roai_bullet_pick">Kies degene die de echte foto is</string>
+    <string name="roai_bullet_learn">Leer van de aanwijzingen van experts</string>
+    <string name="roai_bonus">Help anderen leren! Waarom dacht je dat dit de echte foto was?</string>
+    <string name="roai_right">Goed oog voor detail! Je hebt de echte foto gekozen.</string>
+    <string name="roai_miss">De echte foto was %1$s.</string>
+    <string name="roai_image_a">Afbeelding A</string>
+    <string name="roai_image_b">Afbeelding B</string>
+</resources>

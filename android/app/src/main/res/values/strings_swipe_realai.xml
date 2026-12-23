@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 210: Symbol Swipe and Real or AI fixes. Translations are machine-made and need native review. -->
+<resources>
+    <string name="ss_tutorial_rule">Swipe each symbol toward its matching symbol on the left or right.</string>
+    <string name="ss_tutorial_tip">A wrong swipe turns its dot red and costs a life.</string>
+    <string name="ss_swipe_further">Swipe further</string>
+    <string name="ss_times_up">Time\'s up</string>
+    <string name="ss_out_of_lives">Out of lives</string>
+    <string name="ss_sorted">%1$d/%2$d sorted</string>
+    <string name="roai_question">Which one is the real photo?</string>
+    <string name="roai_bullet_pick">Pick the one that is the real photo</string>
+    <string name="roai_bullet_learn">Learn from the expert clues</string>
+    <string name="roai_bonus">Help others learn! Why did you think this was the real photo?</string>
+    <string name="roai_right">Great eye for detail! You picked the real photo.</string>
+    <string name="roai_miss">The real photo was %1$s.</string>
+    <string name="roai_image_a">Image A</string>
+    <string name="roai_image_b">Image B</string>
+</resources>

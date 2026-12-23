@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">ਹਰ ਚਿੰਨ੍ਹ ਨੂੰ ਖੱਬੇ ਜਾਂ ਸੱਜੇ ਉਸਦੇ ਮੇਲ ਖਾਂਦੇ ਚਿੰਨ੍ਹ ਵੱਲ ਸਵਾਈਪ ਕਰੋ।</string>
+    <string name="ss_tutorial_tip">ਗਲਤ ਸਵਾਈਪ ਉਸਦੀ ਬਿੰਦੀ ਨੂੰ ਲਾਲ ਕਰ ਦਿੰਦਾ ਹੈ ਅਤੇ ਇੱਕ ਜਾਨ ਘਟਾ ਦਿੰਦਾ ਹੈ।</string>
+    <string name="ss_swipe_further">ਹੋਰ ਦੂਰ ਸਵਾਈਪ ਕਰੋ</string>
+    <string name="ss_times_up">ਸਮਾਂ ਖਤਮ</string>
+    <string name="ss_out_of_lives">ਜਾਨਾਂ ਖਤਮ</string>
+    <string name="ss_sorted">%1$d/%2$d ਛਾਂਟੇ ਗਏ</string>
+    <string name="roai_question">ਅਸਲੀ ਫੋਟੋ ਕਿਹੜੀ ਹੈ?</string>
+    <string name="roai_bullet_pick">ਜੋ ਅਸਲੀ ਫੋਟੋ ਹੈ ਉਹ ਚੁਣੋ</string>
+    <string name="roai_bullet_learn">ਮਾਹਿਰਾਂ ਦੇ ਸੰਕੇਤਾਂ ਤੋਂ ਸਿੱਖੋ</string>
+    <string name="roai_bonus">ਦੂਜਿਆਂ ਨੂੰ ਸਿੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰੋ! ਤੁਹਾਨੂੰ ਕਿਉਂ ਲੱਗਿਆ ਕਿ ਇਹ ਅਸਲੀ ਫੋਟੋ ਹੈ?</string>
+    <string name="roai_right">ਵੇਰਵਿਆਂ \'ਤੇ ਸ਼ਾਨਦਾਰ ਨਜ਼ਰ! ਤੁਸੀਂ ਅਸਲੀ ਫੋਟੋ ਚੁਣੀ।</string>
+    <string name="roai_miss">ਅਸਲੀ ਫੋਟੋ %1$s ਸੀ।</string>
+    <string name="roai_image_a">ਚਿੱਤਰ A</string>
+    <string name="roai_image_b">ਚਿੱਤਰ B</string>
+</resources>

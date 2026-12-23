@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">ปัดสัญลักษณ์แต่ละตัวไปทางสัญลักษณ์ที่ตรงกันทางซ้ายหรือขวา</string>
+    <string name="ss_tutorial_tip">การปัดผิดจะทำให้จุดเป็นสีแดงและเสียหนึ่งชีวิต</string>
+    <string name="ss_swipe_further">ปัดให้ไกลขึ้น</string>
+    <string name="ss_times_up">หมดเวลา</string>
+    <string name="ss_out_of_lives">ชีวิตหมดแล้ว</string>
+    <string name="ss_sorted">จัดเรียงแล้ว %1$d/%2$d</string>
+    <string name="roai_question">ภาพไหนคือภาพถ่ายจริง?</string>
+    <string name="roai_bullet_pick">เลือกภาพที่เป็นภาพถ่ายจริง</string>
+    <string name="roai_bullet_learn">เรียนรู้จากเบาะแสของผู้เชี่ยวชาญ</string>
+    <string name="roai_bonus">ช่วยให้คนอื่นได้เรียนรู้! ทำไมคุณถึงคิดว่านี่คือภาพถ่ายจริง?</string>
+    <string name="roai_right">สายตาเฉียบคมในรายละเอียด! คุณเลือกภาพถ่ายจริง</string>
+    <string name="roai_miss">ภาพถ่ายจริงคือ %1$s</string>
+    <string name="roai_image_a">ภาพ A</string>
+    <string name="roai_image_b">ภาพ B</string>
+</resources>

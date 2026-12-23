@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Scorri ogni simbolo verso il simbolo corrispondente a sinistra o a destra.</string>
+    <string name="ss_tutorial_tip">Uno scorrimento sbagliato rende rosso il suo punto e costa una vita.</string>
+    <string name="ss_swipe_further">Scorri più a fondo</string>
+    <string name="ss_times_up">Tempo scaduto</string>
+    <string name="ss_out_of_lives">Vite esaurite</string>
+    <string name="ss_sorted">%1$d/%2$d ordinati</string>
+    <string name="roai_question">Qual è la foto vera?</string>
+    <string name="roai_bullet_pick">Scegli quella che è la foto vera</string>
+    <string name="roai_bullet_learn">Impara dagli indizi degli esperti</string>
+    <string name="roai_bonus">Aiuta gli altri a imparare! Perché pensavi che questa fosse la foto vera?</string>
+    <string name="roai_right">Ottimo occhio per i dettagli! Hai scelto la foto vera.</string>
+    <string name="roai_miss">La foto vera era %1$s.</string>
+    <string name="roai_image_a">Immagine A</string>
+    <string name="roai_image_b">Immagine B</string>
+</resources>

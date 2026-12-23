@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Deslize cada símbolo em direção ao símbolo correspondente à esquerda ou à direita.</string>
+    <string name="ss_tutorial_tip">Um deslize errado deixa o ponto vermelho e custa uma vida.</string>
+    <string name="ss_swipe_further">Deslize mais</string>
+    <string name="ss_times_up">Tempo esgotado</string>
+    <string name="ss_out_of_lives">Sem vidas</string>
+    <string name="ss_sorted">%1$d/%2$d organizados</string>
+    <string name="roai_question">Qual é a foto real?</string>
+    <string name="roai_bullet_pick">Escolha a que é a foto real</string>
+    <string name="roai_bullet_learn">Aprenda com as pistas dos especialistas</string>
+    <string name="roai_bonus">Ajude outras pessoas a aprender! Por que você achou que esta era a foto real?</string>
+    <string name="roai_right">Ótimo olho para detalhes! Você escolheu a foto real.</string>
+    <string name="roai_miss">A foto real era %1$s.</string>
+    <string name="roai_image_a">Imagem A</string>
+    <string name="roai_image_b">Imagem B</string>
+</resources>

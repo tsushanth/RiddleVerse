@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Llisca cada símbol cap al símbol que hi coincideix a l\'esquerra o a la dreta.</string>
+    <string name="ss_tutorial_tip">Un lliscament erroni posa el seu punt vermell i costa una vida.</string>
+    <string name="ss_swipe_further">Llisca més lluny</string>
+    <string name="ss_times_up">S\'ha acabat el temps</string>
+    <string name="ss_out_of_lives">No et queden vides</string>
+    <string name="ss_sorted">%1$d/%2$d ordenats</string>
+    <string name="roai_question">Quina és la foto real?</string>
+    <string name="roai_bullet_pick">Tria la que és la foto real</string>
+    <string name="roai_bullet_learn">Aprèn de les pistes dels experts</string>
+    <string name="roai_bonus">Ajuda els altres a aprendre! Per què has pensat que aquesta era la foto real?</string>
+    <string name="roai_right">Quin ull per als detalls! Has triat la foto real.</string>
+    <string name="roai_miss">La foto real era %1$s.</string>
+    <string name="roai_image_a">Imatge A</string>
+    <string name="roai_image_b">Imatge B</string>
+</resources>

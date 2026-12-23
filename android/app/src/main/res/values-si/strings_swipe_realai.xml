@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">සෑම සංකේතයක්ම වමට හෝ දකුණට ඇති ගැළපෙන සංකේතය දෙසට ස්වයිප් කරන්න.</string>
+    <string name="ss_tutorial_tip">වැරදි ස්වයිප් එකක් එහි තිත රතු කර ජීවිතයක් අහිමි කරයි.</string>
+    <string name="ss_swipe_further">තවත් දුරට ස්වයිප් කරන්න</string>
+    <string name="ss_times_up">කාලය අවසන්</string>
+    <string name="ss_out_of_lives">ජීවිත අවසන්</string>
+    <string name="ss_sorted">%1$d/%2$d වර්ග කළා</string>
+    <string name="roai_question">සැබෑ ඡායාරූපය කුමක්ද?</string>
+    <string name="roai_bullet_pick">සැබෑ ඡායාරූපය තෝරන්න</string>
+    <string name="roai_bullet_learn">විශේෂඥ ඉඟි වලින් ඉගෙන ගන්න</string>
+    <string name="roai_bonus">අන් අයට ඉගෙනීමට උදව් කරන්න! මෙය සැබෑ ඡායාරූපය යැයි ඔබ සිතුවේ ඇයි?</string>
+    <string name="roai_right">විස්තර කෙරෙහි විශිෂ්ට අවධානයක්! ඔබ සැබෑ ඡායාරූපය තෝරා ගත්තා.</string>
+    <string name="roai_miss">සැබෑ ඡායාරූපය වූයේ %1$s ය.</string>
+    <string name="roai_image_a">රූපය A</string>
+    <string name="roai_image_b">රූපය B</string>
+</resources>

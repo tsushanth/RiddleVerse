@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">각 기호를 왼쪽 또는 오른쪽의 일치하는 기호 쪽으로 스와이프하세요.</string>
+    <string name="ss_tutorial_tip">잘못 스와이프하면 점이 빨간색으로 바뀌고 생명이 하나 줄어듭니다.</string>
+    <string name="ss_swipe_further">더 멀리 스와이프하세요</string>
+    <string name="ss_times_up">시간 종료</string>
+    <string name="ss_out_of_lives">생명이 모두 소진됨</string>
+    <string name="ss_sorted">%1$d/%2$d 분류됨</string>
+    <string name="roai_question">어느 쪽이 진짜 사진일까요?</string>
+    <string name="roai_bullet_pick">진짜 사진을 고르세요</string>
+    <string name="roai_bullet_learn">전문가의 단서로 배우기</string>
+    <string name="roai_bonus">다른 사람들의 학습을 도와주세요! 왜 이것이 진짜 사진이라고 생각했나요?</string>
+    <string name="roai_right">세부를 보는 눈이 뛰어나네요! 진짜 사진을 골랐습니다.</string>
+    <string name="roai_miss">진짜 사진은 %1$s였습니다.</string>
+    <string name="roai_image_a">이미지 A</string>
+    <string name="roai_image_b">이미지 B</string>
+</resources>

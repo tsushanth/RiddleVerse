@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">將每個符號滑向左側或右側相符的符號。</string>
+    <string name="ss_tutorial_tip">滑錯會讓圓點變紅並失去一條命。</string>
+    <string name="ss_swipe_further">再滑遠一點</string>
+    <string name="ss_times_up">時間到</string>
+    <string name="ss_out_of_lives">沒有生命了</string>
+    <string name="ss_sorted">已分類 %1$d/%2$d</string>
+    <string name="roai_question">哪一張是真實照片？</string>
+    <string name="roai_bullet_pick">選出真實的照片</string>
+    <string name="roai_bullet_learn">從專家提示中學習</string>
+    <string name="roai_bonus">幫助其他人學習！你為什麼認為這張是真實照片？</string>
+    <string name="roai_right">觀察入微！你選中了真實照片。</string>
+    <string name="roai_miss">真實照片是%1$s。</string>
+    <string name="roai_image_a">圖片 A</string>
+    <string name="roai_image_b">圖片 B</string>
+</resources>

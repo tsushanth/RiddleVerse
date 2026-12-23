@@ -1,6 +1,6 @@
 {
   "_note": "Per-file count of hard-coded user-visible English literals in src/main. NoHardcodedUiStringsTest fails if a count rises or a new file adds any. Lower counts are fine. Regenerate deliberately with scripts/update-hardcoded-baseline.sh; see docs/hardcoded-ui-strings-guard.md.",
-  "total": 1695,
+  "total": 1686,
   "files": {
     "src/main/java/com/kreativekoala/riddleverse/AdaptiveAveragePuzzleScreen.kt": {"count": 3, "h": ["59174c67", "efea3b10", "f77c3547"]},
     "src/main/java/com/kreativekoala/riddleverse/AdaptiveColorShapeMatchingPuzzleScreen.kt": {"count": 2, "h": ["98f6d11d", "c905ebde"]},
@@ -126,7 +126,7 @@
     "src/main/java/com/kreativekoala/riddleverse/SubtractionScreen.kt": {"count": 1, "h": ["692499b3"]},
     "src/main/java/com/kreativekoala/riddleverse/SwipeWordScreen.kt": {"count": 7, "h": ["08ac7208", "32c6e996", "35dea14d", "48e6474c", "5ad37ad7", "864be976", "8e03a14d"]},
     "src/main/java/com/kreativekoala/riddleverse/SwipeableBlocksPuzzleScreen.kt": {"count": 28, "h": ["00018da4", "00019f90", "0001a696", "001f44ad", "0027c6ed", "04c0192a", "04c61027", "0e8d0b35", "150bf015", "285c8ab1", "2dce23e6", "2dce23e6", "3bb2f7da", "447cc829", "6a656f94", "76966d54", "76d18691", "7f5da0b4", "8d2a81d7", "990fd33a", "9a362e98", "adc207d4", "b6925c07", "b6925c07", "ea6266a5", "eb72e049", "eb72e049", "f0327efe"]},
-    "src/main/java/com/kreativekoala/riddleverse/SymbolSwipePuzzleScreen.kt": {"count": 3, "h": ["59cca01b", "b79d0697", "babd36a4"]},
+    "src/main/java/com/kreativekoala/riddleverse/SymbolSwipePuzzleScreen.kt": {"count": 2, "h": ["59cca01b", "b79d0697"]},
     "src/main/java/com/kreativekoala/riddleverse/SymmetryPuzzleGenerator.kt": {"count": 4, "h": ["3b53b6b6", "7954da9e", "9f2e4ec1", "a99297b4"]},
     "src/main/java/com/kreativekoala/riddleverse/SymmetryPuzzleScreen.kt": {"count": 7, "h": ["17e6a873", "2c2991ac", "3d6fca35", "423aac85", "6f0376dc", "70e26875", "bc473128"]},
     "src/main/java/com/kreativekoala/riddleverse/SynonymGroupingPuzzleScreen.kt": {"count": 4, "h": ["24f26fbe", "50837559", "a4eaf5a3", "e65d044f"]},
@@ -139,7 +139,7 @@
     "src/main/java/com/kreativekoala/riddleverse/UniqueObjectGenerator.kt": {"count": 6, "h": ["592cacdb", "8ade59e7", "95900d7f", "d97c566c", "e18d5ac0", "e4669266"]},
     "src/main/java/com/kreativekoala/riddleverse/VerbMatchScreen.kt": {"count": 4, "h": ["31d107c8", "986d9b28", "a38620ff", "d1dc0744"]},
     "src/main/java/com/kreativekoala/riddleverse/WaldoPuzzleScreenWrapper.kt": {"count": 9, "h": ["004c5cf4", "0437b93b", "29b83b95", "4b55b236", "97ac189e", "990b35f3", "b6545be3", "d97e5eaf", "e263e033"]},
-    "src/main/java/com/kreativekoala/riddleverse/WhichIsRealScreen.kt": {"count": 19, "h": ["0829d251", "0be05d6f", "1d7f3fc8", "361515c2", "4645c317", "514319e1", "75b8bc87", "7c21ccae", "7f0e99cd", "939a08ac", "ad118c90", "b24d9164", "b906e40e", "d52e5a9c", "d52e5a9d", "d70ab990", "f066285e", "f3c38c8f", "ffbcfc4f"]},
+    "src/main/java/com/kreativekoala/riddleverse/WhichIsRealScreen.kt": {"count": 11, "h": ["1d7f3fc8", "361515c2", "4645c317", "7c21ccae", "7f0e99cd", "ad118c90", "b24d9164", "d70ab990", "f066285e", "f3c38c8f", "ffbcfc4f"]},
     "src/main/java/com/kreativekoala/riddleverse/WordGuessScreen.kt": {"count": 7, "h": ["09d49173", "1671298f", "32e6d1cc", "44de95b5", "66aaf39a", "b6574f06", "d08c4f6a"]},
     "src/main/java/com/kreativekoala/riddleverse/WordHiveLogic.kt": {"count": 5, "h": ["30461cb1", "7c29e99a", "b6574f06", "ddbe4bd2", "de0b2a90"]},
     "src/main/java/com/kreativekoala/riddleverse/WordHiveScreen.kt": {"count": 10, "h": ["0512477e", "0b50f710", "3529d0f4", "5c2c1753", "80f007ec", "87efc8e5", "8bb04aa3", "b4d92e97", "d10923fa", "efb4446b"]},

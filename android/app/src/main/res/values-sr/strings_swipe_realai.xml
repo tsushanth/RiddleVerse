@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Превуците сваки симбол према одговарајућем симболу лево или десно.</string>
+    <string name="ss_tutorial_tip">Погрешно превлачење обоји тачку у црвено и кошта један живот.</string>
+    <string name="ss_swipe_further">Превуците даље</string>
+    <string name="ss_times_up">Време је истекло</string>
+    <string name="ss_out_of_lives">Нема више живота</string>
+    <string name="ss_sorted">Сортирано %1$d/%2$d</string>
+    <string name="roai_question">Која је права фотографија?</string>
+    <string name="roai_bullet_pick">Изаберите ону која је права фотографија</string>
+    <string name="roai_bullet_learn">Учите из савета стручњака</string>
+    <string name="roai_bonus">Помозите другима да уче! Зашто сте мислили да је ово права фотографија?</string>
+    <string name="roai_right">Одлично око за детаље! Изабрали сте праву фотографију.</string>
+    <string name="roai_miss">Права фотографија је била %1$s.</string>
+    <string name="roai_image_a">Слика A</string>
+    <string name="roai_image_b">Слика B</string>
+</resources>

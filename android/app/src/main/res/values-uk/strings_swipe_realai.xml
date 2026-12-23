@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Проведіть кожен символ до відповідного символу ліворуч або праворуч.</string>
+    <string name="ss_tutorial_tip">Неправильний свайп робить крапку червоною і коштує одне життя.</string>
+    <string name="ss_swipe_further">Проведіть далі</string>
+    <string name="ss_times_up">Час вийшов</string>
+    <string name="ss_out_of_lives">Життя закінчилися</string>
+    <string name="ss_sorted">Відсортовано %1$d/%2$d</string>
+    <string name="roai_question">Яке з них справжнє фото?</string>
+    <string name="roai_bullet_pick">Виберіть справжнє фото</string>
+    <string name="roai_bullet_learn">Вчіться на підказках експертів</string>
+    <string name="roai_bonus">Допоможіть іншим навчитися! Чому ви вирішили, що це справжнє фото?</string>
+    <string name="roai_right">Чудова увага до деталей! Ви вибрали справжнє фото.</string>
+    <string name="roai_miss">Справжнім фото було %1$s.</string>
+    <string name="roai_image_a">Зображення A</string>
+    <string name="roai_image_b">Зображення B</string>
+</resources>

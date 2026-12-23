@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Telezesha kila alama kuelekea alama inayolingana nayo kushoto au kulia.</string>
+    <string name="ss_tutorial_tip">Kutelezesha vibaya hufanya nukta yake kuwa nyekundu na kugharimu maisha moja.</string>
+    <string name="ss_swipe_further">Telezesha zaidi</string>
+    <string name="ss_times_up">Muda umekwisha</string>
+    <string name="ss_out_of_lives">Maisha yamekwisha</string>
+    <string name="ss_sorted">%1$d/%2$d zimepangwa</string>
+    <string name="roai_question">Ipi ni picha halisi?</string>
+    <string name="roai_bullet_pick">Chagua ile ambayo ni picha halisi</string>
+    <string name="roai_bullet_learn">Jifunze kutokana na vidokezo vya wataalamu</string>
+    <string name="roai_bonus">Wasaidie wengine kujifunza! Kwa nini ulifikiri hii ndiyo picha halisi?</string>
+    <string name="roai_right">Jicho zuri kwa undani! Umechagua picha halisi.</string>
+    <string name="roai_miss">Picha halisi ilikuwa %1$s.</string>
+    <string name="roai_image_a">Picha A</string>
+    <string name="roai_image_b">Picha B</string>
+</resources>

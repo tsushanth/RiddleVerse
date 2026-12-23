@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Přetáhněte každý symbol k odpovídajícímu symbolu vlevo nebo vpravo.</string>
+    <string name="ss_tutorial_tip">Špatné přetažení zbarví tečku do červena a stojí jeden život.</string>
+    <string name="ss_swipe_further">Táhněte dál</string>
+    <string name="ss_times_up">Čas vypršel</string>
+    <string name="ss_out_of_lives">Došly životy</string>
+    <string name="ss_sorted">Seřazeno %1$d/%2$d</string>
+    <string name="roai_question">Která je skutečná fotka?</string>
+    <string name="roai_bullet_pick">Vyberte tu, která je skutečná fotka</string>
+    <string name="roai_bullet_learn">Učte se z rad odborníků</string>
+    <string name="roai_bonus">Pomozte ostatním se učit! Proč jste si myslel(a), že tohle je skutečná fotka?</string>
+    <string name="roai_right">Skvělé oko pro detail! Vybrali jste skutečnou fotku.</string>
+    <string name="roai_miss">Skutečná fotka byla %1$s.</string>
+    <string name="roai_image_a">Obrázek A</string>
+    <string name="roai_image_b">Obrázek B</string>
+</resources>

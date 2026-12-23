@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Velciet katru simbolu uz atbilstošo simbolu pa kreisi vai pa labi.</string>
+    <string name="ss_tutorial_tip">Nepareiza vilkšana padara punktu sarkanu un maksā vienu dzīvību.</string>
+    <string name="ss_swipe_further">Velciet tālāk</string>
+    <string name="ss_times_up">Laiks beidzies</string>
+    <string name="ss_out_of_lives">Dzīvības beigušās</string>
+    <string name="ss_sorted">Sakārtoti %1$d/%2$d</string>
+    <string name="roai_question">Kura ir īstā fotogrāfija?</string>
+    <string name="roai_bullet_pick">Izvēlieties to, kas ir īstā fotogrāfija</string>
+    <string name="roai_bullet_learn">Mācieties no ekspertu norādēm</string>
+    <string name="roai_bonus">Palīdziet citiem mācīties! Kāpēc jūs domājāt, ka šī ir īstā fotogrāfija?</string>
+    <string name="roai_right">Lieliska acs detaļām! Jūs izvēlējāties īsto fotogrāfiju.</string>
+    <string name="roai_miss">Īstā fotogrāfija bija %1$s.</string>
+    <string name="roai_image_a">Attēls A</string>
+    <string name="roai_image_b">Attēls B</string>
+</resources>
