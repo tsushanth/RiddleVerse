@@ -177,7 +177,8 @@ export default function PuzzlePage() {
     if (isClassicType(type)) return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
     // Letter Balloons picks its word in the browser from the level (as on the phone); the server has no rows for it, so the
     // day-set and legacy calls only cost a round trip and a 404 in the console on every round.
-    if (type === 'letterballoons') return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
+    // Color Shape Match deals its board in the browser too (2026-12-23: the day set is [] and the legacy endpoint answers 404).
+    if (type === 'letterballoons' || type === 'colorshapematching') return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
     // Music Match fetches its own round (stored phone puzzle + fresh Deezer / iTunes previews) for the chosen level; the day set
     // and legacy endpoint would hand it rows whose audio is an old uploaded copy.
     if (type === 'musicidentification' || type === 'multimatchmusic') return { puzzleId: `local-music-${Date.now()}`, puzzleType: 'musicidentification', difficulty, level: difficulty }

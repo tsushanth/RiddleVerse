@@ -5,6 +5,23 @@
 
 export const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'star', 'hexagon']
 
+// The colours being matched, and the dark face every turned card shows them on: each colour is at least 4:1 against it
+// (the old see-through face let Purple sit on the purple page at about 1.3:1).
+export const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316', '#ec4899', '#06b6d4']
+export const COLOR_NAMES = ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Orange', 'Pink', 'Cyan']
+export const CARD_FACE = '#0f172a'
+
+/** WCAG contrast ratio of two #rrggbb colours. */
+export function contrastRatio(a, b) {
+  const lum = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
 // Six symbols per theme, picked to differ in outline and main colour at 40px.
 export const THEMES = [
   { id: 'shapes', label: 'Shapes', icon: '\u{1F537}', symbols: null },
@@ -85,10 +102,38 @@ export function cardLabel(themeId, card) {
   return `${colour} ${name}`.trim()
 }
 
-/** Board size for the page's level (1..5) or a stored label: Easy 3x3, Medium 4x4, Hard and up 5x5. */
-export function gridSizeFor(difficulty) {
-  if (difficulty === 'easy' || difficulty === 1 || difficulty === '1') return 3
-  if (difficulty === 'medium' || difficulty === 2 || difficulty === '2') return 4
-  if (difficulty === 'hard' || Number(difficulty) >= 3) return 5
-  return 4
+// Boards per level (1..5): an even number of cards in a full rectangle, so no cell is ever left empty.
+// Easy 4x3 (6 pairs), Medium 4x4 (8), Hard 5x4 (10), Expert 6x5 (15), Master 6x6 (18). Fits the 8 colours x 6 symbols.
+const BOARDS = { 1: [4, 3], 2: [4, 4], 3: [5, 4], 4: [6, 5], 5: [6, 6] }
+const LABEL_LEVEL = { easy: 1, medium: 2, hard: 3, expert: 4, master: 5 }
+
+/** The page's level (1..5) or a stored label as 1..5; unknown -> Medium. */
+export function levelOf(difficulty) {
+  const n = LABEL_LEVEL[String(difficulty ?? '').toLowerCase()] ?? Number(difficulty)
+  if (!Number.isFinite(n) || n < 1) return 2
+  return Math.min(5, Math.round(n))
+}
+
+/** { cols, rows, pairs } for a level; cols >= rows (the board may be turned on a tall screen). */
+export function boardFor(difficulty) {
+  const [cols, rows] = BOARDS[levelOf(difficulty)]
+  return { cols, rows, pairs: (cols * rows) / 2 }
+}
+
+/** Countdown for a board: 15 seconds a pair (Easy 1:30 ... Master 4:30). */
+export function timerFor(pairs) {
+  const s = Math.max(60, pairs * 15)
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+/**
+ * Columns, rows and card size (px) that fit a box: the board turned whichever way gives bigger cards.
+ * width/height = room for the board, gap = px between cards.
+ */
+export function fitBoard({ cols, rows }, width, height, gap = 6, maxCell = 88, minCell = 34) {
+  const cell = (c, r) => Math.floor(Math.max(minCell, Math.min(maxCell, (width - gap * (c - 1)) / c, (height - gap * (r - 1)) / r)))
+  const wide = cell(cols, rows)
+  const tall = cell(rows, cols)
+  // Turn it only when that gives bigger cards (at the size cap both ways it stays wide)
+  return tall > wide ? { cols: rows, rows: cols, cell: tall } : { cols, rows, cell: wide }
 }
