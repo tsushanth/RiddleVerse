@@ -1,5 +1,15 @@
 # Deployed releases (Play)
 
+## 2026-12-23 03:02 UTC Web: quiz-web-frontend v136 (PR #363, main ac39bac)
+- v135 -> v136 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main ac39bac, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAGDF5YFP1KYHAKRTKJMQ0S0`. The deployed `web/` tree (96b57ec) equals origin/main's at ac39bac. Live bundle `index-Cto78IZm.js`. Frontend only. (v135 was deployed 1h30m earlier with no lock line or entry here; v136 carries everything on main up to ac39bac.)
+- #363, Color Shape Match (owner screenshot after #347): Easy 3x3 and Hard+ 5x5 had an odd cell count, so one cell was blank; purple shapes sat on the see-through purple face (about 1.3:1); matched, turned and face-down cards looked alike; Easy timer 1:00.
+  - Boards: Easy 4x3 (6 pairs), Medium 4x4 (8), Hard 5x4 (10), Expert 6x5 (15), Master 6x6 (18). The Android Color Shape Match is a different game (no grid), so no phone sizes to copy. Card size fits the box width and window height (above the phone bottom bar); the board turns tall when that gives bigger cards.
+  - Turned cards on a dark face `#0f172a` (all 8 colours >= 4.5:1, unit-tested). Turned now: amber ring + glow; matched: green ring + check badge; face down: purple back with a clear `?`.
+  - Timer 15 s a pair (1:30 ... 4:30); stable onTimeUp so flipping no longer restarts the 1 s tick. The board is dealt in the browser with no day-set/legacy calls (empty set, then a 404 every round).
+- **Checks:** frontend `npm test` 785/785. Local and live (v136) headless Chrome, fake browser-only Firebase user, POSTs and analytics blocked: 1280x800, 1920x1080, 390x844 x Easy..Master x Shapes/Animals/Space (theme switched to Sea mid-game), 15/15 full games to "Correct! +10 points", every board a full rectangle with an even count, fits without scrolling (phone: above the bottom nav), min shape/face contrast 4.51, matched/turned states set, theme switch keeps progress. Console errors were only the test's own blocked Firebase/analytics/`cdn-cgi/rum` requests. Screenshots and script: `~/Documents/reports/colorshape-1222/`.
+- **Known limit:** Master on a 390 px phone has 46 px cards (6 columns across); 1280x800 Master 57 px.
+- **Rollback:** `flyctl releases rollback 135 -a quiz-web-frontend`
+
 ## 2026-12-23 00:44 UTC Web: quiz-web-frontend v134 (PR #354, main e5b047d)
 - v133 -> v134 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main e5b047d, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAG5H1W66KK22ZTFV70CHZMC`. The deployed `web/` tree (a766fc5) equals origin/main's at e5b047d. Live bundle `index-CufGhgu9.js`. Frontend and backend generator (the generator is only used when new Image Questions rows are made).
 - #354, Image Questions (owner report: "what color is orange" gives the answer away; Left/Center/Right ambiguous).
