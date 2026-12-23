@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -181,14 +182,19 @@ private fun TubeView(
             val w = size.width
             val layerH = (size.height - 8f) / capacity
             val r = CornerRadius(w * 0.35f)
-            // liquid layers bottom -> top
-            for (k in layers.indices) {
-                val top = size.height - 4f - (k + 1) * layerH
-                drawRoundRect(
-                    SpatialPalette[layers[k] % SpatialPalette.size],
-                    Offset(4f, top + 1f), Size(w - 8f, layerH - 1f),
-                    if (k == 0) r else CornerRadius(2f)
-                )
+            // liquid layers bottom -> top, clipped to the inside of the tube so a full tube's top layer stays under the
+            // rounded top of the outline (it used to stick out as a square)
+            val inside = androidx.compose.ui.graphics.Path().apply {
+                addRoundRect(androidx.compose.ui.geometry.RoundRect(4f, 4f, w - 4f, size.height - 4f, CornerRadius(w * 0.35f - 2.5f)))
+            }
+            clipPath(inside) {
+                for (k in layers.indices) {
+                    val top = size.height - 4f - (k + 1) * layerH
+                    drawRect(
+                        SpatialPalette[layers[k] % SpatialPalette.size],
+                        Offset(4f, top + 1f), Size(w - 8f, layerH - 1f)
+                    )
+                }
             }
             drawRoundRect(
                 glow, Offset(1.5f, 1.5f), Size(w - 3f, size.height - 3f), r,
