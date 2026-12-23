@@ -63,8 +63,12 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
         }
         // "Enjoying RiddleVerse?" (RatingKit-Android :enjoy): feedback only, never decides whether Play's review card shows.
         com.kreativekoala.enjoy.Enjoy.init(this, com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), replyEmail = "support@kreativekoala.llc"))
+        // The ONE Enjoy listener (a second setEventListener call would replace it): app analytics plus the id-free
+        // daily counters (feedback/RatingCounters.kt, app_lifecycle.prompt_counters).
+        com.kreativekoala.riddleverse.feedback.RatingCounters.init(this)
         com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
             AnalyticsManager.getInstance()?.track(AnalyticsEvent(name, EnjoyPrompt.analyticsParams(params)))
+            com.kreativekoala.riddleverse.feedback.RatingCounters.onEnjoy(name, params)
         }
 
         // FirebaseInitProvider has already initialised the default app before Application.onCreate, so this is a no-op
