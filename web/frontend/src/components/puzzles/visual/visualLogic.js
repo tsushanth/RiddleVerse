@@ -18,6 +18,7 @@
 //     visualSource.js; tools/scene-points/ in the repo root rebuilds it).
 
 import { imageDistance } from './pictureGeometry.js'
+import { isGridCellName } from '../../../../../shared/imageGrid.mjs'
 
 export const VISUAL_TYPES = ['find_object', 'waldopuzzle', 'find_differences', 'imagequestion', 'imagematch']
 export const isVisualType = (type) => VISUAL_TYPES.includes(String(type || '').toLowerCase())
@@ -331,11 +332,13 @@ export function normalizeImageQuestion(puzzle) {
     const answer = str(it?.answer, str(it?.correctAnswer))
     const options = (Array.isArray(it?.options) ? it.options : []).map((o) => String(o ?? '').trim()).filter(Boolean)
     if (!text || !answer || options.length < 2 || !options.some((o) => sameAnswer(o, answer))) continue
-    questions.push({ id: String(it.id ?? i + 1), question: text, answer, options, hint: str(it.hint) })
+    const kind = String(it?.type ?? '').toLowerCase() === 'location' || isGridCellName(answer) ? 'location' : String(it?.type ?? 'other').toLowerCase()
+    questions.push({ id: String(it.id ?? i + 1), question: text, answer, options, hint: str(it.hint), kind })
   }
   if (!questions.length) return null
   return {
     type: 'imagequestion',
+    hasPositionQuestion: questions.some((x) => x.kind === 'location'),   // turns the 3x3 grid overlay on by default
     imageUrl: q.imageUrl,
     theme: str(q.theme, 'Image Questions'),
     timeLimit: seconds(q.timeLimit, 120000),
