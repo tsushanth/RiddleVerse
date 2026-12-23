@@ -24,7 +24,8 @@ const APP_SCOPED_CHANNEL_TYPES = new Set(['deeplink_open', 'telegram_cta', ...PU
 // Tutorial / rules screens (Android): tutorial_shown when one opens, tutorial_dismissed when it closes. `channel` = where it
 // opened (start, daily, in_game, help) on tutorial_shown, and how it closed (done, skip) on tutorial_dismissed;
 // duration_ms on tutorial_dismissed = time it was open.
-export const TUTORIAL_EVENT_TYPES = new Set(['tutorial_shown', 'tutorial_dismissed']);
+// ai_solve_video_opened (Android 210): "Watch AI solve it" tapped; channel = where (tutorial or help).
+export const TUTORIAL_EVENT_TYPES = new Set(['tutorial_shown', 'tutorial_dismissed', 'ai_solve_video_opened']);
 export const EVENT_TYPES = new Set(['start', 'complete', 'fail', 'abandon', 'hint', 'undo', 'error', 'funnel', 'app_open', 'daily_solved', ...WEB_PLAY_EVENT_TYPES, ...CHANNEL_EVENT_TYPES, ...TUTORIAL_EVENT_TYPES]);
 const CHANNEL_RE = /^[a-z0-9_]{1,24}$/;
 // Install-funnel events (no puzzle): puzzle_type is the fixed placeholder 'app'; they carry funnelStep / daysSinceInstall only.
