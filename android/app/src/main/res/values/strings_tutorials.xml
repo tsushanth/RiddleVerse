@@ -41,4 +41,30 @@
     <string name="tut_crowns_s4_body">The orange area lies entirely in the top row, so the top row\'s crown must be orange. After each crown, mark X on its row, its column, its colour and the squares around it. Then look for a row, column or colour with only one square left.</string>
     <string name="tut_crowns_s5_title">Hints and score</string>
     <string name="tut_crowns_s5_body">Hint places a correct crown, or removes a wrong one. You score %1$d points for each row of the board, minus %2$d for each hint. A %3$d×%3$d board solved without hints scores %4$d and earns 3 stars.</string>
+    <!-- Math / Trivia / Story Puzzle step tutorials (tutorials/MultipleChoiceTutorials.kt). -->
+    <string name="tut_math_s1_title">A maths problem, four answers</string>
+    <string name="tut_math_s1_body">Each question is a maths problem with four possible answers, and only one is right. Easy uses whole-number sums and short word problems; Medium adds fractions, decimals and simple algebra; Hard has equations, geometry and statistics.</string>
+    <string name="tut_math_question">What is %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Work it out first</string>
+    <string name="tut_math_s2_body">Solve it before you look at the answers: add the tens (%1$d), then the ones (%2$d), and put them together. The answer is %3$s, so tap %3$s.</string>
+    <string name="tut_trivia_s1_title">Test what you know</string>
+    <string name="tut_trivia_s1_body">Each question is a general-knowledge question about history, science, geography, books and more, with four possible answers. Harder levels ask about less well-known facts.</string>
+    <string name="tut_trivia_question">What is the largest planet in our solar system?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Earth</string>
+    <string name="tut_trivia_opt_neptune">Neptune</string>
+    <string name="tut_trivia_s2_title">Rule out wrong answers</string>
+    <string name="tut_trivia_s2_body">Not sure? Cross off what you know is wrong. Earth is far too small, and Neptune is smaller than Saturn. Saturn is huge, but Jupiter is even bigger, so tap Jupiter. Still stuck? Hint shows a clue, such as: This planet is known for its Great Red Spot.</string>
+    <string name="tut_story_s1_title">Read the whole story</string>
+    <string name="tut_story_s1_body">Each question is a short story with a puzzle at the end and four possible answers. Everything you need is in the story, so read every line before you look at the answers.</string>
+    <string name="tut_story_question">Mia has %1$d stickers. She gives %2$d to her friend Leo, then buys twice as many as she gave away. How many stickers does Mia have now?</string>
+    <string name="tut_story_s2_title">Follow the clues in order</string>
+    <string name="tut_story_s2_body">Take one sentence at a time. After giving some away: %1$d − %2$d = %3$d. Twice as many as she gave away is %4$d. Then %3$d + %4$d = %5$d, so tap %5$d.</string>
+    <string name="tut_mc_tap_title">Your first tap is your answer</string>
+    <string name="tut_mc_tap_body">There is no Check button: the answer you tap is final, so be sure first. A right answer turns green with a tick, a wrong one turns red with a cross, and then the next question comes.</string>
+    <string name="tut_mc_right_example">Right answer</string>
+    <string name="tut_mc_wrong_example">Wrong answer</string>
+    <string name="tut_mc_score_title">Timer, hint and score</string>
+    <string name="tut_mc_score_body">Each question has a %1$d-second timer. A right answer earns %2$d points on Easy, %3$d on Medium and %4$d on Hard, plus a speed bonus (biggest within %5$d seconds, none after %6$d) and a streak bonus from %7$d right answers in a row. A wrong answer scores nothing and ends your streak. Hint shows a clue for free. Example: a right Easy answer after %8$d seconds earns %9$d points.</string>
 </resources>

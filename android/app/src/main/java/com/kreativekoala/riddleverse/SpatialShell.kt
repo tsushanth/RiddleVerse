@@ -76,7 +76,10 @@ fun SpatialGameShell(
     // How to play: the same content as the first-run tutorial, over the game (the game's state stays as it is).
     // It also opens by itself on the first game of a type whose tutorial was never seen, whatever the entry point
     // (start screen, daily, Home cards, queues); closing it marks the tutorial seen.
-    val help = rememberSpatialTutorialContent(args.type)
+    // Games with a step tutorial (Crowns) get it from StepTutorialGate: that gate shows it on first open and its
+    // "?" reopens it, so the shell's own dialog and auto-open stay off there (one help entry per game).
+    val stepHelp = LocalTutorialHelp.current
+    val help = if (stepHelp != null) null else rememberSpatialTutorialContent(args.type)
     val helpCtx = androidx.compose.ui.platform.LocalContext.current
     var showHelp by androidx.compose.runtime.saveable.rememberSaveable(args.type) { mutableStateOf(false) }
     LaunchedEffect(args.type) {
@@ -113,8 +116,8 @@ fun SpatialGameShell(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            if (help != null) {
-                IconButton(onClick = { showHelp = true }, modifier = Modifier.size(48.dp)) {
+            if (stepHelp != null || help != null) {
+                IconButton(onClick = { if (stepHelp != null) stepHelp() else showHelp = true }, modifier = Modifier.size(48.dp)) {
                     Icon(Icons.AutoMirrored.Outlined.HelpOutline, contentDescription = helpLabel)
                 }
             }
@@ -123,7 +126,6 @@ fun SpatialGameShell(
                 modifier = Modifier.padding(end = 12.dp).semantics { contentDescription = status },
                 maxLines = 1
             )
-            TutorialHelpButton() // "?" only for games with a step tutorial (LocalTutorialHelp)
         }
     }
 

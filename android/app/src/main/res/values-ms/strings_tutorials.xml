@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Kawasan oren terletak sepenuhnya di baris atas, jadi mahkota baris atas mesti oren. Selepas setiap mahkota, tandakan X pada barisnya, lajurnya, warnanya dan petak di sekelilingnya. Kemudian cari baris, lajur atau warna dengan hanya satu petak yang tinggal.</string>
     <string name="tut_crowns_s5_title">Petunjuk dan skor</string>
     <string name="tut_crowns_s5_body">Petunjuk meletakkan mahkota yang betul atau mengeluarkan mahkota yang salah. Anda mendapat %1$d mata untuk setiap baris papan, tolak %2$d untuk setiap petunjuk. Papan %3$d×%3$d yang diselesaikan tanpa petunjuk mendapat %4$d mata dan 3 bintang.</string>
+    <string name="tut_math_s1_title">Masalah matematik, empat jawapan</string>
+    <string name="tut_math_s1_body">Setiap soalan ialah masalah matematik dengan empat jawapan yang mungkin, dan hanya satu yang betul. Mudah merangkumi hasil tambah nombor bulat dan masalah perkataan ringkas. Sederhana menambah pecahan, perpuluhan dan algebra mudah. Sukar mempunyai persamaan, geometri dan statistik.</string>
+    <string name="tut_math_question">Berapakah %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Selesaikan dahulu</string>
+    <string name="tut_math_s2_body">Selesaikan sebelum anda lihat jawapan: tambahkan puluhan (%1$d), kemudian unit (%2$d), dan gabungkannya. Jawapannya ialah %3$s, jadi ketik %3$s.</string>
+    <string name="tut_trivia_s1_title">Uji apa yang anda tahu</string>
+    <string name="tut_trivia_s1_body">Setiap soalan ialah soalan pengetahuan am tentang sejarah, sains, geografi, buku dan lain-lain, dengan empat jawapan yang mungkin. Tahap yang lebih sukar bertanya tentang fakta yang kurang diketahui.</string>
+    <string name="tut_trivia_question">Apakah planet terbesar dalam sistem suria kita?</string>
+    <string name="tut_trivia_opt_jupiter">Musytari</string>
+    <string name="tut_trivia_opt_saturn">Zuhal</string>
+    <string name="tut_trivia_opt_earth">Bumi</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Ketepikan jawapan yang salah</string>
+    <string name="tut_trivia_s2_body">Tidak pasti? Pangkah apa yang anda tahu salah. Bumi terlalu kecil, dan Neptun lebih kecil daripada Zuhal. Zuhal sangat besar, tetapi Musytari lebih besar lagi, jadi ketik Musytari. Masih buntu? Petunjuk memaparkan klu, contohnya: Planet ini terkenal dengan Bintik Merah Besarnya.</string>
+    <string name="tut_story_s1_title">Baca keseluruhan cerita</string>
+    <string name="tut_story_s1_body">Setiap soalan ialah cerita pendek dengan teka-teki di hujungnya dan empat jawapan yang mungkin. Semua yang anda perlukan ada dalam cerita, jadi baca setiap baris sebelum anda lihat jawapan.</string>
+    <string name="tut_story_question">Mia mempunyai %1$d pelekat. Dia memberikan %2$d kepada rakannya Leo, kemudian membeli dua kali ganda daripada jumlah yang diberikannya. Berapakah jumlah pelekat Mia sekarang?</string>
+    <string name="tut_story_s2_title">Ikuti petunjuk mengikut urutan</string>
+    <string name="tut_story_s2_body">Ambil satu ayat pada satu masa. Selepas memberikan sebahagian: %1$d − %2$d = %3$d. Dua kali ganda yang diberikannya ialah %4$d. Kemudian %3$d + %4$d = %5$d, jadi ketik %5$d.</string>
+    <string name="tut_mc_tap_title">Ketikan pertama anda ialah jawapan anda</string>
+    <string name="tut_mc_tap_body">Tiada butang Semak: jawapan yang anda ketik adalah muktamad, jadi pastikan dahulu. Jawapan betul bertukar hijau dengan tanda betul, jawapan salah bertukar merah dengan tanda silang, dan kemudian soalan seterusnya muncul.</string>
+    <string name="tut_mc_right_example">Jawapan betul</string>
+    <string name="tut_mc_wrong_example">Jawapan salah</string>
+    <string name="tut_mc_score_title">Pemasa, petunjuk dan skor</string>
+    <string name="tut_mc_score_body">Setiap soalan mempunyai pemasa %1$d saat. Jawapan betul memperoleh %2$d mata pada tahap Mudah, %3$d pada Sederhana dan %4$d pada Sukar, serta bonus kelajuan (paling tinggi dalam %5$d saat pertama, tiada selepas %6$d saat) dan bonus rentetan daripada %7$d jawapan betul berturut-turut. Jawapan salah tidak memperoleh mata dan menamatkan rentetan anda. Petunjuk menunjukkan klu secara percuma. Contoh: jawapan betul pada tahap Mudah selepas %8$d saat memperoleh %9$d mata.</string>
 </resources>

@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Der orange Bereich liegt komplett in der obersten Zeile, also muss die Krone dieser Zeile orange sein. Markiere nach jeder Krone ein X in ihrer Zeile, ihrer Spalte, ihrer Farbe und den umliegenden Feldern. Suche dann nach einer Zeile, Spalte oder Farbe mit nur noch einem freien Feld.</string>
     <string name="tut_crowns_s5_title">Tipps und Punktzahl</string>
     <string name="tut_crowns_s5_body">Der Tipp setzt eine richtige Krone oder entfernt eine falsche. Du erhältst %1$d Punkte für jede Zeile des Spielfelds, minus %2$d pro Tipp. Ein %3$d×%3$d-Spielfeld ohne Tipps gelöst ergibt %4$d Punkte und 3 Sterne.</string>
+    <string name="tut_math_s1_title">Eine Mathe-Aufgabe, vier Antworten</string>
+    <string name="tut_math_s1_body">Jede Frage ist eine Mathe-Aufgabe mit vier möglichen Antworten, und nur eine ist richtig. Leicht nutzt ganze Zahlen und kurze Textaufgaben, Mittel kommt mit Brüchen, Dezimalzahlen und einfacher Algebra dazu, und Schwer hat Gleichungen, Geometrie und Statistik.</string>
+    <string name="tut_math_question">Was ist %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Rechne zuerst aus</string>
+    <string name="tut_math_s2_body">Löse die Aufgabe, bevor du dir die Antworten ansiehst: Addiere zuerst die Zehner (%1$d), dann die Einer (%2$d), und setze sie zusammen. Die Antwort ist %3$s, also tippe auf %3$s.</string>
+    <string name="tut_trivia_s1_title">Teste dein Wissen</string>
+    <string name="tut_trivia_s1_body">Jede Frage ist eine Allgemeinwissensfrage zu Geschichte, Wissenschaft, Geografie, Büchern und mehr, mit vier möglichen Antworten. Höhere Stufen fragen nach weniger bekannten Fakten.</string>
+    <string name="tut_trivia_question">Was ist der größte Planet in unserem Sonnensystem?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Erde</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Falsche Antworten ausschließen</string>
+    <string name="tut_trivia_s2_body">Unsicher? Streiche durch, was du als falsch kennst. Die Erde ist viel zu klein, und Neptun ist kleiner als Saturn. Saturn ist riesig, aber Jupiter ist noch größer, also tippe auf Jupiter. Immer noch unsicher? Der Tipp zeigt dir einen Hinweis, zum Beispiel: Dieser Planet ist für seinen Großen Roten Fleck bekannt.</string>
+    <string name="tut_story_s1_title">Lies die ganze Geschichte</string>
+    <string name="tut_story_s1_body">Jede Frage ist eine kurze Geschichte mit einem Rätsel am Ende und vier möglichen Antworten. Alles, was du brauchst, steht in der Geschichte, also lies jede Zeile, bevor du dir die Antworten ansiehst.</string>
+    <string name="tut_story_question">Mia hat %1$d Sticker. Sie gibt %2$d davon an ihren Freund Leo ab und kauft dann doppelt so viele, wie sie verschenkt hat. Wie viele Sticker hat Mia jetzt?</string>
+    <string name="tut_story_s2_title">Folge den Hinweisen der Reihe nach</string>
+    <string name="tut_story_s2_body">Nimm immer einen Satz nach dem anderen. Nachdem sie einige abgegeben hat: %1$d − %2$d = %3$d. Doppelt so viele, wie sie abgegeben hat, sind %4$d. Dann ist %3$d + %4$d = %5$d, also tippe auf %5$d.</string>
+    <string name="tut_mc_tap_title">Deine erste Antwort ist endgültig</string>
+    <string name="tut_mc_tap_body">Es gibt keinen Prüfen-Button: Die Antwort, die du antippst, ist endgültig, also sei dir zuerst sicher. Eine richtige Antwort wird grün mit einem Häkchen, eine falsche wird rot mit einem Kreuz, und dann kommt die nächste Frage.</string>
+    <string name="tut_mc_right_example">Richtige Antwort</string>
+    <string name="tut_mc_wrong_example">Falsche Antwort</string>
+    <string name="tut_mc_score_title">Timer, Tipp und Punkte</string>
+    <string name="tut_mc_score_body">Jede Frage hat einen Timer von %1$d Sekunden. Eine richtige Antwort bringt auf Leicht %2$d Punkte, auf Mittel %3$d und auf Schwer %4$d, plus einen Geschwindigkeitsbonus (am höchsten innerhalb von %5$d Sekunden, keiner nach %6$d) und einen Serienbonus ab %7$d richtigen Antworten hintereinander. Eine falsche Antwort bringt keine Punkte und beendet deine Serie. Der Tipp zeigt kostenlos einen Hinweis. Beispiel: Eine richtige Antwort auf Leicht nach %8$d Sekunden bringt %9$d Punkte.</string>
 </resources>

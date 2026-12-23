@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Oranžinė sritis visa yra viršutinėje eilutėje, todėl viršutinės eilutės karūna turi būti oranžinė. Po kiekvienos karūnos pažymėk X jos eilutėje, stulpelyje, spalvoje ir aplink esančiuose langeliuose. Tada ieškok eilutės, stulpelio ar spalvos, kurioje liko tik vienas langelis.</string>
     <string name="tut_crowns_s5_title">Užuominos ir taškai</string>
     <string name="tut_crowns_s5_body">Užuomina padeda teisingą karūną arba pašalina neteisingą. Už kiekvieną lentos eilutę gauni %1$d taškų, o už kiekvieną užuominą atimama %2$d. Lenta %3$d×%3$d, išspręsta be užuominų, surenka %4$d taškų ir įgyja 3 žvaigždutes.</string>
+    <string name="tut_math_s1_title">Matematikos uždavinys, keturi atsakymai</string>
+    <string name="tut_math_s1_body">Kiekvienas klausimas – matematikos uždavinys su keturiais galimais atsakymais, iš kurių teisingas tik vienas. Lengvame lygyje yra sveikųjų skaičių sumos ir trumpi tekstiniai uždaviniai; vidutiniame pridedami trupmenos, dešimtainiai skaičiai ir paprasta algebra; sunkiame – lygtys, geometrija ir statistika.</string>
+    <string name="tut_math_question">Kiek yra %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Pirmiausia išspręskite</string>
+    <string name="tut_math_s2_body">Išspręskite prieš žiūrėdami atsakymus: sudėkite dešimtis (%1$d), tada vienetus (%2$d) ir sujunkite. Atsakymas yra %3$s, todėl spustelėkite %3$s.</string>
+    <string name="tut_trivia_s1_title">Patikrinkite savo žinias</string>
+    <string name="tut_trivia_s1_body">Kiekvienas klausimas – bendrųjų žinių klausimas apie istoriją, mokslą, geografiją, knygas ir kt., su keturiais galimais atsakymais. Sunkesniuose lygiuose klausiama apie menkiau žinomus faktus.</string>
+    <string name="tut_trivia_question">Kuri yra didžiausia planeta mūsų Saulės sistemoje?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiteris</string>
+    <string name="tut_trivia_opt_saturn">Saturnas</string>
+    <string name="tut_trivia_opt_earth">Žemė</string>
+    <string name="tut_trivia_opt_neptune">Neptūnas</string>
+    <string name="tut_trivia_s2_title">Atmeskite neteisingus atsakymus</string>
+    <string name="tut_trivia_s2_body">Nesate tikri? Išbraukite tai, ką žinote, kad neteisinga. Žemė per maža, o Neptūnas mažesnis už Saturną. Saturnas didelis, bet Jupiteris dar didesnis, todėl spustelėkite Jupiterį. Vis dar strigote? Užuomina parodo patarimą, pavyzdžiui: ši planeta garsėja savo Didžiąja Raudonąja dėme.</string>
+    <string name="tut_story_s1_title">Perskaitykite visą istoriją</string>
+    <string name="tut_story_s1_body">Kiekvienas klausimas – trumpa istorija su galvosūkiu pabaigoje ir keturiais galimais atsakymais. Viskas, ko reikia, yra istorijoje, todėl perskaitykite kiekvieną eilutę prieš žiūrėdami atsakymus.</string>
+    <string name="tut_story_question">Mia turi %1$d lipdukų. Ji atiduoda %2$d draugei Leo, tada nusiperka du kartus tiek, kiek atidavė. Kiek lipdukų dabar turi Mia?</string>
+    <string name="tut_story_s2_title">Sekite užuominas tvarka</string>
+    <string name="tut_story_s2_body">Skaitykite po vieną sakinį. Atidavus dalį: %1$d − %2$d = %3$d. Du kartus tiek, kiek atidavė, yra %4$d. Tada %3$d + %4$d = %5$d, todėl spustelėkite %5$d.</string>
+    <string name="tut_mc_tap_title">Pirmasis palietimas – jūsų atsakymas</string>
+    <string name="tut_mc_tap_body">Patvirtinimo mygtuko nėra: atsakymas, kurį spustelėsite, yra galutinis, todėl pirmiausia įsitikinkite. Teisingas atsakymas nusidažo žaliai su varnele, neteisingas – raudonai su kryželiu, tada pasirodo kitas klausimas.</string>
+    <string name="tut_mc_right_example">Teisingas atsakymas</string>
+    <string name="tut_mc_wrong_example">Neteisingas atsakymas</string>
+    <string name="tut_mc_score_title">Laikmatis, užuomina ir taškai</string>
+    <string name="tut_mc_score_body">Kiekvienam klausimui skirta %1$d sekundžių. Teisingas atsakymas duoda %2$d taškų lengvame lygyje, %3$d vidutiniame ir %4$d sunkiame, plius greičio premiją (didžiausią per %5$d sekundes, jokios po %6$d sekundžių) ir serijos premiją nuo %7$d teisingų atsakymų iš eilės. Neteisingas atsakymas taškų neduoda ir nutraukia seriją. Užuomina nemokamai parodo patarimą. Pavyzdys: teisingas lengvo lygio atsakymas po %8$d sekundžių duoda %9$d taškus.</string>
 </resources>

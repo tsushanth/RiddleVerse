@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">La zona naranja está por completo en la fila superior, así que la corona de la fila superior debe ser naranja. Tras cada corona, marca con una X su fila, su columna, su color y las casillas de alrededor. Luego busca una fila, columna o color con una sola casilla libre.</string>
     <string name="tut_crowns_s5_title">Pistas y puntuación</string>
     <string name="tut_crowns_s5_body">Pista coloca una corona correcta o quita una incorrecta. Obtienes %1$d puntos por cada fila del tablero, menos %2$d por cada pista. Un tablero de %3$d×%3$d resuelto sin pistas puntúa %4$d y gana 3 estrellas.</string>
+    <string name="tut_math_s1_title">Un problema de matemáticas, cuatro respuestas</string>
+    <string name="tut_math_s1_body">Cada pregunta es un problema de matemáticas con cuatro respuestas posibles, y solo una es correcta. Fácil usa sumas de números enteros y problemas cortos; Medio añade fracciones, decimales y álgebra sencilla; Difícil incluye ecuaciones, geometría y estadística.</string>
+    <string name="tut_math_question">¿Cuánto es %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Resuélvelo primero</string>
+    <string name="tut_math_s2_body">Resuélvelo antes de mirar las respuestas: suma las decenas (%1$d), luego las unidades (%2$d), y junta los resultados. La respuesta es %3$s, así que toca %3$s.</string>
+    <string name="tut_trivia_s1_title">Pon a prueba lo que sabes</string>
+    <string name="tut_trivia_s1_body">Cada pregunta es de cultura general sobre historia, ciencia, geografía, libros y más, con cuatro respuestas posibles. Los niveles más difíciles preguntan por datos menos conocidos.</string>
+    <string name="tut_trivia_question">¿Cuál es el planeta más grande de nuestro sistema solar?</string>
+    <string name="tut_trivia_opt_jupiter">Júpiter</string>
+    <string name="tut_trivia_opt_saturn">Saturno</string>
+    <string name="tut_trivia_opt_earth">Tierra</string>
+    <string name="tut_trivia_opt_neptune">Neptuno</string>
+    <string name="tut_trivia_s2_title">Descarta respuestas incorrectas</string>
+    <string name="tut_trivia_s2_body">¿No estás seguro? Tacha lo que sabes que es incorrecto. La Tierra es demasiado pequeña, y Neptuno es más pequeño que Saturno. Saturno es enorme, pero Júpiter es aún más grande, así que toca Júpiter. ¿Sigues atascado? Pista muestra una pista, como: Este planeta es conocido por su Gran Mancha Roja.</string>
+    <string name="tut_story_s1_title">Lee la historia completa</string>
+    <string name="tut_story_s1_body">Cada pregunta es una historia corta con un acertijo al final y cuatro respuestas posibles. Todo lo que necesitas está en la historia, así que lee cada línea antes de mirar las respuestas.</string>
+    <string name="tut_story_question">Mia tiene %1$d pegatinas. Le da %2$d a su amigo Leo y luego compra el doble de las que regaló. ¿Cuántas pegatinas tiene Mia ahora?</string>
+    <string name="tut_story_s2_title">Sigue las pistas en orden</string>
+    <string name="tut_story_s2_body">Lee una frase cada vez. Después de regalar algunas: %1$d − %2$d = %3$d. El doble de las que regaló es %4$d. Luego %3$d + %4$d = %5$d, así que toca %5$d.</string>
+    <string name="tut_mc_tap_title">Tu primer toque es tu respuesta</string>
+    <string name="tut_mc_tap_body">No hay botón de Comprobar: la respuesta que tocas es definitiva, así que asegúrate primero. Una respuesta correcta se vuelve verde con un tick, una incorrecta se vuelve roja con una cruz, y entonces llega la siguiente pregunta.</string>
+    <string name="tut_mc_right_example">Respuesta correcta</string>
+    <string name="tut_mc_wrong_example">Respuesta incorrecta</string>
+    <string name="tut_mc_score_title">Temporizador, pista y puntuación</string>
+    <string name="tut_mc_score_body">Cada pregunta tiene un temporizador de %1$d segundos. Una respuesta correcta da %2$d puntos en Fácil, %3$d en Medio y %4$d en Difícil, más un bonus de velocidad (máximo dentro de %5$d segundos, ninguno después de %6$d) y un bonus de racha por %7$d respuestas correctas seguidas. Una respuesta incorrecta no suma nada y rompe tu racha. Pista muestra una pista gratis. Ejemplo: una respuesta correcta en Fácil después de %8$d segundos da %9$d puntos.</string>
 </resources>

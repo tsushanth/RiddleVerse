@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Vùng màu cam nằm hoàn toàn ở hàng trên cùng, nên vương miện ở hàng trên cùng phải là màu cam. Sau mỗi vương miện, đánh dấu X lên hàng, cột, màu của nó và các ô xung quanh. Sau đó tìm một hàng, cột hoặc màu chỉ còn một ô.</string>
     <string name="tut_crowns_s5_title">Gợi ý và điểm</string>
     <string name="tut_crowns_s5_body">Gợi ý đặt một vương miện đúng, hoặc gỡ một vương miện sai. Bạn được %1$d điểm cho mỗi hàng của bảng, trừ %2$d cho mỗi gợi ý. Bảng %3$d×%3$d giải được không dùng gợi ý sẽ được %4$d điểm và 3 sao.</string>
+    <string name="tut_math_s1_title">Một bài toán, bốn đáp án</string>
+    <string name="tut_math_s1_body">Mỗi câu hỏi là một bài toán với bốn đáp án, và chỉ một đáp án đúng. Mức Dễ dùng phép cộng số nguyên và bài toán đố ngắn; mức Trung bình thêm phân số, số thập phân và đại số đơn giản; mức Khó có phương trình, hình học và thống kê.</string>
+    <string name="tut_math_question">%1$d + %2$d bằng bao nhiêu?</string>
+    <string name="tut_math_s2_title">Tính trước đã</string>
+    <string name="tut_math_s2_body">Hãy giải trước khi xem đáp án: cộng hàng chục (%1$d), rồi cộng hàng đơn vị (%2$d), và ghép lại. Đáp án là %3$s, nên hãy chạm vào %3$s.</string>
+    <string name="tut_trivia_s1_title">Thử kiến thức của bạn</string>
+    <string name="tut_trivia_s1_body">Mỗi câu hỏi là câu hỏi kiến thức chung về lịch sử, khoa học, địa lý, sách và nhiều chủ đề khác, với bốn đáp án. Các cấp độ khó hơn hỏi về những sự kiện ít người biết hơn.</string>
+    <string name="tut_trivia_question">Hành tinh lớn nhất trong Hệ Mặt Trời của chúng ta là gì?</string>
+    <string name="tut_trivia_opt_jupiter">Sao Mộc</string>
+    <string name="tut_trivia_opt_saturn">Sao Thổ</string>
+    <string name="tut_trivia_opt_earth">Trái Đất</string>
+    <string name="tut_trivia_opt_neptune">Sao Hải Vương</string>
+    <string name="tut_trivia_s2_title">Loại trừ đáp án sai</string>
+    <string name="tut_trivia_s2_body">Không chắc à? Gạch bỏ những gì bạn biết là sai. Trái Đất quá nhỏ, còn Sao Hải Vương nhỏ hơn Sao Thổ. Sao Thổ rất lớn, nhưng Sao Mộc còn lớn hơn nữa, nên hãy chạm vào Sao Mộc. Vẫn bí? Gợi ý sẽ hiện một manh mối, chẳng hạn: Hành tinh này nổi tiếng với Vết Đỏ Lớn.</string>
+    <string name="tut_story_s1_title">Đọc toàn bộ câu chuyện</string>
+    <string name="tut_story_s1_body">Mỗi câu hỏi là một câu chuyện ngắn với một câu đố ở cuối và bốn đáp án. Mọi thứ bạn cần đều có trong câu chuyện, nên hãy đọc từng dòng trước khi xem đáp án.</string>
+    <string name="tut_story_question">Mia có %1$d miếng dán. Cô ấy tặng %2$d miếng cho bạn Leo, rồi mua thêm số lượng gấp đôi số đã tặng. Hiện giờ Mia có bao nhiêu miếng dán?</string>
+    <string name="tut_story_s2_title">Làm theo từng bước</string>
+    <string name="tut_story_s2_body">Đọc từng câu một. Sau khi tặng đi: %1$d − %2$d = %3$d. Gấp đôi số đã tặng là %4$d. Rồi %3$d + %4$d = %5$d, nên hãy chạm vào %5$d.</string>
+    <string name="tut_mc_tap_title">Lần chạm đầu tiên là đáp án của bạn</string>
+    <string name="tut_mc_tap_body">Không có nút Kiểm tra: đáp án bạn chạm vào là quyết định cuối cùng, nên hãy chắc chắn trước. Đáp án đúng sẽ chuyển xanh kèm dấu tích, đáp án sai chuyển đỏ kèm dấu X, rồi câu tiếp theo sẽ hiện ra.</string>
+    <string name="tut_mc_right_example">Đáp án đúng</string>
+    <string name="tut_mc_wrong_example">Đáp án sai</string>
+    <string name="tut_mc_score_title">Đồng hồ, gợi ý và điểm</string>
+    <string name="tut_mc_score_body">Mỗi câu hỏi có đồng hồ đếm %1$d giây. Đáp án đúng được %2$d điểm ở mức Dễ, %3$d điểm ở mức Trung bình và %4$d điểm ở mức Khó, cộng thêm thưởng tốc độ (cao nhất trong %5$d giây đầu, không có sau %6$d giây) và thưởng chuỗi khi trả lời đúng liên tiếp từ %7$d câu. Đáp án sai không được điểm và làm mất chuỗi. Gợi ý hiện manh mối miễn phí. Ví dụ: đáp án đúng ở mức Dễ sau %8$d giây được %9$d điểm.</string>
 </resources>

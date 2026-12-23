@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Oranžno območje leži v celoti v zgornji vrstici, zato mora biti kruna v zgornji vrstici oranžna. Po vsaki kruni označi X v njeni vrstici, stolpcu, barvi in okoliških poljih. Nato poišči vrstico, stolpec ali barvo, v kateri je ostalo samo eno polje.</string>
     <string name="tut_crowns_s5_title">Namigi in točke</string>
     <string name="tut_crowns_s5_body">Namig postavi pravilno krono ali odstrani napačno. Za vsako vrstico plošče dobiš %1$d točk, za vsak namig se odšteje %2$d. Plošča %3$d×%3$d, rešena brez namigov, prinese %4$d točk in 3 zvezdice.</string>
+    <string name="tut_math_s1_title">Matematična naloga, štirje odgovori</string>
+    <string name="tut_math_s1_body">Vsako vprašanje je matematična naloga s štirimi možnimi odgovori, pri čemer je pravilen samo eden. Lahka stopnja uporablja cela števila in kratke besedilne naloge; Srednja doda ulomke, decimalna števila in preprosto algebro; Težka vključuje enačbe, geometrijo in statistiko.</string>
+    <string name="tut_math_question">Koliko je %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Najprej izračunaj</string>
+    <string name="tut_math_s2_body">Reši nalogo, preden pogledaš odgovore: seštej desetice (%1$d), nato enice (%2$d) in ju združi. Odgovor je %3$s, zato se dotakni %3$s.</string>
+    <string name="tut_trivia_s1_title">Preizkusi svoje znanje</string>
+    <string name="tut_trivia_s1_body">Vsako vprašanje je iz splošnega znanja o zgodovini, znanosti, geografiji, knjigah in drugem, s štirimi možnimi odgovori. Težje stopnje sprašujejo o manj znanih dejstvih.</string>
+    <string name="tut_trivia_question">Kateri je največji planet v Sončevem sistemu?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Zemlja</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Izloči napačne odgovore</string>
+    <string name="tut_trivia_s2_body">Nisi prepričan? Prečrtaj tisto, za kar veš, da je napačno. Zemlja je preveč majhna, Neptun pa je manjši od Saturna. Saturn je ogromen, Jupiter pa je še večji, zato se dotakni Jupitra. Še vedno ne veš? Gumb Namig prikaže namig, na primer: Ta planet je znan po svoji Veliki rdeči pegi.</string>
+    <string name="tut_story_s1_title">Preberi celotno zgodbo</string>
+    <string name="tut_story_s1_body">Vsako vprašanje je kratka zgodba z uganko na koncu in štirimi možnimi odgovori. Vse, kar potrebuješ, je v zgodbi, zato preberi vsako vrstico, preden pogledaš odgovore.</string>
+    <string name="tut_story_question">Mia ima %1$d nalepk. %2$d jih da svojemu prijatelju Leu, nato kupi dvakrat toliko, kolikor jih je dala. Koliko nalepk ima Mia zdaj?</string>
+    <string name="tut_story_s2_title">Sledi namigom po vrsti</string>
+    <string name="tut_story_s2_body">Preberi en stavek naenkrat. Po tem, ko nekaj odda: %1$d − %2$d = %3$d. Dvakrat toliko, kolikor jih je dala, je %4$d. Nato %3$d + %4$d = %5$d, zato se dotakni %5$d.</string>
+    <string name="tut_mc_tap_title">Prvi dotik je tvoj odgovor</string>
+    <string name="tut_mc_tap_body">Gumba Preveri ni: odgovor, na katerega se dotakneš, je dokončen, zato se prej prepričaj. Pravilen odgovor postane zelen s kljukico, napačen pa rdeč s križcem, nato sledi naslednje vprašanje.</string>
+    <string name="tut_mc_right_example">Pravilen odgovor</string>
+    <string name="tut_mc_wrong_example">Napačen odgovor</string>
+    <string name="tut_mc_score_title">Časovnik, namig in točke</string>
+    <string name="tut_mc_score_body">Vsako vprašanje ima časovnik %1$d sekund. Pravilen odgovor na lahki stopnji prinese %2$d točk, na srednji %3$d in na težki %4$d, plus bonus za hitrost (največji v %5$d sekundah, nobenega po %6$d sekundah) in bonus za niz %7$d pravilnih odgovorov zapored. Napačen odgovor ne prinese točk in prekine niz. Namig je brezplačen. Primer: pravilen odgovor na lahki stopnji po %8$d sekundah prinese %9$d točk.</string>
 </resources>

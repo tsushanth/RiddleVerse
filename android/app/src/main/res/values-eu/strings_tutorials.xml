@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Laranja eremua goiko errenkada osoan dago, beraz goiko errenkadako koroak laranja izan behar du. Koroa bakoitzaren ondoren, markatu X bat bere errenkadan, zutabean, kolorean eta inguruko laukietan. Ondoren, bilatu lauki bakarra geratzen den errenkada, zutabe edo kolorea.</string>
     <string name="tut_crowns_s5_title">Pistak eta puntuazioa</string>
     <string name="tut_crowns_s5_body">Pista botoiak koroa zuzena jartzen du edo okerra kentzen du. Taulako errenkada bakoitzeko %1$d puntu lortzen dituzu, pista bakoitzeko %2$d kenduta. Pistarik gabe ebatzitako %3$d×%3$d taulak %4$d puntu balio du eta 3 izar irabazten ditu.</string>
+    <string name="tut_math_s1_title">Matematika-arazoa, lau erantzun</string>
+    <string name="tut_math_s1_body">Galdera bakoitza matematika-arazoa da, lau erantzun posiblerekin, eta bakarra da zuzena. Erraza zenbaki osoen batuketak eta hitz-arazo laburrak erabiltzen ditu; Ertaina zatikiak, hamartarrak eta algebra sinplea gehitzen ditu; Zaila ekuazioak, geometria eta estatistika ditu.</string>
+    <string name="tut_math_question">Zer da %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Ebatzi lehenengo</string>
+    <string name="tut_math_s2_body">Ebatzi erantzunak begiratu aurretik: batu hamarrak (%1$d), gero unitateak (%2$d), eta jarri elkarrekin. Erantzuna %3$s da, beraz, sakatu %3$s.</string>
+    <string name="tut_trivia_s1_title">Probatu dakizuna</string>
+    <string name="tut_trivia_s1_body">Galdera bakoitza kultura orokorrekoa da: historia, zientzia, geografia, liburuak eta beste, lau erantzun posiblerekin. Maila zailagoek ezagun gutxiago diren gertaerak galdetzen dituzte.</string>
+    <string name="tut_trivia_question">Zein da gure eguzki-sistemako planeta handiena?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturno</string>
+    <string name="tut_trivia_opt_earth">Lurra</string>
+    <string name="tut_trivia_opt_neptune">Neptuno</string>
+    <string name="tut_trivia_s2_title">Baztertu erantzun okerrak</string>
+    <string name="tut_trivia_s2_body">Ziur ez zaude? Markatu dakizuna okerra dela. Lurra txikiegia da, eta Neptuno Saturno baino txikiagoa da. Saturno handia da, baina Jupiter are handiagoa da, beraz, sakatu Jupiter. Oraindik geldirik? Iradokizunak lagungarri bat erakusten du, adibidez: Planeta hau bere Leku Gorri Handiagatik ezaguna da.</string>
+    <string name="tut_story_s1_title">Irakurri istorio osoa</string>
+    <string name="tut_story_s1_body">Galdera bakoitza istorio labur bat da, amaieran asmakizun batekin eta lau erantzun posiblerekin. Behar duzun guztia istorioan dago, beraz, irakurri lerro guztiak erantzunak begiratu aurretik.</string>
+    <string name="tut_story_question">Miak %1$d pegatina ditu. %2$d ematen dizkio Leo lagunari eta gero eman dituen kopuruaren bikoitza erosten du. Zenbat pegatina ditu Miak orain?</string>
+    <string name="tut_story_s2_title">Jarraitu arrastoei ordenan</string>
+    <string name="tut_story_s2_body">Hartu esaldi bat aldi bakoitzean. Batzuk eman ondoren: %1$d − %2$d = %3$d. Eman dituen kopuruaren bikoitza %4$d da. Gero %3$d + %4$d = %5$d, beraz, sakatu %5$d.</string>
+    <string name="tut_mc_tap_title">Lehen sakatzea da zure erantzuna</string>
+    <string name="tut_mc_tap_body">Ez dago Egiaztatu botoirik: sakatzen duzun erantzuna behin betikoa da, beraz, ziur egon lehenik. Erantzun zuzena berdea bihurtzen da marka batekin, okerra gorria gurutze batekin, eta ondoren hurrengo galdera dator.</string>
+    <string name="tut_mc_right_example">Erantzun zuzena</string>
+    <string name="tut_mc_wrong_example">Erantzun okerra</string>
+    <string name="tut_mc_score_title">Denboragailua, iradokizuna eta puntuazioa</string>
+    <string name="tut_mc_score_body">Galdera bakoitzak %1$d segundoko denboragailua du. Erantzun zuzen batek %2$d puntu ematen ditu Erraza mailan, %3$d Ertainean eta %4$d Zailean, gainera abiadura-bonua (handiena %5$d segundoren barruan, ez da bat ere %6$d segundoren ondoren) eta jarraitasun-bonua %7$d erantzun zuzen jarraian. Erantzun oker batek ez du punturik ematen eta zure jarraitasuna etetzen du. Iradokizunak lagungarri bat erakusten du doan. Adibidea: Erraza mailako erantzun zuzen batek %8$d segundo igaro ondoren %9$d puntu ematen ditu.</string>
 </resources>

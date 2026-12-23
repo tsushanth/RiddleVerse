@@ -24,10 +24,8 @@ object TutorialRegistry {
         "musicidentification" to "multimatchmusic",
         "colormatching" to "colorshapematching",
         "progressiverevelation" to "progressivereveal",
-        // Quiz-style games play on the multiple-choice screens, so they share its card.
-        "math" to "multiplechoice",
-        "trivia" to "multiplechoice",
-        "storypuzzle" to "multiplechoice",
+        // Math, Trivia and Story Puzzle used to share the multiple-choice card; they now have step tutorials
+        // (StepTutorialKeys), which dispatchKey checks before these aliases.
         "q&a" to "qa",
         "🖼️ image puzzle" to "imagepuzzle",
     )
@@ -68,6 +66,7 @@ object TutorialRegistry {
     fun dispatchKey(type: String?): String {
         val lower = type.orEmpty().trim().lowercase()
         if (isGroupType(lower)) return lower
+        StepTutorialKeys.keyFor(lower)?.let { return it } // step tutorials win over the older shared cards
         ALIASES[lower]?.let { return it }
         val normalised = lower.replace(" ", "").replace("_", "")
         ALIASES[normalised]?.let { return it }
@@ -77,6 +76,6 @@ object TutorialRegistry {
     /** True when a tutorial exists for [type] (the key a catalog card or a custom puzzle format passes). */
     fun hasTutorial(type: String?): Boolean {
         val key = dispatchKey(type)
-        return key in LEGACY_KEYS || isGroupType(key)
+        return key in LEGACY_KEYS || isGroupType(key) || StepTutorialKeys.has(key)
     }
 }

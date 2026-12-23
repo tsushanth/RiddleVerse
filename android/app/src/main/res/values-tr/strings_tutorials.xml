@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Turuncu alan tamamen en üst satırda, bu yüzden en üst satırdaki taç turuncu olmalı. Her tacın ardından, satırına, sütununa, rengine ve çevresindeki karelere X koyun. Sonra yalnızca bir karesi kalan bir satır, sütun ya da renk arayın.</string>
     <string name="tut_crowns_s5_title">İpuçları ve puan</string>
     <string name="tut_crowns_s5_body">İpucu doğru bir taç yerleştirir ya da yanlış bir tacı kaldırır. Tahtanın her satırı için %1$d puan kazanırsınız, her ipucu için %2$d puan düşer. İpucu kullanmadan çözülen %3$d×%3$d tahta %4$d puan verir ve 3 yıldız kazandırır.</string>
+    <string name="tut_math_s1_title">Bir matematik sorusu, dört cevap</string>
+    <string name="tut_math_s1_body">Her soru dört olası cevabı olan bir matematik problemidir ve yalnızca biri doğrudur. Kolay seviyede tam sayılarla toplama ve kısa problemler; Orta seviyede kesirler, ondalık sayılar ve basit cebir; Zor seviyede denklemler, geometri ve istatistik vardır.</string>
+    <string name="tut_math_question">%1$d + %2$d kaç eder?</string>
+    <string name="tut_math_s2_title">Önce hesapla</string>
+    <string name="tut_math_s2_body">Cevaplara bakmadan önce çöz: onlarları (%1$d) sonra birleri (%2$d) topla ve birleştir. Cevap %3$s, o yüzden %3$s seçeneğine dokun.</string>
+    <string name="tut_trivia_s1_title">Bildiklerini test et</string>
+    <string name="tut_trivia_s1_body">Her soru tarih, bilim, coğrafya, kitaplar ve daha fazlasıyla ilgili genel kültür sorusudur ve dört olası cevabı vardır. Zor seviyelerde daha az bilinen bilgiler sorulur.</string>
+    <string name="tut_trivia_question">Güneş sistemimizdeki en büyük gezegen hangisidir?</string>
+    <string name="tut_trivia_opt_jupiter">Jüpiter</string>
+    <string name="tut_trivia_opt_saturn">Satürn</string>
+    <string name="tut_trivia_opt_earth">Dünya</string>
+    <string name="tut_trivia_opt_neptune">Neptün</string>
+    <string name="tut_trivia_s2_title">Yanlış cevapları ele</string>
+    <string name="tut_trivia_s2_body">Emin değil misin? Yanlış olduğunu bildiklerinin üstünü çiz. Dünya çok küçük, Neptün ise Satürn\'den daha küçük. Satürn çok büyük ama Jüpiter daha da büyük, o yüzden Jüpiter\'e dokun. Hâlâ takıldın mı? İpucu sana şöyle bir ipucu gösterir: Bu gezegen Büyük Kırmızı Leke\'siyle bilinir.</string>
+    <string name="tut_story_s1_title">Hikâyeyi baştan sona oku</string>
+    <string name="tut_story_s1_body">Her soru, sonunda bir bulmaca ve dört olası cevabı olan kısa bir hikâyedir. İhtiyacın olan her şey hikâyede var, o yüzden cevaplara bakmadan önce her satırı oku.</string>
+    <string name="tut_story_question">Mia\'nın %1$d çıkartması var. Arkadaşı Leo\'ya %2$d tanesini veriyor, sonra verdiğinin iki katı kadar daha alıyor. Mia\'nın şimdi kaç çıkartması var?</string>
+    <string name="tut_story_s2_title">İpuçlarını sırayla izle</string>
+    <string name="tut_story_s2_body">Her seferinde bir cümle al. Bazılarını verdikten sonra: %1$d − %2$d = %3$d. Verdiğinin iki katı %4$d. Sonra %3$d + %4$d = %5$d, o yüzden %5$d seçeneğine dokun.</string>
+    <string name="tut_mc_tap_title">İlk dokunuşun cevabındır</string>
+    <string name="tut_mc_tap_body">Kontrol Et düğmesi yok: dokunduğun cevap kesindir, o yüzden önce emin ol. Doğru cevap yeşile dönüp onay işaretiyle, yanlış cevap kırmızıya dönüp çarpıyla gösterilir, ardından sıradaki soru gelir.</string>
+    <string name="tut_mc_right_example">Doğru cevap</string>
+    <string name="tut_mc_wrong_example">Yanlış cevap</string>
+    <string name="tut_mc_score_title">Zamanlayıcı, ipucu ve puan</string>
+    <string name="tut_mc_score_body">Her sorunun %1$d saniyelik bir zamanlayıcısı var. Doğru cevap Kolay\'da %2$d, Orta\'da %3$d ve Zor\'da %4$d puan kazandırır; buna ek olarak hız bonusu (%5$d saniye içinde en yüksek, %6$d saniyeden sonra yok) ve arka arkaya %7$d doğru cevaptan itibaren seri bonusu eklenir. Yanlış cevap puan kazandırmaz ve serini bitirir. İpucu ücretsiz bir ipucu gösterir. Örnek: Kolay seviyede %8$d saniye sonra verilen doğru cevap %9$d puan kazandırır.</string>
 </resources>
