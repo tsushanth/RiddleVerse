@@ -455,4 +455,7 @@
     <string name="guest_save_yes">Enregistrer ma progression</string>
     <string name="guest_save_not_now">Pas maintenant</string>
     <string name="guest_save_never">Ne plus demander</string>
+    <string name="uo_not_the_odd_one">Ce n\'est pas l\'intrus</string>
+    <string name="uo_times_up_heart">Temps écoulé ! Tu perds un cœur et le chrono redémarre.</string>
+    <string name="uo_out_of_hearts_reveal">Plus de cœurs. L\'intrus est entouré en vert.</string>
 </resources>

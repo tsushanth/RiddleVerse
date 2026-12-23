@@ -449,4 +449,7 @@
     <string name="guest_save_yes">Save my progress</string>
     <string name="guest_save_not_now">Not now</string>
     <string name="guest_save_never">Don\'t ask again</string>
+    <string name="uo_not_the_odd_one">Not the odd one out</string>
+    <string name="uo_times_up_heart">Time\'s up! That cost a heart, and the timer restarts.</string>
+    <string name="uo_out_of_hearts_reveal">Out of hearts. The odd one out is marked in green.</string>
 </resources>

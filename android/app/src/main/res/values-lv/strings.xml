@@ -358,4 +358,7 @@
     <string name="guest_save_yes">Saglabāt manu progresu</string>
     <string name="guest_save_not_now">Ne tagad</string>
     <string name="guest_save_never">Vairs nejautāt</string>
+    <string name="uo_not_the_odd_one">Tas nav atšķirīgais</string>
+    <string name="uo_times_up_heart">Laiks beidzies! Zaudēta viena sirds, un taimeris sākas no jauna.</string>
+    <string name="uo_out_of_hearts_reveal">Sirdis beigušās. Atšķirīgais ir atzīmēts zaļā krāsā.</string>
 </resources>

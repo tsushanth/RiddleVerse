@@ -354,4 +354,7 @@
     <string name="guest_save_yes">İrəliləyişimi saxla</string>
     <string name="guest_save_not_now">İndi yox</string>
     <string name="guest_save_never">Bir daha soruşma</string>
+    <string name="uo_not_the_odd_one">Fərqli olan bu deyil</string>
+    <string name="uo_times_up_heart">Vaxt bitdi! Bir ürək itirdin, taymer yenidən başlayır.</string>
+    <string name="uo_out_of_hearts_reveal">Ürəklər bitdi. Fərqli olan yaşıl rənglə işarələnib.</string>
 </resources>

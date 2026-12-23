@@ -358,4 +358,7 @@
     <string name="guest_save_yes">Desa el meu progrés</string>
     <string name="guest_save_not_now">Ara no</string>
     <string name="guest_save_never">No ho tornis a preguntar</string>
+    <string name="uo_not_the_odd_one">No és el diferent</string>
+    <string name="uo_times_up_heart">S\'ha acabat el temps! Has perdut un cor i el temporitzador torna a començar.</string>
+    <string name="uo_out_of_hearts_reveal">T\'has quedat sense cors. El diferent està marcat en verd.</string>
 </resources>

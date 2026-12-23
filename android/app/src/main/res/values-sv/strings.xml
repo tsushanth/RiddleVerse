@@ -355,4 +355,7 @@
     <string name="guest_save_yes">Spara mina framsteg</string>
     <string name="guest_save_not_now">Inte nu</string>
     <string name="guest_save_never">Fråga inte igen</string>
+    <string name="uo_not_the_odd_one">Det är inte den som sticker ut</string>
+    <string name="uo_times_up_heart">Tiden är ute! Det kostade ett hjärta och timern börjar om.</string>
+    <string name="uo_out_of_hearts_reveal">Inga hjärtan kvar. Den som sticker ut är markerad med grönt.</string>
 </resources>

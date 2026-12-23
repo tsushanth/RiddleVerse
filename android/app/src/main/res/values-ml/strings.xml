@@ -354,4 +354,7 @@
     <string name="guest_save_yes">എന്റെ പുരോഗതി സേവ് ചെയ്യുക</string>
     <string name="guest_save_not_now">ഇപ്പോൾ വേണ്ട</string>
     <string name="guest_save_never">വീണ്ടും ചോദിക്കരുത്</string>
+    <string name="uo_not_the_odd_one">ഇത് വ്യത്യസ്തമായതല്ല</string>
+    <string name="uo_times_up_heart">സമയം കഴിഞ്ഞു! ഒരു ഹൃദയം നഷ്ടമായി, ടൈമർ വീണ്ടും ആരംഭിക്കുന്നു.</string>
+    <string name="uo_out_of_hearts_reveal">ഹൃദയങ്ങൾ തീർന്നു. വ്യത്യസ്തമായത് പച്ചയിൽ അടയാളപ്പെടുത്തിയിരിക്കുന്നു.</string>
 </resources>

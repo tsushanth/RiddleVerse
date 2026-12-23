@@ -441,4 +441,7 @@
     <string name="guest_save_yes">進行状況を保存</string>
     <string name="guest_save_not_now">今はしない</string>
     <string name="guest_save_never">今後は表示しない</string>
+    <string name="uo_not_the_odd_one">仲間はずれではありません</string>
+    <string name="uo_times_up_heart">時間切れ！ハートが1つ減り、タイマーがやり直しになります。</string>
+    <string name="uo_out_of_hearts_reveal">ハートがなくなりました。仲間はずれは緑で示しています。</string>
 </resources>

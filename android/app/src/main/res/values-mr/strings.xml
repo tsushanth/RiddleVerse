@@ -354,4 +354,7 @@
     <string name="guest_save_yes">माझी प्रगती सेव्ह करा</string>
     <string name="guest_save_not_now">आत्ता नको</string>
     <string name="guest_save_never">पुन्हा विचारू नका</string>
+    <string name="uo_not_the_odd_one">हे वेगळे नाही</string>
+    <string name="uo_times_up_heart">वेळ संपली! एक हृदय गेले, आणि टायमर पुन्हा सुरू होतो.</string>
+    <string name="uo_out_of_hearts_reveal">हृदये संपली. वेगळे हिरव्या रंगाने चिन्हांकित केले आहे.</string>
 </resources>

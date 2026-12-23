@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Պահել իմ առաջընթացը</string>
     <string name="guest_save_not_now">Ոչ հիմա</string>
     <string name="guest_save_never">Այլևս չհարցնել</string>
+    <string name="uo_not_the_odd_one">Սա տարբերվողը չէ</string>
+    <string name="uo_times_up_heart">Ժամանակն ավարտվեց։ Կորցրիր մեկ սիրտ, և ժամաչափը նորից է սկսվում։</string>
+    <string name="uo_out_of_hearts_reveal">Սրտերը վերջացան։ Տարբերվողը նշված է կանաչով։</string>
 </resources>

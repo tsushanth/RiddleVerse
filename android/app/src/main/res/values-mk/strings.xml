@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Зачувај го напредокот</string>
     <string name="guest_save_not_now">Не сега</string>
     <string name="guest_save_never">Не прашувај повторно</string>
+    <string name="uo_not_the_odd_one">Ова не е различниот</string>
+    <string name="uo_times_up_heart">Времето истече! Изгуби едно срце, а тајмерот почнува одново.</string>
+    <string name="uo_out_of_hearts_reveal">Срцата се потрошија. Различниот е означен со зелено.</string>
 </resources>

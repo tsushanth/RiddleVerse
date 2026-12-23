@@ -354,4 +354,7 @@
     <string name="guest_save_yes">პროგრესის შენახვა</string>
     <string name="guest_save_not_now">ახლა არა</string>
     <string name="guest_save_never">აღარ მკითხოთ</string>
+    <string name="uo_not_the_odd_one">ეს განსხვავებული არ არის</string>
+    <string name="uo_times_up_heart">დრო ამოიწურა! ერთი გული დაკარგე და ტაიმერი თავიდან იწყება.</string>
+    <string name="uo_out_of_hearts_reveal">გულები ამოიწურა. განსხვავებული მწვანედ არის მონიშნული.</string>
 </resources>

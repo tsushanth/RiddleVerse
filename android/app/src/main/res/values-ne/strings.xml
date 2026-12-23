@@ -354,4 +354,7 @@
     <string name="guest_save_yes">मेरो प्रगति सुरक्षित गर्नुहोस्</string>
     <string name="guest_save_not_now">अहिले होइन</string>
     <string name="guest_save_never">फेरि नसोध्नुहोस्</string>
+    <string name="uo_not_the_odd_one">यो फरक भएको होइन</string>
+    <string name="uo_times_up_heart">समय सकियो! एउटा मुटु गयो, र टाइमर फेरि सुरु हुन्छ।</string>
+    <string name="uo_out_of_hearts_reveal">मुटुहरू सकिए। फरक भएकोलाई हरियोले चिन्ह लगाइएको छ।</string>
 </resources>

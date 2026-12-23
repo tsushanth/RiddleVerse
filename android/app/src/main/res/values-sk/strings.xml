@@ -362,4 +362,7 @@
     <string name="guest_save_yes">Uložiť môj postup</string>
     <string name="guest_save_not_now">Teraz nie</string>
     <string name="guest_save_never">Už sa nepýtať</string>
+    <string name="uo_not_the_odd_one">Toto nie je ten odlišný</string>
+    <string name="uo_times_up_heart">Čas vypršal! Prišiel si o srdce a časovač začína odznova.</string>
+    <string name="uo_out_of_hearts_reveal">Došli srdcia. Odlišný predmet je označený nazeleno.</string>
 </resources>

@@ -441,4 +441,7 @@
     <string name="guest_save_yes">진행 상황 저장</string>
     <string name="guest_save_not_now">나중에</string>
     <string name="guest_save_never">다시 묻지 않기</string>
+    <string name="uo_not_the_odd_one">다른 하나가 아니에요</string>
+    <string name="uo_times_up_heart">시간 종료! 하트 하나를 잃었고 타이머가 다시 시작돼요.</string>
+    <string name="uo_out_of_hearts_reveal">하트를 모두 잃었어요. 다른 하나는 초록색으로 표시돼 있어요.</string>
 </resources>

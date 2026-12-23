@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Salvesta mu edusammud</string>
     <string name="guest_save_not_now">Mitte praegu</string>
     <string name="guest_save_never">Ära enam küsi</string>
+    <string name="uo_not_the_odd_one">See pole erinev</string>
+    <string name="uo_times_up_heart">Aeg sai otsa! Kaotasid ühe südame ja taimer algab uuesti.</string>
+    <string name="uo_out_of_hearts_reveal">Südamed said otsa. Erinev on märgitud roheliselt.</string>
 </resources>

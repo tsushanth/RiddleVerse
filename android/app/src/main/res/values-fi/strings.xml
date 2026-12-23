@@ -355,4 +355,7 @@
     <string name="guest_save_yes">Tallenna edistymiseni</string>
     <string name="guest_save_not_now">Ei nyt</string>
     <string name="guest_save_never">Älä kysy uudelleen</string>
+    <string name="uo_not_the_odd_one">Tämä ei ole se erilainen</string>
+    <string name="uo_times_up_heart">Aika loppui! Menetit sydämen, ja ajastin alkaa alusta.</string>
+    <string name="uo_out_of_hearts_reveal">Sydämet loppuivat. Erilainen on merkitty vihreällä.</string>
 </resources>

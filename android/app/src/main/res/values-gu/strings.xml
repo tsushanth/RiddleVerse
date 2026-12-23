@@ -354,4 +354,7 @@
     <string name="guest_save_yes">મારી પ્રગતિ સાચવો</string>
     <string name="guest_save_not_now">હમણાં નહીં</string>
     <string name="guest_save_never">ફરીથી પૂછશો નહીં</string>
+    <string name="uo_not_the_odd_one">આ અલગ વસ્તુ નથી</string>
+    <string name="uo_times_up_heart">સમય પૂરો! એક હાર્ટ ગયું, અને ટાઈમર ફરી શરૂ થાય છે.</string>
+    <string name="uo_out_of_hearts_reveal">હાર્ટ પૂરા થયા. અલગ વસ્તુ લીલા રંગથી ચિહ્નિત છે.</string>
 </resources>

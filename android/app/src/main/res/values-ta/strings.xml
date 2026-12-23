@@ -354,4 +354,7 @@
     <string name="guest_save_yes">என் முன்னேற்றத்தைச் சேமி</string>
     <string name="guest_save_not_now">இப்போது வேண்டாம்</string>
     <string name="guest_save_never">மீண்டும் கேட்காதே</string>
+    <string name="uo_not_the_odd_one">இது வித்தியாசமானது அல்ல</string>
+    <string name="uo_times_up_heart">நேரம் முடிந்தது! ஒரு இதயம் போனது, டைமர் மீண்டும் தொடங்குகிறது.</string>
+    <string name="uo_out_of_hearts_reveal">இதயங்கள் தீர்ந்தன. வித்தியாசமானது பச்சை நிறத்தில் குறிக்கப்பட்டுள்ளது.</string>
 </resources>

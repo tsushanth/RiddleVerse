@@ -455,4 +455,7 @@
     <string name="guest_save_yes">Guardar mi progreso</string>
     <string name="guest_save_not_now">Ahora no</string>
     <string name="guest_save_never">No volver a preguntar</string>
+    <string name="uo_not_the_odd_one">No es el diferente</string>
+    <string name="uo_times_up_heart">¡Se acabó el tiempo! Pierdes un corazón y el temporizador vuelve a empezar.</string>
+    <string name="uo_out_of_hearts_reveal">Te quedaste sin corazones. El diferente está marcado en verde.</string>
 </resources>

@@ -408,4 +408,7 @@
     <string name="guest_save_yes">Сохранить мой прогресс</string>
     <string name="guest_save_not_now">Не сейчас</string>
     <string name="guest_save_never">Больше не спрашивать</string>
+    <string name="uo_not_the_odd_one">Это не лишний предмет</string>
+    <string name="uo_times_up_heart">Время вышло! Минус одно сердце, таймер начинается заново.</string>
+    <string name="uo_out_of_hearts_reveal">Сердца закончились. Лишний предмет отмечен зелёным.</string>
 </resources>

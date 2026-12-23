@@ -357,4 +357,7 @@
     <string name="guest_save_yes">İlerlememi kaydet</string>
     <string name="guest_save_not_now">Şimdi değil</string>
     <string name="guest_save_never">Bir daha sorma</string>
+    <string name="uo_not_the_odd_one">Farklı olan bu değil</string>
+    <string name="uo_times_up_heart">Süre doldu! Bir kalp kaybettin ve zamanlayıcı yeniden başlıyor.</string>
+    <string name="uo_out_of_hearts_reveal">Kalpler bitti. Farklı olan yeşille işaretlendi.</string>
 </resources>

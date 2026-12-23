@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Жетістіктерімді сақтау</string>
     <string name="guest_save_not_now">Қазір емес</string>
     <string name="guest_save_never">Қайта сұрамау</string>
+    <string name="uo_not_the_odd_one">Бұл ерекшесі емес</string>
+    <string name="uo_times_up_heart">Уақыт бітті! Бір жүрек кетті, таймер қайта басталады.</string>
+    <string name="uo_out_of_hearts_reveal">Жүректер таусылды. Ерекшесі жасылмен белгіленген.</string>
 </resources>

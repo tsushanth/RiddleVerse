@@ -451,4 +451,7 @@
     <string name="guest_save_yes">Meinen Fortschritt speichern</string>
     <string name="guest_save_not_now">Nicht jetzt</string>
     <string name="guest_save_never">Nicht mehr fragen</string>
+    <string name="uo_not_the_odd_one">Das ist nicht der Außenseiter</string>
+    <string name="uo_times_up_heart">Die Zeit ist um! Das kostet ein Herz, und der Timer startet neu.</string>
+    <string name="uo_out_of_hearts_reveal">Keine Herzen mehr. Der Außenseiter ist grün markiert.</string>
 </resources>

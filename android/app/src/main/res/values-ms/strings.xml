@@ -439,4 +439,7 @@
     <string name="guest_save_yes">Simpan kemajuan saya</string>
     <string name="guest_save_not_now">Bukan sekarang</string>
     <string name="guest_save_never">Jangan tanya lagi</string>
+    <string name="uo_not_the_odd_one">Bukan yang berlainan</string>
+    <string name="uo_times_up_heart">Masa tamat! Satu hati hilang, dan pemasa bermula semula.</string>
+    <string name="uo_out_of_hearts_reveal">Hati sudah habis. Yang berlainan ditanda dengan warna hijau.</string>
 </resources>

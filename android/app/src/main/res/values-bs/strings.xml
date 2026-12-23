@@ -358,4 +358,7 @@
     <string name="guest_save_yes">Spremi moj napredak</string>
     <string name="guest_save_not_now">Ne sada</string>
     <string name="guest_save_never">Ne pitaj ponovo</string>
+    <string name="uo_not_the_odd_one">Ovo nije onaj drugačiji</string>
+    <string name="uo_times_up_heart">Vrijeme je isteklo! Izgubio si jedno srce, a tajmer kreće ispočetka.</string>
+    <string name="uo_out_of_hearts_reveal">Nema više srca. Drugačiji je označen zelenom bojom.</string>
 </resources>

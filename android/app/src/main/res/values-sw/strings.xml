@@ -354,4 +354,7 @@
     <string name="guest_save_yes">Hifadhi maendeleo yangu</string>
     <string name="guest_save_not_now">Si sasa</string>
     <string name="guest_save_never">Usiniulize tena</string>
+    <string name="uo_not_the_odd_one">Hiki sicho tofauti</string>
+    <string name="uo_times_up_heart">Muda umekwisha! Umepoteza moyo mmoja, na kipima muda kinaanza upya.</string>
+    <string name="uo_out_of_hearts_reveal">Mioyo imekwisha. Kilicho tofauti kimewekewa alama ya kijani.</string>
 </resources>

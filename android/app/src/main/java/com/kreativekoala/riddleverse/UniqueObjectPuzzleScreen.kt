@@ -27,6 +27,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import org.json.JSONObject
 import org.json.JSONArray
 import androidx.compose.ui.graphics.graphicsLayer
@@ -139,11 +141,15 @@ fun UniqueObjectPuzzleScreen(
         }
     }
 
-    // Game state
-    var selectedIndex by remember { mutableStateOf<Int?>(null) }
-    var showFeedback by remember { mutableStateOf(false) }
-    var isCorrect by remember { mutableStateOf(false) }
-    var isGameActive by remember { mutableStateOf(true) }
+    // Game state. Answer handling is shared with the adaptive screen (UniqueObjectRound): the board stays until the
+    // right pick or the last heart; a timer expiry costs a heart and restarts the timer.
+    var round by remember(parsedData) {
+        mutableStateOf(UniqueObjectRound.start(parsedData?.let { uniqueObjectCorrectIndex(it.objects) }, hearts))
+    }
+    var banner by remember { mutableStateOf<UniqueObjectBanner?>(null) }
+    var bannerToken by remember { mutableStateOf(0) }
+    val haptics = LocalHapticFeedback.current
+    val isGameActive = !round.isOver
 
     // Timer calculation and countdown
     val totalTimeSeconds = remember(timer) {
@@ -157,17 +163,77 @@ fun UniqueObjectPuzzleScreen(
     val currentLevel = feedbackManager.getCurrentLevel()
     val streakInfo = feedbackManager.getStreakInfo()
 
-    // Timer countdown effect
+    fun showBanner(b: UniqueObjectBanner?) {
+        banner = b
+        bannerToken++
+    }
+
+    // Hand the result on exactly once per round.
+    fun advanceOnce() {
+        val (next, claimed) = round.claimAdvance()
+        round = next
+        if (!claimed) return
+        onSubmitAnswer(next.outcome == UniqueObjectRound.Outcome.SOLVED)
+        fetchNextPuzzle(totalScore)
+    }
+
+    fun onMiss(heartsLeft: Int, b: UniqueObjectBanner) {
+        currentHearts = heartsLeft
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        showBanner(b)
+    }
+
+    fun onOutOfHearts() {
+        currentHearts = 0
+        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        showBanner(UniqueObjectBanner.Revealed)
+    }
+
+    // Timer countdown effect. Expiry never closes the board while hearts remain: it costs a heart and restarts.
     LaunchedEffect(timeRemaining, isGameActive) {
         if (timeRemaining > 0 && isGameActive) {
             delay(1000L)
             timeRemaining--
             displayTimer = formatTime(timeRemaining)
         } else if (timeRemaining <= 0 && isGameActive) {
-            // Time's up - complete with current score
-            Log.d(TAG, "⏰ Time's up! Final score: $totalScore")
-            isGameActive = false
-            fetchNextPuzzle(totalScore)
+            val (next, event) = round.timeUp()
+            round = next
+            Log.d(TAG, "⏰ Time's up: $event")
+            when (event) {
+                is UniqueObjectRound.Event.TimedOut -> {
+                    onMiss(event.heartsLeft, UniqueObjectBanner.TimedOut(event.heartsLeft))
+                    timeRemaining = totalTimeSeconds
+                    displayTimer = formatTime(totalTimeSeconds)
+                }
+                is UniqueObjectRound.Event.OutOfHearts -> onOutOfHearts()
+                else -> Unit
+            }
+        }
+    }
+
+    LaunchedEffect(bannerToken) {
+        val b = banner
+        if (b is UniqueObjectBanner.Wrong || b is UniqueObjectBanner.TimedOut) {
+            delay(1800)
+            if (banner === b) banner = null
+        }
+    }
+
+    // After the last heart: show the revealed answer for a moment, then the result, then move on.
+    LaunchedEffect(round.outcome) {
+        if (round.outcome == UniqueObjectRound.Outcome.OUT_OF_HEARTS) {
+            delay(1800)
+            feedbackManager.showFeedback(
+                puzzleType = "uniqueObject",
+                isCorrect = false,
+                userAnswer = "Out of hearts",
+                correctAnswer = "Object at position ${round.correctIndex}",
+                timeSpent = System.currentTimeMillis() - gameStartTime,
+                difficulty = difficulty,
+                timeRemaining = timeRemaining,
+                totalTime = totalTimeSeconds,
+                onComplete = { advanceOnce() }
+            )
         }
     }
 
@@ -395,94 +461,48 @@ fun UniqueObjectPuzzleScreen(
                                 x = cellW * (index % cols) + (cellW - objectSize) / 2,
                                 y = cellH * (index / cols) + (cellH - objectSize) / 2
                             )
+                            .uniqueObjectMark(round.markFor(index))
                     ) {
                         ObjectItem(
                             uniqueObject = obj,
                             size = objectSize,
                             shapeMappings = parsedData.shapeMappings,
                             colorMappings = parsedData.colorMappings,
-                            isSelected = selectedIndex == index,
+                            isSelected = false,
                             onClick = {
-                                if (isGameActive && !showFeedback) {
-                                    selectedIndex = index
+                                if (round.canTap(index)) {
                                     attempts++
-
                                     val timeSpent = System.currentTimeMillis() - gameStartTime
-
-                                    // Check answer immediately on selection
-                                    val answerResult = checkAnswer(puzzleData, index)
-                                    isCorrect = answerResult
-
-                                    if (isCorrect) {
-                                        // Calculate and award score
-                                        val score = calculateUniqueObjectScore(
-                                            isCorrect = true,
-                                            timeSpent = timeSpent,
-                                            attemptNumber = attempts,
-                                            objectCount = parsedData.objects.size,
-                                            difficulty = difficulty,
-                                            heartsRemaining = currentHearts
-                                        )
-                                        totalScore = score
-
-                                        Log.d(TAG, "✅ Correct selection! Score: $totalScore")
-
-                                        // Show feedback through unified system
-                                        feedbackManager.showFeedback(
-                                            puzzleType = "uniqueObject",
-                                            isCorrect = true,
-                                            userAnswer = "Object at position $index",
-                                            correctAnswer = "Unique object found",
-                                            timeSpent = timeSpent,
-                                            difficulty = difficulty,
-                                            timeRemaining = timeRemaining,
-                                            totalTime = totalTimeSeconds,
-                                            onComplete = {
-                                                onSubmitAnswer(true)
-                                                Log.d(TAG, "🎯 Calling fetchNextPuzzle with score: $totalScore")
-                                                fetchNextPuzzle(totalScore)
-                                            }
-                                        )
-                                    } else {
-                                        // Wrong selection - lose a heart
-                                        currentHearts = maxOf(0, currentHearts - 1)
-
-                                        Log.d(TAG, "❌ Wrong selection. Hearts: $currentHearts")
-
-                                        if (currentHearts <= 0) {
-                                            // Game over
-                                            isGameActive = false
-
+                                    val (next, event) = round.pick(index)
+                                    round = next
+                                    Log.d(TAG, "📝 Object $index picked: $event")
+                                    when (event) {
+                                        is UniqueObjectRound.Event.Solved -> {
+                                            totalScore = calculateUniqueObjectScore(
+                                                isCorrect = true,
+                                                timeSpent = timeSpent,
+                                                attemptNumber = attempts,
+                                                objectCount = parsedData.objects.size,
+                                                difficulty = difficulty,
+                                                heartsRemaining = currentHearts
+                                            )
+                                            banner = null
                                             feedbackManager.showFeedback(
                                                 puzzleType = "uniqueObject",
-                                                isCorrect = false,
+                                                isCorrect = true,
                                                 userAnswer = "Object at position $index",
-                                                correctAnswer = "Different unique object",
+                                                correctAnswer = "Unique object found",
                                                 timeSpent = timeSpent,
                                                 difficulty = difficulty,
                                                 timeRemaining = timeRemaining,
                                                 totalTime = totalTimeSeconds,
-                                                onComplete = {
-                                                    onSubmitAnswer(false)
-                                                    fetchNextPuzzle(totalScore)
-                                                }
+                                                onComplete = { advanceOnce() }
                                             )
-                                        } else {
-                                            // Show brief error feedback but continue game
-                                            showFeedback = true
-                                            kotlinx.coroutines.GlobalScope.launch {
-                                                delay(1500)
-                                                showFeedback = false
-                                                selectedIndex = null
-                                            }
                                         }
-                                    }
-
-                                    Log.d(TAG, "📝 Object selected at index $index")
-                                    Log.d(TAG, "🎯 Answer result: correct=$isCorrect")
-
-                                    if (isCorrect) {
-                                        isGameActive = false
+                                        is UniqueObjectRound.Event.Wrong ->
+                                            onMiss(event.heartsLeft, UniqueObjectBanner.Wrong(event.heartsLeft))
+                                        is UniqueObjectRound.Event.OutOfHearts -> onOutOfHearts()
+                                        else -> Unit
                                     }
                                 }
                             }
@@ -497,43 +517,8 @@ fun UniqueObjectPuzzleScreen(
         // Enhanced Universal Feedback Overlay
         EnhancedUniversalFeedback(feedbackManager)
 
-        // Brief error feedback for wrong selections (when hearts remain)
-        AnimatedVisibility(
-            visible = showFeedback && !isCorrect && currentHearts > 0,
-            enter = slideInVertically() + fadeIn(),
-            exit = slideOutVertically() + fadeOut(),
-            modifier = Modifier.align(Alignment.BottomCenter)
-        ) {
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = RvError
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "❌ Not the unique object",
-                        color = RvInk,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = stringResource(R.string.xb_keep_looking_hearts_remaining, currentHearts),
-                        color = RvInk,
-                        fontSize = 14.sp,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-        }
+        // Wrong pick / time's up / out-of-hearts message; the board stays behind it.
+        UniqueObjectBannerCard(banner, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }
 
@@ -751,40 +736,5 @@ private fun parseTimeToSeconds(timeString: String): Int {
         }
     } catch (e: Exception) {
         90 // Default 90 seconds
-    }
-}
-
-private fun checkAnswer(puzzleDataString: String, selectedIndex: Int): Boolean {
-    return try {
-        // Parse the puzzle data to get the correct answer
-        val puzzleJson = JSONObject(puzzleDataString)
-        val objectsArray = puzzleJson.getJSONArray("objects")
-
-        // Find the unique object by counting occurrences
-        val shapeColorCounts = mutableMapOf<String, MutableList<Int>>()
-
-        for (i in 0 until objectsArray.length()) {
-            val obj = objectsArray.getJSONObject(i)
-            val shape = obj.getInt("shape")
-            val color = obj.getInt("color")
-            val combination = "$shape-$color"
-
-            if (!shapeColorCounts.containsKey(combination)) {
-                shapeColorCounts[combination] = mutableListOf()
-            }
-            shapeColorCounts[combination]!!.add(i)
-        }
-
-        // Find the combination that appears only once
-        val uniqueCombination = shapeColorCounts.entries.find { it.value.size == 1 }
-        val correctIndex = uniqueCombination?.value?.firstOrNull()
-
-        Log.d("UniqueObjectCheck", "🔍 Shape-color combinations: $shapeColorCounts")
-        Log.d("UniqueObjectCheck", "🎯 Correct index: $correctIndex, Selected: $selectedIndex")
-
-        selectedIndex == correctIndex
-    } catch (e: Exception) {
-        Log.e("UniqueObjectCheck", "❌ Error checking answer", e)
-        false
     }
 }

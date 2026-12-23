@@ -451,4 +451,7 @@
     <string name="guest_save_yes">मेरी प्रगति सेव करें</string>
     <string name="guest_save_not_now">अभी नहीं</string>
     <string name="guest_save_never">दोबारा न पूछें</string>
+    <string name="uo_not_the_odd_one">यह अलग वाला नहीं है</string>
+    <string name="uo_times_up_heart">समय खत्म! एक दिल गया, और टाइमर फिर से शुरू होता है।</string>
+    <string name="uo_out_of_hearts_reveal">दिल खत्म हो गए। अलग वाला हरे रंग से चिह्नित है।</string>
 </resources>
