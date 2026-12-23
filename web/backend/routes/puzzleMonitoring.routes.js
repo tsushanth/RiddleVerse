@@ -37,9 +37,9 @@ export function createPuzzleMonitoringRouters(deps = {}) {
         try {
             let rows = toRows(v, userId, trafficLabel(clientAddress(req), v.testLab));
             let { error } = await d.getClient().from('puzzle_events').insert(rows);
-            // traffic (20261126120000) and channel (20261122120000) are later columns. If one is missing, drop it
-            // instead of losing the batch.
-            for (const column of ['traffic', 'channel']) {
+            // traffic (20261126120000), channel (20261122120000), is_daily and is_test_device (20261223120000) are later
+            // columns. If one is missing, drop it instead of losing the batch.
+            for (const column of ['traffic', 'channel', 'is_daily', 'is_test_device']) {
                 if (error && new RegExp(column, 'i').test(error.message || '') && rows.some((r) => column in r)) {
                     rows = rows.map(({ [column]: _dropped, ...rest }) => rest);
                     ({ error } = await d.getClient().from('puzzle_events').insert(rows));
