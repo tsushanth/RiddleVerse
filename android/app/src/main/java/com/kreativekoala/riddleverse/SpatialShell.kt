@@ -95,7 +95,9 @@ fun SpatialGameShell(
             onDismissRequest = { close(false) },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
+            CompositionLocalProvider(LocalAiSolve provides AiSolveContext(args.type, aiSolveEntry(helpSource))) {
+                SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
+            }
         }
     }
     val helpLabel = stringResource(R.string.how_to_play)

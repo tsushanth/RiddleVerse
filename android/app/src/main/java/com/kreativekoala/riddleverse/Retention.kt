@@ -117,6 +117,7 @@ object Retention {
             DailyReminder.schedule(c) // idempotent; keeps the alarm alive on devices that dropped it
             DailyReminder.syncBootReceiver(c) // off when reminders are off: no cold start on every reboot
             Thread { Supporter.refresh(c) }.start() // flag file + entitlement, off the main thread
+            Thread { AiSolveVideos.refresh(c) }.start() // "Watch AI solve it" video map, cached 24 h
         } catch (_: Throwable) {
         } finally {
             awayWritten?.countDown() // never leave the card waiting if anything above threw

@@ -56,7 +56,7 @@ class PuzzleEventsClient(
         private val INK_TRAP_REASON = Regex("^ink_trap_[1-9][0-9]?$")
         fun isFinishReason(r: String?): Boolean = r != null && (r in FINISH_REASONS || INK_TRAP_REASON.matches(r))
         /** A tutorial or rules screen opened / closed (Android 210). They carry a puzzle type, channel and isDaily. */
-        val TUTORIAL_TYPES = setOf("tutorial_shown", "tutorial_dismissed")
+        val TUTORIAL_TYPES = setOf("tutorial_shown", "tutorial_dismissed", "ai_solve_video_opened") // channel = source / how closed / entry
         private val TYPES = setOf("start", "complete", "fail", "abandon", "hint", "undo", "error", "funnel", "app_open", "daily_solved") + CHANNEL_TYPES + TUTORIAL_TYPES
         private val CHANNEL = Regex("^[a-z0-9_]{1,24}$")
         fun sanitizeChannel(raw: String?): String? = raw?.trim()?.lowercase()?.takeIf { CHANNEL.matches(it) }

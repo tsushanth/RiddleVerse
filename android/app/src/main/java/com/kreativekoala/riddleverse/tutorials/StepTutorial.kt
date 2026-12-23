@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -192,6 +193,7 @@ fun StepTutorialScreen(tutorial: StepTutorial, onComplete: () -> Unit, onSkip: (
                     Text(stringResource(R.string.skip_tutorial), color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp)
                 }
             }
+            LocalAiSolve.current?.let { WatchAiSolveLink(it.puzzleType, it.entry) } // "Watch AI solve it" (210)
         }
         IconButton(
             onClick = skip,
@@ -255,7 +257,9 @@ fun StepTutorialGate(type: String?, isDaily: Boolean = false, content: @Composab
                 val track = rememberTutorialTracking(key, source, isDaily)
                 val complete = { track(true); prefs.markTutorialSeen(key); showing = false }
                 val skip = { track(false); prefs.markTutorialSeen(key); showing = false }
-                StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
+                CompositionLocalProvider(LocalAiSolve provides AiSolveContext(key, aiSolveEntry(source))) {
+                    StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
+                }
             }
         }
     }
@@ -283,7 +287,9 @@ private fun WordRulesGate(type: String, isDaily: Boolean, content: @Composable (
             onDismissRequest = { close(false) },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
+            CompositionLocalProvider(LocalAiSolve provides AiSolveContext(type, aiSolveEntry(source))) {
+                SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
+            }
         }
     }
 }
@@ -313,6 +319,19 @@ private fun PuzzleHelpGate(type: String, isDaily: Boolean, content: @Composable 
                         tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
+            // Interactive tutorials have their own layout with no room for the link, so it sits under the "?" in play.
+            val video = if (PuzzleTutorialLayout.isInteractive(type)) AiSolveVideos.urlFor(type) else null
+            if (video != null) {
+                Surface(
+                    shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), shadowElevation = 3.dp,
+                    modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 112.dp, end = 8.dp)
+                ) {
+                    IconButton(onClick = { openAiSolveVideo(context, type, "help", video) }, modifier = Modifier.size(48.dp)) {
+                        Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.ai_solve_watch),
+                            tint = MaterialTheme.colorScheme.onSurface)
+                    }
+                }
+            }
         }
     }
     if (showing) {
@@ -326,7 +345,9 @@ private fun PuzzleHelpGate(type: String, isDaily: Boolean, content: @Composable 
             onDismissRequest = { close(TutorialEnd.SKIP) },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { PuzzleTutorial(type, close) }
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                CompositionLocalProvider(LocalAiSolve provides AiSolveContext(type, aiSolveEntry(source))) { PuzzleTutorial(type, close) }
+            }
         }
     }
 }

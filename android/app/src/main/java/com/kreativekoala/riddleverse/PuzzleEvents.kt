@@ -130,6 +130,11 @@ object PuzzleEvents {
             ts = System.currentTimeMillis(), isDaily = isDaily(puzzle)))
     }
 
+    /** "Watch AI solve it" tapped for [puzzleType]; [entry] = tutorial or help (channel column). */
+    fun aiSolveVideoOpened(puzzleType: String, entry: String) = guarded {
+        emit(PuzzleEvent("ai_solve_video_opened", puzzleType, null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = entry))
+    }
+
     /** A tutorial or rules screen for [puzzleType] opened. [source]: start, daily, in_game or help. */
     fun tutorialShown(puzzleType: String, source: String, sessionId: String, isDaily: Boolean) = guarded {
         emit(PuzzleEvent("tutorial_shown", puzzleType, null, sessionId, ts = System.currentTimeMillis(), channel = source, isDaily = isDaily))

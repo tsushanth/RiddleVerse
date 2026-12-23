@@ -839,10 +839,12 @@ fun StartPuzzleScreen(
         val tutorialTracker = rememberTutorialTracking(type, "start")
         val tutorialActivity = context as? android.app.Activity
         DisposableEffect(Unit) { onDispose { if (tutorialActivity?.isChangingConfigurations != true) tutorialTracker(null) } }
+        CompositionLocalProvider(LocalAiSolve provides AiSolveContext(type, "tutorial")) {
         PuzzleTutorial(type) { end ->
             tutorialTracker(when (end) { TutorialEnd.DONE -> true; TutorialEnd.SKIP -> false; else -> null })
             showTutorial = false
             if (end != TutorialEnd.BACK) TutorialSeen.mark(tutorialPrefs, type)
+        }
         }
         return
     }

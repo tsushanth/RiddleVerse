@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -206,7 +207,12 @@ fun GridPuzzleContent(
         AlertDialog(
             onDismissRequest = { close(false) },
             title = { Text(stringResource(R.string.xa_how_to_play_game, stringResource(spec.game.titleRes))) },
-            text = { Text(stringResource(GridPuzzleFactory.rulesRes(spec.game))) },
+            text = {
+                Column {
+                    Text(stringResource(GridPuzzleFactory.rulesRes(spec.game)))
+                    WatchAiSolveLink(spec.game.key, "help", color = MaterialTheme.colorScheme.primary)
+                }
+            },
             confirmButton = { TextButton(onClick = { close(true) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.got_it)) } }
         )
     }

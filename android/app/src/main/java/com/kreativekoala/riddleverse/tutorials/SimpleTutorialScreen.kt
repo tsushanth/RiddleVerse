@@ -166,6 +166,9 @@ fun SimpleTutorialScreen(
                     fontSize = 14.sp
                 )
             }
+
+            // "Watch AI solve it" (210): only when this game has a video in the remote map
+            LocalAiSolve.current?.let { WatchAiSolveLink(it.puzzleType, it.entry) }
         }
 
         // Close button (drawn last so it stays tappable above scrolling content)

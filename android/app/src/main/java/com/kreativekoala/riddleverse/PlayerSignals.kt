@@ -72,6 +72,13 @@ object FirstGames {
     fun crownsStarterSize(difficulty: String): Int =
         if (StarterRules.crownsMedium(difficulty, starts(CrownsGame.TYPE, "medium"), wins(CrownsGame.TYPE, "medium"))) StarterRules.CROWNS_MEDIUM_SIZE else 0
 
+    /** True until the player's first-ever anagram has been shown (Android 210): that one is a short, common word. */
+    fun anagramStarterPending(): Boolean = prefs()?.getBoolean(K_ANAGRAM_STARTER, false) == false
+
+    fun markAnagramStarterShown() { prefs()?.edit()?.putBoolean(K_ANAGRAM_STARTER, true)?.apply() }
+
+    private const val K_ANAGRAM_STARTER = "anagram_starter_done"
+
     /** First Linkup boards (Medium/Hard) come from the easy pool: no letter-trick group left to find. */
     fun linkupStarter(difficulty: String): Boolean =
         StarterRules.linkup(difficulty, starts(WordPuzzleRegistry.LINKUP), wins(WordPuzzleRegistry.LINKUP))
@@ -168,5 +175,28 @@ object PuzzleHelp {
             ClassicPuzzles.isClassic(t) -> Entry.CLASSIC_HEADER
             else -> Entry.FLOATING
         }
+    }
+}
+
+/** The easy first anagram (Android 210): a short, common word from res/values/arrays_anagram_starter.xml. */
+object AnagramStarter {
+    data class Word(val word: String, val clue: String)
+
+    /** "WORD|clue" items; malformed ones are skipped. */
+    fun parse(items: Array<String>): List<Word> = items.mapNotNull { item ->
+        val parts = item.split('|', limit = 2)
+        val w = parts.getOrNull(0)?.trim().orEmpty()
+        val c = parts.getOrNull(1)?.trim().orEmpty()
+        if (w.length in 4..5 && w.all { it.isLetter() } && c.isNotEmpty()) Word(w, c) else null
+    }
+
+    /** The letters of [word] in a shuffled order that never spells the word itself (when that is possible). */
+    fun scramble(word: String, random: kotlin.random.Random): String {
+        if (word.toSet().size < 2) return word
+        repeat(20) {
+            val s = word.toList().shuffled(random).joinToString("")
+            if (!s.equals(word, ignoreCase = true)) return s
+        }
+        return word.drop(1) + word.first() // rotate: differs from the word because it has two or more distinct letters
     }
 }
