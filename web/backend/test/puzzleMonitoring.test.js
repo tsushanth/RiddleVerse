@@ -402,6 +402,18 @@ test('is_daily: stored only when the client sends a boolean; tutorial events car
     assert.ok(!('channel' in v.events[0])); // puzzle rows never carry channel
 });
 
+test('ai_solve_video_opened: accepted, keeps its entry in channel', () => {
+    const v = validatePayload({ installId: 'abc', platform: 'android', events: [
+        { type: 'ai_solve_video_opened', puzzleType: 'sudoku', channel: 'help' },
+        { type: 'ai_solve_video_opened', puzzleType: 'trail', channel: 'tutorial' },
+    ] }, NOW);
+    assert.ok(v);
+    assert.equal(v.events.length, 2);
+    assert.equal(v.events[0].event_type, 'ai_solve_video_opened');
+    assert.equal(v.events[0].channel, 'help');
+    assert.equal(v.events[1].channel, 'tutorial');
+});
+
 test('is_test_device: android rows say whether the app runs on a test device; web rows leave it out', async () => {
     const s = await boot();
     const android = { installId: 'abc', platform: 'android', events: [{ type: 'start', puzzleType: 'sudoku' }] };
