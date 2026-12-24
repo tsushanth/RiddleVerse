@@ -47,8 +47,8 @@ object RatingMoments {
     }
 
     /** A completed action for "Enjoying RiddleVerse?" only (library rule: eligible after any finished action this session). */
-    fun recordEnjoyAction(context: Context) {
-        com.kreativekoala.enjoy.Enjoy.recordSuccess(context)
+    fun recordEnjoyAction(context: Context, action: String = "puzzle_finished") {
+        com.kreativekoala.enjoy.Enjoy.recordSuccess(context, action)
     }
 
     /** Analytics name for a result screen that skipped the ask because something else held the player's attention. */
