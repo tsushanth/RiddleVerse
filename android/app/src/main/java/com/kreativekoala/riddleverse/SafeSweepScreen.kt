@@ -154,7 +154,7 @@ fun SafeSweepScreen(tier: Int, level: String, onBack: () -> Unit, onFinish: (Boo
 
     if (over) {
         val won = status == SweepStatus.WON
-        val score = if (won) 50 + cfg.mines * 5 else (game.revealedCount - cfg.mines.coerceAtLeast(0)).coerceAtLeast(0)
+        val score = if (won) SafeSweepRules.winScore(cfg) else (game.revealedCount - cfg.mines.coerceAtLeast(0)).coerceAtLeast(0)
         ClassicResultDialog(
             success = won,
             headline = if (won) "Board cleared!" else "Boom! You hit a mine",

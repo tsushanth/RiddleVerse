@@ -74,6 +74,13 @@ object StepTutorialKeys {
         SpatialPuzzles.CONDUIT to 2,
         Batch4Tutorials.DUAL_CARD to 2,
         Batch4Tutorials.REAL_OR_AI to 2,
+        // Batch 5: the next six by Android starts (puzzle_events).
+        Batch5Tutorials.SYMBOL_SWIPE to 2,
+        SpatialPuzzles.CRATE_SHIFT to 2,
+        GridGame.BINAIRO.key to 2,
+        ClassicPuzzles.SAFE_SWEEP to 2,
+        Batch5Tutorials.MEMORY_MATCH to 2,
+        SpatialPuzzles.PIECE_PACK to 2,
     )
 
     /** The game key a step tutorial is registered under, or null. Accepts catalog keys in any case. */
@@ -129,6 +136,12 @@ fun stepTutorialFor(type: String?): StepTutorial? = when (StepTutorialKeys.keyFo
     SpatialPuzzles.CONDUIT -> conduitTutorial()
     Batch4Tutorials.DUAL_CARD -> dualCardTutorial()
     Batch4Tutorials.REAL_OR_AI -> realOrAiTutorial()
+    Batch5Tutorials.SYMBOL_SWIPE -> symbolSwipeTutorial()
+    SpatialPuzzles.CRATE_SHIFT -> crateShiftTutorial()
+    GridGame.BINAIRO.key -> binaryGridTutorial()
+    ClassicPuzzles.SAFE_SWEEP -> safeSweepTutorial()
+    Batch5Tutorials.MEMORY_MATCH -> memoryMatchTutorial()
+    SpatialPuzzles.PIECE_PACK -> piecePackTutorial()
     else -> null
 }
 
