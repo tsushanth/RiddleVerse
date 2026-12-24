@@ -37,8 +37,12 @@ Data: `web/backend/data/imagePools/<type>.json`. Pictures: `web/backend/data/ima
 - Goal: about 300 pairs (about 270 new AI images matched to free Pixabay photos), cap $5.
 - `gpt-image-1-mini` (the backend default) was shut down on 2026-12-01 and `gpt-image-1` on 2026-10-23. The nearest current
   model, `gpt-image-2.5-flare` at medium quality, lists at $0.01029 per 1536x1024 image, so 270 images is about $2.80.
-- The first test call returned 429 "You have no credits remaining". Spend so far: $0. The backend's own live AI image
-  generation is broken for the same two reasons.
+- The first test call returned 429 "You have no credits remaining". Spend so far: $0.
+- Backend default since PR (12-23 follow-up): `OPENAI_IMAGE_MODEL` defaults to `gpt-image-2.5-flare` (`web/backend/utils/openaiImage.js`;
+  OpenAI's deprecation page lists `gpt-image-2.6-flare`/`-sunburst` as the replacement, set the env var to use one). While the
+  account has no credits, the first 429 `insufficient_quota` opens a 15 min breaker (`OPENAI_IMAGE_CREDIT_COOLDOWN_MS`): image calls
+  fail at once and callers fall back. Players are not affected: serving reads only the pools and stored rows. Custom jigsaw
+  puzzles use a Pixabay photo; an empty daily cache serves a stored row instead of "being generated".
 - The job is ready to run on the Fly machine once credits are added: `web/backend/scripts/imagePools/realorai_ai_job.mjs` with
   `realorai_subjects.json` (275 subjects). It searches Pixabay, generates the image, stops at the cap and can resume; keys come
   from the machine env and are never written out. Its output still needs the blind check and a build into `realorai.json`.

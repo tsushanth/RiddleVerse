@@ -7,12 +7,18 @@ import { reportProviderError } from './failureReporter.js';
 // 1536x1024, auto. quality: low | medium | high | auto.
 //
 // Env (read at call time):
-//   OPENAI_IMAGE_MODEL           default 'gpt-image-1-mini'
+//   OPENAI_IMAGE_MODEL           default 'gpt-image-2.5-flare'. gpt-image-1-mini was shut down on 2026-12-01;
+//                                OpenAI lists gpt-image-2.6-flare/-sunburst as replacements, 2.5-flare costs
+//                                about a third as much per image at the same quality. Set the env var to switch.
+//   OPENAI_IMAGE_CREDIT_COOLDOWN_MS  default 15 min: after OpenAI says the account is out of credits
+//                                (HTTP 429 insufficient_quota), calls fail at once without a request
+//                                for this long, so jobs fall back quickly and do not page on every call.
 //   OPENAI_IMAGE_QUALITY         default 'low'
 //   OPENAI_IMAGE_QUALITY_DETAIL  default 'medium' (services needing fine detail)
 
 export const IMAGES_URL = 'https://api.openai.com/v1/images/generations';
-export const DEFAULT_IMAGE_MODEL = 'gpt-image-1-mini';
+export const DEFAULT_IMAGE_MODEL = 'gpt-image-2.5-flare';
+export const DEFAULT_CREDIT_COOLDOWN_MS = 15 * 60 * 1000;
 export const DEFAULT_IMAGE_QUALITY = 'low';
 export const DEFAULT_DETAIL_QUALITY = 'medium';
 
@@ -26,6 +32,30 @@ const SIZE_MAP = {
     '512x512': '1024x1024',
     '256x256': '1024x1024'
 };
+
+// Out-of-credits breaker (per machine). 0 = closed.
+let creditsOutUntil = 0;
+
+function creditCooldownMs() {
+    const n = Number(process.env.OPENAI_IMAGE_CREDIT_COOLDOWN_MS);
+    return Number.isFinite(n) && n >= 0 ? n : DEFAULT_CREDIT_COOLDOWN_MS;
+}
+
+/** True when OpenAI's answer means the account has no credits or hit its billing limit (not a short rate limit). */
+export function isOutOfCreditsResponse(status, err = {}) {
+    if (status !== 429 && status !== 402) return false;
+    const code = String(err.code || err.type || '').toLowerCase();
+    if (code === 'insufficient_quota' || code === 'billing_hard_limit_reached') return true;
+    return /no credits|insufficient[_ ]quota|billing|exceeded your current quota/i.test(String(err.message || ''));
+}
+
+/** False while the breaker is open (OpenAI recently said there are no credits). Callers may skip straight to a fallback. */
+export function imageCreditsAvailable(now = Date.now()) {
+    return now >= creditsOutUntil;
+}
+
+/** Test hook. */
+export function _resetCreditBreaker() { creditsOutUntil = 0; }
 
 export function getImageModel() {
     return (process.env.OPENAI_IMAGE_MODEL || '').trim() || DEFAULT_IMAGE_MODEL;
@@ -74,7 +104,7 @@ export function detailQuality() {
 }
 
 export class OpenAIImageError extends Error {
-    constructor(message, { status = null, code = null, type = null, openaiMessage = null, contentPolicy = false } = {}) {
+    constructor(message, { status = null, code = null, type = null, openaiMessage = null, contentPolicy = false, outOfCredits = false } = {}) {
         super(message);
         this.name = 'OpenAIImageError';
         this.status = status;
@@ -82,6 +112,7 @@ export class OpenAIImageError extends Error {
         this.type = type;
         this.openaiMessage = openaiMessage;
         this.isContentPolicy = contentPolicy;
+        this.outOfCredits = outOfCredits;
     }
 }
 
@@ -142,6 +173,11 @@ export function buildImageRequest({ prompt, size, quality } = {}) {
 export async function generateImageB64({ prompt, size, quality, apiKey, timeoutMs = 120000, http = defaultHttp } = {}) {
     if (!prompt || typeof prompt !== 'string') throw new OpenAIImageError('Image prompt is required');
     if (!apiKey) throw new OpenAIImageError('OPENAI_API_KEY not configured for image generation', { code: 'missing_api_key' });
+    if (!imageCreditsAvailable()) {
+        throw new OpenAIImageError('OpenAI image generation skipped: the account is out of credits (breaker open)', {
+            status: 429, code: 'insufficient_quota', outOfCredits: true
+        });
+    }
 
     const body = buildImageRequest({ prompt, size, quality });
     const { status, data } = await http({
@@ -155,6 +191,12 @@ export async function generateImageB64({ prompt, size, quality, apiKey, timeoutM
         const err = data?.error || {};
         const openaiMessage = redact(err.message || `HTTP ${status}`);
         const policy = isContentPolicy(status, err);
+        const outOfCredits = isOutOfCreditsResponse(status, err);
+        if (outOfCredits) {
+            const first = imageCreditsAvailable();
+            creditsOutUntil = Date.now() + creditCooldownMs();
+            if (first) console.warn(JSON.stringify({ evt: 'openai_image_credits', state: 'out', retryAfterMs: creditCooldownMs() }));
+        }
         let message;
         if (policy) {
             message = `Image request blocked by OpenAI content policy (${err.code || 'content_policy_violation'}): ${openaiMessage}`;
@@ -166,7 +208,7 @@ export async function generateImageB64({ prompt, size, quality, apiKey, timeoutM
             message = `OpenAI image generation failed (HTTP ${status}${err.code ? `, ${err.code}` : ''}): ${openaiMessage}`;
         }
         if (!policy) reportProviderError('openai-image', { status, data, message: openaiMessage });
-        throw new OpenAIImageError(message, { status, code: err.code || null, type: err.type || null, openaiMessage, contentPolicy: policy });
+        throw new OpenAIImageError(message, { status, code: err.code || null, type: err.type || null, openaiMessage, contentPolicy: policy, outOfCredits });
     }
 
     const b64 = data?.data?.[0]?.b64_json;

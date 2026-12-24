@@ -2,6 +2,7 @@
 
 import axios from 'axios';
 import { generateImageB64 } from '../utils/openaiImage.js';
+import { fetchPixabaySquare } from '../utils/pixabayPhoto.js';
 
 export class ImagePuzzleGenerator {
     constructor() {
@@ -508,12 +509,28 @@ Style: Premium digital artwork, highly detailed, vibrant colors, perfect for hig
             
             // Step 2: Generate image with DALL-E
             this.debugLog('🎨 Generating image with DALL-E...');
-            const imageBuffer = await generateImageB64({
-                prompt: imagePrompt,
-                size: "1024x1024",
-                apiKey: this.apiKey,
-                timeoutMs: 120000
-            });
+            // When AI generation fails (out of credits, outage), a free Pixabay photo of the theme makes an
+            // equally good jigsaw, so the player still gets a puzzle instead of an error.
+            let imageBuffer;
+            let photo = null;
+            try {
+                imageBuffer = await generateImageB64({
+                    prompt: imagePrompt,
+                    size: "1024x1024",
+                    apiKey: this.apiKey,
+                    timeoutMs: 120000
+                });
+            } catch (aiError) {
+                if (aiError?.isContentPolicy) throw aiError;
+                try {
+                    photo = await this.fetchPhoto([theme.theme, ...(theme.tags || []).slice(0, 1)].join(' '));
+                } catch (photoError) {
+                    try { photo = await this.fetchPhoto(theme.theme); } catch { /* fall through */ }
+                }
+                if (!photo) throw aiError;
+                imageBuffer = photo.buffer;
+                console.log(JSON.stringify({ evt: 'image_puzzle_photo_fallback', reason: aiError.outOfCredits ? 'out_of_credits' : (aiError.code || 'ai_error'), pixabayId: photo.pixabayId }));
+            }
             this.debugLog(`📦 Generated image: ${imageBuffer.length} bytes`);
 
             // Step 3: Upload image to storage and validate URL
@@ -567,7 +584,8 @@ Style: Premium digital artwork, highly detailed, vibrant colors, perfect for hig
                 imageStorageProvider: 'supabase',
                 imageGeneratedAt: new Date().toISOString(),
                 imageUploadedAt: new Date().toISOString(), // ✅ Track upload time
-                generationMethod: 'dalle_grid_puzzle',
+                generationMethod: photo ? 'pixabay_grid_puzzle' : 'dalle_grid_puzzle',
+                ...(photo ? { imageSource: 'pixabay', pixabayId: photo.pixabayId, photographer: photo.photographer } : {}),
                 themeComplexity: theme.difficulty
             };
 
@@ -681,6 +699,11 @@ Style: Premium digital artwork, highly detailed, vibrant colors, perfect for hig
         }
         
         return adjacent;
+    }
+
+    /** Injectable in tests. */
+    async fetchPhoto(query) {
+        return fetchPixabaySquare({ query, size: 1024 });
     }
 
     async uploadImage(puzzleId, imageBuffer) {
