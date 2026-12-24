@@ -1,25 +1,16 @@
 package com.kreativekoala.riddleverse
 
-import android.app.Activity
 import android.app.Application
 import android.app.ActivityManager
 import android.content.Context
 import android.content.ContentValues.TAG
 import android.util.Log
-import com.google.firebase.FirebaseApp
 import timber.log.Timber
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
-import android.os.Bundle
-import android.os.Handler
-import android.os.HandlerThread
 import android.os.StrictMode
-import java.util.concurrent.atomic.AtomicBoolean
 import com.google.android.gms.security.ProviderInstaller
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.FirebaseFirestoreSettings
-import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -41,8 +32,13 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
             )
         }
 
-        // Plant Timber early for logging (the background inits below log through it)
-        Timber.plant(Timber.DebugTree())
+        // Firebase first, on the "rv-startup" thread (FirebaseInitProvider is removed from the manifest: it ran on the main
+        // thread while the process was being bound). Everything Firebase goes through FirebaseReady, which tolerates a
+        // Firebase that is slow or never comes up.
+        FirebaseReady.start(this, AppStartup.executor)
+
+        // Debug builds only: DebugTree builds a stack trace for every log line (seen in a v200 startup ANR, Timber.<clinit>).
+        if (com.kreativekoala.riddleverse.BuildConfig.DEBUG) Timber.plant(Timber.DebugTree())
 
         // Only cheap, non-I/O work stays on the main thread: the crash handler must be installed before anything can crash
         // (its pending-report read already runs on its own worker thread).
@@ -72,10 +68,6 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
             com.kreativekoala.riddleverse.feedback.RatingCounters.onEnjoy(name, params)
         }
 
-        // FirebaseInitProvider has already initialised the default app before Application.onCreate, so this is a no-op
-        // safety net, not the real init.
-        FirebaseApp.initializeApp(this)
-
         // Configure RevenueCat on a background thread (it was the top ANR cause on the main thread here).
         // Every SDK call goes through RevenueCatBootstrap, which waits for configure to finish.
         RevenueCatBootstrap.start(this)
@@ -89,49 +81,15 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
         // thread. Text drawn before it finishes uses the system emoji font, as on any phone where loading fails.
         Thread({ initEmojiCompat() }, "rv-emoji").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }.start()
 
-        // Register activity lifecycle callbacks for cleanup
-        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
-            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-            override fun onActivityStarted(activity: Activity) {}
-            override fun onActivityResumed(activity: Activity) {}
-            override fun onActivityPaused(activity: Activity) {}
-            override fun onActivityStopped(activity: Activity) {}
-            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
-
-            override fun onActivityDestroyed(activity: Activity) {
-                Log.d("BinderCleanup", "Activity destroyed: ${activity.javaClass.simpleName}")
-                forceBinderCleanup()
-            }
-        })
 
         // Defer heavy initializations to background thread
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 // CRITICAL FIX: Only initialize Firestore and Analytics in main process
                 if (isMainProcess()) {
-                    Log.d(TAG, "Main process detected - initializing Firestore and Analytics")
+                    Log.d(TAG, "Main process detected - initializing Analytics")
 
-                    // Initialize Firestore with offline persistence ONLY in main process
-                    try {
-                        val settings = FirebaseFirestoreSettings.Builder()
-                            .setPersistenceEnabled(true)
-                            .build()
-                        FirebaseFirestore.getInstance().firestoreSettings = settings
-                        Log.d(TAG, "✅ Firestore initialized with offline persistence")
-                    } catch (e: Exception) {
-                        Log.e(TAG, "Failed to initialize Firestore: ${e.message}")
-                        // Fall back to Firestore without offline persistence
-                        try {
-                            val fallbackSettings = FirebaseFirestoreSettings.Builder()
-                                .setPersistenceEnabled(false)
-                                .build()
-                            FirebaseFirestore.getInstance().firestoreSettings = fallbackSettings
-                            Log.d(TAG, "✅ Firestore initialized without offline persistence (fallback)")
-                        } catch (fallbackError: Exception) {
-                            Log.e(TAG, "Failed to initialize Firestore even without persistence: ${fallbackError.message}")
-                        }
-                    }
-
+                    // Firestore settings are applied by FirebaseReady on the startup thread, before Firestore may be used.
                     // Initialize Analytics Manager ONLY in main process
                     try {
                         Log.d(TAG, "Initializing Analytics Manager...")
@@ -206,56 +164,6 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
         }
     }
 
-    private val cleanupRunning = AtomicBoolean(false)
-    private val cleanupThread: Handler by lazy {
-        Handler(HandlerThread("binder-cleanup", android.os.Process.THREAD_PRIORITY_BACKGROUND).also { it.start() }.looper)
-    }
-
-    /**
-     * Same work as before, never on the caller's (main) thread: the activity-destroy and low-memory callbacks used to
-     * stall the UI with a process-list IPC, two forced GCs, finalizers and a 100 ms sleep.
-     *
-     * Notes for reviewers:
-     *  - `clearPersistence()` returns a failed Task (IllegalStateException) while Firestore is running, and nothing in this
-     *    app terminates Firestore, so today it is a no-op that only produces a logged failure. If Firestore were ever
-     *    terminated it WOULD wipe the offline cache on every activity destroy. It is kept (behaviour preserved) but its
-     *    failure is observed so it cannot surface as an unhandled task exception.
-     *  - The forced GC itself is of doubtful value (the runtime collects on its own); it is kept, off-main, and coalesced:
-     *    a destroy burst triggers one cleanup, not one per activity.
-     */
-    private fun forceBinderCleanup() {
-        if (!cleanupRunning.compareAndSet(false, true)) return
-        try {
-            cleanupThread.post {
-                try {
-                    // Only clear Firestore cache in main process
-                    if (isMainProcess()) {
-                        FirebaseFirestore.getInstance().clearPersistence()
-                            .addOnFailureListener { Log.d("BinderCleanup", "clearPersistence skipped: ${it.message}") }
-                    }
-
-                    // Force garbage collection (the 100 ms sleep between the two passes is gone: it only delayed the thread)
-                    System.gc()
-                    System.runFinalization()
-                    System.gc()
-
-                    Log.d("BinderCleanup", "Forced comprehensive binder cleanup")
-                } catch (e: Throwable) {
-                    Log.e("BinderCleanup", "Error during forced cleanup", e)
-                } finally {
-                    cleanupRunning.set(false)
-                }
-            }
-        } catch (e: Throwable) {
-            cleanupRunning.set(false)
-        }
-    }
-
-    override fun onLowMemory() {
-        super.onLowMemory()
-        forceBinderCleanup()
-    }
-
     private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val debug = com.kreativekoala.riddleverse.BuildConfig.DEBUG
@@ -293,7 +201,8 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
     }
 
     private fun initializeFCM() {
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+        val messaging = FirebaseReady.messaging() ?: return // Firebase unavailable: no push token this run
+        messaging.token.addOnCompleteListener { task ->
             if (!task.isSuccessful) {
                 Log.w(TAG, "Fetching FCM registration token failed", task.exception)
                 return@addOnCompleteListener

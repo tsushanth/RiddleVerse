@@ -100,7 +100,7 @@ object PlayPurchaseSync {
     }
 
     private suspend fun run(context: Context, restore: Boolean) {
-        val user = FirebaseAuth.getInstance().currentUser?.takeUnless { it.isAnonymous } ?: return
+        val user = FirebaseReady.currentUser()?.takeUnless { it.isAnonymous } ?: return
         val restored = context.getSharedPreferences(RESTORED_PREFS, Context.MODE_PRIVATE)
         if (restore || System.currentTimeMillis() - restored.getLong(user.uid, 0L) >= RESTORE_EVERY_MS) {
             val owned = ownedPurchases(context, user.uid)

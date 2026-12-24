@@ -33,7 +33,8 @@ class CompetitiveRankingManager private constructor() {
         const val RANKING_TIMEOUT_MS = 5_000L
     }
 
-    private val firestore = FirebaseFirestore.getInstance()
+    // Resolved on each use, never in the constructor: FirestoreGate only lets calls through once FirebaseReady has Firestore.
+    private val firestore: FirebaseFirestore get() = FirebaseReady.firestore() ?: throw IllegalStateException("Firestore not ready")
 
     // Data classes for ranking system
     data class GlobalPuzzleStats(

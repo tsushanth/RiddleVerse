@@ -118,7 +118,7 @@ class CoinManager private constructor() {
     // MARK: - Balance
 
     fun fetchBalance() {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val userId = FirebaseReady.currentUser()?.uid ?: return
         scope.launch {
             withContext(Dispatchers.IO) {
                 try {
@@ -150,7 +150,7 @@ class CoinManager private constructor() {
         creatorId: String?,
         onResult: (Boolean) -> Unit
     ) {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        val userId = FirebaseReady.currentUser()?.uid
         if (userId == null) { onResult(false); return }
 
         scope.launch {
@@ -205,7 +205,7 @@ class CoinManager private constructor() {
         creatorId: String? = null,
         onResult: (Boolean) -> Unit
     ) {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        val userId = FirebaseReady.currentUser()?.uid
         if (userId == null) { onResult(false); return }
         scope.launch {
             withContext(Dispatchers.IO) {
@@ -252,7 +252,7 @@ class CoinManager private constructor() {
         creatorId: String? = null,
         onResult: (Boolean) -> Unit
     ) {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        val userId = FirebaseReady.currentUser()?.uid
         if (userId == null) { onResult(false); return }
 
         scope.launch {
@@ -310,7 +310,7 @@ class CoinManager private constructor() {
         creatorId: String? = null,
         onResult: (Boolean) -> Unit
     ) {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        val userId = FirebaseReady.currentUser()?.uid
         if (userId == null) { onResult(false); return }
 
         scope.launch {
@@ -366,7 +366,7 @@ class CoinManager private constructor() {
         gameId: String,
         onResult: (Boolean) -> Unit
     ) {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        val userId = FirebaseReady.currentUser()?.uid
         if (userId == null) { onResult(false); return }
 
         scope.launch {
@@ -399,7 +399,7 @@ class CoinManager private constructor() {
     // MARK: - Creator Earnings
 
     fun fetchCreatorEarnings() {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val userId = FirebaseReady.currentUser()?.uid ?: return
         isLoadingEarnings = true
 
         scope.launch {
@@ -455,7 +455,7 @@ class CoinManager private constructor() {
     // MARK: - Payouts
 
     fun checkPayoutEligibility() {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val userId = FirebaseReady.currentUser()?.uid ?: return
         scope.launch {
             withContext(Dispatchers.IO) {
                 try {
@@ -492,7 +492,7 @@ class CoinManager private constructor() {
     }
 
     fun connectStripe(onUrl: (String) -> Unit) {
-        val user = FirebaseAuth.getInstance().currentUser ?: return
+        val user = FirebaseReady.currentUser() ?: return
         val userId = user.uid
 
         isLoadingPayout = true
@@ -552,7 +552,7 @@ class CoinManager private constructor() {
     }
 
     fun checkStripeStatus() {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val userId = FirebaseReady.currentUser()?.uid ?: return
         scope.launch {
             withContext(Dispatchers.IO) {
                 try {
@@ -580,7 +580,7 @@ class CoinManager private constructor() {
     }
 
     fun requestPayout(coinsAmount: Int, onResult: (Boolean, UiText?) -> Unit) {
-        val user = FirebaseAuth.getInstance().currentUser ?: run {
+        val user = FirebaseReady.currentUser() ?: run {
             onResult(false, UiText.Res(R.string.create_not_signed_in))
             return
         }
@@ -651,7 +651,7 @@ class CoinManager private constructor() {
     }
 
     fun fetchPayoutHistory() {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val userId = FirebaseReady.currentUser()?.uid ?: return
         scope.launch {
             withContext(Dispatchers.IO) {
                 try {
@@ -752,7 +752,7 @@ class CoinManager private constructor() {
     }
 
     private fun recordPurchaseOnBackend(context: Context, pack: CoinPack, transaction: StoreTransaction) {
-        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val userId = FirebaseReady.currentUser()?.uid ?: return
         PlayPurchaseSync.remember(
             context,
             PendingPurchase(transaction.purchaseToken, pack.productId, PendingPurchase.COINS, userId, transaction.orderId)

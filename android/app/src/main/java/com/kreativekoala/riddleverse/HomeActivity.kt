@@ -280,7 +280,7 @@ fun HomeScreen(navController: NavHostController,
     LaunchedEffect(Unit) {
         // Simplified group loading
         try {
-            val userId = FirebaseAuth.getInstance().currentUser?.email ?: ""
+            val userId = FirebaseReady.currentUser()?.email ?: ""
             puzzleGroups = HardcodedPuzzleGroups.getAllGroups(context, userId)
             Log.d("HomeScreen", "Loaded ${puzzleGroups.size} puzzle groups")
         } catch (e: Exception) {
@@ -317,7 +317,7 @@ fun HomeScreen(navController: NavHostController,
 
             fetchEnhancedCustomPuzzles(
                 context = context,
-                userEmail = FirebaseAuth.getInstance().currentUser?.displayName,
+                userEmail = FirebaseReady.currentUser()?.displayName,
                 onResult = { newQuizzes ->
                     val uniqueQuizzes = newQuizzes.distinctBy { it.id }
                     yourQuizzes = uniqueQuizzes
@@ -421,7 +421,7 @@ fun HomeScreen(navController: NavHostController,
 
                             fetchEnhancedCustomPuzzles(
                                 context = context,
-                                userEmail = if (isYourPuzzles) FirebaseAuth.getInstance().currentUser?.displayName else null,
+                                userEmail = if (isYourPuzzles) FirebaseReady.currentUser()?.displayName else null,
                                 offset = currentOffset
                             ) { newPuzzles ->
                                 if (newPuzzles.isNotEmpty()) {
@@ -462,7 +462,7 @@ fun HomeScreen(navController: NavHostController,
                         // Fetch user's enhanced custom puzzles
                         fetchEnhancedCustomPuzzles(
                             context = context,
-                            userEmail = FirebaseAuth.getInstance().currentUser?.displayName,
+                            userEmail = FirebaseReady.currentUser()?.displayName,
                             onResult = { newQuizzes ->
                                 val uniqueQuizzes = newQuizzes.distinctBy { it.id }
                                 yourQuizzes = uniqueQuizzes
@@ -482,7 +482,7 @@ fun HomeScreen(navController: NavHostController,
                     onViewLeaderboard = { puzzleId ->
                         Log.d("HomeScreen", "Opening leaderboard for puzzle: $puzzleId")
 
-                        val userId = FirebaseAuth.getInstance().currentUser?.email
+                        val userId = FirebaseReady.currentUser()?.email
                         fetchPuzzleLeaderboard(
                             puzzleId = puzzleId,
                             onResult = { leaderboard ->
@@ -527,7 +527,8 @@ fun HomeScreen(navController: NavHostController,
                         context.startActivity(Intent(context, TierProgressDashboardActivity::class.java))
                     },
                     onSignOut = {
-                        FirebaseAuth.getInstance().signOut()
+                        FirebaseReady.auth()?.signOut()
+                        AuthFlag.set(context, false)
                         com.kreativekoala.riddleverse.auth.SupabaseAuth.clearSession(context)
                         GuestPrefs.clear(context) // signing out returns to the first-run screen, not a half-guest state
                         val intent = Intent(context, WelcomeActivity::class.java)
@@ -674,7 +675,7 @@ fun HeaderSection() {
         Column(modifier = Modifier.weight(1f)) {
             GreetingBasedOnTime()
             Text(
-                text = FirebaseAuth.getInstance().currentUser?.displayName ?: stringResource(R.string.home_guest),
+                text = FirebaseReady.currentUser()?.displayName ?: stringResource(R.string.home_guest),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp
             )
@@ -1626,7 +1627,7 @@ fun SettingsTab(
     onSignUp: () -> Unit
 ) {
     // Anonymous / identity-less users count as guests (Guest label + sign-in button), not as signed in.
-    val isSignedIn = remember { mutableStateOf(!isGuestProfile(FirebaseAuth.getInstance().currentUser)) }
+    val isSignedIn = remember { mutableStateOf(!isGuestProfile(FirebaseReady.currentUser())) }
 
     Column(
         modifier = Modifier
@@ -1935,7 +1936,7 @@ fun ProgressStatsSection() {
 
 @Composable
 fun ProfileSection(onSignIn: () -> Unit = {}) {
-    val user = FirebaseAuth.getInstance().currentUser
+    val user = FirebaseReady.currentUser()
     val guest = isGuestProfile(user)
     SettingsSection(title = stringResource(R.string.home_profile_title)) {
         Row(
@@ -2754,7 +2755,7 @@ class HomeActivity : AppCompatActivity() {
                 AnalyticsSessionManager.getInstance().logScreenViewIfNeeded("home_screen")
 
                 dailyStreakReward = DailyStreakManager.processAppOpen(this@HomeActivity).second
-                val userId = FirebaseAuth.getInstance().currentUser?.email ?: ""
+                val userId = FirebaseReady.currentUser()?.email ?: ""
             } catch (e: Exception) {
                 Log.e("HomeActivity", "Analytics tracking failed", e)
             }
@@ -2817,7 +2818,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     fun handleDailyQuizSelected(topic: String) {
-        val currentUser = FirebaseAuth.getInstance().currentUser
+        val currentUser = FirebaseReady.currentUser()
         if (currentUser != null) {
             val intent = Intent(this, StartPuzzleActivity::class.java).apply {
                 putExtra("isDailyPuzzle", true)
@@ -2856,7 +2857,7 @@ fun GreetingBasedOnTime() {
 @Composable
 fun UserScoreView() {
     val context = LocalContext.current
-    val userId = FirebaseAuth.getInstance().currentUser?.email
+    val userId = FirebaseReady.currentUser()?.email
     var backendScore by remember { mutableStateOf<Int?>(null) }
     var localScoreIncrement by remember { mutableStateOf(0) }
     val scoreManager = remember { ScoreDisplayManager(context) }

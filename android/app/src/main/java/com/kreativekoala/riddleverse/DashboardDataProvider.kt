@@ -360,7 +360,7 @@ class DashboardDataProvider(
      */
     private fun getSeasonalProgress(eventType: String): Int {
         val prefs = context.getSharedPreferences("user_global_stats", Context.MODE_PRIVATE)
-        val userId = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid ?: "guest_user"
+        val userId = FirebaseReady.currentUser()?.uid ?: "guest_user"
         return prefs.getInt("${userId}_seasonal_${eventType}", 0)
     }
 

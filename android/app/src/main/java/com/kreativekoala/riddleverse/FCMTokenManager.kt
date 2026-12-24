@@ -48,7 +48,8 @@ class FCMTokenManager(private val context: Context) {
     fun initializeTokenManagement() {
         Log.d(TAG, "Initializing FCM token management")
 
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+        val messaging = FirebaseReady.messaging() ?: return
+        messaging.token.addOnCompleteListener { task ->
             if (!task.isSuccessful) {
                 Log.w(TAG, "Fetching FCM registration token failed", task.exception)
                 return@addOnCompleteListener
@@ -106,12 +107,13 @@ class FCMTokenManager(private val context: Context) {
     fun forceRefreshToken() {
         Log.d(TAG, "Force refreshing FCM token")
 
-        FirebaseMessaging.getInstance().deleteToken().addOnCompleteListener { deleteTask ->
+        val messaging = FirebaseReady.messaging() ?: return
+        messaging.deleteToken().addOnCompleteListener { deleteTask ->
             if (deleteTask.isSuccessful) {
                 Log.d(TAG, "Old token deleted successfully")
 
                 // Get new token
-                FirebaseMessaging.getInstance().token.addOnCompleteListener { getTask ->
+                messaging.token.addOnCompleteListener { getTask ->
                     if (getTask.isSuccessful) {
                         val newToken = getTask.result
                         Log.d(TAG, "New FCM token retrieved: ${newToken.take(20)}...")
@@ -230,7 +232,7 @@ class FCMTokenManager(private val context: Context) {
         return try {
             val requestBody = JSONObject().apply {
                 put("userEmail", userEmail)
-                put("userId", FirebaseAuth.getInstance().currentUser?.uid)
+                put("userId", FirebaseReady.currentUser()?.uid)
                 put("fcmToken", token)
                 put("platform", "android")
                 // The server localizes push notifications (streak reminders, puzzles ready) in this language.
@@ -284,7 +286,7 @@ class FCMTokenManager(private val context: Context) {
     }
 
     private fun getCurrentUserEmail(): String? {
-        return FirebaseAuth.getInstance().currentUser?.email
+        return FirebaseReady.currentUser()?.email
     }
 
     /**

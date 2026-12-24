@@ -27,14 +27,15 @@ class DauMauAnalyticsManager private constructor() {
         }
     }
 
-    private val firestore = FirebaseFirestore.getInstance()
+    // Resolved on each use, never in the constructor: FirestoreGate only lets calls through once FirebaseReady has Firestore.
+    private val firestore: FirebaseFirestore get() = FirebaseReady.firestore() ?: throw IllegalStateException("Firestore not ready")
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     // One write per user per day / month: this used to run on every app start (2 writes each) against the free 20,000 a day.
     // The documents only record who was active, so once is enough. The last day and month written are kept in SharedPreferences, so a
     // cold start on the same day writes nothing (a process-only memory still cost 2 writes per launch).
-    private val dauOnce = OncePerKey(PrefsLastKey({ firestore.app.applicationContext }, "dau_last"))
-    private val mauOnce = OncePerKey(PrefsLastKey({ firestore.app.applicationContext }, "mau_last"))
+    private val dauOnce = OncePerKey(PrefsLastKey({ FirebaseReady.context!! }, "dau_last"))
+    private val mauOnce = OncePerKey(PrefsLastKey({ FirebaseReady.context!! }, "mau_last"))
 
 
 
@@ -390,7 +391,7 @@ class DauMauAnalyticsManager private constructor() {
 
     // MARK: - Helper Methods
     private fun getCurrentUserId(): String {
-        return FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous"
+        return FirebaseReady.currentUser()?.uid ?: "anonymous"
     }
 
     private fun getCurrentDateString(): String {
@@ -543,7 +544,7 @@ class AnalyticsDashboardManager {
             // This is a placeholder - you'd query user creation timestamps
             val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
-            FirebaseFirestore.getInstance()
+            (FirebaseReady.firestore() ?: return onResult(0))
                 .collection("users") // Adjust collection name as needed
                 .whereGreaterThanOrEqualTo("createdAt", today)
                 .get()

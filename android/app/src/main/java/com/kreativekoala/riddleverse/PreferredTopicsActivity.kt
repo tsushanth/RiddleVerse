@@ -98,11 +98,11 @@ private fun topicDisplayName(topic: String): String =
 @Composable
 fun PreferredTopicsScreen(onSaveComplete: () -> Unit) {
     val context = LocalContext.current
-    val db = FirebaseFirestore.getInstance()
-    val userEmail = FirebaseAuth.getInstance().currentUser?.email ?: "guest@example.com"
+    val db = FirebaseReady.firestore() // null while Firebase is not up: topics then load/save only when it is
+    val userEmail = FirebaseReady.currentUser()?.email ?: "guest@example.com"
     // Guests (no e-mail) keep topics on the phone: the server doc and AI puzzle generation are per account, and one
     // shared "guest@example.com" document would mix every guest together. They move to the account on sign-in.
-    val isGuestTopics = FirebaseAuth.getInstance().currentUser?.email.isNullOrBlank()
+    val isGuestTopics = FirebaseReady.currentUser()?.email.isNullOrBlank()
 
     var selectedTopics by remember { mutableStateOf(listOf<String>()) }
     var newTopic by remember { mutableStateOf(TextFieldValue()) }
@@ -125,10 +125,12 @@ fun PreferredTopicsScreen(onSaveComplete: () -> Unit) {
         }
         // Optional: no spinner for more than a few seconds when Firestore is over quota, down or slow.
         if (!FirestoreGate.allows()) { isLoading = false; return@LaunchedEffect }
+        val fs = db ?: FirebaseReady.firestore()
+        if (fs == null) { isLoading = false; return@LaunchedEffect }
         val loadTimeout = android.os.Handler(android.os.Looper.getMainLooper())
         val release = Runnable { isLoading = false }
         loadTimeout.postDelayed(release, LOAD_TOPICS_TIMEOUT_MS)
-        FirestoreGate.watch(db.collection("user_topics").document(userEmail).get()).addOnSuccessListener { doc ->
+        FirestoreGate.watch(fs.collection("user_topics").document(userEmail).get()).addOnSuccessListener { doc ->
             val topics = doc.get("topics") as? List<String> ?: emptyList()
             selectedTopics = topics.toMutableList()
             loadTimeout.removeCallbacks(release)
@@ -559,7 +561,7 @@ fun SelectedTopicChip(
 fun BottomActionButton(
     selectedTopics: List<String>,
     userEmail: String,
-    db: FirebaseFirestore,
+    db: FirebaseFirestore?,
     context: android.content.Context,
     onComplete: () -> Unit
 ) {
@@ -682,13 +684,13 @@ private const val LOAD_TOPICS_TIMEOUT_MS = 5_000L
 private fun saveTopicsAndGeneratePuzzles(
     selectedTopics: List<String>,
     userEmail: String,
-    db: FirebaseFirestore,
+    db: FirebaseFirestore?,
     context: android.content.Context,
     onSavingStateChange: (Boolean) -> Unit,
     onGeneratingStateChange: (Boolean) -> Unit,
     onComplete: () -> Unit
 ) {
-    if (FirebaseAuth.getInstance().currentUser?.email.isNullOrBlank()) {
+    if (FirebaseReady.currentUser()?.email.isNullOrBlank()) {
         context.getSharedPreferences(GuestDataMigration.TOPICS_PREFS, android.content.Context.MODE_PRIVATE)
             .edit().putString(GuestDataMigration.TOPICS_KEY, selectedTopics.joinToString("\n")).apply()
         Toast.makeText(context, R.string.onb_topics_saved_local, Toast.LENGTH_LONG).show()
@@ -700,7 +702,9 @@ private fun saveTopicsAndGeneratePuzzles(
     // handed over and the screen is released at once; when it does not answer within SAVE_TOPICS_TIMEOUT_MS the screen is released too,
     // without a message (nothing was lost: the write is queued). Topics are NOT copied into the guest-only local store: a signed-in
     // account never reads it, and a stale copy could later be pushed over the account's own topics.
-    val topicsWrite = { db.collection("user_topics").document(userEmail).set(mapOf("topics" to selectedTopics)) }
+    val fs = db ?: FirebaseReady.firestore()
+    if (fs == null) { onComplete(); return } // Firebase never came up: nothing to write to
+    val topicsWrite = { fs.collection("user_topics").document(userEmail).set(mapOf("topics" to selectedTopics)) }
     if (!FirestoreGate.allows()) { topicsWrite(); onComplete(); return }
     onSavingStateChange(true)
 

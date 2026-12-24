@@ -272,7 +272,7 @@ class AnalyticsManager private constructor(
 
             // Set current user ID from Firebase Auth if available
             try {
-                currentUserId = FirebaseAuth.getInstance().currentUser?.uid
+                currentUserId = FirebaseReady.currentUser()?.uid
                 currentUserId?.let { userId ->
                     firebaseAnalytics.setUserId(userId)
                 }
@@ -540,7 +540,7 @@ class AnalyticsManager private constructor(
         val params = mutableMapOf<String, Any>(
             "puzzle_type" to puzzleType,
             "timestamp" to System.currentTimeMillis(),
-            "user_id" to (FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous")
+            "user_id" to (FirebaseReady.currentUser()?.uid ?: "anonymous")
         ).apply {
             putAll(additionalParams)
         }
@@ -559,11 +559,11 @@ class AnalyticsManager private constructor(
         // Optional analytics: skipped while Firestore is down or over its free quota (FirestoreGate), never allowed to throw.
         if (!FirestoreGate.allows()) return
         try {
-            val firestore = FirebaseFirestore.getInstance()
+            val firestore = FirebaseReady.firestore() ?: return
             val analyticsData = hashMapOf<String, Any>(
                 "event_name" to eventName,
                 "puzzle_type" to puzzleType,
-                "user_id" to (FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous"),
+                "user_id" to (FirebaseReady.currentUser()?.uid ?: "anonymous"),
                 "timestamp" to System.currentTimeMillis()
             )
 

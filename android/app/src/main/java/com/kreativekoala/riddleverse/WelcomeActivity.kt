@@ -14,7 +14,7 @@ class WelcomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val target = if (FirebaseAuth.getInstance().currentUser != null) HomeActivity::class.java else MainActivity::class.java
+        val target = if (FirebaseReady.currentUser() != null) HomeActivity::class.java else MainActivity::class.java
         startActivity(Intent(this, target).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         })

@@ -136,7 +136,7 @@ fun AdaptiveColorTextMatchingPuzzleScreen(
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }
 
-    val currentUser = FirebaseAuth.getInstance().currentUser
+    val currentUser = FirebaseReady.currentUser()
     var competitiveInsight by remember { mutableStateOf<CompetitiveRankingManager.CompetitiveInsight?>(null) }
 
     LaunchedEffect(currentDifficultyLevel) {

@@ -38,6 +38,14 @@
         android:localeConfig="@xml/locales_config"
         tools:targetApi="34">
 
+        <!-- Firebase starts on the rv-startup thread (FirebaseReady), not here: FirebaseInitProvider ran FirebaseApp.initializeApp
+             on the main thread while the process was being bound (startup ANRs on 188-200), and made Firebase a hard
+             dependency for starting the app. -->
+        <provider
+            android:name="com.google.firebase.provider.FirebaseInitProvider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:node="remove" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

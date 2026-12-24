@@ -67,7 +67,7 @@ class PuzzleGroupActivity : AppCompatActivity() {
 
             //if (result.resultCode == Activity.RESULT_OK) {
             Log.d("PuzzleGroupActivity", "✅ Refreshing completion status")
-            val userId = FirebaseAuth.getInstance().currentUser?.email ?: ""
+            val userId = FirebaseReady.currentUser()?.email ?: ""
             val updatedCompletedTypes = GroupCompletionManager.getCompletedTypes(this@PuzzleGroupActivity, userId, groupId)
 
             Log.d("PuzzleGroupActivity", "🔄 Updated completed types: $updatedCompletedTypes")
@@ -120,7 +120,7 @@ fun PuzzleGroupScreen(
     var refreshTrigger by remember { mutableStateOf(0) }
 
     val context = LocalContext.current
-    val userId = FirebaseAuth.getInstance().currentUser?.email ?: ""
+    val userId = FirebaseReady.currentUser()?.email ?: ""
 
     fun refreshCompletion() {
         val updated = GroupCompletionManager.getCompletedTypes(context, userId, groupId)
@@ -194,7 +194,7 @@ fun PuzzleGroupContent(
     onCompletionChanged: (Set<String>) -> Unit = {} // NEW: Callback for completion changes
 ) {
     val context = LocalContext.current
-    val userId = FirebaseAuth.getInstance().currentUser?.email ?: ""
+    val userId = FirebaseReady.currentUser()?.email ?: ""
     var refreshTrigger by remember { mutableStateOf(0) }
 
     // Listen for completion changes when returning from StartPuzzleActivity
