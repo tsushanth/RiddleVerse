@@ -414,7 +414,7 @@ class PuzzleQueueManager private constructor(internal val context: Context) {
     private suspend fun fetchBatchPuzzles(puzzleType: String, difficulty: String, count: Int): List<QueuedPuzzle> {
         return withContext(Dispatchers.IO) {
             try {
-                val userId = FirebaseReady.currentUser()?.uid ?: ""
+                val userId = FirebaseReady.uid() ?: ""
                 // /batch-fetch-puzzles rejects a blank userId with 400 (guests); callers fall back to single fetches.
                 if (userId.isBlank()) return@withContext emptyList()
 
@@ -462,8 +462,8 @@ class PuzzleQueueManager private constructor(internal val context: Context) {
     private suspend fun fetchSinglePuzzleBlocking(puzzleType: String, difficulty: String): QueuedPuzzle? {
         return withContext(Dispatchers.IO) {
             try {
-                val userId = FirebaseReady.currentUser()?.uid ?: ""
-                val userEmail = FirebaseReady.currentUser()?.email ?: ""
+                val userId = FirebaseReady.uid() ?: ""
+                val userEmail = FirebaseReady.email() ?: ""
 
                 val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$puzzleType?userId=$userId&email=$userEmail&difficulty=$difficulty"
                 val request = Request.Builder().url(url).build()

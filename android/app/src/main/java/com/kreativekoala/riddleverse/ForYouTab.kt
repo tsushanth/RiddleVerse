@@ -90,7 +90,7 @@ fun ForYouTab(
             recommendedPuzzles = getPersonalizedRecommendations(userFavorites, userStatsManager)
 
             // Get puzzle groups
-            val userId = FirebaseReady.currentUser()?.email ?: ""
+            val userId = FirebaseReady.email() ?: ""
             puzzleGroups = HardcodedPuzzleGroups.getAllGroups(context, userId)
 
             // Get currently available puzzle types

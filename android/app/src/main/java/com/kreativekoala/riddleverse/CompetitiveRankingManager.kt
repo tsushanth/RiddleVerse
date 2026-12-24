@@ -85,6 +85,24 @@ class CompetitiveRankingManager private constructor() {
     }
 
     /**
+     * Where rankings are read and written. Firestore is first; Supabase takes over when Firestore fails, times out or is not
+     * initialised ([FallbackRead]). Both stores write to both sides, and the Firestore store copies what it reads to Supabase
+     * once (device-side backfill: only docs this phone already read, never a scan).
+     */
+    interface RankingStore {
+        suspend fun userRanking(userId: String, puzzleType: String, difficulty: String): UserRankingData?
+        /** The stats for this game, or the defaults when none exist yet. */
+        suspend fun globalStats(puzzleType: String, difficulty: String): GlobalPuzzleStats?
+        fun saveUserRanking(data: UserRankingData)
+        fun recordGlobalScore(puzzleType: String, difficulty: String, score: Int)
+    }
+
+    // ---- seams (tests replace these) ----
+    @Volatile internal var primary: RankingStore = FirestoreRankingStore()
+    @Volatile internal var fallback: RankingStore = SupabaseRankingStore()
+    @Volatile internal var timeoutMs: Long = RANKING_TIMEOUT_MS
+
+    /**
      * Submit user's session score and get ranking improvement data
      */
     suspend fun submitScoreAndGetImprovement(
@@ -93,44 +111,51 @@ class CompetitiveRankingManager private constructor() {
         difficulty: String,
         sessionScore: Int
     ): RankingImprovement? = withContext(Dispatchers.IO) {
-        // Rankings are optional: a deadline and the breaker keep the completion screen from waiting on Firestore
-        // (used-up quota, offline, slow), and any failure just means no ranking card.
-        FirestoreGate.read(RANKING_TIMEOUT_MS) {
-            Log.d(TAG, "🎯 Submitting score: $sessionScore for $puzzleType ($difficulty)")
+        // Rankings must not depend on Firebase: Firestore gets RANKING_TIMEOUT_MS, then Supabase does. No answer from either
+        // just means no ranking card; the completion screen never waits longer than the two deadlines.
+        FallbackRead.firestoreThen(timeoutMs,
+            firestore = { submitWith(primary, userId, puzzleType, difficulty, sessionScore) },
+            fallback = { submitWith(fallback, userId, puzzleType, difficulty, sessionScore) })
+    }
 
-            // Get current user ranking
-            val currentRanking = getUserRanking(userId, puzzleType, difficulty)
-            val oldPercentile = currentRanking?.currentPercentile ?: 0
-            val oldBestScore = currentRanking?.bestScore ?: 0
+    private suspend fun submitWith(
+        store: RankingStore,
+        userId: String,
+        puzzleType: String,
+        difficulty: String,
+        sessionScore: Int
+    ): RankingImprovement? {
+        Log.d(TAG, "🎯 Submitting score: $sessionScore for $puzzleType ($difficulty)")
 
-            // Only update if this is a new best score
-            if (sessionScore <= oldBestScore) {
-                Log.d(TAG, "💭 Score $sessionScore not better than best $oldBestScore, no ranking update")
-                return@read null
-            }
+        val currentRanking = store.userRanking(userId, puzzleType, difficulty)
+        val oldPercentile = currentRanking?.currentPercentile ?: 0
+        val oldBestScore = currentRanking?.bestScore ?: 0
 
-            // Get global stats to calculate percentile
-            val globalStats = getGlobalStats(puzzleType, difficulty)
-            val newPercentile = calculatePercentile(sessionScore, globalStats)
-
-            // Update user ranking
-            updateUserRanking(userId, puzzleType, difficulty, sessionScore, newPercentile)
-
-            // Update global stats with new score
-            updateGlobalStats(puzzleType, difficulty, sessionScore)
-
-            val percentileGain = newPercentile - oldPercentile
-
-            Log.d(TAG, "📈 Ranking update: $oldPercentile% -> $newPercentile% (+$percentileGain)")
-
-            RankingImprovement(
-                oldPercentile = oldPercentile,
-                newPercentile = newPercentile,
-                percentileGain = percentileGain,
-                rankingMessage = generateRankingMessage(oldPercentile, newPercentile, percentileGain),
-                showAnimation = percentileGain >= 5 // Show animation for 5%+ improvement
-            )
+        // Only update if this is a new best score
+        if (sessionScore <= oldBestScore) {
+            Log.d(TAG, "💭 Score $sessionScore not better than best $oldBestScore, no ranking update")
+            return null
         }
+
+        val globalStats = store.globalStats(puzzleType, difficulty)
+        val newPercentile = calculatePercentile(sessionScore, globalStats)
+
+        store.saveUserRanking(UserRankingData(
+            userId = userId, puzzleType = puzzleType, difficulty = difficulty,
+            bestScore = sessionScore, currentPercentile = newPercentile, lastUpdated = System.currentTimeMillis()
+        ))
+        store.recordGlobalScore(puzzleType, difficulty, sessionScore)
+
+        val percentileGain = newPercentile - oldPercentile
+        Log.d(TAG, "📈 Ranking update: $oldPercentile% -> $newPercentile% (+$percentileGain)")
+
+        return RankingImprovement(
+            oldPercentile = oldPercentile,
+            newPercentile = newPercentile,
+            percentileGain = percentileGain,
+            rankingMessage = generateRankingMessage(oldPercentile, newPercentile, percentileGain),
+            showAnimation = percentileGain >= 5 // Show animation for 5%+ improvement
+        )
     }
 
     /**
@@ -141,116 +166,111 @@ class CompetitiveRankingManager private constructor() {
         puzzleType: String,
         difficulty: String
     ): CompetitiveInsight? = withContext(Dispatchers.IO) {
-        FirestoreGate.read(RANKING_TIMEOUT_MS) {
-            val userRanking = getUserRanking(userId, puzzleType, difficulty)
-            val globalStats = getGlobalStats(puzzleType, difficulty)
-
-            if (userRanking == null || globalStats == null) {
-                return@read null
-            }
-
-            val currentPercentile = userRanking.currentPercentile
-            val nextPercentileTarget = getNextPercentileTarget(currentPercentile)
-            val scoreToNextPercentile = getScoreForPercentile(nextPercentileTarget, globalStats)
-
-            CompetitiveInsight(
-                currentPercentile = currentPercentile,
-                totalPlayers = globalStats.totalPlayers,
-                scoreToNextPercentile = scoreToNextPercentile?.let { it - userRanking.bestScore }?.takeIf { it > 0 },
-                nextPercentileTarget = nextPercentileTarget,
-                competitiveMessage = generateCompetitiveMessage(currentPercentile, globalStats.totalPlayers),
-                performanceLevel = getPerformanceLevel(currentPercentile)
-            )
-        }
+        FallbackRead.firestoreThen(timeoutMs,
+            firestore = { insightWith(primary, userId, puzzleType, difficulty) },
+            fallback = { insightWith(fallback, userId, puzzleType, difficulty) })
     }
 
-    /**
-     * Get user's current ranking data
-     */
-    private suspend fun getUserRanking(
-        userId: String,
-        puzzleType: String,
-        difficulty: String
-    ): UserRankingData? = withContext(Dispatchers.IO) {
-        // No catch here: a failure must reach FirestoreGate.read, which opens the breaker and ends the whole attempt.
-        val docId = "${userId}_${puzzleType}_${difficulty}"
-        val doc = firestore.collection(COLLECTION_USER_RANKINGS)
-            .document(docId)
-            .get()
-            .await()
+    private suspend fun insightWith(store: RankingStore, userId: String, puzzleType: String, difficulty: String): CompetitiveInsight? {
+        val userRanking = store.userRanking(userId, puzzleType, difficulty) ?: return null
+        val globalStats = store.globalStats(puzzleType, difficulty) ?: return null
 
-        if (doc.exists()) {
-            doc.toObject(UserRankingData::class.java)
-        } else {
-            null
-        }
+        val currentPercentile = userRanking.currentPercentile
+        val nextPercentileTarget = getNextPercentileTarget(currentPercentile)
+        val scoreToNextPercentile = getScoreForPercentile(nextPercentileTarget, globalStats)
+
+        return CompetitiveInsight(
+            currentPercentile = currentPercentile,
+            totalPlayers = globalStats.totalPlayers,
+            scoreToNextPercentile = scoreToNextPercentile?.let { it - userRanking.bestScore }?.takeIf { it > 0 },
+            nextPercentileTarget = nextPercentileTarget,
+            competitiveMessage = generateCompetitiveMessage(currentPercentile, globalStats.totalPlayers),
+            performanceLevel = getPerformanceLevel(currentPercentile)
+        )
     }
 
-    /**
-     * Update user's ranking data
-     */
-    private suspend fun updateUserRanking(
-        userId: String,
-        puzzleType: String,
-        difficulty: String,
-        newBestScore: Int,
-        newPercentile: Int
-    ) = withContext(Dispatchers.IO) {
-        if (!FirestoreGate.allows()) return@withContext
-        try {
+    /** Firestore reads (errors propagate to FallbackRead); writes go to Firestore AND Supabase, neither awaited. */
+    private inner class FirestoreRankingStore : RankingStore {
+        private val copied = java.util.Collections.synchronizedSet(HashSet<String>())
+
+        override suspend fun userRanking(userId: String, puzzleType: String, difficulty: String): UserRankingData? {
+            // No catch here: a failure must reach FallbackRead, which opens the breaker and moves to Supabase.
             val docId = "${userId}_${puzzleType}_${difficulty}"
-            val rankingData = UserRankingData(
-                userId = userId,
-                puzzleType = puzzleType,
-                difficulty = difficulty,
-                bestScore = newBestScore,
-                currentPercentile = newPercentile,
-                lastUpdated = System.currentTimeMillis()
-            )
+            val doc = firestore.collection(COLLECTION_USER_RANKINGS).document(docId).get().await()
+            val data = if (doc.exists()) doc.toObject(UserRankingData::class.java) else null
+            // One-time device-side copy of the player's own doc, so Supabase can answer when Firestore cannot.
+            if (data != null && copied.add("u:$docId")) SupabaseFallback.write("ranking") { it.putRanking(data) }
+            return data
+        }
 
+        override suspend fun globalStats(puzzleType: String, difficulty: String): GlobalPuzzleStats? {
+            val docId = "${puzzleType}_${difficulty}"
+            val doc = firestore.collection(COLLECTION_GLOBAL_STATS).document(docId).get().await()
+            return if (doc.exists()) {
+                doc.toObject(GlobalPuzzleStats::class.java)?.also { stats ->
+                    if (copied.add("g:$docId")) SupabaseFallback.write("global stats") { it.seedGlobalStats(stats) }
+                }
+            } else {
+                createInitialGlobalStats(puzzleType, difficulty)
+            }
+        }
+
+        override fun saveUserRanking(data: UserRankingData) {
+            firestoreSaveUserRanking(data)
+            SupabaseFallback.write("ranking") { it.putRanking(data) }
+        }
+
+        override fun recordGlobalScore(puzzleType: String, difficulty: String, score: Int) {
+            firestoreRecordGlobalScore(puzzleType, difficulty, score)
+            SupabaseFallback.write("global score") { it.recordGlobalScore(puzzleType, difficulty, score) }
+        }
+    }
+
+    /** Supabase reads; writes go to Supabase and, when the gate lets them through, to Firestore too. */
+    private inner class SupabaseRankingStore : RankingStore {
+        private fun client() = SupabaseFallback.client() ?: throw java.io.IOException("Supabase client not ready")
+
+        override suspend fun userRanking(userId: String, puzzleType: String, difficulty: String): UserRankingData? =
+            kotlinx.coroutines.runInterruptible(Dispatchers.IO) { client().getRanking(userId, puzzleType, difficulty) }
+
+        override suspend fun globalStats(puzzleType: String, difficulty: String): GlobalPuzzleStats? =
+            kotlinx.coroutines.runInterruptible(Dispatchers.IO) { client().getGlobalStats(puzzleType, difficulty) }
+                ?: createDefaultGlobalStats(puzzleType, difficulty)
+
+        override fun saveUserRanking(data: UserRankingData) {
+            SupabaseFallback.write("ranking") { it.putRanking(data) }
+            firestoreSaveUserRanking(data)
+        }
+
+        override fun recordGlobalScore(puzzleType: String, difficulty: String, score: Int) {
+            SupabaseFallback.write("global score") { it.recordGlobalScore(puzzleType, difficulty, score) }
+            firestoreRecordGlobalScore(puzzleType, difficulty, score)
+        }
+    }
+
+    /** Queues the user's ranking in Firestore. Skipped while Firestore is down or not initialised; never throws. */
+    private fun firestoreSaveUserRanking(rankingData: UserRankingData) {
+        if (!FirestoreGate.allows()) return
+        try {
+            val docId = "${rankingData.userId}_${rankingData.puzzleType}_${rankingData.difficulty}"
             // Not awaited: a write only completes when the server acknowledges it, which never happens offline or over quota.
             // A set() IS queued on disk by the SDK (persistence is on) and retried; the screen does not wait, and the gate hears how it ended.
             FirestoreGate.watch(firestore.collection(COLLECTION_USER_RANKINGS)
                 .document(docId)
                 .set(rankingData))
-
-            Log.d(TAG, "✅ Queued user ranking update: $newPercentile percentile")
-
+            Log.d(TAG, "✅ Queued user ranking update: ${rankingData.currentPercentile} percentile")
         } catch (e: Exception) {
             Log.e(TAG, "❌ Failed to update user ranking", e)
         }
     }
 
-    /**
-     * Get global statistics for puzzle type/difficulty
-     */
-    private suspend fun getGlobalStats(
-        puzzleType: String,
-        difficulty: String
-    ): GlobalPuzzleStats? = withContext(Dispatchers.IO) {
-        val docId = "${puzzleType}_${difficulty}"
-        val doc = firestore.collection(COLLECTION_GLOBAL_STATS)
-            .document(docId)
-            .get()
-            .await()
-
-        if (doc.exists()) {
-            doc.toObject(GlobalPuzzleStats::class.java)
-        } else {
-            // Create initial stats if none exist
-            createInitialGlobalStats(puzzleType, difficulty)
-        }
-    }
-
-    /**
-     * Update global statistics with new score
-     */
-    private suspend fun updateGlobalStats(
+    /** Adds a score to the Firestore global stats. Skipped while Firestore is down or not initialised; never throws. */
+    private fun firestoreRecordGlobalScore(
         puzzleType: String,
         difficulty: String,
         newScore: Int
-    ) = withContext(Dispatchers.IO) {
-        if (!FirestoreGate.allows()) return@withContext
+    ) {
+        if (!FirestoreGate.allows()) return
         try {
             val docId = "${puzzleType}_${difficulty}"
             val docRef = firestore.collection(COLLECTION_GLOBAL_STATS).document(docId)

@@ -109,7 +109,7 @@ class MainActivity : AppCompatActivity() {
         when (deepLink) {
             is DeepLink.Game -> {
                 Log.d("MainActivity", "Deep link to game: ${deepLink.gameId}")
-                ChromeGameLauncher.launchGame(this, deepLink.gameId, FirebaseReady.currentUser()?.uid)
+                ChromeGameLauncher.launchGame(this, deepLink.gameId, FirebaseReady.uid())
                 finish()
                 return
             }
@@ -331,7 +331,7 @@ class MainActivity : AppCompatActivity() {
     private fun getCurrentUserEmail(): String? {
         // Return the current user's email
         // This could be from FirebaseAuth, SharedPreferences, etc.
-        return FirebaseReady.currentUser()?.email
+        return FirebaseReady.email()
     }
 
     // Method to manually test notifications

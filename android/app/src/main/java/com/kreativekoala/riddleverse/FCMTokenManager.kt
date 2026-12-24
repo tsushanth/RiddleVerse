@@ -232,7 +232,7 @@ class FCMTokenManager(private val context: Context) {
         return try {
             val requestBody = JSONObject().apply {
                 put("userEmail", userEmail)
-                put("userId", FirebaseReady.currentUser()?.uid)
+                put("userId", FirebaseReady.uid())
                 put("fcmToken", token)
                 put("platform", "android")
                 // The server localizes push notifications (streak reminders, puzzles ready) in this language.
@@ -286,7 +286,7 @@ class FCMTokenManager(private val context: Context) {
     }
 
     private fun getCurrentUserEmail(): String? {
-        return FirebaseReady.currentUser()?.email
+        return FirebaseReady.email()
     }
 
     /**

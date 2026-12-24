@@ -346,9 +346,9 @@ fun GamePreviewScreen(
 
 private suspend fun publishAndShare(context: Context, gameId: String?, bundleBase64: String, prompt: String) {
     withContext(Dispatchers.IO) {
-        val userId = FirebaseReady.currentUser()?.uid ?: "anonymous"
-        val displayName = FirebaseReady.currentUser()?.displayName
-            ?: FirebaseReady.currentUser()?.email?.substringBefore("@")
+        val userId = FirebaseReady.uid() ?: "anonymous"
+        val displayName = FirebaseReady.displayName()
+            ?: FirebaseReady.email()?.substringBefore("@")
             ?: "Anonymous"
         val title = prompt.trim().take(100)
 
@@ -398,7 +398,7 @@ private suspend fun modifyGame(
 
     withContext(Dispatchers.IO) {
         try {
-            val userId = FirebaseReady.currentUser()?.uid ?: "anonymous"
+            val userId = FirebaseReady.uid() ?: "anonymous"
 
             val json = JSONObject().apply {
                 put("userId", userId)

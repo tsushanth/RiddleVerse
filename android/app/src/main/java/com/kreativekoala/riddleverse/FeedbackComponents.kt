@@ -910,9 +910,9 @@ class ScoreManager {
         fun updateBackendScore(points: Int) {
             Thread {
                 try {
-                    val userId = FirebaseReady.currentUser()?.email
+                    val userId = FirebaseReady.email()
                     if (userId != null) {
-                        val userName = FirebaseReady.currentUser()?.displayName ?: "Unknown"
+                        val userName = FirebaseReady.displayName() ?: "Unknown"
 
                         val json = JSONObject().apply {
                             put("userId", userId)

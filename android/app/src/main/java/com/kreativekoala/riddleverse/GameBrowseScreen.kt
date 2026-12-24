@@ -151,7 +151,7 @@ fun GameBrowseContent(context: android.content.Context) {
     var showGamePlay by remember { mutableStateOf(false) }
     var showTweakEditor by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
-    val currentUserId = FirebaseReady.currentUser()?.uid
+    val currentUserId = FirebaseReady.uid()
     var coinGateGame by remember { mutableStateOf<BrowseGameData?>(null) }
     var isCoinGateSpending by remember { mutableStateOf(false) }
     val coinManager = CoinManager.shared
@@ -290,7 +290,7 @@ fun GameBrowseContent(context: android.content.Context) {
         if (downloadingId != null) return
 
         val isOwner = game.creatorId == currentUserId
-        val userId = FirebaseReady.currentUser()?.uid
+        val userId = FirebaseReady.uid()
 
         if (!isOwner) {
             val playCount = playCountPrefs.getInt("plays_${game.id}", 0)
@@ -397,7 +397,7 @@ fun GameBrowseContent(context: android.content.Context) {
         coroutineScope.launch {
             withContext(Dispatchers.IO) {
                 try {
-                    val userId = FirebaseReady.currentUser()?.uid ?: return@withContext
+                    val userId = FirebaseReady.uid() ?: return@withContext
                     val request = Request.Builder()
                         .url("https://puzzleverseai.com/api/game-creation/${game.id}?userId=$userId")
                         .delete()
@@ -784,7 +784,7 @@ fun GameBrowseContent(context: android.content.Context) {
                                 onClick = {
                                     if (!coinManager.canContinue) return@Button
                                     isCoinGateSpending = true
-                                    val uid = FirebaseReady.currentUser()?.uid
+                                    val uid = FirebaseReady.uid()
                                     val creatorId = game.creatorId.takeIf { it.isNotEmpty() }
                                     coinManager.spendForContinue(game.id, creatorId) { success ->
                                         isCoinGateSpending = false
@@ -1140,7 +1140,7 @@ fun GameCardLeaderboard(gameId: String) {
     var expanded by remember { mutableStateOf(false) }
     var entries by remember { mutableStateOf<List<GameScoreEntry>>(emptyList()) }
     var loading by remember { mutableStateOf(false) }
-    val currentUserId = remember { FirebaseReady.currentUser()?.uid ?: "" }
+    val currentUserId = remember { FirebaseReady.uid() ?: "" }
     val coroutineScope = rememberCoroutineScope()
     val defaultPlayerName = stringResource(R.string.browse_remix_default_player)
 
@@ -1473,7 +1473,7 @@ fun BrowseGamePlayScreen(
     }
 
     fun submitScore(score: Int) {
-        val userId = FirebaseReady.currentUser()?.uid ?: return
+        val userId = FirebaseReady.uid() ?: return
         if (score <= 0) return
         val timeTaken = System.currentTimeMillis() - playStartTime
 
@@ -1507,7 +1507,7 @@ fun BrowseGamePlayScreen(
 
     fun fetchLeaderboard() {
         isLoadingLeaderboard = true
-        val userId = FirebaseReady.currentUser()?.uid ?: ""
+        val userId = FirebaseReady.uid() ?: ""
 
         coroutineScope.launch {
             withContext(Dispatchers.IO) {
@@ -1559,7 +1559,7 @@ fun BrowseGamePlayScreen(
 
     fun handleContinue() {
         // Replay costs coins — creator gets 55% share
-        val currentUserId = FirebaseReady.currentUser()?.uid
+        val currentUserId = FirebaseReady.uid()
         val creatorId = if (game.creatorId != currentUserId) game.creatorId else null
         if (!coinManager.canContinue) {
             showCoinStore = true
@@ -1624,7 +1624,7 @@ fun BrowseGamePlayScreen(
 
     fun spendAndPlay(bundle: String, level: Int) {
         generationPhase = context.resources.getQuantityString(R.plurals.browse_spending_coins, CoinManager.difficultyCost(level), CoinManager.difficultyCost(level))
-        val currentUserId = FirebaseReady.currentUser()?.uid
+        val currentUserId = FirebaseReady.uid()
         val creatorId = if (game.creatorId != currentUserId) game.creatorId else null
         coinManager.spendForHarderChallenge(
             gameId = game.id,
@@ -1649,7 +1649,7 @@ fun BrowseGamePlayScreen(
         coroutineScope.launch {
             withContext(Dispatchers.IO) {
                 try {
-                    val userId = FirebaseReady.currentUser()?.uid ?: ""
+                    val userId = FirebaseReady.uid() ?: ""
                     val json = JSONObject().apply {
                         put("stream", true)
                         put("userId", userId)
@@ -1862,7 +1862,7 @@ fun BrowseGamePlayScreen(
     }
 
     fun handleCustomize(description: String, newTitle: String) {
-        val userId = FirebaseReady.currentUser()?.uid ?: return
+        val userId = FirebaseReady.uid() ?: return
 
         if (!coinManager.canAffordCustomize()) {
             showCoinStore = true
@@ -1961,7 +1961,7 @@ fun BrowseGamePlayScreen(
                             customizePhase = context.resources.getQuantityString(R.plurals.browse_spending_coins, CoinManager.CUSTOMIZE_COST, CoinManager.CUSTOMIZE_COST)
                         }
 
-                        val currentUserId = FirebaseReady.currentUser()?.uid
+                        val currentUserId = FirebaseReady.uid()
                         val creatorId = if (game.creatorId != currentUserId) game.creatorId else null
                         coinManager.spendForCustomize(gameId = game.id, creatorId = creatorId) { success ->
                             if (success) {
@@ -2759,7 +2759,7 @@ private suspend fun fixGame(
 
     withContext(Dispatchers.IO) {
         try {
-            val userId = FirebaseReady.currentUser()?.uid ?: "anonymous"
+            val userId = FirebaseReady.uid() ?: "anonymous"
 
             val json = JSONObject().apply {
                 put("userId", userId)
@@ -3250,7 +3250,7 @@ fun GameTweakScreen(
     fun submitTweak() {
         val description = tweakText.trim()
         if (description.isEmpty()) return
-        val userId = FirebaseReady.currentUser()?.uid ?: return
+        val userId = FirebaseReady.uid() ?: return
 
         if (freeTweaksRemaining <= 0 && coinManager.balance < tweakCost) {
             showCoinStore = true

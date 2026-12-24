@@ -298,9 +298,9 @@ class GameGenerationViewModel : ViewModel() {
     private suspend fun streamInternal(mode: GenerationMode, context: Context): GenerationResult? {
         return withContext(Dispatchers.IO) {
             try {
-                val userId = FirebaseReady.currentUser()?.uid ?: "anonymous"
-                val userName = FirebaseReady.currentUser()?.displayName
-                    ?: FirebaseReady.currentUser()?.email?.substringBefore("@")
+                val userId = FirebaseReady.uid() ?: "anonymous"
+                val userName = FirebaseReady.displayName()
+                    ?: FirebaseReady.email()?.substringBefore("@")
                     ?: "Anonymous"
 
                 val (url, json, logPrefix) = buildRequest(mode, userId, userName)
@@ -488,9 +488,9 @@ class GameGenerationViewModel : ViewModel() {
     private suspend fun pollInternal(mode: GenerationMode, context: Context): GenerationResult? {
         return withContext(Dispatchers.IO) {
             try {
-                val userId = FirebaseReady.currentUser()?.uid ?: "anonymous"
-                val userName = FirebaseReady.currentUser()?.displayName
-                    ?: FirebaseReady.currentUser()?.email?.substringBefore("@")
+                val userId = FirebaseReady.uid() ?: "anonymous"
+                val userName = FirebaseReady.displayName()
+                    ?: FirebaseReady.email()?.substringBefore("@")
                     ?: "Anonymous"
 
                 val (submitUrl, json, logPrefix) = buildRequest(mode, userId, userName)

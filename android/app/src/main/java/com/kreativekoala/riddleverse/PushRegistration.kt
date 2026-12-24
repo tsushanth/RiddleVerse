@@ -35,7 +35,7 @@ object PushRegistration {
     /** Registers only when this process has not yet done so for the signed-in account (right after a sign-in). */
     fun registerIfNewAccount(context: Context) {
         try {
-            val uid = FirebaseReady.currentUser()?.uid ?: return
+            val uid = FirebaseReady.uid() ?: return
             if (uid != sentForUid) registerCurrent(context)
         } catch (e: Exception) {
             Log.w(TAG, "Push registration failed: ${e.javaClass.simpleName}")

@@ -99,10 +99,10 @@ private fun topicDisplayName(topic: String): String =
 fun PreferredTopicsScreen(onSaveComplete: () -> Unit) {
     val context = LocalContext.current
     val db = FirebaseReady.firestore() // null while Firebase is not up: topics then load/save only when it is
-    val userEmail = FirebaseReady.currentUser()?.email ?: "guest@example.com"
+    val userEmail = FirebaseReady.email() ?: "guest@example.com"
     // Guests (no e-mail) keep topics on the phone: the server doc and AI puzzle generation are per account, and one
     // shared "guest@example.com" document would mix every guest together. They move to the account on sign-in.
-    val isGuestTopics = FirebaseReady.currentUser()?.email.isNullOrBlank()
+    val isGuestTopics = FirebaseReady.email().isNullOrBlank()
 
     var selectedTopics by remember { mutableStateOf(listOf<String>()) }
     var newTopic by remember { mutableStateOf(TextFieldValue()) }
@@ -123,22 +123,9 @@ fun PreferredTopicsScreen(onSaveComplete: () -> Unit) {
             isLoading = false
             return@LaunchedEffect
         }
-        // Optional: no spinner for more than a few seconds when Firestore is over quota, down or slow.
-        if (!FirestoreGate.allows()) { isLoading = false; return@LaunchedEffect }
-        val fs = db ?: FirebaseReady.firestore()
-        if (fs == null) { isLoading = false; return@LaunchedEffect }
-        val loadTimeout = android.os.Handler(android.os.Looper.getMainLooper())
-        val release = Runnable { isLoading = false }
-        loadTimeout.postDelayed(release, LOAD_TOPICS_TIMEOUT_MS)
-        FirestoreGate.watch(fs.collection("user_topics").document(userEmail).get()).addOnSuccessListener { doc ->
-            val topics = doc.get("topics") as? List<String> ?: emptyList()
-            selectedTopics = topics.toMutableList()
-            loadTimeout.removeCallbacks(release)
-            isLoading = false
-        }.addOnFailureListener {
-            loadTimeout.removeCallbacks(release)
-            isLoading = false
-        }
+        // Firestore first (bounded), then Supabase, then the phone's copy: topics load even when Firebase is down or not up.
+        selectedTopics = try { TopicsSync.forApp(context).load(userEmail) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { emptyList() }
+        isLoading = false
     }
 
     Column(
@@ -677,8 +664,6 @@ fun BottomActionButton(
 /** How long saving topics waits for Firestore before letting the user go (the SDK keeps the write queued). */
 private const val SAVE_TOPICS_TIMEOUT_MS = 8_000L
 
-/** How long the topic list waits for Firestore before showing an empty list. */
-private const val LOAD_TOPICS_TIMEOUT_MS = 5_000L
 
 // New function to handle the two-step process
 private fun saveTopicsAndGeneratePuzzles(
@@ -690,7 +675,7 @@ private fun saveTopicsAndGeneratePuzzles(
     onGeneratingStateChange: (Boolean) -> Unit,
     onComplete: () -> Unit
 ) {
-    if (FirebaseReady.currentUser()?.email.isNullOrBlank()) {
+    if (FirebaseReady.email().isNullOrBlank()) {
         context.getSharedPreferences(GuestDataMigration.TOPICS_PREFS, android.content.Context.MODE_PRIVATE)
             .edit().putString(GuestDataMigration.TOPICS_KEY, selectedTopics.joinToString("\n")).apply()
         Toast.makeText(context, R.string.onb_topics_saved_local, Toast.LENGTH_LONG).show()
@@ -703,7 +688,10 @@ private fun saveTopicsAndGeneratePuzzles(
     // without a message (nothing was lost: the write is queued). Topics are NOT copied into the guest-only local store: a signed-in
     // account never reads it, and a stale copy could later be pushed over the account's own topics.
     val fs = db ?: FirebaseReady.firestore()
-    if (fs == null) { onComplete(); return } // Firebase never came up: nothing to write to
+    // Copies outside Firestore (phone + Supabase), so the topics survive a Firebase outage. When Firebase never came up the
+    // Firestore write cannot even be queued: the copy is marked and pushed to Firestore on its next successful read.
+    TopicsSync.forApp(context).saveCopies(userEmail, selectedTopics, firestoreGotIt = fs != null)
+    if (fs == null) { onComplete(); return }
     val topicsWrite = { fs.collection("user_topics").document(userEmail).set(mapOf("topics" to selectedTopics)) }
     if (!FirestoreGate.allows()) { topicsWrite(); onComplete(); return }
     onSavingStateChange(true)
