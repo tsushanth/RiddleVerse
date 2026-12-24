@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -64,7 +65,10 @@ data class FindObjectPuzzleData(
     val gameSettings: ObjectGameSettings,
     val difficulty: String,
     val discoveryMethod: String = "natural_analysis",
-    val sceneAnalysis: String? = null
+    val sceneAnalysis: String? = null,
+    // The picture's stated pixel size (question JSON imageWidth/imageHeight); 0 when absent. See ImageFit.
+    val imageWidth: Int = 0,
+    val imageHeight: Int = 0
 )
 
 data class DiscoveredObject(
@@ -346,7 +350,9 @@ fun FindObjectScreenWrapper(
                 gameSettings = gameSettings,
                 difficulty = difficulty,
                 discoveryMethod = discoveryMethod,
-                sceneAnalysis = sceneAnalysis
+                sceneAnalysis = sceneAnalysis,
+                imageWidth = questionJson.optInt("imageWidth", 0),
+                imageHeight = questionJson.optInt("imageHeight", 0)
             )
 
             Log.d(TAG, "✅ Successfully parsed natural discovery puzzle:")
@@ -574,6 +580,8 @@ fun FindObjectPuzzleScreen(
             ObjectViewMode.PORTRAIT_ZOOMABLE -> {
                 ZoomableImage(
                     imageUrl = puzzleData.imageUrl,
+                    statedWidth = puzzleData.imageWidth,
+                    statedHeight = puzzleData.imageHeight,
                     gameCompleted = gameCompleted,
                     onScaleOffsetChange = { newScale, newOffsetX, newOffsetY ->
                         scale = newScale
@@ -819,6 +827,8 @@ fun ObjectViewModeButton(
 @Composable
 private fun ZoomableImage(
     imageUrl: String,
+    statedWidth: Int = 0,
+    statedHeight: Int = 0,
     gameCompleted: Boolean,
     // expose current transform to the parent
     onScaleOffsetChange: (Float, Float, Float) -> Unit,
@@ -834,6 +844,9 @@ private fun ZoomableImage(
     var scale by remember { mutableStateOf(1f) }
     var offX by remember { mutableStateOf(0f) }
     var offY by remember { mutableStateOf(0f) }
+    // Where the Fit-scaled picture sits in the box (bars excluded): taps, markers and hints use it (ImageFit).
+    val painter = rememberAsyncImagePainter(imageUrl)
+    val fit = fitRectFor(imgSize, painter.intrinsicSize, statedWidth, statedHeight)
 
     val transformState = rememberTransformableState { zoomChange, panChange, _ ->
         val newScale = (scale * zoomChange).coerceIn(1f, 4f)
@@ -869,16 +882,16 @@ private fun ZoomableImage(
     ) {
         // base image
         Image(
-            painter = rememberAsyncImagePainter(imageUrl),
+            painter = painter,
             contentDescription = "Natural discovery find objects puzzle",
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.Fit
         )
 
-        // FOUND markers (positions are in image pixels; Box is already transformed)
+        // FOUND markers (positions are picture pixels from the picture's top-left; Box is already transformed)
         foundObjects.forEach { f ->
-            val xPx = (f.x).coerceIn(0f, imgSize.width.toFloat())
-            val yPx = (f.y).coerceIn(0f, imgSize.height.toFloat())
+            val xPx = fit.left + f.x.coerceIn(0f, fit.width)
+            val yPx = fit.top + f.y.coerceIn(0f, fit.height)
             Box(
                 modifier = Modifier
                     .offset(
@@ -901,28 +914,8 @@ private fun ZoomableImage(
         // HINT marker (object coordinates are percentages -> convert to image px)
         showHint?.let { hint ->
             if (imgSize != IntSize.Zero) {
-                // Calculate hint position accounting for potential cropping
-                val displayAspectRatio = imgSize.width.toFloat() / imgSize.height.toFloat()
-                val originalAspectRatio = 1.0f // DALL-E generates 1024x1024 (square)
-
-                var hintX = (hint.x / 100.0 * imgSize.width).toFloat()
-                var hintY = (hint.y / 100.0 * imgSize.height).toFloat()
-
-                // If display is wider than original (cropped vertically)
-                if (displayAspectRatio > originalAspectRatio) {
-                    // Image is cropped top/bottom, adjust Y coordinate
-                    val cropFactor = displayAspectRatio / originalAspectRatio
-                    val visibleHeight = imgSize.height / cropFactor
-                    val cropOffset = (imgSize.height - visibleHeight) / 2
-
-                    hintY = (hint.y / 100.0 * visibleHeight + cropOffset).toFloat()
-
-                    // Check if hint is in visible area
-                    if (hintY < 0 || hintY > imgSize.height) {
-                        Log.d("HintPosition", "⚠️ Hint for ${hint.name} is outside visible area due to cropping")
-                        return@let // Don't show hint if it's outside visible area
-                    }
-                }
+                // Object positions are percentages of the picture; place them on the Fit-scaled picture
+                val (hintX, hintY) = ImageFit.fromPercent(fit, hint.x.toFloat(), hint.y.toFloat())
 
                 // Main hint marker
                 Box(
@@ -1034,15 +1027,15 @@ private fun ZoomableImage(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .pointerInput(gameCompleted, scale, offX, offY) {
+                .pointerInput(gameCompleted, scale, offX, offY, fit) {
                     detectTapGestures { raw ->
                         if (gameCompleted || imgSize == IntSize.Zero) return@detectTapGestures
                         val adjX = (raw.x - offX) / scale
                         val adjY = (raw.y - offY) / scale
-                        if (adjX in 0f..imgSize.width.toFloat() &&
-                            adjY in 0f..imgSize.height.toFloat()
-                        ) {
-                            onTapAdjusted(adjX, adjY, imgSize)
+                        // A tap on a bar beside the picture is ignored; on the picture it is passed in picture pixels
+                        // with the picture's drawn size, so percentages are of the picture, not of the box.
+                        ImageFit.toPicture(fit, adjX, adjY)?.let { (px, py) ->
+                            onTapAdjusted(px, py, IntSize(fit.width.toInt(), fit.height.toInt()))
                         }
                     }
                 }
@@ -1082,13 +1075,16 @@ fun NaturalObjectLandscapeView(
 ) {
     val density = LocalDensity.current
     var imageSize by remember { mutableStateOf(IntSize.Zero) }
+    // Where the Fit-scaled picture sits in the image box (bars excluded): taps, markers and hints use it (ImageFit).
+    val painter = rememberAsyncImagePainter(puzzleData.imageUrl)
+    val fit = fitRectFor(imageSize, painter.intrinsicSize, puzzleData.imageWidth, puzzleData.imageHeight)
 
     Box(
         modifier = modifier
             .padding(8.dp)
     ) {
         Image(
-            painter = rememberAsyncImagePainter(puzzleData.imageUrl),
+            painter = painter,
             contentDescription = "Natural discovery find objects puzzle",
             modifier = Modifier
                 .fillMaxSize()
@@ -1097,10 +1093,13 @@ fun NaturalObjectLandscapeView(
                     imageSize = coordinates.size
                     onImageSizeChanged(coordinates.size)
                 }
-                .pointerInput(Unit) {
+                .pointerInput(gameCompleted, fit) {
                     detectTapGestures { offset ->
                         if (!gameCompleted) {
-                            onImageClick(offset.x, offset.y, size)
+                            // picture pixels + the picture's drawn size; a tap on a bar beside the picture is ignored
+                            ImageFit.toPicture(fit, offset.x, offset.y)?.let { (px, py) ->
+                                onImageClick(px, py, IntSize(fit.width.toInt(), fit.height.toInt()))
+                            }
                         }
                     }
                 },
@@ -1112,8 +1111,8 @@ fun NaturalObjectLandscapeView(
             Box(
                 modifier = Modifier
                     .offset(
-                        x = with(density) { (found.x - 15).toDp() },
-                        y = with(density) { (found.y - 15).toDp() }
+                        x = with(density) { (fit.left + found.x - 15).toDp() },
+                        y = with(density) { (fit.top + found.y - 15).toDp() }
                     )
                     .size(30.dp)
                     .background(Color.Green.copy(alpha = 0.8f), CircleShape),
@@ -1131,28 +1130,8 @@ fun NaturalObjectLandscapeView(
         // Hint marker - adjust for potential image cropping
         showHint?.let { hint ->
             if (imageSize != IntSize.Zero) {
-                // Calculate hint position accounting for potential cropping
-                val displayAspectRatio = imageSize.width.toFloat() / imageSize.height.toFloat()
-                val originalAspectRatio = 1.0f // DALL-E generates 1024x1024 (square)
-
-                var adjustedHintX = (hint.x / 100.0 * imageSize.width).toFloat()
-                var adjustedHintY = (hint.y / 100.0 * imageSize.height).toFloat()
-
-                // If display is wider than original (cropped vertically)
-                if (displayAspectRatio > originalAspectRatio) {
-                    // Image is cropped top/bottom, adjust Y coordinate
-                    val cropFactor = displayAspectRatio / originalAspectRatio
-                    val visibleHeight = imageSize.height / cropFactor
-                    val cropOffset = (imageSize.height - visibleHeight) / 2
-
-                    adjustedHintY = (hint.y / 100.0 * visibleHeight + cropOffset).toFloat()
-
-                    // Check if hint is in visible area
-                    if (adjustedHintY < 0 || adjustedHintY > imageSize.height) {
-                        Log.d("HintPosition", "⚠️ Hint for ${hint.name} is outside visible area due to cropping")
-                        return@let // Don't show hint if it's outside visible area
-                    }
-                }
+                // Object positions are percentages of the picture; place them on the Fit-scaled picture
+                val (adjustedHintX, adjustedHintY) = ImageFit.fromPercent(fit, hint.x.toFloat(), hint.y.toFloat())
 
                 Box(
                     modifier = Modifier
@@ -1583,4 +1562,13 @@ private fun handleNaturalObjectClick(
 
     Log.d("NaturalObjectClick", "❌ No natural object match found")
     onWrongClick()
+}
+
+/** The Fit rectangle of a picture in a box, using the loaded bitmap's size when known, else the stated size (ImageFit). */
+internal fun fitRectFor(box: IntSize, intrinsic: androidx.compose.ui.geometry.Size, statedWidth: Int, statedHeight: Int): FitRect {
+    val known = intrinsic.isSpecified
+    val (w, h) = ImageFit.pictureSize(
+        if (known) intrinsic.width else Float.NaN, if (known) intrinsic.height else Float.NaN, statedWidth, statedHeight
+    )
+    return ImageFit.rect(box.width.toFloat(), box.height.toFloat(), w, h)
 }

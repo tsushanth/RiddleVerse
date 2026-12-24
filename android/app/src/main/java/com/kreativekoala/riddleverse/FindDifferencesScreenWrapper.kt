@@ -585,11 +585,11 @@ fun FindDifferencesPuzzleScreen(
                     foundDifferences = foundDifferences,
                     showHint = showHint,
                     gameCompleted = gameCompleted,
-                    onImageClick = { x, y, imageSize ->
+                    onImageClick = { x, y, fit ->
                         handleImageClick(
                             x = x,
                             y = y,
-                            imageSize = imageSize,
+                            fit = fit,
                             puzzleData = puzzleData,
                             foundDifferences = foundDifferences,
                             onDifferenceFound = { difference, clickX, clickY ->
@@ -630,11 +630,11 @@ fun FindDifferencesPuzzleScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
-                    onImageClick = { x, y, imageSize ->
+                    onImageClick = { x, y, fit ->
                         handleImageClick(
                             x = x,
                             y = y,
-                            imageSize = imageSize,
+                            fit = fit,
                             puzzleData = puzzleData,
                             foundDifferences = foundDifferences,
                             onDifferenceFound = { difference, clickX, clickY ->
@@ -854,24 +854,13 @@ fun ViewModeButton(
         }
     }
 }
-private fun actualImageBounds(imageSize: IntSize): RectF {
-    val imageAspect = 1792f / 1024f
-    val containerAspect = imageSize.width.toFloat() / imageSize.height.toFloat()
+// Split-screen pictures are generated at 1792x1024. Used only until the bitmap has
+// loaded and its real size is known.
+private const val STATED_WIDTH = 1792
+private const val STATED_HEIGHT = 1024
 
-    return if (containerAspect > imageAspect) {
-        // Container wider -> image uses full HEIGHT, pillarboxes L/R
-        val h = imageSize.height.toFloat()
-        val w = h * imageAspect
-        val x0 = (imageSize.width - w) / 2f
-        RectF(x0, 0f, x0 + w, h)
-    } else {
-        // Container taller -> image uses full WIDTH, letterboxes T/B
-        val w = imageSize.width.toFloat()
-        val h = w / imageAspect
-        val y0 = (imageSize.height - h) / 2f
-        RectF(0f, y0, w, y0 + h)
-    }
-}
+private fun actualImageBounds(fit: FitRect): RectF =
+    RectF(fit.left, fit.top, fit.right, fit.bottom)
 
 private fun toFullImagePercent(x: Double, y: Double, side: String?): Pair<Double, Double> =
     when (side?.lowercase()) {
@@ -891,11 +880,13 @@ fun ZoomableImageView(
     offsetX: Float,
     offsetY: Float,
     onTransform: (Float, Float, Float) -> Unit,
-    onImageClick: (Float, Float, IntSize) -> Unit,
+    onImageClick: (Float, Float, FitRect) -> Unit,
     onImageSizeChanged: (IntSize) -> Unit
 ) {
     val density = LocalDensity.current
     var imgSize by remember { mutableStateOf(IntSize.Zero) }
+    val painter = rememberAsyncImagePainter(puzzleData.imageUrl)
+    val fit = fitRectFor(imgSize, painter.intrinsicSize, STATED_WIDTH, STATED_HEIGHT)
 
     val transformState = rememberTransformableState { zoomChange, panChange, _ ->
         val newScale = (scale * zoomChange).coerceIn(1f, 4f)
@@ -929,7 +920,7 @@ fun ZoomableImageView(
     ) {
         // Base image
         Image(
-            painter = rememberAsyncImagePainter(puzzleData.imageUrl),
+            painter = painter,
             contentDescription = "Find differences puzzle",
             modifier = Modifier.matchParentSize(),
             contentScale = ContentScale.Fit
@@ -967,7 +958,7 @@ fun ZoomableImageView(
         // Hint marker - Updated for both sides
         showHint?.let { hint ->
             if (imgSize != IntSize.Zero) {
-                val bounds = actualImageBounds(imgSize)
+                val bounds = actualImageBounds(fit)
                 val (hx, hy) = toFullImagePercent(showHint.x, showHint.y, showHint.side)
                 val hintX = bounds.left + (hx / 100f) * bounds.width()
                 val hintY = bounds.top  + (hy / 100f) * bounds.height()
@@ -993,47 +984,14 @@ fun ZoomableImageView(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .pointerInput(gameCompleted, scale, offsetX, offsetY) {
+                .pointerInput(gameCompleted, fit) {
                     detectTapGestures { raw ->
                         if (gameCompleted || imgSize == IntSize.Zero) return@detectTapGestures
-
-                        // Convert screen tap to image coordinates accounting for ContentScale.Fit
-                        val displayAspectRatio = imgSize.width.toFloat() / imgSize.height.toFloat()
-                        val originalAspectRatio = 1792f / 1024f
-
-                        var imageX: Float
-                        var imageY: Float
-
-                        if (displayAspectRatio > originalAspectRatio) {
-                            // Display is wider - image has letterboxing
-                            val scaledHeight = imgSize.width / originalAspectRatio
-                            val letterboxHeight = (imgSize.height - scaledHeight) / 2f
-
-                            imageX = (raw.x - offsetX) / scale
-                            imageY = ((raw.y - offsetY) / scale - letterboxHeight).coerceAtLeast(0f)
-
-                            // Convert to percentage of actual image
-                            imageX = (imageX / imgSize.width * 100f).coerceIn(0f, 100f)
-                            imageY = (imageY / scaledHeight * 100f).coerceIn(0f, 100f)
-                        } else {
-                            // Display is taller - image has pillarboxing
-                            val scaledWidth = imgSize.height * originalAspectRatio
-                            val pillarboxWidth = (imgSize.width - scaledWidth) / 2f
-
-                            imageX = ((raw.x - offsetX) / scale - pillarboxWidth).coerceAtLeast(0f)
-                            imageY = (raw.y - offsetY) / scale
-
-                            // Convert to percentage of actual image
-                            imageX = (imageX / scaledWidth * 100f).coerceIn(0f, 100f)
-                            imageY = (imageY / imgSize.height * 100f).coerceIn(0f, 100f)
-                        }
-
-                        // Only process clicks within the actual image bounds
-                        if (imageX >= 0 && imageX <= 100 && imageY >= 0 && imageY <= 100) {
-                            // Convert back to pixel coordinates for the click handler
-                            val pixelX = imageX / 100f * imgSize.width
-                            val pixelY = imageY / 100f * imgSize.height
-                            onImageClick(pixelX, pixelY, imgSize)
+                        // This overlay sits inside the zoomed graphicsLayer, so `raw` is
+                        // already in the box's own (unzoomed) coordinates. Taps on the bars
+                        // around the picture are ignored.
+                        if (ImageFit.contains(fit, raw.x, raw.y)) {
+                            onImageClick(raw.x, raw.y, fit)
                         }
                     }
                 }
@@ -1067,19 +1025,21 @@ fun LandscapeImageView(
     foundDifferences: List<FoundDifference>,
     showHint: DifferenceData?,
     gameCompleted: Boolean,
-    onImageClick: (Float, Float, IntSize) -> Unit,
+    onImageClick: (Float, Float, FitRect) -> Unit,
     onImageSizeChanged: (IntSize) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val density = LocalDensity.current
     var imgSize by remember { mutableStateOf(IntSize.Zero) }
+    val painter = rememberAsyncImagePainter(puzzleData.imageUrl)
+    val fit = fitRectFor(imgSize, painter.intrinsicSize, STATED_WIDTH, STATED_HEIGHT)
 
     Box(
         modifier = modifier
             .padding(8.dp)
     ) {
         Image(
-            painter = rememberAsyncImagePainter(puzzleData.imageUrl),
+            painter = painter,
             contentDescription = "Find differences puzzle",
             modifier = Modifier
                 .fillMaxSize()
@@ -1088,10 +1048,10 @@ fun LandscapeImageView(
                     imgSize = coordinates.size
                     onImageSizeChanged(coordinates.size)
                 }
-                .pointerInput(Unit) {
+                .pointerInput(gameCompleted, fit) {
                     detectTapGestures { offset ->
-                        if (!gameCompleted) {
-                            onImageClick(offset.x, offset.y, size)
+                        if (!gameCompleted && ImageFit.contains(fit, offset.x, offset.y)) {
+                            onImageClick(offset.x, offset.y, fit)
                         }
                     }
                 },
@@ -1122,27 +1082,10 @@ fun LandscapeImageView(
         // Hint marker - Updated for both sides
         showHint?.let { hint ->
             if (imgSize != IntSize.Zero) {
-                val displayAspectRatio = imgSize.width.toFloat() / imgSize.height.toFloat()
-                val originalAspectRatio = 1792f / 1024f
-
-                var hintX: Float
-                var hintY: Float
-
-                if (displayAspectRatio > originalAspectRatio) {
-                    val scaledHeight = imgSize.width / originalAspectRatio
-                    val letterboxHeight = (imgSize.height - scaledHeight) / 2f
-
-                    // Direct mapping - no side conversion needed
-                    hintX = (hint.x / 100.0 * imgSize.width).toFloat()
-                    hintY = (hint.y / 100.0 * scaledHeight + letterboxHeight).toFloat()
-                } else {
-                    val scaledWidth = imgSize.height * originalAspectRatio
-                    val pillarboxWidth = (imgSize.width - scaledWidth) / 2f
-
-                    // Direct mapping - no side conversion needed
-                    hintX = (hint.x / 100.0 * scaledWidth + pillarboxWidth).toFloat()
-                    hintY = (hint.y / 100.0 * imgSize.height).toFloat()
-                }
+                val bounds = actualImageBounds(fit)
+                val (hx, hy) = toFullImagePercent(hint.x, hint.y, hint.side)
+                val hintX = (bounds.left + (hx / 100.0) * bounds.width()).toFloat()
+                val hintY = (bounds.top + (hy / 100.0) * bounds.height()).toFloat()
 
                 val hintSide = if (hint.x >= 50.0) "RIGHT" else "LEFT"
                 Log.d("HintPosition", "🎯 Hint ${hint.id} at (${hint.x}%, ${hint.y}%) [$hintSide] -> ($hintX, $hintY) px")
@@ -1353,7 +1296,7 @@ private fun calculateScore(
 private fun handleImageClick(
     x: Float,
     y: Float,
-    imageSize: IntSize,
+    fit: FitRect,
     puzzleData: FindDifferencesPuzzleData,
     foundDifferences: List<FoundDifference>,
     onDifferenceFound: (DifferenceData, Float, Float) -> Unit,
@@ -1362,16 +1305,9 @@ private fun handleImageClick(
     val TAG = "ImageClickHandler"
 
     Log.d(TAG, "🎯 Click at screen ($x, $y)")
-    Log.d(TAG, "📱 Image container size: ${imageSize.width} x ${imageSize.height}")
+    Log.d(TAG, "🖼️ Picture area: $fit")
 
-    // Calculate the actual image dimensions within the container for ContentScale.Fit
-    val containerAspect = imageSize.width.toFloat() / imageSize.height.toFloat()
-    val originalAspect = 1792f / 1024f // Split-screen image aspect ratio
-
-    Log.d(TAG, "📐 Container aspect: $containerAspect, Original aspect: $originalAspect")
-
-
-    val bounds = actualImageBounds(imageSize)
+    val bounds = actualImageBounds(fit)
     if (x !in bounds.left..bounds.right || y !in bounds.top..bounds.bottom) {
         onWrongClick(); return
     }
