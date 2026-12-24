@@ -235,7 +235,7 @@ class CrownsTutorialRenderTest {
 /** Every step-tutorial string exists in every locale with the same placeholders as English. */
 class StepTutorialStringsTest {
     private val res: File = listOf("src/main/res", "android/app/src/main/res").map { File(it) }.first { it.isDirectory }
-    private val keyRe = Regex("""<string name="(tut_(?:cc|crowns|math|trivia|story|mc)_[a-z0-9_]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
+    private val keyRe = Regex("""<string name="(tut_(?:cc|crowns|math|trivia|story|mc|wg|wl|lb|wh|lk|tr)_[a-z0-9_]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
     private val phRe = Regex("""%(\d+)\$[ds]""")
 
     private fun read(dir: File): Map<String, String> {
@@ -259,6 +259,8 @@ class StepTutorialStringsTest {
                 val got = phRe.findAll(t).map { it.value }.toSet()
                 if (want != got) problems += "${d.name}: $k placeholders $got != $want"
                 if (Regex("""(?<!\\)'""").containsMatchIn(t)) problems += "${d.name}: $k unescaped apostrophe"
+                // Bodies are always formatted (stringResource with args), so a lone % would throw at runtime.
+                if ('%' in phRe.replace(t, "").replace("%%", "")) problems += "${d.name}: $k stray %"
             }
         }
         assertTrue(problems.take(40).joinToString("\n"), problems.isEmpty())
