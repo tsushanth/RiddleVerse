@@ -1,7 +1,7 @@
 {
  "meta": {
   "game": "imagematch",
-  "built": "2026-12-24",
+  "built": "2026-12-23",
   "items": 100,
   "byDifficulty": {
    "easy": 69,
@@ -58,21 +58,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the Gondola first built?",
-      "correctAnswer": "1094-present",
-      "options": [
-       "1094-present",
-       "1500-present",
-       "1800-present",
-       "2000-present"
-      ],
-      "hint": "The Gondola has a history that spans over several centuries.",
-      "difficulty": "hard",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Gondola?",
       "correctAnswer": "Single oar",
       "options": [
@@ -84,6 +69,21 @@
       "hint": "The Gondola is traditionally rowed, not sailed or motor powered.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where is the Gondola traditionally found?",
+      "correctAnswer": "Venice, Italy",
+      "options": [
+       "Venice, Italy",
+       "Paris, France",
+       "London, England",
+       "Berlin, Germany"
+      ],
+      "hint": "This city is famous for its canals.",
+      "difficulty": "medium",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
@@ -116,21 +116,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the Gondola first built?",
-      "correctAnswer": "1094-present",
-      "options": [
-       "1094-present",
-       "1500-present",
-       "1800-present",
-       "2000-present"
-      ],
-      "hint": "The Gondola has a history that spans over several centuries.",
-      "difficulty": "hard",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Gondola?",
       "correctAnswer": "Single oar",
       "options": [
@@ -142,14 +127,29 @@
       "hint": "The Gondola is traditionally rowed, not sailed or motor powered.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where is the Gondola traditionally found?",
+      "correctAnswer": "Venice, Italy",
+      "options": [
+       "Venice, Italy",
+       "Paris, France",
+       "London, England",
+       "Berlin, Germany"
+      ],
+      "hint": "This city is famous for its canals.",
+      "difficulty": "medium",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
      "Venice, Italy",
-     "1094-present",
-     "Single oar"
+     "Single oar",
+     "Venice, Italy"
     ]
    },
    "qa": {
@@ -1319,23 +1319,8 @@
     "timeLimit": 90000,
     "puzzleId": "im_pool_af7b966a3b",
     "difficulty": "easy",
-    "totalQuestions": 2,
+    "totalQuestions": 1,
     "questions": [
-     {
-      "question": "When was the sport of Lacrosse built?",
-      "correctAnswer": "Native American times",
-      "options": [
-       "Native American times",
-       "19th Century",
-       "20th Century",
-       "Middle Ages"
-      ],
-      "hint": "This sport has a very long history, dating back to the times of the original inhabitants of North America.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 1,
-      "confidence": "high"
-     },
      {
       "question": "What are the visual features of a Lacrosse game?",
       "correctAnswer": "Lacrosse stick, Lacrosse ball, Lacrosse field",
@@ -1348,7 +1333,7 @@
       "hint": "Think about the equipment and playing area specific to Lacrosse.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      }
     ],
@@ -1365,21 +1350,6 @@
    "answer": {
     "questions": [
      {
-      "question": "When was the sport of Lacrosse built?",
-      "correctAnswer": "Native American times",
-      "options": [
-       "Native American times",
-       "19th Century",
-       "20th Century",
-       "Middle Ages"
-      ],
-      "hint": "This sport has a very long history, dating back to the times of the original inhabitants of North America.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 1,
-      "confidence": "high"
-     },
-     {
       "question": "What are the visual features of a Lacrosse game?",
       "correctAnswer": "Lacrosse stick, Lacrosse ball, Lacrosse field",
       "options": [
@@ -1391,12 +1361,11 @@
       "hint": "Think about the equipment and playing area specific to Lacrosse.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
-     "Native American times",
      "Lacrosse stick, Lacrosse ball, Lacrosse field"
     ]
    },
@@ -2601,7 +2570,7 @@
     "timeLimit": 90000,
     "puzzleId": "im_pool_d9cdfbc891",
     "difficulty": "medium",
-    "totalQuestions": 2,
+    "totalQuestions": 1,
     "questions": [
      {
       "question": "What is a distinctive feature of the Pan Flute?",
@@ -2616,21 +2585,6 @@
       "difficulty": "easy",
       "type": "distinctive feature question",
       "id": 1,
-      "confidence": "high"
-     },
-     {
-      "question": "During which civilization was the Pan Flute built?",
-      "correctAnswer": "Pre-Incan civilization",
-      "options": [
-       "Pre-Incan civilization",
-       "Mayan civilization",
-       "Aztec civilization",
-       "Incan civilization"
-      ],
-      "hint": "This civilization existed in Peru before the Incas.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
       "confidence": "high"
      }
     ],
@@ -2660,26 +2614,10 @@
       "type": "distinctive feature question",
       "id": 1,
       "confidence": "high"
-     },
-     {
-      "question": "During which civilization was the Pan Flute built?",
-      "correctAnswer": "Pre-Incan civilization",
-      "options": [
-       "Pre-Incan civilization",
-       "Mayan civilization",
-       "Aztec civilization",
-       "Incan civilization"
-      ],
-      "hint": "This civilization existed in Peru before the Incas.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
      }
     ],
     "correctAnswers": [
-     "Multiple pipes of varying lengths",
-     "Pre-Incan civilization"
+     "Multiple pipes of varying lengths"
     ]
    },
    "qa": {
@@ -2848,21 +2786,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the Gondola first built?",
-      "correctAnswer": "11th century-present",
-      "options": [
-       "11th century-present",
-       "16th century-present",
-       "19th century-present",
-       "21st century-present"
-      ],
-      "hint": "It's older than you think!",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Gondola?",
       "correctAnswer": "Single oar for steering",
       "options": [
@@ -2874,6 +2797,21 @@
       "hint": "It's steered in a unique way.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where is the Gondola traditionally found?",
+      "correctAnswer": "Venice, Italy",
+      "options": [
+       "Venice, Italy",
+       "Paris, France",
+       "Amsterdam, Netherlands",
+       "London, England"
+      ],
+      "hint": "This city is famous for its canals and waterways.",
+      "difficulty": "hard",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
@@ -2906,21 +2844,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the Gondola first built?",
-      "correctAnswer": "11th century-present",
-      "options": [
-       "11th century-present",
-       "16th century-present",
-       "19th century-present",
-       "21st century-present"
-      ],
-      "hint": "It's older than you think!",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Gondola?",
       "correctAnswer": "Single oar for steering",
       "options": [
@@ -2932,14 +2855,29 @@
       "hint": "It's steered in a unique way.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where is the Gondola traditionally found?",
+      "correctAnswer": "Venice, Italy",
+      "options": [
+       "Venice, Italy",
+       "Paris, France",
+       "Amsterdam, Netherlands",
+       "London, England"
+      ],
+      "hint": "This city is famous for its canals and waterways.",
+      "difficulty": "hard",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
      "Venice, Italy",
-     "11th century-present",
-     "Single oar for steering"
+     "Single oar for steering",
+     "Venice, Italy"
     ]
    },
    "qa": {
@@ -3381,7 +3319,7 @@
     "timeLimit": 90000,
     "puzzleId": "im_pool_2c6d4c8e16",
     "difficulty": "easy",
-    "totalQuestions": 3,
+    "totalQuestions": 2,
     "questions": [
      {
       "question": "Where is the game of Cricket notably played?",
@@ -3399,21 +3337,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the game of Cricket first built in England?",
-      "correctAnswer": "16th century",
-      "options": [
-       "16th century",
-       "17th century",
-       "18th century",
-       "19th century"
-      ],
-      "hint": "This was a time when England was under the rule of Queen Elizabeth I.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "Which of the following is NOT a visual feature of the game of Cricket?",
       "correctAnswer": "Football",
       "options": [
@@ -3425,7 +3348,7 @@
       "hint": "This is a feature of a different popular sport.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 3,
+      "id": 2,
       "confidence": "high"
      }
     ],
@@ -3457,21 +3380,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the game of Cricket first built in England?",
-      "correctAnswer": "16th century",
-      "options": [
-       "16th century",
-       "17th century",
-       "18th century",
-       "19th century"
-      ],
-      "hint": "This was a time when England was under the rule of Queen Elizabeth I.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "Which of the following is NOT a visual feature of the game of Cricket?",
       "correctAnswer": "Football",
       "options": [
@@ -3483,13 +3391,12 @@
       "hint": "This is a feature of a different popular sport.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 3,
+      "id": 2,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
      "London, England",
-     "16th century",
      "Football"
     ]
    },
@@ -5038,21 +4945,6 @@
     "totalQuestions": 3,
     "questions": [
      {
-      "question": "Where can you find the Totem Poles that were built in the 18th Century?",
-      "correctAnswer": "British Columbia, Canada",
-      "options": [
-       "British Columbia, Canada",
-       "Ontario, Canada",
-       "Quebec, Canada",
-       "Alberta, Canada"
-      ],
-      "hint": "This place is on the west coast of Canada.",
-      "difficulty": "hard",
-      "type": "Location/origin question",
-      "id": 1,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Totem Poles in British Columbia?",
       "correctAnswer": "They are tall wooden poles",
       "options": [
@@ -5064,7 +4956,7 @@
       "hint": "Think about the material commonly used by indigenous people for their art.",
       "difficulty": "hard",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      },
      {
@@ -5079,6 +4971,21 @@
       "hint": "Think about the region that has a rich indigenous culture.",
       "difficulty": "medium",
       "type": "location/origin question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "What are the distinctive visual features of Totem Poles?",
+      "correctAnswer": "Carved wood, animal figures, tall pillars, bright colors",
+      "options": [
+       "Carved wood, animal figures, tall pillars, bright colors",
+       "Metal engraving, human figures, short pillars, dull colors",
+       "Stone carving, floral figures, medium pillars, vibrant colors",
+       "Glass etching, abstract figures, thin pillars, monochrome colors"
+      ],
+      "hint": "Totem Poles are known for their unique and colorful designs.",
+      "difficulty": "medium",
+      "type": "distinctive feature question",
       "id": 3,
       "confidence": "high"
      }
@@ -5096,21 +5003,6 @@
    "answer": {
     "questions": [
      {
-      "question": "Where can you find the Totem Poles that were built in the 18th Century?",
-      "correctAnswer": "British Columbia, Canada",
-      "options": [
-       "British Columbia, Canada",
-       "Ontario, Canada",
-       "Quebec, Canada",
-       "Alberta, Canada"
-      ],
-      "hint": "This place is on the west coast of Canada.",
-      "difficulty": "hard",
-      "type": "Location/origin question",
-      "id": 1,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Totem Poles in British Columbia?",
       "correctAnswer": "They are tall wooden poles",
       "options": [
@@ -5122,7 +5014,7 @@
       "hint": "Think about the material commonly used by indigenous people for their art.",
       "difficulty": "hard",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      },
      {
@@ -5137,14 +5029,29 @@
       "hint": "Think about the region that has a rich indigenous culture.",
       "difficulty": "medium",
       "type": "location/origin question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "What are the distinctive visual features of Totem Poles?",
+      "correctAnswer": "Carved wood, animal figures, tall pillars, bright colors",
+      "options": [
+       "Carved wood, animal figures, tall pillars, bright colors",
+       "Metal engraving, human figures, short pillars, dull colors",
+       "Stone carving, floral figures, medium pillars, vibrant colors",
+       "Glass etching, abstract figures, thin pillars, monochrome colors"
+      ],
+      "hint": "Totem Poles are known for their unique and colorful designs.",
+      "difficulty": "medium",
+      "type": "distinctive feature question",
       "id": 3,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
-     "British Columbia, Canada",
      "They are tall wooden poles",
-     "Northwest Coast, North America"
+     "Northwest Coast, North America",
+     "Carved wood, animal figures, tall pillars, bright colors"
     ]
    },
    "qa": {
@@ -5199,21 +5106,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the sport of Cricket built?",
-      "correctAnswer": "16th century",
-      "options": [
-       "16th century",
-       "17th century",
-       "18th century",
-       "19th century"
-      ],
-      "hint": "It's earlier than the 17th century",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Cricket game?",
       "correctAnswer": "Wickets at each end of the pitch",
       "options": [
@@ -5225,6 +5117,21 @@
       "hint": "It's a feature that involves wooden structures",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where did the game of Cricket originate?",
+      "correctAnswer": "England",
+      "options": [
+       "England",
+       "Australia",
+       "India",
+       "South Africa"
+      ],
+      "hint": "It's a country in Europe",
+      "difficulty": "medium",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
@@ -5257,21 +5164,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the sport of Cricket built?",
-      "correctAnswer": "16th century",
-      "options": [
-       "16th century",
-       "17th century",
-       "18th century",
-       "19th century"
-      ],
-      "hint": "It's earlier than the 17th century",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the Cricket game?",
       "correctAnswer": "Wickets at each end of the pitch",
       "options": [
@@ -5283,14 +5175,29 @@
       "hint": "It's a feature that involves wooden structures",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where did the game of Cricket originate?",
+      "correctAnswer": "England",
+      "options": [
+       "England",
+       "Australia",
+       "India",
+       "South Africa"
+      ],
+      "hint": "It's a country in Europe",
+      "difficulty": "medium",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
      "London, United Kingdom",
-     "16th century",
-     "Wickets at each end of the pitch"
+     "Wickets at each end of the pitch",
+     "England"
     ]
    },
    "qa": {
@@ -7443,23 +7350,8 @@
     "timeLimit": 90000,
     "puzzleId": "im_pool_4715934d7f",
     "difficulty": "medium",
-    "totalQuestions": 3,
+    "totalQuestions": 2,
     "questions": [
-     {
-      "question": "When was the bagpipe first built?",
-      "correctAnswer": "Ancient times",
-      "options": [
-       "Ancient times",
-       "Middle Ages",
-       "Renaissance",
-       "Industrial Revolution"
-      ],
-      "hint": "The bagpipe is a very old instrument, predating many historical periods.",
-      "difficulty": "hard",
-      "type": "Cultural/historical context question",
-      "id": 1,
-      "confidence": "high"
-     },
      {
       "question": "What is a distinctive feature of the bagpipe?",
       "correctAnswer": "Bag under the arm",
@@ -7472,22 +7364,22 @@
       "hint": "Think about the name of the instrument and how it might be played.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      },
      {
-      "question": "When were the bagpipes built?",
-      "correctAnswer": "Ancient times",
+      "question": "What is a distinctive feature of the bagpipes?",
+      "correctAnswer": "Three drones",
       "options": [
-       "Ancient times",
-       "Middle Ages",
-       "Renaissance period",
-       "Victorian era"
+       "Three drones",
+       "Two blowpipes",
+       "Four chanters",
+       "Bag not covered in fabric"
       ],
-      "hint": "These instruments have been around for a very long time, predating many historical periods.",
+      "hint": "This feature is responsible for the continuous sound produced by the instrument.",
       "difficulty": "hard",
-      "type": "cultural/historical context question",
-      "id": 3,
+      "type": "distinctive feature question",
+      "id": 2,
       "confidence": "high"
      }
     ],
@@ -7504,21 +7396,6 @@
    "answer": {
     "questions": [
      {
-      "question": "When was the bagpipe first built?",
-      "correctAnswer": "Ancient times",
-      "options": [
-       "Ancient times",
-       "Middle Ages",
-       "Renaissance",
-       "Industrial Revolution"
-      ],
-      "hint": "The bagpipe is a very old instrument, predating many historical periods.",
-      "difficulty": "hard",
-      "type": "Cultural/historical context question",
-      "id": 1,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive feature of the bagpipe?",
       "correctAnswer": "Bag under the arm",
       "options": [
@@ -7530,29 +7407,28 @@
       "hint": "Think about the name of the instrument and how it might be played.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      },
      {
-      "question": "When were the bagpipes built?",
-      "correctAnswer": "Ancient times",
+      "question": "What is a distinctive feature of the bagpipes?",
+      "correctAnswer": "Three drones",
       "options": [
-       "Ancient times",
-       "Middle Ages",
-       "Renaissance period",
-       "Victorian era"
+       "Three drones",
+       "Two blowpipes",
+       "Four chanters",
+       "Bag not covered in fabric"
       ],
-      "hint": "These instruments have been around for a very long time, predating many historical periods.",
+      "hint": "This feature is responsible for the continuous sound produced by the instrument.",
       "difficulty": "hard",
-      "type": "cultural/historical context question",
-      "id": 3,
+      "type": "distinctive feature question",
+      "id": 2,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
-     "Ancient times",
      "Bag under the arm",
-     "Ancient times"
+     "Three drones"
     ]
    },
    "qa": {
@@ -9899,7 +9775,7 @@
     "timeLimit": 90000,
     "puzzleId": "im_pool_3be25c1e5b",
     "difficulty": "medium",
-    "totalQuestions": 3,
+    "totalQuestions": 2,
     "questions": [
      {
       "question": "Where did the traditional Scottish kilts originate?",
@@ -9917,21 +9793,6 @@
       "confidence": "high"
      },
      {
-      "question": "When were the traditional Scottish kilts first built?",
-      "correctAnswer": "16th Century",
-      "options": [
-       "16th Century",
-       "14th Century",
-       "18th Century",
-       "20th Century"
-      ],
-      "hint": "This century is in the middle of the Renaissance period.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive visual feature of traditional Scottish kilts?",
       "correctAnswer": "Plaid pattern",
       "options": [
@@ -9943,7 +9804,7 @@
       "hint": "This pattern is also known as tartan.",
       "difficulty": "easy",
       "type": "Distinctive feature question",
-      "id": 3,
+      "id": 2,
       "confidence": "high"
      }
     ],
@@ -9975,21 +9836,6 @@
       "confidence": "high"
      },
      {
-      "question": "When were the traditional Scottish kilts first built?",
-      "correctAnswer": "16th Century",
-      "options": [
-       "16th Century",
-       "14th Century",
-       "18th Century",
-       "20th Century"
-      ],
-      "hint": "This century is in the middle of the Renaissance period.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "What is a distinctive visual feature of traditional Scottish kilts?",
       "correctAnswer": "Plaid pattern",
       "options": [
@@ -10001,13 +9847,12 @@
       "hint": "This pattern is also known as tartan.",
       "difficulty": "easy",
       "type": "Distinctive feature question",
-      "id": 3,
+      "id": 2,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
      "Scotland, United Kingdom",
-     "16th Century",
      "Plaid pattern"
     ]
    },
@@ -10500,21 +10345,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the game of Cricket first built in England?",
-      "correctAnswer": "16th century",
-      "options": [
-       "16th century",
-       "18th century",
-       "19th century",
-       "20th century"
-      ],
-      "hint": "This was a time when Shakespeare was writing his famous plays.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "Which of the following is NOT a visual feature of the game of Cricket?",
       "correctAnswer": "Football",
       "options": [
@@ -10526,6 +10356,21 @@
       "hint": "This item is typically associated with a different sport.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where did the sport of Cricket originate?",
+      "correctAnswer": "England",
+      "options": [
+       "England",
+       "Australia",
+       "India",
+       "South Africa"
+      ],
+      "hint": "This country is part of the United Kingdom",
+      "difficulty": "medium",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
@@ -10558,21 +10403,6 @@
       "confidence": "high"
      },
      {
-      "question": "When was the game of Cricket first built in England?",
-      "correctAnswer": "16th century",
-      "options": [
-       "16th century",
-       "18th century",
-       "19th century",
-       "20th century"
-      ],
-      "hint": "This was a time when Shakespeare was writing his famous plays.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 2,
-      "confidence": "high"
-     },
-     {
       "question": "Which of the following is NOT a visual feature of the game of Cricket?",
       "correctAnswer": "Football",
       "options": [
@@ -10584,14 +10414,29 @@
       "hint": "This item is typically associated with a different sport.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
+      "id": 2,
+      "confidence": "high"
+     },
+     {
+      "question": "Where did the sport of Cricket originate?",
+      "correctAnswer": "England",
+      "options": [
+       "England",
+       "Australia",
+       "India",
+       "South Africa"
+      ],
+      "hint": "This country is part of the United Kingdom",
+      "difficulty": "medium",
+      "type": "Location/origin question",
       "id": 3,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
      "London, England",
-     "16th century",
-     "Football"
+     "Football",
+     "England"
     ]
    },
    "qa": {
@@ -11478,23 +11323,8 @@
     "timeLimit": 90000,
     "puzzleId": "im_pool_4cd352bc63",
     "difficulty": "medium",
-    "totalQuestions": 2,
+    "totalQuestions": 1,
     "questions": [
-     {
-      "question": "When was Ice Hockey built in Canada?",
-      "correctAnswer": "19th century",
-      "options": [
-       "19th century",
-       "20th century",
-       "18th century",
-       "21st century"
-      ],
-      "hint": "It's the century before the 20th.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 1,
-      "confidence": "high"
-     },
      {
       "question": "What are the visual features of an Ice Hockey game?",
       "correctAnswer": "Ice hockey rink, Hockey sticks, Puck, Protective gear",
@@ -11507,7 +11337,7 @@
       "hint": "The game is played on a specific type of court with specific equipment.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      }
     ],
@@ -11524,21 +11354,6 @@
    "answer": {
     "questions": [
      {
-      "question": "When was Ice Hockey built in Canada?",
-      "correctAnswer": "19th century",
-      "options": [
-       "19th century",
-       "20th century",
-       "18th century",
-       "21st century"
-      ],
-      "hint": "It's the century before the 20th.",
-      "difficulty": "medium",
-      "type": "Cultural/historical context question",
-      "id": 1,
-      "confidence": "high"
-     },
-     {
       "question": "What are the visual features of an Ice Hockey game?",
       "correctAnswer": "Ice hockey rink, Hockey sticks, Puck, Protective gear",
       "options": [
@@ -11550,12 +11365,11 @@
       "hint": "The game is played on a specific type of court with specific equipment.",
       "difficulty": "medium",
       "type": "Distinctive feature question",
-      "id": 2,
+      "id": 1,
       "confidence": "high"
      }
     ],
     "correctAnswers": [
-     "19th century",
      "Ice hockey rink, Hockey sticks, Puck, Protective gear"
     ]
    },
