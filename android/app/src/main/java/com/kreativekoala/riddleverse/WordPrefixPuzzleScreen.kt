@@ -87,6 +87,64 @@ data class WordPrefixValidationResult(
     val wordData: WordPrefixWord? = null
 )
 
+/** Word Prefix scoring, pure so the step tutorial's worked example (WordPrefixTutorial) can be checked in tests. */
+object WordPrefixScoring {
+    /** Wrong words in a row that cost a heart. */
+    const val WRONG_PER_HEART = 3
+    /** Added at the end for every real word that is not on the puzzle's list. */
+    const val DISCOVERY_BONUS = 25
+
+    fun difficultyMultiplier(difficulty: String): Float = when (difficulty.lowercase()) {
+        "easy" -> 1.0f
+        "medium" -> 1.2f
+        "hard" -> 1.5f
+        "expert" -> 1.8f
+        else -> 1.2f
+    }
+
+    /** [streak] = words found in a row before this one. */
+    fun streakMultiplier(streak: Int): Float = when {
+        streak >= 5 -> 1.5f
+        streak >= 3 -> 1.3f
+        streak >= 2 -> 1.1f
+        else -> 1.0f
+    }
+
+    fun wordScore(basePoints: Int, rarity: String, difficulty: String, streak: Int, timeElapsed: Int, isDiscovery: Boolean = false): Int {
+        val rarityBonus = when (rarity.lowercase()) {
+            "rare" -> basePoints * 0.5f
+            "uncommon" -> basePoints * 0.3f
+            else -> 0f
+        }
+        val timeEfficiencyBonus = when {
+            timeElapsed <= 3 -> basePoints * 0.3f
+            timeElapsed <= 5 -> basePoints * 0.2f
+            timeElapsed <= 8 -> basePoints * 0.1f
+            else -> 0f
+        }
+        val discoveryBonus = if (isDiscovery) basePoints * 0.8f else 0f
+        val totalPoints = ((basePoints * difficultyMultiplier(difficulty) * streakMultiplier(streak)) +
+                rarityBonus + timeEfficiencyBonus + discoveryBonus).toInt()
+        return maxOf(totalPoints, basePoints)
+    }
+
+    fun achievementBonus(difficulty: String, targetReached: String): Int {
+        val baseBonus = when (difficulty.lowercase()) {
+            "easy" -> 50
+            "medium" -> 75
+            "hard" -> 100
+            "expert" -> 125
+            else -> 75
+        }
+        return when (targetReached) {
+            "bronze" -> baseBonus
+            "silver" -> (baseBonus * 1.5f).toInt()
+            "gold" -> baseBonus * 2
+            else -> 0
+        }
+    }
+}
+
 @Composable
 fun WordPrefixPuzzleScreen(
     difficulty: String = "Easy",
@@ -238,7 +296,7 @@ fun WordPrefixPuzzleScreen(
         Log.d("WordPrefix", "Game completed! Score: $totalScore, Found: $wordsFoundCount, Discovered: ${discoveredWords.size}")
 
         val timeBonusScore = calculateTimeBonusScore(timeSpent, totalTimeSeconds, wordsFoundCount)
-        val discoveryBonus = discoveredWords.size * 25
+        val discoveryBonus = discoveredWords.size * WordPrefixScoring.DISCOVERY_BONUS
         totalScore += timeBonusScore + discoveryBonus
 
         Log.d("WordPrefix", "Final score: $totalScore (time bonus: $timeBonusScore, discovery bonus: $discoveryBonus)")
@@ -262,61 +320,10 @@ fun WordPrefixPuzzleScreen(
         }
     }
 
-    fun calculateWordScore(word: WordPrefixWord, streak: Int, timeElapsed: Int, isDiscovery: Boolean = false): Int {
-        val basePoints = word.points
+    fun calculateWordScore(word: WordPrefixWord, streak: Int, timeElapsed: Int, isDiscovery: Boolean = false): Int =
+        WordPrefixScoring.wordScore(word.points, word.rarity, difficulty, streak, timeElapsed, isDiscovery)
 
-        val difficultyMultiplier = when (difficulty.lowercase()) {
-            "easy" -> 1.0f
-            "medium" -> 1.2f
-            "hard" -> 1.5f
-            "expert" -> 1.8f
-            else -> 1.2f
-        }
-
-        val streakMultiplier = when {
-            streak >= 5 -> 1.5f
-            streak >= 3 -> 1.3f
-            streak >= 2 -> 1.1f
-            else -> 1.0f
-        }
-
-        val rarityBonus = when (word.rarity.lowercase()) {
-            "rare" -> basePoints * 0.5f
-            "uncommon" -> basePoints * 0.3f
-            else -> 0f
-        }
-
-        val timeEfficiencyBonus = when {
-            timeElapsed <= 3 -> basePoints * 0.3f
-            timeElapsed <= 5 -> basePoints * 0.2f
-            timeElapsed <= 8 -> basePoints * 0.1f
-            else -> 0f
-        }
-
-        val discoveryBonus = if (isDiscovery) basePoints * 0.8f else 0f
-
-        val totalPoints = ((basePoints * difficultyMultiplier * streakMultiplier) +
-                rarityBonus + timeEfficiencyBonus + discoveryBonus).toInt()
-
-        return maxOf(totalPoints, basePoints)
-    }
-
-    fun calculateAchievementBonus(targetReached: String): Int {
-        val baseBonus = when (difficulty.lowercase()) {
-            "easy" -> 50
-            "medium" -> 75
-            "hard" -> 100
-            "expert" -> 125
-            else -> 75
-        }
-
-        return when (targetReached) {
-            "bronze" -> baseBonus
-            "silver" -> (baseBonus * 1.5f).toInt()
-            "gold" -> baseBonus * 2
-            else -> 0
-        }
-    }
+    fun calculateAchievementBonus(targetReached: String): Int = WordPrefixScoring.achievementBonus(difficulty, targetReached)
 
     // Enhanced submit word function
     fun submitWord() {
@@ -381,7 +388,7 @@ fun WordPrefixPuzzleScreen(
                         streakCount = 0
                         wrongAttempts++
 
-                        if (wrongAttempts >= 3) {
+                        if (wrongAttempts >= WordPrefixScoring.WRONG_PER_HEART) {
                             currentHearts = maxOf(0, currentHearts - 1)
                             wrongAttempts = 0
 
@@ -1369,6 +1376,8 @@ fun WordPrefixTopBar(
                     modifier = Modifier.size(24.dp)
                 )
             }
+
+            TutorialHelpButton() // step tutorial "?" (StepTutorialGate)
 
             Column {
                 Text(

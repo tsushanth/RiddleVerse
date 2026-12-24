@@ -84,12 +84,14 @@ class TutorialRegistryTest {
         // These catalog keys differ from the key their tutorial is registered under.
         val expected = mapOf(
             "average" to "averages", "percentages" to "percentage", "mathtipping" to "tipbubble",
-            "anagram" to "jumbleinput", "connotationwords" to "swipeword", "geography_cities" to "geographycity",
+            "connotationwords" to "swipeword", "geography_cities" to "geographycity",
             "geography_countries" to "geographycountry", "find_object" to "findobject",
-            "musicidentification" to "multimatchmusic", "colormatching" to "colorshapematching",
+            "musicidentification" to "multimatchmusic",
             "progressiverevelation" to "progressivereveal",
             // Math, Trivia and Story Puzzle now have their own step tutorials instead of the shared card.
             "math" to "math", "trivia" to "trivia", "storyPuzzle" to "storypuzzle",
+            // Batch 3: Anagram and Color Shape Match now have step tutorials under their catalog keys.
+            "anagram" to "anagram", "colormatching" to "colormatching",
         )
         for ((k, v) in expected) assertEquals(k, v, TutorialRegistry.dispatchKey(k))
     }

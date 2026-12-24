@@ -79,7 +79,7 @@ fun PuzzleScreen(
         LocalPuzzleResult provides reportResult, LocalPuzzleHint provides reportHint,
         LocalPuzzleIsDaily provides PuzzleEvents.isDaily(currentPuzzle)
     ) {
-    StepTutorialGate(currentPuzzle.puzzleType, isDaily = PuzzleEvents.isDaily(currentPuzzle)) {
+    StepTutorialGate(currentPuzzle.puzzleType, isDaily = PuzzleEvents.isDaily(currentPuzzle), isStarter = StarterPuzzle.isStarter(currentPuzzle)) {
     when (viewModel.screenType) {
         PuzzleScreenType.SENTENCE_TRANSITIONS_SCREEN -> {
             SentenceTransitionsScreenWrapper(

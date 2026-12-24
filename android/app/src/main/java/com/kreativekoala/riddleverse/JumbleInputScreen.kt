@@ -364,6 +364,7 @@ fun JumbleInputScreen(
                         )
                     }
                 }
+                TutorialHelpButton() // step tutorial "?" (StepTutorialGate)
                 Text(
                     text = String.format("%d:%02d", remainingTime / 60, remainingTime % 60),
                     color = Color(0xFFB3261E),
