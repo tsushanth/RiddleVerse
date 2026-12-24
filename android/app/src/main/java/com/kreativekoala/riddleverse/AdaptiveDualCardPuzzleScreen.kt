@@ -462,7 +462,7 @@ fun AdaptiveDualCardPuzzleScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = RvSkyEdge),
                             shape = RoundedCornerShape(28.dp)
                         ) {
-                            Text(text = "NO", color = RvOnTone, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Text(text = stringResource(R.string.csm_no), color = RvOnTone, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         }
                         Button(
                             onClick = { handleAnswer(true) },

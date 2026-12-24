@@ -816,6 +816,7 @@ internal fun GroupECompactHud(
                 Text(text = "\u2764\uFE0F $lives", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = RvInk, maxLines = 1)
             }
             actions()
+            StepOnlyHelpButton() // step tutorial "?" (Number Sequence)
             if (onPause != null) {
                 IconButton(onClick = onPause, modifier = Modifier.size(48.dp)) {
                     Icon(Icons.Default.Pause, contentDescription = stringResource(R.string.common_pause), tint = RvInk)
