@@ -195,12 +195,18 @@ object GuestDataMigration {
         val raw = prefs.getString(TOPICS_KEY, null)
         if (raw.isNullOrBlank() || email.isNullOrBlank()) return
         val topics = raw.split("\n").filter { it.isNotBlank() }
-        if (!FirestoreGate.allows()) return // optional: the topics stay on the phone and are copied on a later sign-in
-        val db = FirebaseReady.firestore() ?: return // Firebase not up: topics stay on the phone for a later sign-in
+        // Firestore down or Firebase not up: the account still gets the topics (phone copy + Supabase, only where it has none);
+        // the guest copy stays so Firestore gets them on a later sign-in.
+        val db = FirebaseReady.firestore()?.takeIf { FirestoreGate.allows() }
+        if (db == null) {
+            runCatching { TopicsSync.forApp(app).seedIfAbsent(email, topics) }
+            return
+        }
         val doc = db.collection("user_topics").document(email)
         FirestoreGate.watch(doc.get()).addOnSuccessListener { snap ->
             if (!snap.exists() || (snap.get("topics") as? List<*>).isNullOrEmpty()) {
                 FirestoreGate.watch(doc.set(mapOf("topics" to topics))).addOnSuccessListener { prefs.edit().remove(TOPICS_KEY).apply() }
+                runCatching { TopicsSync.forApp(app).saveCopies(email, topics, firestoreGotIt = true) }
             } else {
                 prefs.edit().remove(TOPICS_KEY).apply() // account already has topics; theirs win
             }

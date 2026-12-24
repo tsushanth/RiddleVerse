@@ -241,7 +241,7 @@ class PuzzleActivity : AppCompatActivity() {
                                     Log.d("PuzzleActivity", "🎨 Adding custom puzzle completion data")
                                     putExtra("isCustomPuzzle", true)
                                     putExtra("customPuzzleId", customPuzzleId)
-                                    putExtra("userId", FirebaseReady.currentUser()?.email ?: "")
+                                    putExtra("userId", FirebaseReady.email() ?: "")
                                     putExtra("timeTaken", System.currentTimeMillis() - startTime)
                                     putExtra("finalScore", customPuzzleScore)
                                     Log.d("PuzzleActivity", "📊 Custom puzzle performance:")
@@ -691,8 +691,8 @@ fun QAPuzzleScreen(
                         puzzleId = puzzle.puzzleId,
                         recipientEmail = recipientEmail,
                         recipientName = recipientName,
-                        senderId = FirebaseReady.currentUser()?.displayName
-                        ?: FirebaseReady.currentUser()?.email
+                        senderId = FirebaseReady.displayName()
+                        ?: FirebaseReady.email()
                         ?: "anonymous"
                     )
                 }) {

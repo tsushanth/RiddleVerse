@@ -116,6 +116,9 @@ router.delete('/delete-user-account', async (req, res) => {
             { table: 'play_purchases', column: 'user_id', identifier: userId },
             { table: 'play_paid_records', column: 'user_id', identifier: userId },
             { table: 'play_rtdn_events', column: 'user_id', identifier: userId },
+            // Android's Firestore fallback copies (migration 20261224120000_rv_firebase_fallback).
+            { table: 'rv_fallback_topics', column: 'account', identifier: userEmail },
+            { table: 'rv_fallback_rankings', column: 'user_id', identifier: userId },
         ];
 
         const supabasePromises = supabaseOperations.map(async ({ table, column, identifier }) => {

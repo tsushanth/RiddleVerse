@@ -113,7 +113,7 @@ class DailyCompletionActivity : AppCompatActivity() {
 
             // Mark as group completion and update storage
             isGroupCompletion = true
-            val userId = FirebaseReady.currentUser()?.email ?: ""
+            val userId = FirebaseReady.email() ?: ""
 
             if (sourceGroupId != null && groupPuzzleType != null) {
                 GroupCompletionManager.markTypeCompleted(

@@ -280,7 +280,7 @@ fun HomeScreen(navController: NavHostController,
     LaunchedEffect(Unit) {
         // Simplified group loading
         try {
-            val userId = FirebaseReady.currentUser()?.email ?: ""
+            val userId = FirebaseReady.email() ?: ""
             puzzleGroups = HardcodedPuzzleGroups.getAllGroups(context, userId)
             Log.d("HomeScreen", "Loaded ${puzzleGroups.size} puzzle groups")
         } catch (e: Exception) {
@@ -317,7 +317,7 @@ fun HomeScreen(navController: NavHostController,
 
             fetchEnhancedCustomPuzzles(
                 context = context,
-                userEmail = FirebaseReady.currentUser()?.displayName,
+                userEmail = FirebaseReady.displayName(),
                 onResult = { newQuizzes ->
                     val uniqueQuizzes = newQuizzes.distinctBy { it.id }
                     yourQuizzes = uniqueQuizzes
@@ -421,7 +421,7 @@ fun HomeScreen(navController: NavHostController,
 
                             fetchEnhancedCustomPuzzles(
                                 context = context,
-                                userEmail = if (isYourPuzzles) FirebaseReady.currentUser()?.displayName else null,
+                                userEmail = if (isYourPuzzles) FirebaseReady.displayName() else null,
                                 offset = currentOffset
                             ) { newPuzzles ->
                                 if (newPuzzles.isNotEmpty()) {
@@ -462,7 +462,7 @@ fun HomeScreen(navController: NavHostController,
                         // Fetch user's enhanced custom puzzles
                         fetchEnhancedCustomPuzzles(
                             context = context,
-                            userEmail = FirebaseReady.currentUser()?.displayName,
+                            userEmail = FirebaseReady.displayName(),
                             onResult = { newQuizzes ->
                                 val uniqueQuizzes = newQuizzes.distinctBy { it.id }
                                 yourQuizzes = uniqueQuizzes
@@ -482,7 +482,7 @@ fun HomeScreen(navController: NavHostController,
                     onViewLeaderboard = { puzzleId ->
                         Log.d("HomeScreen", "Opening leaderboard for puzzle: $puzzleId")
 
-                        val userId = FirebaseReady.currentUser()?.email
+                        val userId = FirebaseReady.email()
                         fetchPuzzleLeaderboard(
                             puzzleId = puzzleId,
                             onResult = { leaderboard ->
@@ -675,7 +675,7 @@ fun HeaderSection() {
         Column(modifier = Modifier.weight(1f)) {
             GreetingBasedOnTime()
             Text(
-                text = FirebaseReady.currentUser()?.displayName ?: stringResource(R.string.home_guest),
+                text = FirebaseReady.displayName() ?: stringResource(R.string.home_guest),
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp
             )
@@ -2755,7 +2755,7 @@ class HomeActivity : AppCompatActivity() {
                 AnalyticsSessionManager.getInstance().logScreenViewIfNeeded("home_screen")
 
                 dailyStreakReward = DailyStreakManager.processAppOpen(this@HomeActivity).second
-                val userId = FirebaseReady.currentUser()?.email ?: ""
+                val userId = FirebaseReady.email() ?: ""
             } catch (e: Exception) {
                 Log.e("HomeActivity", "Analytics tracking failed", e)
             }
@@ -2857,7 +2857,7 @@ fun GreetingBasedOnTime() {
 @Composable
 fun UserScoreView() {
     val context = LocalContext.current
-    val userId = FirebaseReady.currentUser()?.email
+    val userId = FirebaseReady.email()
     var backendScore by remember { mutableStateOf<Int?>(null) }
     var localScoreIncrement by remember { mutableStateOf(0) }
     val scoreManager = remember { ScoreDisplayManager(context) }

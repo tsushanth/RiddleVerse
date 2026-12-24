@@ -160,20 +160,63 @@ object FirestoreGate {
     }
 
     /** Runs a Firestore read with a deadline. Returns null (never throws, never hangs) when the breaker is open or the read fails. */
-    suspend fun <T> read(timeoutMs: Long = DEFAULT_TIMEOUT_MS, block: suspend () -> T): T? {
-        if (!allows()) return null
+    suspend fun <T> read(timeoutMs: Long = DEFAULT_TIMEOUT_MS, block: suspend () -> T): T? =
+        (attempt(timeoutMs, block) as? FsAttempt.Answered<T>)?.value
+
+    /**
+     * Like [read], but tells "Firestore answered (maybe with null)" apart from "Firestore did not answer" (not initialised,
+     * breaker open, error, deadline), so a caller can fall back to Supabase only in the second case ([FallbackRead]).
+     */
+    suspend fun <T> attempt(timeoutMs: Long = DEFAULT_TIMEOUT_MS, block: suspend () -> T): FsAttempt<T> {
+        if (!allows()) return FsAttempt.Failed
         return try {
             val value = withTimeout(timeoutMs) { block() }
             noteSuccess()
-            value
+            FsAttempt.Answered(value)
         } catch (e: TimeoutCancellationException) {
             breaker.failure(FsFailure.DEADLINE)
-            null
+            FsAttempt.Failed
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             noteFailure(e)
-            null
+            FsAttempt.Failed
         }
+    }
+}
+
+/** How a Firestore attempt ended. */
+sealed class FsAttempt<out T> {
+    data class Answered<out T>(val value: T) : FsAttempt<T>()
+    object Failed : FsAttempt<Nothing>()
+}
+
+/**
+ * Firestore first, Supabase (or the phone's cache) when Firestore fails, times out or is not initialised. The fallback has its
+ * own deadline and never throws: no answer from either side is null, which every caller already treats as "skip this card".
+ */
+object FallbackRead {
+    private const val TAG = "FallbackRead"
+
+    suspend fun <T> firestoreThen(
+        timeoutMs: Long,
+        firestore: suspend () -> T,
+        fallback: suspend () -> T?,
+    ): T? = when (val a = FirestoreGate.attempt(timeoutMs, firestore)) {
+        is FsAttempt.Answered -> a.value
+        FsAttempt.Failed -> fallbackOnly(timeoutMs, fallback)
+    }
+
+    /** Runs [fallback] with a deadline. Blocking HTTP inside should use runInterruptible so the deadline can stop it. */
+    suspend fun <T> fallbackOnly(timeoutMs: Long, fallback: suspend () -> T?): T? = try {
+        withTimeout(timeoutMs) { fallback() }
+    } catch (e: TimeoutCancellationException) {
+        Log.w(TAG, "fallback timed out")
+        null
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "fallback failed: ${e.message}")
+        null
     }
 }

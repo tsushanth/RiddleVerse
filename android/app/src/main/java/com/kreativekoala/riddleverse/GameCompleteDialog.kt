@@ -58,7 +58,7 @@ fun GameCompleteDialog(
 ) {
     val coinBalance = CoinManager.shared.balance
     val canAfford = coinBalance >= CoinManager.CONTINUE_COST
-    val currentUserId = FirebaseReady.currentUser()?.uid ?: ""
+    val currentUserId = FirebaseReady.uid() ?: ""
     var leaderboard by remember { mutableStateOf<List<GameScoreEntry>>(emptyList()) }
     var leaderboardLoading by remember { mutableStateOf(true) }
     val defaultPlayerName = stringResource(R.string.browse_remix_default_player)

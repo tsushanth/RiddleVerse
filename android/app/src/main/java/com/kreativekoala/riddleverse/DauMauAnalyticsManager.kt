@@ -391,7 +391,7 @@ class DauMauAnalyticsManager private constructor() {
 
     // MARK: - Helper Methods
     private fun getCurrentUserId(): String {
-        return FirebaseReady.currentUser()?.uid ?: "anonymous"
+        return FirebaseReady.uid() ?: "anonymous"
     }
 
     private fun getCurrentDateString(): String {

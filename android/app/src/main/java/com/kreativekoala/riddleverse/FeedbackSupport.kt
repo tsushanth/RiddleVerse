@@ -31,7 +31,7 @@ fun submitFeedbackToServer(
     message: String,
     onResult: (Boolean, String?) -> Unit
 ) {
-    val userId = FirebaseReady.currentUser()?.email ?: ""
+    val userId = FirebaseReady.email() ?: ""
     if (userId.isEmpty()) {
         onResult(false, context.getString(R.string.done_feedback_sign_in_required))
         return

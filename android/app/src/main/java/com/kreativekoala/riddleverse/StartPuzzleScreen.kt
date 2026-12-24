@@ -344,7 +344,7 @@ fun handlePuzzleCompletion(
 ) {
     // Mark type as completed if user finished all 5 and came from a group
     if (completedCount >= 5 && sourceGroupId != null) {
-        val userId = FirebaseReady.currentUser()?.email ?: ""
+        val userId = FirebaseReady.email() ?: ""
 
         // Mark the puzzle type as completed in local storage
         GroupCompletionManager.markTypeCompleted(
@@ -2460,7 +2460,7 @@ private fun fetchFromAPIWithMediaCaching(
     limitManager: RegenerationLimitManager,
     mediaCache: MediaCacheManager
 ) {
-    val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$type?userId=${FirebaseReady.currentUser()?.uid}&email=${FirebaseReady.currentUser()?.email}&difficulty=$difficulty"
+    val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$type?userId=${FirebaseReady.uid()}&email=${FirebaseReady.email()}&difficulty=$difficulty"
 
     val request = Request.Builder().url(url).build()
     val client = ContentLanguage.newClient()

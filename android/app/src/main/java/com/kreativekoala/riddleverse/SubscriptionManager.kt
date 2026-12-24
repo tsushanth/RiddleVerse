@@ -346,7 +346,7 @@ class SubscriptionManager private constructor(
 
     /** The server verifies the token with Google Play and decides the coins; retried until it answers. */
     internal fun notifyBackendOfPurchase(transaction: StoreTransaction) {
-        val userId = FirebaseReady.currentUser()?.uid ?: return
+        val userId = FirebaseReady.uid() ?: return
         val productId = transaction.productIds.firstOrNull() ?: return
         PlayPurchaseSync.remember(
             context,

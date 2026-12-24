@@ -143,6 +143,22 @@ object FirebaseReady {
     /** The signed-in Firebase user, or null (signed out, Firebase unavailable, or not ready in time). Never throws. */
     fun currentUser(): FirebaseUser? = runCatching { auth()?.currentUser }.getOrNull()
 
+    /**
+     * The signed-in account's uid / e-mail / name, also while Firebase is not up: Firebase's live answer when it is ready, else
+     * the last values Firebase gave on this phone (kept by the auth listener) while [AuthFlag] says signed in. So progress,
+     * topics and rankings keep the account's keys instead of falling back to "guest" when Firebase fails to start.
+     */
+    fun uid(): String? = identity { it?.uid }.let { (live, cached) -> live ?: cached?.uid }
+    fun email(): String? = identity { it?.email }.let { (live, cached) -> live ?: cached?.email }
+    fun displayName(): String? = identity { it?.displayName }.let { (live, cached) -> live ?: cached?.displayName }
+
+    private inline fun identity(pick: (FirebaseUser?) -> String?): Pair<String?, CachedIdentity?> {
+        val user = currentUser()
+        val ctx = appContext
+        val cached = if (ctx == null) null else runCatching { IdentityFallback.cached(isReady(), user != null, AuthFlag.get(ctx), CachedIdentity.load(ctx)) }.getOrNull()
+        return pick(user) to cached
+    }
+
     /** Firestore once its settings are applied, else null. Never waits, never throws. */
     fun firestore(): FirebaseFirestore? = if (isFirestoreReady()) runCatching { FirebaseFirestore.getInstance() }.getOrNull() else null
 
@@ -158,7 +174,8 @@ object FirebaseReady {
         // Reads the saved user from disk here instead of on the main thread, and keeps the local "signed in" flag current.
         val auth = FirebaseAuth.getInstance()
         AuthFlag.set(ctx, auth.currentUser != null)
-        auth.addAuthStateListener { a -> AuthFlag.set(ctx, a.currentUser != null) }
+        CachedIdentity.save(ctx, auth.currentUser)
+        auth.addAuthStateListener { a -> AuthFlag.set(ctx, a.currentUser != null); CachedIdentity.save(ctx, a.currentUser) }
     }
 
     private fun configureFirestore(ctx: Context): Boolean {
@@ -218,6 +235,40 @@ object AuthFlag {
     fun set(ctx: Context, signedIn: Boolean) {
         val p = ctx.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
         if (!p.contains(KEY) || p.getBoolean(KEY, false) != signedIn) p.edit().putBoolean(KEY, signedIn).apply()
+    }
+}
+
+/** The last signed-in identity Firebase reported on this phone (no tokens: uid, e-mail, display name only). */
+data class CachedIdentity(val uid: String, val email: String?, val displayName: String?) {
+    companion object {
+        private const val FILE = "auth_state"
+
+        fun load(ctx: Context): CachedIdentity? {
+            val p = ctx.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            val uid = p.getString("uid", null) ?: return null
+            return CachedIdentity(uid, p.getString("email", null), p.getString("display_name", null))
+        }
+
+        fun save(ctx: Context, user: FirebaseUser?) {
+            val e = ctx.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
+            if (user == null) e.remove("uid").remove("email").remove("display_name")
+            else e.putString("uid", user.uid).putString("email", user.email).putString("display_name", user.displayName)
+            e.apply()
+        }
+    }
+}
+
+/** When the cached identity may stand in for Firebase's: pure, so the "Firebase unavailable" path is unit tested. */
+object IdentityFallback {
+    /**
+     * @param firebaseReady Firebase is up: its answer is the truth, even "signed out".
+     * @param hasLiveUser Firebase returned a user.
+     * @param flag the local [AuthFlag] value (null = never written).
+     */
+    fun cached(firebaseReady: Boolean, hasLiveUser: Boolean, flag: Boolean?, cached: CachedIdentity?): CachedIdentity? = when {
+        hasLiveUser || firebaseReady -> null
+        flag == true -> cached
+        else -> null
     }
 }
 
