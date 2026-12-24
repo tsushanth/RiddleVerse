@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## 2026-12-23 Web: quiz-web-frontend v146 (PR #393, main 732ff1da)
+- v145 -> v146 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 732ff1da, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAK4BADXECTJ5X2953KSN530`. Deployed `web/` tree adaa107 equals origin/main's. #393 is the only `web/` change since v145.
+- #393: `/ai-solve-videos.json` now lists 9 "Watch AI solve it" Shorts (puzzleverseai channel, su Ti @suTi-t3m). New: binarygrid `tFPsMTpHNYw`, cagemath `QQ_-a2dmgFo`, crowns `4u_-VLozPc4`, disctower `02k9nJjO4j0`, lightflip `cc_6mnFYf7Y`, pixellogic `WnQHKa2YrGQ`.
+- **Checks:** live `https://puzzleverseai.com/ai-solve-videos.json` 200 application/json with 9 keys; oEmbed confirms each new video is public with the expected title.
+- **Rollback:** `flyctl releases rollback 145 -a quiz-web-frontend` (back to the 3-video map).
+
 ## 2026-12-23 Web: quiz-web-frontend v145 (PR #390, main 66e3c28a)
 - v144 -> v145 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 66e3c28a, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAJRN23Z9J91C45NY74ZD2XG`. Deployed `web/` tree 599f5e3 equals origin/main's. #390 is the only `web/` change since v144. claudevin deploy-notes: nothing waiting.
 - #390: `/ai-solve-videos.json` now lists the first 3 "Watch AI solve it" videos (public Shorts on the puzzleverseai channel, su Ti @suTi-t3m): sudoku `29FB-T7Eo6E`, safesweep `8DnPErA0PaA`, piecepack `4TurHox_G2o`. Each is a real Easy solve recorded on the Play build (208).
