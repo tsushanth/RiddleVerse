@@ -107,8 +107,12 @@ class Release210Test {
     }
 
     @Test fun wordRulesCoverTheWordGamesWithoutStepTutorials() {
-        for (t in listOf("wordhive", "linkup", "wordguess", "wordladder", "letterballoons", "riddles")) assertTrue(t, WordRules.has(t))
-        assertFalse(WordRules.has("codecracker")) // has a step tutorial
+        assertTrue(WordRules.has("riddles"))
+        // The New-games word games now have step tutorials, which replace their rules dialog (one help entry per game).
+        for (t in listOf("wordhive", "linkup", "wordguess", "wordladder", "letterballoons", "codecracker")) {
+            assertFalse(t, WordRules.has(t)); assertTrue(t, StepTutorialKeys.has(t))
+            assertEquals(t, PuzzleHelp.Entry.STEP_HEADER, PuzzleHelp.entry(t))
+        }
         assertFalse(WordRules.has("sudoku"))
     }
 }
