@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import {
     generateImageB64, buildImageRequest, mapSize, resolveQuality, detailQuality,
-    getImageModel, isAIImageSource, OpenAIImageError, IMAGES_URL
+    getImageModel, isAIImageSource, OpenAIImageError, IMAGES_URL,
+    DEFAULT_IMAGE_MODEL, imageCreditsAvailable, isOutOfCreditsResponse, _resetCreditBreaker
 } from '../utils/openaiImage.js';
 
 // Dummy values so service modules (which build singletons at import) can load. Never real keys.
@@ -22,9 +23,9 @@ const PNG_B64 = Buffer.from('fake-png-bytes').toString('base64');
 const okHttp = (calls) => async (req) => { calls.push(req); return { status: 200, data: { data: [{ b64_json: PNG_B64 }] } }; };
 const errHttp = (status, error) => async () => ({ status, data: { error } });
 
-const ENV_KEYS = ['OPENAI_IMAGE_MODEL', 'OPENAI_IMAGE_QUALITY', 'OPENAI_IMAGE_QUALITY_DETAIL'];
+const ENV_KEYS = ['OPENAI_IMAGE_MODEL', 'OPENAI_IMAGE_QUALITY', 'OPENAI_IMAGE_QUALITY_DETAIL', 'OPENAI_IMAGE_CREDIT_COOLDOWN_MS'];
 let saved;
-beforeEach(() => { saved = Object.fromEntries(ENV_KEYS.map((k) => [k, process.env[k]])); ENV_KEYS.forEach((k) => delete process.env[k]); });
+beforeEach(() => { _resetCreditBreaker(); saved = Object.fromEntries(ENV_KEYS.map((k) => [k, process.env[k]])); ENV_KEYS.forEach((k) => delete process.env[k]); });
 afterEach(() => { ENV_KEYS.forEach((k) => (saved[k] === undefined ? delete process.env[k] : (process.env[k] = saved[k]))); });
 
 test('request body: model, n, size, quality default, no response_format, bearer header', async () => {
@@ -34,7 +35,7 @@ test('request body: model, n, size, quality default, no response_format, bearer 
     assert.equal(buf.toString(), 'fake-png-bytes');
     assert.equal(calls.length, 1);
     assert.equal(calls[0].url, IMAGES_URL);
-    assert.deepEqual(calls[0].body, { model: 'gpt-image-1-mini', prompt: 'a cat', n: 1, size: '1024x1024', quality: 'low' });
+    assert.deepEqual(calls[0].body, { model: 'gpt-image-2.5-flare', prompt: 'a cat', n: 1, size: '1024x1024', quality: 'low' });
     assert.ok(!('response_format' in calls[0].body));
     assert.ok(!('style' in calls[0].body));
     assert.equal(calls[0].headers.Authorization, `Bearer ${KEY}`);
@@ -147,7 +148,7 @@ const OK = { status: 200, json: { data: [{ b64_json: PNG_B64 }] } };
 const assertReq = (c, { size, quality }) => {
     assert.equal(c.length, 1);
     assert.equal(c[0].url, IMAGES_URL);
-    assert.equal(c[0].body.model, 'gpt-image-1-mini');
+    assert.equal(c[0].body.model, 'gpt-image-2.5-flare');
     assert.equal(c[0].body.size, size);
     assert.equal(c[0].body.quality, quality);
     assert.ok(!('response_format' in c[0].body));
@@ -219,7 +220,7 @@ test('service: EnhancedPixabay.generateAIImage returns buffer and records block 
     const c = []; stubFetch(c, OK);
     const r = await g.generateAIImage('Eiffel Tower');
     assert.ok(Buffer.isBuffer(r.buffer));
-    assert.equal(r.model, 'gpt-image-1-mini');
+    assert.equal(r.model, 'gpt-image-2.5-flare');
     assertReq(c, { size: '1024x1024', quality: 'low' });
     stubFetch([], { status: 400, json: { error: { code: 'content_policy_violation', message: 'nope' } } });
     assert.equal(await g.generateAIImage('x'), null);
@@ -234,9 +235,113 @@ test('service: ProgressivePuzzleSystem.generateAIImage', async (t) => {
     const c = []; stubFetch(c, OK);
     const r = await g.generateAIImage('Mount Fuji', []);
     assert.ok(Buffer.isBuffer(r.buffer));
-    assert.equal(r.source, 'gpt-image-1-mini');
-    assert.equal(r.metadata.model, 'gpt-image-1-mini');
+    assert.equal(r.source, 'gpt-image-2.5-flare');
+    assert.equal(r.metadata.model, 'gpt-image-2.5-flare');
     assertReq(c, { size: '1024x1024', quality: 'low' });
     stubFetch([], { status: 429, json: { error: { message: 'quota' } } });
     await assert.rejects(g.generateAIImage('x', []), /rate limited.*quota/);
+});
+
+// ---- 2026-12-23: gpt-image-1-mini shut down; OpenAI account out of credits ----
+
+test('default model is the current one (gpt-image-1-mini was shut down 2026-12-01), env still overrides', () => {
+    assert.equal(DEFAULT_IMAGE_MODEL, 'gpt-image-2.5-flare');
+    assert.equal(getImageModel(), 'gpt-image-2.5-flare');
+    process.env.OPENAI_IMAGE_MODEL = 'gpt-image-2.6-flare';
+    assert.equal(getImageModel(), 'gpt-image-2.6-flare');
+});
+
+test('out-of-credits answers are told apart from short rate limits', () => {
+    assert.ok(isOutOfCreditsResponse(429, { code: 'insufficient_quota', message: 'You exceeded your current quota' }));
+    assert.ok(isOutOfCreditsResponse(429, { message: 'You have no credits remaining. Add credits to continue.' }));
+    assert.ok(isOutOfCreditsResponse(429, { code: 'billing_hard_limit_reached' }));
+    assert.ok(!isOutOfCreditsResponse(429, { code: 'rate_limit_exceeded', message: 'Rate limit reached for requests' }));
+    assert.ok(!isOutOfCreditsResponse(429, { message: 'quota' }));
+    assert.ok(!isOutOfCreditsResponse(500, { code: 'insufficient_quota' }));
+});
+
+test('no credits: the first call fails, later calls fail at once without a request until the cooldown ends', async () => {
+    const calls = [];
+    const noCredits = async (req) => { calls.push(req); return { status: 429, data: { error: { message: 'You have no credits remaining. Add credits to continue.', type: 'insufficient_quota' } } }; };
+    await assert.rejects(generateImageB64({ prompt: 'a', apiKey: KEY, http: noCredits }), (e) => e instanceof OpenAIImageError && e.outOfCredits && e.status === 429);
+    assert.equal(calls.length, 1);
+    assert.equal(imageCreditsAvailable(), false);
+    await assert.rejects(generateImageB64({ prompt: 'b', apiKey: KEY, http: noCredits }), (e) => e.outOfCredits && e.code === 'insufficient_quota');
+    assert.equal(calls.length, 1, 'breaker open: no second request');
+    assert.equal(imageCreditsAvailable(Date.now() + 16 * 60 * 1000), true, 'closes after the 15 min default');
+});
+
+test('a short rate limit does not open the breaker', async () => {
+    const calls = [];
+    const limited = async (req) => { calls.push(req); return { status: 429, data: { error: { code: 'rate_limit_exceeded', message: 'Rate limit reached' } } }; };
+    await assert.rejects(generateImageB64({ prompt: 'a', apiKey: KEY, http: limited }), (e) => !e.outOfCredits);
+    await assert.rejects(generateImageB64({ prompt: 'b', apiKey: KEY, http: limited }));
+    assert.equal(calls.length, 2);
+    assert.equal(imageCreditsAvailable(), true);
+});
+
+test('cooldown comes from OPENAI_IMAGE_CREDIT_COOLDOWN_MS', async () => {
+    process.env.OPENAI_IMAGE_CREDIT_COOLDOWN_MS = '0';
+    const calls = [];
+    const noCredits = async (req) => { calls.push(req); return { status: 429, data: { error: { code: 'insufficient_quota', message: 'x' } } }; };
+    await assert.rejects(generateImageB64({ prompt: 'a', apiKey: KEY, http: noCredits }));
+    await assert.rejects(generateImageB64({ prompt: 'b', apiKey: KEY, http: noCredits }));
+    assert.equal(calls.length, 2);
+});
+
+test('jigsaw (image puzzle): with no OpenAI credits a Pixabay photo is used, so the player still gets a puzzle', async (t) => {
+    t.after(() => { globalThis.fetch = realFetch; });
+    const { imagePuzzleGenerator: gen } = await import('../services/imagePuzzleGenerator.js');
+    const g = Object.create(Object.getPrototypeOf(gen));
+    Object.assign(g, gen, { apiKey: 'sk-fake', debugLog: noop });
+    const queries = [];
+    g.fetchPhoto = async (q) => { queries.push(q); return { buffer: Buffer.from('photo'), pixabayId: 42, photographer: 'someone' }; };
+    let uploaded = null;
+    g.uploadImage = async (id, buf) => { uploaded = buf; return `https://example.test/${id}.jpg`; };
+    stubFetch([], { status: 429, json: { error: { type: 'insufficient_quota', message: 'You have no credits remaining.' } } });
+    const theme = { theme: 'Mountain Lake', prompt: 'a lake', difficulty: 'medium', tags: ['landscape', 'water'] };
+    const r = await g.generateImageAndMetadata(theme, 'medium');
+    assert.equal(r.success, true);
+    assert.equal(uploaded.toString(), 'photo');
+    assert.equal(r.data.imageSource, 'pixabay');
+    assert.equal(r.data.pixabayId, 42);
+    assert.equal(r.data.generationMethod, 'pixabay_grid_puzzle');
+    assert.equal(queries[0], 'Mountain Lake landscape');
+});
+
+test('jigsaw: a content-policy block is not hidden behind a photo, and no photo means the old failure', async (t) => {
+    t.after(() => { globalThis.fetch = realFetch; });
+    const { imagePuzzleGenerator: gen } = await import('../services/imagePuzzleGenerator.js');
+    const g = Object.create(Object.getPrototypeOf(gen));
+    Object.assign(g, gen, { apiKey: 'sk-fake', debugLog: noop });
+    let photoCalls = 0;
+    g.fetchPhoto = async () => { photoCalls++; throw new Error('no photo'); };
+    g.uploadImage = async () => 'https://example.test/x.jpg';
+    stubFetch([], { status: 400, json: { error: { code: 'content_policy_violation', message: 'blocked' } } });
+    const theme = { theme: 'X', prompt: 'x', tags: [] };
+    let r = await g.generateImageAndMetadata(theme, 'medium');
+    assert.equal(r.success, false);
+    assert.equal(photoCalls, 0);
+    stubFetch([], { status: 500, json: { error: { message: 'down' } } });
+    r = await g.generateImageAndMetadata(theme, 'medium');
+    assert.equal(r.success, false);
+    assert.equal(photoCalls, 2);
+});
+
+test('fetchPixabaySquare: picks a hit, crops to a square JPEG, returns the photographer', async () => {
+    const { fetchPixabaySquare } = await import('../utils/pixabayPhoto.js');
+    const sharp = (await import('sharp')).default;
+    const src = await sharp({ create: { width: 1600, height: 1000, channels: 3, background: '#3a7' } }).png().toBuffer();
+    let searched = '';
+    const r = await fetchPixabaySquare({
+        query: 'Mountain Lake', size: 256, key: 'k',
+        search: async (url) => { searched = url; return { hits: [{ id: 7, user: 'ann', pageURL: 'https://pixabay.com/p/7', largeImageURL: 'https://cdn.example/7.jpg' }] }; },
+        download: async () => src, random: () => 0,
+    });
+    assert.match(searched, /q=Mountain%20Lake/);
+    assert.equal(r.pixabayId, 7);
+    assert.equal(r.photographer, 'ann');
+    const meta = await sharp(r.buffer).metadata();
+    assert.equal(meta.width, 256); assert.equal(meta.height, 256); assert.equal(meta.format, 'jpeg');
+    await assert.rejects(fetchPixabaySquare({ query: 'x', key: 'k', search: async () => ({ hits: [] }) }), /No Pixabay photo/);
 });

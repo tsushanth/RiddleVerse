@@ -8,7 +8,7 @@ import {
     getDailyPuzzleSystemMetrics,
     updateCacheConfiguration
 } from '../services/dailyPuzzleCacheSetup.js';
-import { triggerAutoGenerationSafe } from '../services/puzzleService.js';
+import { triggerAutoGenerationSafe, fetchRandomPuzzle } from '../services/puzzleService.js';
 import { imagePools } from '../services/imagePools.js';
 import { cacheScheduler } from '../services/cacheScheduler.js';
 import { PUZZLE_TYPES } from '../config/puzzleConfig.js';
@@ -464,6 +464,24 @@ router.get("/todays-puzzles/:puzzleType", publicLimiter, async (req, res) => {
                 
             } catch (genError) {
                 console.error(`Generation error for ${puzzleType}/${normalizedDifficulty}:`, genError.message);
+            }
+
+            // Generation failed (e.g. OpenAI out of credits): a stored puzzle of this type, even one played before,
+            // is better than an empty answer.
+            try {
+                const stored = await fetchRandomPuzzle(puzzleType, normalizedDifficulty);
+                if (stored?.success && stored.puzzleData) {
+                    console.log(JSON.stringify({ evt: 'todays_puzzles_stored_fallback', type: puzzleType, difficulty: normalizedDifficulty }));
+                    const meta = { puzzleType, difficulty: normalizedDifficulty, source: 'stored_fallback',
+                        date: new Date().toISOString().split('T')[0], responseTime: Date.now() - startTime };
+                    if (requestedCount && requestedCount > 1) {
+                        return res.json({ success: true, puzzles: [stored.puzzleData], remainingPuzzles: 0, totalPuzzles: 1,
+                            metadata: { ...meta, totalAvailable: 1, returned: 1 }, message: `Today's ${puzzleType} puzzles` });
+                    }
+                    return res.json({ success: true, puzzleData: stored.puzzleData, remainingPuzzles: 0, totalPuzzles: 1, metadata: meta });
+                }
+            } catch (storedError) {
+                console.error(`Stored fallback failed for ${puzzleType}/${normalizedDifficulty}:`, storedError.message);
             }
 
             // Fallback: Return empty state but with success=true and generation in progress message
