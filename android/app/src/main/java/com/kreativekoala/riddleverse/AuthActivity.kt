@@ -13,7 +13,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
-import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.messaging.FirebaseMessaging
@@ -83,14 +82,17 @@ class AuthActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initializeAnalyticsSafely()
-        if (!FirebaseApp.getApps(this).isEmpty()) {
-            FirebaseApp.initializeApp(this)
+        // Sign-in needs Firebase. FirebaseReady waits briefly for a start-up still in progress; if Firebase never came up the
+        // screen closes with a message instead of crashing (the rest of the app keeps working as a guest).
+        val firebaseAuth = FirebaseReady.auth()
+        if (firebaseAuth == null) {
+            Toast.makeText(this, R.string.please_try_again, Toast.LENGTH_LONG).show()
+            finish()
+            return
         }
-        Timber.d("Firebase apps: ${FirebaseApp.getApps(this)}")
+        auth = firebaseAuth
         setContentView(R.layout.activity_auth)
         applyRvEdgeToEdge()
-
-        auth = FirebaseAuth.getInstance()
 
         // Same guest rule as the Profile card; EXTRA_FORCE_SHOW_AUTH (Profile card, Account section) always opens the form.
         val forceShow = intent?.getBooleanExtra(EXTRA_FORCE_SHOW_AUTH, false) == true

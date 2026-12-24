@@ -196,7 +196,8 @@ object GuestDataMigration {
         if (raw.isNullOrBlank() || email.isNullOrBlank()) return
         val topics = raw.split("\n").filter { it.isNotBlank() }
         if (!FirestoreGate.allows()) return // optional: the topics stay on the phone and are copied on a later sign-in
-        val doc = com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("user_topics").document(email)
+        val db = FirebaseReady.firestore() ?: return // Firebase not up: topics stay on the phone for a later sign-in
+        val doc = db.collection("user_topics").document(email)
         FirestoreGate.watch(doc.get()).addOnSuccessListener { snap ->
             if (!snap.exists() || (snap.get("topics") as? List<*>).isNullOrEmpty()) {
                 FirestoreGate.watch(doc.set(mapOf("topics" to topics))).addOnSuccessListener { prefs.edit().remove(TOPICS_KEY).apply() }

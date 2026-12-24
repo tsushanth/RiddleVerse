@@ -21,6 +21,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     override fun onCreate() {
+        // FirebaseInitProvider is gone (FirebaseReady). A push can start the process; the FCM SDK needs the default app before
+        // it handles the message, so this is the one place Firebase is initialised synchronously (it waits if the startup
+        // thread is already doing it).
+        FirebaseReady.initNow(this)
         super.onCreate()
         createNotificationChannel()
     }

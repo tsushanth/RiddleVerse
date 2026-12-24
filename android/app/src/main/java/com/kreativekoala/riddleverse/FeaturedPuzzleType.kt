@@ -62,27 +62,3 @@ object FeaturedPuzzleHelper {
         return puzzleType in newPuzzleTypes
     }
 }
-
-/**
- * Function to fetch featured puzzle types (called from UI)
- */
-fun fetchFeaturedPuzzleTypes(onResult: (List<FeaturedPuzzleType>) -> Unit) {
-    // Launch coroutine to fetch from Firebase
-    kotlinx.coroutines.GlobalScope.launch(kotlinx.coroutines.Dispatchers.Main) {
-        try {
-            val analyticsService = PuzzleAnalyticsService()
-            val featuredTypes = analyticsService.fetchFeaturedPuzzleTypes()
-
-            if (featuredTypes.isNotEmpty()) {
-                android.util.Log.d("FeaturedPuzzles", "Loaded ${featuredTypes.size} featured puzzles from Firebase")
-                onResult(featuredTypes)
-            } else {
-                android.util.Log.d("FeaturedPuzzles", "No Firebase data, using fallback")
-                onResult(FeaturedPuzzleHelper.getFallbackFeaturedPuzzles())
-            }
-        } catch (e: Exception) {
-            android.util.Log.e("FeaturedPuzzles", "Failed to fetch featured puzzle types from Firebase", e)
-            onResult(FeaturedPuzzleHelper.getFallbackFeaturedPuzzles())
-        }
-    }
-}

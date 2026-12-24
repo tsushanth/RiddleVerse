@@ -154,8 +154,8 @@ fun SocialShareDialog(
                     puzzleId = puzzleId,
                     recipientEmail = email,
                     recipientName = name,
-                    senderId = FirebaseAuth.getInstance().currentUser?.displayName
-                        ?: FirebaseAuth.getInstance().currentUser?.email
+                    senderId = FirebaseReady.currentUser()?.displayName
+                        ?: FirebaseReady.currentUser()?.email
                         ?: "anonymous"
                 )
                 showCustomDialog = false

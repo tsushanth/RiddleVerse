@@ -109,7 +109,7 @@ class MainActivity : AppCompatActivity() {
         when (deepLink) {
             is DeepLink.Game -> {
                 Log.d("MainActivity", "Deep link to game: ${deepLink.gameId}")
-                ChromeGameLauncher.launchGame(this, deepLink.gameId, FirebaseAuth.getInstance().currentUser?.uid)
+                ChromeGameLauncher.launchGame(this, deepLink.gameId, FirebaseReady.currentUser()?.uid)
                 finish()
                 return
             }
@@ -159,7 +159,7 @@ class MainActivity : AppCompatActivity() {
 
     /** /play/<puzzle type> or /play/daily from a shared link: Home underneath, the puzzle on top. False = not handled (first run, unknown type). */
     private fun openPuzzleLink(slug: String): Boolean {
-        val known = FirebaseAuth.getInstance().currentUser != null || GuestPrefs.isStarted(this)
+        val known = launchSignedIn() || GuestPrefs.isStarted(this)
         if (!known) return false // a brand-new device sees the first-run screen first
         val home = Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         val next = when {
@@ -190,7 +190,7 @@ class MainActivity : AppCompatActivity() {
         CoroutineScope(Dispatchers.Main).launch {
             when (val result = TelegramLinkManager.redeem(code)) {
                 is TelegramLinkManager.Result.SignedIn -> {
-                    FirebaseAuth.getInstance().currentUser?.let { user ->
+                    FirebaseReady.currentUser()?.let { user ->
                         RevenueCatBootstrap.whenReady { it.logIn(
                             user.uid,
                             object : com.revenuecat.purchases.interfaces.LogInCallback {
@@ -220,24 +220,41 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun navigateToDefaultScreen() {
-        val currentUser = FirebaseAuth.getInstance().currentUser
+    /**
+     * Signed in? Chosen without touching FirebaseAuth on the main thread unless Firebase is already up: Firebase's own answer
+     * when it is ready, else the local [AuthFlag], else (first launch after the update that added the flag) one bounded wait.
+     * Firebase failing or slow means "not signed in" here, never a crash.
+     */
+    private fun launchSignedIn(): Boolean {
+        val ready = FirebaseReady.isReady()
+        return LaunchAuth.signedIn(
+            firebaseReady = ready,
+            liveUser = ready && FirebaseReady.authIfReady()?.currentUser != null,
+            flag = AuthFlag.get(this),
+            askFirebase = { FirebaseReady.currentUser() != null }
+        )
+    }
 
-        if (currentUser != null) {
-            Log.d("MainActivity", "User logged in: ${currentUser.email}, navigating to Home")
-            RevenueCatBootstrap.whenReady { it.logIn(
-                currentUser.uid,
-                object : com.revenuecat.purchases.interfaces.LogInCallback {
-                    override fun onReceived(customerInfo: com.revenuecat.purchases.CustomerInfo, created: Boolean) {
-                        Log.d("MainActivity", "RevenueCat logIn success, created=$created")
-                        // Set subscriber attributes on returning login
-                        setRevenueCatAttributes(currentUser)
+    private fun navigateToDefaultScreen() {
+        if (launchSignedIn()) {
+            Log.d("MainActivity", "User signed in, navigating to Home")
+            // RevenueCat identity: off the main thread, once Firebase is up (skipped if it never comes up).
+            FirebaseReady.whenAuthReady { auth ->
+                val currentUser = auth.currentUser ?: return@whenAuthReady
+                RevenueCatBootstrap.whenReady { it.logIn(
+                    currentUser.uid,
+                    object : com.revenuecat.purchases.interfaces.LogInCallback {
+                        override fun onReceived(customerInfo: com.revenuecat.purchases.CustomerInfo, created: Boolean) {
+                            Log.d("MainActivity", "RevenueCat logIn success, created=$created")
+                            // Set subscriber attributes on returning login
+                            setRevenueCatAttributes(currentUser)
+                        }
+                        override fun onError(error: com.revenuecat.purchases.PurchasesError) {
+                            Log.e("MainActivity", "RevenueCat logIn error: ${error.message}")
+                        }
                     }
-                    override fun onError(error: com.revenuecat.purchases.PurchasesError) {
-                        Log.e("MainActivity", "RevenueCat logIn error: ${error.message}")
-                    }
-                }
-            ) }
+                ) }
+            }
             startActivity(Intent(this, HomeActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             })
@@ -314,7 +331,7 @@ class MainActivity : AppCompatActivity() {
     private fun getCurrentUserEmail(): String? {
         // Return the current user's email
         // This could be from FirebaseAuth, SharedPreferences, etc.
-        return com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.email
+        return FirebaseReady.currentUser()?.email
     }
 
     // Method to manually test notifications

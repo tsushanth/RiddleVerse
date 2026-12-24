@@ -80,7 +80,7 @@ fun LeaderboardScreen() {
                 val requestBuilder = Request.Builder()
                     .url("https://puzzleverseai.com/leaderboard")
                 // Signed-in players send their token so the server can mark their own row.
-                FirebaseAuth.getInstance().currentUser?.let { user ->
+                FirebaseReady.currentUser()?.let { user ->
                     runCatching { Tasks.await(user.getIdToken(false), 10, TimeUnit.SECONDS).token }.getOrNull()
                         ?.let { requestBuilder.header("Authorization", "Bearer $it") }
                 }

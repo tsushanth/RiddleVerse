@@ -35,7 +35,7 @@ object PushRegistration {
     /** Registers only when this process has not yet done so for the signed-in account (right after a sign-in). */
     fun registerIfNewAccount(context: Context) {
         try {
-            val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+            val uid = FirebaseReady.currentUser()?.uid ?: return
             if (uid != sentForUid) registerCurrent(context)
         } catch (e: Exception) {
             Log.w(TAG, "Push registration failed: ${e.javaClass.simpleName}")
@@ -46,8 +46,9 @@ object PushRegistration {
     fun registerCurrent(context: Context) {
         val app = context.applicationContext
         try {
-            if (FirebaseAuth.getInstance().currentUser == null) return
-            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            if (FirebaseReady.currentUser() == null) return
+            val messaging = FirebaseReady.messaging() ?: return
+            messaging.token.addOnCompleteListener { task ->
                 if (task.isSuccessful) send(app, task.result)
                 else Log.w(TAG, "Fetching the push token failed", task.exception)
             }
@@ -58,7 +59,7 @@ object PushRegistration {
 
     fun send(context: Context, token: String) {
         val app = context.applicationContext
-        val user = FirebaseAuth.getInstance().currentUser
+        val user = FirebaseReady.currentUser()
         val email = user?.email ?: return
         val uid = user.uid
         sentForUid = uid

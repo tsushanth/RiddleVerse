@@ -988,8 +988,8 @@ private fun fetchAntonymPuzzleDirect(
     context: Context,
     onSuccess: (List<AntonymPair>) -> Unit
 ) {
-    val userId = FirebaseAuth.getInstance().currentUser?.uid
-    val userEmail = FirebaseAuth.getInstance().currentUser?.email
+    val userId = FirebaseReady.currentUser()?.uid
+    val userEmail = FirebaseReady.currentUser()?.email
 
     val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/antonyms?userId=$userId&email=$userEmail&difficulty=medium"
 

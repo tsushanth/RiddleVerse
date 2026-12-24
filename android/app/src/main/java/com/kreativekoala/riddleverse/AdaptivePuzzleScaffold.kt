@@ -286,7 +286,7 @@ fun <T> AdaptivePuzzleScaffold(
 
     val feedbackManager = rememberUnifiedFeedbackManager()
     val haptics = LocalHapticFeedback.current
-    val currentUser = FirebaseAuth.getInstance().currentUser
+    val currentUser = FirebaseReady.currentUser()
 
     // Load competitive insight when difficulty changes
     LaunchedEffect(state.currentDifficultyLevel) {

@@ -54,7 +54,9 @@ object DigestPreference {
         prefs(c).edit().putBoolean(K_ENABLED, enabled).putBoolean(K_PENDING, true).apply()
         val app = c.applicationContext
         try {
-            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            val messaging = FirebaseReady.messaging()
+            if (messaging == null) { Log.w(TAG, "Firebase unavailable; will retry on the next registration"); return }
+            messaging.token.addOnCompleteListener { task ->
                 if (task.isSuccessful && !task.result.isNullOrEmpty()) send(app, task.result)
                 else Log.w(TAG, "Fetching the push token failed; will retry on the next registration")
             }
@@ -76,7 +78,7 @@ object DigestPreference {
         io.execute {
             try {
                 val enabled = isEnabled(app)
-                val user = FirebaseAuth.getInstance().currentUser
+                val user = FirebaseReady.currentUser()
                 // The account id goes along only with its sign-in; without one, the device token alone is sent.
                 val idToken = user?.let { runCatching { Tasks.await(it.getIdToken(false), 10, TimeUnit.SECONDS).token }.getOrNull() }
                 val uid = if (idToken.isNullOrEmpty()) null else user?.uid

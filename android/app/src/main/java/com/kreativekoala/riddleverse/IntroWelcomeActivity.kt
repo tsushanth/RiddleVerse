@@ -10,7 +10,7 @@ import com.google.firebase.auth.FirebaseAuth
 class IntroWelcomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val currentUser = FirebaseAuth.getInstance().currentUser
+        val currentUser = FirebaseReady.currentUser()
         Log.d("WelcomeActivity", "Current user: $currentUser")
         if (currentUser != null) {
             Log.d("WelcomeActivity", "✅ User already logged in: ${currentUser.email}")

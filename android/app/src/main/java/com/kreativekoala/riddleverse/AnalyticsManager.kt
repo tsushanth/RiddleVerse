@@ -234,7 +234,25 @@ class AnalyticsManager private constructor(
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: AnalyticsManager(application.applicationContext).also {
                     INSTANCE = it
-                    ProcessLifecycleOwner.get().lifecycle.addObserver(it)
+                    // initialize runs off the main thread (MyApplication's background start-up). LifecycleRegistry
+                    // throws "addObserver must be called on the main thread" there, which silently dropped every
+                    // onStart/onStop event (app_background_riddlverse, session_end, foreground app_open) from build 142.
+                    addObserverOnMainThread(ProcessLifecycleOwner.get().lifecycle, it)
+                }
+            }
+        }
+
+        /** Registers [observer] on the main thread: directly when already there, else posted to the main looper. */
+        internal fun addObserverOnMainThread(
+            lifecycle: androidx.lifecycle.Lifecycle,
+            observer: androidx.lifecycle.LifecycleObserver,
+        ) {
+            val main = android.os.Looper.getMainLooper()
+            if (android.os.Looper.myLooper() == main) {
+                lifecycle.addObserver(observer)
+            } else {
+                android.os.Handler(main).post {
+                    try { lifecycle.addObserver(observer) } catch (e: Exception) { Log.e(TAG, "addObserver failed: ${e.message}") }
                 }
             }
         }
@@ -272,7 +290,7 @@ class AnalyticsManager private constructor(
 
             // Set current user ID from Firebase Auth if available
             try {
-                currentUserId = FirebaseAuth.getInstance().currentUser?.uid
+                currentUserId = FirebaseReady.currentUser()?.uid
                 currentUserId?.let { userId ->
                     firebaseAnalytics.setUserId(userId)
                 }
@@ -492,8 +510,13 @@ class AnalyticsManager private constructor(
     // MARK: - Lifecycle Observer
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
-        track(AnalyticsEvent.appOpen())
-        startSession()
+        // The first onStart arrives when the observer is registered on an already-started process, right after init
+        // logged app_open + session_start: skip those so a cold start counts once. Later foregrounds follow an onStop,
+        // which clears the session, so they log normally.
+        if (sessionStartTime == null) {
+            track(AnalyticsEvent.appOpen())
+            startSession()
+        }
 
         // UPDATED: Handle potential null case
         try {
@@ -540,7 +563,7 @@ class AnalyticsManager private constructor(
         val params = mutableMapOf<String, Any>(
             "puzzle_type" to puzzleType,
             "timestamp" to System.currentTimeMillis(),
-            "user_id" to (FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous")
+            "user_id" to (FirebaseReady.currentUser()?.uid ?: "anonymous")
         ).apply {
             putAll(additionalParams)
         }
@@ -559,11 +582,11 @@ class AnalyticsManager private constructor(
         // Optional analytics: skipped while Firestore is down or over its free quota (FirestoreGate), never allowed to throw.
         if (!FirestoreGate.allows()) return
         try {
-            val firestore = FirebaseFirestore.getInstance()
+            val firestore = FirebaseReady.firestore() ?: return
             val analyticsData = hashMapOf<String, Any>(
                 "event_name" to eventName,
                 "puzzle_type" to puzzleType,
-                "user_id" to (FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous"),
+                "user_id" to (FirebaseReady.currentUser()?.uid ?: "anonymous"),
                 "timestamp" to System.currentTimeMillis()
             )
 
