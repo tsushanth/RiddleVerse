@@ -56,6 +56,12 @@ class Batch5TutorialTest {
         assertTrue(read("AdaptivePreviousSinglePuzzleScreen.kt").contains("stringResource(R.string.different)"))
     }
 
+    /** Illustrations sit on the white step card: white tiles, outlines or arrows vanish there (seen on the phone in 211). */
+    @Test fun illustrationsNeverDrawWhiteOnTheWhiteCard() {
+        val dir = File(main, "java/com/kreativekoala/riddleverse/tutorials")
+        for (f in listOf("Batch4Tutorials.kt", "Batch5Tutorials.kt")) assertFalse(f, File(dir, f).readText().contains("Color.White"))
+    }
+
     @Test fun symbolSwipeExample() {
         val s = Batch5Tutorials.Swipe
         val cfg = s.levels.map { generateAdaptiveSymbolSwipeConfig(it) }

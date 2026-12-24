@@ -142,6 +142,10 @@ object Batch4Tutorials {
 }
 
 private val b4Ink = Color(0xFF231B4A)
+
+/** Tiles drawn in a step's illustration sit on the white step card, so they need a colour of their own (never white). */
+internal val tutorialTile = Color(0xFFE4DCF7)
+internal val tutorialTileStrong = Color(0xFFC5B5EE)
 private val tubeColors = listOf(Color(0xFFE53935), Color(0xFF1E88E5))
 
 // ---------------------------------------------------------------------------------------------- Tube Tint
@@ -171,7 +175,7 @@ private fun Tubes(tubes: List<List<Int>>) {
         tubes.forEach { tube ->
             Column(
                 Modifier.width(34.dp).height(26.dp * 4 + 8.dp)
-                    .border(2.dp, Color.White, RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp))
+                    .border(2.dp, b4Ink, RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp))
                     .padding(4.dp),
                 verticalArrangement = Arrangement.Bottom
             ) {
@@ -210,7 +214,7 @@ private fun NumberBubbles(numbers: List<Int>, tapped: Int) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         numbers.forEach { v ->
             Box(
-                Modifier.size(44.dp).background(if (v in gone) Color.White.copy(alpha = 0.25f) else Color.White, CircleShape),
+                Modifier.size(44.dp).background(if (v in gone) tutorialTile.copy(alpha = 0.35f) else tutorialTile, CircleShape),
                 contentAlignment = Alignment.Center
             ) { if (v !in gone) Text("$v", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = b4Ink) }
         }
@@ -245,14 +249,14 @@ private fun SignBoard(values: IntArray) {
         for (r in 0 until s.N) Row(verticalAlignment = Alignment.CenterVertically) {
             for (c in 0 until s.N) {
                 val i = r * s.N + c
-                Box(Modifier.size(36.dp).background(Color.White, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(36.dp).background(tutorialTile, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
                     if (values[i] != 0) Text("${values[i]}", fontSize = 18.sp,
                         fontWeight = if (s.GIVENS[i] != 0) FontWeight.Bold else FontWeight.Normal, color = b4Ink)
                 }
                 if (c < s.N - 1) {
                     val rel = s.H_REL[r * (s.N - 1) + c]
                     Text(if (rel == 1) "<" else if (rel == -1) ">" else " ", fontSize = 18.sp, fontWeight = FontWeight.Bold,
-                        color = Color.White, textAlign = TextAlign.Center, modifier = Modifier.width(16.dp))
+                        color = b4Ink, textAlign = TextAlign.Center, modifier = Modifier.width(16.dp))
                 }
             }
         }
@@ -329,7 +333,7 @@ private fun DualCards(text: String, top: Boolean) {
         listOf(true, false).forEach { isTop ->
             val active = isTop == top
             Box(
-                Modifier.width(150.dp).height(54.dp).background(if (active) Color.White else Color.White.copy(alpha = 0.3f), RoundedCornerShape(10.dp)),
+                Modifier.width(150.dp).height(54.dp).background(if (active) tutorialTileStrong else tutorialTile.copy(alpha = 0.5f), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) { if (active) Text(text, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = b4Ink) }
         }
@@ -360,7 +364,7 @@ private fun PicturePair(picked: Int = -1) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         listOf("A", "B").forEachIndexed { i, label ->
             Box(
-                Modifier.size(96.dp).background(Color.White.copy(alpha = 0.85f), RoundedCornerShape(10.dp))
+                Modifier.size(96.dp).background(tutorialTile, RoundedCornerShape(10.dp))
                     .border(if (i == picked) 4.dp else 0.dp, Color(0xFF4CAF50), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) { Text("🌉 $label", fontSize = 24.sp, color = b4Ink) }

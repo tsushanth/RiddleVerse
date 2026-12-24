@@ -172,11 +172,11 @@ internal fun symbolSwipeTutorial(): StepTutorial {
 private fun SwipeField(current: String, toLeft: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("★", fontSize = 30.sp, color = Color(0xFF66BB6A)) // i18n-ok
-        Text(if (toLeft) "⬅" else " ", fontSize = 24.sp, color = Color.White) // i18n-ok
-        Box(Modifier.size(64.dp).background(Color.White, CircleShape), contentAlignment = Alignment.Center) {
+        Text(if (toLeft) "⬅" else " ", fontSize = 24.sp, color = b5Ink) // i18n-ok
+        Box(Modifier.size(64.dp).background(tutorialTile, CircleShape), contentAlignment = Alignment.Center) {
             Text(current, fontSize = 34.sp, color = if (current == "★") Color(0xFF66BB6A) else Color(0xFF42A5F5)) // i18n-ok
         }
-        Text(if (toLeft) " " else "➡", fontSize = 24.sp, color = Color.White) // i18n-ok
+        Text(if (toLeft) " " else "➡", fontSize = 24.sp, color = b5Ink) // i18n-ok
         Text("●", fontSize = 30.sp, color = Color(0xFF42A5F5)) // i18n-ok
     }
 }
@@ -208,7 +208,7 @@ private fun CrateBoard(s: CrateShiftState) {
         for (r in 0 until c.H) Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             for (col in 0 until c.W) {
                 val i = r * c.W + col
-                val bg = if (c.WALLS[i]) Color(0xFF3E2A6E) else Color.White.copy(alpha = 0.9f)
+                val bg = if (c.WALLS[i]) Color(0xFF3E2A6E) else tutorialTile
                 Box(Modifier.size(30.dp).background(bg, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
                     when {
                         s.boxes[i] -> Text("📦", fontSize = 18.sp) // i18n-ok
@@ -251,7 +251,7 @@ private fun BinaryBoard(values: IntArray, highlight: List<Int>) {
         for (r in 0 until b.N) Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             for (c in 0 until b.N) {
                 val i = r * b.N + c
-                val bg = if (i in highlight) Color(0xFFFFD54F) else Color.White
+                val bg = if (i in highlight) Color(0xFFFFD54F) else tutorialTile
                 Box(Modifier.size(30.dp).background(bg, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
                     if (values[i] != 0) Text("${values[i] - 1}", fontSize = 16.sp, color = b5Ink,
                         fontWeight = if (b.PUZZLE[i] != 0) FontWeight.Bold else FontWeight.Normal)
@@ -289,7 +289,7 @@ private fun SweepBoard(g: SafeSweepGame, mark: Int) {
                 val i = r * g.cols + c
                 val bg = when {
                     i == mark -> Color(0xFFFFD54F)
-                    g.isRevealed(i) -> Color.White
+                    g.isRevealed(i) -> tutorialTile
                     else -> Color(0xFF90A4AE)
                 }
                 Box(Modifier.size(36.dp).background(bg, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
@@ -325,7 +325,7 @@ internal fun memoryMatchTutorial(): StepTutorial {
 private fun StarRow(values: List<Int>) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         values.forEach { v ->
-            Box(Modifier.size(64.dp).background(Color.White, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(64.dp).background(tutorialTile, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
                 Text(if (v == 0) "★" else "☆", fontSize = 40.sp, color = b5Ink) // i18n-ok
             }
         }
@@ -366,7 +366,7 @@ private fun PieceBoard(board: IntArray, pair: Boolean) {
                 val bg = when {
                     board[i] != 0 -> Color(0xFF5C6BC0)
                     pair && r == p.ROW && c >= p.COL -> Color(0xFFFFD54F)
-                    else -> Color.White.copy(alpha = 0.85f)
+                    else -> tutorialTile
                 }
                 Box(Modifier.size(20.dp).background(bg, RoundedCornerShape(3.dp)))
             }
