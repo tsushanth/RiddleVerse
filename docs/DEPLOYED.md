@@ -1,5 +1,22 @@
 # Deployed releases (Play)
 
+## 2026-12-23 Web: quiz-web-frontend v142 + v143 (PRs #384, #385, main 58a5eb6)
+- v141 -> v142 from main c107e73 (#384), image `deployment-01MAJPTCSQV4W7B4EQWN51H7V4`. Then v142 -> v143 from main 58a5eb6 (#385), image `deployment-01MAJQ16NXDWZ29MSWQKRCKZKV`. Both used `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main, under `/tmp/quiz-web-deploy.lock`. Deployed `web/` tree 6e4ca5f equals origin/main's at 58a5eb6. #373 (Android 210) touched no `web/` file. claudevin deploy-notes: nothing waiting.
+- #384: checked pools for Image Match and Odd One Out (docs/image-pools.md).
+  - Image Match: 100 photos copied from Pixabay into `/pool-images/imagematch/`, 11 MB. All 268 stored photo+question sets were viewed.
+  - Odd One Out: 114 items. All 275 stored rows were fact-checked: 42 fixed, 161 dropped.
+  - When a player has had the whole pool, Real or AI, Image Match and Odd One Out start a new round in a new order (`pool_repeat`).
+  - `/api/puzzle-pool/:type/:difficulty(/:index)` answers from the pool for these types.
+  - Fix: a batch pick for a type that falls back no longer goes past the end of the pool.
+- #385: 10 badly worded or unsupported Image Match date questions dropped. These were found in the live check of v142.
+- **Checks:**
+  - Backend `npm test` on Node 20: 3 failing + 28 cancelled, the same as unchanged origin/main in this environment. `test/imagePools.test.js` 14/14.
+  - Live on v143: `/api/image-pools` lists 65 / 384 / 100 / 114. Index route counts 100 and 114, `source: image_pool`. All 100 Image Match index items scanned: none of the dropped questions remain.
+  - Pictures: pool picture 200 image/jpeg. An Odd One Out Supabase picture 200.
+  - Signed-in test id `zz-imagepool-livecheck-1223b`: batch-fetch and fetch-next return pool items (pool_hit, no fallback). Its 2 `puzzle_progress` rows were deleted afterwards (query returns []). The 2 rows of the earlier test id `zz-imagepool-livecheck-1223` were also deleted.
+- **Not done:** the about 270 new Real or AI AI images. OpenAI returned 429 "no credits", so $0 was spent. Also, `gpt-image-1-mini` was shut down on 2026-12-01.
+- **Rollback:** `flyctl releases rollback 141 -a quiz-web-frontend` (no data rollback needed).
+
 ## 2026-12-23 Web: quiz-web-frontend v141 (PR #380, main 6d48709)
 - v140 -> v141 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 6d48709, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAJMNC766QGQHZWS782PJSBT`. The deployed `web/` tree equals origin/main's at 6d48709; #380 is the only `web/` change since v140 (#379 touched no `web/` file). Backend only. claudevin deploy-notes: nothing waiting.
 - #380: checked image game pools served first (docs/image-pools.md). Real or AI: 65 QA'd pairs, correctAnswer = the real photo. Image Questions: 384 drawn scenes with exact answers. Per-player no-repeat position in Supabase `puzzle_progress` (`pool:<type>`), old path when used up; `image_pool` pool_hit/live_fallback log lines; counts at `GET /api/image-pools`. Pictures at `/pool-images/` (21 MB in the image).
