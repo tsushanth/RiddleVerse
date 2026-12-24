@@ -14,6 +14,9 @@ object SafeSweepRules {
         3 -> SafeSweepConfig(10, 10, 22, "Medium")
         else -> SafeSweepConfig(12, 14, 34, "Large")
     }
+
+    /** Score for a cleared board: 50 plus 5 per mine. */
+    fun winScore(cfg: SafeSweepConfig): Int = 50 + cfg.mines * 5
 }
 
 enum class SweepStatus { PLAYING, WON, LOST }

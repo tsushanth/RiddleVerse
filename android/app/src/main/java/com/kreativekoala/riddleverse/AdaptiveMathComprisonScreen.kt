@@ -1686,6 +1686,7 @@ internal fun BCompactHud(
                 )
             }
         }
+        StepOnlyHelpButton() // step tutorial "?" (Memory Match)
         Column(modifier = Modifier.heightIn(min = 48.dp), verticalArrangement = Arrangement.Center) {
             Text(
                 text = "${stringResource(R.string.level_label)} ${level.level}",

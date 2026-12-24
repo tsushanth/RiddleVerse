@@ -276,13 +276,7 @@ fun AdaptiveSymbolSwipePuzzleScreen(
         if (isCorrect) {
             correctAnswers++
             consecutiveCorrect++
-            multiplier = when {
-                consecutiveCorrect >= 15 -> 5
-                consecutiveCorrect >= 10 -> 4
-                consecutiveCorrect >= 5 -> 3
-                consecutiveCorrect >= 3 -> 2
-                else -> 1
-            }
+            multiplier = symbolSwipeMultiplier(consecutiveCorrect)
 
             val symbolScore = calculateScore(isCorrect, (adaptiveConfig.timePerSymbol * 1000).toLong())
             val points = symbolScore * multiplier
@@ -644,6 +638,15 @@ fun AdaptiveSymbolSwipeTopBar(
             }
         }
     }
+}
+
+/** Points multiplier for a streak of [streak] right swipes in a row. */
+fun symbolSwipeMultiplier(streak: Int): Int = when {
+    streak >= 15 -> 5
+    streak >= 10 -> 4
+    streak >= 5 -> 3
+    streak >= 3 -> 2
+    else -> 1
 }
 
 // Adaptive configuration data class

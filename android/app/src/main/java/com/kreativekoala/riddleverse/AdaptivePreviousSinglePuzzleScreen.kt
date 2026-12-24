@@ -63,6 +63,9 @@ object SimplifiedAdaptiveMemoryGenerator {
         val simpleConfig: SimpleConfig
     )
 
+    /** The level's settings (sequence length, reveal delay); the step tutorial quotes them. */
+    internal fun levelConfig(index: Int): SimpleDifficultyConfig? = getDifficultyConfigs()[index]
+
     private fun getDifficultyConfigs() = mapOf(
         0 to SimpleDifficultyConfig( // Beginner
             sequenceLength = 20,
@@ -781,7 +784,7 @@ fun SimplifiedAdaptiveMemoryScreen(
                     ),
                     currentDifficulty = currentDifficultyLevel
                 ) { result ->
-                    val isSuccess = currentScore >= (correctAnswers.size * calculateSimpleScore(simpleConfig) * 0.6f).toInt()
+                    val isSuccess = currentScore >= memorySinglePassScore(correctAnswers.size, simpleConfig)
 
                     feedbackManager.showFeedback(
                         puzzleType = "memorysingle",
@@ -1111,8 +1114,12 @@ private fun SimpleGameScreen(
     }
 }
 
-// Helper function for simple scoring
-private fun calculateSimpleScore(simpleConfig: SimplifiedAdaptiveMemoryGenerator.SimpleConfig): Int {
+/** Score a game needs to count as passed: 60% of the points for answering every question right. */
+internal fun memorySinglePassScore(answers: Int, simpleConfig: SimplifiedAdaptiveMemoryGenerator.SimpleConfig): Int =
+    (answers * calculateSimpleScore(simpleConfig) * 0.6f).toInt()
+
+// Helper function for simple scoring: points for one right answer
+internal fun calculateSimpleScore(simpleConfig: SimplifiedAdaptiveMemoryGenerator.SimpleConfig): Int {
     val baseScore = 10
     val difficultyMultiplier = when (simpleConfig.cognitiveLoad) {
         1 -> 1.0f
