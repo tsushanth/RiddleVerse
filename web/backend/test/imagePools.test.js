@@ -141,3 +141,55 @@ test('shipped pools: every Image Questions answer is one of its options, exactly
         }
     }
 });
+
+test('Real or AI / Image Match / Odd One Out: a used-up pool starts a new round in a new order (never the unchecked rows)', async () => {
+    const items = { oddoneout: Array.from({ length: 4 }, (_, i) => item(`o${i}`, i ? 'medium' : 'easy')) };
+    const { p, logs } = pools(items);
+    const first = [];
+    for (let i = 0; i < 4; i++) first.push((await p.pick({ type: 'oddoneout', difficulty: 'hard', userId: 'u' }))[0].id);
+    assert.equal(new Set(first).size, 4);
+    assert.equal(first[0], 'o0');                               // easy first, whatever level was asked
+    const again = await p.pick({ type: 'oddoneout', difficulty: 'hard', userId: 'u', count: 4 });
+    assert.equal(again.length, 4);
+    assert.equal(new Set(again.map((x) => x.id)).size, 4);
+    assert.equal(logs.at(-1).result, 'pool_repeat');
+    assert.equal(logs.filter((l) => l.result === 'live_fallback').length, 0);
+});
+
+test('index clients (web /api/puzzle-pool) get a fixed list; picture URLs in primaryImage and images[] are absolute', () => {
+    const { p } = pools({ imagematch: [
+        { id: 'a', difficulty: 'easy', question: { primaryImage: { url: '/pool-images/imagematch/a.jpg' } }, answer: {} },
+        { id: 'b', difficulty: 'medium', question: { images: [{ url: '/pool-images/x.jpg' }, { url: 'https://s.test/y.jpg' }] }, answer: {} },
+    ] });
+    const l = p.list('imagematch', 'hard');
+    assert.deepEqual(l.map((x) => x.id), ['a', 'b']);
+    assert.equal(JSON.parse(l[0].question).primaryImage.url, 'https://example.test/pool-images/imagematch/a.jpg');
+    assert.deepEqual(JSON.parse(l[1].question).images.map((i) => i.url), ['https://example.test/pool-images/x.jpg', 'https://s.test/y.jpg']);
+    assert.deepEqual(p.list('sudoku', 'easy'), []);
+});
+
+test('shipped pools: Image Match items have a copied photo and every answer among its options', () => {
+    const data = loadPoolFile('imagematch');
+    assert.ok(data.items.length >= 90);
+    for (const it of data.items) {
+        const u = it.question.primaryImage.url;
+        assert.match(u, /^\/pool-images\/imagematch\//);
+        assert.ok(fs.existsSync(path.join(ROOT, 'data', 'imagePools', 'images', u.replace('/pool-images/', ''))), u);
+        assert.ok(it.question.questions.length >= 1 && it.question.questions.length <= 3);
+        assert.equal(it.question.totalQuestions, it.question.questions.length);
+        for (const q of it.question.questions) assert.equal(q.options.filter((o) => o === q.correctAnswer).length, 1, `${it.id}: ${q.question}`);
+        assert.ok(it.question.primaryImage.photographer);
+    }
+});
+
+test('shipped pools: Odd One Out items have exactly one odd picture matching the answer, and no known false fact', () => {
+    const data = loadPoolFile('oddoneout');
+    assert.ok(data.items.length >= 100);
+    for (const it of data.items) {
+        const odd = it.question.images.filter((i) => i.isOddOneOut);
+        assert.equal(odd.length, 1, it.id);
+        assert.equal(odd[0].item.name, it.answer.oddOneOut, it.id);
+        assert.ok(it.question.images.every((i) => /^https:\/\//.test(i.url)));
+    }
+    assert.ok(!JSON.stringify(data).includes('Cactus is not a succulent'));
+});
