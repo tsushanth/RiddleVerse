@@ -1,5 +1,12 @@
 # Deployed releases (Play)
 
+## 2026-12-24 06:17 UTC Web: quiz-web-frontend v147 (PR #397, main 4b99923a)
+- v146 -> v147 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 4b99923a, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAKB4AH4H976Q02A8Z219KP3`. Deployed `web/` tree 31c11d1 equals origin/main's. #397 is the only `web/` change since v146 (config only, `web/fly.toml`).
+- #397: `min_machines_running = 1` in [http_service], so one machine stays warm and requests no longer wait about 8 s for a cold start. `auto_stop_machines = "stop"` and `auto_start_machines = true` are unchanged; the second machine still stops when idle.
+- **Cost:** one shared-cpu-2x 2 GB machine always on = $13.39/month at Fly's list price (fly.io/docs/about/pricing). The real increase is that times the share of the month the machine was stopped before.
+- **Checks:** `flyctl config show` reports `min_machines_running: 1`; machine e820222a77e068 started 1/1. `https://puzzleverseai.com/api/health` x10: p50 0.237 s (0.211 to 0.371 s). Site 200.
+- **Rollback:** `flyctl releases rollback 146 -a quiz-web-frontend` (back to min 0).
+
 ## 2026-12-23 Web: quiz-web-frontend v146 (PR #393, main 732ff1da)
 - v145 -> v146 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 732ff1da, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAK4BADXECTJ5X2953KSN530`. Deployed `web/` tree adaa107 equals origin/main's. #393 is the only `web/` change since v145.
 - #393: `/ai-solve-videos.json` now lists 9 "Watch AI solve it" Shorts (puzzleverseai channel, su Ti @suTi-t3m). New: binarygrid `tFPsMTpHNYw`, cagemath `QQ_-a2dmgFo`, crowns `4u_-VLozPc4`, disctower `02k9nJjO4j0`, lightflip `cc_6mnFYf7Y`, pixellogic `WnQHKa2YrGQ`.
