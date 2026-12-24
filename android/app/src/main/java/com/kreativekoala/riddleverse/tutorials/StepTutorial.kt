@@ -53,6 +53,13 @@ object StepTutorialKeys {
         MultipleChoiceTutorials.MATH to 2,
         MultipleChoiceTutorials.TRIVIA to 2,
         MultipleChoiceTutorials.STORY to 2,
+        // Home's "New games" row (their one-card tutorials were marked seen on first open).
+        WordPuzzleRegistry.LINKUP to 2,
+        WordPuzzleRegistry.WORD_HIVE to 2,
+        WordPuzzleRegistry.WORD_LADDER to 2,
+        WordPuzzleRegistry.WORD_GUESS to 2,
+        WordPuzzleRegistry.LETTER_BALLOONS to 2,
+        TrailGame.TYPE to 2,
     )
 
     /** The game key a step tutorial is registered under, or null. Accepts catalog keys in any case. */
@@ -90,6 +97,12 @@ fun stepTutorialFor(type: String?): StepTutorial? = when (StepTutorialKeys.keyFo
     MultipleChoiceTutorials.MATH -> mathTutorial()
     MultipleChoiceTutorials.TRIVIA -> triviaTutorial()
     MultipleChoiceTutorials.STORY -> storyPuzzleTutorial()
+    WordPuzzleRegistry.LINKUP -> linkupTutorial()
+    WordPuzzleRegistry.WORD_HIVE -> wordHiveTutorial()
+    WordPuzzleRegistry.WORD_LADDER -> wordLadderTutorial()
+    WordPuzzleRegistry.WORD_GUESS -> wordGuessTutorial()
+    WordPuzzleRegistry.LETTER_BALLOONS -> letterBalloonsTutorial()
+    TrailGame.TYPE -> trailTutorial()
     else -> null
 }
 
