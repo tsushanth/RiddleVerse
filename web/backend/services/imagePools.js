@@ -8,6 +8,12 @@
 //   (the question is "Which one is the real photo?"). One pool for every level: easy pairs first, and a second pair that reuses
 //   a photo comes only after every photo's first pair.
 // Image Questions ("imagequestion"): drawn scenes whose answers are computed from the drawing (exact), one pool per level.
+// Image Match ("imagematch"): one item per distinct Pixabay photo of the 14,460 stored rows; photo viewed, every question
+//   fact-checked (wrong or ambiguous questions dropped); pictures copied into the pool (the app reads primaryImage.url).
+// Odd One Out ("oddoneout"): the stored rows whose group rule, odd one and explanation survived a fact check (wrong
+//   explanations rewritten); pictures stay in Supabase storage.
+// Real or AI, Image Match and Odd One Out start a new round of the pool when a player has had all of it, rather than fall
+// back to their unchecked stored rows (logged as pool_repeat).
 //
 // No repeats: a signed-in player's position in their own order (shuffled by player id) is kept in Supabase
 // (table puzzle_progress, key `pool:<type>`, value `<pool version>:<next position>`), the same pattern as `daily:<type>`.
@@ -20,8 +26,12 @@ import { fileURLToPath } from 'node:url';
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'imagePools');
 export const POOL_KEY_PREFIX = 'pool:';
 const TIER = { easy: 0, medium: 1, hard: 2 };
-// Real or AI has one shared pool (65 pairs is too few to split); Image Questions is split by level.
-const SHARED_LEVELS = new Set(['realorai']);
+// Small pools are shared by every level (easy items first); Image Questions is split by level.
+const SHARED_LEVELS = new Set(['realorai', 'imagematch', 'oddoneout']);
+// Their stored rows are the unchecked originals (wrong facts, dropped pairs), so a player who has had the whole pool starts a
+// new round of it (a fresh order) instead of falling back to them. Image Questions falls back to the old path.
+const REPEAT_WHEN_DONE = new Set(['realorai', 'imagematch', 'oddoneout']);
+export const POOL_TYPES = ['realorai', 'imagequestion', 'imagematch', 'oddoneout'];
 const NOT_A_PLAYER = new Set(['', 'null', 'undefined', 'none', 'anonymous', 'guest', 'anon_sequential_user']);
 
 export function playerIdOf(userId) {
@@ -52,6 +62,8 @@ function absolutize(question, base) {
     const q = { ...question };
     if (q.imageUrl) q.imageUrl = fix(q.imageUrl);
     for (const k of ['imageA', 'imageB']) if (q[k]) q[k] = { ...q[k], url: fix(q[k].url) };
+    if (q.primaryImage) q.primaryImage = { ...q.primaryImage, url: fix(q.primaryImage.url) };
+    if (Array.isArray(q.images)) q.images = q.images.map((im) => ({ ...im, url: fix(im.url) }));
     return q;
 }
 
@@ -96,7 +108,7 @@ export function createImagePools({
     random = Math.random,
 } = {}) {
     const pools = new Map();               // type -> { items, version } | null
-    const stats = { pool_hit: 0, live_fallback: 0, byType: {} };
+    const stats = { pool_hit: 0, pool_repeat: 0, live_fallback: 0, byType: {} };
     const chains = new Map();              // one pick at a time per player and pool in this process
 
     function pool(type) {
@@ -141,7 +153,7 @@ export function createImagePools({
 
     function record(result, type, difficulty, route, reason) {
         stats[result] += 1;
-        const s = (stats.byType[type] ||= { pool_hit: 0, live_fallback: 0 });
+        const s = (stats.byType[type] ||= { pool_hit: 0, pool_repeat: 0, live_fallback: 0 });
         s[result] += 1;
         try { log({ evt: 'image_pool', result, type, difficulty, route, ...(reason ? { reason } : {}) }); } catch { /* logging never breaks a request */ }
     }
@@ -176,30 +188,43 @@ export function createImagePools({
         const chosen = await locked(`${playerId}|${t}|${level}`, async () => {
             const at = await progress.read(playerId, t, level, p.version);
             if (at === null) return { reason: 'progress_unreadable' };
-            const order = orderFor(t, level, playerId);
-            if (at >= order.length) return { reason: 'exhausted' };
-            const items = order.slice(at, at + want);
+            const size = orderFor(t, level, playerId).length;
+            if (at >= size && !REPEAT_WHEN_DONE.has(t)) return { reason: 'exhausted' };
+            // round k of the pool uses its own order, so a repeat round is not the same sequence again
+            const items = [];
+            const end = REPEAT_WHEN_DONE.has(t) ? Infinity : size; // types that fall back stop at the end of the pool
+            for (let pos = at; pos < end && items.length < want && items.length < size; pos++) {
+                const round = Math.floor(pos / size);
+                items.push(orderFor(t, level, round ? `${playerId}#${round}` : playerId)[pos % size]);
+            }
             if (!(await progress.write(playerId, t, level, p.version, at + items.length))) return { reason: 'progress_unwritable' };
-            return { items };
+            return { items, repeat: at + items.length > size };
         });
         if (!chosen.items) { record('live_fallback', t, d, route, chosen.reason); return []; }
-        record('pool_hit', t, d, route);
+        record(chosen.repeat ? 'pool_repeat' : 'pool_hit', t, d, route);
         return chosen.items.map((i) => toPuzzle(t, i));
     }
 
     function summary() {
         const types = {};
-        for (const t of ['realorai', 'imagequestion']) {
+        for (const t of POOL_TYPES) {
             const p = pool(t);
             if (!p) continue;
             const by = {};
             for (const i of p.items) by[i.difficulty] = (by[i.difficulty] || 0) + 1;
             types[t] = { items: p.items.length, byDifficulty: by, version: p.version, sharedAcrossLevels: SHARED_LEVELS.has(t) };
         }
-        return { types, served: { pool_hit: stats.pool_hit, live_fallback: stats.live_fallback, byType: stats.byType } };
+        return { types, served: { pool_hit: stats.pool_hit, pool_repeat: stats.pool_repeat, live_fallback: stats.live_fallback, byType: stats.byType } };
     }
 
-    return { has, pick, summary, orderFor, levelOf };
+    /** For index-based clients (web /api/puzzle-pool): the level's items in a fixed order (easy first for shared pools). */
+    function list(type, difficulty) {
+        const t = String(type || '').toLowerCase();
+        if (!pool(t)) return [];
+        return orderFor(t, levelOf(t, String(difficulty || 'medium').toLowerCase()), 'index').map((i) => toPuzzle(t, i));
+    }
+
+    return { has, pick, summary, orderFor, levelOf, list };
 }
 
 export const imagePools = createImagePools();
