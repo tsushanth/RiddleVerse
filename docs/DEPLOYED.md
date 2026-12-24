@@ -1,5 +1,19 @@
 # Deployed releases (Play)
 
+## 2026-12-23 Web: quiz-web-frontend v144 (PR #387, main 153e743)
+- v143 -> v144 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 153e743, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAJR55MN4R553T78W6SJKQVX`. Deployed `web/` tree cf9e3c6 equals origin/main's. claudevin deploy-notes: nothing waiting.
+- #387:
+  - `OPENAI_IMAGE_MODEL` now defaults to `gpt-image-2.5-flare`. `gpt-image-1-mini` was shut down 2026-12-01; OpenAI lists `gpt-image-2.6-flare`/`-sunburst` as the replacement, and the env var switches models.
+  - Out-of-credits breaker: a 429 `insufficient_quota` / "no credits" answer makes image calls fail at once for 15 min (`OPENAI_IMAGE_CREDIT_COOLDOWN_MS`).
+  - Custom jigsaw puzzles fall back to a Pixabay photo.
+  - An empty todays-puzzles cache serves a stored row instead of "being generated".
+- **Checks:**
+  - `test/openaiImage.test.js` 27/27 with mocked OpenAI and Pixabay. Full suite on Node 20: 2 failing + 28 cancelled, the pre-existing environment tests.
+  - Live on v144: the machine reports `getImageModel()` = `gpt-image-2.5-flare`.
+  - todays-puzzles and fetch-next return stored or pool puzzles for waldopuzzle, find_differences, find_object, imagepuzzle, realorai, imagematch, oddoneout and imagequestion.
+  - No OpenAI call was made: the account has no credits, and the breaker is covered by the unit tests.
+- **Rollback:** `flyctl releases rollback 143 -a quiz-web-frontend`.
+
 ## 2026-12-23 Web: quiz-web-frontend v142 + v143 (PRs #384, #385, main 58a5eb6)
 - v141 -> v142 from main c107e73 (#384), image `deployment-01MAJPTCSQV4W7B4EQWN51H7V4`. Then v142 -> v143 from main 58a5eb6 (#385), image `deployment-01MAJQ16NXDWZ29MSWQKRCKZKV`. Both used `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main, under `/tmp/quiz-web-deploy.lock`. Deployed `web/` tree 6e4ca5f equals origin/main's at 58a5eb6. #373 (Android 210) touched no `web/` file. claudevin deploy-notes: nothing waiting.
 - #384: checked pools for Image Match and Odd One Out (docs/image-pools.md).
