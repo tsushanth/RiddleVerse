@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Pomarańczowy obszar leży w całości w górnym wierszu, więc korona w górnym wierszu musi być pomarańczowa. Po każdej koronie zaznacz X w jej wierszu, kolumnie, kolorze i na sąsiednich polach. Potem szukaj wiersza, kolumny lub koloru, w którym została tylko jedna wolna kratka.</string>
     <string name="tut_crowns_s5_title">Podpowiedzi i wynik</string>
     <string name="tut_crowns_s5_body">Podpowiedź stawia poprawną koronę albo usuwa błędną. Za każdy wiersz planszy dostajesz %1$d pkt, minus %2$d pkt za każdą podpowiedź. Plansza %3$d×%3$d rozwiązana bez podpowiedzi daje %4$d pkt i 3 gwiazdki.</string>
+    <string name="tut_math_s1_title">Zadanie z matematyki, cztery odpowiedzi</string>
+    <string name="tut_math_s1_body">Każde pytanie to zadanie z matematyki z czterema możliwymi odpowiedziami, z których tylko jedna jest poprawna. Łatwy obejmuje dodawanie liczb całkowitych i krótkie zadania tekstowe; Średni dodaje ułamki, liczby dziesiętne i prostą algebrę; Trudny obejmuje równania, geometrię i statystykę.</string>
+    <string name="tut_math_question">Ile to %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Najpierw policz</string>
+    <string name="tut_math_s2_body">Rozwiąż zadanie, zanim spojrzysz na odpowiedzi: dodaj dziesiątki (%1$d), potem jedności (%2$d) i połącz wyniki. Odpowiedź to %3$s, więc dotknij %3$s.</string>
+    <string name="tut_trivia_s1_title">Sprawdź, co wiesz</string>
+    <string name="tut_trivia_s1_body">Każde pytanie dotyczy wiedzy ogólnej o historii, nauce, geografii, książkach i nie tylko, z czterema możliwymi odpowiedziami. Trudniejsze poziomy pytają o mniej znane fakty.</string>
+    <string name="tut_trivia_question">Który jest największą planetą w Układzie Słonecznym?</string>
+    <string name="tut_trivia_opt_jupiter">Jowisz</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Ziemia</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Odrzuć błędne odpowiedzi</string>
+    <string name="tut_trivia_s2_body">Nie jesteś pewien? Przekreśl to, co wiesz, że jest błędne. Ziemia jest zdecydowanie za mała, a Neptun jest mniejszy od Saturna. Saturn jest ogromny, ale Jowisz jest jeszcze większy, więc dotknij Jowisza. Nadal nie wiesz? Podpowiedź pokaże wskazówkę, na przykład: ta planeta słynie z Wielkiej Czerwonej Plamy.</string>
+    <string name="tut_story_s1_title">Przeczytaj całą historię</string>
+    <string name="tut_story_s1_body">Każde pytanie to krótka historia z zagadką na końcu i czterema możliwymi odpowiedziami. Wszystko, czego potrzebujesz, znajduje się w opowieści, więc przeczytaj każde zdanie, zanim spojrzysz na odpowiedzi.</string>
+    <string name="tut_story_question">Mia ma %1$d naklejek. Daje %2$d koleżance Leo, a potem kupuje dwa razy więcej, niż oddała. Ile naklejek ma teraz Mia?</string>
+    <string name="tut_story_s2_title">Podążaj za wskazówkami po kolei</string>
+    <string name="tut_story_s2_body">Czytaj po jednym zdaniu. Po oddaniu części: %1$d − %2$d = %3$d. Dwa razy tyle, ile oddała, to %4$d. Potem %3$d + %4$d = %5$d, więc dotknij %5$d.</string>
+    <string name="tut_mc_tap_title">Pierwsze dotknięcie to twoja odpowiedź</string>
+    <string name="tut_mc_tap_body">Nie ma przycisku Sprawdź: odpowiedź, którą wybierzesz, jest ostateczna, więc najpierw się upewnij. Poprawna odpowiedź zrobi się zielona z ptaszkiem, błędna czerwona z krzyżykiem, a potem pojawi się następne pytanie.</string>
+    <string name="tut_mc_right_example">Poprawna odpowiedź</string>
+    <string name="tut_mc_wrong_example">Błędna odpowiedź</string>
+    <string name="tut_mc_score_title">Czas, podpowiedź i wynik</string>
+    <string name="tut_mc_score_body">Każde pytanie ma %1$d-sekundowy limit czasu. Poprawna odpowiedź daje %2$d punktów na poziomie łatwym, %3$d na średnim i %4$d na trudnym, plus bonus za szybkość (największy w ciągu %5$d sekund, brak po %6$d sekundach) oraz bonus za serię od %7$d poprawnych odpowiedzi z rzędu. Błędna odpowiedź nie daje punktów i przerywa serię. Podpowiedź pokazuje wskazówkę za darmo. Przykład: poprawna odpowiedź na poziomie łatwym po %8$d sekundach daje %9$d punktów.</string>
 </resources>

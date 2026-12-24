@@ -30,6 +30,7 @@ import { requireNotificationAdmin } from '../middleware/notificationAuth.js';
 import { publicUserId } from '../utils/publicIdentity.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 import { checkNextPointer, warnPathOnce } from '../services/puzzlePathGuard.js';
+import { imagePools } from '../services/imagePools.js';
 
 const router = express.Router();
 
@@ -104,6 +105,16 @@ router.get("/fetch-next-puzzle-ios/:puzzleType", authenticateRiddleVerse, riddle
         const { userId, email } = req.query;
         const puzzleType = req.params.puzzleType;
         const difficulty = normalizeDifficulty(req.query.difficulty || 'easy');
+
+        // ---- Image games with a checked pool (services/imagePools.js): an item this player has not had ----
+        if (imagePools.has(puzzleType)) {
+            try {
+                const [puzzle] = await imagePools.pick({ type: puzzleType, difficulty, userId, count: 1, route: 'fetch-next' });
+                if (puzzle) return res.json({ success: true, puzzleData: puzzle, source: 'image_pool' });
+            } catch (e) {
+                console.error('Image pool pick failed, using the normal path:', e.message);
+            }
+        }
 
         // ---- Types with a daily set (no Firebase, no Redis) ----
         const lang = req.contentLang || 'en';
@@ -222,7 +233,20 @@ router.post("/batch-fetch-puzzles", async (req, res) => {
             }),
         });
 
+        // Image games with a checked pool are served from it (services/imagePools.js); the rest walk the stored path.
+        const poolResults = {};
+        for (const puzzleType of puzzleTypes) {
+            if (!imagePools.has(puzzleType)) continue;
+            try {
+                const items = await imagePools.pick({ type: puzzleType, difficulty, userId, count: puzzlesPerType, route: 'batch' });
+                if (items.length) poolResults[puzzleType] = items;
+            } catch (e) {
+                console.error('Image pool batch pick failed, using the normal path:', e.message);
+            }
+        }
+
         const batchPromises = puzzleTypes.map(async (puzzleType) => {
+            if (poolResults[puzzleType]) return { puzzleIds: [] };
             const progressKey = `${puzzleType}_${difficulty}`;
             const currentPuzzleId = progress[progressKey];
             return await getPuzzleSequence(puzzleType, difficulty, currentPuzzleId, puzzlesPerType);
@@ -260,7 +284,9 @@ router.post("/batch-fetch-puzzles", async (req, res) => {
             const sequenceResult = sequenceResults[index];
             const progressKey = `${puzzleType}_${difficulty}`;
 
-            if (sequenceResult.puzzleIds && sequenceResult.puzzleIds.length > 0) {
+            if (poolResults[puzzleType]) {
+                results[puzzleType] = poolResults[puzzleType];
+            } else if (sequenceResult.puzzleIds && sequenceResult.puzzleIds.length > 0) {
                 results[puzzleType] = sequenceResult.puzzleIds.map(id => puzzleDataMap[id]).filter(Boolean);
                 const lastPuzzleId = sequenceResult.puzzleIds[sequenceResult.puzzleIds.length - 1];
                 newProgress[progressKey] = lastPuzzleId;

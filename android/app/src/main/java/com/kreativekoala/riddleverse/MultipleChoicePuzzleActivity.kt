@@ -418,6 +418,8 @@ fun EnhancedHeaderRow(
             )
         }
 
+        Row(verticalAlignment = Alignment.CenterVertically) {
+        TutorialHelpButton() // "?" only for games with a step tutorial (Math, Trivia, Story Puzzle)
         Box {
             IconButton(onClick = { onMenuExpanded(true) }) {
                 Icon(
@@ -450,6 +452,7 @@ fun EnhancedHeaderRow(
                     }
                 )
             }
+        }
         }
     }
 }

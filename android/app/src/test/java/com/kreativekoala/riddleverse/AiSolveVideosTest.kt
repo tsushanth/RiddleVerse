@@ -91,7 +91,7 @@ class AiSolveVideosTest {
         val d = "java/com/kreativekoala/riddleverse"
         assertTrue(main("$d/tutorials/SimpleTutorialScreen.kt").readText().contains("LocalAiSolve.current"))
         val step = main("$d/tutorials/StepTutorial.kt").readText()
-        assertTrue(step.contains("LocalAiSolve.current")); assertEquals(3, Regex("LocalAiSolve provides").findAll(step).count())
+        assertTrue(step.contains("LocalAiSolve.current")); assertEquals(4, Regex("LocalAiSolve provides").findAll(step).count()) // step first open, step help, word rules, PuzzleHelpGate
         assertTrue(step.contains("openAiSolveVideo(context, type, \"help\", video)"))
         for (f in listOf("StartPuzzleScreen.kt", "DailyPuzzleActivity.kt", "SpatialShell.kt")) {
             assertTrue(f, main("$d/$f").readText().contains("LocalAiSolve provides"))

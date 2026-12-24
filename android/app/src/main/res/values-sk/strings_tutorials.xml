@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Oranžová oblasť leží celá v hornom riadku, takže koruna v hornom riadku musí byť oranžová. Po každej korune označ X jej riadok, stĺpec, farbu a políčka okolo nej. Potom hľadaj riadok, stĺpec alebo farbu, kde zostáva iba jedno políčko.</string>
     <string name="tut_crowns_s5_title">Nápovede a skóre</string>
     <string name="tut_crowns_s5_body">Nápoveda položí správnu korunu alebo odstráni zlú. Za každý riadok plochy získaš %1$d bodov, odpočíta sa %2$d za každú nápovedu. Plocha %3$d×%3$d vyriešená bez nápoved dá %4$d bodov a 3 hviezdičky.</string>
+    <string name="tut_math_s1_title">Matematická úloha, štyri odpovede</string>
+    <string name="tut_math_s1_body">Každá otázka je matematická úloha so štyrmi možnými odpoveďami, pričom správna je len jedna. Ľahká úroveň používa celé čísla a krátke slovné úlohy; Stredná pridáva zlomky, desatinné čísla a jednoduchú algebru; Ťažká obsahuje rovnice, geometriu a štatistiku.</string>
+    <string name="tut_math_question">Koľko je %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Najprv vypočítaj</string>
+    <string name="tut_math_s2_body">Vyrieš to skôr, než si pozrieš odpovede: sčítaj desiatky (%1$d), potom jednotky (%2$d) a spoj ich. Odpoveď je %3$s, takže ťukni na %3$s.</string>
+    <string name="tut_trivia_s1_title">Over, čo vieš</string>
+    <string name="tut_trivia_s1_body">Každá otázka je zo všeobecných znalostí o histórii, vede, geografii, knihách a ďalšom, so štyrmi možnými odpoveďami. Ťažšie úrovne sa pýtajú na menej známe fakty.</string>
+    <string name="tut_trivia_question">Ktorá planéta je najväčšia v Slnečnej sústave?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Zem</string>
+    <string name="tut_trivia_opt_neptune">Neptún</string>
+    <string name="tut_trivia_s2_title">Vyraď nesprávne odpovede</string>
+    <string name="tut_trivia_s2_body">Nie si si istý? Prečiarkni to, čo vieš, že je nesprávne. Zem je príliš malá a Neptún je menší ako Saturn. Saturn je obrovský, ale Jupiter je ešte väčší, takže ťukni na Jupiter. Stále to nevieš? Tlačidlo Nápoveda zobrazí vodítko, napríklad: Táto planéta je známa svojou Veľkou červenou škvrnou.</string>
+    <string name="tut_story_s1_title">Prečítaj si celý príbeh</string>
+    <string name="tut_story_s1_body">Každá otázka je krátky príbeh s hádankou na konci a štyrmi možnými odpoveďami. Všetko, čo potrebuješ, je v príbehu, takže si prečítaj každý riadok, skôr než sa pozrieš na odpovede.</string>
+    <string name="tut_story_question">Mia má %1$d nálepiek. %2$d z nich dá svojmu kamarátovi Leovi a potom kúpi dvakrát toľko, koľko rozdala. Koľko nálepiek má Mia teraz?</string>
+    <string name="tut_story_s2_title">Sleduj stopy v poradí</string>
+    <string name="tut_story_s2_body">Čítaj po jednej vete. Po tom, čo niečo rozdala: %1$d − %2$d = %3$d. Dvakrát toľko, koľko rozdala, je %4$d. Potom %3$d + %4$d = %5$d, takže ťukni na %5$d.</string>
+    <string name="tut_mc_tap_title">Prvé ťuknutie je tvoja odpoveď</string>
+    <string name="tut_mc_tap_body">Tlačidlo Skontrolovať nie je: odpoveď, na ktorú ťukneš, je konečná, preto si buď najprv istý. Správna odpoveď sa zmení na zelenú s fajkou, nesprávna na červenú s krížikom a potom príde ďalšia otázka.</string>
+    <string name="tut_mc_right_example">Správna odpoveď</string>
+    <string name="tut_mc_wrong_example">Nesprávna odpoveď</string>
+    <string name="tut_mc_score_title">Časovač, nápoveda a skóre</string>
+    <string name="tut_mc_score_body">Každá otázka má časovač na %1$d sekúnd. Správna odpoveď na Ľahkej úrovni získa %2$d bodov, na Strednej %3$d a na Ťažkej %4$d, plus bonus za rýchlosť (najvyšší do %5$d sekúnd, žiadny po %6$d sekundách) a bonus za sériu %7$d správnych odpovedí za sebou. Nesprávna odpoveď nedá žiadne body a preruší sériu. Nápoveda sa zobrazí zadarmo. Príklad: správna odpoveď na Ľahkej úrovni po %8$d sekundách získa %9$d bodov.</string>
 </resources>

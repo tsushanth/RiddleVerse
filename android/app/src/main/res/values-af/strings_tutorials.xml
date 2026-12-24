@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Die oranje gebied lê heeltemal in die boonste ry, so die boonste ry se kroon moet oranje wees. Na elke kroon, merk X op sy ry, sy kolom, sy kleur en die vierkante rondom. Soek dan na \'n ry, kolom of kleur met net een vierkant oor.</string>
     <string name="tut_crowns_s5_title">Wenke en telling</string>
     <string name="tut_crowns_s5_body">Wenk plaas \'n korrekte kroon, of verwyder \'n verkeerde een. Jy kry %1$d punte vir elke ry op die bord, minus %2$d vir elke wenk. \'n %3$d×%3$d-bord wat sonder wenke opgelos word, tel %4$d en verdien 3 sterre.</string>
+    <string name="tut_math_s1_title">\'n Wiskundeprobleem, vier antwoorde</string>
+    <string name="tut_math_s1_body">Elke vraag is \'n wiskundeprobleem met vier moontlike antwoorde, en slegs een is korrek. Maklik gebruik somme met heelgetalle en kort woordprobleme; Medium voeg breuke, desimale getalle en eenvoudige algebra by; Moeilik het vergelykings, meetkunde en statistiek.</string>
+    <string name="tut_math_question">Wat is %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Werk dit eers uit</string>
+    <string name="tut_math_s2_body">Los dit op voordat jy na die antwoorde kyk: tel eers die tiene (%1$d) op, dan die ene (%2$d), en voeg dit saam. Die antwoord is %3$s, so tik %3$s.</string>
+    <string name="tut_trivia_s1_title">Toets wat jy weet</string>
+    <string name="tut_trivia_s1_body">Elke vraag is \'n algemene kennisvraag oor geskiedenis, wetenskap, aardrykskunde, boeke en meer, met vier moontlike antwoorde. Moeiliker vlakke vra oor minder bekende feite.</string>
+    <string name="tut_trivia_question">Wat is die grootste planeet in ons sonnestelsel?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturnus</string>
+    <string name="tut_trivia_opt_earth">Aarde</string>
+    <string name="tut_trivia_opt_neptune">Neptunus</string>
+    <string name="tut_trivia_s2_title">Skakel verkeerde antwoorde uit</string>
+    <string name="tut_trivia_s2_body">Onseker? Kruis af wat jy weet verkeerd is. Aarde is veel te klein, en Neptunus is kleiner as Saturnus. Saturnus is reusagtig, maar Jupiter is nog groter, so tik Jupiter. Steeds vas? Wenk wys \'n leidraad, byvoorbeeld: Hierdie planeet is bekend vir sy Groot Rooi Vlek.</string>
+    <string name="tut_story_s1_title">Lees die hele storie</string>
+    <string name="tut_story_s1_body">Elke vraag is \'n kort storie met \'n raaisel aan die einde en vier moontlike antwoorde. Alles wat jy nodig het, is in die storie, so lees elke reël voordat jy na die antwoorde kyk.</string>
+    <string name="tut_story_question">Mia het %1$d plakkers. Sy gee %2$d vir haar vriend Leo, dan koop sy twee keer soveel as wat sy weggegee het. Hoeveel plakkers het Mia nou?</string>
+    <string name="tut_story_s2_title">Volg die leidrade in volgorde</string>
+    <string name="tut_story_s2_body">Neem een sin op \'n slag. Nadat sy \'n paar weggegee het: %1$d − %2$d = %3$d. Twee keer soveel as wat sy weggegee het, is %4$d. Dan is %3$d + %4$d = %5$d, so tik %5$d.</string>
+    <string name="tut_mc_tap_title">Jou eerste antwoord is finaal</string>
+    <string name="tut_mc_tap_body">Daar is geen Kontroleer-knoppie nie: die antwoord wat jy tik, is finaal, so maak seker eerste. \'n Korrekte antwoord word groen met \'n merkteken, \'n verkeerde een word rooi met \'n kruis, en dan kom die volgende vraag.</string>
+    <string name="tut_mc_right_example">Korrekte antwoord</string>
+    <string name="tut_mc_wrong_example">Verkeerde antwoord</string>
+    <string name="tut_mc_score_title">Tydhouer, wenk en telling</string>
+    <string name="tut_mc_score_body">Elke vraag het \'n tydhouer van %1$d sekondes. \'n Korrekte antwoord verdien %2$d punte op Maklik, %3$d op Medium en %4$d op Moeilik, plus \'n spoedbonus (die hoogste binne %5$d sekondes, geen na %6$d nie) en \'n reeksbonus vanaf %7$d korrekte antwoorde agtereenvolgens. \'n Verkeerde antwoord verdien niks nie en beëindig jou reeks. Wenk wys \'n leidraad gratis. Voorbeeld: \'n korrekte Maklik-antwoord na %8$d sekondes verdien %9$d punte.</string>
 </resources>

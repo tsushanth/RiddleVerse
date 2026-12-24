@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">L\'area arancione si trova interamente nella riga in alto, quindi la corona della riga in alto deve essere arancione. Dopo ogni corona, segna una X sulla sua riga, sulla sua colonna, sul suo colore e sulle caselle intorno. Poi cerca una riga, una colonna o un colore con una sola casella rimasta.</string>
     <string name="tut_crowns_s5_title">Suggerimenti e punteggio</string>
     <string name="tut_crowns_s5_body">Suggerimento posiziona una corona corretta o rimuove una sbagliata. Ottieni %1$d punti per ogni riga della griglia, meno %2$d per ogni suggerimento. Una griglia %3$d×%3$d risolta senza suggerimenti fa %4$d punti e ti fa guadagnare 3 stelle.</string>
+    <string name="tut_math_s1_title">Un problema di matematica, quattro risposte</string>
+    <string name="tut_math_s1_body">Ogni domanda è un problema di matematica con quattro possibili risposte, di cui una sola è corretta. Facile usa somme di numeri interi e brevi problemi testuali; Medio aggiunge frazioni, decimali e algebra semplice; Difficile include equazioni, geometria e statistica.</string>
+    <string name="tut_math_question">Quanto fa %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Prima calcola</string>
+    <string name="tut_math_s2_body">Risolvilo prima di guardare le risposte: somma le decine (%1$d), poi le unità (%2$d), e unisci i risultati. La risposta è %3$s, quindi tocca %3$s.</string>
+    <string name="tut_trivia_s1_title">Metti alla prova le tue conoscenze</string>
+    <string name="tut_trivia_s1_body">Ogni domanda è di cultura generale su storia, scienza, geografia, libri e altro, con quattro possibili risposte. I livelli più difficili chiedono fatti meno noti.</string>
+    <string name="tut_trivia_question">Qual è il pianeta più grande del nostro sistema solare?</string>
+    <string name="tut_trivia_opt_jupiter">Giove</string>
+    <string name="tut_trivia_opt_saturn">Saturno</string>
+    <string name="tut_trivia_opt_earth">Terra</string>
+    <string name="tut_trivia_opt_neptune">Nettuno</string>
+    <string name="tut_trivia_s2_title">Elimina le risposte sbagliate</string>
+    <string name="tut_trivia_s2_body">Non sei sicuro? Cancella ciò che sai essere sbagliato. La Terra è troppo piccola e Nettuno è più piccolo di Saturno. Saturno è enorme, ma Giove è ancora più grande, quindi tocca Giove. Sei ancora bloccato? Suggerimento mostra un indizio, per esempio: Questo pianeta è noto per la sua Grande Macchia Rossa.</string>
+    <string name="tut_story_s1_title">Leggi tutta la storia</string>
+    <string name="tut_story_s1_body">Ogni domanda è una breve storia con un enigma alla fine e quattro possibili risposte. Tutto ciò che ti serve è nella storia, quindi leggi ogni riga prima di guardare le risposte.</string>
+    <string name="tut_story_question">Mia ha %1$d adesivi. Ne dà %2$d al suo amico Leo, poi ne compra il doppio di quelli che ha regalato. Quanti adesivi ha Mia adesso?</string>
+    <string name="tut_story_s2_title">Segui gli indizi in ordine</string>
+    <string name="tut_story_s2_body">Leggi una frase alla volta. Dopo averne regalati alcuni: %1$d − %2$d = %3$d. Il doppio di quelli regalati è %4$d. Poi %3$d + %4$d = %5$d, quindi tocca %5$d.</string>
+    <string name="tut_mc_tap_title">Il primo tocco è la tua risposta</string>
+    <string name="tut_mc_tap_body">Non c\'è un pulsante Controlla: la risposta che tocchi è definitiva, quindi accertati prima. Una risposta giusta diventa verde con un segno di spunta, una sbagliata diventa rossa con una croce, e poi arriva la domanda successiva.</string>
+    <string name="tut_mc_right_example">Risposta giusta</string>
+    <string name="tut_mc_wrong_example">Risposta sbagliata</string>
+    <string name="tut_mc_score_title">Timer, suggerimento e punteggio</string>
+    <string name="tut_mc_score_body">Ogni domanda ha un timer di %1$d secondi. Una risposta giusta vale %2$d punti in Facile, %3$d in Medio e %4$d in Difficile, più un bonus di velocità (massimo entro %5$d secondi, nullo dopo %6$d) e un bonus di serie da %7$d risposte giuste consecutive. Una risposta sbagliata non dà punti e interrompe la serie. Suggerimento mostra un indizio gratuitamente. Esempio: una risposta giusta in Facile dopo %8$d secondi vale %9$d punti.</string>
 </resources>

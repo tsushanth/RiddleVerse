@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Area oranye sepenuhnya berada di baris paling atas, sehingga mahkota di baris paling atas harus oranye. Setelah setiap mahkota, beri tanda X pada barisnya, kolomnya, warnanya, dan kotak-kotak di sekitarnya. Kemudian cari baris, kolom, atau warna yang hanya tersisa satu kotak.</string>
     <string name="tut_crowns_s5_title">Petunjuk dan skor</string>
     <string name="tut_crowns_s5_body">Petunjuk meletakkan mahkota yang benar atau menghapus mahkota yang salah. Kamu mendapat %1$d poin untuk setiap baris papan, dikurangi %2$d untuk setiap petunjuk. Papan %3$d×%3$d yang dipecahkan tanpa petunjuk mendapat %4$d poin dan 3 bintang.</string>
+    <string name="tut_math_s1_title">Soal matematika, empat jawaban</string>
+    <string name="tut_math_s1_body">Setiap pertanyaan adalah soal matematika dengan empat kemungkinan jawaban, dan hanya satu yang benar. Mudah menggunakan penjumlahan bilangan bulat dan soal cerita singkat; Sedang menambahkan pecahan, desimal, dan aljabar sederhana; Sulit berisi persamaan, geometri, dan statistik.</string>
+    <string name="tut_math_question">Berapa %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Hitung dulu</string>
+    <string name="tut_math_s2_body">Selesaikan sebelum melihat jawaban: jumlahkan puluhannya (%1$d), lalu satuannya (%2$d), dan gabungkan. Jawabannya %3$s, jadi ketuk %3$s.</string>
+    <string name="tut_trivia_s1_title">Uji pengetahuanmu</string>
+    <string name="tut_trivia_s1_body">Setiap pertanyaan adalah pertanyaan pengetahuan umum tentang sejarah, sains, geografi, buku, dan lainnya, dengan empat kemungkinan jawaban. Tingkat yang lebih sulit menanyakan fakta yang kurang dikenal.</string>
+    <string name="tut_trivia_question">Apa planet terbesar di tata surya kita?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturnus</string>
+    <string name="tut_trivia_opt_earth">Bumi</string>
+    <string name="tut_trivia_opt_neptune">Neptunus</string>
+    <string name="tut_trivia_s2_title">Singkirkan jawaban yang salah</string>
+    <string name="tut_trivia_s2_body">Tidak yakin? Coret yang kamu tahu salah. Bumi terlalu kecil, dan Neptunus lebih kecil dari Saturnus. Saturnus sangat besar, tetapi Jupiter lebih besar lagi, jadi ketuk Jupiter. Masih buntu? Petunjuk menampilkan clue, misalnya: Planet ini terkenal dengan Bintik Merah Besarnya.</string>
+    <string name="tut_story_s1_title">Baca seluruh ceritanya</string>
+    <string name="tut_story_s1_body">Setiap pertanyaan adalah cerita pendek dengan teka-teki di akhir dan empat kemungkinan jawaban. Semua yang kamu butuhkan ada di dalam cerita, jadi baca setiap baris sebelum melihat jawaban.</string>
+    <string name="tut_story_question">Mia punya %1$d stiker. Dia memberikan %2$d kepada temannya, Leo, lalu membeli dua kali lipat dari yang dia berikan. Berapa stiker yang dimiliki Mia sekarang?</string>
+    <string name="tut_story_s2_title">Ikuti petunjuk secara berurutan</string>
+    <string name="tut_story_s2_body">Baca satu kalimat sekali waktu. Setelah memberikan sebagian: %1$d − %2$d = %3$d. Dua kali lipat dari yang dia berikan adalah %4$d. Lalu %3$d + %4$d = %5$d, jadi ketuk %5$d.</string>
+    <string name="tut_mc_tap_title">Ketukan pertamamu adalah jawabanmu</string>
+    <string name="tut_mc_tap_body">Tidak ada tombol Periksa: jawaban yang kamu ketuk bersifat final, jadi pastikan dulu. Jawaban benar berubah hijau dengan tanda centang, jawaban salah berubah merah dengan tanda silang, lalu pertanyaan berikutnya muncul.</string>
+    <string name="tut_mc_right_example">Jawaban benar</string>
+    <string name="tut_mc_wrong_example">Jawaban salah</string>
+    <string name="tut_mc_score_title">Pengatur waktu, petunjuk, dan skor</string>
+    <string name="tut_mc_score_body">Setiap pertanyaan memiliki pengatur waktu %1$d detik. Jawaban benar mendapat %2$d poin pada Mudah, %3$d pada Sedang, dan %4$d pada Sulit, ditambah bonus kecepatan (terbesar dalam %5$d detik pertama, tidak ada setelah %6$d detik) dan bonus beruntun dari %7$d jawaban benar berturut-turut. Jawaban salah tidak mendapat poin dan mengakhiri beruntunmu. Petunjuk menampilkan clue secara gratis. Contoh: jawaban benar pada Mudah setelah %8$d detik mendapat %9$d poin.</string>
 </resources>

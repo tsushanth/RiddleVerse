@@ -49,6 +49,10 @@ object StepTutorialKeys {
     val VERSIONS: Map<String, Int> = linkedMapOf(
         WordPuzzleRegistry.CODE_CRACKER to 2,
         CrownsGame.TYPE to 2,
+        // Question-and-answer games that used to share the generic multiple-choice card.
+        MultipleChoiceTutorials.MATH to 2,
+        MultipleChoiceTutorials.TRIVIA to 2,
+        MultipleChoiceTutorials.STORY to 2,
     )
 
     /** The game key a step tutorial is registered under, or null. Accepts catalog keys in any case. */
@@ -83,6 +87,9 @@ class StepTutorial(
 fun stepTutorialFor(type: String?): StepTutorial? = when (StepTutorialKeys.keyFor(type)) {
     WordPuzzleRegistry.CODE_CRACKER -> codeCrackerTutorial()
     CrownsGame.TYPE -> crownsTutorial()
+    MultipleChoiceTutorials.MATH -> mathTutorial()
+    MultipleChoiceTutorials.TRIVIA -> triviaTutorial()
+    MultipleChoiceTutorials.STORY -> storyPuzzleTutorial()
     else -> null
 }
 
@@ -228,7 +235,7 @@ fun TutorialHelpButton() {
 }
 
 /**
- * Wraps a game screen. For games with a step tutorial: shows it over the game the first time (unless the start
+ * Wraps a game screen. For games with a step tutorial: shows it before the game the first time (unless the start
  * screen or the daily already showed it), and lets the header "?" open it again without losing the game in progress.
  * Other games pass straight through.
  */
@@ -245,29 +252,36 @@ fun StepTutorialGate(type: String?, isDaily: Boolean = false, content: @Composab
     }
     val context = LocalContext.current
     val prefs = remember { TutorialPreferences(context) }
-    var showing by rememberSaveable(key) { mutableStateOf(!prefs.hasSeenTutorial(key)) }
-    var source by rememberSaveable(key) { mutableStateOf("in_game") }
+    // First open: the tutorial alone, so the game (and any timer in it) starts only after it. From the "?" later: over
+    // the game, which stays composed so nothing in progress is lost.
+    var firstOpen by rememberSaveable(key) { mutableStateOf(!prefs.hasSeenTutorial(key)) }
+    var helpOpen by rememberSaveable(key) { mutableStateOf(false) }
     LaunchedEffect(key) {
-        if (showing) trackTutorial("tutorial_started", key, mapOf("source" to "in_game_first_open"))
+        if (firstOpen) trackTutorial("tutorial_started", key, mapOf("source" to "in_game_first_open"))
     }
     val openHelp: () -> Unit = {
         trackTutorial("tutorial_started", key, mapOf("source" to "in_game_help"))
-        source = "help"
-        showing = true
+        helpOpen = true
+    }
+    val tutorial = remember(key) { stepTutorialFor(key) }
+    if (tutorial == null) { content(); return }
+    if (firstOpen) {
+        val track = rememberTutorialTracking(key, "in_game", isDaily)
+        val complete = { track(true); prefs.markTutorialSeen(key); firstOpen = false }
+        val skip = { track(false); prefs.markTutorialSeen(key); firstOpen = false }
+        CompositionLocalProvider(LocalAiSolve provides AiSolveContext(key, aiSolveEntry("in_game"))) {
+            StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
+        }
+        return
     }
     Box(Modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalTutorialHelp provides openHelp) { content() }
-        if (showing) {
-            val tutorial = remember(key) { stepTutorialFor(key) }
-            if (tutorial == null) {
-                showing = false
-            } else {
-                val track = rememberTutorialTracking(key, source, isDaily)
-                val complete = { track(true); prefs.markTutorialSeen(key); showing = false }
-                val skip = { track(false); prefs.markTutorialSeen(key); showing = false }
-                CompositionLocalProvider(LocalAiSolve provides AiSolveContext(key, aiSolveEntry(source))) {
-                    StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
-                }
+        if (helpOpen) {
+            val track = rememberTutorialTracking(key, "help", isDaily)
+            val complete = { track(true); helpOpen = false }
+            val skip = { track(false); helpOpen = false }
+            CompositionLocalProvider(LocalAiSolve provides AiSolveContext(key, aiSolveEntry("help"))) {
+                StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
             }
         }
     }

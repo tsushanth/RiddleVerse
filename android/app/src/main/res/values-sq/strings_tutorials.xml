@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Zona portokalli ndodhet tërësisht në rreshtin e sipërm, prandaj kurora e rreshtit të sipërm duhet të jetë portokalli. Pas çdo kurore, shëno X në rreshtin e saj, kolonën, ngjyrën dhe katrorët përreth. Pastaj kërko një rresht, kolonë ose ngjyrë me vetëm një katror të mbetur.</string>
     <string name="tut_crowns_s5_title">Ndihmat dhe pikët</string>
     <string name="tut_crowns_s5_body">Ndihma vendos një kurorë të saktë ose heq një të gabuar. Merr %1$d pikë për çdo rresht të tabelës, duke zbritur %2$d për çdo ndihmë. Një tabelë %3$d×%3$d e zgjidhur pa ndihma jep %4$d pikë dhe 3 yje.</string>
+    <string name="tut_math_s1_title">Problem matematike, katër përgjigje</string>
+    <string name="tut_math_s1_body">Çdo pyetje është një problem matematike me katër përgjigje të mundshme, ku vetëm një është e saktë. Niveli Lehtë përdor shuma me numra të plotë dhe probleme të shkurtra me tekst; Mesatar shton thyesat, numrat dhjetorë dhe algjebrën e thjeshtë; Vështirë përfshin ekuacionet, gjeometrinë dhe statistikën.</string>
+    <string name="tut_math_question">Sa është %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Llogarit së pari</string>
+    <string name="tut_math_s2_body">Zgjidhe përpara se të shohësh përgjigjet: mblidh dhjetëshet (%1$d), pastaj njëshet (%2$d), dhe bashkoji. Përgjigjja është %3$s, prandaj prek %3$s.</string>
+    <string name="tut_trivia_s1_title">Provo atë që di</string>
+    <string name="tut_trivia_s1_body">Çdo pyetje është nga kultura e përgjithshme për historinë, shkencën, gjeografinë, librat dhe më shumë, me katër përgjigje të mundshme. Nivelet më të vështira pyesin për fakte më pak të njohura.</string>
+    <string name="tut_trivia_question">Cili është planeti më i madh në Sistemin tonë Diellor?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiteri</string>
+    <string name="tut_trivia_opt_saturn">Saturni</string>
+    <string name="tut_trivia_opt_earth">Toka</string>
+    <string name="tut_trivia_opt_neptune">Neptuni</string>
+    <string name="tut_trivia_s2_title">Eliminoni përgjigjet e gabuara</string>
+    <string name="tut_trivia_s2_body">Nuk je i sigurt? Hiq ato që di se janë të gabuara. Toka është shumë e vogël, dhe Neptuni është më i vogël se Saturni. Saturni është i madh, por Jupiteri është edhe më i madh, prandaj prek Jupiterin. Ende nuk e di? Butoni Ndihmë shfaq një sugjerim, për shembull: Ky planet është i njohur për Njollën e Madhe të Kuqe.</string>
+    <string name="tut_story_s1_title">Lexo gjithë historinë</string>
+    <string name="tut_story_s1_body">Çdo pyetje është një histori e shkurtër me një enigmë në fund dhe katër përgjigje të mundshme. Gjithçka që të duhet është në histori, prandaj lexo çdo rresht përpara se të shohësh përgjigjet.</string>
+    <string name="tut_story_question">Mia ka %1$d ngjitëse. I jep %2$d shokut të saj Leo, pastaj blen dyfishin e asaj që i dha. Sa ngjitëse ka Mia tani?</string>
+    <string name="tut_story_s2_title">Ndiq shenjat radhazi</string>
+    <string name="tut_story_s2_body">Lexo një fjali çdo herë. Pasi jep disa: %1$d − %2$d = %3$d. Dyfishi i asaj që dha është %4$d. Pastaj %3$d + %4$d = %5$d, prandaj prek %5$d.</string>
+    <string name="tut_mc_tap_title">Prekja e parë është përgjigjja jote</string>
+    <string name="tut_mc_tap_body">Nuk ka buton Kontrollo: përgjigjja që prek është përfundimtare, prandaj sigurohu më parë. Një përgjigje e saktë bëhet jeshile me shenjë kontrolli, një e gabuar bëhet e kuqe me kryq, dhe pastaj vjen pyetja tjetër.</string>
+    <string name="tut_mc_right_example">Përgjigje e saktë</string>
+    <string name="tut_mc_wrong_example">Përgjigje e gabuar</string>
+    <string name="tut_mc_score_title">Kohëmatësi, ndihma dhe pikët</string>
+    <string name="tut_mc_score_body">Çdo pyetje ka një kohëmatës prej %1$d sekondash. Një përgjigje e saktë fiton %2$d pikë në nivelin Lehtë, %3$d në Mesatar dhe %4$d në Vështirë, plus një bonus shpejtësie (më i madhi brenda %5$d sekondave, asnjë pas %6$d sekondash) dhe një bonus seri nga %7$d përgjigje të sakta radhazi. Një përgjigje e gabuar nuk fiton asnjë pikë dhe e ndërpret serinë. Ndihma shfaq një sugjerim falas. Shembull: një përgjigje e saktë në nivelin Lehtë pas %8$d sekondash fiton %9$d pikë.</string>
 </resources>

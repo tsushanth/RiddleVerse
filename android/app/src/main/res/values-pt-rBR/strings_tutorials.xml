@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">A área laranja fica inteiramente na linha de cima, então a coroa dessa linha deve ser laranja. Depois de cada coroa, marque X na sua linha, coluna, cor e nos quadrados ao redor. Depois procure uma linha, coluna ou cor com apenas um quadrado restante.</string>
     <string name="tut_crowns_s5_title">Dicas e pontuação</string>
     <string name="tut_crowns_s5_body">A Dica coloca uma coroa correta ou remove uma errada. Você ganha %1$d pontos por cada linha do tabuleiro, menos %2$d por cada dica. Um tabuleiro %3$d×%3$d resolvido sem dicas faz %4$d pontos e ganha 3 estrelas.</string>
+    <string name="tut_math_s1_title">Um problema de matemática, quatro respostas</string>
+    <string name="tut_math_s1_body">Cada pergunta é um problema de matemática com quatro respostas possíveis, e apenas uma está certa. O nível Fácil usa somas com números inteiros e problemas curtos; o Médio acrescenta frações, decimais e álgebra simples; o Difícil tem equações, geometria e estatística.</string>
+    <string name="tut_math_question">Quanto é %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Resolva primeiro</string>
+    <string name="tut_math_s2_body">Resolva antes de olhar as respostas: some as dezenas (%1$d), depois as unidades (%2$d), e junte os resultados. A resposta é %3$s, então toque em %3$s.</string>
+    <string name="tut_trivia_s1_title">Teste o que você sabe</string>
+    <string name="tut_trivia_s1_body">Cada pergunta é de conhecimentos gerais sobre história, ciência, geografia, livros e muito mais, com quatro respostas possíveis. Os níveis mais difíceis perguntam sobre fatos menos conhecidos.</string>
+    <string name="tut_trivia_question">Qual é o maior planeta do sistema solar?</string>
+    <string name="tut_trivia_opt_jupiter">Júpiter</string>
+    <string name="tut_trivia_opt_saturn">Saturno</string>
+    <string name="tut_trivia_opt_earth">Terra</string>
+    <string name="tut_trivia_opt_neptune">Netuno</string>
+    <string name="tut_trivia_s2_title">Descarte as respostas erradas</string>
+    <string name="tut_trivia_s2_body">Não tem certeza? Risque o que você sabe que está errado. A Terra é pequena demais, e Netuno é menor que Saturno. Saturno é enorme, mas Júpiter é ainda maior, então toque em Júpiter. Ainda travado? Dica mostra uma pista, como: este planeta é conhecido pela sua Grande Mancha Vermelha.</string>
+    <string name="tut_story_s1_title">Leia a história toda</string>
+    <string name="tut_story_s1_body">Cada pergunta é uma história curta com um enigma no final e quatro respostas possíveis. Tudo o que você precisa está na história, então leia cada linha antes de olhar as respostas.</string>
+    <string name="tut_story_question">A Mia tem %1$d adesivos. Ela dá %2$d para a amiga Leo e depois compra o dobro do que deu. Quantos adesivos a Mia tem agora?</string>
+    <string name="tut_story_s2_title">Siga as pistas em ordem</string>
+    <string name="tut_story_s2_body">Leia uma frase de cada vez. Depois de dar alguns: %1$d − %2$d = %3$d. O dobro do que ela deu é %4$d. Então %3$d + %4$d = %5$d, portanto toque em %5$d.</string>
+    <string name="tut_mc_tap_title">Seu primeiro toque é sua resposta</string>
+    <string name="tut_mc_tap_body">Não há botão Verificar: a resposta que você tocar é definitiva, então tenha certeza antes. Uma resposta certa fica verde com um visto, uma errada fica vermelha com um X, e então vem a próxima pergunta.</string>
+    <string name="tut_mc_right_example">Resposta certa</string>
+    <string name="tut_mc_wrong_example">Resposta errada</string>
+    <string name="tut_mc_score_title">Tempo, dica e pontuação</string>
+    <string name="tut_mc_score_body">Cada pergunta tem um cronômetro de %1$d segundos. Uma resposta certa vale %2$d pontos no Fácil, %3$d no Médio e %4$d no Difícil, mais um bônus de velocidade (o maior dentro de %5$d segundos, nenhum depois de %6$d) e um bônus de sequência a partir de %7$d acertos seguidos. Uma resposta errada não pontua e encerra sua sequência. A Dica mostra uma pista de graça. Exemplo: uma resposta certa no Fácil após %8$d segundos vale %9$d pontos.</string>
 </resources>

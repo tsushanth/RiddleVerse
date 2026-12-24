@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Appelsínugula svæðið liggur alveg í efstu röðinni, svo kóróna efstu raðarinnar hlýtur að vera appelsínugul. Eftir hverja kórónu skaltu merkja X í röðinni, dálknum, litnum og reitunum í kring. Leitaðu síðan að röð, dálki eða lit þar sem aðeins einn reitur er eftir.</string>
     <string name="tut_crowns_s5_title">Vísbendingar og stig</string>
     <string name="tut_crowns_s5_body">Vísbending setur rétta kórónu eða fjarlægir ranga. Þú færð %1$d stig fyrir hverja röð borðsins, mínus %2$d fyrir hverja vísbendingu. %3$d×%3$d borð sem er leyst án vísbendinga gefur %4$d stig og 3 stjörnur.</string>
+    <string name="tut_math_s1_title">Stærðfræðidæmi, fjögur svör</string>
+    <string name="tut_math_s1_body">Hver spurning er stærðfræðidæmi með fjórum mögulegum svörum og aðeins eitt þeirra er rétt. Auðvelt notar heildartölur og stutt orðadæmi; Miðlungs bætir við brotum, tugabrotum og einföldu algebru; Erfitt inniheldur jöfnur, rúmfræði og tölfræði.</string>
+    <string name="tut_math_question">Hvað er %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Reiknaðu fyrst</string>
+    <string name="tut_math_s2_body">Leystu það áður en þú skoðar svörin: leggðu saman tugina (%1$d), síðan einingarnar (%2$d) og settu þær saman. Svarið er %3$s, svo pikkaðu á %3$s.</string>
+    <string name="tut_trivia_s1_title">Prófaðu þekkinguna</string>
+    <string name="tut_trivia_s1_body">Hver spurning er almenn þekkingarspurning um sögu, vísindi, landafræði, bækur og fleira, með fjórum mögulegum svörum. Erfiðari stig spyrja um minna þekktar staðreyndir.</string>
+    <string name="tut_trivia_question">Hver er stærsta reikistjarnan í sólkerfinu okkar?</string>
+    <string name="tut_trivia_opt_jupiter">Júpíter</string>
+    <string name="tut_trivia_opt_saturn">Satúrnus</string>
+    <string name="tut_trivia_opt_earth">Jörðin</string>
+    <string name="tut_trivia_opt_neptune">Neptúnus</string>
+    <string name="tut_trivia_s2_title">Útilokaðu röng svör</string>
+    <string name="tut_trivia_s2_body">Ekki viss? Strikaðu yfir það sem þú veist að er rangt. Jörðin er allt of lítil og Neptúnus er minni en Satúrnus. Satúrnus er risastór, en Júpíter er enn stærri, svo pikkaðu á Júpíter. Enn fastur? Vísbending sýnir ábendingu, til dæmis: Þessi reikistjarna er þekkt fyrir Stóra rauða blettinn sinn.</string>
+    <string name="tut_story_s1_title">Lestu alla söguna</string>
+    <string name="tut_story_s1_body">Hver spurning er stutt saga með þraut í lokin og fjórum mögulegum svörum. Allt sem þú þarft er í sögunni, svo lestu hverja línu áður en þú skoðar svörin.</string>
+    <string name="tut_story_question">Mia á %1$d límmiða. Hún gefur %2$d vini sínum Leo og kaupir síðan tvöfalt fleiri en hún gaf. Hvað á Mia marga límmiða núna?</string>
+    <string name="tut_story_s2_title">Fylgdu vísbendingunum í röð</string>
+    <string name="tut_story_s2_body">Lestu eina setningu í einu. Eftir að hafa gefið eitthvað frá: %1$d − %2$d = %3$d. Tvöfalt fleiri en hún gaf er %4$d. Svo er %3$d + %4$d = %5$d, svo pikkaðu á %5$d.</string>
+    <string name="tut_mc_tap_title">Fyrsta snertingin er svarið þitt</string>
+    <string name="tut_mc_tap_body">Það er enginn Athuga-hnappur: svarið sem þú pikkar á er endanlegt, svo vertu viss fyrst. Rétt svar verður grænt með hakmerki, rangt svar verður rautt með krossi, og þá kemur næsta spurning.</string>
+    <string name="tut_mc_right_example">Rétt svar</string>
+    <string name="tut_mc_wrong_example">Rangt svar</string>
+    <string name="tut_mc_score_title">Tímamælir, vísbending og stig</string>
+    <string name="tut_mc_score_body">Hver spurning hefur %1$d sekúndna tímamæli. Rétt svar gefur %2$d stig í Auðvelt, %3$d í Miðlungs og %4$d í Erfitt, auk hraðabónuss (mest innan %5$d sekúndna, ekkert eftir %6$d) og runubónuss frá %7$d réttum svörum í röð. Rangt svar gefur ekkert stig og endar rununa. Vísbending sýnir ábendingu án endurgjalds. Dæmi: rétt svar í Auðvelt eftir %8$d sekúndur gefur %9$d stig.</string>
 </resources>

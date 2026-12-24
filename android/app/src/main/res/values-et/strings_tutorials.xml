@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Oranž ala asub täielikult ülemises reas, seega peab ülemise rea kroon olema oranž. Pärast iga krooni märgi X-ga selle rida, veerg, värv ja nende ümbritsevad ruudud. Seejärel otsi rida, veergu või värvi, kus on alles ainult üks ruut.</string>
     <string name="tut_crowns_s5_title">Vihjed ja punktid</string>
     <string name="tut_crowns_s5_body">Vihje-nupp paneb õige krooni või eemaldab vale. Saad %1$d punkti iga laua rea eest, millest lahutatakse %2$d iga vihje eest. Ilma vihjeteta lahendatud %3$d×%3$d laud annab %4$d punkti ja teenib 3 tärni.</string>
+    <string name="tut_math_s1_title">Matemaatikaülesanne, neli vastusevarianti</string>
+    <string name="tut_math_s1_body">Iga küsimus on matemaatikaülesanne neljale võimalikule vastusele, neist õige on ainult üks. Lihtne tase hõlmab täisarvude liitmist ja lühikesi sõnaülesandeid; Keskmine lisab murrud, kümnendmurrud ja lihtsa algebra; Raske sisaldab võrrandeid, geomeetriat ja statistikat.</string>
+    <string name="tut_math_question">Mis on %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Arvuta esmalt välja</string>
+    <string name="tut_math_s2_body">Lahenda enne, kui vaatad vastuseid: liida kokku kümned (%1$d), seejärel ühed (%2$d) ja pane need kokku. Vastus on %3$s, seega puuduta %3$s.</string>
+    <string name="tut_trivia_s1_title">Proovi, mida tead</string>
+    <string name="tut_trivia_s1_body">Iga küsimus on üldteadmiste küsimus ajaloo, teaduse, geograafia, raamatute ja muu kohta, neli võimalikku vastust. Rasketel tasemetel küsitakse vähemtuntud fakte.</string>
+    <string name="tut_trivia_question">Milline on meie päikesesüsteemi suurim planeet?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Maa</string>
+    <string name="tut_trivia_opt_neptune">Neptuun</string>
+    <string name="tut_trivia_s2_title">Välista valed vastused</string>
+    <string name="tut_trivia_s2_body">Pole kindel? Kriipsuta maha see, mis on sinu teada vale. Maa on liiga väike ja Neptuun on väiksem kui Saturn. Saturn on hiiglaslik, aga Jupiter on veelgi suurem, seega puuduta Jupiterit. Kas oled ikka kinni? Vihje näitab vihjet, näiteks: seda planeeti tuntakse Suure Punase Laigu poolest.</string>
+    <string name="tut_story_s1_title">Loe kogu lugu läbi</string>
+    <string name="tut_story_s1_body">Iga küsimus on lühike lugu, mille lõpus on mõistatus ja neli võimalikku vastust. Kõik, mida vajad, on loos, seega loe iga rida läbi enne, kui vaatad vastuseid.</string>
+    <string name="tut_story_question">Mial on %1$d kleebist. Ta annab %2$d oma sõbrale Leole ja ostab seejärel kaks korda nii palju, kui andis ära. Mitu kleebist on Mial nüüd?</string>
+    <string name="tut_story_s2_title">Järgi vihjeid järjekorras</string>
+    <string name="tut_story_s2_body">Võta korraga üks lause. Pärast mõne andmist: %1$d − %2$d = %3$d. Kaks korda nii palju, kui ta ära andis, on %4$d. Siis %3$d + %4$d = %5$d, seega puuduta %5$d.</string>
+    <string name="tut_mc_tap_title">Sinu esimene puudutus on su vastus</string>
+    <string name="tut_mc_tap_body">Kontrolli nuppu ei ole: vastus, mida puudutad, on lõplik, seega veendu enne. Õige vastus muutub roheliseks märgiga, vale punaseks risti ja siis tuleb järgmine küsimus.</string>
+    <string name="tut_mc_right_example">Õige vastus</string>
+    <string name="tut_mc_wrong_example">Vale vastus</string>
+    <string name="tut_mc_score_title">Taimer, vihje ja punktid</string>
+    <string name="tut_mc_score_body">Igal küsimusel on %1$d-sekundiline taimer. Õige vastus annab lihtsal tasemel %2$d punkti, keskmisel %3$d ja raskel %4$d, lisaks kiiruseboonuse (suurim %5$d sekundi jooksul, pärast %6$d sekundit enam mitte midagi) ning sarjaboonuse alates %7$d õigest vastusest järjest. Vale vastus ei anna punkte ja katkestab sarja. Vihje näitab vihjet tasuta. Näide: õige vastus lihtsal tasemel pärast %8$d sekundit annab %9$d punkti.</string>
 </resources>

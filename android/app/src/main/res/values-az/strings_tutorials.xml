@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Narıncı sahə tamamilə yuxarı sətirdə yerləşir, ona görə yuxarı sətirin tacı narıncı olmalıdır. Hər tacdan sonra onun sətirinə, sütununa, rənginə və ətrafındakı kvadratlara X qoyun. Sonra yalnız bir kvadratı qalmış sətir, sütun və ya rəng axtarın.</string>
     <string name="tut_crowns_s5_title">Göstərişlər və xal</string>
     <string name="tut_crowns_s5_body">Göstəriş düzgün tacı qoyur və ya yanlış tacı silir. Lövhənin hər sətiri üçün %1$d xal qazanırsınız, hər göstəriş üçün %2$d çıxılır. Göstərişsiz həll edilmiş %3$d×%3$d lövhə %4$d xal verir və 3 ulduz qazandırır.</string>
+    <string name="tut_math_s1_title">Riyazi məsələ, dörd cavab</string>
+    <string name="tut_math_s1_body">Hər sual dörd mümkün cavabı olan riyazi məsələdir və yalnız biri düzdür. Asan səviyyə tam ədədlərlə toplama və qısa mətnli məsələlər verir; Orta səviyyəyə kəsrlər, onluq ədədlər və sadə cəbr əlavə olunur; Çətin səviyyədə tənliklər, həndəsə və statistika var.</string>
+    <string name="tut_math_question">%1$d + %2$d neçə edir?</string>
+    <string name="tut_math_s2_title">Əvvəl özün hesabla</string>
+    <string name="tut_math_s2_body">Cavablara baxmazdan əvvəl məsələni həll et: əvvəlcə onluqları (%1$d), sonra vahidləri (%2$d) topla və nəticəni birləşdir. Cavab %3$s-dir, ona görə %3$s-a toxun.</string>
+    <string name="tut_trivia_s1_title">Biliklərini sına</string>
+    <string name="tut_trivia_s1_body">Hər sual tarix, elm, coğrafiya, kitablar və s. üzrə ümumi biliklər sualıdır və dörd mümkün cavabı var. Yüksək səviyyələr daha az tanınan faktlar haqqında soruşur.</string>
+    <string name="tut_trivia_question">Günəş sistemindəki ən böyük planet hansıdır?</string>
+    <string name="tut_trivia_opt_jupiter">Yupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Yer</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Səhv cavabları istisna et</string>
+    <string name="tut_trivia_s2_body">Əmin deyilsən? Səhv olduğunu bildiyin variantların üstündən xətt çək. Yer çox kiçikdir, Neptun isə Saturndan kiçikdir. Saturn böyükdür, amma Yupiter daha da böyükdür, ona görə Yupiterə toxun. Hələ də çıxa bilmirsən? İpucu bir işarə göstərir, məsələn: Bu planet öz Böyük Qırmızı Ləkəsi ilə tanınır.</string>
+    <string name="tut_story_s1_title">Hekayənin hamısını oxu</string>
+    <string name="tut_story_s1_body">Hər sual sonunda tapmaca olan qısa hekayədir və dörd mümkün cavabı var. Lazım olan hər şey hekayədədir, ona görə cavablara baxmazdan əvvəl hər sətri oxu.</string>
+    <string name="tut_story_question">Mia-nın %1$d stikeri var. O, dostu Leo-ya %2$d stiker verir, sonra verdiyinin iki qatı qədər stiker alır. Mia-nın indi neçə stikeri var?</string>
+    <string name="tut_story_s2_title">Məlumatları ardıcıllıqla izlə</string>
+    <string name="tut_story_s2_body">Hər dəfə bir cümlə götür. Bir hissəsini verdikdən sonra: %1$d − %2$d = %3$d. Verdiyinin iki qatı %4$d-dir. Sonra %3$d + %4$d = %5$d, ona görə %5$d-a toxun.</string>
+    <string name="tut_mc_tap_title">İlk toxunuşun cavabındır</string>
+    <string name="tut_mc_tap_body">Yoxla düyməsi yoxdur: toxunduğun cavab son sayılır, ona görə əvvəlcədən əmin ol. Düzgün cavab yaşıl olur və onay işarəsi çıxır, səhv cavab qırmızı olur və çarpaz çıxır, sonra növbəti sual gəlir.</string>
+    <string name="tut_mc_right_example">Düzgün cavab</string>
+    <string name="tut_mc_wrong_example">Səhv cavab</string>
+    <string name="tut_mc_score_title">Taymer, ipucu və xal</string>
+    <string name="tut_mc_score_body">Hər sualın %1$d saniyəlik taymeri var. Düzgün cavab Asan səviyyədə %2$d, Orta səviyyədə %3$d və Çətin səviyyədə %4$d xal verir, üstəlik sürət bonusu (%5$d saniyə ərzində ən yüksək, %6$d-dən sonra heç nə) və ardıcıl %7$d düzgün cavabdan başlayan seriya bonusu. Səhv cavab xal vermir və seriyanı dayandırır. İpucu pulsuz olaraq bir işarə göstərir. Nümunə: Asan səviyyədə %8$d saniyədən sonra düzgün cavab %9$d xal verir.</string>
 </resources>

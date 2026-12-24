@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Oranžais laukums atrodas pilnībā augšējā rindā, tāpēc augšējās rindas kronim jābūt oranžam. Pēc katra kroņa atzīmē X tā rindā, kolonnā, krāsā un apkārtējos kvadrātos. Pēc tam meklē rindu, kolonnu vai krāsu, kurā palicis tikai viens kvadrāts.</string>
     <string name="tut_crowns_s5_title">Padomi un punkti</string>
     <string name="tut_crowns_s5_body">Padoms novieto pareizu kroni vai noņem nepareizu. Par katru dēļa rindu iegūsti %1$d punktus, mīnus %2$d par katru padomu. %3$d×%3$d dēlis, kas atrisināts bez padomiem, iegūst %4$d punktus un 3 zvaigznes.</string>
+    <string name="tut_math_s1_title">Matemātikas uzdevums, četras atbildes</string>
+    <string name="tut_math_s1_body">Katrs jautājums ir matemātikas uzdevums ar četrām iespējamām atbildēm, no kurām tikai viena ir pareiza. Vieglajā līmenī ir veselu skaitļu summas un īsi vārdu uzdevumi; vidējā pievienotas daļskaitļi, decimāldaļskaitļi un vienkārša algebra; grūtajā – vienādojumi, ģeometrija un statistika.</string>
+    <string name="tut_math_question">Cik ir %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Vispirms atrisiniet</string>
+    <string name="tut_math_s2_body">Atrisiniet, pirms skatāties atbildes: saskaitiet desmitus (%1$d), tad vienības (%2$d) un salieciet kopā. Atbilde ir %3$s, tāpēc pieskarieties %3$s.</string>
+    <string name="tut_trivia_s1_title">Pārbaudiet savas zināšanas</string>
+    <string name="tut_trivia_s1_body">Katrs jautājums ir par vispārējām zināšanām – vēsturi, zinātni, ģeogrāfiju, grāmatām un citām tēmām – ar četrām iespējamām atbildēm. Sarežģītākos līmeņos jautā par mazāk zināmiem faktiem.</string>
+    <string name="tut_trivia_question">Kura ir lielākā planēta mūsu Saules sistēmā?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiters</string>
+    <string name="tut_trivia_opt_saturn">Saturns</string>
+    <string name="tut_trivia_opt_earth">Zeme</string>
+    <string name="tut_trivia_opt_neptune">Neptūns</string>
+    <string name="tut_trivia_s2_title">Izslēdziet nepareizās atbildes</string>
+    <string name="tut_trivia_s2_body">Neesat pārliecināts? Pārsvītrojiet to, ko zināt, ka ir nepareizs. Zeme ir pārāk maza, un Neptūns ir mazāks par Saturnu. Saturns ir milzīgs, bet Jupiters vēl lielāks, tāpēc pieskarieties Jupiteram. Vēl iestrēgāt? Mājiens parāda norādi, piemēram: šī planēta ir slavena ar savu Lielo Sarkano plankumu.</string>
+    <string name="tut_story_s1_title">Izlasiet visu stāstu</string>
+    <string name="tut_story_s1_body">Katrs jautājums ir īss stāsts ar mīklu beigās un četrām iespējamām atbildēm. Viss nepieciešamais ir stāstā, tāpēc izlasiet katru rindiņu, pirms skatāties atbildes.</string>
+    <string name="tut_story_question">Mijai ir %1$d uzlīmes. Viņa %2$d dod savai draudzenei Leo, tad nopērk divreiz vairāk, nekā iedeva. Cik uzlīmju Mijai tagad ir?</string>
+    <string name="tut_story_s2_title">Sekojiet norādēm pa kārtai</string>
+    <string name="tut_story_s2_body">Lasiet pa vienam teikumam. Pēc daļas iedošanas: %1$d − %2$d = %3$d. Divreiz vairāk, nekā iedeva, ir %4$d. Tad %3$d + %4$d = %5$d, tāpēc pieskarieties %5$d.</string>
+    <string name="tut_mc_tap_title">Pirmais pieskiens ir jūsu atbilde</string>
+    <string name="tut_mc_tap_body">Pārbaudes pogas nav: atbilde, uz kuru pieskaraties, ir galīga, tāpēc vispirms pārliecinieties. Pareiza atbilde kļūst zaļa ar atzīmi, nepareiza – sarkana ar krustiņu, un tad parādās nākamais jautājums.</string>
+    <string name="tut_mc_right_example">Pareiza atbilde</string>
+    <string name="tut_mc_wrong_example">Nepareiza atbilde</string>
+    <string name="tut_mc_score_title">Taimeris, mājiens un punkti</string>
+    <string name="tut_mc_score_body">Katram jautājumam ir %1$d sekunžu taimeris. Pareiza atbilde dod %2$d punktus vieglajā līmenī, %3$d vidējā un %4$d grūtajā, plus ātruma bonusu (lielāko līdz %5$d sekundēm, nekādu pēc %6$d sekundēm) un sērijas bonusu no %7$d pareizām atbildēm pēc kārtas. Nepareiza atbilde punktus nedod un pārtrauc sēriju. Mājiens bez maksas parāda norādi. Piemērs: pareiza vieglā līmeņa atbilde pēc %8$d sekundēm dod %9$d punktus.</string>
 </resources>

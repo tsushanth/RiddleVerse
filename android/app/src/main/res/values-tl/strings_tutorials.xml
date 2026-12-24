@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Nasa pinakaitaas na hilera ang buong kahel na bahagi, kaya dapat kahel ang korona ng pinakaitaas na hilera. Pagkatapos ng bawat korona, markahan ng X ang hilera, hanay, kulay, at mga katabing parisukat nito. Pagkatapos, maghanap ng hilera, hanay, o kulay na may isang parisukat na lang ang natitira.</string>
     <string name="tut_crowns_s5_title">Mga hint at iskor</string>
     <string name="tut_crowns_s5_body">Naglalagay ang Pahiwatig ng tamang korona, o nag-aalis ng maling korona. Nakakakuha ka ng %1$d puntos sa bawat hilera ng board, minus %2$d sa bawat pahiwatig. Ang %3$d×%3$d na board na nalutas nang walang pahiwatig ay may iskor na %4$d at nakakakuha ng 3 bituin.</string>
+    <string name="tut_math_s1_title">Isang problema sa matematika, apat na sagot</string>
+    <string name="tut_math_s1_body">Bawat tanong ay problema sa matematika na may apat na posibleng sagot, at isa lang ang tama. Ang Madali ay gumagamit ng buong-bilang na pagdaragdag at maikling problemang salita. Ang Katamtaman ay nagdaragdag ng mga fraction, decimal, at simpleng algebra. Ang Mahirap ay may mga equation, geometry, at estadistika.</string>
+    <string name="tut_math_question">Ano ang %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Sagutin muna ito</string>
+    <string name="tut_math_s2_body">Lutasin ito bago tingnan ang mga sagot: idagdag ang mga sampu (%1$d), saka ang mga isa (%2$d), at pagsamahin ang mga ito. Ang sagot ay %3$s, kaya i-tap ang %3$s.</string>
+    <string name="tut_trivia_s1_title">Subukin ang iyong alam</string>
+    <string name="tut_trivia_s1_body">Bawat tanong ay tungkol sa pangkalahatang kaalaman sa kasaysayan, agham, heograpiya, aklat, at iba pa, na may apat na posibleng sagot. Ang mas mahihirap na antas ay nagtatanong tungkol sa mas kilalang mga katotohanan.</string>
+    <string name="tut_trivia_question">Ano ang pinakamalaking planeta sa ating solar system?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Daigdig</string>
+    <string name="tut_trivia_opt_neptune">Neptune</string>
+    <string name="tut_trivia_s2_title">Alisin ang mga maling sagot</string>
+    <string name="tut_trivia_s2_body">Hindi sigurado? Ekisan ang alam mong mali. Masyadong maliit ang Daigdig, at mas maliit ang Neptune kaysa sa Saturn. Malaki ang Saturn, pero mas malaki pa ang Jupiter, kaya i-tap ang Jupiter. Natigil pa rin? Ang Pahiwatig ay nagpapakita ng clue, gaya ng: Kilala ang planetang ito sa Great Red Spot nito.</string>
+    <string name="tut_story_s1_title">Basahin ang buong kuwento</string>
+    <string name="tut_story_s1_body">Bawat tanong ay maikling kuwento na may palaisipan sa dulo at apat na posibleng sagot. Nasa kuwento ang lahat ng kailangan mo, kaya basahin ang bawat linya bago tingnan ang mga sagot.</string>
+    <string name="tut_story_question">May %1$d na sticker si Mia. Ibinigay niya ang %2$d sa kaibigan niyang si Leo, pagkatapos ay bumili siya ng dalawang beses ng ibinigay niya. Ilan ang sticker ni Mia ngayon?</string>
+    <string name="tut_story_s2_title">Sundan ang mga clue ayon sa pagkakasunod</string>
+    <string name="tut_story_s2_body">Isang pangungusap sa bawat pagkakataon. Pagkatapos magbigay ng ilan: %1$d − %2$d = %3$d. Ang dalawang beses ng ibinigay niya ay %4$d. Pagkatapos, %3$d + %4$d = %5$d, kaya i-tap ang %5$d.</string>
+    <string name="tut_mc_tap_title">Ang unang tap mo ang iyong sagot</string>
+    <string name="tut_mc_tap_body">Walang button na Suriin: ang sagot na i-tap mo ay pinal, kaya siguraduhin muna. Ang tamang sagot ay magiging berde na may tsek, ang mali ay magiging pula na may ekis, at saka darating ang susunod na tanong.</string>
+    <string name="tut_mc_right_example">Tamang sagot</string>
+    <string name="tut_mc_wrong_example">Maling sagot</string>
+    <string name="tut_mc_score_title">Timer, pahiwatig at iskor</string>
+    <string name="tut_mc_score_body">Bawat tanong ay may %1$d-segundong timer. Ang tamang sagot ay nakakakuha ng %2$d puntos sa Madali, %3$d sa Katamtaman, at %4$d sa Mahirap, dagdag ang bonus sa bilis (pinakamalaki sa loob ng %5$d segundo, wala pagkatapos ng %6$d) at bonus sa sunod-sunod mula sa %7$d tamang sagot na magkakasunod. Ang maling sagot ay walang puntos at tinatapos ang iyong sunod-sunod. Ang pahiwatig ay nagpapakita ng clue nang libre. Halimbawa: ang tamang sagot sa Madali pagkatapos ng %8$d segundo ay nakakakuha ng %9$d puntos.</string>
 </resources>

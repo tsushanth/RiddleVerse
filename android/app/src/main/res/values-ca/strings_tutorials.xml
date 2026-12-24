@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">L\'àrea taronja està tota a la fila de dalt, així que la corona de la fila de dalt ha de ser taronja. Després de cada corona, marca una X a la seva fila, la seva columna, el seu color i les caselles del voltant. Després busca una fila, columna o color amb només una casella lliure.</string>
     <string name="tut_crowns_s5_title">Pistes i puntuació</string>
     <string name="tut_crowns_s5_body">La pista col·loca una corona correcta o treu una d\'incorrecta. Puntues %1$d punts per cada fila del tauler, menys %2$d per cada pista. Un tauler de %3$d×%3$d resolt sense pistes puntua %4$d i aconsegueix 3 estrelles.</string>
+    <string name="tut_math_s1_title">Un problema de matemàtiques, quatre respostes</string>
+    <string name="tut_math_s1_body">Cada pregunta és un problema de matemàtiques amb quatre respostes possibles, i només una és correcta. El nivell Fàcil fa sumes de nombres sencers i problemes senzills; el Mitjà afegeix fraccions, decimals i àlgebra bàsica; el Difícil inclou equacions, geometria i estadística.</string>
+    <string name="tut_math_question">Quant és %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Resol-ho primer</string>
+    <string name="tut_math_s2_body">Resol-ho abans de mirar les respostes: suma les desenes (%1$d), després les unitats (%2$d) i ajunta-les. La resposta és %3$s, així que toca %3$s.</string>
+    <string name="tut_trivia_s1_title">Posa a prova el que saps</string>
+    <string name="tut_trivia_s1_body">Cada pregunta és de cultura general: història, ciència, geografia, llibres i més, amb quatre respostes possibles. Els nivells més difícils pregunten per fets menys coneguts.</string>
+    <string name="tut_trivia_question">Quin és el planeta més gran del sistema solar?</string>
+    <string name="tut_trivia_opt_jupiter">Júpiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">la Terra</string>
+    <string name="tut_trivia_opt_neptune">Neptú</string>
+    <string name="tut_trivia_s2_title">Descarta les respostes incorrectes</string>
+    <string name="tut_trivia_s2_body">No n\'estàs segur? Ratlla el que saps que és incorrecte. La Terra és massa petita, i Neptú és més petit que Saturn. Saturn és enorme, però Júpiter és encara més gran, així que toca Júpiter. Encara no ho tens clar? La Pista mostra una pista, per exemple: Aquest planeta és conegut per la seva Gran Taca Vermella.</string>
+    <string name="tut_story_s1_title">Llegeix tota la història</string>
+    <string name="tut_story_s1_body">Cada pregunta és una història curta amb un enigma al final i quatre respostes possibles. Tot el que necessites és a la història, així que llegeix cada línia abans de mirar les respostes.</string>
+    <string name="tut_story_question">La Mia té %1$d cromos. En regala %2$d al seu amic Leo i després en compra el doble dels que n\'ha regalat. Quants cromos té la Mia ara?</string>
+    <string name="tut_story_s2_title">Segueix les pistes en ordre</string>
+    <string name="tut_story_s2_body">Llegeix una frase cada vegada. Després d\'haver-ne regalat: %1$d − %2$d = %3$d. El doble del que n\'ha regalat és %4$d. Després %3$d + %4$d = %5$d, així que toca %5$d.</string>
+    <string name="tut_mc_tap_title">El primer toc és la teva resposta</string>
+    <string name="tut_mc_tap_body">No hi ha botó Comprova: la resposta que toques és definitiva, així que assegura\'t abans. La resposta correcta es posa verda amb un tic, la incorrecta es posa vermella amb una creu, i llavors arriba la següent pregunta.</string>
+    <string name="tut_mc_right_example">Resposta correcta</string>
+    <string name="tut_mc_wrong_example">Resposta incorrecta</string>
+    <string name="tut_mc_score_title">Temporitzador, pista i puntuació</string>
+    <string name="tut_mc_score_body">Cada pregunta té un temporitzador de %1$d segons. Una resposta correcta dóna %2$d punts al nivell Fàcil, %3$d al Mitjà i %4$d al Difícil, més un bonus de velocitat (el més gran si respons dins de %5$d segons, cap després de %6$d) i un bonus de ratxa a partir de %7$d respostes correctes seguides. Una resposta incorrecta no dóna punts i trenca la ratxa. La pista mostra una pista gratis. Exemple: una resposta correcta al nivell Fàcil després de %8$d segons dóna %9$d punts.</string>
 </resources>

@@ -39,4 +39,29 @@
     <string name="tut_crowns_s4_body">Zona portocalie se află în întregime pe rândul de sus, deci coroana de pe rândul de sus trebuie să fie portocalie. După fiecare coroană, marchează X pe rândul ei, pe coloana ei, pe culoarea ei și pe pătratele din jur. Apoi caută un rând, o coloană sau o culoare cu un singur pătrat rămas.</string>
     <string name="tut_crowns_s5_title">Indicii și scor</string>
     <string name="tut_crowns_s5_body">Indiciu pune o coroană corectă sau scoate una greșită. Primești %1$d puncte pentru fiecare rând al tablei, minus %2$d pentru fiecare indiciu. O tablă %3$d×%3$d rezolvată fără indicii face %4$d puncte și câștigă 3 stele.</string>
+    <string name="tut_math_s1_title">O problemă de matematică, patru răspunsuri</string>
+    <string name="tut_math_s1_body">Fiecare întrebare este o problemă de matematică cu patru răspunsuri posibile, dintre care doar unul este corect. Ușor folosește sume cu numere întregi și probleme scurte; Mediu adaugă fracții, zecimale și algebră simplă; Greu include ecuații, geometrie și statistică.</string>
+    <string name="tut_math_question">Cât fac %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Rezolvă mai întâi</string>
+    <string name="tut_math_s2_body">Rezolvă înainte să te uiți la răspunsuri: adună zecile (%1$d), apoi unitățile (%2$d) și pune-le împreună. Răspunsul este %3$s, deci atinge %3$s.</string>
+    <string name="tut_trivia_s1_title">Testează ce știi</string>
+    <string name="tut_trivia_s1_body">Fiecare întrebare este de cultură generală despre istorie, știință, geografie, cărți și altele, cu patru răspunsuri posibile. Nivelurile mai grele întreabă despre fapte mai puțin cunoscute.</string>
+    <string name="tut_trivia_question">Care este cea mai mare planetă din sistemul nostru solar?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Pământ</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Elimină răspunsurile greșite</string>
+    <string name="tut_trivia_s2_body">Nu ești sigur? Taie ce știi că este greșit. Pământul este mult prea mic, iar Neptun este mai mic decât Saturn. Saturn este uriaș, dar Jupiter este și mai mare, deci atinge Jupiter. Încă ești blocat? Dacă da, butonul Indiciu îți arată o sugestie, de exemplu: această planetă este cunoscută pentru Marea Pată Roșie.</string>
+    <string name="tut_story_s1_title">Citește toată povestea</string>
+    <string name="tut_story_s1_body">Fiecare întrebare este o poveste scurtă cu un puzzle la final și patru răspunsuri posibile. Tot ce ai nevoie se află în poveste, așa că citește fiecare rând înainte să te uiți la răspunsuri.</string>
+    <string name="tut_story_question">Mia are %1$d autocolante. Îi dă %2$d prietenei sale Leo, apoi cumpără de două ori mai multe decât a dat. Câte autocolante are Mia acum?</string>
+    <string name="tut_story_s2_title">Urmărește indiciile în ordine</string>
+    <string name="tut_story_s2_body">Ia câte o propoziție pe rând. După ce dă câteva: %1$d − %2$d = %3$d. De două ori mai multe decât a dat este %4$d. Apoi %3$d + %4$d = %5$d, deci atinge %5$d.</string>
+    <string name="tut_mc_tap_title">Prima atingere este răspunsul tău</string>
+    <string name="tut_mc_tap_body">Nu există buton Verifică: răspunsul pe care îl atingi este final, așa că asigură-te mai întâi. Un răspuns corect devine verde cu bifă, unul greșit devine roșu cu cruciuliță, apoi urmează următoarea întrebare.</string>
+    <string name="tut_mc_right_example">Răspuns corect</string>
+    <string name="tut_mc_wrong_example">Răspuns greșit</string>
+    <string name="tut_mc_score_title">Cronometru, indiciu și scor</string>
+    <string name="tut_mc_score_body">Fiecare întrebare are un cronometru de %1$d secunde. Un răspuns corect aduce %2$d puncte la Ușor, %3$d la Mediu și %4$d la Greu, plus un bonus de viteză (cel mai mare în %5$d secunde, niciunul după %6$d) și un bonus de serie de la %7$d răspunsuri corecte la rând. Un răspuns greșit nu aduce puncte și îți întrerupe seria. Butonul Indiciu arată gratuit o sugestie. Exemplu: un răspuns corect la Ușor după %8$d secunde aduce %9$d puncte.</string>
 </resources>

@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Наранџаста област се налази у целости у горњем реду, па круна у горњем реду мора бити наранџаста. После сваке круне означи X у њеном реду, колони, боји и пољима око ње. Затим тражи ред, колону или боју у којој је остало само једно поље.</string>
     <string name="tut_crowns_s5_title">Савети и бодови</string>
     <string name="tut_crowns_s5_body">Савет поставља тачну круну или уклања погрешну. За сваки ред табле добијаш %1$d бодова, а за сваки савет се одузима %2$d. Табла %3$d×%3$d решена без савета доноси %4$d бодова и 3 звездице.</string>
+    <string name="tut_math_s1_title">Matematički zadatak, četiri odgovora</string>
+    <string name="tut_math_s1_body">Svako pitanje je matematički zadatak sa četiri moguća odgovora, a samo je jedan tačan. Na nivou Lako koriste se celi brojevi i kratki tekstualni zadaci; Srednje dodaje razlomke, decimalne brojeve i jednostavnu algebru; Teško uključuje jednačine, geometriju i statistiku.</string>
+    <string name="tut_math_question">Koliko je %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Prvo izračunaj</string>
+    <string name="tut_math_s2_body">Reši zadatak pre nego što pogledaš odgovore: saberi desetice (%1$d), zatim jedinice (%2$d) i spoji ih. Odgovor je %3$s, zato dodirni %3$s.</string>
+    <string name="tut_trivia_s1_title">Proveri šta znaš</string>
+    <string name="tut_trivia_s1_body">Svako pitanje je iz opšteg znanja o istoriji, nauci, geografiji, knjigama i još mnogo čemu, sa četiri moguća odgovora. Teži nivoi pitaju o manje poznatim činjenicama.</string>
+    <string name="tut_trivia_question">Koja je najveća planeta u Sunčevom sistemu?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Zemlja</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Odbaci pogrešne odgovore</string>
+    <string name="tut_trivia_s2_body">Nisi siguran? Precrtaj ono što znaš da je pogrešno. Zemlja je previše mala, a Neptun je manji od Saturna. Saturn je ogroman, ali Jupiter je još veći, zato dodirni Jupiter. Još uvek ne znaš? Dugme Savet prikazuje nagoveštaj, na primer: Ova planeta je poznata po svojoj Velikoj crvenoj mrlji.</string>
+    <string name="tut_story_s1_title">Pročitaj celu priču</string>
+    <string name="tut_story_s1_body">Svako pitanje je kratka priča sa zagonetkom na kraju i četiri moguća odgovora. Sve što ti treba nalazi se u priči, zato pročitaj svaki red pre nego što pogledaš odgovore.</string>
+    <string name="tut_story_question">Mia ima %1$d nalepnica. Daje %2$d svom drugu Leu, pa kupuje dvostruko više od onoga što je dala. Koliko nalepnica sada ima Mia?</string>
+    <string name="tut_story_s2_title">Prati tragove redom</string>
+    <string name="tut_story_s2_body">Čitaj po jednu rečenicu. Nakon što je neke poklonila: %1$d − %2$d = %3$d. Dvostruko više od onoga što je dala je %4$d. Zatim %3$d + %4$d = %5$d, zato dodirni %5$d.</string>
+    <string name="tut_mc_tap_title">Prvi dodir je tvoj odgovor</string>
+    <string name="tut_mc_tap_body">Nema dugmeta Proveri: odgovor koji dodirneš je konačan, zato budi siguran pre nego što dodirneš. Tačan odgovor postaje zelen sa znakom za potvrdu, pogrešan postaje crven sa krstićem, i zatim dolazi sledeće pitanje.</string>
+    <string name="tut_mc_right_example">Tačan odgovor</string>
+    <string name="tut_mc_wrong_example">Pogrešan odgovor</string>
+    <string name="tut_mc_score_title">Tajmer, savet i rezultat</string>
+    <string name="tut_mc_score_body">Svako pitanje ima tajmer od %1$d sekundi. Tačan odgovor donosi %2$d poena na nivou Lako, %3$d na nivou Srednje i %4$d na nivou Teško, plus bonus za brzinu (najveći u roku od %5$d sekundi, nikakav posle %6$d sekundi) i bonus za niz od %7$d tačnih odgovora zaredom. Pogrešan odgovor ne donosi poene i prekida niz. Savet prikazuje nagoveštaj besplatno. Primer: tačan odgovor na nivou Lako posle %8$d sekundi donosi %9$d poena.</string>
 </resources>

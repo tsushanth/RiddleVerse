@@ -40,4 +40,29 @@
     <string name="tut_crowns_s4_body">Det oransje området ligger helt i øverste rad, så kronen i øverste rad må være oransje. Etter hver krone setter du X på raden, kolonnen, fargen og rutene rundt den. Se deretter etter en rad, kolonne eller farge med bare én rute igjen.</string>
     <string name="tut_crowns_s5_title">Hint og poeng</string>
     <string name="tut_crowns_s5_body">Hint plasserer en riktig krone, eller fjerner en feil. Du får %1$d poeng for hver rad på brettet, minus %2$d for hvert hint. Et %3$d×%3$d-brett løst uten hint gir %4$d poeng og 3 stjerner.</string>
+    <string name="tut_math_s1_title">Et matteproblem, fire svar</string>
+    <string name="tut_math_s1_body">Hvert spørsmål er et matteproblem med fire mulige svar, og bare ett er riktig. Lett bruker heltallsregning og korte tekstoppgaver. Middels legger til brøker, desimaltall og enkel algebra. Vanskelig har likninger, geometri og statistikk.</string>
+    <string name="tut_math_question">Hva er %1$d + %2$d?</string>
+    <string name="tut_math_s2_title">Regn ut først</string>
+    <string name="tut_math_s2_body">Løs den før du ser på svarene: legg sammen tierne (%1$d), så enerne (%2$d), og sett dem sammen. Svaret er %3$s, så trykk på %3$s.</string>
+    <string name="tut_trivia_s1_title">Test det du kan</string>
+    <string name="tut_trivia_s1_body">Hvert spørsmål er en allmennkunnskapsoppgave om historie, naturvitenskap, geografi, bøker og mer, med fire mulige svar. Vanskeligere nivåer spør om mindre kjente fakta.</string>
+    <string name="tut_trivia_question">Hva er den største planeten i solsystemet vårt?</string>
+    <string name="tut_trivia_opt_jupiter">Jupiter</string>
+    <string name="tut_trivia_opt_saturn">Saturn</string>
+    <string name="tut_trivia_opt_earth">Jorden</string>
+    <string name="tut_trivia_opt_neptune">Neptun</string>
+    <string name="tut_trivia_s2_title">Stryk feil svar</string>
+    <string name="tut_trivia_s2_body">Usikker? Stryk over det du vet er feil. Jorden er alt for liten, og Neptun er mindre enn Saturn. Saturn er enorm, men Jupiter er enda større, så trykk på Jupiter. Fortsatt usikker? Hint viser en ledetråd, for eksempel: Denne planeten er kjent for sin store røde flekk.</string>
+    <string name="tut_story_s1_title">Les hele historien</string>
+    <string name="tut_story_s1_body">Hvert spørsmål er en kort historie med en gåte til slutt og fire mulige svar. Alt du trenger står i historien, så les hver linje før du ser på svarene.</string>
+    <string name="tut_story_question">Mia har %1$d klistremerker. Hun gir %2$d til vennen sin Leo, og kjøper deretter dobbelt så mange som hun ga bort. Hvor mange klistremerker har Mia nå?</string>
+    <string name="tut_story_s2_title">Følg ledetrådene i rekkefølge</string>
+    <string name="tut_story_s2_body">Ta én setning om gangen. Etter at hun har gitt bort noen: %1$d − %2$d = %3$d. Dobbelt så mange som hun ga bort er %4$d. Så er %3$d + %4$d = %5$d, så trykk på %5$d.</string>
+    <string name="tut_mc_tap_title">Ditt første trykk er svaret ditt</string>
+    <string name="tut_mc_tap_body">Det finnes ingen Sjekk-knapp: svaret du trykker på er endelig, så vær sikker først. Et riktig svar blir grønt med en hake, et feil svar blir rødt med et kryss, og så kommer neste spørsmål.</string>
+    <string name="tut_mc_right_example">Riktig svar</string>
+    <string name="tut_mc_wrong_example">Feil svar</string>
+    <string name="tut_mc_score_title">Tidtaker, hint og poeng</string>
+    <string name="tut_mc_score_body">Hvert spørsmål har en tidtaker på %1$d sekunder. Et riktig svar gir %2$d poeng på Lett, %3$d på Middels og %4$d på Vanskelig, pluss en fartsbonus (størst innen %5$d sekunder, ingen etter %6$d) og en seriebonus fra %7$d riktige svar på rad. Et feil svar gir ingen poeng og avslutter serien din. Hint viser en ledetråd gratis. Eksempel: et riktig svar på Lett etter %8$d sekunder gir %9$d poeng.</string>
 </resources>
