@@ -30,10 +30,13 @@
 # and they live in the app's root package next to UI code. So keep the field names
 # (and no-arg constructors) of the app's own classes; classes and methods are still
 # renamed and shrunk. TypeToken needs generic signatures.
+# Keep every constructor, not only no-arg ones: a model that Gson alone creates (PuzzleData has
+# no no-arg constructor and no `PuzzleData(...)` call) is otherwise made abstract by R8, and Gson
+# then throws "Abstract classes can't be instantiated" (custom puzzles failed to open).
 -keepattributes Signature, InnerClasses, EnclosingMethod, *Annotation*
 -keepclassmembers class com.kreativekoala.riddleverse.** {
     !static !transient <fields>;
-    <init>();
+    <init>(...);
 }
 -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
 -keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
