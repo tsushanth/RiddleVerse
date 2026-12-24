@@ -67,6 +67,13 @@ object StepTutorialKeys {
         GridGame.SUDOKU.key to 2,
         SpatialPuzzles.PIXEL_LOGIC to 2,
         Batch3Tutorials.COLOR_MATCH to 2,
+        // Batch 4: the next six by Android starts (puzzle_events).
+        SpatialPuzzles.TUBE_TINT to 2,
+        Batch4Tutorials.NUMBER_SEQUENCE to 2,
+        GridGame.SIGN_GRID.key to 2,
+        SpatialPuzzles.CONDUIT to 2,
+        Batch4Tutorials.DUAL_CARD to 2,
+        Batch4Tutorials.REAL_OR_AI to 2,
     )
 
     /** The game key a step tutorial is registered under, or null. Accepts catalog keys in any case. */
@@ -116,6 +123,12 @@ fun stepTutorialFor(type: String?): StepTutorial? = when (StepTutorialKeys.keyFo
     GridGame.SUDOKU.key -> sudokuTutorial()
     SpatialPuzzles.PIXEL_LOGIC -> pixelLogicTutorial()
     Batch3Tutorials.COLOR_MATCH -> colorMatchTutorial()
+    SpatialPuzzles.TUBE_TINT -> tubeTintTutorial()
+    Batch4Tutorials.NUMBER_SEQUENCE -> numberSequenceTutorial()
+    GridGame.SIGN_GRID.key -> signGridTutorial()
+    SpatialPuzzles.CONDUIT -> conduitTutorial()
+    Batch4Tutorials.DUAL_CARD -> dualCardTutorial()
+    Batch4Tutorials.REAL_OR_AI -> realOrAiTutorial()
     else -> null
 }
 
@@ -258,6 +271,16 @@ fun TutorialHelpButton() {
             tint = MaterialTheme.colorScheme.onSurface
         )
     }
+}
+
+/**
+ * The step tutorial's "?" for shared compact HUDs (GroupECompactHud, AdaptiveCompactHud). Draws only for games with a
+ * step tutorial: other games get their "?" from [PuzzleHelpGate] (its [HelpHost] is set), so they keep a single one.
+ */
+@Composable
+fun StepOnlyHelpButton() {
+    if (LocalHelpHost.current != null) return
+    TutorialHelpButton()
 }
 
 /**

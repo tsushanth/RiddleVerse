@@ -408,29 +408,8 @@ fun WhichIsRealScreen(
     }
 
     // Calculate score
-    fun calculateScore(correct: Boolean, timeSpent: Long, providedReasoning: Boolean): Int {
-        if (!correct) return 0
-
-        val baseScore = when (difficulty.lowercase()) {
-            "easy" -> 100
-            "medium" -> 150
-            "hard" -> 200
-            else -> 150
-        }
-
-        // Speed bonus (faster = higher score)
-        val timeBonus = when {
-            timeSpent <= 15000 -> (baseScore * 0.4f).toInt()
-            timeSpent <= 30000 -> (baseScore * 0.2f).toInt()
-            timeSpent <= 60000 -> (baseScore * 0.1f).toInt()
-            else -> 0
-        }
-
-        // Reasoning bonus
-        val reasoningBonus = if (providedReasoning) (baseScore * 0.2f).toInt() else 0
-
-        return baseScore + timeBonus + reasoningBonus
-    }
+    fun calculateScore(correct: Boolean, timeSpent: Long, providedReasoning: Boolean): Int =
+        RealOrAiScoring.score(difficulty, correct, timeSpent, providedReasoning)
 
     // Handle answer submission
     fun submitAnswer(selectedPosition: String) {
@@ -790,16 +769,43 @@ fun TopBar(
             }
         }
 
-        IconButton(
-            onClick = onShowClues,
-            modifier = Modifier.size(40.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Help,
-                contentDescription = "Expert Clues",
-                tint = RvInk
-            )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            // A bulb, not a "?": the "?" is the step tutorial's (one help entry per game).
+            IconButton(
+                onClick = onShowClues,
+                modifier = Modifier.size(40.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Lightbulb,
+                    contentDescription = "Expert Clues",
+                    tint = RvInk
+                )
+            }
+            TutorialHelpButton()
         }
+    }
+}
+
+/** Real or AI scoring, pure so the step tutorial's worked example can be checked in tests. */
+object RealOrAiScoring {
+    fun base(difficulty: String): Int = when (difficulty.lowercase()) {
+        "easy" -> 100
+        "medium" -> 150
+        "hard" -> 200
+        else -> 150
+    }
+
+    fun score(difficulty: String, correct: Boolean, timeSpentMs: Long, providedReasoning: Boolean): Int {
+        if (!correct) return 0
+        val baseScore = base(difficulty)
+        val timeBonus = when {
+            timeSpentMs <= 15000 -> (baseScore * 0.4f).toInt()
+            timeSpentMs <= 30000 -> (baseScore * 0.2f).toInt()
+            timeSpentMs <= 60000 -> (baseScore * 0.1f).toInt()
+            else -> 0
+        }
+        val reasoningBonus = if (providedReasoning) (baseScore * 0.2f).toInt() else 0
+        return baseScore + timeBonus + reasoningBonus
     }
 }
 

@@ -757,6 +757,7 @@ internal fun AdaptiveCompactHud(
                     Icon(Icons.Default.Pause, contentDescription = null, tint = RvInk)
                 }
             }
+            StepOnlyHelpButton() // step tutorial "?" (Dual Card)
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     text = "${stringResource(R.string.level_label)} ${level.level}",
