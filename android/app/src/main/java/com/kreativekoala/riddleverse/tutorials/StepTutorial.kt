@@ -60,6 +60,13 @@ object StepTutorialKeys {
         WordPuzzleRegistry.WORD_GUESS to 2,
         WordPuzzleRegistry.LETTER_BALLOONS to 2,
         TrailGame.TYPE to 2,
+        // Batch 3: the most-played games that still had a one-card tutorial (Android starts, puzzle_events).
+        Batch3Tutorials.ANAGRAM to 2,
+        Batch3Tutorials.WORD_PREFIX to 2,
+        RiddlePack.TYPE to 2,
+        GridGame.SUDOKU.key to 2,
+        SpatialPuzzles.PIXEL_LOGIC to 2,
+        Batch3Tutorials.COLOR_MATCH to 2,
     )
 
     /** The game key a step tutorial is registered under, or null. Accepts catalog keys in any case. */
@@ -103,6 +110,12 @@ fun stepTutorialFor(type: String?): StepTutorial? = when (StepTutorialKeys.keyFo
     WordPuzzleRegistry.WORD_GUESS -> wordGuessTutorial()
     WordPuzzleRegistry.LETTER_BALLOONS -> letterBalloonsTutorial()
     TrailGame.TYPE -> trailTutorial()
+    Batch3Tutorials.ANAGRAM -> anagramTutorial()
+    Batch3Tutorials.WORD_PREFIX -> wordPrefixTutorial()
+    RiddlePack.TYPE -> riddlesTutorial()
+    GridGame.SUDOKU.key -> sudokuTutorial()
+    SpatialPuzzles.PIXEL_LOGIC -> pixelLogicTutorial()
+    Batch3Tutorials.COLOR_MATCH -> colorMatchTutorial()
     else -> null
 }
 
@@ -250,10 +263,10 @@ fun TutorialHelpButton() {
 /**
  * Wraps a game screen. For games with a step tutorial: shows it before the game the first time (unless the start
  * screen or the daily already showed it), and lets the header "?" open it again without losing the game in progress.
- * Other games pass straight through.
+ * Other games pass straight through. [isStarter]: the first-run starter puzzle (no automatic tutorial, the "?" still works).
  */
 @Composable
-fun StepTutorialGate(type: String?, isDaily: Boolean = false, content: @Composable () -> Unit) {
+fun StepTutorialGate(type: String?, isDaily: Boolean = false, isStarter: Boolean = false, content: @Composable () -> Unit) {
     val key = StepTutorialKeys.keyFor(type)
     if (key == null) {
         when (PuzzleHelp.entry(type)) {
@@ -267,7 +280,9 @@ fun StepTutorialGate(type: String?, isDaily: Boolean = false, content: @Composab
     val prefs = remember { TutorialPreferences(context) }
     // First open: the tutorial alone, so the game (and any timer in it) starts only after it. From the "?" later: over
     // the game, which stays composed so nothing in progress is lost.
-    var firstOpen by rememberSaveable(key) { mutableStateOf(!prefs.hasSeenTutorial(key)) }
+    // The first-run starter Sudoku explains itself in one line on the board (StarterInstruction), so the tutorial is not
+    // put in front of a new player's very first puzzle; it stays unseen and shows on their first real Sudoku.
+    var firstOpen by rememberSaveable(key) { mutableStateOf(!isStarter && !prefs.hasSeenTutorial(key)) }
     var helpOpen by rememberSaveable(key) { mutableStateOf(false) }
     LaunchedEffect(key) {
         if (firstOpen) trackTutorial("tutorial_started", key, mapOf("source" to "in_game_first_open"))

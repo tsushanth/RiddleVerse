@@ -74,7 +74,8 @@ object AiSolveVideos {
         val t = puzzleType?.trim()?.lowercase().orEmpty()
         if (t.isEmpty()) return null
         val map = videos
-        return map[t] ?: map[TutorialRegistry.dispatchKey(t)]
+        // The older tutorial key too (anagram -> jumbleinput): step tutorials changed the dispatch key of some games.
+        return map[t] ?: map[TutorialRegistry.dispatchKey(t)] ?: TutorialRegistry.ALIASES[t]?.let { map[it] }
     }
 
     /** Parses the JSON map, keeping only allowed YouTube URLs. Bad JSON gives an empty map. */

@@ -634,8 +634,18 @@ fun calculateUnifiedAdaptiveScore(
  */
 @Composable
 private fun HeaderHelpButtons() {
-    val host = LocalHelpHost.current ?: return
     val help = LocalTutorialHelp.current ?: return
+    // Games with a step tutorial (Color Shape Match) have no PuzzleHelpGate host: StepTutorialGate provides the help.
+    val host = LocalHelpHost.current
+    if (host == null) {
+        IconButton(onClick = help, modifier = Modifier.size(48.dp).background(RvSurface, CircleShape)) {
+            Icon(
+                Icons.AutoMirrored.Filled.HelpOutline, contentDescription = stringResource(R.string.how_to_play),
+                tint = RvInk, modifier = Modifier.size(22.dp)
+            )
+        }
+        return
+    }
     DisposableEffect(host) {
         host.headerClaimed = true
         onDispose { host.headerClaimed = false }
