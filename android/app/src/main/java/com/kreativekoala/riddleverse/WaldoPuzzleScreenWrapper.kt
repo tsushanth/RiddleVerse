@@ -670,6 +670,8 @@ fun WaldoZoomableImageView(
     var scale by remember { mutableStateOf(1f) }
     var offsetX by remember { mutableStateOf(0f) }
     var offsetY by remember { mutableStateOf(0f) }
+    // The loaded bitmap's own size beats the stated imageWidth/imageHeight (which default to 1024x1024 when absent).
+    val painter = rememberAsyncImagePainter(puzzleData.imageUrl)
 
     val transformState = rememberTransformableState { zoomChange, panChange, _ ->
         val newScale = (scale * zoomChange).coerceIn(1f, 5f)
@@ -704,7 +706,7 @@ fun WaldoZoomableImageView(
     ) {
         // Base image
         Image(
-            painter = rememberAsyncImagePainter(puzzleData.imageUrl),
+            painter = painter,
             contentDescription = "Enhanced Waldo puzzle image",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit
@@ -713,7 +715,7 @@ fun WaldoZoomableImageView(
         // Found objects markers with enhanced positioning
         if (puzzleData.gameSettings.highlightFound) {
             foundObjects.forEach { found ->
-                val actualImageBounds = calculateActualImageBounds(imageSize, puzzleData)
+                val actualImageBounds = calculateActualImageBounds(imageSize, puzzleData, painter.intrinsicSize)
 
                 val markerX = actualImageBounds.left + found.x
                 val markerY = actualImageBounds.top + found.y
@@ -741,7 +743,7 @@ fun WaldoZoomableImageView(
         // Enhanced hint marker with dual positioning
         showHint?.let { hint ->
             if (imageSize != IntSize.Zero) {
-                val actualImageBounds = calculateActualImageBounds(imageSize, puzzleData)
+                val actualImageBounds = calculateActualImageBounds(imageSize, puzzleData, painter.intrinsicSize)
 
                 // Use percentage coordinates if available, otherwise fall back to grid
                 val (hintX, hintY) = if (hint.xPercent != null && hint.yPercent != null) {
@@ -810,7 +812,7 @@ fun WaldoZoomableImageView(
                         val adjustedX = (rawTap.x - offsetX) / scale
                         val adjustedY = (rawTap.y - offsetY) / scale
 
-                        val actualImageBounds = calculateActualImageBounds(imageSize, puzzleData)
+                        val actualImageBounds = calculateActualImageBounds(imageSize, puzzleData, painter.intrinsicSize)
 
                         // Only process clicks within the actual image bounds
                         if (adjustedX >= actualImageBounds.left &&
@@ -1209,28 +1211,15 @@ private fun calculateWaldoScore(
 
 private fun calculateActualImageBounds(
     containerSize: IntSize,
-    puzzleData: WaldoPuzzleData
+    puzzleData: WaldoPuzzleData,
+    intrinsic: androidx.compose.ui.geometry.Size = androidx.compose.ui.geometry.Size.Unspecified
 ): androidx.compose.ui.geometry.Rect {
-    val imageAspectRatio = puzzleData.imageWidth.toFloat() / puzzleData.imageHeight.toFloat()
-    val containerAspectRatio = containerSize.width.toFloat() / containerSize.height.toFloat()
-
-    return if (imageAspectRatio > containerAspectRatio) {
-        // Image is wider - use full width, calculate height
-        val actualHeight = containerSize.width / imageAspectRatio
-        val yOffset = (containerSize.height - actualHeight) / 2
-        androidx.compose.ui.geometry.Rect(
-            offset = androidx.compose.ui.geometry.Offset(0f, yOffset),
-            size = androidx.compose.ui.geometry.Size(containerSize.width.toFloat(), actualHeight)
-        )
-    } else {
-        // Image is taller - use full height, calculate width
-        val actualWidth = containerSize.height * imageAspectRatio
-        val xOffset = (containerSize.width - actualWidth) / 2
-        androidx.compose.ui.geometry.Rect(
-            offset = androidx.compose.ui.geometry.Offset(xOffset, 0f),
-            size = androidx.compose.ui.geometry.Size(actualWidth, containerSize.height.toFloat())
-        )
-    }
+    // ContentScale.Fit placement of the picture inside the box (ImageFit); bitmap size first, then the stated size
+    val fit = fitRectFor(containerSize, intrinsic, puzzleData.imageWidth, puzzleData.imageHeight)
+    return androidx.compose.ui.geometry.Rect(
+        offset = androidx.compose.ui.geometry.Offset(fit.left, fit.top),
+        size = androidx.compose.ui.geometry.Size(fit.width, fit.height)
+    )
 }
 
 private fun convertPercentageToPixel(
