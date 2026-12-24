@@ -685,7 +685,7 @@ fun GameCreationScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                             if (readyGameId != null) {
                                 Button(
-                                    onClick = { ChromeGameLauncher.launchGame(context, readyGameId, FirebaseAuth.getInstance().currentUser?.uid) },
+                                    onClick = { ChromeGameLauncher.launchGame(context, readyGameId, FirebaseReady.currentUser()?.uid) },
                                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                 ) { Text(stringResource(R.string.play), maxLines = 1) }
                             }
@@ -922,9 +922,9 @@ private suspend fun saveGame(title: String, bundle: String, prompt: String) {
             val json = JSONObject().apply {
                 put("title", title)
                 put("bundle", bundle)
-                put("creatorId", FirebaseAuth.getInstance().currentUser?.uid ?: "anonymous")
-                put("creatorName", FirebaseAuth.getInstance().currentUser?.displayName
-                    ?: FirebaseAuth.getInstance().currentUser?.email?.substringBefore("@")
+                put("creatorId", FirebaseReady.currentUser()?.uid ?: "anonymous")
+                put("creatorName", FirebaseReady.currentUser()?.displayName
+                    ?: FirebaseReady.currentUser()?.email?.substringBefore("@")
                     ?: "Anonymous")
                 put("initialPrompt", prompt)
             }

@@ -54,8 +54,7 @@ class OnceInit(private val name: String, private val block: () -> Unit) {
  *  - user-initiated work (paywall shown, rating moment, purchase) calls `ensure*`, which runs the init inline if the
  *    background thread has not reached it yet, so first use can never crash or be lost.
  *
- * Firebase itself is NOT moved: FirebaseInitProvider already initialises the default FirebaseApp before
- * `Application.onCreate`, and the explicit `FirebaseApp.initializeApp` call that stays on main is a no-op after that.
+ * Firebase is initialised here too, as the first task (see [FirebaseReady]); FirebaseInitProvider is removed from the manifest.
  */
 object AppStartup {
     private const val TAG = "AppStartup"
@@ -94,12 +93,10 @@ object AppStartup {
             tikTok.ensure()
             // The first screen reads this on the main thread (MainActivity.navigateToDefaultScreen).
             safely("prefs guest_state") { application.getSharedPreferences("guest_state", 0).all }
-            // Main will touch FirebaseAuth in the first screen (signed-in check): build it here, in parallel with the
-            // activity start, instead of on the main thread.
-            safely("FirebaseAuth warm-up") { com.google.firebase.auth.FirebaseAuth.getInstance() }
+            // FirebaseReady's init ran before this task (it is queued first on this executor), so auth is ready or never will be.
             // Runs now if signed in, and again after a sign-in: sends purchases the server has not credited yet.
             safely("purchase sync") {
-                com.google.firebase.auth.FirebaseAuth.getInstance().addAuthStateListener { PlayPurchaseSync.sync(application) }
+                FirebaseReady.authIfReady()?.addAuthStateListener { PlayPurchaseSync.sync(application) }
             }
             ratingKit.ensure()
             experimentManager.ensure()

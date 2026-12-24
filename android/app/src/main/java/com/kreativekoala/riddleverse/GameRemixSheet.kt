@@ -67,8 +67,8 @@ fun GameRemixSheet(
 
     val displayName = PuzzleTypeNames.display(context, puzzleType)
 
-    val currentUserName = FirebaseAuth.getInstance().currentUser?.displayName
-        ?: FirebaseAuth.getInstance().currentUser?.email?.substringBefore("@")
+    val currentUserName = FirebaseReady.currentUser()?.displayName
+        ?: FirebaseReady.currentUser()?.email?.substringBefore("@")
         ?: stringResource(R.string.browse_remix_default_player)
     val defaultGameTitle = stringResource(R.string.browse_remix_default_title, displayName, currentUserName)
     val myGameTitle = stringResource(R.string.browse_remix_my_game_title, displayName)

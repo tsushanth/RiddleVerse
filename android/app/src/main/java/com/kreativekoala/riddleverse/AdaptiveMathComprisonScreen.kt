@@ -725,7 +725,7 @@ fun AdaptiveMathComparisonPuzzleScreen(
     var showAdaptationNotification by remember { mutableStateOf(false) }
 
     // ✅ NEW: Competitive ranking state
-    val currentUser = FirebaseAuth.getInstance().currentUser
+    val currentUser = FirebaseReady.currentUser()
     var competitiveInsight by remember { mutableStateOf<CompetitiveRankingManager.CompetitiveInsight?>(null) }
 
     LaunchedEffect(currentDifficultyLevel) {

@@ -125,6 +125,9 @@ object FirestoreGate {
 
     private val breaker = FirestoreBreaker()
 
+    /** Firebase may be slow to start or never start (FirebaseReady): until Firestore is set up, every call is skipped. */
+    @Volatile internal var firestoreAvailable: () -> Boolean = { FirebaseReady.isFirestoreReady() }
+
     /** Skipped Firestore work since launch, for the log only. */
     @Volatile var skipped = 0
         private set
@@ -132,10 +135,11 @@ object FirestoreGate {
     fun isOpen(): Boolean = breaker.isOpen
 
     @androidx.annotation.VisibleForTesting
-    internal fun resetForTests() { breaker.success(); skipped = 0 }
+    internal fun resetForTests(available: Boolean = true) { breaker.success(); skipped = 0; firestoreAvailable = { available } }
 
     /** For fire-and-forget writes and optional reads: false means skip it (breaker open). */
     fun allows(): Boolean {
+        if (!firestoreAvailable()) { skipped += 1; return false }
         val ok = breaker.allows()
         if (!ok) skipped += 1
         return ok

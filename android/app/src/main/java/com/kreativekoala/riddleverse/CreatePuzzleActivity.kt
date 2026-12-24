@@ -1344,7 +1344,7 @@ class CreatePuzzleActivity : AppCompatActivity() {
         }
 
         val selectedFormat = selectedFormat()
-        val fbUser = FirebaseAuth.getInstance().currentUser
+        val fbUser = FirebaseReady.currentUser()
         // Anonymous users have an EMPTY (not null) display name; the server rejects an empty userId with 400, which
         // this screen used to hide. Fall back to the Firebase uid, then to "guest_user".
         val userId = fbUser?.displayName?.takeIf { it.isNotBlank() }

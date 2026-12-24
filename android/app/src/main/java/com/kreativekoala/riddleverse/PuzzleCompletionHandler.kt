@@ -42,7 +42,7 @@ class PuzzleCompletionHandler(
             val activity = context as? PuzzleActivity
             val sourceGroupId = activity?.intent?.getStringExtra("sourceGroupId")
             val puzzleType = viewModel.getCurrentPuzzle()?.puzzleType ?: activity?.intent?.getStringExtra("puzzleType")
-            val userId = FirebaseAuth.getInstance().currentUser?.email ?: ""
+            val userId = FirebaseReady.currentUser()?.email ?: ""
             val currentScore = if (score > 0) score else viewModel.getCurrentScore()
 
             if (sourceGroupId != null && puzzleType != null && userId.isNotEmpty()) {

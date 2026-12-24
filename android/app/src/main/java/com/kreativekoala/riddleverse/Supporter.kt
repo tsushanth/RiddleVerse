@@ -127,7 +127,7 @@ object Supporter {
         prefs(c).edit().putBoolean(K_IS, info.entitlements[ENTITLEMENT]?.isActive == true).apply()
     }
 
-    fun hasAccount(): Boolean = !isGuestProfile(FirebaseAuth.getInstance().currentUser)
+    fun hasAccount(): Boolean = !isGuestProfile(FirebaseReady.currentUser())
 
     fun shouldShow(c: Context, packageLoaded: Boolean): Boolean {
         val p = prefs(c)

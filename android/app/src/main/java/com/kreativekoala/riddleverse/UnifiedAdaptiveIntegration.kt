@@ -432,7 +432,7 @@ fun UnifiedSessionCompletionHandler(
     onResultsReady: (AdaptiveSessionResult) -> Unit
 ) {
     val context = LocalContext.current
-    val currentUser = FirebaseAuth.getInstance().currentUser
+    val currentUser = FirebaseReady.currentUser()
 
     LaunchedEffect(sessionScore) {
         // Always report back. The callback is what shows the result and moves on to the next puzzle, so skipping it

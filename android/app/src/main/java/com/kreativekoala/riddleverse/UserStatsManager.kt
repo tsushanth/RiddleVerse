@@ -32,7 +32,7 @@ class UserStatsManager private constructor(val context: Context) {
 
     // Get user ID for data separation
     private fun getUserId(): String {
-        return FirebaseAuth.getInstance().currentUser?.uid ?: "guest_user"
+        return FirebaseReady.currentUser()?.uid ?: "guest_user"
     }
 
     // ================================
@@ -362,7 +362,7 @@ class UserStatsManager private constructor(val context: Context) {
     }
 
     private fun getUserEmail(): String {
-        return FirebaseAuth.getInstance().currentUser?.email ?: "guest_user"
+        return FirebaseReady.currentUser()?.email ?: "guest_user"
     }
 
     fun getTodayCompletionCount(): Int {

@@ -29,9 +29,8 @@ object TelegramLinkManager {
 
     suspend fun redeem(code: String): Result = withContext(Dispatchers.IO) {
         try {
-            val auth = FirebaseAuth.getInstance()
-            // An ID token only when someone is signed in; failure to get one means "treat as signed out".
-            val idToken = try { auth.currentUser?.getIdToken(false)?.await()?.token } catch (_: Exception) { null }
+            // An ID token only when someone is signed in; failure to get one (or no Firebase) means "treat as signed out".
+            val idToken = try { FirebaseReady.currentUser()?.getIdToken(false)?.await()?.token } catch (_: Exception) { null }
             val body = JSONObject().put("code", code).toString().toRequestBody("application/json".toMediaType())
             val req = Request.Builder().url("${BuildConfig.API_BASE_URL}/api/telegram/link/redeem").post(body)
                 .apply { if (!idToken.isNullOrEmpty()) header("Authorization", "Bearer $idToken") }.build()
@@ -48,6 +47,7 @@ object TelegramLinkManager {
                     "signin" -> {
                         val token = json.optString("customToken")
                         if (token.isBlank()) return@withContext Result.Failed("no_token")
+                        val auth = FirebaseReady.auth() ?: return@withContext Result.Failed("firebase_unavailable")
                         val user = auth.signInWithCustomToken(token).await().user
                         if (user != null) Result.SignedIn else Result.Failed("sign_in_failed")
                     }

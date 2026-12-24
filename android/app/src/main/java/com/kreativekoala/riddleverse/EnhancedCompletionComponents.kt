@@ -580,7 +580,7 @@ fun EnhancedCompletionContentWithRanking(
     var isLoading by remember { mutableStateOf(true) }
 
     val context = LocalContext.current
-    val currentUser = FirebaseAuth.getInstance().currentUser
+    val currentUser = FirebaseReady.currentUser()
 
     // Load ranking data
     LaunchedEffect(sessionScore) {
@@ -1010,7 +1010,7 @@ fun IntegrateEnhancedCompletionFeatures(
     ) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
-    val currentUser = FirebaseAuth.getInstance().currentUser
+    val currentUser = FirebaseReady.currentUser()
 
     LaunchedEffect(sessionScore) {
         var rankingImprovement: CompetitiveRankingManager.RankingImprovement? = null

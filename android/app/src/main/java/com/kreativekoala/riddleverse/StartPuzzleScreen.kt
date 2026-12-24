@@ -126,7 +126,7 @@ class StartPuzzleActivity : AppCompatActivity() {
         val sourceGroupId = intent.getStringExtra("sourceGroupId")
         val sourceGroupName = intent.getStringExtra("sourceGroupName")
 
-        val currentUser = Firebase.auth.currentUser
+        val currentUser = FirebaseReady.currentUser()
 
         AnalyticsSessionManager.getInstance().logScreenViewIfNeeded("start_puzzle_screen")
 
@@ -344,7 +344,7 @@ fun handlePuzzleCompletion(
 ) {
     // Mark type as completed if user finished all 5 and came from a group
     if (completedCount >= 5 && sourceGroupId != null) {
-        val userId = FirebaseAuth.getInstance().currentUser?.email ?: ""
+        val userId = FirebaseReady.currentUser()?.email ?: ""
 
         // Mark the puzzle type as completed in local storage
         GroupCompletionManager.markTypeCompleted(
@@ -873,7 +873,7 @@ fun StartPuzzleScreen(
     }
 
     // Get user info
-    val currentUser = FirebaseAuth.getInstance().currentUser
+    val currentUser = FirebaseReady.currentUser()
     val actualUserName = currentUser?.displayName ?: userName
     val localScore = remember { UserScoreStore.load(context) }
 
@@ -2460,7 +2460,7 @@ private fun fetchFromAPIWithMediaCaching(
     limitManager: RegenerationLimitManager,
     mediaCache: MediaCacheManager
 ) {
-    val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$type?userId=${FirebaseAuth.getInstance().currentUser?.uid}&email=${FirebaseAuth.getInstance().currentUser?.email}&difficulty=$difficulty"
+    val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$type?userId=${FirebaseReady.currentUser()?.uid}&email=${FirebaseReady.currentUser()?.email}&difficulty=$difficulty"
 
     val request = Request.Builder().url(url).build()
     val client = ContentLanguage.newClient()

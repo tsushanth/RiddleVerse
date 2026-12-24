@@ -176,7 +176,7 @@ dependencies {
     implementation("org.json:json:20231013")
     implementation("com.airbnb.android:lottie-compose:6.1.0")
 
-    implementation("com.google.android.gms:play-services-auth:20.7.0")
+    implementation("com.google.android.gms:play-services-auth:21.3.0")
     // Play in-app updates (optional prompt behind a remote flag, see InAppUpdate.kt). Adds no permission.
     implementation("com.google.android.play:app-update:2.1.0")
 
