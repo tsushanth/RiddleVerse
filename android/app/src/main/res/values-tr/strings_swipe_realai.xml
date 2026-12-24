@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Her sembolü soldaki veya sağdaki eşleşen sembole doğru kaydır.</string>
+    <string name="ss_tutorial_tip">Yanlış kaydırma noktasını kırmızı yapar ve bir cana mal olur.</string>
+    <string name="ss_swipe_further">Daha fazla kaydır</string>
+    <string name="ss_times_up">Süre doldu</string>
+    <string name="ss_out_of_lives">Can kalmadı</string>
+    <string name="ss_sorted">%1$d/%2$d sıralandı</string>
+    <string name="roai_question">Hangisi gerçek fotoğraf?</string>
+    <string name="roai_bullet_pick">Gerçek fotoğraf olanı seç</string>
+    <string name="roai_bullet_learn">Uzmanların ipuçlarından öğren</string>
+    <string name="roai_bonus">Başkalarının öğrenmesine yardım et! Bunun neden gerçek fotoğraf olduğunu düşündün?</string>
+    <string name="roai_right">Ayrıntılara harika bir göz! Gerçek fotoğrafı seçtin.</string>
+    <string name="roai_miss">Gerçek fotoğraf %1$s idi.</string>
+    <string name="roai_image_a">Görsel A</string>
+    <string name="roai_image_b">Görsel B</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Повлечете го секој симбол кон соодветниот симбол лево или десно.</string>
+    <string name="ss_tutorial_tip">Погрешно повлекување ја обојува точката во црвено и чини еден живот.</string>
+    <string name="ss_swipe_further">Повлечете подалеку</string>
+    <string name="ss_times_up">Времето истече</string>
+    <string name="ss_out_of_lives">Нема повеќе животи</string>
+    <string name="ss_sorted">Подредени %1$d/%2$d</string>
+    <string name="roai_question">Која е вистинската фотографија?</string>
+    <string name="roai_bullet_pick">Изберете ја вистинската фотографија</string>
+    <string name="roai_bullet_learn">Учете од советите на експертите</string>
+    <string name="roai_bonus">Помогнете им на другите да учат! Зошто мислевте дека ова е вистинската фотографија?</string>
+    <string name="roai_right">Одлично око за детали! Ја избравте вистинската фотографија.</string>
+    <string name="roai_miss">Вистинската фотографија беше %1$s.</string>
+    <string name="roai_image_a">Слика A</string>
+    <string name="roai_image_b">Слика B</string>
+</resources>

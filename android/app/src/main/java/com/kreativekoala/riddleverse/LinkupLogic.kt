@@ -173,10 +173,14 @@ object LinkupGenerator {
 
     /** JSON the screen renders. A puzzle is consumed when it is generated, so leaving it unfinished does not replay it. */
     fun generateJson(context: Context, difficulty: String): String =
-        generateJson(LinkupBank.get(context), PrefsKeyValueStore(context), difficulty)
+        generateJson(LinkupBank.get(context), PrefsKeyValueStore(context), difficulty, starter = FirstGames.linkupStarter(difficulty))
 
-    fun generateJson(bank: LinkupBank, store: WordPuzzleKeyValueStore, difficulty: String): String {
-        if (LinkupEasy.isEasy(difficulty)) {
+    /**
+     * [starter] (Android 210): one of a player's first Medium/Hard boards. It is served from the Easy pool, so the letter-trick
+     * group is already solved and the groups left are plain ones; the difficulty label stays as picked.
+     */
+    fun generateJson(bank: LinkupBank, store: WordPuzzleKeyValueStore, difficulty: String, starter: Boolean = false): String {
+        if (LinkupEasy.isEasy(difficulty) || starter) {
             val pool = LinkupEasy.pool(bank)
             if (pool.isNotEmpty()) {
                 val progress = LinkupProgress(store, cursorKey = LinkupProgress.KEY_EASY_CURSOR)

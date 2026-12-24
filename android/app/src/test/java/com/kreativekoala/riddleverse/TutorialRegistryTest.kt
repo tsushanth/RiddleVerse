@@ -20,17 +20,17 @@ class TutorialRegistryTest {
 
     private val startScreenSource: String by lazy {
         val f = listOf(
-            "src/main/java/com/kreativekoala/riddleverse/StartPuzzleScreen.kt",
-            "android/app/src/main/java/com/kreativekoala/riddleverse/StartPuzzleScreen.kt",
+            "src/main/java/com/kreativekoala/riddleverse/PuzzleTutorial.kt",
+            "android/app/src/main/java/com/kreativekoala/riddleverse/PuzzleTutorial.kt",
         ).map { File(it) }.first { it.isFile }
         f.readText()
     }
 
-    /** The tutorial dispatch `when` in StartPuzzleScreen, as text. */
+    /** The tutorial dispatch `when` in PuzzleTutorial (shared by the start screen and the in-game help), as text. */
     private val dispatchRegion: String by lazy {
         val start = startScreenSource.indexOf("when (TutorialRegistry.dispatchKey(type))")
-        val end = startScreenSource.indexOf("// Existing analytics tracking", start)
-        assertTrue("tutorial dispatch not found in StartPuzzleScreen", start > 0 && end > start)
+        val end = startScreenSource.length
+        assertTrue("tutorial dispatch not found in PuzzleTutorial", start > 0 && end > start)
         startScreenSource.substring(start, end)
     }
 
@@ -100,7 +100,9 @@ class TutorialRegistryTest {
 
     @Test fun helpIconAndBannerUseTheRegistry() {
         // The "?" icon and the banner used to carry their own, shorter lists of games; both must ask the registry.
-        assertTrue(Regex("""TutorialRegistry\.hasTutorial\(type\) -> showTutorial = true""").findAll(startScreenSource).count() >= 2)
+        val startScreen = listOf("src/main/java/com/kreativekoala/riddleverse/StartPuzzleScreen.kt", "android/app/src/main/java/com/kreativekoala/riddleverse/StartPuzzleScreen.kt")
+            .map { File(it) }.first { it.isFile }.readText()
+        assertTrue(Regex("""TutorialRegistry\.hasTutorial\(type\) -> showTutorial = true""").findAll(startScreen).count() >= 2)
     }
 
     @Test fun dailyRotationGamesHaveTutorials() {

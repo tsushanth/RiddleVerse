@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Braukite kiekvieną simbolį link atitinkamo simbolio kairėje arba dešinėje.</string>
+    <string name="ss_tutorial_tip">Neteisingas braukimas nuspalvina tašką raudonai ir kainuoja vieną gyvybę.</string>
+    <string name="ss_swipe_further">Braukite toliau</string>
+    <string name="ss_times_up">Laikas baigėsi</string>
+    <string name="ss_out_of_lives">Gyvybių neliko</string>
+    <string name="ss_sorted">Surūšiuota %1$d/%2$d</string>
+    <string name="roai_question">Kuri nuotrauka tikra?</string>
+    <string name="roai_bullet_pick">Pasirinkite tą, kuri yra tikra nuotrauka</string>
+    <string name="roai_bullet_learn">Mokykitės iš ekspertų užuominų</string>
+    <string name="roai_bonus">Padėkite kitiems mokytis! Kodėl manėte, kad tai tikra nuotrauka?</string>
+    <string name="roai_right">Puiki akis detalėms! Pasirinkote tikrą nuotrauką.</string>
+    <string name="roai_miss">Tikra nuotrauka buvo %1$s.</string>
+    <string name="roai_image_a">Vaizdas A</string>
+    <string name="roai_image_b">Vaizdas B</string>
+</resources>

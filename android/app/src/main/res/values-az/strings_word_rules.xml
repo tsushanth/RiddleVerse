@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">7 hərfdən 4 və ya daha çox hərfli sözlər düzəlt. Hər sözdə mərkəzdəki hərf olmalıdır, hərfləri isə təkrar istifadə etmək olar. Tapmacanı həll etmək üçün hədəf rütbəyə çat. 7 hərfin hamısını istifadə edən söz bonus qazandırır.</string>
+    <string name="word_rules_linkup">16 söz 4 sözlük 4 qrup gizlədir. Ortaq əlaqəsi olan 4 sözə toxun, sonra Göndər düyməsini bas. 4 səhv edə bilərsən. Bəzi sözlər birdən çox qrupa uyğun görünür, ona görə ən yaxşı uyğun gələn qrupu axtar.</string>
+    <string name="word_rules_wordguess">Gizli 5 hərfli sözü 6 cəhddə tap. Hər təxmindən sonra xanaların rəngi dəyişir: yaşıl düzgün hərfin düzgün yerdə olduğunu, sarı hərfin sözdə olduğunu, amma başqa yerdə olduğunu, boz isə sözdə olmadığını göstərir.</string>
+    <string name="word_rules_wordladder">Başlanğıc sözü hər dəfə bir hərf dəyişməklə hədəf sözə çevir. Xanaya toxun, yeni hərf seç, sonra ADD düyməsini bas. Hər addım həqiqi söz olmalıdır. Hədəfə mümkün qədər az addımda çat.</string>
+    <string name="word_rules_letterballoons">Gizli sözü hərf-hərf təxmin et. Hər səhv hərf bir şarı partladır. Bütün şarlar partlamadan əvvəl sözün tamamını tap. Kateqoriya sənin ipucundur.</string>
+    <string name="word_rules_riddle">Tapmacanı oxu və cavabını yaz. Böyük hərflər, kiçik yazı səhvləri və cəm şəkilçiləri önəmli deyil. İpucları kömək edir, amma hər biri bir ulduza başa gəlir.</string>
+</resources>

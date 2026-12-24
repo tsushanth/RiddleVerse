@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -133,8 +134,13 @@ fun GridPuzzleContent(
         spec.solution.contentHashCode(),
         saver = Saver<GridPlayState, IntArray>(save = { it.toSaved() }, restore = { GridPlayState(spec, starter).apply { restore(it) } })
     ) { GridPlayState(spec, starter).apply { if (starter) selectNextOpen() } }
+    // Rules from the header button; the first-run tutorial is shown by the start screen and the daily.
     var showRules by rememberSaveable { mutableStateOf(false) }
     var finished by rememberSaveable { mutableStateOf(false) }
+    val isDaily = LocalPuzzleIsDaily.current
+    val reportResult = LocalPuzzleResult.current
+    // In the game screen the header button reopens the game's tutorial (PuzzleHelpGate); elsewhere the rules dialog.
+    val tutorialHelp = LocalTutorialHelp.current
 
     LaunchedEffect(state.status) {
         while (state.status == GridStatus.PLAYING) {
@@ -156,7 +162,7 @@ fun GridPuzzleContent(
                 maxWidth.value / 2f, maxHeight.value, reservedH = (headerH + instructionH).value + 16f, hPad = 12f, minSide = 120f
             ).dp
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-                GridHeader(spec, state, level, onBack, headerH) { showRules = true }
+                GridHeader(spec, state, level, onBack, headerH) { tutorialHelp?.invoke() ?: run { showRules = true } }
                 if (starter) StarterInstruction()
                 Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) { GridBoard(spec, state, side) }
@@ -182,7 +188,7 @@ fun GridPuzzleContent(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            GridHeader(spec, state, level, onBack, headerH) { showRules = true }
+            GridHeader(spec, state, level, onBack, headerH) { tutorialHelp?.invoke() ?: run { showRules = true } }
             if (starter) StarterInstruction()
             Spacer(Modifier.height(8.dp))
             GridBoard(spec, state, side)
@@ -196,16 +202,24 @@ fun GridPuzzleContent(
     }
 
     if (showRules) {
+        val track = rememberTutorialTracking(spec.game.key, "help", isDaily)
+        val close = { done: Boolean -> track(done); showRules = false }
         AlertDialog(
-            onDismissRequest = { showRules = false },
+            onDismissRequest = { close(false) },
             title = { Text(stringResource(R.string.xa_how_to_play_game, stringResource(spec.game.titleRes))) },
-            text = { Text(stringResource(GridPuzzleFactory.rulesRes(spec.game))) },
-            confirmButton = { TextButton(onClick = { showRules = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.got_it)) } }
+            text = {
+                Column {
+                    Text(stringResource(GridPuzzleFactory.rulesRes(spec.game)))
+                    WatchAiSolveLink(spec.game.key, "help", color = MaterialTheme.colorScheme.primary)
+                }
+            },
+            confirmButton = { TextButton(onClick = { close(true) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.got_it)) } }
         )
     }
 
     if (state.status != GridStatus.PLAYING && !finished) {
         val won = state.status == GridStatus.WON
+        LaunchedEffect(Unit) { reportResult(won, if (won) state.score() else 0, null, null) } // sent at solve time, not on Continue
         AlertDialog(
             // Back = Continue; tapping outside is ignored.
             onDismissRequest = { finished = true; onGameComplete(won, if (won) state.score() else 0) },
@@ -475,6 +489,7 @@ private fun SignOverlay(spec: GridSpec, modifier: Modifier) {
 
 @Composable
 private fun GridControls(state: GridPlayState, height: Dp) {
+    val reportHint = LocalPuzzleHint.current
     Row(Modifier.fillMaxWidth().height(height), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // The starter puzzle only needs the hint: a wrong digit is replaced by tapping another one.
         if (!state.forgiving) {
@@ -486,7 +501,7 @@ private fun GridControls(state: GridPlayState, height: Dp) {
                 state.notesMode = !state.notesMode
             }
         }
-        ControlButton(stringResource(R.string.grid_hint_count, state.hintsLeft), Icons.Filled.Lightbulb, enabled = state.hintsLeft > 0, modifier = Modifier.weight(1f)) { state.hint() }
+        ControlButton(stringResource(R.string.grid_hint_count, state.hintsLeft), Icons.Filled.Lightbulb, enabled = state.hintsLeft > 0, modifier = Modifier.weight(1f)) { reportHint(); state.hint() }
     }
 }
 

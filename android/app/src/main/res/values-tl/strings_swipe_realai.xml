@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">I-swipe ang bawat simbolo papunta sa katugmang simbolo sa kaliwa o kanan.</string>
+    <string name="ss_tutorial_tip">Ang maling swipe ay nagpapapula sa tuldok nito at nagbabawas ng isang buhay.</string>
+    <string name="ss_swipe_further">Mag-swipe pa nang mas malayo</string>
+    <string name="ss_times_up">Ubos na ang oras</string>
+    <string name="ss_out_of_lives">Ubos na ang buhay</string>
+    <string name="ss_sorted">%1$d/%2$d naayos</string>
+    <string name="roai_question">Alin ang tunay na larawan?</string>
+    <string name="roai_bullet_pick">Piliin ang tunay na larawan</string>
+    <string name="roai_bullet_learn">Matuto mula sa mga pahiwatig ng eksperto</string>
+    <string name="roai_bonus">Tulungan ang iba na matuto! Bakit mo naisip na ito ang tunay na larawan?</string>
+    <string name="roai_right">Matalas ang mata mo sa detalye! Napili mo ang tunay na larawan.</string>
+    <string name="roai_miss">Ang tunay na larawan ay %1$s.</string>
+    <string name="roai_image_a">Larawan A</string>
+    <string name="roai_image_b">Larawan B</string>
+</resources>

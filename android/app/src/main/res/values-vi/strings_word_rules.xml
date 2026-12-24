@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Tạo các từ có 4 chữ cái trở lên từ 7 chữ cái. Mỗi từ phải dùng chữ cái ở giữa, và có thể dùng lại các chữ cái. Đạt hạng mục tiêu để giải câu đố. Từ dùng đủ cả 7 chữ cái sẽ được điểm thưởng.</string>
+    <string name="word_rules_linkup">16 từ ẩn chứa 4 nhóm, mỗi nhóm 4 từ. Chạm vào 4 từ có chung một mối liên hệ, rồi nhấn Gửi. Bạn được sai 4 lần. Một số từ có vẻ hợp với nhiều nhóm, vì vậy hãy tìm nhóm phù hợp nhất.</string>
+    <string name="word_rules_wordguess">Đoán từ ẩn gồm 5 chữ cái trong 6 lượt. Sau mỗi lượt đoán, các ô sẽ đổi màu: xanh lá nghĩa là đúng chữ đúng vị trí, vàng nghĩa là chữ có trong từ nhưng ở vị trí khác, xám nghĩa là chữ không có trong từ.</string>
+    <string name="word_rules_wordladder">Biến từ bắt đầu thành từ đích, mỗi lần đổi một chữ cái. Chạm vào một ô, chọn chữ cái mới, rồi nhấn ADD. Mỗi bước phải là một từ có thật. Đến đích với ít bước nhất có thể.</string>
+    <string name="word_rules_letterballoons">Đoán từ ẩn từng chữ cái một. Mỗi chữ sai sẽ làm nổ một quả bóng bay. Tìm ra cả từ trước khi tất cả bóng bay nổ hết. Chủ đề chính là gợi ý của bạn.</string>
+    <string name="word_rules_riddle">Đọc câu đố và nhập câu trả lời. Chữ hoa, lỗi chính tả nhỏ và số nhiều đều không quan trọng. Gợi ý sẽ giúp bạn, nhưng mỗi gợi ý tốn một ngôi sao.</string>
+</resources>

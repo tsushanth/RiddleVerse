@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Maak woorden van 4 of meer letters met de 7 letters. Elk woord moet de middelste letter bevatten, en letters mag je opnieuw gebruiken. Bereik de doelrang om de puzzel op te lossen. Een woord met alle 7 letters levert een bonus op.</string>
+    <string name="word_rules_linkup">16 woorden verbergen 4 groepen van 4. Tik op 4 woorden die iets gemeen hebben en druk dan op Indienen. Je mag 4 fouten maken. Sommige woorden lijken in meer dan één groep te passen, dus zoek de groep die het best past.</string>
+    <string name="word_rules_wordguess">Raad het verborgen woord van 5 letters in 6 pogingen. Na elke poging veranderen de vakjes van kleur: groen betekent de juiste letter op de juiste plek, geel betekent dat de letter in het woord zit maar op een andere plek, grijs betekent dat de letter niet in het woord zit.</string>
+    <string name="word_rules_wordladder">Verander het startwoord letter voor letter in het doelwoord. Tik op een vakje, kies een nieuwe letter en druk dan op ADD. Elke stap moet een echt woord zijn. Bereik het doel in zo weinig mogelijk stappen.</string>
+    <string name="word_rules_letterballoons">Raad het verborgen woord letter voor letter. Elke foute letter laat een ballon knappen. Vind het hele woord voordat alle ballonnen geknapt zijn. De categorie is je hint.</string>
+    <string name="word_rules_riddle">Lees het raadsel en typ je antwoord. Hoofdletters, kleine spelfouten en meervouden maken niet uit. Hints helpen, maar elke hint kost een ster.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Да ли реч именује боју облика?</string>
+    <string name="csm_reminder">Прочитај реч. Занемари боју слова.</string>
+    <string name="csm_correct">Тачно</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Реч каже %1$s, а облик је %2$s, па је одговор био %3$s.</string>
+    <string name="csm_ink_hint">Гледај шта реч каже, а не којом је бојом написана.</string>
+    <string name="csm_no">НЕ</string>
+    <string name="csm_tutorial_rule">Изнад обојеног облика појави се назив боје. Да ли РЕЧ именује боју облика? Додирни ДА или НЕ. Боја којом је реч написана је замка, зато је занемари.</string>
+    <string name="csm_tutorial_yes">Пример за ДА: реч BLUE, написана црвеном бојом, изнад плавог облика. Реч каже плава, а облик је плав.</string>
+    <string name="csm_tutorial_no">Пример за НЕ: реч GREEN, написана црвеном бојом, изнад црвеног облика. Боја слова одговара облику, али реч каже зелена.</string>
+</resources>

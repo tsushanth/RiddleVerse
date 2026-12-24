@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">દરેક પ્રતીકને ડાબે અથવા જમણે તેના મેળ ખાતા પ્રતીક તરફ સ્વાઇપ કરો.</string>
+    <string name="ss_tutorial_tip">ખોટું સ્વાઇપ તેનું ટપકું લાલ કરે છે અને એક જીવન ઓછું કરે છે.</string>
+    <string name="ss_swipe_further">વધુ દૂર સ્વાઇપ કરો</string>
+    <string name="ss_times_up">સમય પૂરો</string>
+    <string name="ss_out_of_lives">જીવન પૂરાં થયાં</string>
+    <string name="ss_sorted">%1$d/%2$d ગોઠવાયા</string>
+    <string name="roai_question">કયો સાચો ફોટો છે?</string>
+    <string name="roai_bullet_pick">જે સાચો ફોટો છે તે પસંદ કરો</string>
+    <string name="roai_bullet_learn">નિષ્ણાતોના સંકેતોમાંથી શીખો</string>
+    <string name="roai_bonus">બીજાને શીખવામાં મદદ કરો! તમને કેમ લાગ્યું કે આ સાચો ફોટો છે?</string>
+    <string name="roai_right">વિગતો પર સરસ નજર! તમે સાચો ફોટો પસંદ કર્યો.</string>
+    <string name="roai_miss">સાચો ફોટો %1$s હતો.</string>
+    <string name="roai_image_a">ચિત્ર A</string>
+    <string name="roai_image_b">ચિત્ર B</string>
+</resources>

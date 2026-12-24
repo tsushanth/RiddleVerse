@@ -231,7 +231,8 @@ fun JumbleInputScreen(
                 if (currentInput.isEmpty()) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "_ _ _ _ _ _ _",
+                            // One blank per letter of the answer (it always showed 7, whatever the word's length)
+                            text = List(targetWord.length.coerceIn(1, 12)) { "_" }.joinToString(" "),
                             color = RvOnTone.copy(alpha = 0.8f),
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,

@@ -81,7 +81,7 @@ fun WordGuessScreen(
         bottomBar = if (status != GuessStatus.PLAYING) null else ({
             val fit = guessFit(LocalConfiguration.current.screenWidthDp.toFloat() - 24f, LocalWordViewport.current.value, LocalWordSideBySide.current)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                WordActionButton("Hint (-30 pts)", "Reveal one letter for a score penalty", enabled = hintPos < 0) {
+                WordActionButton("Hint (-30 pts)", "Reveal one letter for a score penalty", enabled = hintPos < 0, isHint = true) {
                     val p = game.hintPosition()
                     if (p >= 0) { hintPos = p; update(game.copy(hintUsed = true)) }
                 }

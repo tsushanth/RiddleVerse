@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Hər simvolu soldakı və ya sağdakı uyğun simvola doğru sürüşdürün.</string>
+    <string name="ss_tutorial_tip">Səhv sürüşdürmə nöqtəsini qırmızı edir və bir canınızı alır.</string>
+    <string name="ss_swipe_further">Daha çox sürüşdürün</string>
+    <string name="ss_times_up">Vaxt bitdi</string>
+    <string name="ss_out_of_lives">Canlar bitdi</string>
+    <string name="ss_sorted">%1$d/%2$d sıralandı</string>
+    <string name="roai_question">Hansı həqiqi fotodur?</string>
+    <string name="roai_bullet_pick">Həqiqi foto olanı seçin</string>
+    <string name="roai_bullet_learn">Ekspert ipuclarından öyrənin</string>
+    <string name="roai_bonus">Başqalarına öyrənməyə kömək edin! Niyə bunun həqiqi foto olduğunu düşündünüz?</string>
+    <string name="roai_right">Detallara diqqətiniz əladır! Həqiqi fotonu seçdiniz.</string>
+    <string name="roai_miss">Həqiqi foto %1$s idi.</string>
+    <string name="roai_image_a">Şəkil A</string>
+    <string name="roai_image_b">Şəkil B</string>
+</resources>

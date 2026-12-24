@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">A e emërton fjala ngjyrën e formës?</string>
+    <string name="csm_reminder">Lexo fjalën. Mos ia vër re ngjyrën e shkronjave.</string>
+    <string name="csm_correct">Saktë</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Fjala thotë %1$s dhe forma është %2$s, prandaj përgjigjja ishte %3$s.</string>
+    <string name="csm_ink_hint">Shiko çfarë thotë fjala, jo me çfarë ngjyre është shkruar.</string>
+    <string name="csm_no">JO</string>
+    <string name="csm_tutorial_rule">Mbi një formë me ngjyrë shfaqet emri i një ngjyre. A e emërton FJALA ngjyrën e formës? Prek PO ose JO. Ngjyra e shkronjave është kurth, prandaj mos ia vër re.</string>
+    <string name="csm_tutorial_yes">Shembull PO: fjala BLUE, e shkruar me të kuqe, mbi një formë blu. Fjala thotë blu dhe forma është blu.</string>
+    <string name="csm_tutorial_no">Shembull JO: fjala GREEN, e shkruar me të kuqe, mbi një formë të kuqe. Ngjyra e shkronjave përputhet me formën, por fjala thotë jeshile.</string>
+</resources>

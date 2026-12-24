@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Búðu til orð með 4 eða fleiri stöfum úr 7 stöfunum. Hvert orð verður að nota miðstafinn og það má nota stafi aftur. Náðu markstiginu til að leysa þrautina. Orð sem notar alla 7 stafina gefur bónus.</string>
+    <string name="word_rules_linkup">16 orð fela 4 hópa með 4. Ýttu á 4 orð sem eiga eitthvað sameiginlegt og ýttu svo á Senda. Þú mátt gera 4 mistök. Sum orð virðast passa í fleiri en einn hóp, svo leitaðu að hópnum sem passar best.</string>
+    <string name="word_rules_wordguess">Giskaðu á falda 5 stafa orðið í 6 tilraunum. Eftir hverja tilraun skipta reitirnir um lit: grænt þýðir réttur stafur á réttum stað, gult þýðir að stafurinn er í orðinu en á öðrum stað, grátt þýðir að hann er ekki í orðinu.</string>
+    <string name="word_rules_wordladder">Breyttu upphafsorðinu í markorðið einn staf í einu. Ýttu á reit, veldu nýjan staf og ýttu svo á ADD. Hvert skref verður að vera raunverulegt orð. Náðu markinu í eins fáum skrefum og þú getur.</string>
+    <string name="word_rules_letterballoons">Giskaðu á falda orðið einn staf í einu. Hver rangur stafur sprengir blöðru. Finndu allt orðið áður en allar blöðrurnar springa. Flokkurinn er vísbendingin þín.</string>
+    <string name="word_rules_riddle">Lestu gátuna og sláðu inn svarið þitt. Hástafir, smávægilegar stafsetningarvillur og fleirtala skipta ekki máli. Vísbendingar hjálpa, en hver og ein kostar stjörnu.</string>
+</resources>

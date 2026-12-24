@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color Shape Matching (Android 210). The colour words shown in the game (RED, BLUE, GREEN...) are English on every
+         locale, so the examples keep them in English capitals. -->
+    <string name="csm_question">Does the word name the shape\'s color?</string>
+    <string name="csm_reminder">Read the word. Ignore its ink color.</string>
+    <string name="csm_correct">Correct</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">The word says %1$s and the shape is %2$s, so the answer was %3$s.</string>
+    <string name="csm_ink_hint">Go by what the word says, not the color it\'s printed in.</string>
+    <string name="csm_no">NO</string>
+    <string name="csm_tutorial_rule">A color word appears above a colored shape. Does the WORD name the shape\'s color? Tap YES or NO. The ink the word is printed in is a trap, so ignore it.</string>
+    <string name="csm_tutorial_yes">YES example: the word BLUE, printed in red ink, above a blue shape. The word says blue and the shape is blue.</string>
+    <string name="csm_tutorial_no">NO example: the word GREEN, printed in red ink, above a red shape. The ink matches the shape, but the word says green.</string>
+</resources>

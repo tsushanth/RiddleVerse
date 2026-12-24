@@ -147,6 +147,7 @@ fun ClassicScaffold(
                 color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f),
             )
             Text(level, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TutorialHelpButton() // "?" reopens the game's tutorial (PuzzleHelpGate)
         }
         Text(
             subtitle, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,

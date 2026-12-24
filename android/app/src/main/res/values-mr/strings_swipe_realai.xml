@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">प्रत्येक चिन्ह डावीकडे किंवा उजवीकडे त्याच्या जुळणाऱ्या चिन्हाकडे स्वाइप करा.</string>
+    <string name="ss_tutorial_tip">चुकीच्या स्वाइपमुळे त्याचा ठिपका लाल होतो आणि एक जीव जातो.</string>
+    <string name="ss_swipe_further">आणखी पुढे स्वाइप करा</string>
+    <string name="ss_times_up">वेळ संपली</string>
+    <string name="ss_out_of_lives">जीव संपले</string>
+    <string name="ss_sorted">%1$d/%2$d वर्गीकृत</string>
+    <string name="roai_question">खरा फोटो कोणता आहे?</string>
+    <string name="roai_bullet_pick">जो खरा फोटो आहे तो निवडा</string>
+    <string name="roai_bullet_learn">तज्ज्ञांच्या संकेतांमधून शिका</string>
+    <string name="roai_bonus">इतरांना शिकण्यात मदत करा! हा खरा फोटो आहे असे तुम्हाला का वाटले?</string>
+    <string name="roai_right">तपशिलांवर उत्तम नजर! तुम्ही खरा फोटो निवडला.</string>
+    <string name="roai_miss">खरा फोटो %1$s होता.</string>
+    <string name="roai_image_a">चित्र A</string>
+    <string name="roai_image_b">चित्र B</string>
+</resources>

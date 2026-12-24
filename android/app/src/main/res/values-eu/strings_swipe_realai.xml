@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Irristatu ikur bakoitza ezkerrean edo eskuinean duen ikur parekidera.</string>
+    <string name="ss_tutorial_tip">Irristatze oker batek puntua gorri jartzen du eta bizitza bat kentzen du.</string>
+    <string name="ss_swipe_further">Irristatu urrunago</string>
+    <string name="ss_times_up">Denbora amaitu da</string>
+    <string name="ss_out_of_lives">Bizitzarik gabe</string>
+    <string name="ss_sorted">%1$d/%2$d ordenatuta</string>
+    <string name="roai_question">Zein da benetako argazkia?</string>
+    <string name="roai_bullet_pick">Aukeratu benetako argazkia dena</string>
+    <string name="roai_bullet_learn">Ikasi adituen pistetatik</string>
+    <string name="roai_bonus">Lagundu besteei ikasten! Zergatik uste zenuen hau zela benetako argazkia?</string>
+    <string name="roai_right">Begi ona xehetasunetarako! Benetako argazkia aukeratu duzu.</string>
+    <string name="roai_miss">Benetako argazkia %1$s zen.</string>
+    <string name="roai_image_a">A irudia</string>
+    <string name="roai_image_b">B irudia</string>
+</resources>

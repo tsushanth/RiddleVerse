@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Adakah perkataan itu menyebut warna bentuk?</string>
+    <string name="csm_reminder">Baca perkataan itu. Abaikan warna dakwatnya.</string>
+    <string name="csm_correct">Betul</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Perkataan itu berbunyi %1$s dan bentuknya %2$s, jadi jawapannya ialah %3$s.</string>
+    <string name="csm_ink_hint">Ikut apa yang disebut oleh perkataan itu, bukan warna tulisannya.</string>
+    <string name="csm_no">TIDAK</string>
+    <string name="csm_tutorial_rule">Satu perkataan warna muncul di atas bentuk berwarna. Adakah PERKATAAN itu menyebut warna bentuk? Ketik YA atau TIDAK. Warna dakwat perkataan itu ialah perangkap, jadi abaikan.</string>
+    <string name="csm_tutorial_yes">Contoh YA: perkataan BLUE, ditulis dengan dakwat merah, di atas bentuk biru. Perkataan itu menyebut biru dan bentuknya biru.</string>
+    <string name="csm_tutorial_no">Contoh TIDAK: perkataan GREEN, ditulis dengan dakwat merah, di atas bentuk merah. Dakwatnya sepadan dengan bentuk, tetapi perkataan itu menyebut hijau.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">சொல் வடிவத்தின் நிறத்தைச் சொல்கிறதா?</string>
+    <string name="csm_reminder">சொல்லைப் படியுங்கள். அதன் மையின் நிறத்தைப் புறக்கணியுங்கள்.</string>
+    <string name="csm_correct">சரி</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">சொல் %1$s என்கிறது, வடிவம் %2$s, எனவே விடை %3$s ஆக இருந்தது.</string>
+    <string name="csm_ink_hint">சொல் என்ன சொல்கிறது என்று பாருங்கள், அது எந்த நிறத்தில் அச்சிடப்பட்டுள்ளது என்று அல்ல.</string>
+    <string name="csm_no">இல்லை</string>
+    <string name="csm_tutorial_rule">ஒரு வண்ண வடிவத்தின் மேல் ஒரு நிறத்தின் பெயர் தோன்றும். சொல் வடிவத்தின் நிறத்தைச் சொல்கிறதா? ஆம் அல்லது இல்லை என்பதைத் தட்டுங்கள். சொல்லின் மை நிறம் ஒரு பொறி, எனவே அதைப் புறக்கணியுங்கள்.</string>
+    <string name="csm_tutorial_yes">ஆம் உதாரணம்: சிவப்பு மையில் அச்சிடப்பட்ட BLUE என்ற சொல், நீல வடிவத்தின் மேல். சொல் நீலம் என்கிறது, வடிவமும் நீலம்.</string>
+    <string name="csm_tutorial_no">இல்லை உதாரணம்: சிவப்பு மையில் அச்சிடப்பட்ட GREEN என்ற சொல், சிவப்பு வடிவத்தின் மேல். மை வடிவத்துடன் பொருந்துகிறது, ஆனால் சொல் பச்சை என்கிறது.</string>
+</resources>

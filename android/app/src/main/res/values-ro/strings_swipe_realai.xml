@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Glisează fiecare simbol spre simbolul potrivit din stânga sau din dreapta.</string>
+    <string name="ss_tutorial_tip">O glisare greșită îi face punctul roșu și costă o viață.</string>
+    <string name="ss_swipe_further">Glisează mai departe</string>
+    <string name="ss_times_up">Timpul a expirat</string>
+    <string name="ss_out_of_lives">Nu mai ai vieți</string>
+    <string name="ss_sorted">%1$d/%2$d sortate</string>
+    <string name="roai_question">Care este fotografia reală?</string>
+    <string name="roai_bullet_pick">Alege-o pe cea care este fotografia reală</string>
+    <string name="roai_bullet_learn">Învață din indiciile experților</string>
+    <string name="roai_bonus">Ajută-i pe alții să învețe! De ce ai crezut că aceasta era fotografia reală?</string>
+    <string name="roai_right">Ochi format pentru detalii! Ai ales fotografia reală.</string>
+    <string name="roai_miss">Fotografia reală era %1$s.</string>
+    <string name="roai_image_a">Imaginea A</string>
+    <string name="roai_image_b">Imaginea B</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">වචනය හැඩයේ වර්ණය කියනවාද?</string>
+    <string name="csm_reminder">වචනය කියවන්න. එහි තීන්තයේ වර්ණය නොසලකා හරින්න.</string>
+    <string name="csm_correct">නිවැරදියි</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">වචනය %1$s කියයි, හැඩය %2$s වේ, ඒ නිසා පිළිතුර %3$s විය.</string>
+    <string name="csm_ink_hint">වචනය කියන දේ බලන්න, එය මුද්‍රණය කර ඇති වර්ණය නොවේ.</string>
+    <string name="csm_no">නැහැ</string>
+    <string name="csm_tutorial_rule">වර්ණවත් හැඩයක් උඩින් වර්ණයක නමක් පෙනේ. වචනය හැඩයේ වර්ණය කියනවාද? ඔව් හෝ නැහැ ඔබන්න. වචනයේ තීන්ත වර්ණය උගුලකි, ඒ නිසා එය නොසලකා හරින්න.</string>
+    <string name="csm_tutorial_yes">ඔව් උදාහරණය: රතු තීන්තෙන් මුද්‍රිත BLUE වචනය, නිල් හැඩයක් උඩින්. වචනය නිල් කියයි, හැඩයත් නිල්.</string>
+    <string name="csm_tutorial_no">නැහැ උදාහරණය: රතු තීන්තෙන් මුද්‍රිත GREEN වචනය, රතු හැඩයක් උඩින්. තීන්ත හැඩයට ගැළපේ, නමුත් වචනය කොළ කියයි.</string>
+</resources>

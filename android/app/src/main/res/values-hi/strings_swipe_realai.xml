@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">हर चिह्न को बाईं या दाईं ओर उसके मिलते-जुलते चिह्न की ओर स्वाइप करें।</string>
+    <string name="ss_tutorial_tip">गलत स्वाइप से उसका बिंदु लाल हो जाता है और एक जान चली जाती है।</string>
+    <string name="ss_swipe_further">और आगे स्वाइप करें</string>
+    <string name="ss_times_up">समय समाप्त</string>
+    <string name="ss_out_of_lives">जानें खत्म</string>
+    <string name="ss_sorted">%1$d/%2$d छांटे गए</string>
+    <string name="roai_question">असली फ़ोटो कौन-सी है?</string>
+    <string name="roai_bullet_pick">जो असली फ़ोटो है उसे चुनें</string>
+    <string name="roai_bullet_learn">विशेषज्ञों के संकेतों से सीखें</string>
+    <string name="roai_bonus">दूसरों को सीखने में मदद करें! आपको क्यों लगा कि यह असली फ़ोटो है?</string>
+    <string name="roai_right">बारीकियों पर शानदार नज़र! आपने असली फ़ोटो चुनी।</string>
+    <string name="roai_miss">असली फ़ोटो %1$s थी।</string>
+    <string name="roai_image_a">चित्र A</string>
+    <string name="roai_image_b">चित्र B</string>
+</resources>

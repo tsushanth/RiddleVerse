@@ -19,7 +19,8 @@ data class NonogramPuzzle(
 
 object NonogramEngine {
 
-    fun sizeFor(difficulty: String): Int = when (difficulty.lowercase()) {
+    /** Grid size for a difficulty; a plain number 5..15 selects that size (easier first boards). */
+    fun sizeFor(difficulty: String): Int = difficulty.trim().toIntOrNull()?.takeIf { it in 5..15 } ?: when (difficulty.lowercase()) {
         "easy" -> 5
         "hard" -> 15
         else -> 10

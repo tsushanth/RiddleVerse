@@ -292,7 +292,7 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
         val finish = { TrailCompletionNote.set(uncovered); args.onFinished(true, s) }
         if (perfect) {
             SpatialResultDialog(
-                success = true, title = "Trail complete!",
+                success = true, score = s, mistakes = uncovered, title = "Trail complete!",
                 detail = "Every square covered with one line. Score $s",
                 stars = game.stars(), primaryLabel = stringResource(R.string.continue_label), onPrimary = finish,
                 secondaryLabel = stringResource(R.string.play_again),
@@ -300,7 +300,8 @@ private fun TrailBoard(args: SpatialArgs, p: TrailPuzzle) {
             )
         } else {
             SpatialResultDialog(
-                success = true, title = stringResource(R.string.trail_finished_title),
+                success = true, score = s, mistakes = uncovered, reason = TrailCompletionNote.REASON_UNCOVERED,
+                title = stringResource(R.string.trail_finished_title),
                 detail = ctx.resources.getQuantityString(R.plurals.trail_finished_uncovered, uncovered, uncovered, s),
                 stars = 0, // no gold stars for an imperfect line
                 primaryLabel = stringResource(R.string.continue_label), onPrimary = finish,

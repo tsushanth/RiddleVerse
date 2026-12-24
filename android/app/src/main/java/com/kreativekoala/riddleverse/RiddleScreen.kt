@@ -239,10 +239,11 @@ private fun RiddleActionRow(hintsShown: Int, onHint: () -> Unit, onSkip: () -> U
     val hintDesc = stringResource(if (hintsLeft) R.string.riddle_hint_desc else R.string.riddle_hint_none_desc, hintsShown + 1, total)
     val skipDesc = stringResource(R.string.riddle_skip_desc)
     val revealDesc = stringResource(R.string.riddle_reveal_desc)
+    val reportHint = LocalPuzzleHint.current
     CappedFontScale(1.3f) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val pad = PaddingValues(horizontal = 6.dp)
-            OutlinedButton(onClick = onHint, enabled = hintsLeft, contentPadding = pad, shape = RoundedCornerShape(12.dp),
+            OutlinedButton(onClick = { reportHint(); onHint() }, enabled = hintsLeft, contentPadding = pad, shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.weight(1.4f).heightIn(min = 48.dp).semantics { contentDescription = hintDesc }) {
                 Text(hintLabel, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

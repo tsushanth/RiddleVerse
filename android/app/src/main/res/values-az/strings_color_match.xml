@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Söz fiqurun rəngini adlandırırmı?</string>
+    <string name="csm_reminder">Sözü oxu. Mürəkkəbinin rənginə fikir vermə.</string>
+    <string name="csm_correct">Düzdür</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Söz %1$s deyir, fiqur isə %2$s, ona görə cavab %3$s idi.</string>
+    <string name="csm_ink_hint">Sözün nə dediyinə bax, hansı rəngdə yazıldığına yox.</string>
+    <string name="csm_no">XEYR</string>
+    <string name="csm_tutorial_rule">Rəngli fiqurun üstündə rəng bildirən söz görünür. SÖZ fiqurun rəngini adlandırırmı? BƏLİ və ya XEYR düyməsinə toxun. Sözün yazıldığı rəng tələdir, ona fikir vermə.</string>
+    <string name="csm_tutorial_yes">BƏLİ nümunəsi: qırmızı rənglə yazılmış BLUE sözü, mavi fiqurun üstündə. Söz mavi deyir, fiqur da mavidir.</string>
+    <string name="csm_tutorial_no">XEYR nümunəsi: qırmızı rənglə yazılmış GREEN sözü, qırmızı fiqurun üstündə. Rəng fiqura uyğundur, amma söz yaşıl deyir.</string>
+</resources>

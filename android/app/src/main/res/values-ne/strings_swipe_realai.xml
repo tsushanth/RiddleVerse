@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">प्रत्येक चिन्हलाई बायाँ वा दायाँ रहेको मिल्दो चिन्हतर्फ स्वाइप गर्नुहोस्।</string>
+    <string name="ss_tutorial_tip">गलत स्वाइपले यसको थोप्लो रातो बनाउँछ र एउटा जीवन घटाउँछ।</string>
+    <string name="ss_swipe_further">अझ टाढा स्वाइप गर्नुहोस्</string>
+    <string name="ss_times_up">समय सकियो</string>
+    <string name="ss_out_of_lives">जीवन सकियो</string>
+    <string name="ss_sorted">%1$d/%2$d मिलाइयो</string>
+    <string name="roai_question">वास्तविक फोटो कुन हो?</string>
+    <string name="roai_bullet_pick">वास्तविक फोटो रोज्नुहोस्</string>
+    <string name="roai_bullet_learn">विशेषज्ञका सङ्केतबाट सिक्नुहोस्</string>
+    <string name="roai_bonus">अरूलाई सिक्न मद्दत गर्नुहोस्! तपाईंलाई किन यो वास्तविक फोटो हो जस्तो लाग्यो?</string>
+    <string name="roai_right">विवरणमा उत्कृष्ट नजर! तपाईंले वास्तविक फोटो रोज्नुभयो।</string>
+    <string name="roai_miss">वास्तविक फोटो %1$s थियो।</string>
+    <string name="roai_image_a">चित्र A</string>
+    <string name="roai_image_b">चित्र B</string>
+</resources>

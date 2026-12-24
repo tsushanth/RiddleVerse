@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">這個字說的是圖形的顏色嗎？</string>
+    <string name="csm_reminder">看字的意思，別管字的顏色。</string>
+    <string name="csm_correct">正確</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">文字是 %1$s，圖形是 %2$s，所以答案是 %3$s。</string>
+    <string name="csm_ink_hint">看文字說什麼，而不是它印成什麼顏色。</string>
+    <string name="csm_no">否</string>
+    <string name="csm_tutorial_rule">彩色圖形上方會出現一個顏色詞。這個詞說的是圖形的顏色嗎？點選「是」或「否」。文字本身的顏色是陷阱，請忽略。</string>
+    <string name="csm_tutorial_yes">「是」的例子：用紅色印的 BLUE，下方是藍色圖形。文字說藍色，圖形也是藍色。</string>
+    <string name="csm_tutorial_no">「否」的例子：用紅色印的 GREEN，下方是紅色圖形。字的顏色和圖形相同，但文字說的是綠色。</string>
+</resources>

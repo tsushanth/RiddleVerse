@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">آیا کلمه رنگ شکل را می‌گوید؟</string>
+    <string name="csm_reminder">کلمه را بخوانید. رنگ جوهر آن را نادیده بگیرید.</string>
+    <string name="csm_correct">درست</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">کلمه می‌گوید %1$s و شکل %2$s است، پس پاسخ %3$s بود.</string>
+    <string name="csm_ink_hint">به معنی کلمه توجه کنید، نه به رنگی که با آن نوشته شده است.</string>
+    <string name="csm_no">نه</string>
+    <string name="csm_tutorial_rule">یک کلمهٔ رنگ بالای یک شکل رنگی ظاهر می‌شود. آیا کلمه رنگ شکل را می‌گوید؟ بله یا نه را بزنید. رنگ جوهر کلمه یک تله است، پس آن را نادیده بگیرید.</string>
+    <string name="csm_tutorial_yes">مثال بله: کلمهٔ BLUE با جوهر قرمز، بالای یک شکل آبی. کلمه می‌گوید آبی و شکل آبی است.</string>
+    <string name="csm_tutorial_no">مثال نه: کلمهٔ GREEN با جوهر قرمز، بالای یک شکل قرمز. جوهر با شکل جور است، اما کلمه می‌گوید سبز.</string>
+</resources>

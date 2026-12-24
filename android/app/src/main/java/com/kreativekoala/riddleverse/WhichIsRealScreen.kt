@@ -297,12 +297,6 @@ data class ExpertClues(
     val ai: List<String>
 )
 
-data class CommunityReasoning(
-    val id: String,
-    val reasoning: String,
-    val wasCorrect: Boolean,
-    val helpfulVotes: Int
-)
 
 /**
  * Wrapper for Which Is Real puzzle screen
@@ -373,14 +367,14 @@ fun WhichIsRealScreen(
     }
 
     // Game state
-    var showWelcome by remember { mutableStateOf(true) }
-    var gameStarted by remember { mutableStateOf(false) }
+    // Android 210: the welcome screen shows once per app session, not before every puzzle.
+    var showWelcome by remember { mutableStateOf(!RealOrAiWelcome.shown) }
+    var gameStarted by remember { mutableStateOf(RealOrAiWelcome.shown) }
     var selectedImage by remember { mutableStateOf<String?>(null) }
     var isAnswerRevealed by remember { mutableStateOf(false) }
     var userWasCorrect by remember { mutableStateOf(false) }
     var totalScore by remember { mutableStateOf(0) }
     var showReasoningDialog by remember { mutableStateOf(false) }
-    var showCommunityReasoningDialog by remember { mutableStateOf(false) }
     var userReasoning by remember { mutableStateOf("") }
     var showExpertClues by remember { mutableStateOf(false) }
 
@@ -397,6 +391,7 @@ fun WhichIsRealScreen(
     var timeRemaining by remember { mutableStateOf(totalTimeSeconds) }
     var displayTimer by remember { mutableStateOf(timer) }
     var gameStartTime by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(Unit) { if (gameStarted && gameStartTime == 0L) gameStartTime = System.currentTimeMillis() }
 
     // Timer countdown
     LaunchedEffect(timeRemaining, gameStarted, isAnswerRevealed) {
@@ -486,6 +481,7 @@ fun WhichIsRealScreen(
             showWelcome -> {
                 WhichIsRealWelcomeScreen(
                     onStart = {
+                        RealOrAiWelcome.shown = true
                         showWelcome = false
                         gameStarted = true
                         gameStartTime = System.currentTimeMillis()
@@ -542,12 +538,9 @@ fun WhichIsRealScreen(
                         if (isAnswerRevealed) {
                             item {
                                 ResultSection(
-                                    userWasCorrect = !userWasCorrect,
+                                    userWasCorrect = userWasCorrect,
                                     puzzle = puzzle,
-                                    totalScore = totalScore,
-                                    onViewCommunityReasoning = {
-                                        showCommunityReasoningDialog = true
-                                    }
+                                    totalScore = totalScore
                                 )
                             }
 
@@ -592,13 +585,8 @@ fun WhichIsRealScreen(
             )
         }
 
-        // Community Reasoning Dialog
-        if (showCommunityReasoningDialog) {
-            CommunityReasoningDialog(
-                puzzle = puzzle,
-                onDismiss = { showCommunityReasoningDialog = false }
-            )
-        }
+        // Android 210: the "Community Insights" dialog is gone. It showed made-up tips with made-up "helpful" vote counts;
+        // it comes back only when real player reasons are stored and shown.
 
         // Universal Feedback Overlay
         EnhancedUniversalFeedback(feedbackManager)
@@ -610,18 +598,21 @@ fun WhichIsRealWelcomeScreen(
     onStart: () -> Unit,
     onBack: () -> Unit
 ) {
+    // Android 210: safeDrawing already covers the status bar (statusBarsPadding on top of it doubled the gap), and
+    // the text scrolls while Start stays pinned at the bottom, so Start is on screen at any size and font.
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(RvCanvas)
             .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
+        Column(modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 16.dp)) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Back button
             IconButton(
@@ -635,8 +626,6 @@ fun WhichIsRealWelcomeScreen(
                     tint = RvInk
                 )
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
 
             // Title
             Text(
@@ -705,14 +694,16 @@ fun WhichIsRealWelcomeScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         BulletPoint("Look at two similar images")
-                        BulletPoint("Identify which one is AI-generated")
-                        BulletPoint("Learn from expert clues and community insights")
+                        BulletPoint(stringResource(R.string.roai_bullet_pick))
+                        BulletPoint(stringResource(R.string.roai_bullet_learn))
                         BulletPoint("Develop your AI detection skills!")
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+        }
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Start button
             Button(
@@ -903,7 +894,7 @@ fun ImageComparisonSection(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Which image is AI-generated?",
+            text = stringResource(R.string.roai_question),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = RvInk,
@@ -918,7 +909,7 @@ fun ImageComparisonSection(
             isSelected = selectedImage == puzzle.imageA.position,
             isAnswerRevealed = isAnswerRevealed,
             isCorrectAnswer = puzzle.correctAnswer != puzzle.imageA.position,  // ✅ INVERTED!
-            label = "Image A",
+            label = stringResource(R.string.roai_image_a),
             onSelect = {
                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onImageSelected(puzzle.imageA.position)
@@ -932,7 +923,7 @@ fun ImageComparisonSection(
             isSelected = selectedImage == puzzle.imageB.position,
             isAnswerRevealed = isAnswerRevealed,
             isCorrectAnswer = puzzle.correctAnswer != puzzle.imageB.position,  // ✅ INVERTED!
-            label = "Image B",
+            label = stringResource(R.string.roai_image_b),
             onSelect = {
                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onImageSelected(puzzle.imageB.position)
@@ -1076,8 +1067,7 @@ fun ImageCard(
 fun ResultSection(
     userWasCorrect: Boolean,
     puzzle: WhichIsRealPuzzle,
-    totalScore: Int,
-    onViewCommunityReasoning: () -> Unit
+    totalScore: Int
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -1108,7 +1098,7 @@ fun ResultSection(
                         text = if (userWasCorrect) "${stringResource(R.string.correct)} 🎉" else stringResource(R.string.xb_not_quite),
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        color = RvOnTone
+                        color = RvInk
                     )
                     if (userWasCorrect) {
                         Text(
@@ -1125,31 +1115,15 @@ fun ResultSection(
                 thickness = 1.dp
             )
 
+            // Dark text: the card is a pale tint, and the old white text could not be read on it.
             Text(
                 text = if (userWasCorrect)
-                    "Great eye for detail! You correctly identified the AI-generated image."
+                    stringResource(R.string.roai_right)
                 else
-                    "The AI-generated image was ${if (puzzle.correctAnswer == "image_a") "Image A" else "Image B"}.",
+                    stringResource(R.string.roai_miss, stringResource(realOrAiImageLabel(puzzle.correctAnswer))),
                 fontSize = 14.sp,
-                color = RvOnTone.copy(alpha = 0.9f)
+                color = RvInk
             )
-
-            OutlinedButton(
-                onClick = onViewCommunityReasoning,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = RvOnTone
-                ),
-                border = BorderStroke(2.dp, RvOutline)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.People,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Learn from Community Insights")
-            }
         }
     }
 }
@@ -1185,7 +1159,7 @@ fun ReasoningDialog(
                 )
 
                 Text(
-                    text = "Help others learn! Why did you think this was the AI image?",
+                    text = stringResource(R.string.roai_bonus),
                     fontSize = 14.sp,
                     color = RvInkSoft
                 )
@@ -1242,125 +1216,15 @@ fun ReasoningDialog(
     }
 }
 
-@Composable
-fun CommunityReasoningDialog(
-    puzzle: WhichIsRealPuzzle,
-    onDismiss: () -> Unit
-) {
-    // Mock community reasoning - in production, fetch from Supabase
-    val communityReasonings = remember {
-        listOf(
-            CommunityReasoning(
-                id = "1",
-                reasoning = "The lighting was too perfect and even across the entire image",
-                wasCorrect = true,
-                helpfulVotes = 42
-            ),
-            CommunityReasoning(
-                id = "2",
-                reasoning = "Small details in the background looked slightly off",
-                wasCorrect = true,
-                helpfulVotes = 38
-            ),
-            CommunityReasoning(
-                id = "3",
-                reasoning = "The texture had an unnaturally smooth quality",
-                wasCorrect = true,
-                helpfulVotes = 31
-            )
-        )
-    }
-
-    Dialog(onDismissRequest = onDismiss) {
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = RvSurface
-            ),
-            shape = RoundedCornerShape(16.dp)
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Text(
-                    text = "💡 Community Insights",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = RvInk
-                )
-
-                Text(
-                    text = "Learn from others who identified the AI image correctly:",
-                    fontSize = 14.sp,
-                    color = RvInkSoft
-                )
-
-                LazyColumn(
-                    modifier = Modifier.heightIn(max = 300.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    items(communityReasonings) { reasoning ->
-                        CommunityReasoningItem(reasoning)
-                    }
-                }
-
-                Button(
-                    onClick = onDismiss,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = RvViolet
-                    )
-                ) {
-                    Text(stringResource(R.string.close))
-                }
-            }
-        }
-    }
+/** Process-wide: has the Real or AI welcome screen been shown in this app session (Android 210). */
+object RealOrAiWelcome {
+    @Volatile var shown: Boolean = false
 }
 
-@Composable
-fun CommunityReasoningItem(reasoning: CommunityReasoning) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = RvSurface
-        ),
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = reasoning.reasoning,
-                fontSize = 13.sp,
-                color = RvInk
-            )
+/** The label of the image that holds the real photo (correctAnswer names the real image). */
+fun realOrAiImageLabel(correctAnswer: String): Int =
+    if (correctAnswer == "image_a") R.string.roai_image_a else R.string.roai_image_b
 
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.ThumbUp,
-                    contentDescription = null,
-                    tint = RvViolet,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(
-                    text = "${reasoning.helpfulVotes} found this helpful",
-                    fontSize = 11.sp,
-                    color = RvInkSoft
-                )
-            }
-        }
-    }
-}
-
-// Parse puzzle data
 fun parseWhichIsRealData(puzzleData: String): WhichIsRealPuzzle {
     try {
         val json = JSONObject(puzzleData)

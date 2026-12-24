@@ -71,7 +71,7 @@ fun LetterBalloonsScreen(
         // Pinned (measured, never pushed off screen): hint button + keyboard.
         bottomBar = if (game.isOver) null else ({
             val (_, keyH) = balloonSizes(LocalWordViewport.current.value, LocalWordSideBySide.current)
-            WordActionButton("Hint (-20 pts)", "Reveal one letter for a score penalty") { apply(game.hint()) }
+            WordActionButton("Hint (-20 pts)", "Reveal one letter for a score penalty", isHint = true) { apply(game.hint()) }
             Spacer(Modifier.height(4.dp))
             val states = HashMap<Char, LetterState>()
             game.guessed.forEach { states[it] = if (it in word) LetterState.CORRECT else LetterState.ABSENT }

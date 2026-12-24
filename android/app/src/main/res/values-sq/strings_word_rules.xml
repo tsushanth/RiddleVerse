@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Formo fjalë me 4 ose më shumë shkronja nga 7 shkronjat. Çdo fjalë duhet të përdorë shkronjën në qendër, dhe shkronjat mund të përdoren përsëri. Arrij gradën e synuar për ta zgjidhur enigmën. Një fjalë që përdor të 7 shkronjat merr bonus.</string>
+    <string name="word_rules_linkup">16 fjalë fshehin 4 grupe me nga 4. Prek 4 fjalë që kanë një lidhje, pastaj shtyp Dërgo. Mund të bësh 4 gabime. Disa fjalë duket se përshtaten në më shumë se një grup, ndaj kërko grupin që përshtatet më mirë.</string>
+    <string name="word_rules_wordguess">Gjej fjalën e fshehur me 5 shkronja në 6 përpjekje. Pas çdo përpjekjeje kutitë ndryshojnë ngjyrë: jeshile do të thotë shkronja e duhur në vendin e duhur, e verdhë do të thotë që shkronja është në fjalë, por në një vend tjetër, gri do të thotë që nuk është në fjalë.</string>
+    <string name="word_rules_wordladder">Ktheje fjalën e fillimit në fjalën e synuar, një shkronjë në një kohë. Prek një kuti, zgjidh një shkronjë të re, pastaj shtyp ADD. Çdo hap duhet të jetë një fjalë e vërtetë. Arrij te synimi me sa më pak hapa.</string>
+    <string name="word_rules_letterballoons">Gjej fjalën e fshehur një shkronjë në një kohë. Çdo shkronjë e gabuar plas një tullumbace. Gjej të gjithë fjalën para se të plasin të gjitha tullumbacet. Kategoria është ndihma jote.</string>
+    <string name="word_rules_riddle">Lexo gjëegjëzën dhe shkruaj përgjigjen. Shkronjat e mëdha, gabimet e vogla drejtshkrimore dhe shumësi nuk kanë rëndësi. Ndihmat ndihmojnë, por secila kushton një yll.</string>
+</resources>

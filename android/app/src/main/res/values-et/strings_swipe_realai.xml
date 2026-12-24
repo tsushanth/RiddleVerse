@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Pühi iga sümbol vasakul või paremal oleva sobiva sümboli poole.</string>
+    <string name="ss_tutorial_tip">Vale pühkimine muudab täpi punaseks ja võtab ühe elu.</string>
+    <string name="ss_swipe_further">Pühi kaugemale</string>
+    <string name="ss_times_up">Aeg on läbi</string>
+    <string name="ss_out_of_lives">Elud otsas</string>
+    <string name="ss_sorted">%1$d/%2$d sorditud</string>
+    <string name="roai_question">Kumb on päris foto?</string>
+    <string name="roai_bullet_pick">Vali see, mis on päris foto</string>
+    <string name="roai_bullet_learn">Õpi ekspertide vihjetest</string>
+    <string name="roai_bonus">Aita teistel õppida! Miks sa arvasid, et see on päris foto?</string>
+    <string name="roai_right">Suurepärane pilk detailidele! Valisid päris foto.</string>
+    <string name="roai_miss">Päris foto oli %1$s.</string>
+    <string name="roai_image_a">Pilt A</string>
+    <string name="roai_image_b">Pilt B</string>
+</resources>

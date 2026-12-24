@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">ಪದವು ಆಕಾರದ ಬಣ್ಣವನ್ನು ಹೇಳುತ್ತದೆಯೇ?</string>
+    <string name="csm_reminder">ಪದವನ್ನು ಓದಿ. ಅದರ ಶಾಯಿಯ ಬಣ್ಣವನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ.</string>
+    <string name="csm_correct">ಸರಿ</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">ಪದವು %1$s ಎಂದು ಹೇಳುತ್ತದೆ ಮತ್ತು ಆಕಾರ %2$s ಆಗಿದೆ, ಆದ್ದರಿಂದ ಉತ್ತರ %3$s ಆಗಿತ್ತು.</string>
+    <string name="csm_ink_hint">ಪದ ಏನು ಹೇಳುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಿ, ಅದು ಯಾವ ಬಣ್ಣದಲ್ಲಿ ಮುದ್ರಿತವಾಗಿದೆ ಎಂಬುದನ್ನಲ್ಲ.</string>
+    <string name="csm_no">ಇಲ್ಲ</string>
+    <string name="csm_tutorial_rule">ಬಣ್ಣದ ಆಕಾರದ ಮೇಲೆ ಒಂದು ಬಣ್ಣದ ಹೆಸರು ಕಾಣಿಸುತ್ತದೆ. ಪದವು ಆಕಾರದ ಬಣ್ಣವನ್ನು ಹೇಳುತ್ತದೆಯೇ? ಹೌದು ಅಥವಾ ಇಲ್ಲ ಒತ್ತಿ. ಪದದ ಶಾಯಿಯ ಬಣ್ಣ ಒಂದು ಬಲೆ, ಆದ್ದರಿಂದ ಅದನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ.</string>
+    <string name="csm_tutorial_yes">ಹೌದು ಉದಾಹರಣೆ: ಕೆಂಪು ಶಾಯಿಯಲ್ಲಿ ಮುದ್ರಿತ BLUE ಪದ, ನೀಲಿ ಆಕಾರದ ಮೇಲೆ. ಪದವು ನೀಲಿ ಎಂದು ಹೇಳುತ್ತದೆ ಮತ್ತು ಆಕಾರ ನೀಲಿ.</string>
+    <string name="csm_tutorial_no">ಇಲ್ಲ ಉದಾಹರಣೆ: ಕೆಂಪು ಶಾಯಿಯಲ್ಲಿ ಮುದ್ರಿತ GREEN ಪದ, ಕೆಂಪು ಆಕಾರದ ಮೇಲೆ. ಶಾಯಿ ಆಕಾರಕ್ಕೆ ಹೊಂದುತ್ತದೆ, ಆದರೆ ಪದವು ಹಸಿರು ಎಂದು ಹೇಳುತ್ತದೆ.</string>
+</resources>

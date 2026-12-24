@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">هل تسمّي الكلمة لون الشكل؟</string>
+    <string name="csm_reminder">اقرأ الكلمة. تجاهل لون حبرها.</string>
+    <string name="csm_correct">صحيح</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">الكلمة تقول %1$s والشكل %2$s، لذا كانت الإجابة %3$s.</string>
+    <string name="csm_ink_hint">اعتمد على ما تقوله الكلمة، لا على اللون المطبوعة به.</string>
+    <string name="csm_no">لا</string>
+    <string name="csm_tutorial_rule">تظهر كلمة لون فوق شكل ملوّن. هل تسمّي الكلمة لون الشكل؟ اضغط نعم أو لا. لون حبر الكلمة فخ، فتجاهله.</string>
+    <string name="csm_tutorial_yes">مثال على نعم: الكلمة BLUE مطبوعة بحبر أحمر فوق شكل أزرق. الكلمة تقول أزرق والشكل أزرق.</string>
+    <string name="csm_tutorial_no">مثال على لا: الكلمة GREEN مطبوعة بحبر أحمر فوق شكل أحمر. الحبر يطابق الشكل، لكن الكلمة تقول أخضر.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Przesuń każdy symbol w stronę pasującego symbolu po lewej lub prawej.</string>
+    <string name="ss_tutorial_tip">Błędne przesunięcie zmienia kropkę na czerwoną i kosztuje jedno życie.</string>
+    <string name="ss_swipe_further">Przesuń dalej</string>
+    <string name="ss_times_up">Koniec czasu</string>
+    <string name="ss_out_of_lives">Brak żyć</string>
+    <string name="ss_sorted">Posortowano %1$d/%2$d</string>
+    <string name="roai_question">Które zdjęcie jest prawdziwe?</string>
+    <string name="roai_bullet_pick">Wybierz to, które jest prawdziwym zdjęciem</string>
+    <string name="roai_bullet_learn">Ucz się ze wskazówek ekspertów</string>
+    <string name="roai_bonus">Pomóż innym się uczyć! Dlaczego uznałeś, że to prawdziwe zdjęcie?</string>
+    <string name="roai_right">Świetne oko do szczegółów! Wybrałeś prawdziwe zdjęcie.</string>
+    <string name="roai_miss">Prawdziwym zdjęciem było %1$s.</string>
+    <string name="roai_image_a">Obraz A</string>
+    <string name="roai_image_b">Obraz B</string>
+</resources>

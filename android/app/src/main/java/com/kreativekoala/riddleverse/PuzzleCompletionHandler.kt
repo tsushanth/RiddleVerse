@@ -10,8 +10,16 @@ class PuzzleCompletionHandler(
     private val onComplete: () -> Unit
 ) {
     private val TAG = "PuzzleCompletionHandler"
+    private val reportOnce = PuzzleReportOnce()
 
     fun handlePuzzleCompletion(isCorrect: Boolean, inTime: Boolean = true, score: Int = 0) {
+        // Android 210: one result per puzzle screen. Several adaptive games also called this from
+        // UnifiedSessionCompletionHandler about 25 ms after the real result; the second call logged a
+        // second result (a failure for guests) and skipped the next puzzle.
+        if (!reportOnce.claim()) {
+            Log.w(TAG, "Ignored a second result for the same puzzle (correct: $isCorrect)")
+            return
+        }
         Log.d(TAG, "🎯 Puzzle completed - correct: $isCorrect, inTime: $inTime")
         // Trail: how many squares the finished line left uncovered (read here, taken by the view model below)
         val trailUncovered = TrailCompletionNote.peek()
@@ -169,4 +177,14 @@ class PuzzleCompletionHandler(
             }
         )
     }
+}
+
+/**
+ * Lets a puzzle screen report its result once. Every puzzle runs in its own PuzzleActivity with its own
+ * PuzzleCompletionHandler, so the first claim wins and any later one is a duplicate.
+ */
+class PuzzleReportOnce {
+    private val done = java.util.concurrent.atomic.AtomicBoolean(false)
+    fun claim(): Boolean = done.compareAndSet(false, true)
+    val reported: Boolean get() = done.get()
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Alkoss legalább 4 betűs szavakat a 7 betűből. Minden szóban szerepelnie kell a középső betűnek, és a betűk többször is használhatók. Érd el a célrangot a feladvány megoldásához. Az a szó, amely mind a 7 betűt használja, bónuszt ér.</string>
+    <string name="word_rules_linkup">16 szó 4 darab 4 fős csoportot rejt. Koppints 4 olyan szóra, amelyeket valami összeköt, majd nyomd meg a Küldés gombot. 4 hibát véthetsz. Néhány szó több csoportba is illeni látszik, ezért keresd azt a csoportot, amelyikbe a legjobban illik.</string>
+    <string name="word_rules_wordguess">Találd ki a rejtett 5 betűs szót 6 próbálkozásból. Minden tipp után a mezők színe megváltozik: a zöld azt jelenti, hogy a betű jó helyen van, a sárga azt, hogy a betű benne van a szóban, de máshol, a szürke azt, hogy nincs benne a szóban.</string>
+    <string name="word_rules_wordladder">Alakítsd át a kezdőszót a célszóvá, egyszerre egy betűt cserélve. Koppints egy mezőre, válassz új betűt, majd nyomd meg az ADD gombot. Minden lépésnek valódi szónak kell lennie. Érd el a célt a lehető legkevesebb lépésben.</string>
+    <string name="word_rules_letterballoons">Találd ki a rejtett szót betűnként. Minden rossz betű kipukkaszt egy lufit. Találd ki az egész szót, mielőtt az összes lufi kipukkan. A kategória a segítséged.</string>
+    <string name="word_rules_riddle">Olvasd el a találós kérdést, és írd be a válaszod. A nagybetűk, az apró elírások és a többes szám nem számítanak. A tippek segítenek, de mindegyik egy csillagba kerül.</string>
+</resources>

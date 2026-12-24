@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Тэмдэг бүрийг зүүн эсвэл баруун талын тохирох тэмдэг рүү шударна уу.</string>
+    <string name="ss_tutorial_tip">Буруу шударвал цэг нь улаан болж, нэг амь хасагдана.</string>
+    <string name="ss_swipe_further">Илүү хол шударна уу</string>
+    <string name="ss_times_up">Хугацаа дууслаа</string>
+    <string name="ss_out_of_lives">Амь дууслаа</string>
+    <string name="ss_sorted">%1$d/%2$d ангилсан</string>
+    <string name="roai_question">Аль нь жинхэнэ зураг вэ?</string>
+    <string name="roai_bullet_pick">Жинхэнэ зургийг сонгоно уу</string>
+    <string name="roai_bullet_learn">Мэргэжилтнүүдийн сэжүүрээс суралцаарай</string>
+    <string name="roai_bonus">Бусдад суралцахад туслаарай! Та яагаад үүнийг жинхэнэ зураг гэж бодсон бэ?</string>
+    <string name="roai_right">Нарийн ширийнийг сайн анзаардаг юм! Та жинхэнэ зургийг сонголоо.</string>
+    <string name="roai_miss">Жинхэнэ зураг нь %1$s байсан.</string>
+    <string name="roai_image_a">Зураг A</string>
+    <string name="roai_image_b">Зураг B</string>
+</resources>

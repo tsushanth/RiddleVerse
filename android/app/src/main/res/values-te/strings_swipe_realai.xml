@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">ప్రతి చిహ్నాన్ని ఎడమ లేదా కుడి వైపున ఉన్న దానికి సరిపోలే చిహ్నం వైపు స్వైప్ చేయండి.</string>
+    <string name="ss_tutorial_tip">తప్పు స్వైప్ దాని చుక్కను ఎరుపుగా మార్చి ఒక ప్రాణాన్ని తీసివేస్తుంది.</string>
+    <string name="ss_swipe_further">ఇంకా దూరం స్వైప్ చేయండి</string>
+    <string name="ss_times_up">సమయం ముగిసింది</string>
+    <string name="ss_out_of_lives">ప్రాణాలు అయిపోయాయి</string>
+    <string name="ss_sorted">%1$d/%2$d క్రమబద్ధీకరించబడ్డాయి</string>
+    <string name="roai_question">ఏది నిజమైన ఫోటో?</string>
+    <string name="roai_bullet_pick">నిజమైన ఫోటోను ఎంచుకోండి</string>
+    <string name="roai_bullet_learn">నిపుణుల సూచనల నుండి నేర్చుకోండి</string>
+    <string name="roai_bonus">ఇతరులు నేర్చుకోవడానికి సహాయపడండి! ఇది నిజమైన ఫోటో అని మీరు ఎందుకు అనుకున్నారు?</string>
+    <string name="roai_right">వివరాలపై అద్భుతమైన దృష్టి! మీరు నిజమైన ఫోటోను ఎంచుకున్నారు.</string>
+    <string name="roai_miss">నిజమైన ఫోటో %1$s.</string>
+    <string name="roai_image_a">చిత్రం A</string>
+    <string name="roai_image_b">చిత్రం B</string>
+</resources>

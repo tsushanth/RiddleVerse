@@ -51,8 +51,10 @@ private const val MODE_MOVE = 2
 
 @Composable
 fun PixelLogicScreen(args: SpatialArgs) {
-    val puzzle by produceState<NonogramPuzzle?>(null, args.seed, args.difficulty) {
-        value = withContext(Dispatchers.Default) { NonogramEngine.generate(args.difficulty, args.seed) }
+    // A player's first Medium/Hard board is 5x5 (args.starterSize); scoring still uses the picked difficulty.
+    val size = if (args.starterSize > 0) args.starterSize.toString() else args.difficulty
+    val puzzle by produceState<NonogramPuzzle?>(null, args.seed, size) {
+        value = withContext(Dispatchers.Default) { NonogramEngine.generate(size, args.seed) }
     }
     val p = puzzle
     if (p == null) { SpatialLoading(); return }
@@ -360,7 +362,7 @@ private fun PixelLogicBoard(args: SpatialArgs, puzzle: NonogramPuzzle) {
     if (done) {
         val s = game.score()
         SpatialResultDialog(
-            success = true, title = "Picture complete!",
+            success = true, score = s, title = "Picture complete!",
             detail = "Hints used: ${game.hintsUsed}.  Score $s",
             stars = when { game.hintsUsed == 0 -> 3; game.hintsUsed <= 2 -> 2; else -> 1 },
             primaryLabel = stringResource(R.string.continue_label), onPrimary = { args.onFinished(true, s) }

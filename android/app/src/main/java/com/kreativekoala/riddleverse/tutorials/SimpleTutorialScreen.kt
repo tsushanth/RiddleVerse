@@ -166,6 +166,9 @@ fun SimpleTutorialScreen(
                     fontSize = 14.sp
                 )
             }
+
+            // "Watch AI solve it" (210): only when this game has a video in the remote map
+            LocalAiSolve.current?.let { WatchAiSolveLink(it.puzzleType, it.entry) }
         }
 
         // Close button (drawn last so it stays tappable above scrolling content)
@@ -216,8 +219,8 @@ fun SymbolSwipeTutorialScreen(
         content = SimpleTutorialContent(
             title = "Symbol Swipe",
             emoji = "👆",
-            instruction = "Swipe LEFT or RIGHT based on the symbol shown. Each symbol has a direction - learn the pattern and swipe fast!",
-            tip = "Watch the symbol-direction mapping at the start of each round.",
+            instruction = stringResource(R.string.ss_tutorial_rule),
+            tip = stringResource(R.string.ss_tutorial_tip),
             backgroundColor = listOf(Color(0xFF6a11cb), Color(0xFF2575fc))
         ),
         onComplete = onTutorialComplete,
@@ -657,8 +660,10 @@ fun ColorShapeMatchingTutorialScreen(
         content = SimpleTutorialContent(
             title = "Color Shape Matching",
             emoji = "🔷",
-            instruction = "Match shapes with their correct colors. Pay attention to BOTH the shape AND the color - both must match!",
-            tip = "Process one attribute at a time: first shape, then color.",
+            // 210: the real rule (word meaning vs shape colour; the ink is a decoy), with one YES and one NO example.
+            instruction = stringResource(R.string.csm_tutorial_rule) + "\n\n" +
+                stringResource(R.string.csm_tutorial_yes) + "\n\n" + stringResource(R.string.csm_tutorial_no),
+            tip = stringResource(R.string.csm_reminder),
             backgroundColor = listOf(Color(0xFFff6b6b), Color(0xFFfeca57))
         ),
         onComplete = onTutorialComplete,

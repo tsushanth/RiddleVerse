@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Lav ord på 4 eller flere bogstaver af de 7 bogstaver. Hvert ord skal bruge det midterste bogstav, og bogstaver må bruges igen. Nå målrangen for at løse opgaven. Et ord, der bruger alle 7 bogstaver, giver bonus.</string>
+    <string name="word_rules_linkup">16 ord gemmer 4 grupper med 4. Tryk på 4 ord, der har noget til fælles, og tryk så på Send. Du må lave 4 fejl. Nogle ord ser ud til at passe i mere end én gruppe, så find den gruppe, der passer bedst.</string>
+    <string name="word_rules_wordguess">Gæt det skjulte ord på 5 bogstaver på 6 forsøg. Efter hvert gæt skifter felterne farve: grøn betyder det rigtige bogstav på det rigtige sted, gul betyder at bogstavet er i ordet, men et andet sted, grå betyder at det ikke er i ordet.</string>
+    <string name="word_rules_wordladder">Lav startordet om til målordet ét bogstav ad gangen. Tryk på et felt, vælg et nyt bogstav, og tryk så på ADD. Hvert trin skal være et rigtigt ord. Nå målet på så få trin som muligt.</string>
+    <string name="word_rules_letterballoons">Gæt det skjulte ord ét bogstav ad gangen. Hvert forkert bogstav får en ballon til at springe. Find hele ordet, før alle balloner er sprunget. Kategorien er din ledetråd.</string>
+    <string name="word_rules_riddle">Læs gåden, og skriv dit svar. Store bogstaver, små stavefejl og flertal er ligegyldige. Hints hjælper, men hvert hint koster en stjerne.</string>
+</resources>

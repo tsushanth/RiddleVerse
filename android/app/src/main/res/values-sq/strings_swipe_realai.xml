@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Rrëshqit çdo simbol drejt simbolit që i përputhet majtas ose djathtas.</string>
+    <string name="ss_tutorial_tip">Një rrëshqitje e gabuar e bën pikën e kuqe dhe kushton një jetë.</string>
+    <string name="ss_swipe_further">Rrëshqit më larg</string>
+    <string name="ss_times_up">Koha mbaroi</string>
+    <string name="ss_out_of_lives">Nuk ke më jetë</string>
+    <string name="ss_sorted">%1$d/%2$d të renditura</string>
+    <string name="roai_question">Cila është fotoja e vërtetë?</string>
+    <string name="roai_bullet_pick">Zgjidh atë që është fotoja e vërtetë</string>
+    <string name="roai_bullet_learn">Mëso nga të dhënat e ekspertëve</string>
+    <string name="roai_bonus">Ndihmo të tjerët të mësojnë! Pse mendove se kjo ishte fotoja e vërtetë?</string>
+    <string name="roai_right">Sy i mprehtë për detajet! Zgjodhe foton e vërtetë.</string>
+    <string name="roai_miss">Fotoja e vërtetë ishte %1$s.</string>
+    <string name="roai_image_a">Imazhi A</string>
+    <string name="roai_image_b">Imazhi B</string>
+</resources>

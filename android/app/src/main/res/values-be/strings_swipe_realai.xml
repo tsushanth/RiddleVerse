@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Змахніце кожны сімвал да адпаведнага сімвала злева ці справа.</string>
+    <string name="ss_tutorial_tip">Памылковы змах робіць кропку чырвонай і адбірае жыццё.</string>
+    <string name="ss_swipe_further">Змахніце далей</string>
+    <string name="ss_times_up">Час скончыўся</string>
+    <string name="ss_out_of_lives">Жыцці скончыліся</string>
+    <string name="ss_sorted">Адсартавана %1$d/%2$d</string>
+    <string name="roai_question">Якое з іх — сапраўднае фота?</string>
+    <string name="roai_bullet_pick">Выберыце сапраўднае фота</string>
+    <string name="roai_bullet_learn">Вучыцеся на падказках экспертаў</string>
+    <string name="roai_bonus">Дапамажыце іншым навучыцца! Чаму вы вырашылі, што гэта сапраўднае фота?</string>
+    <string name="roai_right">Выдатная ўвага да дэталяў! Вы выбралі сапраўднае фота.</string>
+    <string name="roai_miss">Сапраўдным фота было %1$s.</string>
+    <string name="roai_image_a">Выява A</string>
+    <string name="roai_image_b">Выява B</string>
+</resources>

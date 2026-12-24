@@ -105,7 +105,7 @@ fun WordHiveScreen(
                 Button(onClick = { submit() }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.xb_enter_button)) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                WordActionButton("Hint (-10 pts)", "Show the start of a word you have not found") {
+                WordActionButton("Hint (-10 pts)", "Show the start of a word you have not found", isHint = true) {
                     val missing = puzzle.words.filter { it !in found }
                     if (missing.isEmpty()) message = "You found them all!"
                     else {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Svep varje symbol mot den matchande symbolen till vänster eller höger.</string>
+    <string name="ss_tutorial_tip">Ett felaktigt svep gör pricken röd och kostar ett liv.</string>
+    <string name="ss_swipe_further">Svep längre</string>
+    <string name="ss_times_up">Tiden är slut</string>
+    <string name="ss_out_of_lives">Inga liv kvar</string>
+    <string name="ss_sorted">%1$d/%2$d sorterade</string>
+    <string name="roai_question">Vilket är det riktiga fotot?</string>
+    <string name="roai_bullet_pick">Välj det som är det riktiga fotot</string>
+    <string name="roai_bullet_learn">Lär dig av experternas ledtrådar</string>
+    <string name="roai_bonus">Hjälp andra att lära sig! Varför trodde du att detta var det riktiga fotot?</string>
+    <string name="roai_right">Bra öga för detaljer! Du valde det riktiga fotot.</string>
+    <string name="roai_miss">Det riktiga fotot var %1$s.</string>
+    <string name="roai_image_a">Bild A</string>
+    <string name="roai_image_b">Bild B</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Nefnir orðið lit formsins?</string>
+    <string name="csm_reminder">Lestu orðið. Hunsaðu lit letursins.</string>
+    <string name="csm_correct">Rétt</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Orðið segir %1$s og formið er %2$s, svo svarið var %3$s.</string>
+    <string name="csm_ink_hint">Farðu eftir því sem orðið segir, ekki litnum sem það er skrifað í.</string>
+    <string name="csm_no">NEI</string>
+    <string name="csm_tutorial_rule">Litaorð birtist fyrir ofan litað form. Nefnir ORÐIÐ lit formsins? Ýttu á JÁ eða NEI. Litur letursins er gildra, svo hunsaðu hann.</string>
+    <string name="csm_tutorial_yes">Dæmi um JÁ: orðið BLUE, skrifað með rauðu, fyrir ofan blátt form. Orðið segir blár og formið er blátt.</string>
+    <string name="csm_tutorial_no">Dæmi um NEI: orðið GREEN, skrifað með rauðu, fyrir ofan rautt form. Liturinn passar við formið, en orðið segir grænn.</string>
+</resources>

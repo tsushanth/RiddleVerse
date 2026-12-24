@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">¿La palabra nombra el color de la figura?</string>
+    <string name="csm_reminder">Lee la palabra. Ignora el color de la tinta.</string>
+    <string name="csm_correct">Correcto</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">La palabra dice %1$s y la figura es %2$s, así que la respuesta era %3$s.</string>
+    <string name="csm_ink_hint">Fíjate en lo que dice la palabra, no en el color en que está escrita.</string>
+    <string name="csm_no">NO</string>
+    <string name="csm_tutorial_rule">Aparece una palabra de color sobre una figura de color. ¿La PALABRA nombra el color de la figura? Toca SÍ o NO. El color de la tinta es una trampa, así que ignóralo.</string>
+    <string name="csm_tutorial_yes">Ejemplo de SÍ: la palabra BLUE, escrita en rojo, sobre una figura azul. La palabra dice azul y la figura es azul.</string>
+    <string name="csm_tutorial_no">Ejemplo de NO: la palabra GREEN, escrita en rojo, sobre una figura roja. La tinta coincide con la figura, pero la palabra dice verde.</string>
+</resources>

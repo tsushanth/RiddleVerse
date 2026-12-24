@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">단어가 도형의 색을 말하나요?</string>
+    <string name="csm_reminder">단어를 읽으세요. 글자 색은 무시하세요.</string>
+    <string name="csm_correct">정답</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">단어는 %1$s, 도형은 %2$s 색이라서 정답은 %3$s였습니다.</string>
+    <string name="csm_ink_hint">글자 색이 아니라 단어가 말하는 색을 보세요.</string>
+    <string name="csm_no">아니요</string>
+    <string name="csm_tutorial_rule">색이 있는 도형 위에 색 이름이 나타납니다. 그 단어가 도형의 색을 말하나요? 예 또는 아니요를 누르세요. 글자 색은 함정이니 무시하세요.</string>
+    <string name="csm_tutorial_yes">정답이 예인 경우: 빨간 글자로 쓴 BLUE 아래에 파란 도형. 단어는 파랑이고 도형도 파랑입니다.</string>
+    <string name="csm_tutorial_no">정답이 아니요인 경우: 빨간 글자로 쓴 GREEN 아래에 빨간 도형. 글자 색은 도형과 같지만 단어는 초록입니다.</string>
+</resources>

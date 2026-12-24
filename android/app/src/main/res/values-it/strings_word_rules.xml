@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Forma parole di 4 o più lettere con le 7 lettere. Ogni parola deve usare la lettera centrale, e le lettere si possono riutilizzare. Raggiungi il livello obiettivo per risolvere il puzzle. Una parola che usa tutte e 7 le lettere dà un bonus.</string>
+    <string name="word_rules_linkup">16 parole nascondono 4 gruppi da 4. Tocca 4 parole che hanno un legame, poi premi Invia. Puoi fare 4 errori. Alcune parole sembrano adatte a più di un gruppo, quindi cerca il gruppo che si adatta meglio.</string>
+    <string name="word_rules_wordguess">Indovina la parola nascosta di 5 lettere in 6 tentativi. Dopo ogni tentativo le caselle cambiano colore: verde vuol dire lettera giusta al posto giusto, giallo vuol dire che la lettera c\'è ma in un altro posto, grigio vuol dire che non c\'è nella parola.</string>
+    <string name="word_rules_wordladder">Trasforma la parola iniziale nella parola obiettivo una lettera alla volta. Tocca una casella, scegli una nuova lettera, poi premi ADD. Ogni passaggio deve essere una parola vera. Raggiungi l\'obiettivo con meno passaggi possibile.</string>
+    <string name="word_rules_letterballoons">Indovina la parola nascosta una lettera alla volta. Ogni lettera sbagliata fa scoppiare un palloncino. Trova la parola intera prima che scoppino tutti i palloncini. La categoria è il tuo indizio.</string>
+    <string name="word_rules_riddle">Leggi l\'indovinello e scrivi la tua risposta. Maiuscole, piccoli errori di ortografia e plurali non contano. Gli aiuti servono, ma ognuno costa una stella.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- In-game rules for the word games ("?" in the header, and shown once on the first game of each type). -->
+    <string name="word_rules_wordhive">Make words of 4 or more letters from the 7 letters. Every word must use the centre letter, and letters can be used again. Reach the goal rank to solve the puzzle. A word that uses all 7 letters scores a bonus.</string>
+    <string name="word_rules_linkup">16 words hide 4 groups of 4. Tap 4 words that share a link, then press Submit. You can make 4 mistakes. Some words seem to fit more than one group, so look for the group that fits best.</string>
+    <string name="word_rules_wordguess">Guess the hidden 5-letter word in 6 tries. After each guess the tiles change colour: green means the right letter in the right spot, yellow means the letter is in the word but in another spot, gray means it is not in the word.</string>
+    <string name="word_rules_wordladder">Change the start word into the target word one letter at a time. Tap a tile, pick a new letter, then press ADD. Every step must be a real word. Reach the target in as few steps as you can.</string>
+    <string name="word_rules_letterballoons">Guess the hidden word one letter at a time. Each wrong letter pops a balloon. Find the whole word before every balloon pops. The category is your clue.</string>
+    <string name="word_rules_riddle">Read the riddle and type your answer. Capital letters, small spelling slips and plurals do not matter. Hints help, but each one costs a star.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Apakah kata itu menyebut warna bentuknya?</string>
+    <string name="csm_reminder">Baca katanya. Abaikan warna tintanya.</string>
+    <string name="csm_correct">Benar</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Kata itu bertuliskan %1$s dan bentuknya %2$s, jadi jawabannya %3$s.</string>
+    <string name="csm_ink_hint">Ikuti apa yang ditulis kata itu, bukan warna tulisannya.</string>
+    <string name="csm_no">TIDAK</string>
+    <string name="csm_tutorial_rule">Sebuah kata warna muncul di atas bentuk berwarna. Apakah KATA itu menyebut warna bentuknya? Ketuk YA atau TIDAK. Warna tinta kata itu adalah jebakan, jadi abaikan.</string>
+    <string name="csm_tutorial_yes">Contoh YA: kata BLUE, ditulis dengan tinta merah, di atas bentuk biru. Kata itu bilang biru dan bentuknya biru.</string>
+    <string name="csm_tutorial_no">Contoh TIDAK: kata GREEN, ditulis dengan tinta merah, di atas bentuk merah. Tintanya sama dengan bentuknya, tetapi kata itu bilang hijau.</string>
+</resources>

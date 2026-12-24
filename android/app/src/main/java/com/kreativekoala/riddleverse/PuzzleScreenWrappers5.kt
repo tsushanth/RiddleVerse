@@ -302,15 +302,33 @@ fun JumbleInputScreenWrapper(
     onBack: () -> Unit,
     handlePuzzleCompletion: (Boolean, Boolean, Int) -> Unit
 ) {
+    // Android 210: the first anagram a player ever sees (any entry path: daily, Home, group, custom, For You) is a
+    // short, common word instead of the puzzle's own; a flag makes it happen once, then the normal words return.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val starterIndex = androidx.compose.runtime.saveable.rememberSaveable(currentPuzzle.puzzleId) {
+        if (FirstGames.anagramStarterPending()) {
+            val n = context.resources.getStringArray(R.array.anagram_starter_words).size
+            if (n > 0) kotlin.random.Random.nextInt(n) else -1
+        } else -1
+    }
+    val starter = androidx.compose.runtime.remember(starterIndex) {
+        if (starterIndex < 0) null
+        else AnagramStarter.parse(context.resources.getStringArray(R.array.anagram_starter_words)).getOrNull(starterIndex)
+    }
+    val starterLetters = androidx.compose.runtime.saveable.rememberSaveable(starterIndex) {
+        starter?.let { AnagramStarter.scramble(it.word, kotlin.random.Random.Default) }.orEmpty()
+    }
+    if (starter != null) androidx.compose.runtime.LaunchedEffect(Unit) { FirstGames.markAnagramStarterShown() }
+    val answerWord = starter?.word ?: currentPuzzle.answer
     JumbleInputScreen(
-        clueText = currentPuzzle.hint ?: stringResource(R.string.no_hint_available),
-        targetWord = currentPuzzle.answer,
-        shuffledLetters = currentPuzzle.question.toCharArray().toList(),
+        clueText = starter?.clue ?: currentPuzzle.hint ?: stringResource(R.string.no_hint_available),
+        targetWord = answerWord,
+        shuffledLetters = (if (starter != null) starterLetters else currentPuzzle.question).toCharArray().toList(),
         score = viewModel.localScore,
         timerSeconds = 60,
         onSubmit = { answer, score ->
             Log.d("PuzzleScreen", "📝 Jumble answer submitted: $answer")
-            val isCorrect = answer.equals(currentPuzzle.answer, ignoreCase = true)
+            val isCorrect = answer.equals(answerWord, ignoreCase = true)
             handlePuzzleCompletion(isCorrect, true, score)
         },
         onSkip = {

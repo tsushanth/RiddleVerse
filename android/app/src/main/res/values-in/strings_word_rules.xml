@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Buat kata dengan 4 huruf atau lebih dari 7 huruf yang ada. Setiap kata harus memakai huruf di tengah, dan huruf boleh dipakai lagi. Capai peringkat target untuk menyelesaikan teka-teki. Kata yang memakai ke-7 huruf mendapat bonus.</string>
+    <string name="word_rules_linkup">16 kata menyembunyikan 4 kelompok berisi 4 kata. Ketuk 4 kata yang punya hubungan, lalu tekan Kirim. Kamu boleh salah 4 kali. Beberapa kata tampak cocok di lebih dari satu kelompok, jadi carilah kelompok yang paling cocok.</string>
+    <string name="word_rules_wordguess">Tebak kata tersembunyi 5 huruf dalam 6 kali percobaan. Setelah setiap tebakan, kotak berubah warna: hijau berarti huruf benar di posisi yang benar, kuning berarti huruf ada di kata tetapi di posisi lain, abu-abu berarti huruf tidak ada di kata.</string>
+    <string name="word_rules_wordladder">Ubah kata awal menjadi kata target, satu huruf setiap kali. Ketuk kotak, pilih huruf baru, lalu tekan ADD. Setiap langkah harus berupa kata yang nyata. Capai target dengan langkah sesedikit mungkin.</string>
+    <string name="word_rules_letterballoons">Tebak kata tersembunyi satu huruf setiap kali. Setiap huruf yang salah meletuskan satu balon. Temukan seluruh kata sebelum semua balon meletus. Kategorinya adalah petunjukmu.</string>
+    <string name="word_rules_riddle">Baca teka-tekinya lalu ketik jawabanmu. Huruf kapital, salah ketik kecil, dan bentuk jamak tidak masalah. Petunjuk membantu, tetapi setiap petunjuk memakai satu bintang.</string>
+</resources>

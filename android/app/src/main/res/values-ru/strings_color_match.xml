@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Называет ли слово цвет фигуры?</string>
+    <string name="csm_reminder">Читай слово. Не смотри на цвет букв.</string>
+    <string name="csm_correct">Верно</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Слово говорит %1$s, а фигура %2$s, поэтому ответ был %3$s.</string>
+    <string name="csm_ink_hint">Смотри, что говорит слово, а не каким цветом оно написано.</string>
+    <string name="csm_no">НЕТ</string>
+    <string name="csm_tutorial_rule">Над цветной фигурой появляется название цвета. Называет ли СЛОВО цвет фигуры? Нажми ДА или НЕТ. Цвет букв — ловушка, поэтому не обращай на него внимания.</string>
+    <string name="csm_tutorial_yes">Пример ДА: слово BLUE красными буквами над синей фигурой. Слово говорит «синий», и фигура синяя.</string>
+    <string name="csm_tutorial_no">Пример НЕТ: слово GREEN красными буквами над красной фигурой. Цвет букв совпадает с фигурой, но слово говорит «зелёный».</string>
+</resources>

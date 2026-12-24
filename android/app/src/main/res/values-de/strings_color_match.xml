@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Nennt das Wort die Farbe der Form?</string>
+    <string name="csm_reminder">Lies das Wort. Ignoriere seine Schriftfarbe.</string>
+    <string name="csm_correct">Richtig</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Das Wort lautet %1$s und die Form ist %2$s, also war die Antwort %3$s.</string>
+    <string name="csm_ink_hint">Achte darauf, was das Wort sagt, nicht auf die Farbe, in der es geschrieben ist.</string>
+    <string name="csm_no">NEIN</string>
+    <string name="csm_tutorial_rule">Über einer farbigen Form erscheint ein Farbwort. Nennt das WORT die Farbe der Form? Tippe auf JA oder NEIN. Die Schriftfarbe des Wortes ist eine Falle, also ignoriere sie.</string>
+    <string name="csm_tutorial_yes">Beispiel für JA: das Wort BLUE in roter Schrift über einer blauen Form. Das Wort sagt blau und die Form ist blau.</string>
+    <string name="csm_tutorial_no">Beispiel für NEIN: das Wort GREEN in roter Schrift über einer roten Form. Die Schriftfarbe passt zur Form, aber das Wort sagt grün.</string>
+</resources>

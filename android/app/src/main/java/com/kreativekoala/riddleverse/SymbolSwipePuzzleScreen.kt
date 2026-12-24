@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -302,17 +303,16 @@ fun SymbolSwipePuzzleScreen(
                     scale = animatedScale,
                     dragKey = currentSymbolIndex,
                     onDragStart = { symbolScale = 1.05f },
-                    onDragEnd = {
+                    onDragEnd = { velocity ->
                         symbolScale = 1f
-                        if (abs(currentSymbolOffset) > 100) {
-                            val direction = if (currentSymbolOffset > 0) SwipeDirection.RIGHT else SwipeDirection.LEFT
-                            handleSwipe(direction)
+                        when (SwipeGesture.direction(currentSymbolOffset, velocity)) {
+                            1 -> handleSwipe(SwipeDirection.RIGHT)
+                            -1 -> handleSwipe(SwipeDirection.LEFT)
                         }
                         currentSymbolOffset = 0f
                     },
-                    onDrag = { dx ->
-                        currentSymbolOffset += dx * 0.5f // Reduce sensitivity
-                        currentSymbolOffset = currentSymbolOffset.coerceIn(-300f, 300f)
+                    onDrag = { dxDp ->
+                        currentSymbolOffset = (currentSymbolOffset + dxDp).coerceIn(-SwipeGesture.MAX_OFFSET_DP, SwipeGesture.MAX_OFFSET_DP)
                     },
                     progressIndex = currentSymbolIndex,
                     progressTotal = symbolSequence.size,
@@ -360,6 +360,41 @@ fun SymbolSwipePuzzleScreen(
     }
 }
 
+/**
+ * Android 210: a swipe is judged by finger travel in dp (was raw pixels x 0.5, so a phone at 480 dpi needed
+ * a longer swipe than one at 320 dpi), and a quick flick counts even when it is short.
+ */
+object SwipeGesture {
+    const val COMMIT_DP = 60f
+    const val FLICK_DP_PER_S = 700f
+    const val FLICK_MIN_DP = 16f
+    const val MAX_OFFSET_DP = 160f
+
+    /** +1 for a swipe right, -1 for left, 0 when the card should snap back. */
+    fun direction(offsetDp: Float, velocityDpPerS: Float): Int {
+        val side = offsetDp.sign.toInt()
+        return when {
+            abs(offsetDp) >= COMMIT_DP -> side
+            abs(offsetDp) >= FLICK_MIN_DP && abs(velocityDpPerS) >= FLICK_DP_PER_S &&
+                velocityDpPerS.sign.toInt() == side -> side
+            else -> 0
+        }
+    }
+
+    /** The card snapped back after a real attempt: tell the player to swipe further. */
+    fun needsFurtherHint(offsetDp: Float, velocityDpPerS: Float): Boolean =
+        direction(offsetDp, velocityDpPerS) == 0 && abs(offsetDp) >= FLICK_MIN_DP
+}
+
+enum class SwipeDot { RIGHT, WRONG, CURRENT, TODO }
+
+fun swipeDotState(index: Int, current: Int, results: List<Boolean>): SwipeDot = when {
+    index < results.size -> if (results[index]) SwipeDot.RIGHT else SwipeDot.WRONG
+    index < current -> SwipeDot.RIGHT
+    index == current -> SwipeDot.CURRENT
+    else -> SwipeDot.TODO
+}
+
 /** Instructions for the swipe games. Scrolls only as a last-resort safety net; Start sits outside it. */
 @Composable
 internal fun GroupESwipeInstructions(
@@ -390,7 +425,7 @@ internal fun GroupESwipeInstructions(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "When you see the LEFT symbol, swipe LEFT\nWhen you see the RIGHT symbol, swipe RIGHT",
+                    text = stringResource(R.string.ss_tutorial_rule),
                     fontSize = 16.sp,
                     color = RvInk,
                     textAlign = TextAlign.Center
@@ -445,13 +480,14 @@ internal fun GroupESwipeField(
     scale: Float,
     dragKey: Int,
     onDragStart: () -> Unit,
-    onDragEnd: () -> Unit,
-    onDrag: (Float) -> Unit,
+    onDragEnd: (velocityDpPerS: Float) -> Unit,
+    onDrag: (dxDp: Float) -> Unit,
     progressIndex: Int,
     progressTotal: Int,
     feedbackMessage: String?,
     feedbackColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    results: List<Boolean> = emptyList()
 ) {
     BoxWithConstraints(
         modifier = modifier
@@ -485,10 +521,19 @@ internal fun GroupESwipeField(
                     .background(RvSurfaceRaised)
                     .border(2.dp, RvOutline, RoundedCornerShape(20.dp))
                     .pointerInput(dragKey) {
+                        // Finger travel in dp, and the flick speed from the finger's own path (the card moves
+                        // under the finger, so positions inside the card say nothing about speed).
+                        val tracker = VelocityTracker()
+                        var travelPx = 0f
                         detectDragGestures(
-                            onDragStart = { onDragStart() },
-                            onDragEnd = { onDragEnd() }
-                        ) { _, dragAmount -> onDrag(dragAmount.x) }
+                            onDragStart = { tracker.resetTracking(); travelPx = 0f; onDragStart() },
+                            onDragEnd = { onDragEnd(tracker.calculateVelocity().x / density) },
+                            onDragCancel = { onDragEnd(0f) }
+                        ) { change, dragAmount ->
+                            travelPx += dragAmount.x
+                            tracker.addPosition(change.uptimeMillis, Offset(travelPx, 0f))
+                            onDrag(dragAmount.x / density)
+                        }
                     },
                 contentAlignment = Alignment.Center
             ) {
@@ -498,23 +543,25 @@ internal fun GroupESwipeField(
             GroupESwipeRef(rightSymbol, refSize, "\u2192", "swipe_ref_right")
         }
 
-        // Progress dots (decorative; the exact count is also in the HUD text).
+        // Progress dots: one per symbol, green for a right swipe, red for a wrong one (Android 210).
+        val dots = minOf(progressTotal, 20)
         Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(if (dots > 9) 4.dp else 6.dp)
         ) {
-            repeat(minOf(progressTotal, 9)) { index ->
+            repeat(dots) { index ->
                 Box(
                     modifier = Modifier
                         .size(8.dp)
                         .clip(CircleShape)
                         .background(
-                            when {
-                                index < progressIndex -> RvSuccess
-                                index == progressIndex -> RvSun
-                                else -> RvOutline
+                            when (swipeDotState(index, progressIndex, results)) {
+                                SwipeDot.RIGHT -> RvSuccess
+                                SwipeDot.WRONG -> RvError
+                                SwipeDot.CURRENT -> RvSun
+                                SwipeDot.TODO -> RvOutline
                             }
                         )
                 )

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">शब्द आकाराच्या रंगाचे नाव सांगतो का?</string>
+    <string name="csm_reminder">शब्द वाचा. त्याच्या शाईच्या रंगाकडे दुर्लक्ष करा.</string>
+    <string name="csm_correct">बरोबर</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">शब्द %1$s सांगतो आणि आकार %2$s आहे, म्हणून उत्तर %3$s होते.</string>
+    <string name="csm_ink_hint">शब्द काय सांगतो ते पाहा, तो कोणत्या रंगात छापला आहे ते नाही.</string>
+    <string name="csm_no">नाही</string>
+    <string name="csm_tutorial_rule">रंगीत आकाराच्या वर एका रंगाचे नाव दिसते. शब्द आकाराच्या रंगाचे नाव सांगतो का? होय किंवा नाही दाबा. शब्द ज्या शाईत छापला आहे तो एक सापळा आहे, त्यामुळे त्याकडे दुर्लक्ष करा.</string>
+    <string name="csm_tutorial_yes">होय चे उदाहरण: लाल शाईत छापलेला BLUE शब्द, निळ्या आकाराच्या वर. शब्द निळा सांगतो आणि आकार निळा आहे.</string>
+    <string name="csm_tutorial_no">नाही चे उदाहरण: लाल शाईत छापलेला GREEN शब्द, लाल आकाराच्या वर. शाई आकाराशी जुळते, पण शब्द हिरवा सांगतो.</string>
+</resources>

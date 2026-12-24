@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">A szó az alakzat színét nevezi meg?</string>
+    <string name="csm_reminder">Olvasd el a szót. Ne figyelj a betűk színére.</string>
+    <string name="csm_correct">Helyes</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">A szó azt mondja: %1$s, az alakzat pedig %2$s, így a válasz %3$s volt.</string>
+    <string name="csm_ink_hint">Azt nézd, mit mond a szó, ne azt, milyen színnel van írva.</string>
+    <string name="csm_no">NEM</string>
+    <string name="csm_tutorial_rule">Egy színes alakzat fölött egy szín neve jelenik meg. A SZÓ az alakzat színét nevezi meg? Koppints az IGEN vagy a NEM gombra. A betűk színe csapda, ezért ne figyelj rá.</string>
+    <string name="csm_tutorial_yes">IGEN példa: a BLUE szó piros betűkkel egy kék alakzat fölött. A szó kéket mond, és az alakzat kék.</string>
+    <string name="csm_tutorial_no">NEM példa: a GREEN szó piros betűkkel egy piros alakzat fölött. A betűk színe egyezik az alakzattal, de a szó zöldet mond.</string>
+</resources>

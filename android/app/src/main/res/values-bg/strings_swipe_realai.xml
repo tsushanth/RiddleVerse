@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Плъзнете всеки символ към съответстващия му символ вляво или вдясно.</string>
+    <string name="ss_tutorial_tip">Грешно плъзгане оцветява точката в червено и струва един живот.</string>
+    <string name="ss_swipe_further">Плъзнете по-далеч</string>
+    <string name="ss_times_up">Времето изтече</string>
+    <string name="ss_out_of_lives">Нямате повече животи</string>
+    <string name="ss_sorted">%1$d/%2$d сортирани</string>
+    <string name="roai_question">Коя е истинската снимка?</string>
+    <string name="roai_bullet_pick">Изберете истинската снимка</string>
+    <string name="roai_bullet_learn">Учете се от подсказките на експертите</string>
+    <string name="roai_bonus">Помогнете на другите да научат! Защо решихте, че това е истинската снимка?</string>
+    <string name="roai_right">Остро око за детайла! Избрахте истинската снимка.</string>
+    <string name="roai_miss">Истинската снимка беше %1$s.</string>
+    <string name="roai_image_a">Изображение A</string>
+    <string name="roai_image_b">Изображение B</string>
+</resources>

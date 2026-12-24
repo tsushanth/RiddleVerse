@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -199,6 +200,7 @@ fun StepTutorialScreen(tutorial: StepTutorial, onComplete: () -> Unit, onSkip: (
                     Text(stringResource(R.string.skip_tutorial), color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp)
                 }
             }
+            LocalAiSolve.current?.let { WatchAiSolveLink(it.puzzleType, it.entry) } // "Watch AI solve it" (210)
         }
         IconButton(
             onClick = skip,
@@ -208,6 +210,14 @@ fun StepTutorialScreen(tutorial: StepTutorial, onComplete: () -> Unit, onSkip: (
         }
     }
 }
+
+/**
+ * Set by [PuzzleHelpGate]. A game header that draws its own "?" (AdaptiveUnifiedHeader) claims it, and the gate then
+ * leaves out its floating corner "?" (which covered the header's last heart).
+ */
+class HelpHost(val puzzleType: String) { var headerClaimed by mutableStateOf(false) }
+
+val LocalHelpHost = compositionLocalOf<HelpHost?> { null }
 
 /** Set by [StepTutorialGate] for games with a step tutorial: game headers show a "?" that calls it. */
 val LocalTutorialHelp = compositionLocalOf<(() -> Unit)?> { null }
@@ -230,9 +240,16 @@ fun TutorialHelpButton() {
  * Other games pass straight through.
  */
 @Composable
-fun StepTutorialGate(type: String?, content: @Composable () -> Unit) {
+fun StepTutorialGate(type: String?, isDaily: Boolean = false, content: @Composable () -> Unit) {
     val key = StepTutorialKeys.keyFor(type)
-    if (key == null) { content(); return }
+    if (key == null) {
+        when (PuzzleHelp.entry(type)) {
+            PuzzleHelp.Entry.WORD_HEADER -> if (WordRules.has(type)) WordRulesGate(type!!.lowercase(), isDaily, content) else content()
+            PuzzleHelp.Entry.SPATIAL_HEADER, PuzzleHelp.Entry.NONE -> content() // SpatialGameShell has its own How to play
+            else -> PuzzleHelpGate(type!!, isDaily, content)
+        }
+        return
+    }
     val context = LocalContext.current
     val prefs = remember { TutorialPreferences(context) }
     // First open: the tutorial alone, so the game (and any timer in it) starts only after it. From the "?" later: over
@@ -249,15 +266,111 @@ fun StepTutorialGate(type: String?, content: @Composable () -> Unit) {
     val tutorial = remember(key) { stepTutorialFor(key) }
     if (tutorial == null) { content(); return }
     if (firstOpen) {
-        val done = { prefs.markTutorialSeen(key); firstOpen = false }
-        StepTutorialScreen(tutorial, onComplete = done, onSkip = done)
+        val track = rememberTutorialTracking(key, "in_game", isDaily)
+        val complete = { track(true); prefs.markTutorialSeen(key); firstOpen = false }
+        val skip = { track(false); prefs.markTutorialSeen(key); firstOpen = false }
+        CompositionLocalProvider(LocalAiSolve provides AiSolveContext(key, aiSolveEntry("in_game"))) {
+            StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
+        }
         return
     }
     Box(Modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalTutorialHelp provides openHelp) { content() }
         if (helpOpen) {
-            val done = { helpOpen = false }
-            StepTutorialScreen(tutorial, onComplete = done, onSkip = done)
+            val track = rememberTutorialTracking(key, "help", isDaily)
+            val complete = { track(true); helpOpen = false }
+            val skip = { track(false); helpOpen = false }
+            CompositionLocalProvider(LocalAiSolve provides AiSolveContext(key, aiSolveEntry("help"))) {
+                StepTutorialScreen(tutorial, onComplete = complete, onSkip = skip)
+            }
+        }
+    }
+}
+
+/**
+ * Word games without a step tutorial: a short rules dialog, opened by the header "?" at any time, and by itself on the
+ * first game of the type when its tutorial was never seen (start screen, daily, Home cards, queues alike). Closing it
+ * marks the tutorial seen, so the start screen and the daily do not show it again.
+ */
+@Composable
+private fun WordRulesGate(type: String, isDaily: Boolean, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember { TutorialPreferences(context) }
+    var showing by rememberSaveable(type) { mutableStateOf(!prefs.hasSeenTutorial(type) && prefs.isAutoTutorialEnabled()) }
+    var source by rememberSaveable(type) { mutableStateOf("in_game") }
+    val openHelp: () -> Unit = { source = "help"; showing = true }
+    CompositionLocalProvider(LocalTutorialHelp provides openHelp) { content() }
+    if (showing) {
+        // Same presentation as the spatial games' How to play (SpatialGameShell): the tutorial card over the game.
+        val help = rememberWordTutorialContent(type)
+        val track = rememberTutorialTracking(type, source, isDaily)
+        val close = { done: Boolean -> track(done); prefs.markTutorialSeen(type); showing = false }
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { close(false) },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            CompositionLocalProvider(LocalAiSolve provides AiSolveContext(type, aiSolveEntry(source))) {
+                SimpleTutorialScreen(content = help, onComplete = { close(true) }, onSkip = { close(false) })
+            }
+        }
+    }
+}
+
+/**
+ * Every other game (grid, classic and the older games): the game's own tutorial ([PuzzleTutorial], the same one the start
+ * screen shows) opens over the game on its first open whatever the entry path (free play, daily, puzzle path, deep link,
+ * Home cards), and again from the in-play "?". The game stays as it was underneath. Grid games reopen their rules from
+ * their own header button, classic games from the header "?" ([ClassicScaffold]); the others get a "?" in the top corner.
+ */
+@Composable
+private fun PuzzleHelpGate(type: String, isDaily: Boolean, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember { TutorialPreferences(context) }
+    var showing by rememberSaveable(type) { mutableStateOf(!TutorialSeen.isSeen(prefs, type) && prefs.isAutoTutorialEnabled()) }
+    var source by rememberSaveable(type) { mutableStateOf("in_game") }
+    val openHelp: () -> Unit = { source = "help"; showing = true }
+    val host = remember(type) { HelpHost(type) }
+    Box(Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalTutorialHelp provides openHelp, LocalHelpHost provides host) { content() }
+        if (PuzzleHelp.entry(type) == PuzzleHelp.Entry.FLOATING && !host.headerClaimed) {
+            Surface(
+                shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), shadowElevation = 3.dp,
+                modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 56.dp, end = 8.dp)
+            ) {
+                IconButton(onClick = openHelp, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = stringResource(R.string.how_to_play),
+                        tint = MaterialTheme.colorScheme.onSurface)
+                }
+            }
+            // Interactive tutorials have their own layout with no room for the link, so it sits under the "?" in play.
+            val video = if (PuzzleTutorialLayout.isInteractive(type)) AiSolveVideos.urlFor(type) else null
+            if (video != null) {
+                Surface(
+                    shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f), shadowElevation = 3.dp,
+                    modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 112.dp, end = 8.dp)
+                ) {
+                    IconButton(onClick = { openAiSolveVideo(context, type, "help", video) }, modifier = Modifier.size(48.dp)) {
+                        Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.ai_solve_watch),
+                            tint = MaterialTheme.colorScheme.onSurface)
+                    }
+                }
+            }
+        }
+    }
+    if (showing) {
+        val track = rememberTutorialTracking(type, source, isDaily)
+        val close = { end: TutorialEnd ->
+            track(when (end) { TutorialEnd.DONE -> true; TutorialEnd.SKIP -> false; else -> null })
+            if (end != TutorialEnd.BACK) TutorialSeen.mark(prefs, type)
+            showing = false
+        }
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { close(TutorialEnd.SKIP) },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                CompositionLocalProvider(LocalAiSolve provides AiSolveContext(type, aiSolveEntry(source))) { PuzzleTutorial(type, close) }
+            }
         }
     }
 }

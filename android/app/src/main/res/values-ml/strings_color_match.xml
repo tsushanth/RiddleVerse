@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">വാക്ക് രൂപത്തിന്റെ നിറം പറയുന്നുണ്ടോ?</string>
+    <string name="csm_reminder">വാക്ക് വായിക്കുക. അതിന്റെ മഷിയുടെ നിറം അവഗണിക്കുക.</string>
+    <string name="csm_correct">ശരി</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">വാക്ക് പറയുന്നത് %1$s, രൂപം %2$s ആണ്, അതിനാൽ ഉത്തരം %3$s ആയിരുന്നു.</string>
+    <string name="csm_ink_hint">വാക്ക് എന്ത് പറയുന്നു എന്ന് നോക്കുക, അത് ഏത് നിറത്തിൽ അച്ചടിച്ചിരിക്കുന്നു എന്നല്ല.</string>
+    <string name="csm_no">അല്ല</string>
+    <string name="csm_tutorial_rule">നിറമുള്ള ഒരു രൂപത്തിന് മുകളിൽ ഒരു നിറത്തിന്റെ പേര് കാണാം. വാക്ക് രൂപത്തിന്റെ നിറം പറയുന്നുണ്ടോ? അതെ അല്ലെങ്കിൽ അല്ല അമർത്തുക. വാക്കിന്റെ മഷിയുടെ നിറം ഒരു കെണിയാണ്, അതിനാൽ അത് അവഗണിക്കുക.</string>
+    <string name="csm_tutorial_yes">അതെ ഉദാഹരണം: ചുവന്ന മഷിയിൽ അച്ചടിച്ച BLUE എന്ന വാക്ക്, നീല രൂപത്തിന് മുകളിൽ. വാക്ക് നീല എന്ന് പറയുന്നു, രൂപം നീലയാണ്.</string>
+    <string name="csm_tutorial_no">അല്ല ഉദാഹരണം: ചുവന്ന മഷിയിൽ അച്ചടിച്ച GREEN എന്ന വാക്ക്, ചുവന്ന രൂപത്തിന് മുകളിൽ. മഷി രൂപവുമായി യോജിക്കുന്നു, പക്ഷേ വാക്ക് പച്ച എന്ന് പറയുന്നു.</string>
+</resources>

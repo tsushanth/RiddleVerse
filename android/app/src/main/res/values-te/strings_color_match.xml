@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">పదం ఆకారపు రంగును చెబుతుందా?</string>
+    <string name="csm_reminder">పదాన్ని చదవండి. దాని సిరా రంగును పట్టించుకోకండి.</string>
+    <string name="csm_correct">సరైనది</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">పదం %1$s అని చెబుతుంది, ఆకారం %2$s, కాబట్టి జవాబు %3$s.</string>
+    <string name="csm_ink_hint">పదం ఏమి చెబుతుందో చూడండి, అది ఏ రంగులో ముద్రించబడిందో కాదు.</string>
+    <string name="csm_no">కాదు</string>
+    <string name="csm_tutorial_rule">రంగుల ఆకారం పైన ఒక రంగు పేరు కనిపిస్తుంది. పదం ఆకారపు రంగును చెబుతుందా? అవును లేదా కాదు నొక్కండి. పదం ముద్రించిన సిరా రంగు ఒక ఉచ్చు, కాబట్టి దాన్ని పట్టించుకోకండి.</string>
+    <string name="csm_tutorial_yes">అవును ఉదాహరణ: ఎరుపు సిరాతో ముద్రించిన BLUE పదం, నీలి ఆకారం పైన. పదం నీలం అని చెబుతుంది, ఆకారం కూడా నీలం.</string>
+    <string name="csm_tutorial_no">కాదు ఉదాహరణ: ఎరుపు సిరాతో ముద్రించిన GREEN పదం, ఎరుపు ఆకారం పైన. సిరా ఆకారంతో సరిపోతుంది, కానీ పదం ఆకుపచ్చ అని చెబుతుంది.</string>
+</resources>

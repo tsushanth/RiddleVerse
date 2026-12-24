@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Leret setiap simbol ke arah simbol yang sepadan di kiri atau kanan.</string>
+    <string name="ss_tutorial_tip">Leretan yang salah menjadikan titiknya merah dan menyebabkan kehilangan satu nyawa.</string>
+    <string name="ss_swipe_further">Leret lebih jauh</string>
+    <string name="ss_times_up">Masa tamat</string>
+    <string name="ss_out_of_lives">Nyawa habis</string>
+    <string name="ss_sorted">%1$d/%2$d diisih</string>
+    <string name="roai_question">Yang mana satu foto sebenar?</string>
+    <string name="roai_bullet_pick">Pilih yang merupakan foto sebenar</string>
+    <string name="roai_bullet_learn">Belajar daripada petunjuk pakar</string>
+    <string name="roai_bonus">Bantu orang lain belajar! Mengapa anda fikir ini foto sebenar?</string>
+    <string name="roai_right">Mata yang tajam untuk butiran! Anda memilih foto sebenar.</string>
+    <string name="roai_miss">Foto sebenar ialah %1$s.</string>
+    <string name="roai_image_a">Imej A</string>
+    <string name="roai_image_b">Imej B</string>
+</resources>

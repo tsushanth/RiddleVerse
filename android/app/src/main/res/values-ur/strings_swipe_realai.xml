@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">ہر علامت کو بائیں یا دائیں جانب اس کی مماثل علامت کی طرف سوائپ کریں۔</string>
+    <string name="ss_tutorial_tip">غلط سوائپ اس کا نقطہ سرخ کر دیتا ہے اور ایک زندگی کم ہو جاتی ہے۔</string>
+    <string name="ss_swipe_further">مزید آگے سوائپ کریں</string>
+    <string name="ss_times_up">وقت ختم</string>
+    <string name="ss_out_of_lives">زندگیاں ختم</string>
+    <string name="ss_sorted">%1$d/%2$d ترتیب دیے گئے</string>
+    <string name="roai_question">اصلی تصویر کون سی ہے؟</string>
+    <string name="roai_bullet_pick">وہ منتخب کریں جو اصلی تصویر ہے</string>
+    <string name="roai_bullet_learn">ماہرین کے اشاروں سے سیکھیں</string>
+    <string name="roai_bonus">دوسروں کو سیکھنے میں مدد کریں! آپ نے کیوں سوچا کہ یہ اصلی تصویر ہے؟</string>
+    <string name="roai_right">تفصیلات پر زبردست نظر! آپ نے اصلی تصویر منتخب کی۔</string>
+    <string name="roai_miss">اصلی تصویر %1$s تھی۔</string>
+    <string name="roai_image_a">تصویر A</string>
+    <string name="roai_image_b">تصویر B</string>
+</resources>

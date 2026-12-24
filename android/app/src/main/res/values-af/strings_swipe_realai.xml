@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Swiep elke simbool na sy ooreenstemmende simbool links of regs.</string>
+    <string name="ss_tutorial_tip">\'n Verkeerde swiep maak sy kolletjie rooi en kos \'n lewe.</string>
+    <string name="ss_swipe_further">Swiep verder</string>
+    <string name="ss_times_up">Tyd is om</string>
+    <string name="ss_out_of_lives">Geen lewens oor nie</string>
+    <string name="ss_sorted">%1$d/%2$d gesorteer</string>
+    <string name="roai_question">Watter een is die regte foto?</string>
+    <string name="roai_bullet_pick">Kies die een wat die regte foto is</string>
+    <string name="roai_bullet_learn">Leer uit die kenners se leidrade</string>
+    <string name="roai_bonus">Help ander leer! Hoekom het jy gedink dit is die regte foto?</string>
+    <string name="roai_right">Skerp oog vir detail! Jy het die regte foto gekies.</string>
+    <string name="roai_miss">Die regte foto was %1$s.</string>
+    <string name="roai_image_a">Prent A</string>
+    <string name="roai_image_b">Prent B</string>
+</resources>

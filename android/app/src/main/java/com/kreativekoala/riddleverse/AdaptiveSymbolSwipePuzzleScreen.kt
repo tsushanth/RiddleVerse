@@ -115,6 +115,17 @@ fun AdaptiveSymbolSwipePuzzleScreen(
     var correctAnswers by remember { mutableStateOf(0) }
     var totalAnswers by remember { mutableStateOf(0) }
 
+    // Android 210: right/wrong per symbol for the progress dots, and a card that says why a round was lost
+    // ("Time's up" / "Out of lives") before the next puzzle. A loss never moved on silently again.
+    var swipeResults by remember { mutableStateOf(listOf<Boolean>()) }
+    var lossCard by remember { mutableStateOf<SymbolSwipeLoss?>(null) }
+    var lossReported by remember { mutableStateOf(false) }
+    fun finishLoss() {
+        if (lossReported) return
+        lossReported = true
+        onGameComplete(false, totalScore)
+    }
+
     // Animation states
     var currentSymbolOffset by remember { mutableStateOf(0f) }
     var symbolScale by remember { mutableStateOf(1f) }
@@ -174,6 +185,7 @@ fun AdaptiveSymbolSwipePuzzleScreen(
         if (gamesPlayedThisSession > 0) {
             gameCompleted = false
             currentSymbolIndex = 0
+            swipeResults = emptyList()
             score = 0
             consecutiveCorrect = 0
             multiplier = 1
@@ -235,7 +247,8 @@ fun AdaptiveSymbolSwipePuzzleScreen(
 
                 recordPerformance(success, (adaptiveConfig.totalTime - timeLeft).toLong() * 1000L)
 
-                onGameComplete(success, totalScore)
+                if (success) onGameComplete(true, totalScore)
+                else lossCard = SymbolSwipeLoss(SymbolSwipeLoss.Kind.TIME_UP, correctAnswers, symbolSequence.size)
             }
         }
     }
@@ -258,6 +271,7 @@ fun AdaptiveSymbolSwipePuzzleScreen(
         val isCorrect = direction == requiredDirection
 
         totalAnswers++
+        swipeResults = swipeResults + isCorrect
 
         if (isCorrect) {
             correctAnswers++
@@ -291,7 +305,7 @@ fun AdaptiveSymbolSwipePuzzleScreen(
 
                 recordPerformance(false, (adaptiveConfig.totalTime - timeLeft).toLong() * 1000L)
 
-                onGameComplete(false, totalScore)
+                lossCard = SymbolSwipeLoss(SymbolSwipeLoss.Kind.OUT_OF_LIVES, correctAnswers, symbolSequence.size)
                 return
             }
         }
@@ -417,22 +431,41 @@ fun AdaptiveSymbolSwipePuzzleScreen(
                     scale = animatedScale,
                     dragKey = currentSymbolIndex,
                     onDragStart = { symbolScale = 1.05f },
-                    onDragEnd = {
+                    onDragEnd = { velocity ->
                         symbolScale = 1f
-                        if (abs(currentSymbolOffset) > 100) {
-                            val direction = if (currentSymbolOffset > 0) SwipeDirection.RIGHT else SwipeDirection.LEFT
-                            handleSwipe(direction)
+                        when (SwipeGesture.direction(currentSymbolOffset, velocity)) {
+                            1 -> handleSwipe(SwipeDirection.RIGHT)
+                            -1 -> handleSwipe(SwipeDirection.LEFT)
+                            else -> if (SwipeGesture.needsFurtherHint(currentSymbolOffset, velocity)) {
+                                feedbackMessage = msgContext.getString(R.string.ss_swipe_further)
+                                feedbackColor = RvSun
+                                showFeedback = true
+                            }
                         }
                         currentSymbolOffset = 0f
                     },
-                    onDrag = { dx ->
-                        currentSymbolOffset += dx * 0.5f
-                        currentSymbolOffset = currentSymbolOffset.coerceIn(-300f, 300f)
+                    onDrag = { dxDp ->
+                        currentSymbolOffset = (currentSymbolOffset + dxDp).coerceIn(-SwipeGesture.MAX_OFFSET_DP, SwipeGesture.MAX_OFFSET_DP)
                     },
                     progressIndex = currentSymbolIndex,
                     progressTotal = symbolSequence.size,
+                    results = swipeResults,
                     feedbackMessage = if (showFeedback) feedbackMessage else null,
                     feedbackColor = feedbackColor,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                )
+            }
+
+            lossCard?.let { loss ->
+                LaunchedEffect(loss) {
+                    delay(SymbolSwipeLoss.SHOW_MS)
+                    finishLoss()
+                }
+                SymbolSwipeLossCard(
+                    loss = loss,
+                    onContinue = { finishLoss() },
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
@@ -508,8 +541,8 @@ fun AdaptiveSymbolSwipePuzzleScreen(
                     individualTimes = emptyList() // Can track individual symbol times if needed
                 ),
                 currentDifficulty = currentDifficultyLevel
-            ) { result ->
-                onGameComplete(result.shouldShowRanking, totalScore)
+            ) { _ ->
+                // Stats only: the result was already reported where the game ended (timer, lives or last symbol).
             }
         }
         }
@@ -660,5 +693,43 @@ fun generateAdaptiveSymbolSwipeConfig(difficulty: DifficultyManager.DifficultyLe
             totalTime = 50,
             description = "Standard difficulty"
         )
+    }
+}
+
+/** Why a Symbol Swipe round ended without sorting every symbol (Android 210). */
+data class SymbolSwipeLoss(val kind: Kind, val sorted: Int, val total: Int) {
+    enum class Kind { TIME_UP, OUT_OF_LIVES }
+    companion object { const val SHOW_MS = 3000L }
+}
+
+/** Plain result card for a lost round: no confetti, no celebration, just what happened and a way on. */
+@Composable
+fun SymbolSwipeLossCard(loss: SymbolSwipeLoss, onContinue: () -> Unit, modifier: Modifier = Modifier) {
+    Box(modifier = modifier.testTag("swipe_loss_card"), contentAlignment = Alignment.Center) {
+        Card(colors = CardDefaults.cardColors(containerColor = RvSurface)) {
+            Column(
+                modifier = Modifier.padding(28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = stringResource(
+                        if (loss.kind == SymbolSwipeLoss.Kind.TIME_UP) R.string.ss_times_up else R.string.ss_out_of_lives
+                    ),
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = RvError,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.ss_sorted, loss.sorted, loss.total),
+                    fontSize = 18.sp,
+                    color = RvInk,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(20.dp))
+                GroupEPrimaryButton(text = stringResource(R.string.continue_label), onClick = onContinue)
+            }
+        }
     }
 }

@@ -70,8 +70,9 @@ object PuzzleEvents {
         enabledFlag = prefs.getBoolean("enabled", true)
         var id = prefs.getString("install_id", null)
         if (id.isNullOrEmpty()) { id = UUID.randomUUID().toString(); prefs.edit().putString("install_id", id).apply() }
-        // Set on Firebase Test Lab devices, which also run Play's pre-launch checks: the server labels those events.
-        val testLab = try { android.provider.Settings.System.getString(app.contentResolver, "firebase.test.lab") == "true" } catch (_: Throwable) { false }
+        // Test devices (Firebase Test Lab, which also runs Play's pre-launch robot; test harnesses; the monkey): the server
+        // labels those events (traffic = testlab, is_test_device = true) so they can be left out of player numbers.
+        val testLab = TestDevice.detect(app)
         client = PuzzleEventsClient(
             installId = id, appVersion = BuildConfig.VERSION_NAME, testLab = testLab,
             send = { body, token -> post(body, token) },
@@ -89,13 +90,17 @@ object PuzzleEvents {
     fun puzzleShown(puzzle: Puzzle?, fallbackType: String?) = guarded {
         val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
         appCtx?.let { StarterOffer.markPuzzleShown(it) }
-        tracker.start(key, type, diff)?.let { emit(it) }
+        tracker.start(key, type, diff)?.let {
+            FirstGames.recordStart(type, diff)
+            emit(it.copy(isDaily = isDaily(puzzle)))
+        }
         Funnel.log("first_puzzle_started")
     }
 
     /**
-     * `complete` or `fail`. Reported when a word game shows its result, and again through PuzzleCompletionHandler on
-     * Continue (which is the only report for the other games); the second report of one result is dropped.
+     * `complete` or `fail`. Reported the moment the result shows (word games through LocalWordResult, grid and spatial
+     * games through [LocalPuzzleResult]), and again through PuzzleCompletionHandler on Continue (still the only report
+     * for the older games); the second report of one result is dropped, so every result is counted once.
      * [mistakes] / [reason] are optional detail on the same event (stored as mistakes / error_message). Trail sends the
      * uncovered squares of a finished line, and reason "trail_finished_uncovered" when the line was not perfect.
      */
@@ -106,7 +111,8 @@ object PuzzleEvents {
         InAppUpdate.noteGameEnded() // a calm moment for the optional update prompt, taken up when Home is back in front
         val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
         val event = tracker.finish(key, type, diff, success, score, mistakes, reason) ?: return@guarded
-        emit(event)
+        if (success) FirstGames.recordWin(type, diff)
+        emit(event.copy(isDaily = isDaily(puzzle)))
         if (success) Funnel.log("first_puzzle_completed")
     }
 
@@ -114,7 +120,30 @@ object PuzzleEvents {
     fun puzzleLeft(puzzle: Puzzle?, fallbackType: String?, configChange: Boolean) = guarded {
         if (configChange) return@guarded
         val (key, _, _) = describe(puzzle, fallbackType) ?: return@guarded
-        tracker.abandon(key)?.let { emit(it) }
+        tracker.abandon(key)?.let { emit(it.copy(isDaily = isDaily(puzzle))) }
+    }
+
+    /** The player used a hint in the open puzzle: `hint`, in the same session as its `start`. */
+    fun hintUsed(puzzle: Puzzle?, fallbackType: String?) = guarded {
+        val (key, type, diff) = describe(puzzle, fallbackType) ?: return@guarded
+        emit(PuzzleEvent("hint", type, diff, tracker.sessionIdOf(key) ?: PuzzleEventsClient.newId(),
+            ts = System.currentTimeMillis(), isDaily = isDaily(puzzle)))
+    }
+
+    /** "Watch AI solve it" tapped for [puzzleType]; [entry] = tutorial or help (channel column). */
+    fun aiSolveVideoOpened(puzzleType: String, entry: String) = guarded {
+        emit(PuzzleEvent("ai_solve_video_opened", puzzleType, null, PuzzleEventsClient.newId(), ts = System.currentTimeMillis(), channel = entry))
+    }
+
+    /** A tutorial or rules screen for [puzzleType] opened. [source]: start, daily, in_game or help. */
+    fun tutorialShown(puzzleType: String, source: String, sessionId: String, isDaily: Boolean) = guarded {
+        emit(PuzzleEvent("tutorial_shown", puzzleType, null, sessionId, ts = System.currentTimeMillis(), channel = source, isDaily = isDaily))
+    }
+
+    /** That tutorial closed. [how]: done (read to the end / Got it) or skip; [shownMs] = how long it was open. */
+    fun tutorialDismissed(puzzleType: String, how: String, shownMs: Long, sessionId: String, isDaily: Boolean) = guarded {
+        emit(PuzzleEvent("tutorial_dismissed", puzzleType, null, sessionId, durationMs = shownMs,
+            ts = System.currentTimeMillis(), channel = how, isDaily = isDaily))
     }
 
     /** A share sheet was opened for [puzzleType] (or a custom game, passed as "custom"). [channel] = telegram, whatsapp or other. */
@@ -137,6 +166,9 @@ object PuzzleEvents {
         val sid = PuzzleEventsClient.newId()
         emit(PuzzleEvent("error", puzzleType ?: return@guarded, difficulty, sid, errorMessage = message, ts = System.currentTimeMillis()))
     }
+
+    /** Daily puzzles are built by DailyPuzzleFactory with ids "daily_<number>_<type>". */
+    fun isDaily(p: Puzzle?): Boolean = p?.puzzleId?.startsWith(DailyPuzzleFactory.ID_PREFIX) == true
 
     private fun describe(p: Puzzle?, fallback: String?): Triple<String, String, String?>? {
         val raw = if (StarterPuzzle.isStarter(p)) StarterPuzzle.TELEMETRY_TYPE else p?.puzzleType ?: fallback

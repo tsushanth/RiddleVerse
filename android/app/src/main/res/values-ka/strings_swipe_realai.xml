@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">გადაასრიალეთ თითოეული სიმბოლო მარცხნივ ან მარჯვნივ მის შესაბამის სიმბოლოსკენ.</string>
+    <string name="ss_tutorial_tip">არასწორი გადასრიალება წერტილს აწითლებს და ერთ სიცოცხლეს გართმევთ.</string>
+    <string name="ss_swipe_further">გადაასრიალეთ უფრო შორს</string>
+    <string name="ss_times_up">დრო ამოიწურა</string>
+    <string name="ss_out_of_lives">სიცოცხლეები ამოიწურა</string>
+    <string name="ss_sorted">დალაგებულია %1$d/%2$d</string>
+    <string name="roai_question">რომელია ნამდვილი ფოტო?</string>
+    <string name="roai_bullet_pick">აირჩიეთ ნამდვილი ფოტო</string>
+    <string name="roai_bullet_learn">ისწავლეთ ექსპერტების მინიშნებებიდან</string>
+    <string name="roai_bonus">დაეხმარეთ სხვებს სწავლაში! რატომ ფიქრობდით, რომ ეს ნამდვილი ფოტო იყო?</string>
+    <string name="roai_right">დეტალებისადმი შესანიშნავი თვალი! თქვენ ნამდვილი ფოტო აირჩიეთ.</string>
+    <string name="roai_miss">ნამდვილი ფოტო იყო %1$s.</string>
+    <string name="roai_image_a">სურათი A</string>
+    <string name="roai_image_b">სურათი B</string>
+</resources>

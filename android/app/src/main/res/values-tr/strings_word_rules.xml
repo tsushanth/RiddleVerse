@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">7 harften 4 veya daha fazla harfli kelimeler oluştur. Her kelimede ortadaki harf bulunmalı ve harfler tekrar kullanılabilir. Bulmacayı çözmek için hedef seviyeye ulaş. 7 harfin hepsini kullanan bir kelime bonus kazandırır.</string>
+    <string name="word_rules_linkup">16 kelime, 4 kelimelik 4 grup saklıyor. Ortak bir bağı olan 4 kelimeye dokun, ardından Gönder düğmesine bas. 4 hata yapabilirsin. Bazı kelimeler birden fazla gruba uyuyor gibi görünür, bu yüzden en iyi uyan grubu ara.</string>
+    <string name="word_rules_wordguess">Gizli 5 harfli kelimeyi 6 denemede bul. Her tahminden sonra kutuların rengi değişir: yeşil, doğru harfin doğru yerde olduğunu, sarı, harfin kelimede olduğunu ama başka bir yerde olduğunu, gri ise kelimede olmadığını gösterir.</string>
+    <string name="word_rules_wordladder">Başlangıç kelimesini her seferinde bir harf değiştirerek hedef kelimeye dönüştür. Bir kutuya dokun, yeni bir harf seç, ardından ADD düğmesine bas. Her adım gerçek bir kelime olmalı. Hedefe olabildiğince az adımda ulaş.</string>
+    <string name="word_rules_letterballoons">Gizli kelimeyi harf harf tahmin et. Her yanlış harf bir balonu patlatır. Tüm balonlar patlamadan önce kelimenin tamamını bul. Kategori senin ipucun.</string>
+    <string name="word_rules_riddle">Bilmeceyi oku ve cevabını yaz. Büyük harfler, küçük yazım hataları ve çoğul ekleri önemli değil. İpuçları yardımcı olur, ama her biri bir yıldıza mal olur.</string>
+</resources>

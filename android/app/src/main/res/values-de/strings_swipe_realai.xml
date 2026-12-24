@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Wische jedes Symbol zum passenden Symbol links oder rechts.</string>
+    <string name="ss_tutorial_tip">Ein falsches Wischen färbt den Punkt rot und kostet ein Leben.</string>
+    <string name="ss_swipe_further">Weiter wischen</string>
+    <string name="ss_times_up">Zeit abgelaufen</string>
+    <string name="ss_out_of_lives">Keine Leben mehr</string>
+    <string name="ss_sorted">%1$d/%2$d sortiert</string>
+    <string name="roai_question">Welches ist das echte Foto?</string>
+    <string name="roai_bullet_pick">Wähle das echte Foto</string>
+    <string name="roai_bullet_learn">Lerne aus den Hinweisen der Experten</string>
+    <string name="roai_bonus">Hilf anderen beim Lernen! Warum dachtest du, dass dies das echte Foto ist?</string>
+    <string name="roai_right">Toller Blick fürs Detail! Du hast das echte Foto gewählt.</string>
+    <string name="roai_miss">Das echte Foto war %1$s.</string>
+    <string name="roai_image_a">Bild A</string>
+    <string name="roai_image_b">Bild B</string>
+</resources>

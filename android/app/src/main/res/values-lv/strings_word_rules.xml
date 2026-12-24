@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Veido vārdus no 4 vai vairāk burtiem, izmantojot 7 burtus. Katrā vārdā jābūt vidējam burtam, un burtus drīkst izmantot atkārtoti. Sasniedz mērķa rangu, lai atrisinātu mīklu. Vārds, kurā izmantoti visi 7 burti, dod bonusu.</string>
+    <string name="word_rules_linkup">16 vārdos paslēptas 4 grupas pa 4. Pieskaries 4 vārdiem, kuriem ir kopīga saikne, un tad nospied Iesniegt. Tu drīksti kļūdīties 4 reizes. Daži vārdi šķiet derīgi vairākām grupām, tāpēc meklē grupu, kurai tie der vislabāk.</string>
+    <string name="word_rules_wordguess">Uzmini paslēpto 5 burtu vārdu 6 mēģinājumos. Pēc katra minējuma lauciņi maina krāsu: zaļš nozīmē pareizo burtu pareizajā vietā, dzeltens nozīmē, ka burts ir vārdā, bet citā vietā, pelēks nozīmē, ka tā vārdā nav.</string>
+    <string name="word_rules_wordladder">Pārvērt sākuma vārdu mērķa vārdā, mainot pa vienam burtam. Pieskaries lauciņam, izvēlies jaunu burtu un tad nospied ADD. Katram solim jābūt īstam vārdam. Sasniedz mērķi pēc iespējas mazākā soļu skaitā.</string>
+    <string name="word_rules_letterballoons">Uzmini paslēpto vārdu pa vienam burtam. Katrs nepareizs burts pārsprāgst balonu. Atrodi visu vārdu, pirms pārsprāgst visi baloni. Kategorija ir tavs pavediens.</string>
+    <string name="word_rules_riddle">Izlasi mīklu un ieraksti savu atbildi. Lielie burti, nelielas pareizrakstības kļūdas un daudzskaitlis nav svarīgi. Mājieni palīdz, bet katrs maksā vienu zvaigzni.</string>
+</resources>

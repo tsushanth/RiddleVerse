@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">اسحب كل رمز نحو الرمز المطابق له على اليسار أو اليمين.</string>
+    <string name="ss_tutorial_tip">السحب الخاطئ يحوّل نقطته إلى الأحمر ويكلفك حياة.</string>
+    <string name="ss_swipe_further">اسحب أكثر</string>
+    <string name="ss_times_up">انتهى الوقت</string>
+    <string name="ss_out_of_lives">نفدت المحاولات</string>
+    <string name="ss_sorted">تم فرز %1$d/%2$d</string>
+    <string name="roai_question">أيهما الصورة الحقيقية؟</string>
+    <string name="roai_bullet_pick">اختر الصورة الحقيقية</string>
+    <string name="roai_bullet_learn">تعلّم من تلميحات الخبراء</string>
+    <string name="roai_bonus">ساعد الآخرين على التعلّم! لماذا ظننت أن هذه هي الصورة الحقيقية؟</string>
+    <string name="roai_right">عين ثاقبة للتفاصيل! لقد اخترت الصورة الحقيقية.</string>
+    <string name="roai_miss">الصورة الحقيقية كانت %1$s.</string>
+    <string name="roai_image_a">الصورة A</string>
+    <string name="roai_image_b">الصورة B</string>
+</resources>

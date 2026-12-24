@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Ar žodis įvardija figūros spalvą?</string>
+    <string name="csm_reminder">Perskaityk žodį. Nekreipk dėmesio į raidžių spalvą.</string>
+    <string name="csm_correct">Teisingai</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Žodis sako %1$s, o figūra yra %2$s, todėl atsakymas buvo %3$s.</string>
+    <string name="csm_ink_hint">Žiūrėk, ką sako žodis, o ne kokia spalva jis parašytas.</string>
+    <string name="csm_no">NE</string>
+    <string name="csm_tutorial_rule">Virš spalvotos figūros pasirodo spalvos pavadinimas. Ar ŽODIS įvardija figūros spalvą? Bakstelėk TAIP arba NE. Raidžių spalva yra spąstai, todėl nekreipk į ją dėmesio.</string>
+    <string name="csm_tutorial_yes">TAIP pavyzdys: žodis BLUE, parašytas raudonai, virš mėlynos figūros. Žodis sako mėlyna, ir figūra mėlyna.</string>
+    <string name="csm_tutorial_no">NE pavyzdys: žodis GREEN, parašytas raudonai, virš raudonos figūros. Raidžių spalva sutampa su figūra, bet žodis sako žalia.</string>
+</resources>

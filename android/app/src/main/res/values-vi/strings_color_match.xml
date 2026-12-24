@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Từ này có nói đúng màu của hình không?</string>
+    <string name="csm_reminder">Đọc từ. Bỏ qua màu chữ.</string>
+    <string name="csm_correct">Đúng</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Từ ghi %1$s và hình có màu %2$s, nên đáp án là %3$s.</string>
+    <string name="csm_ink_hint">Hãy dựa vào nội dung của từ, không phải màu chữ.</string>
+    <string name="csm_no">KHÔNG</string>
+    <string name="csm_tutorial_rule">Một từ chỉ màu xuất hiện phía trên một hình có màu. TỪ đó có nói đúng màu của hình không? Chạm CÓ hoặc KHÔNG. Màu chữ là cái bẫy, nên hãy bỏ qua.</string>
+    <string name="csm_tutorial_yes">Ví dụ CÓ: từ BLUE in màu đỏ, phía trên một hình màu xanh dương. Từ nói xanh dương và hình màu xanh dương.</string>
+    <string name="csm_tutorial_no">Ví dụ KHÔNG: từ GREEN in màu đỏ, phía trên một hình màu đỏ. Màu chữ trùng với hình, nhưng từ nói xanh lá.</string>
+</resources>

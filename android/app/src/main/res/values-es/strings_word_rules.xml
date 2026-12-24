@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Forma palabras de 4 letras o más con las 7 letras. Cada palabra debe usar la letra central, y las letras se pueden repetir. Alcanza el rango objetivo para resolver el puzle. Una palabra que usa las 7 letras da un bonus.</string>
+    <string name="word_rules_linkup">16 palabras esconden 4 grupos de 4. Toca 4 palabras que tengan algo en común y pulsa Enviar. Puedes cometer 4 errores. Algunas palabras parecen encajar en más de un grupo, así que busca el grupo que mejor encaje.</string>
+    <string name="word_rules_wordguess">Adivina la palabra oculta de 5 letras en 6 intentos. Después de cada intento, las casillas cambian de color: verde significa letra correcta en el lugar correcto, amarillo significa que la letra está en la palabra pero en otro lugar, gris significa que no está en la palabra.</string>
+    <string name="word_rules_wordladder">Cambia la palabra inicial por la palabra objetivo letra a letra. Toca una casilla, elige una letra nueva y pulsa ADD. Cada paso debe ser una palabra real. Llega al objetivo en el menor número de pasos posible.</string>
+    <string name="word_rules_letterballoons">Adivina la palabra oculta letra a letra. Cada letra incorrecta revienta un globo. Encuentra la palabra completa antes de que revienten todos los globos. La categoría es tu pista.</string>
+    <string name="word_rules_riddle">Lee el acertijo y escribe tu respuesta. Las mayúsculas, los pequeños errores de ortografía y los plurales no importan. Las pistas ayudan, pero cada una cuesta una estrella.</string>
+</resources>

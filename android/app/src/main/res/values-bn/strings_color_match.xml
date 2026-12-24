@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">শব্দটি কি আকৃতির রঙের নাম বলছে?</string>
+    <string name="csm_reminder">শব্দটি পড়ুন। এর কালির রং উপেক্ষা করুন।</string>
+    <string name="csm_correct">সঠিক</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">শব্দটি বলছে %1$s এবং আকৃতিটি %2$s, তাই উত্তর ছিল %3$s।</string>
+    <string name="csm_ink_hint">শব্দটি কী বলছে তা দেখুন, কোন রঙে ছাপা তা নয়।</string>
+    <string name="csm_no">না</string>
+    <string name="csm_tutorial_rule">একটি রঙিন আকৃতির উপরে একটি রঙের নাম দেখা যায়। শব্দটি কি আকৃতির রঙের নাম বলছে? হ্যাঁ বা না চাপুন। শব্দটি যে কালিতে ছাপা, সেটি একটি ফাঁদ, তাই উপেক্ষা করুন।</string>
+    <string name="csm_tutorial_yes">হ্যাঁ-র উদাহরণ: লাল কালিতে ছাপা BLUE শব্দ, নীল আকৃতির উপরে। শব্দটি বলছে নীল এবং আকৃতিটি নীল।</string>
+    <string name="csm_tutorial_no">না-র উদাহরণ: লাল কালিতে ছাপা GREEN শব্দ, লাল আকৃতির উপরে। কালি আকৃতির সাথে মেলে, কিন্তু শব্দটি বলছে সবুজ।</string>
+</resources>

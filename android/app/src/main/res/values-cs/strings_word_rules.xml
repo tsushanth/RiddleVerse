@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Skládej ze 7 písmen slova o 4 a více písmenech. Každé slovo musí obsahovat prostřední písmeno a písmena se mohou opakovat. Dosáhni cílové úrovně a vyřešíš hádanku. Slovo, které použije všech 7 písmen, získá bonus.</string>
+    <string name="word_rules_linkup">16 slov skrývá 4 skupiny po 4. Klepni na 4 slova, která něco spojuje, a pak stiskni Odeslat. Můžeš udělat 4 chyby. Některá slova se zdají patřit do více skupin, tak hledej skupinu, do které se hodí nejlépe.</string>
+    <string name="word_rules_wordguess">Uhodni skryté slovo o 5 písmenech na 6 pokusů. Po každém pokusu políčka změní barvu: zelená znamená správné písmeno na správném místě, žlutá znamená, že písmeno ve slově je, ale jinde, šedá znamená, že ve slově není.</string>
+    <string name="word_rules_wordladder">Změň výchozí slovo na cílové slovo po jednom písmenu. Klepni na políčko, vyber nové písmeno a pak stiskni ADD. Každý krok musí být skutečné slovo. Dojdi k cíli na co nejméně kroků.</string>
+    <string name="word_rules_letterballoons">Uhodni skryté slovo písmeno po písmenu. Každé špatné písmeno praskne jeden balónek. Najdi celé slovo dřív, než prasknou všechny balónky. Kategorie je tvoje nápověda.</string>
+    <string name="word_rules_riddle">Přečti si hádanku a napiš odpověď. Velká písmena, drobné překlepy a množné číslo nevadí. Nápovědy pomáhají, ale každá stojí jednu hvězdičku.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">ਕੀ ਸ਼ਬਦ ਆਕਾਰ ਦੇ ਰੰਗ ਦਾ ਨਾਮ ਦੱਸਦਾ ਹੈ?</string>
+    <string name="csm_reminder">ਸ਼ਬਦ ਪੜ੍ਹੋ। ਇਸ ਦੀ ਸਿਆਹੀ ਦੇ ਰੰਗ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ।</string>
+    <string name="csm_correct">ਸਹੀ</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">ਸ਼ਬਦ %1$s ਕਹਿੰਦਾ ਹੈ ਅਤੇ ਆਕਾਰ %2$s ਹੈ, ਇਸ ਲਈ ਜਵਾਬ %3$s ਸੀ।</string>
+    <string name="csm_ink_hint">ਸ਼ਬਦ ਕੀ ਕਹਿੰਦਾ ਹੈ ਉਹ ਵੇਖੋ, ਉਹ ਕਿਸ ਰੰਗ ਵਿੱਚ ਛਪਿਆ ਹੈ ਉਹ ਨਹੀਂ।</string>
+    <string name="csm_no">ਨਹੀਂ</string>
+    <string name="csm_tutorial_rule">ਇੱਕ ਰੰਗੀਨ ਆਕਾਰ ਦੇ ਉੱਪਰ ਕਿਸੇ ਰੰਗ ਦਾ ਨਾਮ ਦਿਸਦਾ ਹੈ। ਕੀ ਸ਼ਬਦ ਆਕਾਰ ਦੇ ਰੰਗ ਦਾ ਨਾਮ ਦੱਸਦਾ ਹੈ? ਹਾਂ ਜਾਂ ਨਹੀਂ ਦਬਾਓ। ਸ਼ਬਦ ਦੀ ਸਿਆਹੀ ਦਾ ਰੰਗ ਇੱਕ ਜਾਲ ਹੈ, ਇਸ ਲਈ ਇਸਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ।</string>
+    <string name="csm_tutorial_yes">ਹਾਂ ਦੀ ਉਦਾਹਰਨ: ਲਾਲ ਸਿਆਹੀ ਵਿੱਚ ਛਪਿਆ ਸ਼ਬਦ BLUE, ਨੀਲੇ ਆਕਾਰ ਦੇ ਉੱਪਰ। ਸ਼ਬਦ ਨੀਲਾ ਕਹਿੰਦਾ ਹੈ ਅਤੇ ਆਕਾਰ ਨੀਲਾ ਹੈ।</string>
+    <string name="csm_tutorial_no">ਨਹੀਂ ਦੀ ਉਦਾਹਰਨ: ਲਾਲ ਸਿਆਹੀ ਵਿੱਚ ਛਪਿਆ ਸ਼ਬਦ GREEN, ਲਾਲ ਆਕਾਰ ਦੇ ਉੱਪਰ। ਸਿਆਹੀ ਆਕਾਰ ਨਾਲ ਮਿਲਦੀ ਹੈ, ਪਰ ਸ਼ਬਦ ਹਰਾ ਕਹਿੰਦਾ ਹੈ।</string>
+</resources>

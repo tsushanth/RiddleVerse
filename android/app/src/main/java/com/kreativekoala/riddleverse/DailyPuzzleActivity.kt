@@ -78,13 +78,18 @@ private fun DailyPuzzleRoot(day: Long, onClose: () -> Unit) {
     }
 
     if (showTutorial) {
+        val track = rememberTutorialTracking(spec.type, "daily", isDaily = true)
         val done = { tutorialPrefs.markTutorialSeen(spec.type); showTutorial = false }
+        val complete = { track(true); done() }
+        val skip = { track(false); done() }
         val step = remember(spec.type) { stepTutorialFor(spec.type) }
+        CompositionLocalProvider(LocalAiSolve provides AiSolveContext(spec.type, "tutorial")) {
         when {
-            step != null -> StepTutorialScreen(step, onComplete = done, onSkip = done)
-            GridGame.fromKey(spec.type) != null -> GridTutorialScreen(spec.type, onTutorialComplete = done, onTutorialSkipped = done)
-            spec.type in SpatialPuzzles.TYPES -> SpatialTutorialScreen(spec.type, onTutorialComplete = done, onTutorialSkipped = done)
-            else -> WordPuzzleTutorialScreen(spec.type, onTutorialComplete = done, onTutorialSkipped = done)
+            step != null -> StepTutorialScreen(step, onComplete = complete, onSkip = skip)
+            GridGame.fromKey(spec.type) != null -> GridTutorialScreen(spec.type, onTutorialComplete = complete, onTutorialSkipped = skip)
+            spec.type in SpatialPuzzles.TYPES -> SpatialTutorialScreen(spec.type, onTutorialComplete = complete, onTutorialSkipped = skip)
+            else -> WordPuzzleTutorialScreen(spec.type, onTutorialComplete = complete, onTutorialSkipped = skip)
+        }
         }
         return
     }

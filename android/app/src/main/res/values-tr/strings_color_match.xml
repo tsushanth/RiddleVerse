@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="csm_question">Kelime şeklin rengini mi söylüyor?</string>
+    <string name="csm_reminder">Kelimeyi oku. Yazının rengini boş ver.</string>
+    <string name="csm_correct">Doğru</string>
+    <!-- %1$s = the word shown (e.g. RED), %2$s = the shape's colour word (e.g. RED), %3$s = YES or NO -->
+    <string name="csm_wrong_explain">Kelime %1$s diyor ve şekil %2$s, bu yüzden cevap %3$s idi.</string>
+    <string name="csm_ink_hint">Kelimenin ne dediğine bak, hangi renkte yazıldığına değil.</string>
+    <string name="csm_no">HAYIR</string>
+    <string name="csm_tutorial_rule">Renkli bir şeklin üstünde bir renk adı görünür. KELİME şeklin rengini mi söylüyor? EVET veya HAYIR düğmesine dokun. Kelimenin yazıldığı renk bir tuzaktır, o yüzden onu boş ver.</string>
+    <string name="csm_tutorial_yes">EVET örneği: kırmızı yazılmış BLUE kelimesi, mavi bir şeklin üstünde. Kelime mavi diyor ve şekil mavi.</string>
+    <string name="csm_tutorial_no">HAYIR örneği: kırmızı yazılmış GREEN kelimesi, kırmızı bir şeklin üstünde. Yazı rengi şekille aynı, ama kelime yeşil diyor.</string>
+</resources>

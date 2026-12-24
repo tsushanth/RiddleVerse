@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">各シンボルを左右の一致するシンボルに向かってスワイプしましょう。</string>
+    <string name="ss_tutorial_tip">間違ったスワイプでは点が赤くなり、ライフが1つ減ります。</string>
+    <string name="ss_swipe_further">もっと遠くまでスワイプ</string>
+    <string name="ss_times_up">時間切れ</string>
+    <string name="ss_out_of_lives">ライフがなくなりました</string>
+    <string name="ss_sorted">%1$d/%2$d 仕分け済み</string>
+    <string name="roai_question">本物の写真はどちら？</string>
+    <string name="roai_bullet_pick">本物の写真を選んでください</string>
+    <string name="roai_bullet_learn">専門家のヒントから学ぼう</string>
+    <string name="roai_bonus">ほかの人の学びを手伝おう！なぜこれが本物の写真だと思いましたか？</string>
+    <string name="roai_right">細部をよく見ていますね！本物の写真を選びました。</string>
+    <string name="roai_miss">本物の写真は%1$sでした。</string>
+    <string name="roai_image_a">画像 A</string>
+    <string name="roai_image_b">画像 B</string>
+</resources>

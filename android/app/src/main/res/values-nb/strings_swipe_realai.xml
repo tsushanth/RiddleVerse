@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Sveip hvert symbol mot det matchende symbolet til venstre eller høyre.</string>
+    <string name="ss_tutorial_tip">Et feil sveip gjør prikken rød og koster et liv.</string>
+    <string name="ss_swipe_further">Sveip lenger</string>
+    <string name="ss_times_up">Tiden er ute</string>
+    <string name="ss_out_of_lives">Ingen liv igjen</string>
+    <string name="ss_sorted">%1$d/%2$d sortert</string>
+    <string name="roai_question">Hvilket er det ekte bildet?</string>
+    <string name="roai_bullet_pick">Velg det som er det ekte bildet</string>
+    <string name="roai_bullet_learn">Lær av ekspertenes hint</string>
+    <string name="roai_bonus">Hjelp andre å lære! Hvorfor trodde du at dette var det ekte bildet?</string>
+    <string name="roai_right">Godt øye for detaljer! Du valgte det ekte bildet.</string>
+    <string name="roai_miss">Det ekte bildet var %1$s.</string>
+    <string name="roai_image_a">Bilde A</string>
+    <string name="roai_image_b">Bilde B</string>
+</resources>

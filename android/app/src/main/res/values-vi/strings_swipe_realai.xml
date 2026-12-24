@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">Vuốt từng biểu tượng về phía biểu tượng khớp với nó ở bên trái hoặc bên phải.</string>
+    <string name="ss_tutorial_tip">Vuốt sai sẽ khiến chấm chuyển sang màu đỏ và mất một mạng.</string>
+    <string name="ss_swipe_further">Vuốt xa hơn</string>
+    <string name="ss_times_up">Hết giờ</string>
+    <string name="ss_out_of_lives">Hết mạng</string>
+    <string name="ss_sorted">Đã sắp xếp %1$d/%2$d</string>
+    <string name="roai_question">Ảnh nào là ảnh thật?</string>
+    <string name="roai_bullet_pick">Chọn ảnh là ảnh thật</string>
+    <string name="roai_bullet_learn">Học hỏi từ gợi ý của chuyên gia</string>
+    <string name="roai_bonus">Giúp người khác học hỏi! Vì sao bạn nghĩ đây là ảnh thật?</string>
+    <string name="roai_right">Mắt nhìn chi tiết tuyệt vời! Bạn đã chọn ảnh thật.</string>
+    <string name="roai_miss">Ảnh thật là %1$s.</string>
+    <string name="roai_image_a">Hình A</string>
+    <string name="roai_image_b">Hình B</string>
+</resources>

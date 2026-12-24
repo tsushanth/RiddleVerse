@@ -82,7 +82,7 @@ fun WordLadderScreen(
                 WordActionButton(stringResource(R.string.xa_undo), "Remove the last word", enabled = chain.size > 1) {
                     chainEnc = chain.dropLast(1).joinToString(","); candidate = chain[chain.size - 2]; selected = -1
                 }
-                WordActionButton(stringResource(R.string.hint), "Show the next word on a shortest path") {
+                WordActionButton(stringResource(R.string.hint), "Show the next word on a shortest path", isHint = true) {
                     val path = graph.shortestPath(chain.last(), puzzle.target)
                     if (path != null && path.size > 1) {
                         val nxt = path[1]

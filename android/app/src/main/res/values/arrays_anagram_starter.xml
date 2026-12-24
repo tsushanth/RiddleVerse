@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 210: the first anagram a player ever sees is one of these short, common words (WORD|clue), not a hard
+         server puzzle (74% of players who tried Anagram never solved one). English like every other anagram puzzle. -->
+    <string-array name="anagram_starter_words" translatable="false">
+        <item>CAKE|A sweet baked treat</item>
+        <item>MILK|A white drink from cows</item>
+        <item>BOOK|You read it</item>
+        <item>RAIN|Water falling from the clouds</item>
+        <item>FISH|It swims in water</item>
+        <item>DOOR|You open it to go inside</item>
+        <item>APPLE|A red or green fruit</item>
+        <item>HOUSE|A place where people live</item>
+        <item>BREAD|Baked food made from flour</item>
+        <item>SMILE|A happy look on your face</item>
+        <item>WATER|You drink it when you are thirsty</item>
+        <item>CHAIR|You sit on it</item>
+    </string-array>
+</resources>

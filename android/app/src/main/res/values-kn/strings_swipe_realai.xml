@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="ss_tutorial_rule">ಪ್ರತಿ ಚಿಹ್ನೆಯನ್ನು ಎಡ ಅಥವಾ ಬಲಕ್ಕೆ ಅದರ ಹೊಂದುವ ಚಿಹ್ನೆಯ ಕಡೆಗೆ ಸ್ವೈಪ್ ಮಾಡಿ.</string>
+    <string name="ss_tutorial_tip">ತಪ್ಪು ಸ್ವೈಪ್ ಅದರ ಚುಕ್ಕೆಯನ್ನು ಕೆಂಪಾಗಿಸುತ್ತದೆ ಮತ್ತು ಒಂದು ಜೀವ ಕಳೆಯುತ್ತದೆ.</string>
+    <string name="ss_swipe_further">ಇನ್ನಷ್ಟು ದೂರ ಸ್ವೈಪ್ ಮಾಡಿ</string>
+    <string name="ss_times_up">ಸಮಯ ಮುಗಿದಿದೆ</string>
+    <string name="ss_out_of_lives">ಜೀವಗಳು ಮುಗಿದಿವೆ</string>
+    <string name="ss_sorted">%1$d/%2$d ವಿಂಗಡಿಸಲಾಗಿದೆ</string>
+    <string name="roai_question">ಯಾವುದು ನಿಜವಾದ ಫೋಟೋ?</string>
+    <string name="roai_bullet_pick">ನಿಜವಾದ ಫೋಟೋವನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="roai_bullet_learn">ತಜ್ಞರ ಸುಳಿವುಗಳಿಂದ ಕಲಿಯಿರಿ</string>
+    <string name="roai_bonus">ಇತರರಿಗೆ ಕಲಿಯಲು ಸಹಾಯ ಮಾಡಿ! ಇದು ನಿಜವಾದ ಫೋಟೋ ಎಂದು ನೀವು ಏಕೆ ಭಾವಿಸಿದಿರಿ?</string>
+    <string name="roai_right">ವಿವರಗಳಿಗೆ ಅದ್ಭುತ ಕಣ್ಣು! ನೀವು ನಿಜವಾದ ಫೋಟೋವನ್ನು ಆಯ್ಕೆ ಮಾಡಿದಿರಿ.</string>
+    <string name="roai_miss">ನಿಜವಾದ ಫೋಟೋ %1$s ಆಗಿತ್ತು.</string>
+    <string name="roai_image_a">ಚಿತ್ರ A</string>
+    <string name="roai_image_b">ಚಿತ್ರ B</string>
+</resources>

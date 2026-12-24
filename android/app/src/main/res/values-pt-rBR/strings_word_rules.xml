@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Forme palavras de 4 letras ou mais com as 7 letras. Toda palavra precisa usar a letra do centro, e as letras podem ser repetidas. Alcance a classificação alvo para resolver o quebra-cabeça. Uma palavra que usa as 7 letras ganha um bônus.</string>
+    <string name="word_rules_linkup">16 palavras escondem 4 grupos de 4. Toque em 4 palavras que têm algo em comum e depois toque em Enviar. Você pode errar 4 vezes. Algumas palavras parecem caber em mais de um grupo, então procure o grupo que combina melhor.</string>
+    <string name="word_rules_wordguess">Adivinhe a palavra oculta de 5 letras em 6 tentativas. Depois de cada tentativa, as casas mudam de cor: verde quer dizer letra certa no lugar certo, amarelo quer dizer que a letra está na palavra mas em outro lugar, cinza quer dizer que ela não está na palavra.</string>
+    <string name="word_rules_wordladder">Transforme a palavra inicial na palavra alvo, uma letra por vez. Toque em uma casa, escolha uma nova letra e depois toque em ADD. Cada passo precisa ser uma palavra de verdade. Chegue ao alvo com o menor número de passos possível.</string>
+    <string name="word_rules_letterballoons">Adivinhe a palavra oculta, uma letra por vez. Cada letra errada estoura um balão. Descubra a palavra inteira antes que todos os balões estourem. A categoria é a sua dica.</string>
+    <string name="word_rules_riddle">Leia a charada e digite sua resposta. Letras maiúsculas, pequenos erros de grafia e plurais não importam. As dicas ajudam, mas cada uma custa uma estrela.</string>
+</resources>

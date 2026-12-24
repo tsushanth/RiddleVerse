@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- needs native review (machine translation) -->
+    <string name="word_rules_wordhive">Lag ord på 4 eller flere bokstaver av de 7 bokstavene. Hvert ord må bruke bokstaven i midten, og bokstaver kan brukes flere ganger. Nå målrangen for å løse oppgaven. Et ord som bruker alle 7 bokstavene, gir bonus.</string>
+    <string name="word_rules_linkup">16 ord skjuler 4 grupper med 4. Trykk på 4 ord som har noe felles, og trykk deretter på Send inn. Du kan gjøre 4 feil. Noen ord ser ut til å passe i mer enn én gruppe, så se etter gruppen som passer best.</string>
+    <string name="word_rules_wordguess">Gjett det skjulte ordet på 5 bokstaver på 6 forsøk. Etter hvert forsøk skifter rutene farge: grønn betyr riktig bokstav på riktig plass, gul betyr at bokstaven er i ordet, men på et annet sted, grå betyr at den ikke er i ordet.</string>
+    <string name="word_rules_wordladder">Gjør startordet om til målordet én bokstav om gangen. Trykk på en rute, velg en ny bokstav, og trykk deretter på ADD. Hvert steg må være et ekte ord. Nå målet på så få steg som mulig.</string>
+    <string name="word_rules_letterballoons">Gjett det skjulte ordet én bokstav om gangen. Hver feil bokstav får en ballong til å sprekke. Finn hele ordet før alle ballongene sprekker. Kategorien er hintet ditt.</string>
+    <string name="word_rules_riddle">Les gåten og skriv svaret ditt. Store bokstaver, små skrivefeil og flertall spiller ingen rolle. Hint hjelper, men hvert hint koster en stjerne.</string>
+</resources>
