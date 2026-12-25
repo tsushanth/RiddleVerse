@@ -82,6 +82,8 @@ object AppStartup {
             com.kreativekoala.ratingkit.RatingKit.setEventListener { e ->
                 AnalyticsManager.getInstance()?.track(AnalyticsEvent(e.analyticsName, e.analyticsParams))
                 RatingMoments.onRatingEvent(application, e)
+                // Also id-free daily counters on our own server (feedback/RatingCounters.kt, app_lifecycle.prompt_counters), like the other apps.
+                com.kreativekoala.riddleverse.feedback.RatingCounters.onRating(e)
             }
         }
         tikTok = OnceInit("TikTok") { TikTokHelper.initialize(application) }
