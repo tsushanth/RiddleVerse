@@ -40,6 +40,7 @@ class DailyPuzzleActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         // Pin the day when the screen opens, so a solve that finishes after UTC midnight still counts for the puzzle played.
         day = savedInstanceState?.getLong(KEY_DAY) ?: DailyPuzzleStore.today()
+        if (savedInstanceState == null) NotifEvents.openedFrom(this, intent)
         setContent {
             RvActivityTheme(maxFontScale = 1.3f) {
                 DailyPuzzleRoot(day = day, onClose = { finish() })

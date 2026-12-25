@@ -201,9 +201,10 @@ fun ReminderOfferCard(modifier: Modifier = Modifier) {
     }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) { Funnel.log("notif_permission_granted"); enable() }
+        if (granted) { Funnel.log("notif_permission_granted"); NotifEvents.permission(context, true, "reminder_offer"); enable() }
         else {
             Funnel.log("notif_permission_denied")
+            NotifEvents.permission(context, false, "reminder_offer")
             DailyReminder.markOfferShown(context)
             visible = false
             note = context.getString(R.string.reminder_later_note)
@@ -258,6 +259,7 @@ fun DailyPuzzleSettingsSection() {
     val freezes = remember { DailyPuzzleStore.freezesLeft(context) }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        NotifEvents.permission(context, granted, "settings")
         if (granted) {
             Funnel.log("notif_permission_granted"); Funnel.log("reminder_enabled")
             DailyReminder.setEnabled(context, true); DailyReminder.markOfferShown(context)
