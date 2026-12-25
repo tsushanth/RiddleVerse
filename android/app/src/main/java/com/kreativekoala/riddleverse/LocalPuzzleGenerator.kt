@@ -267,7 +267,7 @@ object LocalPuzzleGenerator {
     }
 
     private fun generateNumberSequenceConfig(difficulty: String): String {
-        val numberCount = when(difficulty.lowercase()) {
+        val numberCount = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 6
             "medium" -> 8
             "hard" -> 10
@@ -277,13 +277,13 @@ object LocalPuzzleGenerator {
     }
 
     private fun generateSymbolSwipeConfig(difficulty: String): String {
-        val symbolCount = when(difficulty.lowercase()) {
+        val symbolCount = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 15
             "medium" -> 20
             "hard" -> 25
             else -> 20
         }
-        val timePerSymbol = when(difficulty.lowercase()) {
+        val timePerSymbol = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 3.0
             "medium" -> 2.5
             "hard" -> 2.0
@@ -293,13 +293,13 @@ object LocalPuzzleGenerator {
     }
 
     private fun generateColorMatchingConfig(difficulty: String): String {
-        val challengeCount = when(difficulty.lowercase()) {
+        val challengeCount = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 8
             "medium" -> 10
             "hard" -> 12
             else -> 10
         }
-        val timePerChallenge = when(difficulty.lowercase()) {
+        val timePerChallenge = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 3.5
             "medium" -> 3.0
             "hard" -> 2.5
@@ -309,13 +309,13 @@ object LocalPuzzleGenerator {
     }
 
     private fun generateImageVortexConfig(difficulty: String): String {
-        val targetCount = when(difficulty.lowercase()) {
+        val targetCount = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 8
             "medium" -> 10
             "hard" -> 12
             else -> 10
         }
-        val timeLimit = when(difficulty.lowercase()) {
+        val timeLimit = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 180
             "medium" -> 150
             "hard" -> 120
@@ -325,7 +325,7 @@ object LocalPuzzleGenerator {
     }
 
     private fun generateTriangleDotConfig(difficulty: String): String {
-        val totalQuestions = when(difficulty.lowercase()) {
+        val totalQuestions = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 8
             "medium" -> 12
             "hard" -> 16
@@ -335,7 +335,7 @@ object LocalPuzzleGenerator {
     }
 
     private fun generateColorTextMatchingConfig(difficulty: String): String {
-        val totalQuestions = when(difficulty.lowercase()) {
+        val totalQuestions = when(ServerDifficulty.of(difficulty)) {
             "easy" -> 10
             "medium" -> 15
             "hard" -> 20

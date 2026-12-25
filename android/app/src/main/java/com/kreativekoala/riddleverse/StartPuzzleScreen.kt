@@ -2460,7 +2460,7 @@ private fun fetchFromAPIWithMediaCaching(
     limitManager: RegenerationLimitManager,
     mediaCache: MediaCacheManager
 ) {
-    val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$type?userId=${FirebaseReady.uid()}&email=${FirebaseReady.email()}&difficulty=$difficulty"
+    val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$type?userId=${FirebaseReady.uid()}&email=${FirebaseReady.email()}&difficulty=${ServerDifficulty.of(difficulty)}"
 
     val request = Request.Builder().url(url).build()
     val client = ContentLanguage.newClient()

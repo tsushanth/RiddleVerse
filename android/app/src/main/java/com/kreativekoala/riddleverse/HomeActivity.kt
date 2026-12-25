@@ -1996,6 +1996,7 @@ fun ProfileSection(onSignIn: () -> Unit = {}) {
                 }
             }
         }
+        if (!guest) LeaderboardNameField()
     }
 }
 

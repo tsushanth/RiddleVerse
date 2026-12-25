@@ -63,7 +63,8 @@ object MemoryPreviousPairGenerator {
      * Generate a complete Memory Previous Pair puzzle
      */
     fun generatePuzzle(difficulty: String = "easy"): Pair<String, String> {
-        val config = difficultyConfigs[difficulty.lowercase()]
+        // Expert / Master read the hard settings (they used to fall back to Easy).
+        val config = difficultyConfigs[ServerDifficulty.of(difficulty)]
             ?: difficultyConfigs["easy"]!!
 
         // Generate sequence with linking numbers

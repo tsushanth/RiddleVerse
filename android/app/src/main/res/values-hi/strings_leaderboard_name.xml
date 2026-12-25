@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">लीडरबोर्ड नाम</string>
+    <string name="leaderboard_name_hint">दूसरे खिलाड़ियों को दिखेगा</string>
+</resources>

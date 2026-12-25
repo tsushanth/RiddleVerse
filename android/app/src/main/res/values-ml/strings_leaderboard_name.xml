@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">ലീഡർബോർഡ് പേര്</string>
+    <string name="leaderboard_name_hint">മറ്റ് കളിക്കാർക്ക് കാണാം</string>
+</resources>

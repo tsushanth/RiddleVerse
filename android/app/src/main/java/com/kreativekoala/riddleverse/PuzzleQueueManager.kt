@@ -182,7 +182,7 @@ class PuzzleQueueManager private constructor(internal val context: Context) {
             try {
                 Log.d(TAG, "Fetching today's puzzles for $puzzleType")
 
-                val url = "https://puzzleverseai.com/api/daily-puzzle-cache/todays-puzzles/$puzzleType?difficulty=${difficulty}&count=$count"
+                val url = "https://puzzleverseai.com/api/daily-puzzle-cache/todays-puzzles/$puzzleType?difficulty=${ServerDifficulty.of(difficulty)}&count=$count"
                 val request = Request.Builder().url(url).build()
 
                 val response = client.newCall(request).execute()
@@ -423,7 +423,7 @@ class PuzzleQueueManager private constructor(internal val context: Context) {
                     put("puzzleTypes", JSONArray(listOf(puzzleType)))
                     put("puzzlesPerType", count)
                     put("excludeCompleted", false)
-                    put("difficulty", difficulty)
+                    put("difficulty", ServerDifficulty.of(difficulty))
                 }
 
                 val requestBody = requestData.toString().toRequestBody("application/json".toMediaType())
@@ -465,7 +465,7 @@ class PuzzleQueueManager private constructor(internal val context: Context) {
                 val userId = FirebaseReady.uid() ?: ""
                 val userEmail = FirebaseReady.email() ?: ""
 
-                val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$puzzleType?userId=$userId&email=$userEmail&difficulty=$difficulty"
+                val url = "https://puzzleverseai.com/fetch-next-puzzle-ios/$puzzleType?userId=$userId&email=$userEmail&difficulty=${ServerDifficulty.of(difficulty)}"
                 val request = Request.Builder().url(url).build()
 
                 val response = client.newCall(request).execute()
@@ -812,5 +812,19 @@ data class QueuedPuzzle(
             difficulty = this.difficulty,
             options = this.options
         )
+    }
+}
+
+/**
+ * The stored pool for a level: rows exist only as easy / medium / hard. Expert and Master (and 4 / 5) read hard. Servers
+ * before 2026-12-25 answered "expert" / "master" with EASY rows on /fetch-next-puzzle-ios and 400 on /todays-puzzles, so
+ * Expert/Master players got easy puzzles; the queue itself stays keyed by the level the player chose.
+ */
+object ServerDifficulty {
+    fun of(level: String): String = when (level.trim().lowercase()) {
+        "easy", "1" -> "easy"
+        "medium", "2" -> "medium"
+        "hard", "3", "expert", "4", "master", "5", "extreme", "grandmaster" -> "hard"
+        else -> level.trim().lowercase()
     }
 }

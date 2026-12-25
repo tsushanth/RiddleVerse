@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">Име на табелата</string>
+    <string name="leaderboard_name_hint">Се прикажува на другите играчи</string>
+</resources>

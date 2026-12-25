@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">排行榜名称</string>
+    <string name="leaderboard_name_hint">其他玩家可见</string>
+</resources>
