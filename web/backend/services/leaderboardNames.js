@@ -4,7 +4,7 @@
 // (Android rows, user_id = email). The leaderboard shows the chosen name instead of the row's own name (account display
 // name, or the old 'web-user' placeholder). Kept free of heavy imports so it is unit tested directly.
 import { verifyToken } from '../auth/verifyIdentity.js';
-import { accountEmailsOf } from './accountEmail.js';
+import { accountEmailsOf, vouchedEmail } from './accountEmail.js';
 import { leaderboardNameFor } from './leaderboardScore.js';
 
 export const NAME_MIN = 2;
@@ -29,11 +29,11 @@ export function validateLeaderboardName(raw) {
 /** The key a leaderboard row id is matched on: emails compared without case, uids as they are. */
 export const nameKey = (userId) => (typeof userId === 'string' && userId.includes('@') ? userId.trim().toLowerCase() : userId);
 
-/** Every leaderboard key a verified identity owns: its uid and its account email. */
+/** Every leaderboard key a verified identity owns: its uid and its account email (when the provider has verified it). */
 export function ownerKeys(identity) {
     const keys = [];
     if (identity && typeof identity.uid === 'string' && identity.uid) keys.push(identity.uid);
-    const email = identity?.raw && typeof identity.raw.email === 'string' ? identity.raw.email.trim().toLowerCase() : '';
+    const email = vouchedEmail(identity); // verified emails only: an unverified address never claims an email row
     if (email && email.includes('@')) keys.push(email);
     return keys;
 }

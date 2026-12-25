@@ -23,7 +23,11 @@ test('emails, links, markup, symbols and the old placeholder are refused', () =>
 });
 
 test('a player owns its uid and its lowercased email', () => {
-    assert.deepEqual(ownerKeys({ uid: 'U1', raw: { email: 'Pat@Gmail.com' } }), ['U1', 'pat@gmail.com']);
+    assert.deepEqual(ownerKeys({ uid: 'U1', raw: { email: 'Pat@Gmail.com', email_verified: true } }), ['U1', 'pat@gmail.com']);
+    // An unverified address never claims the email row; a Supabase address counts once confirmed.
+    assert.deepEqual(ownerKeys({ uid: 'U1', provider: 'firebase', raw: { email: 'Pat@Gmail.com', email_verified: false } }), ['U1']);
+    assert.deepEqual(ownerKeys({ uid: 'sb_1', provider: 'supabase', raw: { email: 'kim@example.com' } }), ['sb_1']);
+    assert.deepEqual(ownerKeys({ uid: 'sb_1', provider: 'supabase', raw: { email: 'kim@example.com', email_confirmed_at: 'x' } }), ['sb_1', 'kim@example.com']);
     assert.deepEqual(ownerKeys({ uid: 'U1', raw: {} }), ['U1']);
     assert.equal(nameKey('Pat@Gmail.com'), 'pat@gmail.com');
     assert.equal(nameKey('AbC'), 'AbC');
@@ -41,7 +45,7 @@ function fakeDb(store = {}) {
     };
     return db;
 }
-const verify = async (t) => { if (t === 'ok') return { uid: 'U1', provider: 'firebase', raw: { email: 'Pat@Gmail.com', name: 'Pat Lee' } }; throw new Error('bad'); };
+const verify = async (t) => { if (t === 'ok') return { uid: 'U1', provider: 'firebase', raw: { email: 'Pat@Gmail.com', email_verified: true, name: 'Pat Lee' } }; throw new Error('bad'); };
 async function call(handler, { token, body } = {}) {
     const req = { headers: token ? { authorization: `Bearer ${token}` } : {}, body };
     const res = { statusCode: 200, body: null, status(c) { this.statusCode = c; return this; }, json(b) { this.body = b; return this; } };

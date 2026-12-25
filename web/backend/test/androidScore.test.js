@@ -17,7 +17,8 @@ function fakeDb(rows = {}) {
 }
 const IDS = {
     fb: { uid: 'FbUid1', provider: 'firebase', raw: { email: 'Pat@Gmail.com', email_verified: true } },
-    sb: { uid: 'sb_1', provider: 'supabase', raw: { email: 'kim@example.com' } },
+    sb: { uid: 'sb_1', provider: 'supabase', raw: { email: 'kim@example.com', email_confirmed_at: '2026-12-25T00:00:00Z' } },
+    fbUnverified: { uid: 'FbUid2', provider: 'firebase', raw: { email: 'lee@example.com', email_verified: false } },
 };
 const verify = async (t) => { if (IDS[t]) return IDS[t]; throw new Error('bad token'); };
 const BEFORE = Date.parse('2027-01-10T00:00:00Z');
@@ -127,4 +128,20 @@ test('custom-token session: another email, or an unconfirmed linked email, is st
     __clearAccountEmailCache();
     const unconfirmed = await call(hb(bridgedDb({ confirmed: false })), { token: 'custom', body: { userId: 'new@example.com', name: 'x', score: 7 } });
     assert.equal(unconfirmed.statusCode, 403);
+});
+
+test('an unverified email never claims its email row: 403 email_unverified, nothing written; its uid row still works', async () => {
+    const db = fakeDb({ 'lee@example.com': { score: 50 } });
+    const r = await call(h(db), { token: 'fbUnverified', body: { userId: 'lee@example.com', name: 'Lee', score: 5 } });
+    assert.equal(r.statusCode, 403);
+    assert.equal(r.body.error, 'email_unverified');
+    assert.equal(db.writes.length, 0);
+    assert.equal(identityOwnsRow(IDS.fbUnverified, 'lee@example.com'), false);
+    const own = await call(h(db), { token: 'fbUnverified', body: { userId: 'FbUid2', name: 'Lee', score: 5 } });
+    assert.equal(own.statusCode, 200);
+});
+
+test('a Supabase token counts its email only once confirmed', () => {
+    assert.equal(identityOwnsRow(IDS.sb, 'kim@example.com'), true);
+    assert.equal(identityOwnsRow({ uid: 'sb_2', provider: 'supabase', raw: { email: 'kim@example.com' } }, 'kim@example.com'), false);
 });
