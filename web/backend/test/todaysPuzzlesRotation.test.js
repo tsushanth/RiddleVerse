@@ -37,6 +37,7 @@ globalThis.fetch = async (url, init) => {
         const [op, ...rest] = expr.split('.'); const arg = rest.join('.');
         if (op === 'eq') rows = rows.filter((r) => String(r[col]) === arg);
         else if (op === 'in') rows = rows.filter((r) => arg.slice(1, -1).split(',').includes(String(r[col])));
+        else if (col === 'or' && expr === '(status.is.null,status.neq.retired)') rows = rows.filter((r) => r.status == null || r.status !== 'retired');
     }
     rows = [...rows].sort((a, b) => (a.timestamp < b.timestamp ? -1 : 1));
     if ((init?.method || 'GET') === 'HEAD') return new Response(null, { status: 200, headers: { 'content-range': `*/${rows.length}` } });
@@ -172,4 +173,14 @@ test('the route: the cached pool and the window agree on a cache hit and on a fr
         assert.deepEqual(ids(three.puzzles), ids(five.puzzles).slice(0, 3));
         assert.equal(five.remainingPuzzles, 45);
     } finally { mock.timers.reset(); }
+});
+
+// 2026-12-24: rows marked status 'retired' (Word Prefixes lists of acronym junk such as "ncr") are kept but never served.
+test('the route: retired puzzles are left out of the day\'s pool', async () => {
+    kv.clear(); seed('wordprefix', 'easy', 12);
+    const retired = new Set(['wordprefix-easy-01', 'wordprefix-easy-05', 'wordprefix-easy-09']);
+    for (const p of db.puzzles) if (retired.has(p.puzzleid)) p.status = 'retired';
+    const res = await todays('wordprefix', 'easy', 100);
+    assert.equal(res.totalPuzzles, 9);
+    assert.ok(res.puzzles.every((p) => !retired.has(p.puzzleId ?? p.puzzleid ?? p.id)), JSON.stringify(res.puzzles.map((p) => p.puzzleId ?? p.puzzleid)));
 });

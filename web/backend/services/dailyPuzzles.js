@@ -7,6 +7,7 @@ import { supabase } from '../config/database.js';
 import { PuzzleGenerator } from './puzzleGeneration.js';
 import { PUZZLE_TYPES } from '../config/puzzleConfig.js';
 import { DEFAULT_LANGUAGE, langCacheSuffix } from '../utils/contentLanguage.js';
+import { servable } from './puzzleStatus.js';
 
 // ---------------------------------------------------------------------------
 // Configuration: how many puzzles per type per day
@@ -171,11 +172,11 @@ async function fetchPuzzlesFromDB(type, difficulty, count) {
     const seed = hashDateSeed(dateStr, type, difficulty);
 
     // First, find total count for this type+difficulty
-    const { count: totalCount, error: countError } = await supabase
+    const { count: totalCount, error: countError } = await servable(supabase
       .from('puzzles')
       .select('*', { count: 'exact', head: true })
       .eq('type', type.toLowerCase())
-      .eq('difficulty', difficulty);
+      .eq('difficulty', difficulty));
 
     if (countError || !totalCount || totalCount === 0) {
       return [];
@@ -187,11 +188,11 @@ async function fetchPuzzlesFromDB(type, difficulty, count) {
     const offset = seed % reach;
     const ascending = span <= MAX_SKIP || Math.floor(seed / reach) % 2 === 0;
 
-    const { data: puzzles, error } = await supabase
+    const { data: puzzles, error } = await servable(supabase
       .from('puzzles')
       .select('*')
       .eq('type', type.toLowerCase())
-      .eq('difficulty', difficulty)
+      .eq('difficulty', difficulty))
       .order('timestamp', { ascending })
       .range(offset, offset + count - 1);
 
