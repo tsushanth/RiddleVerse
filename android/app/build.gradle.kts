@@ -24,8 +24,8 @@ android {
         applicationId = "com.kreativekoala.riddleverse"
         minSdk = 26
         targetSdk = 36
-        versionCode = 212
-        versionName = "212.0"
+        versionCode = 213
+        versionName = "213.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // API base URL for sharing games
@@ -37,6 +37,12 @@ android {
         // bundle refuses to build without it (see the check at the end of this file).
         buildConfigField("String", "LIFECYCLE_BASE_URL", "\"${(project.findProperty("lifecycleBaseUrl") as String?) ?: "https://shufmkocfnjnlwshqrue.supabase.co/functions/v1/lifecycle"}\"")
         buildConfigField("String", "LIFECYCLE_APP_KEY", "\"${(project.findProperty("lifecycleAppKey") as String?) ?: ""}\"")
+        // Google sign-in: Firebase first, Supabase (signInWithIdToken) when Firebase fails or is unavailable. One switch
+        // could later make Supabase the first choice; default off.
+        buildConfigField("boolean", "SUPABASE_GOOGLE_PRIMARY", "${(project.findProperty("rv.supabaseGooglePrimary") as String?) == "true"}")
+        // TEST BUILDS ONLY, never set for a Play upload: sign-in behaves as if Firebase Auth were down, so the Supabase
+        // fallback (and the Supabase-only signed-in state) can be tried on a phone. The bundle check below refuses it.
+        buildConfigField("boolean", "SIMULATE_FIREBASE_AUTH_DOWN", "${(project.findProperty("rv.simulateFirebaseAuthDown") as String?) == "true"}")
     }
 
     compileOptions {
@@ -243,5 +249,12 @@ gradle.taskGraph.whenReady {
     val releasing = allTasks.any { it.path == ":app:bundleRelease" || it.path == ":app:assembleRelease" }
     if (releasing && ((project.findProperty("lifecycleAppKey") as String?).isNullOrBlank())) {
         throw GradleException("lifecycleAppKey is empty: export ORG_GRADLE_PROJECT_lifecycleAppKey=\"\$(security find-generic-password -s LIFECYCLE_KEY_RIDDLEVERSE -w)\" before building a release")
+    }
+}
+// The Firebase-down simulation is for phone tests of an APK only: a Play bundle must never carry it.
+gradle.taskGraph.whenReady {
+    val bundling = allTasks.any { it.path == ":app:bundleRelease" }
+    if (bundling && (project.findProperty("rv.simulateFirebaseAuthDown") as String?) == "true") {
+        throw GradleException("rv.simulateFirebaseAuthDown=true is for test APKs only; drop it before building the Play bundle")
     }
 }

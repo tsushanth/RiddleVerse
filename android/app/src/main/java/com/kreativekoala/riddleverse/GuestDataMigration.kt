@@ -162,16 +162,21 @@ object GuestDataMigration {
     /** Safe to call on every sign-in; it is a no-op once the guest keys are gone. Never throws. */
     fun migrateOnSignIn(context: Context, user: FirebaseUser?) {
         if (user == null || user.isAnonymous) return
+        migrateOnSignIn(context, user.uid, user.email)
+    }
+
+    /** Same, by uid / email: also used for Supabase sign-ins (custom-token users have no FirebaseUser.email). */
+    fun migrateOnSignIn(context: Context, uid: String, email: String?) {
         try {
             val app = context.applicationContext
             fun store(name: String) = SharedPrefsStore(app.getSharedPreferences(name, Context.MODE_PRIVATE))
             val stats = store("user_puzzle_stats"); val global = store("user_global_stats")
             val daily = store("daily_completions"); val groups = store("puzzle_group_completion")
 
-            val p1 = planPuzzleStats(stats.all(), user.uid)
-            val p2 = planGlobalStats(global.all(), user.uid)
-            val p3 = planDailyCompletions(daily.all(), user.email)
-            val p4 = planGroupCompletion(groups.all(), user.email)
+            val p1 = planPuzzleStats(stats.all(), uid)
+            val p2 = planGlobalStats(global.all(), uid)
+            val p3 = planDailyCompletions(daily.all(), email)
+            val p4 = planGroupCompletion(groups.all(), email)
 
             stats.apply(p1.puts, p1.removes); global.apply(p2.puts, p2.removes)
             daily.apply(p3.puts, p3.removes); groups.apply(p4.puts, p4.removes)
@@ -180,7 +185,7 @@ object GuestDataMigration {
                 Funnel.log(FunnelStep.GUEST_PROGRESS_MIGRATED, mapOf("puzzle_types" to p1.moved, "counters" to p2.moved + p3.moved))
                 Log.d("GuestDataMigration", "Moved guest progress to account: stats=${p1.moved} global=${p2.moved} daily=${p3.moved} groups=${p4.moved}")
             }
-            migrateTopics(app, user.email)
+            migrateTopics(app, email)
         } catch (e: Exception) {
             Log.e("GuestDataMigration", "Guest progress migration failed (local data left in place)", e)
         }

@@ -92,5 +92,29 @@ object SupabaseAuth {
         try { repository(context).signOut() } catch (_: Exception) {
             context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY).apply()
         }
+        SupabaseProfileStore.clear(context)
+    }
+
+    /**
+     * Saves a [SupabaseProfile] for a custom-token Firebase user that has none, from the stored Supabase session, when
+     * the session's user is provably this account (canonical uid `sb_<session user id>`). Blocking (Keystore): call off
+     * the main thread.
+     */
+    fun backfillProfile(context: Context, firebaseUid: String) {
+        if (!SupabaseProfileLogic.isSupabaseUid(firebaseUid)) return
+        val existing = SupabaseProfileStore.load(context)
+        if (existing != null && existing.uid == firebaseUid) return
+        val session = try { repository(context).currentSession() } catch (_: Exception) { null } ?: return
+        SupabaseProfileLogic.profileFor(firebaseUid, session)?.let { SupabaseProfileStore.save(context, it) }
+    }
+
+    /**
+     * A bearer token for the backend while the account runs on its Supabase session alone (Firebase not signed in).
+     * Null otherwise. Blocking: call off the main thread.
+     */
+    fun supabaseOnlyAccessToken(context: Context): String? {
+        val profile = SupabaseProfileStore.load(context) ?: return null
+        if (!profile.supabaseOnly) return null
+        return try { repository(context).validSession()?.accessToken } catch (_: Exception) { null }
     }
 }

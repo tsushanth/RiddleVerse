@@ -80,8 +80,9 @@ object DigestPreference {
                 val enabled = isEnabled(app)
                 val user = FirebaseReady.currentUser()
                 // The account id goes along only with its sign-in; without one, the device token alone is sent.
-                val idToken = user?.let { runCatching { Tasks.await(it.getIdToken(false), 10, TimeUnit.SECONDS).token }.getOrNull() }
-                val uid = if (idToken.isNullOrEmpty()) null else user?.uid
+                val idToken = if (user != null) runCatching { Tasks.await(user.getIdToken(false), 10, TimeUnit.SECONDS).token }.getOrNull()
+                    else com.kreativekoala.riddleverse.auth.SupabaseAuth.supabaseOnlyAccessToken(app) // Supabase-fallback sign-in
+                val uid = if (idToken.isNullOrEmpty()) null else (user?.uid ?: FirebaseReady.uid())
                 val body = JSONObject(DigestPolicy.payload(!enabled, token, uid)).toString()
                 val request = Request.Builder().url(URL)
                     .post(body.toRequestBody("application/json".toMediaType()))

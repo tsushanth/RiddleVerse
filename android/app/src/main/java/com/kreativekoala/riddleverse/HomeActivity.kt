@@ -1627,7 +1627,8 @@ fun SettingsTab(
     onSignUp: () -> Unit
 ) {
     // Anonymous / identity-less users count as guests (Guest label + sign-in button), not as signed in.
-    val isSignedIn = remember { mutableStateOf(!isGuestProfile(FirebaseReady.currentUser())) }
+    // Supabase-fallback and custom-token (sb_...) accounts count as signed in too: see FirebaseReady.account().
+    val isSignedIn = remember { mutableStateOf(FirebaseReady.account().signedIn) }
 
     Column(
         modifier = Modifier
@@ -1936,8 +1937,10 @@ fun ProgressStatsSection() {
 
 @Composable
 fun ProfileSection(onSignIn: () -> Unit = {}) {
-    val user = FirebaseReady.currentUser()
-    val guest = isGuestProfile(user)
+    // FirebaseReady.account(): the Firebase user, or the Supabase-fallback account, with email / name filled in for
+    // custom-token users (sb_...) whose FirebaseUser has neither. Fixes "Sign In" showing for a signed-in email account.
+    val account = FirebaseReady.account()
+    val guest = !account.signedIn
     SettingsSection(title = stringResource(R.string.home_profile_title)) {
         Row(
             modifier = Modifier
@@ -1956,7 +1959,7 @@ fun ProfileSection(onSignIn: () -> Unit = {}) {
             Spacer(modifier = Modifier.width(12.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                if (guest || user == null) {
+                if (guest) {
                     // Guest: say so, and give a visible way into email sign-in / sign-up (AuthActivity)
                     Text(
                         text = stringResource(R.string.home_guest),
@@ -1971,7 +1974,7 @@ fun ProfileSection(onSignIn: () -> Unit = {}) {
                         Text(stringResource(R.string.common_sign_in_or_create), fontSize = 14.sp)
                     }
                 } else {
-                    user.displayName?.let {
+                    account.name?.let {
                         Text(
                             text = it,
                             fontWeight = FontWeight.SemiBold,
@@ -1981,7 +1984,7 @@ fun ProfileSection(onSignIn: () -> Unit = {}) {
                         )
                     }
 
-                    user.email?.let {
+                    account.email?.let {
                         Text(
                             text = it,
                             fontSize = 12.sp,

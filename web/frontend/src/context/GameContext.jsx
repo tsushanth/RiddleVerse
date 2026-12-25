@@ -63,14 +63,13 @@ export function GameProvider({ children }) {
   const addCoins = useCallback((amount, description = 'Earned coins') => {
     setCoins(prev => {
       const newCoins = prev + amount
-      // Fire-and-forget server sync
-      const userId = localStorage.getItem('userId')
-      if (userId) {
-        api.updateCoins(userId, newCoins).catch(() => {})
-      }
       return newCoins
     })
     addCoinActivity(description, amount)
+    // Fire-and-forget leaderboard sync of the amount just earned (the server adds it; sending the balance re-added it).
+    if (amount > 0 && localStorage.getItem('userId')) {
+      api.addLeaderboardPoints(amount).catch(() => {})
+    }
   }, [])
 
   const spendCoins = useCallback((amount) => {

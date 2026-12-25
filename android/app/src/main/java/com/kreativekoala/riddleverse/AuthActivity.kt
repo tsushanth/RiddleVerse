@@ -27,7 +27,14 @@ import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import com.kreativekoala.riddleverse.auth.AuthException
 import com.kreativekoala.riddleverse.auth.AuthFailure
+import com.kreativekoala.riddleverse.auth.ExchangeResult
+import com.kreativekoala.riddleverse.auth.GoogleSignInRoute
+import com.kreativekoala.riddleverse.auth.SessionMode
+import com.kreativekoala.riddleverse.auth.SignInRoutes
 import com.kreativekoala.riddleverse.auth.SignUpResult
+import com.kreativekoala.riddleverse.auth.SupabaseProfile
+import com.kreativekoala.riddleverse.auth.SupabaseProfileStore
+import com.kreativekoala.riddleverse.auth.SupabaseSession
 import com.kreativekoala.riddleverse.auth.SupabaseAuth
 import com.kreativekoala.riddleverse.auth.SupabaseAuthCore
 import kotlinx.coroutines.withContext
@@ -38,7 +45,8 @@ import timber.log.Timber
 
 class AuthActivity : AppCompatActivity() {
 
-    private lateinit var auth: FirebaseAuth
+    /** Null when Firebase Auth is unavailable (or simulated down in a test build): sign-in then goes through Supabase. */
+    private var auth: FirebaseAuth? = null
     private lateinit var googleSignInClient: GoogleSignInClient
     private var isSignInInProgress = false
     private var analyticsManager: AnalyticsManager? = null
@@ -82,25 +90,19 @@ class AuthActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initializeAnalyticsSafely()
-        // Sign-in needs Firebase. FirebaseReady waits briefly for a start-up still in progress; if Firebase never came up the
-        // screen closes with a message instead of crashing (the rest of the app keeps working as a guest).
-        val firebaseAuth = FirebaseReady.auth()
-        if (firebaseAuth == null) {
-            Toast.makeText(this, R.string.please_try_again, Toast.LENGTH_LONG).show()
-            finish()
-            return
-        }
-        auth = firebaseAuth
+        // Firebase first; when Firebase Auth is unavailable the screen still works: Google and email sign-in go through
+        // Supabase (release 213) instead of the screen closing.
+        auth = if (BuildConfig.SIMULATE_FIREBASE_AUTH_DOWN) null else FirebaseReady.auth()
         setContentView(R.layout.activity_auth)
         applyRvEdgeToEdge()
 
         // Same guest rule as the Profile card; EXTRA_FORCE_SHOW_AUTH (Profile card, Account section) always opens the form.
         val forceShow = intent?.getBooleanExtra(EXTRA_FORCE_SHOW_AUTH, false) == true
-        val bounceHome = shouldBounceFromAuth(auth.currentUser, forceShow)
+        val bounceHome = !forceShow && FirebaseReady.account().signedIn
         // Only auto-redirect if NOT coming from a specific activity
         val isComingFromLogin = intent?.getBooleanExtra("from_login", false) == true
         if (bounceHome) { // real signed-in users only; guests and explicit requests always see the form
-            val user = auth.currentUser
+            val user = auth?.currentUser
 
             safeTrackAnalytics {
                 // TRACK AUTOMATIC ACTIVE USER
@@ -217,23 +219,117 @@ class AuthActivity : AppCompatActivity() {
         try {
             val task = GoogleSignIn.getSignedInAccountFromIntent(data)
             val account = task.getResult(ApiException::class.java)
-            account?.idToken?.let { firebaseAuthWithGoogle(it) }
+            val idToken = account?.idToken
+            if (idToken != null) {
+                val first = SignInRoutes.firstGoogleRoute(auth != null, BuildConfig.SUPABASE_GOOGLE_PRIMARY)
+                runGoogleRoute(first, idToken, account.displayName, emptySet())
+            }
         } catch (e: ApiException) {
             handleSignInError(e)
         }
     }
 
-    private fun firebaseAuthWithGoogle(idToken: String) {
+    /** Runs [route]; when it fails, the next route per [SignInRoutes.nextGoogleRoute] gets the same Google ID token. */
+    private fun runGoogleRoute(route: GoogleSignInRoute, idToken: String, googleName: String?, tried: Set<GoogleSignInRoute>) {
+        val nowTried = tried + route
+        val onFail: (String) -> Unit = { reason ->
+            val next = SignInRoutes.nextGoogleRoute(nowTried, auth != null)
+            Log.w(TAG, "google via $route failed ($reason); next=${next ?: "none"}")
+            safeTrackAnalytics {
+                analyticsManager?.track(AnalyticsEvent("auth_google_route_failed", mapOf(
+                    "route" to route.name, "reason" to reason, "next" to (next?.name ?: "none")
+                )))
+            }
+            if (next != null) runGoogleRoute(next, idToken, googleName, nowTried)
+            else {
+                setEmailBusy(false)
+                showAuthError(getString(R.string.onb_auth_finish_failed))
+            }
+        }
+        when (route) {
+            GoogleSignInRoute.FIREBASE -> firebaseAuthWithGoogle(idToken, onFail)
+            GoogleSignInRoute.SUPABASE -> supabaseAuthWithGoogle(idToken, googleName, onFail)
+        }
+    }
+
+    private fun firebaseAuthWithGoogle(idToken: String, onFail: (String) -> Unit) {
+        val firebaseAuth = auth ?: return onFail("firebase_unavailable")
         val credential = GoogleAuthProvider.getCredential(idToken, null)
-        auth.signInWithCredential(credential)
-            .addOnCompleteListener(this) { task ->
-                if (task.isSuccessful) {
-                    completeSignIn("google", task.result?.additionalUserInfo?.isNewUser ?: false)
-                } else {
-                    Log.w(TAG, "signInWithCredential:failure", task.exception)
-                    Toast.makeText(this, R.string.onb_auth_finish_failed, Toast.LENGTH_SHORT).show()
+        try {
+            firebaseAuth.signInWithCredential(credential)
+                .addOnCompleteListener(this) { task ->
+                    if (task.isSuccessful) {
+                        completeSignIn("google", task.result?.additionalUserInfo?.isNewUser ?: false)
+                    } else {
+                        Log.w(TAG, "signInWithCredential:failure", task.exception)
+                        onFail(task.exception?.javaClass?.simpleName ?: "firebase_error")
+                    }
+                }
+        } catch (e: Exception) {
+            onFail(e.javaClass.simpleName)
+        }
+    }
+
+    /** Supabase signInWithIdToken with the same Google ID token, then the exchange for the account's canonical uid. */
+    private fun supabaseAuthWithGoogle(idToken: String, googleName: String?, onFail: (String) -> Unit) {
+        setEmailBusy(true)
+        val repo = SupabaseAuth.repository(this)
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val session = repo.signInWithGoogleIdToken(idToken)
+                    session to repo.exchange(session)
                 }
             }
+            result.onSuccess { (session, exchange) ->
+                finishSupabaseSignIn(session, exchange, "google_supabase", googleName)
+            }.onFailure { e ->
+                onFail((e as? AuthException)?.failure?.name ?: e.javaClass.simpleName)
+            }
+        }
+    }
+
+    /**
+     * Shared end of every Supabase sign-in (Google or email): remember the account ([SupabaseProfile]), then sign Firebase
+     * in with the custom token when possible, else run on the Supabase session alone.
+     */
+    private fun finishSupabaseSignIn(session: SupabaseSession, exchange: ExchangeResult, method: String, nameHint: String?) {
+        val uid = exchange.canonicalUid ?: session.userId?.let { "sb_${it.lowercase()}" }
+        if (uid == null) {
+            setEmailBusy(false)
+            showAuthError(getString(R.string.onb_auth_finish_failed))
+            return
+        }
+        val name = nameHint?.takeIf { it.isNotBlank() } ?: session.displayName
+        val profile = SupabaseProfile(uid, session.email, name, supabaseOnly = false)
+        val firebaseAuth = auth
+        when (SignInRoutes.sessionMode(exchange.firebaseCustomToken, firebaseAuth != null)) {
+            SessionMode.FIREBASE -> {
+                SupabaseProfileStore.save(this, profile)
+                firebaseAuth!!.signInWithCustomToken(exchange.firebaseCustomToken!!).addOnCompleteListener(this) { task ->
+                    if (task.isSuccessful) {
+                        if (!name.isNullOrBlank() && task.result?.user?.displayName.isNullOrBlank()) {
+                            task.result?.user?.updateProfile(
+                                com.google.firebase.auth.UserProfileChangeRequest.Builder().setDisplayName(name).build()
+                            )
+                        }
+                        completeSignIn(method, exchange.isNew)
+                    } else {
+                        Log.w(TAG, "signInWithCustomToken failed: ${task.exception?.javaClass?.simpleName}; using the Supabase session")
+                        startSupabaseOnly(profile, method, exchange.isNew)
+                    }
+                }
+            }
+            SessionMode.SUPABASE_ONLY -> startSupabaseOnly(profile, method, exchange.isNew)
+        }
+    }
+
+    /** Signed in on the Supabase session alone: FirebaseReady.uid()/email()/displayName()/account() answer from [profile]. */
+    private fun startSupabaseOnly(profile: SupabaseProfile, method: String, isNew: Boolean) {
+        SupabaseProfileStore.save(this, profile.copy(supabaseOnly = true))
+        AuthFlag.set(this, true)
+        safeTrackAnalytics { analyticsManager?.track(AnalyticsEvent("auth_supabase_only", mapOf("method" to method))) }
+        completeSignIn(method, isNew)
     }
 
     /**
@@ -242,10 +338,12 @@ class AuthActivity : AppCompatActivity() {
      */
     private fun completeSignIn(method: String, isNewUser: Boolean) {
                     Funnel.log("auth_done")
-                    val user = auth.currentUser
+                    val user = auth?.currentUser
+                    val account = FirebaseReady.account()
 
                     // Guest-first: whatever this person did as a guest on this phone moves onto the account, then the guest era ends.
-                    GuestDataMigration.migrateOnSignIn(this, user)
+                    if (user != null && !user.isAnonymous) GuestDataMigration.migrateOnSignIn(this, user.uid, account.email ?: user.email)
+                    else account.uid?.let { GuestDataMigration.migrateOnSignIn(this, it, account.email) }
                     GuestPrefs.clear(this)
 
                     // SET USER ID FOR ANALYTICS
@@ -290,7 +388,7 @@ class AuthActivity : AppCompatActivity() {
                     }
 
                     // Set RevenueCat subscriber attributes for segmentation
-                    user?.uid?.let { uid ->
+                    (user?.uid ?: account.uid)?.let { uid ->
                         RevenueCatBootstrap.instance.logIn(
                             uid,
                             object : com.revenuecat.purchases.interfaces.LogInCallback {
@@ -388,11 +486,11 @@ class AuthActivity : AppCompatActivity() {
     private fun setRevenueCatAttributes(isNewUser: Boolean, method: String = "google") {
         try {
             val purchases = RevenueCatBootstrap.instance
-            val user = auth.currentUser
+            val account = FirebaseReady.account()
 
             // Standard RevenueCat reserved attributes
-            user?.email?.let { purchases.setEmail(it) }
-            user?.displayName?.let { purchases.setDisplayName(it) }
+            account.email?.let { purchases.setEmail(it) }
+            account.name?.let { purchases.setDisplayName(it) }
 
             // Acquisition source — check stored install referrer data
             val prefs = getSharedPreferences("install_attribution", Context.MODE_PRIVATE)
@@ -478,23 +576,23 @@ class AuthActivity : AppCompatActivity() {
         val creating = createMode
         lifecycleScope.launch {
             try {
-                val exchange = withContext(Dispatchers.IO) {
+                val done = withContext(Dispatchers.IO) {
                     val session = if (creating) {
                         when (val r = repo.signUp(email, pw)) {
                             is SignUpResult.SignedIn -> r.session
                             SignUpResult.ConfirmationRequired -> null
                         }
                     } else repo.signIn(email, pw)
-                    session?.let { repo.exchange(it) }
+                    session?.let { it to repo.exchange(it) }
                 }
-                if (exchange == null) {
+                if (done == null) {
                     setEmailBusy(false)
                     createMode = false
                     applyMode()
                     showAuthError(getString(R.string.auth_confirm_email))
                     return@launch
                 }
-                signInFirebaseWithCustomToken(exchange.firebaseCustomToken, exchange.isNew, creating)
+                finishSupabaseSignIn(done.first, done.second, "email", null)
             } catch (e: AuthException) {
                 setEmailBusy(false)
                 Log.w(TAG, "email auth failed: ${e.failure}")
@@ -508,7 +606,8 @@ class AuthActivity : AppCompatActivity() {
     }
 
     private fun signInFirebaseWithCustomToken(token: String, isNew: Boolean, @Suppress("UNUSED_PARAMETER") fromSignUp: Boolean) {
-        auth.signInWithCustomToken(token).addOnCompleteListener(this) { task ->
+        val firebaseAuth = auth ?: run { setEmailBusy(false); return }
+        firebaseAuth.signInWithCustomToken(token).addOnCompleteListener(this) { task ->
             if (task.isSuccessful) {
                 completeSignIn("email", isNew)
             } else {
@@ -526,10 +625,11 @@ class AuthActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 val ex = withContext(Dispatchers.IO) { repo.silentExchange() }
-                if (ex == null) {
+                val token = ex?.firebaseCustomToken
+                if (token == null || auth == null) {
                     setEmailBusy(false)
                 } else {
-                    signInFirebaseWithCustomToken(ex.firebaseCustomToken, false, false)
+                    signInFirebaseWithCustomToken(token, false, false)
                 }
             } catch (e: Exception) {
                 // Network/503/etc: fall back to the manual form; stored session is kept for next time.
@@ -542,7 +642,8 @@ class AuthActivity : AppCompatActivity() {
     }
 
     fun signOut() {
-        auth.signOut()
+        auth?.signOut()
+        AuthFlag.set(this, false)
         SupabaseAuth.clearSession(this)
         googleSignInClient.signOut().addOnCompleteListener(this) {
             // Restart auth activity
