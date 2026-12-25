@@ -26,12 +26,13 @@ ul{padding-left:1.25rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}
 footer{max-width:46rem;margin:0 auto;padding:0 16px 2rem;color:var(--muted);font-size:.85rem}
 </style>
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 <header class="site"><a href="/">RiddleVerse</a><nav><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete account</a></nav></header>
 <main>
 <h1>RiddleVerse Privacy Policy</h1>
-<p class="meta">Applies to the RiddleVerse Android app and the website at puzzleverseai.com. Last updated November 10, 2026.</p>
+<p class="meta">Applies to the RiddleVerse Android app and the website at puzzleverseai.com. Last updated December 8, 2026.</p>
 <p>RiddleVerse is published by KreativeKoalaSolutions LLC, 5900 Balcones Drive, Ste 100, Austin, TX 78731, USA ("we", "us"). This page explains what RiddleVerse collects, why, who receives it, and how you can have it deleted. It supplements our company-wide <a href="https://kreativekoala.llc/privacy">Privacy Policy</a>. We do not sell your personal data.</p>
 
 <h2>What we collect</h2>
@@ -40,6 +41,8 @@ footer{max-width:46rem;margin:0 auto;padding:0 16px 2rem;color:var(--muted);font
 <li><strong>Game data.</strong> Your puzzle progress, scores, streaks, badges, coin balance and coin history, leaderboard entries, your preferred topics, and any games you create or remix, including the text prompts you type for them.</li>
 <li><strong>Voice input (optional).</strong> If you tap the microphone button when creating a game, the app asks for the microphone permission and uses Android's speech recognition to turn your speech into text. We receive only the resulting text that you then submit as a prompt, not an audio recording.</li>
 <li><strong>Device and usage data.</strong> App version, device model and Android version, language, approximate region derived from IP address, crash and performance data, and in-app events (for example puzzle started or completed).</li>
+<li><strong>Website visit counts.</strong> On the public pages of puzzleverseai.com (the game pages under /play, the welcome page, and the privacy, terms and delete-account pages) we count visits with Gaugemint, a visit counter that we operate. It sets no cookie and stores nothing on your device. It does not keep your IP address, and it cannot recognise you on another day. It keeps the page address without any query string, the previous page, your approximate country, region and city, and your browser, operating system and device type. It sends nothing if your browser sends Do Not Track or Global Privacy Control.</li>
+<li><strong>Signed-in website usage.</strong> When you are signed in on the website, we record which screens you open and which errors occur, so we can fix problems and see what is used. This is done with PostHog. You are identified there by an internal account id, not by your email address or name. It does not record your screen and it is not used on the public pages above.</li>
 <li><strong>Notification token.</strong> If you allow notifications, a push token so we can send daily puzzle and streak reminders. You can turn notifications off in Android settings.</li>
 <li><strong>Advertising identifier.</strong> The Android app declares the advertising ID permission and shows ads (see below).</li>
 <li><strong>Purchase records.</strong> If you buy coins or a subscription, Google Play and our purchase provider send us confirmation of the purchase (product, time, transaction ID). We never see your card number.</li>
@@ -52,6 +55,7 @@ footer{max-width:46rem;margin:0 auto;padding:0 16px 2rem;color:var(--muted);font
 <p>We use the following service providers, each under its own privacy terms:</p>
 <ul>
 <li><strong>Google:</strong> Firebase Authentication, Firestore, Cloud Messaging, Analytics and Performance Monitoring; Google Sign-In; Google Play Billing; Google AdMob (ads).</li>
+<li><strong>PostHog:</strong> product analytics for the signed-in website.</li>
 <li><strong>Supabase:</strong> database hosting for game, leaderboard and usage data.</li>
 <li><strong>Unity Ads</strong> (through AdMob mediation): ad serving.</li>
 <li><strong>RevenueCat:</strong> purchase and subscription management.</li>

@@ -1,14 +1,22 @@
-import { Outlet, NavLink, useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { Home, Trophy, Settings, LogOut, Compass, PlusCircle, Award } from 'lucide-react'
 import { motion } from 'framer-motion'
 import CoinDisplay from './CoinDisplay'
+import { appAnalytics } from '../utils/appAnalytics'
 
 export default function Layout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+
+  // Product analytics (PostHog) for this signed-in layout only; off unless VITE_POSTHOG_KEY is set.
+  useEffect(() => { appAnalytics().identify(user?.uid) }, [user?.uid])
+  useEffect(() => { appAnalytics().pageview() }, [location.pathname])
 
   const handleLogout = async () => {
+    appAnalytics().reset()
     await logout()
     navigate('/welcome')
   }
