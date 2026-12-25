@@ -60,7 +60,8 @@ export default function NumberSumPuzzle({ puzzle, onAnswer }) {
 
   return (
     <div className="space-y-5">
-      <PuzzleTimer timerStr={p.timer || '1:00'} onTimeUp={handleTimeUp} paused={submitted} />
+      {/* keyed by round: switching to a level with the same time string must still restart the clock */}
+      <PuzzleTimer key={p.puzzleId} timerStr={p.timer || '1:00'} onTimeUp={handleTimeUp} paused={submitted} />
 
       <div className="text-center space-y-1">
         <p className="text-white/50 text-xs uppercase tracking-widest font-semibold">Number Sum</p>

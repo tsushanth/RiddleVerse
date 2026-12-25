@@ -72,7 +72,8 @@ export default function SymmetryPuzzle({ puzzle, onAnswer }) {
 
   return (
     <div className="space-y-5">
-      <PuzzleTimer timerStr={p.timer || '0:25'} onTimeUp={handleTimeUp} paused={revealed} />
+      {/* keyed by round: switching to a level with the same time string must still restart the clock */}
+      <PuzzleTimer key={p.puzzleId} timerStr={p.timer || '0:25'} onTimeUp={handleTimeUp} paused={revealed} />
 
       <p className="text-white/50 text-xs uppercase tracking-widest font-semibold text-center">
         Find the Mirror Image
