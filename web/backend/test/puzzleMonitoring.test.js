@@ -439,3 +439,29 @@ test('ingest: a database without is_daily / is_test_device still accepts the bat
     assert.equal(inserted.length, 1);
     s.close();
 });
+
+test('device fields: stored from the top level of the body; a database without them still accepts the batch', async () => {
+    const s = await boot();
+    const tags = { device_model: 'OnePlus OnePlus8Pro', sdk_int: 30, installer: 'com.android.vending', is_test_lab: false, prtest: false, robot_reason: 'model' };
+    assert.equal((await post(s.base, { installId: 'abc', platform: 'android', ...tags, events: [{ type: 'start', puzzleType: 'sudoku' }] })).status, 202);
+    assert.equal(s.client.inserted[0].device_model, 'OnePlus OnePlus8Pro');
+    assert.equal(s.client.inserted[0].sdk_int, 30);
+    assert.equal(s.client.inserted[0].robot_suspect, true);
+    assert.ok(!('robot_reason' in s.client.inserted[0]));
+    s.close();
+
+    const inserted = [];
+    const client = {
+        from: () => ({ insert: async (rows) => {
+            if (rows.some((r) => 'device_model' in r)) return { error: { message: "Could not find the 'device_model' column" } };
+            inserted.push(...rows);
+            return { error: null };
+        } }),
+    };
+    const s2 = await boot({ client });
+    const r = await post(s2.base, { installId: 'abc', platform: 'android', ...tags, events: [{ type: 'start', puzzleType: 'sudoku' }] });
+    assert.equal(r.status, 202);
+    assert.equal(inserted.length, 1);
+    assert.ok(!('robot_suspect' in inserted[0]) && !('sdk_int' in inserted[0]));
+    s2.close();
+});

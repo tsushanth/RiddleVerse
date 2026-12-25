@@ -1,4 +1,5 @@
 // Puzzle monitoring: event validation, rate limiting, and admin aggregation (pure, testable).
+import { parseDeviceTags, settleDeviceTags } from './deviceTags.js';
 
 export const NEW_WAVE_TYPES = [
     'sudoku', 'binarygrid', 'cagemath', 'signgrid', 'tilemerge', 'slidetiles', 'lightflip',
@@ -142,7 +143,14 @@ export function validatePayload(body, now = Date.now()) {
             error_message: str(e.errorMessage, 300),
         });
     }
-    return { installId, platform: body.platform, appVersion: str(body.appVersion, 32), testLab: body.testLab === true, events };
+    // Device fields for robot filtering (20261225120000): top level of the body (whole batch) and/or on each event (wins).
+    // Optional and lenient: a bad value is dropped, never a 400. Only keys that came are set, so older rows stay null.
+    const testLab = body.testLab === true;
+    const batchTags = parseDeviceTags(body);
+    body.events.forEach((raw, i) => {
+        Object.assign(events[i], settleDeviceTags(batchTags, parseDeviceTags(raw), { testLab: testLab && body.platform === 'android' }));
+    });
+    return { installId, platform: body.platform, appVersion: str(body.appVersion, 32), testLab, events };
 }
 
 /** In-memory sliding-window limiter (single Fly machine scale; resets on restart). */
