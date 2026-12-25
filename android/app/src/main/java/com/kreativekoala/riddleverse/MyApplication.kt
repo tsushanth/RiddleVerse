@@ -42,6 +42,8 @@ class MyApplication : Application(), androidx.work.Configuration.Provider {
 
         // Only cheap, non-I/O work stays on the main thread: the crash handler must be installed before anything can crash
         // (its pending-report read already runs on its own worker thread).
+        // Device facts on every UserSignalKit answer and counter (robot filtering, owner 2026-12-25). Evaluated on the sender's thread.
+        com.kreativekoala.usersignal.WireExtras.supplier = { com.kreativekoala.ratingkit.DeviceTags.fields(this) }
         FailureReporter.init(this, "riddleverse", "afr_2380403b6807a34c833fa412468daee3", com.kreativekoala.riddleverse.BuildConfig.VERSION_NAME)
 
         // These register their lifecycle hooks here (so the first activity start is seen) but do their SharedPreferences /

@@ -39,7 +39,10 @@ class PuzzleEventsClient(
     private val tokenProvider: () -> String? = { null },
     private val clock: () -> Long = { System.currentTimeMillis() },
     private val enabled: () -> Boolean = { true },
-    private val testLab: Boolean = false
+    private val testLab: Boolean = false,
+    /** Top-level device facts (RatingKit DeviceTags: device_model, sdk_int, installer, ..., robot_suspect); the server ignores
+     *  unknown top-level keys until it stores them. Values are String, Number, Boolean or null. */
+    private val device: () -> Map<String, Any?> = { emptyMap() }
 ) {
     companion object {
         const val MAX_QUEUE = 200
@@ -186,6 +189,16 @@ class PuzzleEventsClient(
         sb.append("{\"installId\":\"").append(esc(installId)).append("\",\"platform\":\"android\",\"appVersion\":\"")
             .append(esc(appVersion)).append('"')
         if (testLab) sb.append(",\"testLab\":true")
+        val dev = try { device() } catch (_: Throwable) { emptyMap() }
+        for ((k, v) in dev) {
+            if (!Regex("^[a-z_]{1,32}$").matches(k)) continue
+            sb.append(",\"").append(k).append("\":")
+            when (v) {
+                null -> sb.append("null")
+                is Boolean, is Int, is Long -> sb.append(v.toString())
+                else -> sb.append('"').append(esc(v.toString())).append('"')
+            }
+        }
         sb.append(",\"events\":[")
         events.forEachIndexed { i, e ->
             if (i > 0) sb.append(',')

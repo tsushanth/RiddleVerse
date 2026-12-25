@@ -541,6 +541,14 @@ class AnalyticsManager private constructor(
                 "os_version" to Build.VERSION.RELEASE,
                 "app_version" to getAppVersion()
             ))
+            // Robot filtering (owner 2026-12-25): GA4 user properties (names <= 24 chars, values <= 36).
+            val t = com.kreativekoala.ratingkit.DeviceTags.get(context)
+            setUserProperties(mapOf(
+                "robot_suspect" to t.robotSuspect.toString(),
+                "robot_reason" to (t.robotReason ?: "none"),
+                "prtest" to t.prtest.toString(),
+                "installer" to (t.installer ?: "none").take(36)
+            ))
         } catch (e: Exception) {
             Log.e(TAG, "Failed to set device properties: ${e.message}")
         }

@@ -75,6 +75,7 @@ object PuzzleEvents {
         val testLab = TestDevice.detect(app)
         client = PuzzleEventsClient(
             installId = id, appVersion = BuildConfig.VERSION_NAME, testLab = testLab,
+            device = { com.kreativekoala.ratingkit.DeviceTags.fields(app) },
             send = { body, token -> post(body, token) },
             tokenProvider = { null }, // events are anonymous: no account id is attached (privacy)
             enabled = { enabledFlag }
