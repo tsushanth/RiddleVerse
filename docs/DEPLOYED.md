@@ -1,5 +1,25 @@
 # Deployed releases (Play)
 
+## 2026-12-25 01:05 UTC Web: quiz-web-frontend v149 (PR #407, main 9ce493e0)
+- v148 -> v149 with `flyctl deploy --remote-only -a quiz-web-frontend`, run from `web/` of a clean detached worktree of origin/main 9ce493e0 while holding the `/tmp/quiz-web-deploy.lock` lock. Image `deployment-01MANB89FD8K1M6YQC28KXMMFC`. The deployed `web/` tree 8815648f equals origin/main's. v148 (#402, #405) is included unchanged.
+- #407, Word Prefixes:
+  - The generator uses only dictionary words (`web/backend/data/wordprefix/dictionary.txt` = the Android `words.db`). It picks only prefixes that enough common words start with: Easy = 3 letters and at least 60 common words. No random prefixes, no DataMuse.
+  - Rows with `puzzles.status = 'retired'` are never served by the pool, the daily caches, or the Next chain.
+- Supabase uujjodxicvifmiwlimob, applied before the deploy:
+  - 2,662 of the 2,684 wordprefix rows were cleaned: 444,549 non-words removed, 471,923 kept, targets and "N possible words" hints recomputed.
+  - 113 rows were retired, including id 1959467 "ncr".
+  - The originals are in `public.puzzles_wordprefix_backup_20261224`.
+  - Migration `20261224130000_puzzle_pool_skip_retired.sql` was applied and the wordprefix pools were refreshed: easy 130 -> 93, medium 205 -> 154, hard 99 -> 81.
+- **Checks:**
+  - `/api/health` returns 200.
+  - `/api/puzzle-pool/wordprefix/easy/0..92`: all 93 puzzles fetched. 0 non-dictionary words, "ncr" not served, every hint count equals the list length.
+  - `/api/daily-puzzle-cache/todays-puzzles/wordprefix?count=100` (the Android route), easy, medium and hard: 50 each, 0 retired rows, 0 non-dictionary words.
+  - `/api/puzzles/daily?types=wordprefix&difficulty=easy`: the, tra, the, all clean.
+- **Rollback:**
+  - Code: `flyctl releases rollback 148 -a quiz-web-frontend`.
+  - Data: `update puzzles p set answer=b.answer, hint=b.hint, status=b.status from puzzles_wordprefix_backup_20261224 b where b.id=p.id and p.type='wordprefix';`
+  - Pool function: `20261224130000_puzzle_pool_skip_retired.rollback.sql`, then `refresh_puzzle_pool('wordprefix', <level>)`.
+
 ## 2026-12-25 00:45 UTC Web: quiz-web-frontend v148 (PRs #402, #405, main 137f102f)
 - v147 -> v148 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 137f102f, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MANA4929GM3DGX5HWZTR7FYK`. Deployed `web/` tree 9a6481c equals origin/main's. claudevin deploy-notes: nothing waiting.
 - #402 (merged earlier, first deploy): account deletion also clears `rv_fallback_topics` and `rv_fallback_rankings` (`routes/account.routes.js`).
