@@ -4,8 +4,10 @@ import { Check, Receipt } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
 import { numericMatch } from './storedShapes'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const bills = difficulty === 'easy'
     ? [20, 25, 30, 40, 50]
     : difficulty === 'hard'
@@ -30,7 +32,7 @@ function generatePuzzle(difficulty = 'medium') {
     answer: String(Number.isInteger(total) ? total : total.toFixed(2)),
     hint: `Tip amount: $${Number.isInteger(tip) ? tip : tip.toFixed(2)}`,
     timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:20' : '0:25',
-    difficulty,
+    difficulty: level,
   }
 }
 

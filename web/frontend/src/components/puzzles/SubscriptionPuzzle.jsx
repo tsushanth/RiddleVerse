@@ -3,10 +3,12 @@ import { motion } from 'framer-motion'
 import { Check, CreditCard } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, shuffle } from './puzzleUtils'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
 const services = ['StreamFlix', 'MusicPro', 'CloudStore', 'FitTrack', 'NewsDaily', 'GamePass', 'LearnHub', 'PhotoEdit']
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const planCount = difficulty === 'easy' ? 2 : difficulty === 'hard' ? 4 : 3
   const service = services[Math.floor(Math.random() * services.length)]
 
@@ -44,7 +46,7 @@ function generatePuzzle(difficulty = 'medium') {
     options: shuffle(plans.map(p => p.name)),
     hint: 'Compare the effective monthly cost of each plan',
     timer: difficulty === 'easy' ? '1:00' : difficulty === 'hard' ? '0:40' : '0:45',
-    difficulty,
+    difficulty: level,
   }
 }
 

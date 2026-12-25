@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
 function generateExpression(difficulty = 'medium') {
   const ops = ['+', '-', '*']
@@ -24,7 +25,8 @@ function generateExpression(difficulty = 'medium') {
   return { left: makeExpr(), right: makeExpr() }
 }
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const { left, right } = generateExpression(difficulty)
   const correctAnswer = left.value > right.value ? '>' : left.value < right.value ? '<' : '='
 
@@ -35,7 +37,7 @@ function generatePuzzle(difficulty = 'medium') {
     answer: correctAnswer,
     hint: null,
     timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:15' : '0:20',
-    difficulty,
+    difficulty: level,
   }
 }
 

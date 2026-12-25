@@ -15,6 +15,8 @@ import { PUZZLE_TYPES } from '../config/puzzleConfig.js';
 import { isAdminKey } from '../middleware/adminKey.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 
+const TOP_LEVELS = new Set(['expert', 'master', '4', '5']);
+
 const router = express.Router();
 
 // Valid puzzle types for request validation
@@ -336,7 +338,9 @@ router.get("/todays-puzzles/:puzzleType", publicLimiter, async (req, res) => {
 
         // Validate difficulty
         const validDifficulties = ['easy', 'medium', 'hard'];
-        const normalizedDifficulty = difficulty.toLowerCase();
+        // Expert / Master (the apps' top levels) read the hard pool; they used to get 400 here and the app fell back to easy rows.
+        const lowered = String(difficulty).trim().toLowerCase();
+        const normalizedDifficulty = TOP_LEVELS.has(lowered) ? 'hard' : lowered;
         if (!validDifficulties.includes(normalizedDifficulty)) {
             return res.status(400).json({
                 success: false,

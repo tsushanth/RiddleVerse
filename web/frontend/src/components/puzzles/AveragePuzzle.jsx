@@ -4,8 +4,10 @@ import { Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
 import { numericMatch } from './storedShapes'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const count = difficulty === 'easy' ? 3 : difficulty === 'hard' ? 6 : 4
   const max = difficulty === 'easy' ? 20 : difficulty === 'hard' ? 100 : 50
 
@@ -24,7 +26,7 @@ function generatePuzzle(difficulty = 'medium') {
     answer: String(Number.isInteger(avg) ? avg : avg.toFixed(1)),
     hint: `Sum all numbers and divide by ${count}`,
     timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:25' : '0:30',
-    difficulty,
+    difficulty: level,
     options: null,
   }
 }

@@ -211,7 +211,9 @@ router.get("/fetch-next-puzzle-ios/:puzzleType", authenticateRiddleVerse, riddle
  */
 router.post("/batch-fetch-puzzles", async (req, res) => {
     try {
-        const { userId, email, puzzleTypes, puzzlesPerType = 5, difficulty = "medium" } = req.body;
+        const { userId, email, puzzleTypes, puzzlesPerType = 5 } = req.body;
+        // The apps send their level name ("Expert", "Master"); rows and stored positions use easy | medium | hard.
+        const difficulty = normalizeDifficulty(req.body.difficulty || 'medium');
 
         if (!userId || !Array.isArray(puzzleTypes) || puzzleTypes.length === 0) {
             return res.status(400).json({

@@ -4,8 +4,10 @@ import { Eye, EyeOff, Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { useTutorialOpen } from '../../utils/tutorialPause.js'
 import { parseJsonField } from './puzzleUtils'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const gridSize = difficulty === 'easy' ? 3 : difficulty === 'hard' ? 5 : 4
   const filledCount = difficulty === 'easy' ? 3 : difficulty === 'hard' ? 8 : 5
 
@@ -21,7 +23,7 @@ function generatePuzzle(difficulty = 'medium') {
     question: JSON.stringify({ gridSize, pattern: [...pattern] }),
     answer: JSON.stringify([...pattern].sort((a, b) => a - b)),
     timer: difficulty === 'easy' ? '0:45' : difficulty === 'hard' ? '1:00' : '0:50',
-    difficulty,
+    difficulty: level,
   }
 }
 

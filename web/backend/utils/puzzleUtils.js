@@ -3,18 +3,25 @@
  */
 
 /**
- * Normalize difficulty to lowercase standard values
- * @param {string} difficulty - Input difficulty
+ * Normalize difficulty to the stored pools (easy, medium, hard, mixed).
+ *
+ * The apps have five levels (Easy..Master; the web sends 1..5 in places) but rows are stored only as easy/medium/hard.
+ * Expert and Master used to fall to the default and got EASY rows (2026-12-25: /fetch-next-puzzle-ios?difficulty=expert
+ * answered an easy trivia row). The two top levels now read the hardest pool.
+ * @param {string|number} difficulty - Input difficulty
  * @returns {string} - Normalized difficulty (easy, medium, hard, mixed)
  */
 export function normalizeDifficulty(difficulty) {
-    if (!difficulty) return 'easy';
+    if (difficulty === null || difficulty === undefined || difficulty === '') return 'easy';
 
-    const normalized = difficulty.toLowerCase();
+    const normalized = String(difficulty).trim().toLowerCase();
     switch (normalized) {
-        case 'easy': return 'easy';
-        case 'medium': return 'medium';
-        case 'hard': return 'hard';
+        case 'easy': case '1': return 'easy';
+        case 'medium': case '2': return 'medium';
+        case 'hard': case '3':
+        case 'expert': case '4':
+        case 'master': case '5':
+        case 'extreme': case 'grandmaster': return 'hard';
         case 'mixed': return 'mixed';
         default: return 'easy';
     }

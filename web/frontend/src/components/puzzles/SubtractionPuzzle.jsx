@@ -4,8 +4,10 @@ import { Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
 import { numericMatch } from './storedShapes'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const max = difficulty === 'easy' ? 50 : difficulty === 'hard' ? 1000 : 200
   const termCount = difficulty === 'hard' ? 3 : 2
 
@@ -25,7 +27,7 @@ function generatePuzzle(difficulty = 'medium') {
     answer: String(answer),
     hint: null,
     timer: difficulty === 'easy' ? '0:20' : difficulty === 'hard' ? '0:15' : '0:20',
-    difficulty,
+    difficulty: level,
   }
 }
 
