@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useMutation } from '@tanstack/react-query'
@@ -249,6 +249,10 @@ export default function PuzzlePage() {
     return null
   }, [type, difficulty])
 
+  // Each load carries a number; only the latest one may set the puzzle. useMutation runs onSuccess for every reply, so a
+  // slow reply for the previous level (or an earlier Next) could land after the new one and put the old board back.
+  const loadSeq = useRef(0)
+
   // Fetch puzzle mutation (wraps loadNextPuzzle)
   const fetchPuzzleMutation = useMutation({
     // Image puzzle: Expert and Master cut the picture finer than its stored board (levelGrid.js), whichever source served it
@@ -272,7 +276,8 @@ export default function PuzzlePage() {
       if (type === 'imagepuzzle') return withLevelGrid(next, difficulty)
       return next
     },
-    onSuccess: (data) => {
+    onSuccess: (data, seq) => {
+      if (seq !== loadSeq.current) return
       if (data) {
         setPuzzle(data)
         setResult(null)
@@ -294,7 +299,8 @@ export default function PuzzlePage() {
         setUserAnswer('')
       }
     },
-    onError: (error) => {
+    onError: (error, seq) => {
+      if (seq !== loadSeq.current) return
       console.error('Error fetching puzzle:', error)
       // On error, also allow client-side generation
       setPuzzle({
@@ -307,6 +313,9 @@ export default function PuzzlePage() {
         timer: '1:30',
         difficulty: difficulty || 'medium',
       })
+      // Clear the last answer too, as onSuccess does: otherwise its result card stays up and hides the new board.
+      setResult(null)
+      setUserAnswer('')
     }
   })
 
@@ -324,9 +333,11 @@ export default function PuzzlePage() {
   })
 
 
+  const loadPuzzle = () => fetchPuzzleMutation.mutate(++loadSeq.current)
+
   // Load initial puzzle (re-fetch when type or difficulty changes)
   useEffect(() => {
-    fetchPuzzleMutation.mutate()
+    loadPuzzle()
   }, [type, difficulty])
 
   // --- Answer handlers ---
@@ -379,7 +390,7 @@ export default function PuzzlePage() {
   }, [puzzle, checkAnswerMutation])
 
   const handleNextPuzzle = () => {
-    fetchPuzzleMutation.mutate()
+    loadPuzzle()
   }
 
   // The image puzzle gets a wider page so its board can be large, with the picture to match beside it, and a compact
@@ -487,7 +498,7 @@ export default function PuzzlePage() {
           <div className="text-center py-12">
             <p className="text-red-400 mb-4">Failed to load puzzle</p>
             <button
-              onClick={() => fetchPuzzleMutation.mutate()}
+              onClick={loadPuzzle}
               className="flex items-center gap-2 mx-auto text-white bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors"
             >
               <RefreshCw size={18} />
