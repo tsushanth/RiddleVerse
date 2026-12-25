@@ -1039,3 +1039,10 @@
 - Play production track read back after commit: 183.0 (183) inProgress userFraction 0.2; 182.0 (182) completed.
 - Contents: PR #45 (29 UI languages incl. fa ur bn; non-Latin answers accepted by both matchers; RTL arrows; localized daily puzzle, reminders and guest prompts; picker works on Android 8-12) and #46 (version bump). Translations are machine-made and need native review. Puzzle and riddle content is still English.
 - Rollback: re-upload 182.0 (182) as the completed production release, or halt the rollout.
+
+## puzzle-events device fields LIVE 2026-12-25 (PR #418, main 4dcb8a6b): quiz-web-frontend v154
+- Fly `quiz-web-frontend` v153 -> v154 from origin/main 4dcb8a6b (detached checkout, clean, `flyctl deploy --remote-only` from `web/`), image deployment-01MAQD6W8WNPG7SJGA3M6MJ9R2.
+- `POST /api/puzzle-events` stores six optional keys (device_model, sdk_int, installer, is_test_lab, robot_suspect, prtest; top level or per event). Malformed values dropped, never a 400; old bodies unchanged. robot_suspect = app value OR Test Lab OR non-Play installer OR known robot model. Privacy (owner-approved 2026-12-25): phone model, API level, installer package, Test Lab flag, robot guess, debug-build flag; no user id or IP.
+- Database (applied before the deploy): `web/backend/supabase/migrations/20261225120000_puzzle_events_device_columns.sql` (columns, backfill, view `puzzle_events_real`); rollback `...device_columns.rollback.sql`.
+- Tests: deviceTags + puzzleMonitoring 43/43 pass. Live check: one body with the keys (robot model) stored the columns with robot_suspect true and is left out of `puzzle_events_real`; one without keys stored NULLs and is kept; both rows deleted. 28 d: 3846 of 5526 rows kept by the view.
+- Rollback: `flyctl deploy --remote-only -a quiz-web-frontend --image registry.fly.io/quiz-web-frontend:deployment-01MANSBD62CD0NTX3SEGSTPH9X` (v153), then the rollback SQL.
