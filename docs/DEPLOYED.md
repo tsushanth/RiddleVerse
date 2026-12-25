@@ -1,5 +1,12 @@
 # Deployed releases (Play)
 
+## 2026-12-25 23:55 UTC Web: quiz-web-frontend v157 (PR #428, main 7a028bce) + auth email sender + score reset (owner Yes 14:16 PT)
+- Only a verified email claims an email-keyed leaderboard row (Firebase `email_verified`, Supabase confirmed). A token whose own email matches but is unverified gets 403 `{error:'email_unverified'}`. All 107 email-keyed rows belonged to verified accounts at deploy time.
+- Deployed from detached origin/main 7a028bce; web tree 60d273d2 equals origin/main's. Rollback: `flyctl releases rollback 156 -a quiz-web-frontend`.
+- Supabase auth emails now go through Cloudflare Email Sending SMTP (smtp.mx.cloudflare.net:465, user `api_token`), from `RiddleVerse <noreply@puzzleverseai.com>`, same templates. Email rate limit raised from 2 to 100 per hour. Password = Cloudflare token `riddleverse-supabase-smtp` (id 1b06468537fc0fec7d3a57ab48dcf1fa, Email Sending Write only), Keychain `RIDDLEVERSE_CF_SMTP_TOKEN`. Rollback: clear smtp_host/smtp_user/smtp_pass in the auth config (back to Supabase's built-in mailer).
+- `wrangler email sending enable puzzleverseai.com` added DNS: cf-bounce MX x3, SPF TXT on cf-bounce, DKIM `cf-bounce._domainkey`, and `_dmarc` `v=DMARC1; p=reject;`. The root SPF (Namecheap forwarding) is unchanged.
+- Leaderboard: poojamehta8723@gmail.com 232,330 -> 33,656 (sum of the account's best score per puzzle type and level in Firestore user_rankings, 49 docs; no other score history exists). Backup: `public.leaderboard_backup_20261225_pm`.
+
 ## 2026-12-25 22:07 UTC Android: RiddleVerse 215 (versionCode 215, PR #422, main f514e771) on production 100%
 - Leaderboard name field (label "Leaderboard name", hint "Shown to other players") in Settings > Profile; `/update-score` now sends the account token; Expert/Master map to the server's hard level (ServerDifficulty) and fallback generators no longer drop them to easy/medium.
 - Built from a tree identical to main f514e771 (android tree 09353d3c). Play read-back: production = 215 only, status completed. Previous: 214.
