@@ -1,5 +1,15 @@
 # Deployed releases (Play)
 
+## 2026-12-25 22:07 UTC Android: RiddleVerse 215 (versionCode 215, PR #422, main f514e771) on production 100%
+- Leaderboard name field (label "Leaderboard name", hint "Shown to other players") in Settings > Profile; `/update-score` now sends the account token; Expert/Master map to the server's hard level (ServerDifficulty) and fallback generators no longer drop them to easy/medium.
+- Built from a tree identical to main f514e771 (android tree 09353d3c). Play read-back: production = 215 only, status completed. Previous: 214.
+- Phone test (Pixel 9, .prtest): email sign-up shows "check your email", confirmed via link, sign-in; name saved under uid and email keys; token score accepted (200) once v156 below was live.
+- Tokenless `/update-score` from older builds is accepted, logged and counted until 2027-03-01T00:00:00Z (services/androidScore.js TOKENLESS_ALLOWED_UNTIL), then refused with 401. Check the `score:tokenless` counter in rv_rate_counters before that date.
+
+## 2026-12-25 21:58 UTC Web: quiz-web-frontend v156 (PR #423, main 6b70f951)
+- Email sign-in sessions on Android use a Firebase custom token with no email claim; `/update-score` and `/api/leaderboard/name` now also accept the confirmed email of the Supabase account linked in auth_identity_map (services/accountEmail.js). Without this, 215 got 403 on every score from an email account (found on the phone test).
+- Deployed from detached origin/main 6b70f951; web tree e9a3d0f9 equals origin/main's. Rollback: `flyctl releases rollback 155 -a quiz-web-frontend`.
+
 ## 2026-12-25 20:58 UTC Web: quiz-web-frontend v155 (PR #420, main 9ef5938d) + Supabase changes (owner decisions 1-6)
 - v154 -> v155 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main 9ef5938d, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAQFMJDPEWQDVHPRVXY4FEJ9`. The deployed `web/` tree 5a961414 equals origin/main's. #420 is the only `web/` change since v154.
 - #420:
