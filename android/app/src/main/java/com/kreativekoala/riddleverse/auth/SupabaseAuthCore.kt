@@ -37,10 +37,16 @@ data class SupabaseSession(
     /** Epoch seconds at which accessToken expires. */
     val expiresAtSec: Long,
     val userId: String?,
-    val email: String?
+    val email: String?,
+    /** user_metadata.full_name / name (Google sign-ins carry one; email sign-ups do not). Not stored. */
+    val displayName: String? = null
 )
 
-data class ExchangeResult(val firebaseCustomToken: String, val canonicalUid: String?, val isNew: Boolean)
+/**
+ * [firebaseCustomToken] is null when the backend could not mint one (Firebase Admin down); [canonicalUid] is then the
+ * account's uid and the app can run on its Supabase session.
+ */
+data class ExchangeResult(val firebaseCustomToken: String?, val canonicalUid: String?, val isNew: Boolean)
 
 enum class AuthFailure {
     INVALID_CREDENTIALS,
@@ -50,6 +56,8 @@ enum class AuthFailure {
     RATE_LIMITED,
     INVALID_TOKEN,
     BRIDGE_UNAVAILABLE,
+    /** The Google account's existing RiddleVerse account is already linked to another Supabase user. */
+    ACCOUNT_CONFLICT,
     NETWORK,
     SERVER,
     UNKNOWN
@@ -82,6 +90,16 @@ object SupabaseAuthCore {
     fun signUpRequest(email: String, password: String) = HttpRequest(
         "POST", "${SupabaseConfig.URL}/auth/v1/signup",
         supabaseHeaders(), credentialsBody(email, password)
+    )
+
+    /**
+     * Supabase signInWithIdToken (the REST call behind supabase-kt's `signInWith(IDToken) { provider = Google }` used by
+     * the other kreativekoala apps): a Google ID token whose audience is the Firebase web client id, which is listed as
+     * the Google provider's client id in project uujjodxicvifmiwlimob.
+     */
+    fun idTokenGrantRequest(idToken: String, provider: String = "google") = HttpRequest(
+        "POST", "${SupabaseConfig.URL}/auth/v1/token?grant_type=id_token",
+        supabaseHeaders(), JSONObject().put("provider", provider).put("id_token", idToken).toString()
     )
 
     fun refreshRequest(refreshToken: String) = HttpRequest(
@@ -142,10 +160,13 @@ object SupabaseAuthCore {
             else -> nowSec + json.optLong("expires_in", 3600L)
         }
         val user = json.optJSONObject("user")
+        val meta = user?.optJSONObject("user_metadata")
+        val name = meta?.optString("full_name").orEmpty().ifBlank { meta?.optString("name").orEmpty() }.trim()
         return SupabaseSession(
             access, refresh, expiresAt,
             user?.optString("id")?.ifEmpty { null },
-            user?.optString("email")?.ifEmpty { null }
+            user?.optString("email")?.ifEmpty { null },
+            name.ifEmpty { null }
         )
     }
 
@@ -166,15 +187,17 @@ object SupabaseAuthCore {
         when {
             resp.code in 200..299 -> {
                 val json = parseJson(resp.body)
-                val token = json?.optString("firebaseCustomToken").orEmpty()
-                if (token.isEmpty()) throw AuthException(AuthFailure.UNKNOWN, "Bad exchange response")
+                val token = if (json == null || json.isNull("firebaseCustomToken")) "" else json.optString("firebaseCustomToken")
+                val uid = if (json == null || json.isNull("canonicalUid")) "" else json.optString("canonicalUid")
+                if (token.isEmpty() && uid.isEmpty()) throw AuthException(AuthFailure.UNKNOWN, "Bad exchange response")
                 return ExchangeResult(
-                    token,
-                    json?.optString("canonicalUid")?.ifEmpty { null },
+                    token.ifEmpty { null },
+                    uid.ifEmpty { null },
                     json?.optBoolean("isNew", false) ?: false
                 )
             }
             resp.code == 401 -> throw AuthException(AuthFailure.INVALID_TOKEN)
+            resp.code == 409 -> throw AuthException(AuthFailure.ACCOUNT_CONFLICT)
             resp.code == 429 -> throw AuthException(AuthFailure.RATE_LIMITED)
             resp.code == 503 -> throw AuthException(AuthFailure.BRIDGE_UNAVAILABLE)
             resp.code in 500..599 -> throw AuthException(AuthFailure.SERVER)
@@ -210,6 +233,7 @@ object SupabaseAuthCore {
         AuthFailure.RATE_LIMITED -> R.string.onb_auth_err_rate_limited
         AuthFailure.INVALID_TOKEN -> R.string.onb_auth_err_invalid_token
         AuthFailure.BRIDGE_UNAVAILABLE -> R.string.onb_auth_err_bridge_unavailable
+        AuthFailure.ACCOUNT_CONFLICT -> R.string.onb_auth_err_unknown
         AuthFailure.NETWORK -> R.string.onb_auth_err_network
         AuthFailure.SERVER -> R.string.onb_auth_err_server
         AuthFailure.UNKNOWN -> R.string.onb_auth_err_unknown

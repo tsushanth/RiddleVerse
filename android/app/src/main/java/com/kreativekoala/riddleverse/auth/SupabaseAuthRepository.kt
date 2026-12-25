@@ -58,9 +58,21 @@ class SupabaseAuthRepository(
 
     fun hasStoredSession(): Boolean = store.load() != null
 
+    /** The stored session as is (no refresh, no network). */
+    fun currentSession(): SupabaseSession? = store.load()
+
     fun signIn(email: String, password: String): SupabaseSession {
         val s = SupabaseAuthCore.parseSessionResponse(
             send(SupabaseAuthCore.passwordGrantRequest(email, password)), clockSec()
+        )
+        store.save(s)
+        return s
+    }
+
+    /** Google ID token -> Supabase session (signInWithIdToken). */
+    fun signInWithGoogleIdToken(idToken: String): SupabaseSession {
+        val s = SupabaseAuthCore.parseSessionResponse(
+            send(SupabaseAuthCore.idTokenGrantRequest(idToken)), clockSec()
         )
         store.save(s)
         return s

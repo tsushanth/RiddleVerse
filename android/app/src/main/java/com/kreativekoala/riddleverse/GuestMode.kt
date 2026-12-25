@@ -203,7 +203,12 @@ object GuestGate {
     // Not `const`: resource ids are not compile-time constants, and a const one compiles into a call to a getter that does not exist.
     @StringRes val SIGN_IN_TO_CREATE_RES: Int = R.string.onb_gate_sign_in_to_create
 
-    fun isGuest(): Boolean = GuestRules.isGuest(FirebaseReady.currentUser())
+    // A live Firebase user keeps the old rule (magic-link / Telegram users without an email still count as accounts).
+    // Without one, an account running on its Supabase session (or the cached identity while Firebase is not up) counts.
+    fun isGuest(): Boolean {
+        val user = FirebaseReady.currentUser()
+        return if (user != null) GuestRules.isGuest(user) else !FirebaseReady.account().signedIn
+    }
 
     /** Opens the sign-in / create-account screen even if something else looks signed in. */
     fun signInIntent(ctx: Context): Intent =

@@ -80,10 +80,10 @@ fun LeaderboardScreen() {
                 val requestBuilder = Request.Builder()
                     .url("https://puzzleverseai.com/leaderboard")
                 // Signed-in players send their token so the server can mark their own row.
-                FirebaseReady.currentUser()?.let { user ->
-                    runCatching { Tasks.await(user.getIdToken(false), 10, TimeUnit.SECONDS).token }.getOrNull()
-                        ?.let { requestBuilder.header("Authorization", "Bearer $it") }
-                }
+                val user = FirebaseReady.currentUser()
+                val bearer = if (user != null) runCatching { Tasks.await(user.getIdToken(false), 10, TimeUnit.SECONDS).token }.getOrNull()
+                    else com.kreativekoala.riddleverse.auth.SupabaseAuth.supabaseOnlyAccessToken(context) // Supabase-fallback sign-in
+                bearer?.let { requestBuilder.header("Authorization", "Bearer $it") }
                 val request = requestBuilder.build()
 
                 val client = FailureReporterInterceptor.newClient()

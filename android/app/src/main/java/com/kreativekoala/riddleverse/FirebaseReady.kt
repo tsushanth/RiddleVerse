@@ -148,15 +148,30 @@ object FirebaseReady {
      * the last values Firebase gave on this phone (kept by the auth listener) while [AuthFlag] says signed in. So progress,
      * topics and rankings keep the account's keys instead of falling back to "guest" when Firebase fails to start.
      */
-    fun uid(): String? = identity { it?.uid }.let { (live, cached) -> live ?: cached?.uid }
-    fun email(): String? = identity { it?.email }.let { (live, cached) -> live ?: cached?.email }
-    fun displayName(): String? = identity { it?.displayName }.let { (live, cached) -> live ?: cached?.displayName }
+    fun uid(): String? = identity()?.uid
+    fun email(): String? = identity()?.email
+    fun displayName(): String? = identity()?.displayName
 
-    private inline fun identity(pick: (FirebaseUser?) -> String?): Pair<String?, CachedIdentity?> {
+    /**
+     * Who is signed in, for Settings / the Home header / guest gates. Also true for an account running on its Supabase
+     * session alone (Firebase Auth down at sign-in) and for custom-token accounts whose FirebaseUser has no email or name.
+     */
+    fun account(): com.kreativekoala.riddleverse.auth.AccountView {
+        val id = identity()
+        val anonymous = runCatching { currentUser()?.isAnonymous == true }.getOrDefault(false)
+        return com.kreativekoala.riddleverse.auth.AccountIdentity.view(id?.uid, anonymous, id?.displayName, id?.email)
+    }
+
+    private fun identity(): CachedIdentity? {
         val user = currentUser()
-        val ctx = appContext
-        val cached = if (ctx == null) null else runCatching { IdentityFallback.cached(isReady(), user != null, AuthFlag.get(ctx), CachedIdentity.load(ctx)) }.getOrNull()
-        return pick(user) to cached
+        val live = user?.let { CachedIdentity(it.uid, it.email, it.displayName) }
+        val ctx = appContext ?: return live
+        return runCatching {
+            IdentityFallback.resolve(
+                live, isReady(), AuthFlag.get(ctx), CachedIdentity.load(ctx),
+                com.kreativekoala.riddleverse.auth.SupabaseProfileStore.load(ctx)
+            )
+        }.getOrElse { live }
     }
 
     /** Firestore once its settings are applied, else null. Never waits, never throws. */
@@ -173,9 +188,43 @@ object FirebaseReady {
     private fun warmAuth(ctx: Context) {
         // Reads the saved user from disk here instead of on the main thread, and keeps the local "signed in" flag current.
         val auth = FirebaseAuth.getInstance()
-        AuthFlag.set(ctx, auth.currentUser != null)
-        CachedIdentity.save(ctx, auth.currentUser)
-        auth.addAuthStateListener { a -> AuthFlag.set(ctx, a.currentUser != null); CachedIdentity.save(ctx, a.currentUser) }
+        val onAuth: (FirebaseUser?) -> Unit = { user ->
+            user?.uid?.let { com.kreativekoala.riddleverse.auth.SupabaseProfileStore.markFirebaseSignedIn(ctx, it) }
+            // Accounts signed in on 212 or earlier through email (uid sb_<supabase id>) have no profile yet: fill it from
+            // the stored Supabase session so Settings and the Home greeting show the account (once; runs off the main thread).
+            if (user != null && user.email.isNullOrBlank()) {
+                runCatching { com.kreativekoala.riddleverse.auth.SupabaseAuth.backfillProfile(ctx, user.uid) }
+            }
+            // An account running on its Supabase session alone is signed in too (first screen = Home, not first-run).
+            val supabaseOnly = com.kreativekoala.riddleverse.auth.SupabaseProfileStore.load(ctx)?.supabaseOnly == true
+            AuthFlag.set(ctx, user != null || supabaseOnly)
+            CachedIdentity.save(ctx, user)
+        }
+        onAuth(auth.currentUser)
+        auth.addAuthStateListener { a -> onAuth(a.currentUser) }
+        if (auth.currentUser == null) restoreSupabaseOnly(ctx, auth)
+    }
+
+    /**
+     * Signed in on the Supabase session alone and Firebase is up now: get a custom token for the same account and sign
+     * Firebase in, on its own thread (network). Any failure keeps the Supabase-only session for next time.
+     */
+    private fun restoreSupabaseOnly(ctx: Context, auth: FirebaseAuth) {
+        if (com.kreativekoala.riddleverse.BuildConfig.SIMULATE_FIREBASE_AUTH_DOWN) return
+        val profile = com.kreativekoala.riddleverse.auth.SupabaseProfileStore.load(ctx) ?: return
+        if (!profile.supabaseOnly) return
+        Thread({
+            try {
+                val ex = com.kreativekoala.riddleverse.auth.SupabaseAuth.repository(ctx).silentExchange()
+                val token = ex?.firebaseCustomToken
+                if (token != null && (ex.canonicalUid == null || ex.canonicalUid == profile.uid)) {
+                    com.google.android.gms.tasks.Tasks.await(auth.signInWithCustomToken(token), 20, TimeUnit.SECONDS)
+                    Log.i(TAG, "Supabase-only session moved onto Firebase")
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "Supabase-only restore failed: ${t.javaClass.simpleName}")
+            }
+        }, "rv-sb-restore").start()
     }
 
     private fun configureFirestore(ctx: Context): Boolean {
@@ -269,6 +318,30 @@ object IdentityFallback {
         hasLiveUser || firebaseReady -> null
         flag == true -> cached
         else -> null
+    }
+
+    /**
+     * The identity the app uses: the live Firebase user, else an account running on its Supabase session alone
+     * ([com.kreativekoala.riddleverse.auth.SupabaseProfile.supabaseOnly]), else the cached identity per [cached]. Email and
+     * name missing on the chosen identity (custom-token users) are filled from the Supabase profile of the same uid.
+     */
+    fun resolve(
+        live: CachedIdentity?,
+        firebaseReady: Boolean,
+        flag: Boolean?,
+        cached: CachedIdentity?,
+        profile: com.kreativekoala.riddleverse.auth.SupabaseProfile?
+    ): CachedIdentity? {
+        val base = live
+            ?: profile?.takeIf { it.supabaseOnly }?.let { CachedIdentity(it.uid, it.email, it.name) }
+            ?: cached(firebaseReady, false, flag, cached)
+            ?: return null
+        val p = profile?.takeIf { it.uid == base.uid }
+        return CachedIdentity(
+            base.uid,
+            com.kreativekoala.riddleverse.auth.AccountIdentity.email(base.uid, base.email, p),
+            com.kreativekoala.riddleverse.auth.AccountIdentity.displayName(base.uid, base.displayName, p)
+        )
     }
 }
 
