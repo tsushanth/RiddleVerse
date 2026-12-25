@@ -160,7 +160,7 @@ object DailyReminder {
             val text = lc.getString(msg.body)
             val open = TaskStackBuilder.create(c)
                 .addNextIntent(Intent(c, MainActivity::class.java))
-                .addNextIntent(Intent(c, DailyPuzzleActivity::class.java))
+                .addNextIntent(Intent(c, DailyPuzzleActivity::class.java).putExtra(NotifEvents.EXTRA_KIND, NotifEvents.KIND_DAILY_REMINDER))
                 .getPendingIntent(REQ_OPEN, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val n = NotificationCompat.Builder(c, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
@@ -173,6 +173,7 @@ object DailyReminder {
                 .build()
             @Suppress("MissingPermission") // checked in shouldPost via areNotificationsEnabled
             NotificationManagerCompat.from(c).notify(NOTIF_ID, n)
+            NotifEvents.shown(c, NotifEvents.KIND_DAILY_REMINDER)
             prefs(c).edit().putInt(K_UNOPENED, unopenedCount(c) + 1).apply()
         } catch (t: Throwable) {
             android.util.Log.w("DailyReminder", "fire failed: ${t.javaClass.simpleName}")
