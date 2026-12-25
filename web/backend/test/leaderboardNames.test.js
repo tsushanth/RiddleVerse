@@ -1,7 +1,7 @@
 // "Leaderboard name": validation, the keys a player owns, and the token-only read / write handlers. Nothing real is contacted.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateLeaderboardName, ownerKeys, nameKey, chosenNamesFor, createGetNameHandler, createSetNameHandler } from '../services/leaderboardNames.js';
+import { validateLeaderboardName, ownerKeys, ownerKeysOf, nameKey, chosenNamesFor, createGetNameHandler, createSetNameHandler } from '../services/leaderboardNames.js';
 
 test('valid names are trimmed and their spaces collapsed', () => {
     assert.deepEqual(validateLeaderboardName('  Puzzle   Pro '), { ok: true, name: 'Puzzle Pro' });
@@ -79,4 +79,17 @@ test('chosenNamesFor matches email rows without case and never throws', async ()
     assert.equal(m.size, 2);
     const broken = { from: () => { throw new Error('down'); } };
     assert.equal((await chosenNamesFor(broken, ['x'])).size, 0);
+});
+
+test('custom-token session (no email claim) also owns its linked, confirmed Supabase email', async () => {
+    const { __clearAccountEmailCache } = await import('../services/accountEmail.js');
+    __clearAccountEmailCache();
+    const db = {
+        from: () => ({ select: () => ({ eq: () => ({ limit: async () => ({ data: [{ supabase_user_id: 'abc' }], error: null }) }) }) }),
+        auth: { admin: { getUserById: async () => ({ data: { user: { email: 'New@Example.com', email_confirmed_at: 'x' } } }) } },
+    };
+    const keys = await ownerKeysOf({ uid: 'sb_abc', provider: 'firebase', raw: { provider: 'supabase' } }, async () => db);
+    assert.deepEqual(keys, ['sb_abc', 'new@example.com']);
+    const broken = await ownerKeysOf({ uid: 'sb_x', provider: 'firebase', raw: {} }, async () => { throw new Error('down'); });
+    assert.deepEqual(broken, ['sb_x']);
 });

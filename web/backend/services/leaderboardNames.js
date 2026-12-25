@@ -4,6 +4,7 @@
 // (Android rows, user_id = email). The leaderboard shows the chosen name instead of the row's own name (account display
 // name, or the old 'web-user' placeholder). Kept free of heavy imports so it is unit tested directly.
 import { verifyToken } from '../auth/verifyIdentity.js';
+import { accountEmailsOf } from './accountEmail.js';
 import { leaderboardNameFor } from './leaderboardScore.js';
 
 export const NAME_MIN = 2;
@@ -34,6 +35,14 @@ export function ownerKeys(identity) {
     if (identity && typeof identity.uid === 'string' && identity.uid) keys.push(identity.uid);
     const email = identity?.raw && typeof identity.raw.email === 'string' ? identity.raw.email.trim().toLowerCase() : '';
     if (email && email.includes('@')) keys.push(email);
+    return keys;
+}
+
+/** ownerKeys plus the linked Supabase account's email for email sign-in sessions (Firebase custom token, no email claim). */
+export async function ownerKeysOf(identity, getDb) {
+    const keys = ownerKeys(identity);
+    if (keys.length > 1) return keys;
+    for (const e of await accountEmailsOf(identity, getDb)) if (!keys.includes(e)) keys.push(e);
     return keys;
 }
 
@@ -78,8 +87,9 @@ export function createGetNameHandler({ getDb = defaultGetDb, verify = verifyToke
         if (!identity) return;
         try {
             const db = await getDb();
-            const names = await chosenNamesFor(db, ownerKeys(identity));
-            const chosen = ownerKeys(identity).map((k) => names.get(k)).find(Boolean) || null;
+            const keys = await ownerKeysOf(identity, getDb);
+            const names = await chosenNamesFor(db, keys);
+            const chosen = keys.map((k) => names.get(k)).find(Boolean) || null;
             res.json({ success: true, name: chosen, defaultName: leaderboardNameFor(identity.raw) });
         } catch (e) {
             console.error('leaderboard name read failed:', e?.message);
@@ -95,7 +105,7 @@ export function createSetNameHandler({ getDb = defaultGetDb, verify = verifyToke
         if (!identity) return;
         const v = validateLeaderboardName(req.body?.name);
         if (!v.ok) return res.status(400).json({ error: v.error });
-        const keys = ownerKeys(identity);
+        const keys = await ownerKeysOf(identity, getDb);
         try {
             const db = await getDb();
             if (v.name === '') {
