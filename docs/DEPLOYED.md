@@ -1,5 +1,15 @@
 # Deployed releases (Play)
 
+## 2026-12-25 04:40 UTC Web: quiz-web-frontend v151 (PR #411, main d707a516)
+- v150 -> v151 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main d707a516, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MANQQYY8DEAGMK8DAXY05F60`. The deployed `web/` tree d4507192 equals origin/main's. #411 is the only `web/` change since v150. claudevin deploy-notes: nothing waiting.
+- #411, Triangle Dot Memory:
+  - Cause of "every level is the same": the page puts the level on the puzzle as a number 1..5. The server has no rows for this game (day set `[]`, legacy 404), so the browser generator always runs, and it compared the level with 'easy' / 'hard'. Every level fell to the medium board (4 rows, 4 dots).
+  - Now Easy 3 rows/3 dots, Medium 4/5, Hard 5/7, Expert 6/9, Master 7/12. Memorize 0:04..0:08, recall 0:45..1:20. The countdown ends the memorize phase (it hid after 3 s while showing 0:05). The Android game of this name is a different game (red-dot n-back), so there was no phone scheme to copy.
+  - Colours on a dark board panel `#1e1b4b`: shown/selected dot `#facc15` 10.4:1, empty slot outline `#a5b4fc` 8.0:1, correct `#22c55e` 7.0:1 plus a check, wrong `#ef4444` 4.3:1 plus a white cross, missed = dashed green ring. Labels white 16:1 / amber-300 11.1:1. Before: `#a855f7` dots on the purple gradient were 1.1-1.6:1.
+  - PuzzlePage (all games): only the latest load may set the puzzle, so a slow reply for the previous level cannot put the old board back; `onError` clears the last result as `onSuccess` does.
+- **Checks:** frontend `npm test` 791/791. Live v151 in headless Chrome (fake browser-only Firebase user, writes and analytics blocked), 390x844 and 1280x800 x Easy..Master: rows/dots as above, board hidden 4.0/5.0/6.0/7.0/8.0 s after it appeared, matching the timer; check/cross/dashed ring shown after Check; rapid level switching ends on the last level clicked. Console errors were only the test's own blocked requests. Screenshots and script: `~/Documents/reports/tridot-1224/`.
+- **Rollback:** `flyctl releases rollback 150 -a quiz-web-frontend`.
+
 ## 2026-12-24 Web: quiz-web-frontend v150 (PR #409, main a4e6df77)
 - v149 -> v150 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main a4e6df77, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MANCAM54R6K2BNZQHYV693MZ`. The deployed `web/` tree 5f08c1f equals origin/main's. #409 is the only `web/` change since v149.
 - #409: `/ai-solve-videos.json` now lists 19 "Watch AI solve it" Shorts (puzzleverseai channel, su Ti @suTi-t3m). New: signgrid `5buisVvCPb0`, slidetiles `WM7_75hnLsU`, trail `LGxdNxnu2gs`, tubetint `Cy-XVX9-ovU`, tilemerge `1nIyR7aW77g`, numbersequence `Fy-wE2KgPOQ`, crateshift `CDmE-C9eN8c`, conduit `Sy65x94S7GY`, dualcard `fdktoStWRKQ`, symmetry `tCI0Sdd5q2M`.
