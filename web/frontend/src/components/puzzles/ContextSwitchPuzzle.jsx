@@ -1,38 +1,8 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField, shuffle } from './puzzleUtils'
-import { wordBank, isCorrectOption } from './contextSwitchLogic.js'
-
-function generatePuzzle(difficulty = 'medium') {
-  const entry = wordBank[Math.floor(Math.random() * wordBank.length)]
-  const correctIdx = Math.floor(Math.random() * entry.contexts.length)
-  const correct = entry.contexts[correctIdx]
-
-  // Build options: correct meaning + wrong meanings from other words
-  const wrongMeanings = []
-  const otherWords = wordBank.filter(w => w.word !== entry.word)
-  while (wrongMeanings.length < 3) {
-    const other = otherWords[Math.floor(Math.random() * otherWords.length)]
-    const ctx = other.contexts[Math.floor(Math.random() * other.contexts.length)]
-    if (!wrongMeanings.includes(ctx.meaning) && ctx.meaning !== correct.meaning) {
-      wrongMeanings.push(ctx.meaning)
-    }
-  }
-
-  const options = shuffle([correct.meaning, ...wrongMeanings])
-
-  return {
-    puzzleId: `local-ctx-${Date.now()}`,
-    puzzleType: 'contextswitch',
-    question: JSON.stringify({ word: entry.word, sentence: correct.sentence, allContexts: entry.contexts.map(c => c.meaning) }),
-    answer: correct.meaning,
-    options,
-    hint: `The word "${entry.word}" has ${entry.contexts.length} different meanings`,
-    timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:15' : '0:20',
-    difficulty,
-  }
-}
+import { parseJsonField } from './puzzleUtils'
+import { isCorrectOption, generateContextSwitch } from './contextSwitchLogic.js'
 
 /**
  * Everything of a round below the clock: the "Context Switch" label, the word, the sentence, the question and the lettered
@@ -115,7 +85,7 @@ export default function ContextSwitchPuzzle({ puzzle, onAnswer }) {
 
   useEffect(() => {
     if (!puzzle.question && !puzzle.answer) {
-      setLocalPuzzle(generatePuzzle(puzzle.difficulty || 'medium'))
+      setLocalPuzzle(generateContextSwitch(puzzle.difficulty))
     }
     setSelected(null)
     setRevealed(false)
