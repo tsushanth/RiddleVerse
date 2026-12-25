@@ -7,7 +7,7 @@
 // 401. A token that is present but invalid is always 401.
 import { clampScoreDelta } from '../utils/scoreBounds.js';
 import { verifyToken } from '../auth/verifyIdentity.js';
-import { accountEmailsOf } from './accountEmail.js';
+import { accountEmailsOf, hasUnverifiedEmail, vouchedEmail } from './accountEmail.js';
 
 // Last moment a tokenless request is accepted. 215 ships 2026-12-26; this leaves ~9 weeks for old installs to update.
 export const TOKENLESS_ALLOWED_UNTIL = '2027-03-01T00:00:00Z';
@@ -24,7 +24,7 @@ export function identityOwnsRow(identity, userId) {
     if (!identity || typeof userId !== 'string' || !userId.trim()) return false;
     const key = userId.trim();
     if (typeof identity.uid === 'string' && identity.uid === key) return true;
-    const email = identity.raw && typeof identity.raw.email === 'string' ? identity.raw.email.trim().toLowerCase() : '';
+    const email = vouchedEmail(identity); // an unverified address never claims an email row
     return Boolean(email) && email === key.toLowerCase();
 }
 
@@ -62,7 +62,12 @@ export function createAndroidUpdateScoreHandler({
                 const emails = await accountEmailsOf(identity, getDb, now);
                 owns = emails.includes(userId.trim().toLowerCase());
             }
-            if (!owns) return res.status(403).json({ error: 'Token does not match userId' });
+            if (!owns) {
+                const unverified = hasUnverifiedEmail(identity) && identity.raw.email.trim().toLowerCase() === userId.trim().toLowerCase();
+                return res.status(403).json(unverified
+                    ? { error: 'email_unverified' } // the account must confirm its email once before its score counts
+                    : { error: 'Token does not match userId' });
+            }
         } else {
             const t = now();
             if (!tokenlessAllowed(t, until)) return res.status(401).json({ error: 'Sign in required' });

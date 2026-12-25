@@ -11,11 +11,32 @@ export function __clearAccountEmailCache() {
     cache.clear();
 }
 
-/** Lowercased emails the identity owns ([] when none can be shown). */
+/**
+ * The token's own email, lowercased, only when the identity provider vouches for it: Firebase `email_verified`, or a confirmed
+ * Supabase address. An unverified address proves nothing about who owns that inbox, so it never claims an email-keyed row
+ * (same rule as middleware/callerIdentity.js). '' otherwise.
+ */
+export function vouchedEmail(identity) {
+    const raw = identity?.raw || {};
+    if (typeof raw.email !== 'string' || !raw.email.includes('@')) return '';
+    const vouched = identity.provider === 'supabase' ? Boolean(raw.email_confirmed_at || raw.confirmed_at) : raw.email_verified === true;
+    return vouched ? raw.email.trim().toLowerCase() : '';
+}
+
+/** True when the token carries an email its provider has not verified (the account must confirm it first). */
+export function hasUnverifiedEmail(identity) {
+    const raw = identity?.raw || {};
+    return typeof raw.email === 'string' && raw.email.includes('@') && !vouchedEmail(identity);
+}
+
+/** Lowercased, verified emails the identity owns ([] when none can be shown). */
 export async function accountEmailsOf(identity, getDb, now = Date.now) {
     if (!identity || typeof identity.uid !== 'string' || !identity.uid) return [];
     const raw = identity.raw || {};
-    if (typeof raw.email === 'string' && raw.email.includes('@')) return [raw.email.trim().toLowerCase()];
+    if (typeof raw.email === 'string' && raw.email.includes('@')) {
+        const email = vouchedEmail(identity);
+        return email ? [email] : [];
+    }
     if (identity.provider !== 'firebase') return [];
 
     const hit = cache.get(identity.uid);
