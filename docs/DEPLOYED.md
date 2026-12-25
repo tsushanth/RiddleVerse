@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## 2026-12-24 Web: quiz-web-frontend v150 (PR #409, main a4e6df77)
+- v149 -> v150 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main a4e6df77, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MANCAM54R6K2BNZQHYV693MZ`. The deployed `web/` tree 5f08c1f equals origin/main's. #409 is the only `web/` change since v149.
+- #409: `/ai-solve-videos.json` now lists 19 "Watch AI solve it" Shorts (puzzleverseai channel, su Ti @suTi-t3m). New: signgrid `5buisVvCPb0`, slidetiles `WM7_75hnLsU`, trail `LGxdNxnu2gs`, tubetint `Cy-XVX9-ovU`, tilemerge `1nIyR7aW77g`, numbersequence `Fy-wE2KgPOQ`, crateshift `CDmE-C9eN8c`, conduit `Sy65x94S7GY`, dualcard `fdktoStWRKQ`, symmetry `tCI0Sdd5q2M`.
+- **Checks:** live `https://puzzleverseai.com/ai-solve-videos.json` returns 200 application/json with 19 keys. oEmbed confirms each new video is public with the expected title.
+- **Rollback:** `flyctl releases rollback 149 -a quiz-web-frontend` (back to the 9-video map; v149's other changes stay the same).
+
 ## 2026-12-25 01:05 UTC Web: quiz-web-frontend v149 (PR #407, main 9ce493e0)
 - v148 -> v149 with `flyctl deploy --remote-only -a quiz-web-frontend`, run from `web/` of a clean detached worktree of origin/main 9ce493e0 while holding the `/tmp/quiz-web-deploy.lock` lock. Image `deployment-01MANB89FD8K1M6YQC28KXMMFC`. The deployed `web/` tree 8815648f equals origin/main's. v148 (#402, #405) is included unchanged.
 - #407, Word Prefixes:
