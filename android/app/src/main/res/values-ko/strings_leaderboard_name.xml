@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">순위표 이름</string>
+    <string name="leaderboard_name_hint">다른 플레이어에게 표시됩니다</string>
+</resources>

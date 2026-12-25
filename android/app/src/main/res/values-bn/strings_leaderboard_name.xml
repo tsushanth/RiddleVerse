@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">লিডারবোর্ডের নাম</string>
+    <string name="leaderboard_name_hint">অন্য খেলোয়াড়রা দেখতে পাবেন</string>
+</resources>

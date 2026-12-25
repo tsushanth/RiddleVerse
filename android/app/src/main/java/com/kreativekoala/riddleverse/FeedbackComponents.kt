@@ -907,7 +907,10 @@ class ScoreManager {
             return bonus.toInt()
         }
 
-        fun updateBackendScore(points: Int) {
+        // From 215 the sign-in token goes with the score: the server checks it owns userId (the account email). Builds
+        // without it are accepted only until the server's transition date (services/androidScore.js).
+        fun updateBackendScore(points: Int, context: Context? = null) {
+            val appContext = context?.applicationContext
             Thread {
                 try {
                     val userId = FirebaseReady.email()
@@ -924,6 +927,7 @@ class ScoreManager {
                         val request = Request.Builder()
                             .url("https://puzzleverseai.com/update-score")
                             .post(requestBody)
+                            .apply { AccountToken.bearer(appContext)?.let { header("Authorization", "Bearer $it") } }
                             .build()
 
                         val client = FailureReporterInterceptor.newClient()

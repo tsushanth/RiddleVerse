@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">Nama papan pendahulu</string>
+    <string name="leaderboard_name_hint">Ditunjukkan kepada pemain lain</string>
+</resources>

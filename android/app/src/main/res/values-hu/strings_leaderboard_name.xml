@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">Név a ranglistán</string>
+    <string name="leaderboard_name_hint">Más játékosok is látják</string>
+</resources>

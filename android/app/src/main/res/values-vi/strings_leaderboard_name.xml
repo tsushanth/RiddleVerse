@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">Tên trên bảng xếp hạng</string>
+    <string name="leaderboard_name_hint">Hiển thị cho người chơi khác</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">Ім\'я в таблиці лідерів</string>
+    <string name="leaderboard_name_hint">Бачать інші гравці</string>
+</resources>

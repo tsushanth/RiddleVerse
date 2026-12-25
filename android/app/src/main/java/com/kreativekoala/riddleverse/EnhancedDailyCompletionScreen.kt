@@ -668,7 +668,7 @@ fun EnhancedSuccessContentWithRanking(
             pointsCredited = true
             // Exactly what the card and the share text show: no extra multiplier here.
             ScoreDisplayManager(context).updateLocalScore(earnedPoints)
-            ScoreManager.updateBackendScore(earnedPoints)
+            ScoreManager.updateBackendScore(earnedPoints, context)
         }
 
         // Trigger celebration sequence

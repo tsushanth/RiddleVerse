@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">الاسم في لوحة المتصدرين</string>
+    <string name="leaderboard_name_hint">يظهر للاعبين الآخرين</string>
+</resources>

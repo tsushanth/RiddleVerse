@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">ප්‍රමුඛ පුවරුවේ නම</string>
+    <string name="leaderboard_name_hint">අනෙක් ක්‍රීඩකයන්ට පෙන්වයි</string>
+</resources>

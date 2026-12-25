@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">Անունը առաջատարների աղյուսակում</string>
+    <string name="leaderboard_name_hint">Տեսանելի է այլ խաղացողներին</string>
+</resources>

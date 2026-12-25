@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">లీడర్‌బోర్డ్ పేరు</string>
+    <string name="leaderboard_name_hint">ఇతర ఆటగాళ్లకు కనిపిస్తుంది</string>
+</resources>

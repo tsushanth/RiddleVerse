@@ -25,7 +25,10 @@ object MemorySquaresGenerator {
      * Generate a complete Memory Squares puzzle
      */
     fun generatePuzzle(difficulty: String = "medium"): Pair<String, String> {
-        val settings = difficultySettings[difficulty.lowercase()]
+        // Master has no row of its own: it plays the Expert board (it used to fall back to Medium).
+        val key = difficulty.trim().lowercase().let { if (it == "master" || it == "5") "expert" else if (it == "4") "expert" else it }
+        val settings = difficultySettings[key]
+            ?: difficultySettings[ServerDifficulty.of(key)]
             ?: difficultySettings["medium"]!!
 
         val gridSize = settings.gridSize

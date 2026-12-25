@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings: the name other players see on the global leaderboard (owner-approved English, 2026-12-25). -->
+    <string name="leaderboard_name_label">Leaderboard name</string>
+    <string name="leaderboard_name_hint">Shown to other players</string>
+</resources>

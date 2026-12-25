@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leaderboard_name_label">Nom dans le classement</string>
+    <string name="leaderboard_name_hint">Visible par les autres joueurs</string>
+</resources>
