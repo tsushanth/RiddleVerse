@@ -2,6 +2,7 @@
 import Redis from 'ioredis';
 import { supabase } from '../config/database.js';
 import { checkNextPointer, warnPathOnce } from './puzzlePathGuard.js';
+import { RETIRED, servable } from './puzzleStatus.js';
 
 const DAY_MS = 86_400_000;
 /** The app asks for 5 at a time (PuzzleQueueManager.fetchTodaysPuzzles); the window moves by that much per day. */
@@ -239,11 +240,11 @@ class DailyPuzzleCache {
     try {
       // If no current puzzle, start from beginning
       if (!currentPuzzleId) {
-        const { data: firstPuzzles, error } = await supabase
+        const { data: firstPuzzles, error } = await servable(supabase
           .from('puzzles')
           .select('puzzleid')
           .eq('type', puzzleType.toLowerCase())
-          .eq('difficulty', difficulty)
+          .eq('difficulty', difficulty))
           .order('timestamp', { ascending: true })
           .limit(count);
 
@@ -270,11 +271,11 @@ class DailyPuzzleCache {
       }
 
       // Get next puzzles after current timestamp
-      const { data: nextPuzzles, error: nextError } = await supabase
+      const { data: nextPuzzles, error: nextError } = await servable(supabase
         .from('puzzles')
         .select('puzzleid')
         .eq('type', puzzleType.toLowerCase())
-        .eq('difficulty', difficulty)
+        .eq('difficulty', difficulty))
         .gt('timestamp', currentPuzzle.timestamp)
         .order('timestamp', { ascending: true })
         .limit(count);
@@ -288,11 +289,11 @@ class DailyPuzzleCache {
       if (puzzleIds.length < count) {
         const remainingCount = count - puzzleIds.length;
         
-        const { data: wrapAroundPuzzles, error: wrapError } = await supabase
+        const { data: wrapAroundPuzzles, error: wrapError } = await servable(supabase
           .from('puzzles')
           .select('puzzleid')
           .eq('type', puzzleType.toLowerCase())
-          .eq('difficulty', difficulty)
+          .eq('difficulty', difficulty))
           .order('timestamp', { ascending: true })
           .limit(remainingCount);
 
@@ -460,8 +461,9 @@ class DailyPuzzleCache {
           break;
         }
         
-        puzzles.push(puzzle);
-        
+        // a retired puzzle stays in the chain (the walk goes past it) but is not served (services/puzzleStatus.js)
+        if (puzzle.status !== RETIRED) puzzles.push(puzzle);
+
         // Get the next puzzle ID from puzzle_path
         const { data: pathRecord, error: pathError } = await supabase
           .from('puzzle_path')
@@ -565,11 +567,11 @@ class DailyPuzzleCache {
    * Fetch puzzles from the beginning (fallback)
    */
   async fetchPuzzlesFromBeginning(puzzleType, difficulty, count) {
-    const { data: puzzles, error } = await supabase
+    const { data: puzzles, error } = await servable(supabase
       .from('puzzles')
       .select('*')
       .eq('type', puzzleType.toLowerCase())
-      .eq('difficulty', difficulty)
+      .eq('difficulty', difficulty))
       .order('timestamp', { ascending: true })
       .limit(count);
     
@@ -616,11 +618,11 @@ class DailyPuzzleCache {
    * Get first puzzle for initialization
    */
   async getFirstPuzzle(puzzleType, difficulty) {
-    const { data: puzzle } = await supabase
+    const { data: puzzle } = await servable(supabase
       .from('puzzles')
       .select('*')
       .eq('type', puzzleType.toLowerCase())
-      .eq('difficulty', difficulty)
+      .eq('difficulty', difficulty))
       .order('timestamp', { ascending: true })
       .limit(1);
     
@@ -631,11 +633,11 @@ class DailyPuzzleCache {
    * Get total puzzle count for a type/difficulty
    */
   async getTotalPuzzleCount(puzzleType, difficulty) {
-    const { count } = await supabase
+    const { count } = await servable(supabase
       .from('puzzles')
       .select('*', { count: 'exact', head: true })
       .eq('type', puzzleType.toLowerCase())
-      .eq('difficulty', difficulty);
+      .eq('difficulty', difficulty));
     
     return count || 0;
   }

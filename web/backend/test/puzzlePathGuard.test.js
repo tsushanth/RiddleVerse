@@ -126,6 +126,7 @@ function chainClient(path, puzzles, { pathFails = false } = {}) {
             const q = {
                 select() { return q; },
                 eq(col, val) { filters[col] = String(val); return q; },
+                or(expr) { filters.or = expr; return q; },
                 limit() {
                     reads.push(table);
                     if (table === 'puzzle_path') {
@@ -134,7 +135,8 @@ function chainClient(path, puzzles, { pathFails = false } = {}) {
                         return Promise.resolve({ data: id in path ? [{ nextpuzzleid: path[id] }] : [], error: null });
                     }
                     const row = puzzles[filters.puzzleid];
-                    const ok = row && row.type === filters.type && row.difficulty === filters.difficulty;
+                    const servableOnly = filters.or === 'status.is.null,status.neq.retired';
+                    const ok = row && row.type === filters.type && row.difficulty === filters.difficulty && !(servableOnly && row.status === 'retired');
                     return Promise.resolve({ data: ok ? [row] : [], error: null });
                 },
             };
@@ -177,4 +179,13 @@ test('nextInChain reports a broken chain (no row, self-loop, cycle of ghosts, to
 
 test('nextInChain throws on a failed read, so a database error never restarts a player', async () => {
     await assert.rejects(step(chainClient({ a: 'b' }, { a: P('a'), b: P('b') }, { pathFails: true }), 'a'), /puzzle_path read failed/);
+});
+
+// 2026-12-24: retired puzzles (status 'retired', e.g. Word Prefixes rows with acronym junk) stay in the chain but are stepped over.
+test('nextInChain steps over a retired puzzle to the next servable one', async () => {
+    _resetPathWarningsForTests();
+    const client = chainClient({ a: 'b', b: 'c', c: null }, { a: P('a'), b: { ...P('b'), status: 'retired' }, c: P('c') });
+    const r = await step(client, 'a');
+    assert.equal(r.status, 'next');
+    assert.equal(r.puzzle.puzzleid, 'c');
 });

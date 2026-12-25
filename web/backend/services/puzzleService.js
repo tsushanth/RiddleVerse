@@ -28,6 +28,7 @@ import { publicUserId, publicName } from '../utils/publicIdentity.js';
 import { DEFAULT_LANGUAGE, languageDirective } from '../utils/contentLanguage.js';
 import { pushLanguage, localizedPuzzlesReadyPush } from './pushText.js';
 import { nextInChain } from './puzzlePathGuard.js';
+import { servable } from './puzzleStatus.js';
 
 
 
@@ -1096,23 +1097,23 @@ export async function findFirstValidPuzzleId(puzzleType, difficulty) {
 
     if (firstPuzzleId) {
         // Validate the cached puzzle ID actually exists
-        const { data: validationData } = await supabase
+        const { data: validationData } = await servable(supabase
             .from('puzzles')
             .select('puzzleid')
             .eq('puzzleid', firstPuzzleId)
             .eq('type', puzzleType.toLowerCase())
-            .eq('difficulty', difficulty)
+            .eq('difficulty', difficulty))
             .limit(1);
 
         if (validationData?.[0]) return firstPuzzleId;
         // If cache returned invalid puzzle, fall through to expensive query
     }
 
-    const { data: firstPuzzleData } = await supabase
+    const { data: firstPuzzleData } = await servable(supabase
         .from('puzzles')
         .select('puzzleid')
         .eq('type', puzzleType.toLowerCase())
-        .eq('difficulty', difficulty)
+        .eq('difficulty', difficulty))
         .not('puzzleid', 'is', null)
         .order('timestamp', { ascending: true })
         .limit(1);
@@ -1274,11 +1275,11 @@ export async function fetchNextPuzzle(userId, puzzleType, difficulty = "easy") {
             } else {
                 // Broken chain (logged by the guard): move on to the next puzzle by time rather than repeat the start;
                 // the player rejoins the chain there. Only when nothing later exists does the queue go back to the head.
-                const { data: laterPuzzle } = await supabase
+                const { data: laterPuzzle } = await servable(supabase
                     .from('puzzles')
                     .select('*')
                     .eq('type', type)
-                    .eq('difficulty', normalizedDifficulty)
+                    .eq('difficulty', normalizedDifficulty))
                     .gt('timestamp', currentPuzzle.timestamp)
                     .not('puzzleid', 'is', null)
                     .order('timestamp', { ascending: true })

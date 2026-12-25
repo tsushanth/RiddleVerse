@@ -5,6 +5,7 @@
 // a pointer to the current row, to a row already seen in this walk, or to a row/puzzle that no longer exists is treated as the end
 // of the chain (or skipped), and a warning is logged once per (kind, type, difficulty) so broken chains show up in the logs
 // without flooding them.
+import { SERVABLE_FILTER } from './puzzleStatus.js';
 
 const warned = new Set();
 
@@ -69,8 +70,9 @@ export async function nextInChain(client, { currentId, type, difficulty }) {
         const nextId = checkNextPointer({ currentId: cursor, nextId: raw, visited: seen, type, difficulty });
         if (!nextId) return { status: 'broken' };
 
+        // a retired puzzle (services/puzzleStatus.js) reads as missing, so the walk steps over it like a ghost row
         const { data: puzzles, error: puzzleError } = await client.from('puzzles').select('*')
-            .eq('puzzleid', nextId).eq('type', String(type).toLowerCase()).eq('difficulty', difficulty).limit(1);
+            .eq('puzzleid', nextId).eq('type', String(type).toLowerCase()).eq('difficulty', difficulty).or(SERVABLE_FILTER).limit(1);
         if (puzzleError) throw new Error(`puzzles read failed for ${nextId}: ${puzzleError.message}`);
         if (puzzles?.[0]) return { status: 'next', puzzle: puzzles[0] };
 
