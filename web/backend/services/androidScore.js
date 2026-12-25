@@ -7,6 +7,7 @@
 // 401. A token that is present but invalid is always 401.
 import { clampScoreDelta } from '../utils/scoreBounds.js';
 import { verifyToken } from '../auth/verifyIdentity.js';
+import { accountEmailsOf } from './accountEmail.js';
 
 // Last moment a tokenless request is accepted. 215 ships 2026-12-26; this leaves ~9 weeks for old installs to update.
 export const TOKENLESS_ALLOWED_UNTIL = '2027-03-01T00:00:00Z';
@@ -55,7 +56,13 @@ export function createAndroidUpdateScoreHandler({
             } catch {
                 return res.status(401).json({ error: 'Invalid or expired token' });
             }
-            if (!identityOwnsRow(identity, userId)) return res.status(403).json({ error: 'Token does not match userId' });
+            let owns = identityOwnsRow(identity, userId);
+            if (!owns && typeof userId === 'string' && userId.includes('@')) {
+                // Email sign-in sessions (Firebase custom token) carry no email claim: check the linked Supabase account's.
+                const emails = await accountEmailsOf(identity, getDb, now);
+                owns = emails.includes(userId.trim().toLowerCase());
+            }
+            if (!owns) return res.status(403).json({ error: 'Token does not match userId' });
         } else {
             const t = now();
             if (!tokenlessAllowed(t, until)) return res.status(401).json({ error: 'Sign in required' });

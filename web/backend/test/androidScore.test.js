@@ -92,3 +92,39 @@ test('identityOwnsRow', () => {
     assert.equal(identityOwnsRow(IDS.fb, ''), false);
     assert.equal(identityOwnsRow(null, 'pat@gmail.com'), false);
 });
+
+// Email sign-in on Android: the Supabase bridge signs the app into Firebase with a custom token, whose ID token has the
+// canonical uid and no email claim. Found on the 215 phone test (403 for a just-confirmed account).
+function bridgedDb({ confirmed = true } = {}) {
+    const base = fakeDb();
+    const from = base.from;
+    base.from = (table) => table === 'auth_identity_map'
+        ? { select: () => ({ eq: (_c, uid) => ({ limit: async () => ({ data: uid === 'sb_abc' ? [{ supabase_user_id: 'abc' }] : [], error: null }) }) }) }
+        : from(table);
+    base.auth = { admin: { getUserById: async (id) => ({ data: { user: id === 'abc' ? { email: 'New@Example.com', email_confirmed_at: confirmed ? '2026-12-25T00:00:00Z' : null } : null } }) } };
+    return base;
+}
+const bridgedVerify = async (t) => {
+    if (t === 'custom') return { uid: 'sb_abc', provider: 'firebase', raw: { uid: 'sb_abc', provider: 'supabase' } };
+    throw new Error('bad token');
+};
+const hb = (db) => createAndroidUpdateScoreHandler({ getDb: () => db, verify: bridgedVerify, now: () => BEFORE, log: () => {} });
+
+test('custom-token session (no email claim) owns the confirmed email of its linked Supabase account', async () => {
+    const { __clearAccountEmailCache } = await import('../services/accountEmail.js');
+    __clearAccountEmailCache();
+    const db = bridgedDb();
+    const r = await call(hb(db), { token: 'custom', body: { userId: 'new@example.com', name: 'New', score: 7 } });
+    assert.equal(r.statusCode, 200);
+    assert.equal(db.writes[0].user_id, 'new@example.com');
+});
+
+test('custom-token session: another email, or an unconfirmed linked email, is still 403', async () => {
+    const { __clearAccountEmailCache } = await import('../services/accountEmail.js');
+    __clearAccountEmailCache();
+    const other = await call(hb(bridgedDb()), { token: 'custom', body: { userId: 'pat@gmail.com', name: 'x', score: 7 } });
+    assert.equal(other.statusCode, 403);
+    __clearAccountEmailCache();
+    const unconfirmed = await call(hb(bridgedDb({ confirmed: false })), { token: 'custom', body: { userId: 'new@example.com', name: 'x', score: 7 } });
+    assert.equal(unconfirmed.statusCode, 403);
+});
