@@ -1,5 +1,17 @@
 # Deployed releases (Play)
 
+## 2026-12-25 05:10 UTC Web: quiz-web-frontend v152, v153 (PR #413, #414, main 9ebf1a5b)
+- v151 -> v152 (#413, main 125d61ad, image `deployment-01MANS0Y0DZVPWPENFTAM0G3SE`) -> v153 (#414, main 9ebf1a5b, image `deployment-01MANSBD62CD0NTX3SEGSTPH9X`), each with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main, under `/tmp/quiz-web-deploy.lock`. The deployed `web/` tree cdf3d7a7 equals origin/main 9ebf1a5b's. #413 and #414 are the only `web/` changes since v151.
+- Same bug as Triangle Dot Memory (#411) in three more games: the page puts the level on the puzzle as 1..5; these games have no server rows (day set `[]`, legacy "No puzzles available"), so the browser generator always runs, and it compared the level with 'easy' / 'hard'. Every level got the medium round. Live v151: Number Sum 7 numbers, Symmetry 5x5, Context Switch 4 answers at all five levels.
+  - Number Sum: numbers 5/7/9/10/12, up to 15/30/50/75/99, pick 2/3/4/4/5.
+  - Symmetry: board 4/5/6/7/8. Wrong options flip distinct cells (Easy's 2 flips could cancel into a copy of the right answer).
+  - Context Switch: answers 3/4/4/5/6, time 0:30/0:20/0:15/0:15/0:15; wrong answers distinct, never another meaning of the same word.
+  - Shared `src/utils/puzzleLevel.js` (levelIndex / levelKey), moved from triangleDotLevels.js.
+  - #414: the three games key their timer by round, so a level switch between levels with the same time string restarts the clock.
+- Not broken, unchanged: Average, Division, Math Comparison, Math Estimation, Memory Squares, Subtraction (legacy endpoint serves rows at easy/medium/hard), Conversion (day set rows per level), Percentage / Discount Price / Tip Bubble / Subscription (those component files are no longer rendered; the phone ports read 1..5), Sign Grid (normalizeDifficulty reads numbers; Expert/Master = Hard), Word Snake (server rows; reads 1..3 and labels).
+- **Checks:** frontend `npm test` 802/802. Live v153 in headless Chrome (fake browser-only Firebase user, non-GET and analytics blocked), Easy..Master: Number Sum 5/7/9/10/12 numbers, Symmetry 4/5/6/7/8 columns, Context Switch 3/4/4/5/6 answers, no page errors. Scripts and output: `~/Documents/reports/levels-1224/`. Seen while testing: `/api/puzzles/daily` for these empty types took 1-8 s on the first call per level.
+- **Rollback:** `flyctl releases rollback 151 -a quiz-web-frontend` (both changes); `flyctl releases rollback 152 -a quiz-web-frontend` (timer key only).
+
 ## 2026-12-25 04:40 UTC Web: quiz-web-frontend v151 (PR #411, main d707a516)
 - v150 -> v151 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main d707a516, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MANQQYY8DEAGMK8DAXY05F60`. The deployed `web/` tree d4507192 equals origin/main's. #411 is the only `web/` change since v150. claudevin deploy-notes: nothing waiting.
 - #411, Triangle Dot Memory:
