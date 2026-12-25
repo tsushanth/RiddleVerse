@@ -8,6 +8,7 @@ import {
 } from '../services/puzzleMonitoring.js';
 import { clientAddress, trafficLabel } from '../services/trafficClass.js';
 import { limiterAddress } from '../services/clientAddress.js';
+import { DEVICE_TAG_KEYS } from '../services/deviceTags.js';
 
 const MAX_BODY = '64kb';
 
@@ -44,6 +45,11 @@ export function createPuzzleMonitoringRouters(deps = {}) {
                     rows = rows.map(({ [column]: _dropped, ...rest }) => rest);
                     ({ error } = await d.getClient().from('puzzle_events').insert(rows));
                 }
+            }
+            // Device fields (20261225120000): if any of them is missing, drop all six instead of losing the batch.
+            if (error && DEVICE_TAG_KEYS.some((k) => new RegExp(k, 'i').test(error.message || '')) && rows.some((r) => DEVICE_TAG_KEYS.some((k) => k in r))) {
+                rows = rows.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !DEVICE_TAG_KEYS.includes(k))));
+                ({ error } = await d.getClient().from('puzzle_events').insert(rows));
             }
             if (error) throw error;
         } catch (e) {
