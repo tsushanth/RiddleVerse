@@ -64,7 +64,7 @@ class RatingFirstTest {
 
     @Test fun resultScreensHoldTheOffersBackWhenTheAskGoesFirst() {
         val completion = text("DailyCompletionScreen.kt")
-        assertTrue(completion.contains("offerReminder = solved && !ratingFirst && Retention.shouldOfferReminder(this)"))
+        assertTrue(completion.contains("offerReminder = finished && !ratingFirst && Retention.shouldOfferReminder(this)"))
         assertTrue(completion.contains("!offerReminder && !ratingFirst && SignupPromptPolicy.shouldShow("))
         val daily = text("DailyPuzzleUi.kt")
         assertTrue(daily.contains("if (!ratingFirst) ReminderOfferCard()"))
