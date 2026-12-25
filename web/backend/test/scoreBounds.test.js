@@ -23,7 +23,7 @@ test('rejects zero, negative, sub-1, non-finite and non-number values', () => {
 });
 
 test('both /update-score routes use the clamp', () => {
-    for (const f of ['../routes/scoring.routes.js', '../services/leaderboardScore.js']) {
+    for (const f of ['../services/androidScore.js', '../services/leaderboardScore.js']) {
         const src = readFileSync(new URL(f, import.meta.url), 'utf8');
         assert.match(src, /clampScoreDelta\(rawScore\)/, f);
         assert.match(src, /score === null/, f);

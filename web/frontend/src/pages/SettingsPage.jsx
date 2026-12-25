@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../services/api'
+import LeaderboardNameField from '../components/LeaderboardNameField'
 import {
   User, LogOut, Trash2, RefreshCw, Bell, Moon, Sun,
   ChevronRight, AlertTriangle, Loader2, Check
@@ -144,6 +145,12 @@ export default function SettingsPage() {
           </div>
         </div>
       </motion.div>
+
+      {user?.uid && (
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <LeaderboardNameField />
+        </motion.div>
+      )}
 
       {/* Settings Sections */}
       {settingSections.map((section, sectionIndex) => (

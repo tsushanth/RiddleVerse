@@ -131,6 +131,7 @@ export function setLocalizedPool(type, difficulty, lang, puzzles, date = todayUT
 export function _resetDailyCacheForTests() {
   cache.clear();
   serveIndex.clear();
+  filledDate = null;
 }
 
 function getCountForType(type) {
@@ -261,6 +262,25 @@ async function generatePuzzlesViaAI(type, difficulty, count) {
 // ---------------------------------------------------------------------------
 
 let inFlight = null;
+// The UTC day the last fill finished for. Once today's fill is done, an empty set is a real answer (the type has no daily
+// rows at that level, e.g. Number Sum, Average, Riddle) and is returned at once. Before 2026-12-25 every request whose types
+// were all empty re-ran the whole fill and waited for it: ~8.4 s per call for every game without a day set.
+let filledDate = null;
+
+/** True when the fill for `date` (default today, UTC) has finished at least once on this machine. */
+export function dailyFillDoneFor(date = todayUTC()) {
+  return filledDate === date;
+}
+
+/**
+ * Whether GET /api/puzzles/daily should wait for a fill before answering: only when nothing came back, the request is for
+ * today, and today's fill has not finished yet (a machine that just woke has an empty cache). Pure for tests.
+ */
+export function shouldWaitForDailyFill({ hasData, date, today = todayUTC(), filled = dailyFillDoneFor(today) }) {
+  if (hasData) return false;
+  if (date && date !== today) return false;
+  return !filled;
+}
 
 /** The refresh now running, or null. */
 export const pendingDailyRefresh = () => inFlight;
@@ -332,6 +352,7 @@ async function fillDailyCache() {
 
   const duration = ((Date.now() - startTime) / 1000).toFixed(1);
   console.log(`[DailyPuzzles] Refresh complete: ${successCount} cached, ${failCount} failed in ${duration}s`);
+  if (successCount > 0) filledDate = date;
 
   return { success: true, cached: successCount, failed: failCount, duration };
 }

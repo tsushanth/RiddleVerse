@@ -192,6 +192,22 @@ export const api = {
     }
   },
 
+  // The player's chosen "Leaderboard name": { success, name (null when none), defaultName }. Signed-in only.
+  async getLeaderboardName() {
+    const headers = await getAuthHeaders()
+    if (!headers.Authorization) return { skipped: 'signed_out' }
+    const response = await fetch(`${API_BASE_URL}/api/leaderboard/name`, { method: 'GET', headers })
+    return response.json()
+  },
+
+  // Saves it ('' clears it). The server checks length (2..20) and characters: { success, name } or { error: code }.
+  async setLeaderboardName(name) {
+    const headers = await getAuthHeaders()
+    if (!headers.Authorization) return { skipped: 'signed_out' }
+    const response = await fetch(`${API_BASE_URL}/api/leaderboard/name`, { method: 'POST', headers, body: JSON.stringify({ name }) })
+    return response.json()
+  },
+
   // Adds the coins just earned (not the balance) to the signed-in player's leaderboard total. The server takes the
   // player and name from the sign-in token, so nothing is sent without one.
   async addLeaderboardPoints(amount) {

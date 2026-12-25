@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField, shuffle } from './puzzleUtils'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const ops = ['+', '-', '*']
   const max = difficulty === 'easy' ? 50 : difficulty === 'hard' ? 500 : 200
 
@@ -53,7 +55,7 @@ function generatePuzzle(difficulty = 'medium') {
     options,
     hint: 'Estimate the result — no calculator needed!',
     timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:20' : '0:25',
-    difficulty,
+    difficulty: level,
   }
 }
 

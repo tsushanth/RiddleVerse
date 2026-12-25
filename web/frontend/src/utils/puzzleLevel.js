@@ -22,3 +22,20 @@ export function levelIndex(difficulty) {
 
 /** 'easy' | 'medium' | 'hard' | 'expert' | 'master'. */
 export const levelKey = (difficulty) => LEVEL_KEYS[levelIndex(difficulty)]
+
+/**
+ * 'easy' | 'medium' | 'hard' for the older in-browser generators that only know three tiers (Average, Division, ...).
+ * They compared the value with 'easy' / 'hard', so the page's number levels 1..5 all fell through to medium; Expert and
+ * Master now play the hard settings.
+ */
+export const tierKey = (difficulty) => ['easy', 'medium', 'hard'][Math.min(2, levelIndex(difficulty))]
+
+/**
+ * The puzzle with the level the player chose (1..5) as `level`, unless it already carries one. Stored rows exist only as
+ * easy / medium / hard, so Expert and Master are served Hard rows whose `difficulty` says 'hard'; games that read
+ * `puzzle.level ?? puzzle.difficulty` (Memory Previous Pair, Color Match, Symbol Swipe, picture games, ...) then played Hard.
+ */
+export function withChosenLevel(puzzle, level) {
+  if (!puzzle || typeof puzzle !== 'object' || puzzle.level != null || level == null) return puzzle
+  return { ...puzzle, level }
+}

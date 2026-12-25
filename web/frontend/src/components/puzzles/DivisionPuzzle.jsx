@@ -4,8 +4,10 @@ import { Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
 import { numericMatch } from './storedShapes'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const divisors = difficulty === 'easy' ? [2, 3, 4, 5] : difficulty === 'hard' ? [6, 7, 8, 9, 11, 12, 13] : [3, 4, 5, 6, 7, 8, 9]
   const divisor = divisors[Math.floor(Math.random() * divisors.length)]
   const quotient = Math.floor(Math.random() * (difficulty === 'hard' ? 50 : 20)) + 2
@@ -18,7 +20,7 @@ function generatePuzzle(difficulty = 'medium') {
     answer: String(quotient),
     hint: `Think: ${divisor} × ? = ${dividend}`,
     timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:20' : '0:25',
-    difficulty,
+    difficulty: level,
   }
 }
 

@@ -7,7 +7,8 @@ import {
 import { supabase } from '../config/database.js';
 import { publicUserId, publicName, ownRowMarker } from '../utils/publicIdentity.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
-import { createUpdateScoreHandler } from '../services/leaderboardScore.js';
+import { createUpdateScoreHandler, DEFAULT_PLAYER_NAME } from '../services/leaderboardScore.js';
+import { chosenNamesFor, nameKey, createGetNameHandler, createSetNameHandler } from '../services/leaderboardNames.js';
 
 const router = express.Router();
 
@@ -28,9 +29,10 @@ router.get('/', async (req, res) => {
         if (error) throw error;
 
         const markOwn = await ownRowMarker(req);
+        const chosen = await chosenNamesFor(supabase, data.map(row => row.user_id)); // "Leaderboard name" picked by the player
         const leaderboard = data.map(row => ({
             userId: publicUserId(row.user_id),
-            name: publicName(row.name),
+            name: publicName(chosen.get(nameKey(row.user_id)) || (row.name === 'web-user' ? DEFAULT_PLAYER_NAME : row.name)),
             score: row.score,
             lastUpdated: row.last_updated,
             ...markOwn(row.user_id)
@@ -76,6 +78,10 @@ router.get('/score', async (req, res) => {
 
 // Update user score (web app): token-only, see services/leaderboardScore.js.
 router.post('/update-score', createUpdateScoreHandler());
+
+// The player's chosen "Leaderboard name" (web Settings, app Settings): token-only, see services/leaderboardNames.js.
+router.get('/name', createGetNameHandler());
+router.post('/name', createSetNameHandler());
 
 // Delete user score
 router.post('/delete-score', requireAdminKey, async (req, res) => {

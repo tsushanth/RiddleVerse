@@ -4,6 +4,7 @@ import { Check, ArrowRight } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
 import { conversionMatch } from './storedShapes'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
 const conversions = [
   { from: 'km', to: 'miles', factor: 0.621371, label: 'Kilometers to Miles' },
@@ -20,7 +21,8 @@ const conversions = [
   { from: 'fahrenheit', to: 'celsius', factor: null, label: 'Fahrenheit to Celsius' },
 ]
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const conv = conversions[Math.floor(Math.random() * conversions.length)]
   const max = difficulty === 'easy' ? 50 : difficulty === 'hard' ? 500 : 100
   const value = Math.floor(Math.random() * max) + 1
@@ -43,7 +45,7 @@ function generatePuzzle(difficulty = 'medium') {
     answer: String(rounded),
     hint: conv.factor ? `1 ${conv.from} = ${conv.factor} ${conv.to}` : null,
     timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:20' : '0:25',
-    difficulty,
+    difficulty: level,
   }
 }
 

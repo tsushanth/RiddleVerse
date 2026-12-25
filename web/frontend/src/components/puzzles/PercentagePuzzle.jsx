@@ -4,8 +4,10 @@ import { Check } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
 import { numericMatch } from './storedShapes'
+import { tierKey } from '../../utils/puzzleLevel.js'
 
-function generatePuzzle(difficulty = 'medium') {
+function generatePuzzle(level = 'medium') {
+  const difficulty = tierKey(level) // the page's level 1..5 or a row's label -> easy | medium | hard
   const percents = difficulty === 'easy'
     ? [10, 20, 25, 50]
     : difficulty === 'hard'
@@ -23,7 +25,7 @@ function generatePuzzle(difficulty = 'medium') {
     answer: String(Number.isInteger(answer) ? answer : answer.toFixed(1)),
     hint: `${pct}% = ${pct}/100`,
     timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:20' : '0:25',
-    difficulty,
+    difficulty: level,
   }
 }
 

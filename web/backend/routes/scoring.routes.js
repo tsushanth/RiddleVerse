@@ -1,62 +1,19 @@
 // routes/scoring.routes.js - Score and leaderboard endpoints
 import express from 'express';
 import { supabase } from '../config/database.js';
-import { clampScoreDelta } from '../utils/scoreBounds.js';
+import { createAndroidUpdateScoreHandler } from '../services/androidScore.js';
+import { chosenNamesFor, nameKey } from '../services/leaderboardNames.js';
+import { DEFAULT_PLAYER_NAME } from '../services/leaderboardScore.js';
 import { publicUserId, publicName, ownRowMarker } from '../utils/publicIdentity.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 
 const router = express.Router();
 
 /**
- * Update user score
- * Migrated off Firestore 2026-08-04 — see leaderboard.routes.js for why.
- * Same `leaderboard` table, this route duplicates that one under a
- * different path prefix for backward compat with older clients.
+ * Update user score (Android). Token required from 215 on; tokenless requests from older builds are accepted, logged and
+ * counted until TOKENLESS_ALLOWED_UNTIL. See services/androidScore.js.
  */
-router.post('/update-score', async (req, res) => {
-    const { userId, name, score: rawScore } = req.body;
-    const score = clampScoreDelta(rawScore);
-
-    if (!userId || !name || score === null) {
-        return res.status(400).json({ error: 'Invalid request' });
-    }
-
-    try {
-        const { data: existing, error: fetchError } = await supabase
-            .from('leaderboard')
-            .select('score')
-            .eq('user_id', userId)
-            .maybeSingle();
-
-        if (fetchError) throw fetchError;
-
-        const previousScore = existing?.score || 0;
-        const newTotalScore = previousScore + score;
-
-        const { error: upsertError } = await supabase
-            .from('leaderboard')
-            .upsert({
-                user_id: userId,
-                name,
-                score: newTotalScore,
-                last_updated: new Date().toISOString()
-            });
-
-        if (upsertError) throw upsertError;
-
-        res.json({
-            message: existing
-                ? `✅ Score added. Previous: ${previousScore}, Added: ${score}, New total: ${newTotalScore}`
-                : `🏁 New score recorded: ${score}`,
-            previousScore: previousScore,
-            addedScore: score,
-            newTotal: newTotalScore
-        });
-    } catch (error) {
-        console.error('❌ Error updating score:', error);
-        res.status(500).json({ error: 'Failed to update score' });
-    }
-});
+router.post('/update-score', createAndroidUpdateScoreHandler());
 
 /**
  * Get user score
@@ -145,9 +102,10 @@ router.get('/leaderboard', async (req, res, next) => {
         if (error) throw error;
 
         const markOwn = await ownRowMarker(req);
+        const chosen = await chosenNamesFor(supabase, data.map(row => row.user_id)); // "Leaderboard name" picked by the player
         const leaderboard = data.map(row => ({
             userId: publicUserId(row.user_id),
-            name: publicName(row.name),
+            name: publicName(chosen.get(nameKey(row.user_id)) || (row.name === 'web-user' ? DEFAULT_PLAYER_NAME : row.name)),
             score: row.score,
             lastUpdated: row.last_updated,
             ...markOwn(row.user_id)

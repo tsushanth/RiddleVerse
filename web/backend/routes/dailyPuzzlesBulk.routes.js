@@ -8,7 +8,9 @@ import {
   getDailyCacheStats,
   refreshDailyPuzzles,
   pendingDailyRefresh,
+  shouldWaitForDailyFill,
 } from '../services/dailyPuzzles.js';
+import { normalizeDifficulty } from '../utils/puzzleUtils.js';
 import { requireNotificationAdmin } from '../middleware/notificationAuth.js';
 
 const router = express.Router();
@@ -55,14 +57,16 @@ router.get('/daily', async (req, res) => {
       });
     }
 
-    const diff = difficulty || 'easy';
+    // Expert / Master (and 4 / 5) read the hard set: there are no day sets above hard.
+    const diff = normalizeDifficulty(difficulty || 'easy');
 
     // Check if cache has data for these types
     let result = getDailyPuzzles(typeList, diff, date || undefined, req.contentLang);
     const hasData = Object.values(result.puzzles).some(arr => arr.length > 0);
 
-    if (!hasData) {
-      // Cache is empty — trigger refresh and wait (only one concurrent refresh)
+    if (shouldWaitForDailyFill({ hasData, date })) {
+      // Today's fill has not finished on this machine (it just woke) — trigger it and wait (only one concurrent refresh).
+      // Once it has, an empty set means the type has no day set and is answered at once.
       if (!refreshPromise) {
         console.log('[DailyPuzzlesBulk] Cache miss — triggering lazy refresh...');
         refreshPromise = refreshDailyPuzzles()

@@ -13,6 +13,7 @@ import ShareButton from '../components/ShareButton'
 import DifficultySelector from '../components/DifficultySelector'
 import { initialLevel, saveLevel } from '../utils/savedLevel'
 import { easierFallback } from '../utils/difficultyFallback.js'
+import { withChosenLevel } from '../utils/puzzleLevel.js'
 import { POOL_TYPES, nextPoolPuzzle } from '../components/puzzles/pool/poolSource.js'
 import { withLevelGrid } from '../components/puzzles/imagepuzzle/levelGrid.js'
 import { playableNumberSequence } from '../components/puzzles/numberSequenceData.js'
@@ -274,7 +275,7 @@ export default function PuzzlePage() {
       if (typeMap[type] === 'mathexpression') return playableMathExpression(null, difficulty)
       const next = await loadNextPuzzle()
       if (type === 'imagepuzzle') return withLevelGrid(next, difficulty)
-      return next
+      return withChosenLevel(next, difficulty) // rows exist only up to hard: keep the chosen Expert / Master level on them
     },
     onSuccess: (data, seq) => {
       if (seq !== loadSeq.current) return
