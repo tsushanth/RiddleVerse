@@ -1,65 +1,8 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import PuzzleTimer from './PuzzleTimer'
-import { parseJsonField, shuffle } from './puzzleUtils'
-
-function generateGrid(size) {
-  const grid = []
-  for (let r = 0; r < size; r++) {
-    const row = []
-    for (let c = 0; c < Math.ceil(size / 2); c++) {
-      row.push(Math.random() > 0.5)
-    }
-    grid.push(row)
-  }
-  return grid
-}
-
-function mirrorGrid(halfGrid, size) {
-  return halfGrid.map(row => {
-    const full = [...row]
-    for (let c = Math.ceil(size / 2) - 1 - (size % 2 === 0 ? 0 : 1); c >= 0; c--) {
-      full.push(row[c])
-    }
-    return full
-  })
-}
-
-function corruptGrid(grid, corruptions) {
-  const result = grid.map(r => [...r])
-  let flipped = 0
-  while (flipped < corruptions) {
-    const r = Math.floor(Math.random() * result.length)
-    const c = Math.floor(Math.random() * result[0].length)
-    result[r][c] = !result[r][c]
-    flipped++
-  }
-  return result
-}
-
-function generatePuzzle(difficulty = 'medium') {
-  const size = difficulty === 'easy' ? 4 : difficulty === 'hard' ? 6 : 5
-  const half = generateGrid(size)
-  const correctMirror = mirrorGrid(half, size)
-
-  // Generate 3 wrong options and 1 correct
-  const options = [correctMirror]
-  for (let i = 0; i < 3; i++) {
-    options.push(corruptGrid(correctMirror, difficulty === 'easy' ? 2 : difficulty === 'hard' ? 1 : 1))
-  }
-
-  const shuffledOptions = shuffle(options.map((grid, i) => ({ grid, id: i })))
-  const correctId = shuffledOptions.find(o => o.id === 0)?.id
-
-  return {
-    puzzleId: `local-sym-${Date.now()}`,
-    puzzleType: 'symmetry',
-    question: JSON.stringify({ size, half, options: shuffledOptions }),
-    answer: '0', // The option with id 0 is always correct
-    timer: difficulty === 'easy' ? '0:30' : difficulty === 'hard' ? '0:20' : '0:25',
-    difficulty,
-  }
-}
+import { parseJsonField } from './puzzleUtils'
+import { generateSymmetry } from './symmetryLogic.js'
 
 function GridDisplay({ grid, size, cellSize = 20, highlight = false, wrong = false }) {
   return (
@@ -97,7 +40,7 @@ export default function SymmetryPuzzle({ puzzle, onAnswer }) {
 
   useEffect(() => {
     if (!puzzle.question && !puzzle.answer) {
-      setLocalPuzzle(generatePuzzle(puzzle.difficulty || 'medium'))
+      setLocalPuzzle(generateSymmetry(puzzle.difficulty))
     }
     setSelected(null)
     setRevealed(false)

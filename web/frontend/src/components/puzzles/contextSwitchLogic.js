@@ -1,5 +1,7 @@
 // Pure parts of the Context Switch game (no React), shared by the game and by its tutorial's practice board.
 
+import { levelIndex } from '../../utils/puzzleLevel.js'
+
 export const wordBank = [
   { word: 'bank', contexts: [{ meaning: 'Financial institution', sentence: 'I need to go to the ___ to deposit a check.' }, { meaning: 'River edge', sentence: 'We sat on the ___ of the river.' }] },
   { word: 'bat', contexts: [{ meaning: 'Flying mammal', sentence: 'A ___ flew out of the cave at dusk.' }, { meaning: 'Sports equipment', sentence: 'She swung the baseball ___ with precision.' }] },
@@ -20,3 +22,46 @@ export const wordBank = [
 
 /** The game's own answer check (case and spacing do not matter). */
 export const isCorrectOption = (opt, correctAnswer) => String(opt).toLowerCase().trim() === String(correctAnswer).toLowerCase()
+
+// What each level (Easy..Master) plays. The server has no rows for this game, so every round is generated in the browser
+// from the level the page puts on the puzzle (a number 1..5). The old generator only knew 'easy' / 'hard' strings, so
+// every level played the same 4 answers in 0:20. options: answers to choose from (one right); timer: time to answer.
+export const CONTEXT_SWITCH_LEVELS = [
+  { name: 'Easy', options: 3, timer: '0:30' },
+  { name: 'Medium', options: 4, timer: '0:20' },
+  { name: 'Hard', options: 4, timer: '0:15' },
+  { name: 'Expert', options: 5, timer: '0:15' },
+  { name: 'Master', options: 6, timer: '0:15' },
+]
+
+export const contextSwitchLevel = (difficulty) => CONTEXT_SWITCH_LEVELS[levelIndex(difficulty)]
+
+function shuffled(list, random) {
+  const a = [...list]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+/** A fresh round for the level: a word in one of its contexts, the right meaning and wrong meanings of other words. */
+export function generateContextSwitch(difficulty, random = Math.random) {
+  const cfg = contextSwitchLevel(difficulty)
+  const entry = wordBank[Math.floor(random() * wordBank.length)]
+  const correct = entry.contexts[Math.floor(random() * entry.contexts.length)]
+  const own = new Set(entry.contexts.map((c) => c.meaning))
+  const pool = [...new Set(wordBank.filter((w) => w.word !== entry.word).flatMap((w) => w.contexts.map((c) => c.meaning)))]
+    .filter((m) => !own.has(m))
+  const wrong = shuffled(pool, random).slice(0, cfg.options - 1)
+  return {
+    puzzleId: `local-ctx-${Date.now()}`,
+    puzzleType: 'contextswitch',
+    question: JSON.stringify({ word: entry.word, sentence: correct.sentence, allContexts: entry.contexts.map((c) => c.meaning) }),
+    answer: correct.meaning,
+    options: shuffled([correct.meaning, ...wrong], random),
+    hint: `The word "${entry.word}" has ${entry.contexts.length} different meanings`,
+    timer: cfg.timer,
+    difficulty,
+  }
+}

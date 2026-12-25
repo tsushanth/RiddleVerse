@@ -7,6 +7,10 @@
 // The Android game of this name is a different game (red-dot position n-back; only its question count grows by level),
 // so there is no phone scheme to copy for rows and dots.
 
+import { levelIndex } from '../../utils/puzzleLevel.js'
+
+export { levelIndex }
+
 export const TRIANGLE_LEVELS = [
   { name: 'Easy', rows: 3, dots: 3, memorizeSeconds: 4, recallSeconds: 45 },
   { name: 'Medium', rows: 4, dots: 5, memorizeSeconds: 5, recallSeconds: 50 },
@@ -14,19 +18,6 @@ export const TRIANGLE_LEVELS = [
   { name: 'Expert', rows: 6, dots: 9, memorizeSeconds: 7, recallSeconds: 70 },
   { name: 'Master', rows: 7, dots: 12, memorizeSeconds: 8, recallSeconds: 80 },
 ]
-
-const LABELS = { easy: 0, medium: 1, mixed: 1, hard: 2, expert: 3, master: 4 }
-
-/** 0..4 for a puzzle's difficulty: number 1..5, '1'..'5', or a label. Anything else is Medium. */
-export function levelIndex(difficulty) {
-  if (typeof difficulty === 'number' && Number.isFinite(difficulty)) return Math.min(4, Math.max(0, Math.round(difficulty) - 1))
-  if (typeof difficulty === 'string') {
-    const s = difficulty.trim().toLowerCase()
-    if (/^\d+$/.test(s)) return Math.min(4, Math.max(0, parseInt(s, 10) - 1))
-    if (s in LABELS) return LABELS[s]
-  }
-  return 1
-}
 
 export function levelConfig(difficulty) {
   return TRIANGLE_LEVELS[levelIndex(difficulty)]

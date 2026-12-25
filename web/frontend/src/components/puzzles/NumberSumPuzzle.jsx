@@ -3,41 +3,7 @@ import { motion } from 'framer-motion'
 import { Check, RotateCcw } from 'lucide-react'
 import PuzzleTimer from './PuzzleTimer'
 import { parseJsonField } from './puzzleUtils'
-
-function generatePuzzle(difficulty = 'medium') {
-  const diff = { easy: { count: 5, max: 15, pick: 2 }, medium: { count: 7, max: 30, pick: 3 }, hard: { count: 9, max: 50, pick: 4 } }
-  const cfg = diff[difficulty] || diff.medium
-
-  // Generate random numbers, pick some that will form the target
-  const picked = []
-  for (let i = 0; i < cfg.pick; i++) {
-    picked.push(Math.floor(Math.random() * cfg.max) + 1)
-  }
-  const target = picked.reduce((a, b) => a + b, 0)
-
-  // Fill the rest with random numbers that don't form the target with any subset of picked
-  const numbers = [...picked]
-  while (numbers.length < cfg.count) {
-    const n = Math.floor(Math.random() * cfg.max) + 1
-    if (!numbers.includes(n)) numbers.push(n)
-  }
-
-  // Shuffle
-  for (let i = numbers.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[numbers[i], numbers[j]] = [numbers[j], numbers[i]]
-  }
-
-  return {
-    puzzleId: `local-numsum-${Date.now()}`,
-    puzzleType: 'numbersum',
-    question: JSON.stringify({ numbers, target }),
-    answer: JSON.stringify(picked.sort((a, b) => a - b)),
-    hint: `Find ${cfg.pick} numbers that add up to ${target}`,
-    timer: difficulty === 'easy' ? '1:00' : difficulty === 'hard' ? '0:45' : '0:50',
-    difficulty,
-  }
-}
+import { generateNumberSum } from './numberSumLogic.js'
 
 export default function NumberSumPuzzle({ puzzle, onAnswer }) {
   const [localPuzzle, setLocalPuzzle] = useState(null)
@@ -56,7 +22,7 @@ export default function NumberSumPuzzle({ puzzle, onAnswer }) {
 
   useEffect(() => {
     if (!puzzle.question && !puzzle.answer) {
-      setLocalPuzzle(generatePuzzle(puzzle.difficulty || 'medium'))
+      setLocalPuzzle(generateNumberSum(puzzle.difficulty))
     }
     setSelected(new Set())
     setSubmitted(false)
