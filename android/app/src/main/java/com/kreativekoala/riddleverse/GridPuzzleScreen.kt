@@ -38,6 +38,11 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -529,19 +534,39 @@ private fun ControlButton(label: String, icon: ImageVector, modifier: Modifier, 
 private fun GridPad(spec: GridSpec, state: GridPlayState) {
     val symbols = (1..spec.symbols).toList()
     val perRow = if (spec.game == GridGame.BINAIRO) 2 else if (symbols.size > 5) (symbols.size + 1) / 2 else symbols.size
+    // Starter puzzle only: when the player waits on a square, its number key pulses (a tutorial without words).
+    val guide = StarterPuzzle.guideDigit(state)
+    var guideOn by remember { mutableStateOf(false) }
+    LaunchedEffect(guide, state.selected) {
+        guideOn = false
+        if (guide != null) { delay(StarterPuzzle.GUIDE_DELAY_MS); guideOn = true }
+    }
+    val pulse = if (guideOn && guide != null) {
+        rememberInfiniteTransition(label = "starterGuide").animateFloat(
+            0.25f, 1f, infiniteRepeatable(tween(650), RepeatMode.Reverse), label = "starterGuidePulse"
+        ).value
+    } else 0f
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         symbols.chunked(perRow).forEach { rowSymbols ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 rowSymbols.forEach { d ->
                     val remaining = if (spec.game == GridGame.BINAIRO) 1 else spec.n - state.filledCount(d)
                     val noteMode = state.notesMode && state.usesNotes
+                    val guided = guideOn && d == guide
                     Box(
                         Modifier
                             .weight(1f)
                             .height(52.dp)
-                            .alpha(if (remaining <= 0) 0.35f else 1f)
-                            .background(if (noteMode) RvSun.copy(alpha = 0.3f) else RvViolet.copy(alpha = 0.12f), RoundedCornerShape(12.dp))
-                            .border(1.dp, if (noteMode) RvSun else RvViolet.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
+                            .alpha(if (remaining <= 0 && !guided) 0.35f else 1f)
+                            .background(
+                                when {
+                                    guided -> RvSun.copy(alpha = 0.25f + 0.5f * pulse)
+                                    noteMode -> RvSun.copy(alpha = 0.3f)
+                                    else -> RvViolet.copy(alpha = 0.12f)
+                                },
+                                RoundedCornerShape(12.dp)
+                            )
+                            .border(if (guided) 3.dp else 1.dp, if (guided || noteMode) RvSun else RvViolet.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
                             .semantics { contentDescription = (if (noteMode) "Note " else "Enter ") + spec.symbolText(d) }
                             .clickable(role = Role.Button) { state.enter(d) },
                         contentAlignment = Alignment.Center

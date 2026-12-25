@@ -11,7 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-/** The starter puzzle on screen: fits a small phone, has no clock, hearts or extra buttons, and five taps solve it. */
+/** The starter puzzle on screen: fits a small phone, has no clock, hearts or extra buttons, and three taps solve it. */
 class StarterScreenTest : LayoutMatrixBase() {
 
     private fun playThrough(fontScale: Float) {

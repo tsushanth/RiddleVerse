@@ -24,22 +24,55 @@ class StarterPuzzleTest {
         return g.contentEquals(spec.solution)
     }
 
-    @Test fun five_blanks_each_solvable_by_looking_at_one_square() {
+    @Test fun three_blanks_each_the_only_gap_in_its_row_column_and_box() {
+        val seen = HashSet<List<Int>>()
         for (seed in 0L until 500L) {
             val spec = StarterPuzzle.spec(seed)
             assertEquals(4, spec.n)
-            assertEquals("seed $seed", 16 - StarterPuzzle.CLUES, spec.given.count { it == 0 })
+            val blanks = spec.given.indices.filter { spec.given[it] == 0 }
+            assertEquals("seed $seed", StarterPuzzle.BLANKS, blanks.size)
+            assertEquals(16 - StarterPuzzle.CLUES, blanks.size)
+            assertEquals("rows", blanks.size, blanks.map { it / 4 }.toSet().size)
+            assertEquals("columns", blanks.size, blanks.map { it % 4 }.toSet().size)
+            assertEquals("boxes", blanks.size, blanks.map { (it / 4 / 2) * 2 + (it % 4) / 2 }.toSet().size)
             assertTrue("seed $seed", solvableBySingleCandidates(spec))
+            assertTrue("valid solution, seed $seed", SudokuGenerator.isConsistent(spec.solution, 4, 2, 2))
+            assertEquals("unique, seed $seed", 1, SudokuGenerator.countSolutions(spec.given.copyOf(), 4, 2, 2, 2))
+            spec.given.indices.filter { spec.given[it] != 0 }.forEach { assertEquals(spec.solution[it], spec.given[it]) }
+            seen += blanks
         }
+        assertTrue("blanks move around between installs", seen.size > 20)
+        assertEquals("same seed, same board", StarterPuzzle.spec(9).given.toList(), StarterPuzzle.spec(9).given.toList())
     }
 
-    @Test fun five_correct_taps_finish_it_without_selecting_cells() {
+    @Test fun three_correct_taps_finish_it_without_selecting_cells() {
         val s = GridPlayState(StarterPuzzle.spec(7), forgiving = true)
         s.selectNextOpen()
         var taps = 0
         while (s.status == GridStatus.PLAYING && taps < 20) { s.enter(s.spec.solution[s.selected]); taps++ }
         assertEquals(GridStatus.WON, s.status)
-        assertEquals(5, taps)
+        assertEquals(3, taps)
+    }
+
+    @Test fun guide_points_at_the_answer_for_the_selected_square_only_on_the_starter() {
+        val s = GridPlayState(StarterPuzzle.spec(7), forgiving = true)
+        s.selectNextOpen()
+        val cell = s.selected
+        assertEquals(s.spec.solution[cell], StarterPuzzle.guideDigit(s))
+        val wrong = (1..4).first { it != s.spec.solution[cell] }
+        s.enter(wrong)
+        assertEquals("still points at the answer after a wrong tap", s.spec.solution[cell], StarterPuzzle.guideDigit(s))
+        s.enter(s.spec.solution[cell])
+        assertEquals("moves on with the selection", s.spec.solution[s.selected], StarterPuzzle.guideDigit(s))
+        while (s.status == GridStatus.PLAYING) s.enter(s.spec.solution[s.selected])
+        assertNull("nothing after the win", StarterPuzzle.guideDigit(s))
+
+        val ordinary = GridPlayState(StarterPuzzle.spec(7), forgiving = false)
+        ordinary.selectNextOpen()
+        assertNull("never on an ordinary Sudoku", StarterPuzzle.guideDigit(ordinary))
+        val given = GridPlayState(StarterPuzzle.spec(7), forgiving = true)
+        given.selected = given.spec.given.indexOfFirst { it != 0 }
+        assertNull("never on a given square", StarterPuzzle.guideDigit(given))
     }
 
     @Test fun wrong_taps_never_end_it() {

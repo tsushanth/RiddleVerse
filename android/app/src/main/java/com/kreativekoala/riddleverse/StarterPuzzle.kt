@@ -6,15 +6,23 @@ import com.google.gson.Gson
 import org.json.JSONObject
 
 /**
- * The first puzzle a new player meets: a 4x4 Sudoku with five blanks, generated on the device (no network, no
+ * The first puzzle a new player meets: a 4x4 Sudoku with three blanks, generated on the device (no network, no
  * language), tap only, with no lives and no time limit, so it can always be finished.
+ *
+ * Android 214: was five blanks placed at random (CLUES = 11). Of the likely-real new players in the 28 days to 25 Dec
+ * only 12 of 98 finished it; those who did took a median 39 s for five taps, so it was not the quick first win it was
+ * meant to be. Now each blank is the only gap in its row, its column and its box, so any one line shows the missing
+ * number, and if the player waits the right number key pulses ([guideDigit]): three taps, about 15-30 s.
  */
 object StarterPuzzle {
     const val ID_PREFIX = "starter_"
     /** puzzle_type in puzzle_events, so first-puzzle outcomes are not mixed up with ordinary easy Sudoku. */
     const val TELEMETRY_TYPE = "starter"
     const val SIZE = 4
-    const val CLUES = 11
+    const val BLANKS = 3
+    const val CLUES = SIZE * SIZE - BLANKS
+    /** Idle time on the selected square before its number key starts to pulse. */
+    const val GUIDE_DELAY_MS = 4000L
 
     fun create(seed: Long = System.nanoTime()): Puzzle = Puzzle(
         puzzleId = "$ID_PREFIX$seed",
@@ -28,8 +36,36 @@ object StarterPuzzle {
 
     fun isStarter(puzzle: Puzzle?): Boolean = puzzle?.puzzleId?.startsWith(ID_PREFIX) == true
 
-    fun spec(seed: Long): GridSpec = SudokuGenerator.generate(SIZE, 2, 2, CLUES, seed).let {
-        GridSpec(GridGame.SUDOKU, it.size, "easy", it.puzzle, it.solution, boxRows = it.boxRows, boxCols = it.boxCols)
+    fun spec(seed: Long): GridSpec {
+        val full = SudokuGenerator.generate(SIZE, 2, 2, SIZE * SIZE, seed) // full grid: nothing removed
+        val given = full.solution.copyOf()
+        blankCells(seed).forEach { given[it] = 0 }
+        return GridSpec(GridGame.SUDOKU, SIZE, "easy", given, full.solution, boxRows = 2, boxCols = 2)
+    }
+
+    /**
+     * [BLANKS] cells, no two sharing a row, a column or a 2x2 box: rows 0..3 get columns p[0..3] where the two rows of
+     * each box band use different column halves; one row is then left full.
+     */
+    fun blankCells(seed: Long): List<Int> {
+        val rnd = kotlin.random.Random(seed xor 0x5EED_57A2L)
+        val perms = permutations(listOf(0, 1, 2, 3)).filter { p -> p[0] / 2 != p[1] / 2 && p[2] / 2 != p[3] / 2 }
+        val p = perms[rnd.nextInt(perms.size)]
+        val skip = rnd.nextInt(SIZE)
+        return (0 until SIZE).filter { it != skip }.take(BLANKS).map { r -> r * SIZE + p[r] }
+    }
+
+    private fun permutations(xs: List<Int>): List<List<Int>> =
+        if (xs.size <= 1) listOf(xs) else xs.flatMap { x -> permutations(xs - x).map { listOf(x) + it } }
+
+    /**
+     * The number key to pulse on the starter board: the answer for the selected square while it is still open or
+     * wrong. Null on any other board, or when nothing is waiting.
+     */
+    fun guideDigit(state: GridPlayState): Int? {
+        val i = state.selected
+        if (!state.forgiving || state.status != GridStatus.PLAYING || i < 0 || state.isGiven(i)) return null
+        return if (state.values[i] == state.spec.solution[i]) null else state.spec.solution[i]
     }
 }
 
