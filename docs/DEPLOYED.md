@@ -1,5 +1,15 @@
 # Deployed releases (Play)
 
+## 2026-12-25 00:45 UTC Web: quiz-web-frontend v148 (PRs #402, #405, main 137f102f)
+- v147 -> v148 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 137f102f, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MANA4929GM3DGX5HWZTR7FYK`. Deployed `web/` tree 9a6481c equals origin/main's. claudevin deploy-notes: nothing waiting.
+- #402 (merged earlier, first deploy): account deletion also clears `rv_fallback_topics` and `rv_fallback_rankings` (`routes/account.routes.js`).
+- #405:
+  - `/api/auth/supabase-exchange` links a Supabase Google user with a Google-verified email to the existing Firebase account with that email (Firebase Auth Admin lookup, no Firestore). Email/password users are never matched by email. Lookup failure: 503 (no new `sb_` uid). Firebase uid already linked elsewhere: 409. Firebase Admin down: a mapped user gets `{ firebaseCustomToken: null, canonicalUid }`.
+  - Web leaderboard: the web sends only the coins just earned; `POST /api/leaderboard/update-score` needs a verified Firebase or Supabase token, takes the user id from it and stores the display name / first name / "Player" (never an email or "web-user"). Existing rows untouched. `POST /update-score` (Android) unchanged.
+- Supabase project uujjodxicvifmiwlimob: Google provider enabled (client id = Firebase web client id; no secret needed for ID-token sign-in).
+- **Checks:** `/api/health` 200 x3 (first 9.1 s, cold machine; then 0.31-0.38 s). `POST /api/leaderboard/update-score` without a token -> 401 "Sign in required". `POST /api/auth/supabase-exchange` without a token -> 401. `POST /update-score` `{}` -> 400 (Android path unchanged). Served bundle `assets/index-BKh6NhAw.js` has no "web-user".
+- **Rollback:** `flyctl releases rollback 147 -a quiz-web-frontend`. The Supabase Google provider can be switched off in the auth config without a deploy.
+
 ## 2026-12-24 06:17 UTC Web: quiz-web-frontend v147 (PR #397, main 4b99923a)
 - v146 -> v147 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached worktree of origin/main 4b99923a, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAKB4AH4H976Q02A8Z219KP3`. Deployed `web/` tree 31c11d1 equals origin/main's. #397 is the only `web/` change since v146 (config only, `web/fly.toml`).
 - #397: `min_machines_running = 1` in [http_service], so one machine stays warm and requests no longer wait about 8 s for a cold start. `auto_stop_machines = "stop"` and `auto_start_machines = true` are unchanged; the second machine still stops when idle.
