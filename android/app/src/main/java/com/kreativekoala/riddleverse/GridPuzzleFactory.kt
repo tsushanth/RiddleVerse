@@ -49,19 +49,20 @@ object GridPuzzleFactory {
         else -> "medium"
     }
 
-    fun build(game: GridGame, difficulty: String, seed: Long): GridSpec {
+    /** [humanSolvable] (grid_logic_solvable flag): the board can be finished by deduction alone, see [LogicGridGenerators]. */
+    fun build(game: GridGame, difficulty: String, seed: Long, humanSolvable: Boolean = false): GridSpec {
         val d = normalizeDifficulty(difficulty)
         return when (game) {
-            GridGame.SUDOKU -> SudokuGenerator.generate(d, seed).let {
+            GridGame.SUDOKU -> (if (humanSolvable) LogicGridGenerators.sudoku(d, seed) else SudokuGenerator.generate(d, seed)).let {
                 GridSpec(game, it.size, d, it.puzzle, it.solution, boxRows = it.boxRows, boxCols = it.boxCols)
             }
-            GridGame.BINAIRO -> BinairoGenerator.generate(d, seed).let {
+            GridGame.BINAIRO -> (if (humanSolvable) LogicGridGenerators.binary(d, seed) else BinairoGenerator.generate(d, seed)).let {
                 GridSpec(game, it.size, d, it.puzzle, it.solution)
             }
-            GridGame.CAGE_MATH -> KenKenGenerator.generate(d, seed).let {
+            GridGame.CAGE_MATH -> (if (humanSolvable) LogicGridGenerators.cageMath(d, seed) else KenKenGenerator.generate(d, seed)).let {
                 GridSpec(game, it.size, d, IntArray(it.size * it.size), it.solution, cages = it.cages, cageOf = it.cageOf)
             }
-            GridGame.SIGN_GRID -> FutoshikiGenerator.generate(d, seed).let {
+            GridGame.SIGN_GRID -> (if (humanSolvable) LogicGridGenerators.signGrid(d, seed) else FutoshikiGenerator.generate(d, seed)).let {
                 GridSpec(game, it.size, d, it.givens, it.solution, hRel = it.hRel, vRel = it.vRel)
             }
         }
