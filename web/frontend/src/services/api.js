@@ -192,11 +192,15 @@ export const api = {
     }
   },
 
-  async updateCoins(userId, coins) {
+  // Adds the coins just earned (not the balance) to the signed-in player's leaderboard total. The server takes the
+  // player and name from the sign-in token, so nothing is sent without one.
+  async addLeaderboardPoints(amount) {
+    const headers = await getAuthHeaders()
+    if (!headers.Authorization) return { skipped: 'signed_out' }
     const response = await fetch(`${API_BASE_URL}/api/leaderboard/update-score`, {
       method: 'POST',
-      headers: await getAuthHeaders(),
-      body: JSON.stringify({ userId, score: coins, name: 'web-user' })
+      headers,
+      body: JSON.stringify({ score: amount })
     })
     return response.json()
   },

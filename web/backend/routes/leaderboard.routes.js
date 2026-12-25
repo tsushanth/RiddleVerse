@@ -5,9 +5,9 @@ import {
     getFeaturedPuzzles
 } from '../services/puzzleService.js';
 import { supabase } from '../config/database.js';
-import { clampScoreDelta } from '../utils/scoreBounds.js';
 import { publicUserId, publicName, ownRowMarker } from '../utils/publicIdentity.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
+import { createUpdateScoreHandler } from '../services/leaderboardScore.js';
 
 const router = express.Router();
 
@@ -74,51 +74,8 @@ router.get('/score', async (req, res) => {
     }
 });
 
-// Update user score
-router.post('/update-score', async (req, res) => {
-    const { userId, name, score: rawScore } = req.body;
-    const score = clampScoreDelta(rawScore);
-
-    if (!userId || !name || score === null) {
-        return res.status(400).json({ error: 'Invalid request' });
-    }
-
-    try {
-        const { data: existing, error: fetchError } = await supabase
-            .from('leaderboard')
-            .select('score')
-            .eq('user_id', userId)
-            .maybeSingle();
-
-        if (fetchError) throw fetchError;
-
-        const previousScore = existing?.score || 0;
-        const newTotalScore = previousScore + score;
-
-        const { error: upsertError } = await supabase
-            .from('leaderboard')
-            .upsert({
-                user_id: userId,
-                name,
-                score: newTotalScore,
-                last_updated: new Date().toISOString()
-            });
-
-        if (upsertError) throw upsertError;
-
-        res.json({
-            message: existing
-                ? `Score added. Previous: ${previousScore}, Added: ${score}, New total: ${newTotalScore}`
-                : `New score recorded: ${score}`,
-            previousScore: previousScore,
-            addedScore: score,
-            newTotal: newTotalScore
-        });
-    } catch (error) {
-        console.error('Error updating score:', error);
-        res.status(500).json({ error: 'Failed to update score' });
-    }
-});
+// Update user score (web app): token-only, see services/leaderboardScore.js.
+router.post('/update-score', createUpdateScoreHandler());
 
 // Delete user score
 router.post('/delete-score', requireAdminKey, async (req, res) => {
