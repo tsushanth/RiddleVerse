@@ -670,7 +670,7 @@ fun AdaptiveImagePuzzleScreen(
     // Adaptive difficulty manager
     val difficultyManager = remember { DifficultyManager() }
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("imagePuzzle"))
+        mutableStateOf(difficultyManager.selectStartLevel("imagePuzzle", difficulty)) // the level chosen on the start screen (the wrapper passes it as difficulty)
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }
