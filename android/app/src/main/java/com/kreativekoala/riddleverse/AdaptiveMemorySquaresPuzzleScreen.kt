@@ -85,7 +85,7 @@ fun AdaptiveMemorySquaresPuzzleScreen(
     var showHint by remember { mutableStateOf(false) }
 
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("memorysquares"))
+        mutableStateOf(difficultyManager.selectStartLevel("memorysquares", initialDifficulty)) // the level chosen on the start screen
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }

@@ -270,10 +270,22 @@ class DifficultyManager {
         // generateAdaptiveCryptoConfig (auto-reveal on Easy, 15%/25% locked letters), AdaptiveSubscriptionPuzzleGenerator
         // (bigger payments, closer options) and generateAdaptiveImagePuzzleConfig (preview and hints off on Hard).
         // (The 15-level "crypto" table above is not read by any screen.)
+        // Part 3 (1225), same bug: Division, Tip Bubble, Percentage, Conversion, Subtraction, Math Estimation, Number Sum,
+        // Triangle Dot, Context Switch, Math Comparison and Dual Card. Per-level settings already exist in each screen's
+        // generator, keyed by level name (AdaptiveDivisionPuzzleGenerator, AdaptiveTipCalculationGenerator,
+        // generatePercentageForLevel, AdaptiveConversionPuzzleGenerator, AdaptiveSubtractionPuzzleGenerator,
+        // generateEstimationForLevel) or by these levels' index (generateAdaptiveNumberSumConfig,
+        // generateAdaptiveTriangleDotPuzzleData, AdaptiveContextSwitchGenerator, AdaptiveMathComparisonGenerator,
+        // generateAdaptiveDualCardConfig). (The 15-level "dualcard" and "triangledotmemory" tables are not read by them.)
+        // Average, Memory Squares and Math Crossword already had a table under their key; only their screens changed.
         for ((key, name) in listOf(
             "uniqueObject" to "Unique Object", "memorySingle" to "Memory Match",
             "numberSequence" to "Number Sequence", "mathExpression" to "Math Expression", "cryptoPuzzle" to "Crypto Puzzle",
             "subscription" to "Subscription", "imagePuzzle" to "Image Puzzle",
+            "division" to "Division", "mathtipping" to "Tip Bubble", "percentages" to "Percentage",
+            "conversion" to "Conversion", "subtraction" to "Subtraction", "mathestimation" to "Math Estimation",
+            "numberSum" to "Number Sum", "triangleDot" to "Triangle Dot Memory", "contextSwitch" to "Context Switch",
+            "mathComparison" to "Math Comparison", "dualCardTask" to "Dual Card Task",
         )) {
             puzzleTypeConfigs[key] = puzzleTypeConfigs["average"]!!.copy(name = name)
         }

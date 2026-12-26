@@ -120,7 +120,7 @@ object Batch4Tutorials {
         val TOP = AdaptiveCardData('E', 4, isLetterFirst = true, textColor = Color.Black)
         val BOTTOM = AdaptiveCardData('B', 7, isLetterFirst = false, textColor = Color.Black)
         fun text(c: AdaptiveCardData) = if (c.isLetterFirst) "${c.letter}${c.digit}" else "${c.digit}${c.letter}"
-        val level get() = DifficultyManager().getCurrentDifficulty("dualCardTask")
+        val level get() = DifficultyManager().selectStartLevel("dualCardTask", "Easy")
         val config get() = generateAdaptiveDualCardConfig(level)
         const val ANSWER_SECONDS = 1
         val firstAnswer get() = level.let {

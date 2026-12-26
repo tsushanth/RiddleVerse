@@ -114,7 +114,7 @@ fun AdaptiveSubtractionPuzzleScreen(
     // Adaptive difficulty manager
     val difficultyManager = remember { DifficultyManager() }
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("subtraction"))
+        mutableStateOf(difficultyManager.selectStartLevel("subtraction", initialDifficulty)) // the level chosen on the start screen
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }
