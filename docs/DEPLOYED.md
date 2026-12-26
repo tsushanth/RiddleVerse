@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## 2026-12-26 03:00 UTC Web: quiz-web-frontend v158 (PR #431, #434, main 2a55df49)
+- v157 -> v158 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main 2a55df49, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAR4A0BW9SCPSJY0J96RF9E6`. The deployed `web/` tree 39d03594 equals origin/main's. #431 and #434 are the only `web/` changes since v157. claudevin deploy-notes: nothing waiting.
+- `/ai-solve-videos.json` now lists all 23 "Watch AI solve it" Shorts (su Ti @suTi-t3m). New: subtraction `_I9n-jQByug` (#431), division `6y3_iAIh1x4`, mathcomparison `MdtzRdKMBmM`, numbersum `pybBIOrz0gU` (#434). All four are public, in the public "Watch AI solve it" playlist (23 videos), audience "not made for kids". The four failed "Daily upload limit reached" entries from 25 Dec were deleted in the app.
+- **Checks:** live `https://puzzleverseai.com/ai-solve-videos.json` returns 200 application/json with 23 keys, including the four new URLs. oEmbed confirms each new video is public with the expected title; each watch page has the expected description.
+- **Rollback:** `flyctl releases rollback 157 -a quiz-web-frontend` (back to the 19-video map).
+
 ## 2026-12-25 23:55 UTC Web: quiz-web-frontend v157 (PR #428, main 7a028bce) + auth email sender + score reset (owner Yes 14:16 PT)
 - Only a verified email claims an email-keyed leaderboard row (Firebase `email_verified`, Supabase confirmed). A token whose own email matches but is unverified gets 403 `{error:'email_unverified'}`. All 107 email-keyed rows belonged to verified accounts at deploy time.
 - Deployed from detached origin/main 7a028bce; web tree 60d273d2 equals origin/main's. Rollback: `flyctl releases rollback 156 -a quiz-web-frontend`.
