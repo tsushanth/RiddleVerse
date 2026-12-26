@@ -1,5 +1,12 @@
 # Deployed releases (Play)
 
+## 2026-12-26 06:10 UTC Web: quiz-web-frontend v159 (PR #440, main 5e00db54)
+- v158 -> v159 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main 5e00db54, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MARFD05MRJF5YSH9801TR39V`. The deployed `web/` tree 36588a96 equals origin/main's. #440 is the only `web/` change since v158.
+- The flip-card matching game (type `colorshapematching`) is now "Pair Match" (owner-approved name and description). Home tile "Shape Match / Match colored shapes" -> "Pair Match / Flip cards to find matching pairs"; `/puzzle/colorshapematching` page title "Color Shape Match | RiddleVerse" -> "Pair Match | RiddleVerse"; `games.colorshapematching` name added to all 32 `web/shared/i18n` locales. The colour-word game Color Shape Match (`colormatching`) and the Android app are unchanged.
+- Not in v159: the /play entry (#441, held for owner OK on its how-to, tip and tutorial text). `/play/colorshapematching` still returns 404 until it ships.
+- **Checks:** live headless Chrome with a fake browser-only Firebase user (writes and analytics blocked): `/` shows the tile "Pair Match / Flip cards to find matching pairs" next to "Color Shape Match / Does the word name the colour?"; `/puzzle/colorshapematching?theme=animals` loads the board (title "Pair Match | RiddleVerse", theme select = animals, "Moves: 0 | Pairs: 0/6").
+- **Rollback:** `flyctl releases rollback 158 -a quiz-web-frontend`.
+
 ## 2026-12-26 05:30 UTC Android: RiddleVerse 217 (versionCode 217, PRs #432 #437, main 819c3fef) on production 100%
 - Built from main 819c3fef (android tree identical). #438 (Memory Match) was merged after the build and is NOT in 217; it ships in 218. Play edit 16097987366563732194, read-back: production = 217 only, name 217.0, notes "Improvements and fixes.", status completed. Previous: 216.
 - Rating card events (moment, ask, held back with reason, card likely shown/ignored) now also go to app_lifecycle.prompt_counters (id-free), not only GA4.
