@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Vienu metu gaunate %1$d detales, o kai visos padėtos, atsiranda naujos. Žaidimas pralaimimas, kai netelpa jokia detalė arba detalės baigiasi, todėl laikykite lentą tvarkingą. Atšaukti grąžina vieną ėjimą, Iš naujo pradeda iš pradžių, o Užuomina apibrėžia gerą vietą.</string>
     <string name="tut_pp_s4_title">Taškai</string>
     <string name="tut_pp_s4_body">Kiekviena detalė duoda tiek taškų, kiek turi langelių, o jos išvalytos linijos prideda %1$d už vieną, %2$d už dvi vienu metu ir %3$d už tris. Galutinis rezultatas – %4$d plius pusė to, plius %5$d už kiekvieną likusią detalę. Lengvas lygis su %6$d taškų ir %7$d likusiomis detalėmis duoda %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Raskite išsiskiriantį</string>
+    <string name="tut_uo_s1_body">Kiekvienas lentos objektas, išskyrus vieną, turi porą: tokios pat formos ir tokios pat spalvos objektą. Bakstelėkite tą vienintelį objektą, kuris poros neturi.</string>
+    <string name="tut_uo_s2_title">Forma ir spalva kartu</string>
+    <string name="tut_uo_s2_body">Išsiskiriantis objektas gali būti tokios pat formos kaip vieni objektai ir tokios pat spalvos kaip kiti. Čia yra kitų trikampių ir kitų mėlynų objektų, bet tik vienas mėlynas trikampis, todėl bakstelėti reikia jį.</string>
+    <string name="tut_uo_s3_title">Širdelės ir laikrodis</string>
+    <string name="tut_uo_s3_body">Kiekvienoje lentoje yra %1$d objektų, %2$d sekundžių laikrodyje ir %3$d širdelės. Klaidingas bakstelėjimas atima širdelę ir pažymi tą objektą, o jūs ieškote toliau. Jei baigiasi laikas, tai irgi atima širdelę, o laikrodis pradeda iš naujo. Lenta lieka, kol rasite išsiskiriantį objektą arba prarasite paskutinę širdelę, tada parodomas atsakymas.</string>
+    <string name="tut_uo_s4_title">Taškai</string>
+    <string name="tut_uo_s4_body">Radę išsiskiriantį objektą gaunate taškų, o už greitą radimą – premiją. Raskite jį pirmu bakstelėjimu per %1$d sekundes ir gausite %2$d taškų; po vieno klaidingo bakstelėjimo tas pats radimas duoda %3$d.</string>
+    <string name="tut_sy_s1_title">Nukopijuokite raštą</string>
+    <string name="tut_sy_s1_body">Kairiajame tinklelyje rodomas raštas. Bakstelėkite dešiniojo tinklelio langelius, kad užpildytumėte tuos pačius langelius. Bakstelėkite užpildytą langelį dar kartą, kad jį išvalytumėte.</string>
+    <string name="tut_sy_s2_title">Veidrodiniai raundai</string>
+    <string name="tut_sy_s2_body">Kai rodomas 🪞 veidrodžio ženklas, nupieškite raštą apverstą. ↔ apverčia jį iš kairės į dešinę, o ↕ – iš viršaus į apačią. Lengvame lygyje veidrodis visada apverčia iš kairės į dešinę.</string>
+    <string name="tut_sy_s3_title">Tikrinama, kai skaičiai sutampa</string>
+    <string name="tut_sy_s3_body">Skaitiklis rodo, kiek langelių užpildėte ir kiek jų turi raštas, o jūsų atsakymas patikrinamas, kai tik skaičiai sutampa. Raundas – tai %1$d × %1$d tinklelis ir %2$d sekundžių, o jūs turite %3$d širdeles. Neteisingas atsakymas atima širdelę ir nutraukia seriją, o raundas baigiasi, kai baigiasi laikas.</string>
+    <string name="tut_sy_s4_title">Taškai</string>
+    <string name="tut_sy_s4_body">Teisingas atsakymas duoda taškų – daugiau didesniuose tinkleliuose ir su serija, plius premiją už greitą atsakymą. Teisingas atsakymas per %1$d sekundes pirmame raunde duoda %2$d.</string>
 </resources>

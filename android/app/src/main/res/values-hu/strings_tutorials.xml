@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Egyszerre %1$d elemet kapsz, és újakat, ha mind le van téve. A játék elveszett, ha egy elem sem fér el, vagy elfogynak az elemek, ezért tartsd rendben a táblát. A Visszavonás visszavesz egy lépést, az Újrakezdés újraindít, a Tipp pedig körvonalazza egy jó helyet.</string>
     <string name="tut_pp_s4_title">Pontszám</string>
     <string name="tut_pp_s4_body">Minden elem a mezői számának megfelelő pontot ér, és a törölt sorok ezt egynél %1$d, egyszerre kettőnél %2$d, háromnál %3$d ponttal növelik. A végső pontszámod %4$d plusz ennek fele, plusz %5$d minden megmaradt elemért. Könnyű szint %6$d ponttal és %7$d megmaradt elemmel %8$d pontot ér.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Keresd a kakukktojást</string>
+    <string name="tut_uo_s1_body">A táblán egy kivételével minden tárgynak van párja: ugyanolyan alakú és ugyanolyan színű. Koppints arra az egy tárgyra, amelynek nincs párja.</string>
+    <string name="tut_uo_s2_title">Alak és szín együtt</string>
+    <string name="tut_uo_s2_body">A kakukktojás alakja egyezhet néhány tárgyéval, színe pedig másokéval. Itt vannak más háromszögek és más kék tárgyak is, de csak egy kék háromszög, ezért arra kell koppintani.</string>
+    <string name="tut_uo_s3_title">Szívek és az óra</string>
+    <string name="tut_uo_s3_body">Minden táblán %1$d tárgy van, az órán %2$d másodperc, és %3$d szíved van. A rossz koppintás egy szívbe kerül és megjelöli azt a tárgyat, te pedig keresel tovább. Ha lejár az idő, az is egy szívbe kerül, és az óra újraindul. A tábla addig marad, amíg meg nem találod a kakukktojást vagy el nem veszíted az utolsó szívedet, és ekkor megjelenik a megoldás.</string>
+    <string name="tut_uo_s4_title">Pontszám</string>
+    <string name="tut_uo_s4_body">A kakukktojás megtalálása pontot ér, gyors találatért bónusszal. Ha első koppintásra, %1$d másodperc alatt találod meg, %2$d pontot kapsz; egy rossz koppintás után ugyanez a találat %3$d pontot ér.</string>
+    <string name="tut_sy_s1_title">Másold le a mintát</string>
+    <string name="tut_sy_s1_body">A bal oldali rács egy mintát mutat. Koppints a jobb oldali rács négyzeteire, hogy ugyanazokat a négyzeteket töltsd ki. Egy kitöltött négyzetre újra koppintva törölheted.</string>
+    <string name="tut_sy_s2_title">Tükörkörök</string>
+    <string name="tut_sy_s2_body">Amikor megjelenik a 🪞 tükörjel, a mintát tükrözve rajzold le. A ↔ balról jobbra, a ↕ fentről lefelé tükrözi. Könnyű szinten a tükrözés mindig balról jobbra történik.</string>
+    <string name="tut_sy_s3_title">Ellenőrzés, amikor a számok egyeznek</string>
+    <string name="tut_sy_s3_body">A számláló mutatja, hány négyzetet töltöttél ki, és hány van a mintában; a válaszodat azonnal ellenőrizzük, amint a kettő egyezik. Egy kör %1$d × %1$d rácsból és %2$d másodpercből áll, és %3$d szíved van. A rossz válasz egy szívbe kerül és megszakítja a sorozatodat, a kör pedig akkor ér véget, amikor lejár az idő.</string>
+    <string name="tut_sy_s4_title">Pontszám</string>
+    <string name="tut_sy_s4_body">A helyes válasz pontot ér, nagyobb rácson és sorozatban többet, plusz bónuszt a gyors válaszért. Az első körben %1$d másodperc alatt adott helyes válasz %2$d pontot ér.</string>
 </resources>

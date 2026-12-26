@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Dobite %1$d kosov naenkrat, nove pa, ko so vsi postavljeni. Igra je izgubljena, ko noben kos ne ustreza ali kosov zmanjka, zato polje držite urejeno. Razveljavi vzame nazaj potezo, Znova začne od začetka, Namig pa obrobi dobro mesto.</string>
     <string name="tut_pp_s4_title">Rezultat</string>
     <string name="tut_pp_s4_body">Vsak kos prinese točke za svoja polja, vrstice, ki jih počisti, pa dodajo %1$d za eno, %2$d za dve hkrati in %3$d za tri. Končni rezultat je %4$d plus polovica tega, plus %5$d za vsak preostali kos. Lahka z %6$d točkami in %7$d preostalimi kosi prinese %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Poiščite edinega brez para</string>
+    <string name="tut_uo_s1_body">Vsak predmet na plošči razen enega ima dvojčka: enako obliko v enaki barvi. Tapnite edini predmet, ki nima dvojčka.</string>
+    <string name="tut_uo_s2_title">Oblika in barva skupaj</string>
+    <string name="tut_uo_s2_body">Predmet brez para ima lahko enako obliko kot nekateri predmeti in enako barvo kot drugi. Tu so še drugi trikotniki in drugi modri predmeti, a le en moder trikotnik, zato tapnite prav tega.</string>
+    <string name="tut_uo_s3_title">Srca in ura</string>
+    <string name="tut_uo_s3_body">Vsaka plošča ima %1$d predmetov, %2$d sekund na uri in %3$d src. Napačen tap vzame srce in označi ta predmet, vi pa iščete naprej. Če zmanjka časa, tudi to vzame srce in ura začne znova. Plošča ostane, dokler ne najdete predmeta brez para ali ne izgubite zadnjega srca, nato se prikaže odgovor.</string>
+    <string name="tut_uo_s4_title">Rezultat</string>
+    <string name="tut_uo_s4_body">Ko najdete predmet brez para, dobite točke in bonus za hitrost. Najdite ga s prvim tapom v %1$d sekundah za %2$d točk; po enem napačnem tapu ista najdba prinese %3$d.</string>
+    <string name="tut_sy_s1_title">Prerišite vzorec</string>
+    <string name="tut_sy_s1_body">Mreža na levi prikazuje vzorec. Tapajte polja na mreži na desni, da zapolnite enaka polja. Ponovno tapnite zapolnjeno polje, da ga počistite.</string>
+    <string name="tut_sy_s2_title">Zrcalni krogi</string>
+    <string name="tut_sy_s2_body">Ko se prikaže znak ogledala 🪞, narišite vzorec prezrcaljen. ↔ ga prezrcali od leve proti desni, ↕ pa od zgoraj navzdol. Na lahki ogledalo vedno zrcali od leve proti desni.</string>
+    <string name="tut_sy_s3_title">Preverjeno, ko se število ujema</string>
+    <string name="tut_sy_s3_body">Števec kaže, koliko polj ste zapolnili in koliko jih ima vzorec, odgovor pa se preveri takoj, ko se števili ujemata. Krog je mreža %1$d x %1$d s %2$d sekundami, imate pa %3$d src. Napačen odgovor vzame srce in prekine niz, krog pa se konča, ko poteče čas.</string>
+    <string name="tut_sy_s4_title">Rezultat</string>
+    <string name="tut_sy_s4_body">Pravilen odgovor prinese točke, več na večjih mrežah in z nizom, poleg tega pa bonus za hiter odgovor. Pravilen odgovor v %1$d sekundah v prvem krogu prinese %2$d.</string>
 </resources>

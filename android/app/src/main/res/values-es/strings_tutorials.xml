@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Recibes %1$d piezas a la vez, y otras nuevas cuando colocas todas. Pierdes la partida cuando no cabe ninguna pieza o se acaban las piezas, así que mantén el tablero ordenado. Deshacer anula un movimiento, Reiniciar empieza de nuevo y Pista marca un buen lugar.</string>
     <string name="tut_pp_s4_title">Puntuación</string>
     <string name="tut_pp_s4_body">Cada pieza suma tantos puntos como casillas, y las líneas que borra suman %1$d por una, %2$d por dos a la vez y %3$d por tres. Tu puntuación final es %4$d más la mitad de eso, más %5$d por cada pieza sobrante. Fácil con %6$d puntos y %7$d piezas sobrantes da %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Encuentra el diferente</string>
+    <string name="tut_uo_s1_body">Todos los objetos del tablero menos uno tienen un gemelo: la misma forma en el mismo color. Toca el único objeto que no tiene gemelo.</string>
+    <string name="tut_uo_s2_title">Forma y color a la vez</string>
+    <string name="tut_uo_s2_body">El diferente puede compartir su forma con algunos objetos y su color con otros. Aquí hay otros triángulos y otros objetos azules, pero solo un triángulo azul, así que ese es el que debes tocar.</string>
+    <string name="tut_uo_s3_title">Corazones y reloj</string>
+    <string name="tut_uo_s3_body">Cada tablero tiene %1$d objetos, %2$d segundos en el reloj y %3$d corazones. Un toque incorrecto te cuesta un corazón y marca ese objeto, y sigues buscando. Si se acaba el tiempo, también te cuesta un corazón y el reloj vuelve a empezar. El tablero sigue hasta que encuentres el diferente o pierdas tu último corazón, y entonces se muestra la respuesta.</string>
+    <string name="tut_uo_s4_title">Puntuación</string>
+    <string name="tut_uo_s4_body">Encontrar el diferente da puntos, con un bonus por encontrarlo rápido. Encuéntralo con tu primer toque en %1$d segundos para conseguir %2$d puntos; tras un toque incorrecto, el mismo hallazgo da %3$d.</string>
+    <string name="tut_sy_s1_title">Copia el patrón</string>
+    <string name="tut_sy_s1_body">La cuadrícula de la izquierda muestra un patrón. Toca casillas de la cuadrícula de la derecha para rellenar las mismas casillas. Vuelve a tocar una casilla rellena para vaciarla.</string>
+    <string name="tut_sy_s2_title">Rondas espejo</string>
+    <string name="tut_sy_s2_body">Cuando aparece el signo de espejo 🪞, dibuja el patrón volteado. ↔ lo voltea de izquierda a derecha y ↕ de arriba abajo. En Fácil, los espejos siempre voltean de izquierda a derecha.</string>
+    <string name="tut_sy_s3_title">Se comprueba cuando el número coincide</string>
+    <string name="tut_sy_s3_body">El contador muestra cuántas casillas has rellenado y cuántas tiene el patrón, y tu respuesta se comprueba en cuanto coinciden. Una ronda es una cuadrícula de %1$d por %1$d con %2$d segundos, y tienes %3$d corazones. Una respuesta incorrecta te cuesta un corazón y termina tu racha, y la ronda acaba cuando se agota el tiempo.</string>
+    <string name="tut_sy_s4_title">Puntuación</string>
+    <string name="tut_sy_s4_body">Una respuesta correcta da puntos, más en cuadrículas más grandes y con racha, además de un bonus por responder rápido. Una respuesta correcta en %1$d segundos en tu primera ronda da %2$d.</string>
 </resources>

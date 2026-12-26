@@ -869,6 +869,7 @@ fun GameCompactHud(
                 maxLines = 1
             )
         }
+        StepOnlyHelpButton() // step tutorial "?" (Symmetry)
         Row {
             repeat(maxLives.coerceIn(1, 5)) { index ->
                 Text(text = if (index < lives) "❤️" else "🤍", fontSize = 16.sp, maxLines = 1)

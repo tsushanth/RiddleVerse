@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Jy kry %1$d stukke op \'n slag, en nuwes sodra almal geplaas is. Die speletjie is verloor wanneer geen stuk pas nie of die stukke op is, so hou die bord netjies. Ontdoen neem \'n skuif terug, Herbegin begin weer en Wenk omlyn \'n goeie plek.</string>
     <string name="tut_pp_s4_title">Telling</string>
     <string name="tut_pp_s4_body">Elke stuk gee punte vir sy blokkies, en die lyne wat dit skoonmaak voeg %1$d by vir een, %2$d vir twee gelyk en %3$d vir drie. Jou eindtelling is %4$d plus die helfte daarvan, plus %5$d vir elke stuk oor. Maklik met %6$d punte en %7$d stukke oor gee %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Vind die uitsondering</string>
+    <string name="tut_uo_s1_body">Elke voorwerp op die bord behalwe een het \'n tweeling: dieselfde vorm in dieselfde kleur. Tik die een voorwerp wat geen tweeling het nie.</string>
+    <string name="tut_uo_s2_title">Vorm en kleur saam</string>
+    <string name="tut_uo_s2_body">Die uitsondering kan sy vorm met sommige voorwerpe deel en sy kleur met ander. Hier is daar ander driehoeke en ander blou voorwerpe, maar net een blou driehoek, so dit is die een om te tik.</string>
+    <string name="tut_uo_s3_title">Harte en die klok</string>
+    <string name="tut_uo_s3_body">Elke bord het %1$d voorwerpe, %2$d sekondes op die klok en %3$d harte. \'n Verkeerde tik kos \'n hart en merk daardie voorwerp, en jy soek verder. As die klok uitloop, kos dit ook \'n hart en die klok begin weer. Die bord bly tot jy die uitsondering vind of jou laaste hart verloor, en dan word die antwoord gewys.</string>
+    <string name="tut_uo_s4_title">Telling</string>
+    <string name="tut_uo_s4_body">Om die uitsondering te vind tel punte, met \'n bonus as jy dit vinnig vind. Vind dit met jou eerste tik in %1$d sekondes vir %2$d punte; na een verkeerde tik tel dieselfde vonds %3$d.</string>
+    <string name="tut_sy_s1_title">Kopieer die patroon</string>
+    <string name="tut_sy_s1_body">Die rooster links wys \'n patroon. Tik blokkies op die rooster regs om dieselfde blokkies te vul. Tik weer op \'n gevulde blokkie om dit skoon te maak.</string>
+    <string name="tut_sy_s2_title">Spieëlrondtes</string>
+    <string name="tut_sy_s2_body">Wanneer die 🪞-spieëlteken wys, teken jy eerder die patroon omgekeer. ↔ keer dit van links na regs om en ↕ keer dit van bo na onder om. Op Maklik keer spieëls altyd van links na regs om.</string>
+    <string name="tut_sy_s3_title">Nagegaan wanneer die getalle ooreenstem</string>
+    <string name="tut_sy_s3_body">Die teller wys hoeveel blokkies jy gevul het en hoeveel die patroon het, en jou antwoord word nagegaan sodra hulle ooreenstem. \'n Rondte is \'n %1$d by %1$d rooster met %2$d sekondes, en jy het %3$d harte. \'n Verkeerde antwoord kos \'n hart en eindig jou reeks, en die rondte eindig wanneer die tyd opraak.</string>
+    <string name="tut_sy_s4_title">Telling</string>
+    <string name="tut_sy_s4_body">\'n Regte antwoord tel punte, meer op groter roosters en met \'n reeks, plus \'n bonus vir vinnige antwoorde. \'n Regte antwoord in %1$d sekondes in jou eerste rondte tel %2$d.</string>
 </resources>

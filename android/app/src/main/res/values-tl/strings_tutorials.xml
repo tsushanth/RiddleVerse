@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Makakakuha ka ng %1$d piraso bawat beses, at bago kapag nailagay na lahat. Talo ang laro kapag walang pirasong kasya o naubos ang mga piraso, kaya panatilihing maayos ang board. Ibinabalik ng Undo ang isang galaw, nagsisimula muli ang Restart, at nagpapakita ang Hint ng magandang puwesto.</string>
     <string name="tut_pp_s4_title">Puntos</string>
     <string name="tut_pp_s4_body">Bawat piraso ay may puntos na katumbas ng mga kahon nito, at ang mga linyang nalilinis ay nagdaragdag ng %1$d para sa isa, %2$d para sa dalawa nang sabay at %3$d para sa tatlo. Ang final score mo ay %4$d plus kalahati niyon, plus %5$d para sa bawat natirang piraso. Ang Easy na may %6$d puntos at %7$d natirang piraso ay may %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Hanapin ang naiiba</string>
+    <string name="tut_uo_s1_body">Bawat bagay sa board maliban sa isa ay may kakambal: parehong hugis at parehong kulay. I-tap ang nag-iisang bagay na walang kakambal.</string>
+    <string name="tut_uo_s2_title">Hugis at kulay nang sabay</string>
+    <string name="tut_uo_s2_body">Ang naiiba ay maaaring kahugis ng ilang bagay at kakulay ng iba. Dito may ibang mga tatsulok at ibang asul na bagay, pero iisa lang ang asul na tatsulok, kaya iyon ang dapat i-tap.</string>
+    <string name="tut_uo_s3_title">Mga puso at ang orasan</string>
+    <string name="tut_uo_s3_body">Bawat board ay may %1$d bagay, %2$d segundo sa orasan at %3$d puso. Ang maling tap ay nagbabawas ng isang puso at minamarkahan ang bagay na iyon, at patuloy kang maghahanap. Kapag naubos ang oras, mababawasan ka rin ng puso at magsisimula ulit ang orasan. Mananatili ang board hanggang mahanap mo ang naiiba o mawala ang huli mong puso, at saka ipapakita ang sagot.</string>
+    <string name="tut_uo_s4_title">Puntos</string>
+    <string name="tut_uo_s4_body">May puntos ang paghanap sa naiiba, at may bonus pa kapag mabilis mo itong nahanap. Hanapin ito sa unang tap sa loob ng %1$d segundo para sa %2$d puntos; pagkatapos ng isang maling tap, ang parehong paghanap ay may %3$d.</string>
+    <string name="tut_sy_s1_title">Kopyahin ang pattern</string>
+    <string name="tut_sy_s1_body">May pattern ang grid sa kaliwa. I-tap ang mga kahon sa grid sa kanan para punan ang parehong mga kahon. I-tap ulit ang napunang kahon para burahin ito.</string>
+    <string name="tut_sy_s2_title">Mga round ng salamin</string>
+    <string name="tut_sy_s2_body">Kapag lumabas ang 🪞 na tanda ng salamin, iguhit ang pattern nang nakabaligtad. Binabaligtad ito ng ↔ mula kaliwa pakanan at ng ↕ mula itaas pababa. Sa Easy, laging kaliwa pakanan ang baligtad ng salamin.</string>
+    <string name="tut_sy_s3_title">Sinusuri kapag tugma ang bilang</string>
+    <string name="tut_sy_s3_body">Ipinapakita ng counter kung ilang kahon na ang napunan mo at ilan ang nasa pattern, at sinusuri ang sagot mo sa sandaling magtugma ang mga ito. Ang isang round ay %1$d × %1$d na grid na may %2$d segundo, at may %3$d puso ka. Ang maling sagot ay nagbabawas ng puso at tinatapos ang iyong sunod-sunod, at natatapos ang round kapag naubos ang oras.</string>
+    <string name="tut_sy_s4_title">Puntos</string>
+    <string name="tut_sy_s4_body">May puntos ang tamang sagot, mas marami sa mas malalaking grid at kapag sunod-sunod, dagdag ang bonus sa mabilis na pagsagot. Ang tamang sagot sa loob ng %1$d segundo sa una mong round ay may %2$d.</string>
 </resources>

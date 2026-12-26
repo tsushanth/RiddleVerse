@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Bạn nhận %1$d mảnh mỗi lần, và có mảnh mới khi đã đặt hết. Ván thua khi không mảnh nào vừa hoặc hết mảnh, nên hãy giữ bàn gọn gàng. Hoàn tác lấy lại một nước, Chơi lại bắt đầu lại, và Gợi ý viền một chỗ tốt.</string>
     <string name="tut_pp_s4_title">Điểm</string>
     <string name="tut_pp_s4_body">Mỗi mảnh được điểm bằng số ô của nó, và các đường nó xóa được cộng %1$d cho một đường, %2$d cho hai đường cùng lúc và %3$d cho ba. Điểm cuối của bạn là %4$d cộng một nửa số đó, cộng %5$d cho mỗi mảnh còn lại. Mức Dễ với %6$d điểm và còn %7$d mảnh được %8$d điểm.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Tìm vật khác biệt</string>
+    <string name="tut_uo_s1_body">Mọi vật trên bàn chơi, trừ một vật, đều có một vật giống hệt: cùng hình dạng và cùng màu. Hãy chạm vào vật duy nhất không có cặp.</string>
+    <string name="tut_uo_s2_title">Hình dạng và màu cùng lúc</string>
+    <string name="tut_uo_s2_body">Vật khác biệt có thể cùng hình dạng với một số vật và cùng màu với một số vật khác. Ở đây có những hình tam giác khác và những vật màu xanh dương khác, nhưng chỉ có một hình tam giác xanh dương, nên đó là vật cần chạm.</string>
+    <string name="tut_uo_s3_title">Trái tim và đồng hồ</string>
+    <string name="tut_uo_s3_body">Mỗi bàn chơi có %1$d vật, %2$d giây trên đồng hồ và %3$d trái tim. Chạm sai mất một trái tim và vật đó bị đánh dấu, rồi bạn tiếp tục tìm. Nếu hết giờ, bạn cũng mất một trái tim và đồng hồ chạy lại từ đầu. Bàn chơi giữ nguyên cho đến khi bạn tìm ra vật khác biệt hoặc mất trái tim cuối cùng, rồi đáp án được hiển thị.</string>
+    <string name="tut_uo_s4_title">Điểm</string>
+    <string name="tut_uo_s4_body">Tìm ra vật khác biệt được điểm, cộng thưởng nếu tìm nhanh. Tìm ra ngay lần chạm đầu trong %1$d giây được %2$d điểm; sau một lần chạm sai, cùng lần tìm ra đó được %3$d.</string>
+    <string name="tut_sy_s1_title">Sao chép hình mẫu</string>
+    <string name="tut_sy_s1_body">Lưới bên trái hiển thị một hình mẫu. Chạm vào các ô ở lưới bên phải để tô đúng những ô đó. Chạm lại vào ô đã tô để xóa.</string>
+    <string name="tut_sy_s2_title">Vòng gương</string>
+    <string name="tut_sy_s2_body">Khi biểu tượng gương 🪞 xuất hiện, hãy vẽ hình mẫu ở dạng lật. ↔ lật từ trái sang phải và ↕ lật từ trên xuống dưới. Ở mức Dễ, gương luôn lật từ trái sang phải.</string>
+    <string name="tut_sy_s3_title">Kiểm tra khi số lượng khớp</string>
+    <string name="tut_sy_s3_body">Bộ đếm cho biết bạn đã tô bao nhiêu ô và hình mẫu có bao nhiêu ô, và câu trả lời được kiểm tra ngay khi hai số khớp nhau. Mỗi vòng là lưới %1$d x %1$d với %2$d giây, và bạn có %3$d trái tim. Trả lời sai mất một trái tim và làm mất chuỗi, và vòng kết thúc khi hết giờ.</string>
+    <string name="tut_sy_s4_title">Điểm</string>
+    <string name="tut_sy_s4_body">Trả lời đúng được điểm, nhiều hơn ở lưới lớn hơn và khi có chuỗi, cộng thưởng khi trả lời nhanh. Trả lời đúng trong %1$d giây ở vòng đầu tiên được %2$d điểm.</string>
 </resources>

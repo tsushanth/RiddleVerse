@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Eyni anda %1$d parça alırsınız, hamısı qoyulduqda yenisi gəlir. Heç bir parça sığmayanda və ya parçalar bitəndə oyun uduzulur, ona görə lövhəni səliqəli saxlayın. Geri al gedişi qaytarır, Yenidən başla əvvəldən başladır, İpucu isə yaxşı yeri konturla göstərir.</string>
     <string name="tut_pp_s4_title">Xal</string>
     <string name="tut_pp_s4_body">Hər parça xanalarının sayı qədər xal qazanır, sildiyi xətlər isə biri üçün %1$d, eyni anda ikisi üçün %2$d, üçü üçün %3$d əlavə edir. Yekun xalınız %4$d üstəgəl onun yarısı, üstəgəl qalan hər parça üçün %5$d-dir. Asan səviyyədə %6$d xal və %7$d qalan parça %8$d xal verir.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Fərqlini tapın</string>
+    <string name="tut_uo_s1_body">Lövhədəki obyektlərdən biri istisna olmaqla hamısının əkizi var: eyni rəngdə eyni fiqur. Əkizi olmayan yeganə obyektə toxunun.</string>
+    <string name="tut_uo_s2_title">Fiqur və rəng birlikdə</string>
+    <string name="tut_uo_s2_body">Fərqli obyektin fiquru bəzi obyektlərlə, rəngi isə başqaları ilə eyni ola bilər. Burada başqa üçbucaqlar və başqa mavi obyektlər var, amma yalnız bir mavi üçbucaq var, ona görə toxunmalı olduğunuz odur.</string>
+    <string name="tut_uo_s3_title">Ürəklər və saat</string>
+    <string name="tut_uo_s3_body">Hər lövhədə %1$d obyekt, saatda %2$d saniyə və %3$d ürək var. Yanlış toxunuş bir ürəyə başa gəlir və həmin obyekti işarələyir, siz isə axtarmağa davam edirsiniz. Vaxt bitsə, bu da bir ürəyə başa gəlir və saat yenidən başlayır. Lövhə siz fərqlini tapana və ya son ürəyinizi itirənə qədər qalır, sonra cavab göstərilir.</string>
+    <string name="tut_uo_s4_title">Xal</string>
+    <string name="tut_uo_s4_body">Fərqlini tapmaq xal qazandırır, tez tapsanız bonus da var. Onu %1$d saniyədə ilk toxunuşla tapsanız %2$d xal alırsınız; bir yanlış toxunuşdan sonra eyni tapıntı %3$d xal verir.</string>
+    <string name="tut_sy_s1_title">Naxışı köçürün</string>
+    <string name="tut_sy_s1_body">Soldakı şəbəkə bir naxış göstərir. Eyni xanaları doldurmaq üçün sağdakı şəbəkədə xanalara toxunun. Doldurulmuş xananı təmizləmək üçün ona yenidən toxunun.</string>
+    <string name="tut_sy_s2_title">Güzgü raundları</string>
+    <string name="tut_sy_s2_body">🪞 güzgü işarəsi görünəndə naxışı çevrilmiş şəkildə çəkin. ↔ onu soldan sağa, ↕ isə yuxarıdan aşağıya çevirir. Asan rejimdə güzgülər həmişə soldan sağa çevirir.</string>
+    <string name="tut_sy_s3_title">Say uyğun gələndə yoxlanılır</string>
+    <string name="tut_sy_s3_body">Sayğac neçə xana doldurduğunuzu və naxışda neçə xana olduğunu göstərir, onlar uyğun gələn kimi cavabınız yoxlanılır. Raund %1$d×%1$d ölçülü şəbəkədir, %2$d saniyə verilir və %3$d ürəyiniz var. Yanlış cavab bir ürəyə başa gəlir və seriyanızı bitirir, vaxt bitəndə isə raund sona çatır.</string>
+    <string name="tut_sy_s4_title">Xal</string>
+    <string name="tut_sy_s4_body">Düzgün cavab xal qazandırır: böyük şəbəkələrdə və seriya ilə daha çox, üstəlik tez cavab üçün bonus. İlk raundunuzda %1$d saniyədə verilən düzgün cavab %2$d xal qazandırır.</string>
 </resources>

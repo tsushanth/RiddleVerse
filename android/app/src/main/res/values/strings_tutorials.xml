@@ -274,4 +274,21 @@
     <string name="tut_pp_s3_body">You get %1$d pieces at a time, and new ones once all are placed. The game is lost when no piece fits or the pieces run out, so keep the board tidy. Undo takes back a move, Restart starts again, and Hint outlines a good spot.</string>
     <string name="tut_pp_s4_title">Score</string>
     <string name="tut_pp_s4_body">Each piece scores its squares, and the lines it clears add %1$d for one, %2$d for two at once and %3$d for three. Your final score is %4$d plus half of that, plus %5$d for each piece left. Easy with %6$d points and %7$d pieces left scores %8$d.</string>
+    <!-- Batch 6 step tutorials: Unique Object, Symmetry -->
+    <string name="tut_uo_s1_title">Find the odd one out</string>
+    <string name="tut_uo_s1_body">Every object on the board but one has a twin: the same shape in the same colour. Tap the one object that has no twin.</string>
+    <string name="tut_uo_s2_title">Shape and colour together</string>
+    <string name="tut_uo_s2_body">The odd one out can share its shape with some objects and its colour with others. Here there are other triangles and other blue objects, but only one blue triangle, so that is the one to tap.</string>
+    <string name="tut_uo_s3_title">Hearts and the clock</string>
+    <string name="tut_uo_s3_body">Each board has %1$d objects, %2$d seconds on the clock and %3$d hearts. A wrong tap costs a heart and marks that object, and you keep looking. If the clock runs out, that costs a heart too and the clock starts again. The board stays until you find the odd one out or lose your last heart, and then the answer is shown.</string>
+    <string name="tut_uo_s4_title">Score</string>
+    <string name="tut_uo_s4_body">Finding the odd one out scores points, with a bonus for finding it fast. Find it with your first tap in %1$d seconds for %2$d points; after one wrong tap, the same find scores %3$d.</string>
+    <string name="tut_sy_s1_title">Copy the pattern</string>
+    <string name="tut_sy_s1_body">The grid on the left shows a pattern. Tap squares on the grid on the right to fill the same squares. Tap a filled square again to clear it.</string>
+    <string name="tut_sy_s2_title">Mirror rounds</string>
+    <string name="tut_sy_s2_body">When the 🪞 mirror sign shows, draw the pattern flipped instead. ↔ flips it left to right and ↕ flips it top to bottom. On Easy, mirrors always flip left to right.</string>
+    <string name="tut_sy_s3_title">Checked when the count matches</string>
+    <string name="tut_sy_s3_body">The counter shows how many squares you have filled and how many the pattern has, and your answer is checked as soon as they match. A round is a %1$d by %1$d grid with %2$d seconds, and you have %3$d hearts. A wrong answer costs a heart and ends your streak, and the round ends when the time runs out.</string>
+    <string name="tut_sy_s4_title">Score</string>
+    <string name="tut_sy_s4_body">A right answer scores points, more on bigger grids and with a streak, plus a bonus for answering fast. A right answer in %1$d seconds in your first round scores %2$d.</string>
 </resources>

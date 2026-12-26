@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Tu reçois %1$d pièces à la fois, et de nouvelles quand toutes sont placées. La partie est perdue quand aucune pièce ne rentre ou qu\'il n\'y a plus de pièces, alors garde la grille bien rangée. Annuler reprend un mouvement, Recommencer repart de zéro et Indice entoure un bon endroit.</string>
     <string name="tut_pp_s4_title">Score</string>
     <string name="tut_pp_s4_body">Chaque pièce rapporte ses cases, et les lignes qu\'elle efface ajoutent %1$d pour une, %2$d pour deux à la fois et %3$d pour trois. Ton score final est %4$d plus la moitié de ce total, plus %5$d par pièce restante. Facile avec %6$d points et %7$d pièces restantes rapporte %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Trouve l\'intrus</string>
+    <string name="tut_uo_s1_body">Tous les objets du plateau sauf un ont un jumeau : la même forme dans la même couleur. Touche le seul objet qui n\'a pas de jumeau.</string>
+    <string name="tut_uo_s2_title">Forme et couleur ensemble</string>
+    <string name="tut_uo_s2_body">L\'intrus peut partager sa forme avec certains objets et sa couleur avec d\'autres. Ici, il y a d\'autres triangles et d\'autres objets bleus, mais un seul triangle bleu : c\'est donc lui qu\'il faut toucher.</string>
+    <string name="tut_uo_s3_title">Cœurs et chrono</string>
+    <string name="tut_uo_s3_body">Chaque plateau a %1$d objets, %2$d secondes au chrono et %3$d cœurs. Un mauvais appui coûte un cœur et marque cet objet, et tu continues à chercher. Si le chrono arrive à zéro, cela coûte aussi un cœur et le chrono repart. Le plateau reste jusqu\'à ce que tu trouves l\'intrus ou perdes ton dernier cœur, puis la réponse s\'affiche.</string>
+    <string name="tut_uo_s4_title">Score</string>
+    <string name="tut_uo_s4_body">Trouver l\'intrus rapporte des points, avec un bonus si tu le trouves vite. Trouve-le du premier coup en %1$d secondes pour %2$d points ; après un mauvais appui, la même trouvaille rapporte %3$d.</string>
+    <string name="tut_sy_s1_title">Copie le motif</string>
+    <string name="tut_sy_s1_body">La grille de gauche montre un motif. Touche des cases de la grille de droite pour remplir les mêmes cases. Touche à nouveau une case remplie pour la vider.</string>
+    <string name="tut_sy_s2_title">Manches miroir</string>
+    <string name="tut_sy_s2_body">Quand le signe miroir 🪞 apparaît, dessine plutôt le motif retourné. ↔ le retourne de gauche à droite et ↕ de haut en bas. En Facile, les miroirs retournent toujours de gauche à droite.</string>
+    <string name="tut_sy_s3_title">Vérifié quand le compte est bon</string>
+    <string name="tut_sy_s3_body">Le compteur indique combien de cases tu as remplies et combien le motif en contient, et ta réponse est vérifiée dès qu\'ils correspondent. Une manche est une grille de %1$d sur %1$d avec %2$d secondes, et tu as %3$d cœurs. Une mauvaise réponse coûte un cœur et met fin à ta série, et la manche se termine quand le temps est écoulé.</string>
+    <string name="tut_sy_s4_title">Score</string>
+    <string name="tut_sy_s4_body">Une bonne réponse rapporte des points, davantage sur les grandes grilles et en série, plus un bonus si tu réponds vite. Une bonne réponse en %1$d secondes lors de ta première manche rapporte %2$d.</string>
 </resources>

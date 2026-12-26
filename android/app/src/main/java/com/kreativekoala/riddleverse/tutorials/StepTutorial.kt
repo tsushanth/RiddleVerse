@@ -81,6 +81,9 @@ object StepTutorialKeys {
         ClassicPuzzles.SAFE_SWEEP to 2,
         Batch5Tutorials.MEMORY_MATCH to 2,
         SpatialPuzzles.PIECE_PACK to 2,
+        // Batch 6 (owner-approved list; Letter Balloons already has its step tutorial above).
+        Batch6Tutorials.UNIQUE_OBJECT to 2,
+        Batch6Tutorials.SYMMETRY to 2,
     )
 
     /** The game key a step tutorial is registered under, or null. Accepts catalog keys in any case. */
@@ -142,6 +145,8 @@ fun stepTutorialFor(type: String?): StepTutorial? = when (StepTutorialKeys.keyFo
     ClassicPuzzles.SAFE_SWEEP -> safeSweepTutorial()
     Batch5Tutorials.MEMORY_MATCH -> memoryMatchTutorial()
     SpatialPuzzles.PIECE_PACK -> piecePackTutorial()
+    Batch6Tutorials.UNIQUE_OBJECT -> uniqueObjectTutorial()
+    Batch6Tutorials.SYMMETRY -> symmetryTutorial()
     else -> null
 }
 

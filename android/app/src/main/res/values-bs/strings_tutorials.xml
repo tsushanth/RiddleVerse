@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Dobiješ %1$d dijelova odjednom, a nove kad se svi postave. Igra je izgubljena kad nijedan dio ne stane ili dijelovi ponestanu, zato drži tablu urednom. Poništi vraća potez, Restart počinje iznova, a Savjet označava dobro mjesto.</string>
     <string name="tut_pp_s4_title">Rezultat</string>
     <string name="tut_pp_s4_body">Svaki dio donosi bodove za svoja polja, a linije koje briše dodaju %1$d za jednu, %2$d za dvije odjednom i %3$d za tri. Tvoj konačni rezultat je %4$d plus pola toga, plus %5$d za svaki preostali dio. Lako s %6$d bodova i %7$d preostalih dijelova donosi %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Pronađi uljeza</string>
+    <string name="tut_uo_s1_body">Svaki predmet na tabli osim jednog ima blizanca: isti oblik u istoj boji. Dodirni jedini predmet koji nema blizanca.</string>
+    <string name="tut_uo_s2_title">Oblik i boja zajedno</string>
+    <string name="tut_uo_s2_body">Uljez može imati isti oblik kao neki predmeti i istu boju kao drugi. Ovdje ima drugih trouglova i drugih plavih predmeta, ali samo jedan plavi trougao, pa njega treba dodirnuti.</string>
+    <string name="tut_uo_s3_title">Srca i sat</string>
+    <string name="tut_uo_s3_body">Svaka tabla ima %1$d predmeta, %2$d sekundi na satu i %3$d srca. Pogrešan dodir košta jedno srce i označi taj predmet, a ti nastavljaš tražiti. Ako vrijeme na satu istekne, i to košta srce i sat kreće ispočetka. Tabla ostaje dok ne pronađeš uljeza ili izgubiš posljednje srce, a onda se prikaže odgovor.</string>
+    <string name="tut_uo_s4_title">Rezultat</string>
+    <string name="tut_uo_s4_body">Pronalazak uljeza donosi bodove, uz bonus ako ga nađeš brzo. Pronađi ga prvim dodirom za %1$d sekundi za %2$d bodova; nakon jednog pogrešnog dodira isti pronalazak donosi %3$d.</string>
+    <string name="tut_sy_s1_title">Kopiraj uzorak</string>
+    <string name="tut_sy_s1_body">Mreža lijevo prikazuje uzorak. Dodiruj polja na mreži desno da popuniš ista polja. Ponovo dodirni popunjeno polje da ga obrišeš.</string>
+    <string name="tut_sy_s2_title">Runde s ogledalom</string>
+    <string name="tut_sy_s2_body">Kad se pojavi znak ogledala 🪞, nacrtaj uzorak obrnut. ↔ ga obrće slijeva nadesno, a ↕ odozgo prema dolje. U Lakom ogledala uvijek obrću slijeva nadesno.</string>
+    <string name="tut_sy_s3_title">Provjera kad se broj poklopi</string>
+    <string name="tut_sy_s3_body">Brojač pokazuje koliko si polja popunio i koliko ih ima uzorak, a odgovor se provjerava čim se poklope. Runda je mreža %1$d x %1$d sa %2$d sekundi, a imaš %3$d srca. Pogrešan odgovor košta srce i prekida niz, a runda se završava kad istekne vrijeme.</string>
+    <string name="tut_sy_s4_title">Rezultat</string>
+    <string name="tut_sy_s4_body">Tačan odgovor donosi bodove, više na većim mrežama i u nizu, plus bonus za brz odgovor. Tačan odgovor za %1$d sekundi u prvoj rundi donosi %2$d.</string>
 </resources>

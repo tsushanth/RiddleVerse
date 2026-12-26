@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Merr %1$d copa njëherësh, dhe të reja pasi t\'i vendosësh të gjitha. Loja humbet kur nuk futet asnjë copë ose mbarojnë copat, ndaj mbaje tabelën të rregullt. Zhbëj kthen një lëvizje, Rinis nis nga e para dhe Ndihma konturon një vend të mirë.</string>
     <string name="tut_pp_s4_title">Pikët</string>
     <string name="tut_pp_s4_body">Çdo copë fiton aq pikë sa katrorët e saj, dhe vijat që pastron shtojnë %1$d për një, %2$d për dy njëkohësisht dhe %3$d për tre. Rezultati yt final është %4$d plus gjysma e tij, plus %5$d për çdo copë të mbetur. Lehtë me %6$d pikë dhe %7$d copa të mbetura fiton %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Gjej atë pa çift</string>
+    <string name="tut_uo_s1_body">Çdo objekt në tabelë, përveç njërit, ka një binjak: të njëjtën formë me të njëjtën ngjyrë. Prek objektin e vetëm që nuk ka binjak.</string>
+    <string name="tut_uo_s2_title">Forma dhe ngjyra bashkë</string>
+    <string name="tut_uo_s2_body">Objekti pa çift mund ta ketë formën të njëjtë me disa objekte dhe ngjyrën të njëjtë me të tjerë. Këtu ka trekëndësha të tjerë dhe objekte të tjera blu, por vetëm një trekëndësh blu, ndaj atë duhet të prekësh.</string>
+    <string name="tut_uo_s3_title">Zemrat dhe ora</string>
+    <string name="tut_uo_s3_body">Çdo tabelë ka %1$d objekte, %2$d sekonda në orë dhe %3$d zemra. Një prekje e gabuar të kushton një zemër dhe e shënon atë objekt, dhe ti vazhdon të kërkosh. Nëse mbaron koha, edhe kjo kushton një zemër dhe ora nis nga e para. Tabela mbetet derisa të gjesh objektin pa çift ose të humbasësh zemrën e fundit, dhe pastaj shfaqet përgjigjja.</string>
+    <string name="tut_uo_s4_title">Pikët</string>
+    <string name="tut_uo_s4_body">Gjetja e objektit pa çift fiton pikë, me bonus kur e gjen shpejt. Gjeje me prekjen e parë brenda %1$d sekondave për %2$d pikë; pas një prekjeje të gabuar, e njëjta gjetje fiton %3$d.</string>
+    <string name="tut_sy_s1_title">Kopjo modelin</string>
+    <string name="tut_sy_s1_body">Rrjeti në të majtë tregon një model. Prek katrorët në rrjetin në të djathtë për të plotësuar të njëjtët katrorë. Prek sërish një katror të plotësuar për ta pastruar.</string>
+    <string name="tut_sy_s2_title">Raunde me pasqyrë</string>
+    <string name="tut_sy_s2_body">Kur shfaqet shenja e pasqyrës 🪞, vizato modelin të kthyer. ↔ e kthen nga e majta në të djathtë dhe ↕ nga lart poshtë. Në Lehtë, pasqyrat kthejnë gjithmonë nga e majta në të djathtë.</string>
+    <string name="tut_sy_s3_title">Kontrollohet kur numri përputhet</string>
+    <string name="tut_sy_s3_body">Numëruesi tregon sa katrorë ke plotësuar dhe sa ka modeli, dhe përgjigjja jote kontrollohet sapo ata përputhen. Një raund është një rrjet %1$d me %1$d me %2$d sekonda, dhe ke %3$d zemra. Një përgjigje e gabuar kushton një zemër dhe ndërpret serinë, dhe raundi mbaron kur mbaron koha.</string>
+    <string name="tut_sy_s4_title">Pikët</string>
+    <string name="tut_sy_s4_body">Një përgjigje e saktë fiton pikë, më shumë në rrjete më të mëdha dhe me seri, plus një bonus për përgjigje të shpejtë. Një përgjigje e saktë brenda %1$d sekondave në raundin e parë fiton %2$d.</string>
 </resources>

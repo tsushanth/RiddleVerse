@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Jūs saņemat %1$d figūras reizē, un jaunas, tiklīdz visas ir novietotas. Spēle ir zaudēta, kad neviena figūra neietilpst vai figūras beidzas, tāpēc turiet laukumu kārtīgu. Atcelt atsauc gājienu, Restartēt sāk no jauna, un Padoms apvelk labu vietu.</string>
     <string name="tut_pp_s4_title">Punkti</string>
     <string name="tut_pp_s4_body">Katra figūra dod punktus par savām rūtiņām, un tās iztīrītās līnijas pieskaita %1$d par vienu, %2$d par divām reizē un %3$d par trīs. Jūsu gala rezultāts ir %4$d plus puse no tā, plus %5$d par katru atlikušo figūru. Vieglais ar %6$d punktiem un %7$d atlikušām figūrām dod %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Atrodiet atšķirīgo</string>
+    <string name="tut_uo_s1_body">Katram objektam uz laukuma, izņemot vienu, ir pāris: tādas pašas formas un tādas pašas krāsas objekts. Pieskarieties vienīgajam objektam, kuram pāra nav.</string>
+    <string name="tut_uo_s2_title">Forma un krāsa kopā</string>
+    <string name="tut_uo_s2_body">Atšķirīgajam objektam var būt tāda pati forma kā dažiem objektiem un tāda pati krāsa kā citiem. Šeit ir citi trijstūri un citi zili objekti, bet tikai viens zils trijstūris, tāpēc pieskarieties tieši tam.</string>
+    <string name="tut_uo_s3_title">Sirsniņas un pulkstenis</string>
+    <string name="tut_uo_s3_body">Katrā laukumā ir %1$d objekti, %2$d sekundes pulkstenī un %3$d sirsniņas. Nepareizs pieskāriens maksā sirsniņu un atzīmē šo objektu, un jūs meklējat tālāk. Ja laiks beidzas, arī tas maksā sirsniņu, un pulkstenis sāk no jauna. Laukums paliek, līdz atrodat atšķirīgo objektu vai zaudējat pēdējo sirsniņu, un tad tiek parādīta atbilde.</string>
+    <string name="tut_uo_s4_title">Punkti</string>
+    <string name="tut_uo_s4_body">Atrodot atšķirīgo objektu, jūs iegūstat punktus, bet par ātru atrašanu – bonusu. Atrodiet to ar pirmo pieskārienu %1$d sekundēs un iegūstiet %2$d punktus; pēc viena nepareiza pieskāriena tā pati atrašana dod %3$d.</string>
+    <string name="tut_sy_s1_title">Nokopējiet rakstu</string>
+    <string name="tut_sy_s1_body">Kreisajā režģī redzams raksts. Pieskarieties rūtiņām labajā režģī, lai aizpildītu tās pašas rūtiņas. Pieskarieties aizpildītai rūtiņai vēlreiz, lai to notīrītu.</string>
+    <string name="tut_sy_s2_title">Spoguļa kārtas</string>
+    <string name="tut_sy_s2_body">Kad redzama 🪞 spoguļa zīme, zīmējiet rakstu apgrieztu. ↔ apgriež to no kreisās uz labo pusi, bet ↕ – no augšas uz leju. Vieglajā līmenī spogulis vienmēr apgriež no kreisās uz labo pusi.</string>
+    <string name="tut_sy_s3_title">Pārbauda, kad skaits sakrīt</string>
+    <string name="tut_sy_s3_body">Skaitītājs rāda, cik rūtiņu esat aizpildījis un cik to ir rakstā, un jūsu atbilde tiek pārbaudīta, tiklīdz skaitļi sakrīt. Kārta ir %1$d × %1$d režģis ar %2$d sekundēm, un jums ir %3$d sirsniņas. Nepareiza atbilde maksā sirsniņu un pārtrauc sēriju, un kārta beidzas, kad beidzas laiks.</string>
+    <string name="tut_sy_s4_title">Punkti</string>
+    <string name="tut_sy_s4_body">Pareiza atbilde dod punktus – vairāk lielākos režģos un ar sēriju, plus bonusu par ātru atbildi. Pareiza atbilde %1$d sekundēs pirmajā kārtā dod %2$d.</string>
 </resources>

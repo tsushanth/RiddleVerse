@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Saat %1$d palaa kerrallaan, ja uudet, kun kaikki on asetettu. Peli hävitään, kun mikään pala ei mahdu tai palat loppuvat, joten pidä lauta siistinä. Kumoa peruu siirron, Aloita alusta aloittaa uudelleen ja Vihje korostaa hyvän paikan.</string>
     <string name="tut_pp_s4_title">Pisteet</string>
     <string name="tut_pp_s4_body">Jokainen pala tuottaa pisteitä ruutujensa verran, ja sen tyhjentämät viivat lisäävät %1$d yhdestä, %2$d kahdesta kerralla ja %3$d kolmesta. Loppupisteesi ovat %4$d plus puolet siitä, plus %5$d jokaisesta jäljelle jääneestä palasta. Helppo %6$d pisteellä ja %7$d palalla jäljellä tuottaa %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Etsi pariton</string>
+    <string name="tut_uo_s1_body">Jokaisella laudan esineellä yhtä lukuun ottamatta on pari: sama muoto samassa värissä. Napauta sitä yhtä esinettä, jolla ei ole paria.</string>
+    <string name="tut_uo_s2_title">Muoto ja väri yhdessä</string>
+    <string name="tut_uo_s2_body">Parittomalla voi olla sama muoto kuin joillakin esineillä ja sama väri kuin toisilla. Tässä on muitakin kolmioita ja muitakin sinisiä esineitä, mutta vain yksi sininen kolmio, joten napauta sitä.</string>
+    <string name="tut_uo_s3_title">Sydämet ja kello</string>
+    <string name="tut_uo_s3_body">Jokaisella laudalla on %1$d esinettä, kellossa %2$d sekuntia ja sinulla %3$d sydäntä. Väärä napautus vie sydämen ja merkitsee sen esineen, ja jatkat etsimistä. Jos aika loppuu, sekin vie sydämen ja kello alkaa alusta. Lauta pysyy, kunnes löydät parittoman tai menetät viimeisen sydämesi, ja sitten vastaus näytetään.</string>
+    <string name="tut_uo_s4_title">Pisteet</string>
+    <string name="tut_uo_s4_body">Parittoman löytämisestä saa pisteitä ja nopeasta löytämisestä bonuksen. Löydä se ensimmäisellä napautuksella %1$d sekunnissa, niin saat %2$d pistettä; yhden väärän napautuksen jälkeen sama löytö tuo %3$d.</string>
+    <string name="tut_sy_s1_title">Kopioi kuvio</string>
+    <string name="tut_sy_s1_body">Vasemmanpuoleinen ruudukko näyttää kuvion. Napauta oikeanpuoleisen ruudukon ruutuja täyttääksesi samat ruudut. Napauta täytettyä ruutua uudelleen tyhjentääksesi sen.</string>
+    <string name="tut_sy_s2_title">Peilikierrokset</string>
+    <string name="tut_sy_s2_body">Kun 🪞 peilimerkki näkyy, piirrä kuvio sen sijaan peilattuna. ↔ peilaa sen vasemmalta oikealle ja ↕ ylhäältä alas. Helpossa peilaus tehdään aina vasemmalta oikealle.</string>
+    <string name="tut_sy_s3_title">Tarkistus, kun määrä täsmää</string>
+    <string name="tut_sy_s3_body">Laskuri näyttää, montako ruutua olet täyttänyt ja montako kuviossa on, ja vastauksesi tarkistetaan heti, kun ne täsmäävät. Kierros on %1$d kertaa %1$d ruudukko ja %2$d sekuntia, ja sinulla on %3$d sydäntä. Väärä vastaus vie sydämen ja katkaisee putkesi, ja kierros päättyy, kun aika loppuu.</string>
+    <string name="tut_sy_s4_title">Pisteet</string>
+    <string name="tut_sy_s4_body">Oikeasta vastauksesta saa pisteitä, enemmän isommilla ruudukoilla ja putkessa, sekä bonuksen nopeasta vastaamisesta. Oikea vastaus %1$d sekunnissa ensimmäisellä kierroksellasi tuo %2$d pistettä.</string>
 </resources>

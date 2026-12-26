@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Anda mendapat %1$d kepingan pada satu masa, dan yang baharu selepas semuanya diletakkan. Permainan tamat apabila tiada kepingan yang muat atau kepingan habis, jadi kemaskan papan. Buat asal membatalkan satu langkah, Mula semula bermula lagi, dan Petunjuk menggariskan tempat yang bagus.</string>
     <string name="tut_pp_s4_title">Skor</string>
     <string name="tut_pp_s4_body">Setiap kepingan mendapat skor mengikut petaknya, dan garis yang dikosongkan menambah %1$d untuk satu, %2$d untuk dua serentak dan %3$d untuk tiga. Skor akhir anda ialah %4$d tambah separuh daripadanya, tambah %5$d bagi setiap kepingan yang tinggal. Mudah dengan %6$d mata dan %7$d kepingan tinggal mendapat %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Cari yang berbeza</string>
+    <string name="tut_uo_s1_body">Setiap objek di papan kecuali satu mempunyai pasangan: bentuk yang sama dengan warna yang sama. Ketik satu objek yang tiada pasangan.</string>
+    <string name="tut_uo_s2_title">Bentuk dan warna bersama</string>
+    <string name="tut_uo_s2_body">Objek yang berbeza itu boleh berkongsi bentuk dengan sesetengah objek dan warna dengan objek lain. Di sini ada segi tiga lain dan objek biru lain, tetapi hanya satu segi tiga biru, jadi itulah yang perlu diketik.</string>
+    <string name="tut_uo_s3_title">Nyawa dan jam</string>
+    <string name="tut_uo_s3_body">Setiap papan ada %1$d objek, %2$d saat pada jam dan %3$d nyawa. Ketikan yang salah menelan satu nyawa dan menandakan objek itu, dan anda terus mencari. Jika masa habis, itu juga menelan satu nyawa dan jam bermula semula. Papan kekal sehingga anda menemui objek yang berbeza atau kehilangan nyawa terakhir, dan kemudian jawapan ditunjukkan.</string>
+    <string name="tut_uo_s4_title">Skor</string>
+    <string name="tut_uo_s4_body">Menemui objek yang berbeza memberi mata, dengan bonus jika ditemui dengan pantas. Temuinya dengan ketikan pertama dalam %1$d saat untuk %2$d mata; selepas satu ketikan salah, temuan yang sama mendapat %3$d.</string>
+    <string name="tut_sy_s1_title">Salin corak</string>
+    <string name="tut_sy_s1_body">Grid di sebelah kiri menunjukkan corak. Ketik petak pada grid di sebelah kanan untuk mengisi petak yang sama. Ketik petak yang telah diisi sekali lagi untuk mengosongkannya.</string>
+    <string name="tut_sy_s2_title">Pusingan cermin</string>
+    <string name="tut_sy_s2_body">Apabila tanda cermin 🪞 dipaparkan, lukis corak itu secara terbalik. ↔ membalikkannya dari kiri ke kanan dan ↕ dari atas ke bawah. Pada Mudah, cermin sentiasa membalikkan dari kiri ke kanan.</string>
+    <string name="tut_sy_s3_title">Disemak apabila kiraan sepadan</string>
+    <string name="tut_sy_s3_body">Pembilang menunjukkan berapa petak yang telah anda isi dan berapa petak dalam corak, dan jawapan anda disemak sebaik sahaja kedua-duanya sepadan. Satu pusingan ialah grid %1$d kali %1$d dengan %2$d saat, dan anda ada %3$d nyawa. Jawapan salah menelan satu nyawa dan menamatkan rentetan anda, dan pusingan tamat apabila masa habis.</string>
+    <string name="tut_sy_s4_title">Skor</string>
+    <string name="tut_sy_s4_body">Jawapan betul memberi mata, lebih banyak pada grid yang lebih besar dan dengan rentetan, serta bonus untuk menjawab dengan pantas. Jawapan betul dalam %1$d saat pada pusingan pertama anda mendapat %2$d.</string>
 </resources>

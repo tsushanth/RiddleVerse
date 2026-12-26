@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">한 번에 조각 %1$d개가 주어지고, 모두 놓으면 새 조각이 나와요. 들어갈 조각이 없거나 조각이 다 떨어지면 게임에서 져요. 그러니 보드를 깔끔하게 유지하세요. 되돌리기는 한 수를 취소하고, 다시 시작은 처음부터 시작하며, 힌트는 좋은 자리를 윤곽으로 보여줘요.</string>
     <string name="tut_pp_s4_title">점수</string>
     <string name="tut_pp_s4_body">조각마다 칸 수만큼 점수를 얻고, 지운 줄에 대해 한 줄은 %1$d점, 동시에 두 줄은 %2$d점, 세 줄은 %3$d점이 더해져요. 최종 점수는 %4$d에 그 절반을 더하고, 남은 조각 하나당 %5$d점을 더한 값이에요. 쉬움에서 %6$d점에 조각 %7$d개가 남으면 %8$d점이에요.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">짝이 없는 하나를 찾아요</string>
+    <string name="tut_uo_s1_body">보드 위의 물건은 하나만 빼고 모두 짝이 있어요. 짝은 모양과 색이 같은 물건이에요. 짝이 없는 물건 하나를 탭하세요.</string>
+    <string name="tut_uo_s2_title">모양과 색을 함께 봐요</string>
+    <string name="tut_uo_s2_body">짝이 없는 물건은 어떤 물건과는 모양이, 다른 물건과는 색이 같을 수 있어요. 여기에는 다른 삼각형도 있고 다른 파란 물건도 있지만, 파란 삼각형은 하나뿐이라서 그것을 탭하면 돼요.</string>
+    <string name="tut_uo_s3_title">하트와 시계</string>
+    <string name="tut_uo_s3_body">보드마다 물건 %1$d개, 제한 시간 %2$d초, 하트 %3$d개가 주어져요. 잘못 탭하면 하트 하나를 잃고 그 물건에 표시가 되며, 계속 찾으면 돼요. 시간이 다 되면 그때도 하트 하나를 잃고 시계가 다시 시작돼요. 보드는 짝이 없는 물건을 찾거나 마지막 하트를 잃을 때까지 그대로이고, 그 뒤에 정답이 표시돼요.</string>
+    <string name="tut_uo_s4_title">점수</string>
+    <string name="tut_uo_s4_body">짝이 없는 물건을 찾으면 점수를 얻고, 빨리 찾으면 보너스가 더해져요. 첫 탭으로 %1$d초 안에 찾으면 %2$d점이고, 한 번 잘못 탭한 뒤 같은 시간에 찾으면 %3$d점이에요.</string>
+    <string name="tut_sy_s1_title">패턴을 따라 그려요</string>
+    <string name="tut_sy_s1_body">왼쪽 격자에 패턴이 보여요. 오른쪽 격자의 칸을 탭해서 같은 칸을 채우세요. 채운 칸을 다시 탭하면 지워져요.</string>
+    <string name="tut_sy_s2_title">거울 라운드</string>
+    <string name="tut_sy_s2_body">🪞 거울 표시가 보이면 패턴을 뒤집어서 그리세요. ↔는 왼쪽과 오른쪽을, ↕는 위와 아래를 뒤집어요. 쉬움에서는 거울이 항상 왼쪽과 오른쪽을 뒤집어요.</string>
+    <string name="tut_sy_s3_title">개수가 맞으면 채점돼요</string>
+    <string name="tut_sy_s3_body">카운터에는 채운 칸 수와 패턴의 칸 수가 표시되고, 두 수가 같아지는 순간 답이 채점돼요. 한 라운드는 %1$d×%1$d 격자에 %2$d초이고, 하트는 %3$d개예요. 틀린 답은 하트 하나를 잃고 연속 기록이 끊어지며, 시간이 다 되면 라운드가 끝나요.</string>
+    <string name="tut_sy_s4_title">점수</string>
+    <string name="tut_sy_s4_body">정답은 점수를 얻고, 격자가 클수록, 연속 기록이 있을수록 더 많이 얻으며, 빨리 답하면 보너스가 더해져요. 첫 라운드에서 %1$d초 만에 맞히면 %2$d점이에요.</string>
 </resources>

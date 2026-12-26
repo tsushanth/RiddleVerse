@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Je krijgt %1$d stukken tegelijk, en nieuwe zodra alle geplaatst zijn. Het spel is verloren als er geen stuk meer past of de stukken op zijn, dus houd het bord netjes. Ongedaan maken neemt een zet terug, Opnieuw begint van voren af aan en Hint omlijnt een goede plek.</string>
     <string name="tut_pp_s4_title">Score</string>
     <string name="tut_pp_s4_body">Elk stuk levert evenveel punten op als het vakjes heeft, en de lijnen die het wist voegen %1$d toe voor één, %2$d voor twee tegelijk en %3$d voor drie. Je eindscore is %4$d plus de helft daarvan, plus %5$d voor elk overgebleven stuk. Makkelijk met %6$d punten en %7$d stukken over levert %8$d op.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Vind de vreemde eend</string>
+    <string name="tut_uo_s1_body">Elk voorwerp op het bord behalve één heeft een tweeling: dezelfde vorm in dezelfde kleur. Tik op het ene voorwerp zonder tweeling.</string>
+    <string name="tut_uo_s2_title">Vorm en kleur samen</string>
+    <string name="tut_uo_s2_body">De vreemde eend kan zijn vorm delen met sommige voorwerpen en zijn kleur met andere. Hier zijn andere driehoeken en andere blauwe voorwerpen, maar slechts één blauwe driehoek, dus daar tik je op.</string>
+    <string name="tut_uo_s3_title">Hartjes en de klok</string>
+    <string name="tut_uo_s3_body">Elk bord heeft %1$d voorwerpen, %2$d seconden op de klok en %3$d hartjes. Een verkeerde tik kost een hartje en markeert dat voorwerp, en je zoekt verder. Als de tijd op is, kost dat ook een hartje en begint de klok opnieuw. Het bord blijft staan tot je de vreemde eend vindt of je laatste hartje verliest, en dan wordt het antwoord getoond.</string>
+    <string name="tut_uo_s4_title">Score</string>
+    <string name="tut_uo_s4_body">De vreemde eend vinden levert punten op, met een bonus als je hem snel vindt. Vind hem met je eerste tik in %1$d seconden voor %2$d punten; na één verkeerde tik levert dezelfde vondst %3$d op.</string>
+    <string name="tut_sy_s1_title">Kopieer het patroon</string>
+    <string name="tut_sy_s1_body">Het raster links toont een patroon. Tik op vakjes in het raster rechts om dezelfde vakjes te vullen. Tik nog eens op een gevuld vakje om het leeg te maken.</string>
+    <string name="tut_sy_s2_title">Spiegelrondes</string>
+    <string name="tut_sy_s2_body">Als het spiegelteken 🪞 verschijnt, teken je het patroon gespiegeld. ↔ spiegelt het van links naar rechts en ↕ van boven naar beneden. Bij Makkelijk spiegelt de spiegel altijd van links naar rechts.</string>
+    <string name="tut_sy_s3_title">Gecontroleerd als het aantal klopt</string>
+    <string name="tut_sy_s3_body">De teller toont hoeveel vakjes je hebt gevuld en hoeveel het patroon er heeft, en je antwoord wordt gecontroleerd zodra die gelijk zijn. Een ronde is een raster van %1$d bij %1$d met %2$d seconden, en je hebt %3$d hartjes. Een fout antwoord kost een hartje en beëindigt je reeks, en de ronde eindigt als de tijd op is.</string>
+    <string name="tut_sy_s4_title">Score</string>
+    <string name="tut_sy_s4_body">Een goed antwoord levert punten op, meer bij grotere rasters en met een reeks, plus een bonus voor snel antwoorden. Een goed antwoord in %1$d seconden in je eerste ronde levert %2$d op.</string>
 </resources>
