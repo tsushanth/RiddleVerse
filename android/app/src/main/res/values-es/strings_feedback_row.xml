@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Enviar comentarios</string>
+    <string name="rv_fb_question">¿Qué no te convence?</string>
+    <string name="rv_fb_too_hard">Los acertijos son muy difíciles</string>
+    <string name="rv_fb_too_easy">Los acertijos son muy fáciles</string>
+    <string name="rv_fb_not_enough_new">No hay suficientes acertijos nuevos</string>
+    <string name="rv_fb_hints">Pistas</string>
+    <string name="rv_fb_popups">Demasiadas ventanas emergentes</string>
+    <string name="rv_fb_broke">Algo falló</string>
+    <string name="rv_fb_other">Otra cosa</string>
+    <string name="rv_fb_note_label">¿Algo más? (opcional)</string>
+</resources>

@@ -90,6 +90,7 @@ object FeedbackSignals {
         if (!visible) {
             _pending.value?.ignore()
             _pending.value = null
+            _settings.value?.let { try { it.ignore() } catch (_: Throwable) {}; _settings.value = null; flushAsync() }
         }
     }
 
@@ -133,6 +134,51 @@ object FeedbackSignals {
         } catch (t: Throwable) {
             Log.w(TAG, "cancel survey record failed: ${t.message}")
         }
+        flushAsync()
+    }
+
+    private val _settings = MutableStateFlow<PromptHandle?>(null)
+    /** The open Settings "What is not working for you?" question, shown by [SettingsFeedbackHost]. */
+    val settings: StateFlow<PromptHandle?> = _settings.asStateFlow()
+
+    /**
+     * The person tapped Settings > "Send feedback". USER_REQUESTED, so the kit's show limits do not apply. The kit counts the
+     * question as shown plus its outcome (answered / dismissed / ignored) under trigger `settings_row`. Never throws.
+     */
+    fun onSettingsRow(context: Context) {
+        if (_settings.value != null) return
+        val e = engine(context) ?: return
+        val r = try {
+            e.requestPrompt(
+                RiddleVerseSignals.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT,
+                PromptContext(ctx = buildCtx() + (RiddleVerseSignals.CTX_SOURCE to RiddleVerseSignals.TRIGGER_SETTINGS)),
+            )
+        } catch (t: Throwable) { Log.w(TAG, "settings question failed: ${t.message}"); return }
+        if (r is PromptResult.Granted) {
+            promptThisProcess = true
+            _settings.value = r.handle
+        } else {
+            Log.d(TAG, "settings question not shown: $r")
+        }
+    }
+
+    /** Sends the Settings answer: one chip and an optional note (trimmed; blank = none). Returns false if the kit refused it. */
+    fun answerSettings(handle: PromptHandle, chip: String, note: String): Boolean {
+        val res = try { handle.answer(Answer(chips = listOf(chip), note = note.trim().ifEmpty { null })) } catch (_: Throwable) { null }
+        Log.d(TAG, "settings answer $chip: $res")
+        val ok = res is com.kreativekoala.usersignal.AnswerResult.Ok
+        if (ok) finishedSettings(handle)
+        return ok
+    }
+
+    /** The Settings question closed without an answer ("Not now" or tapping outside). */
+    fun dismissSettings(handle: PromptHandle) {
+        try { handle.dismiss() } catch (_: Throwable) {}
+        finishedSettings(handle)
+    }
+
+    private fun finishedSettings(handle: PromptHandle) {
+        if (_settings.value === handle) _settings.value = null
         flushAsync()
     }
 

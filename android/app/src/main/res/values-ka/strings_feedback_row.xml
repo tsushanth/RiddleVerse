@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">გამოხმაურების გაგზავნა</string>
+    <string name="rv_fb_question">რა არ მოგწონს?</string>
+    <string name="rv_fb_too_hard">თავსატეხები ძალიან რთულია</string>
+    <string name="rv_fb_too_easy">თავსატეხები ძალიან მარტივია</string>
+    <string name="rv_fb_not_enough_new">ახალი თავსატეხები ცოტაა</string>
+    <string name="rv_fb_hints">მინიშნებები</string>
+    <string name="rv_fb_popups">ზედმეტად ბევრი ამომხტარი ფანჯარა</string>
+    <string name="rv_fb_broke">რაღაც გაფუჭდა</string>
+    <string name="rv_fb_other">სხვა რამ</string>
+    <string name="rv_fb_note_label">კიდევ რამე? (არასავალდებულო)</string>
+</resources>

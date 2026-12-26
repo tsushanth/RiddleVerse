@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Enviar comentarios</string>
+    <string name="rv_fb_question">Que é o que non che funciona?</string>
+    <string name="rv_fb_too_hard">Os quebracabezas son demasiado difíciles</string>
+    <string name="rv_fb_too_easy">Os quebracabezas son demasiado doados</string>
+    <string name="rv_fb_not_enough_new">Non hai suficientes quebracabezas novos</string>
+    <string name="rv_fb_hints">Pistas</string>
+    <string name="rv_fb_popups">Demasiadas xanelas emerxentes</string>
+    <string name="rv_fb_broke">Algo fallou</string>
+    <string name="rv_fb_other">Outra cousa</string>
+    <string name="rv_fb_note_label">Algo máis? (opcional)</string>
+</resources>

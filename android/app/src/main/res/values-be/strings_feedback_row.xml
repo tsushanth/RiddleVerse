@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Адправіць водгук</string>
+    <string name="rv_fb_question">Што цябе не задавальняе?</string>
+    <string name="rv_fb_too_hard">Галаваломкі занадта складаныя</string>
+    <string name="rv_fb_too_easy">Галаваломкі занадта простыя</string>
+    <string name="rv_fb_not_enough_new">Мала новых галаваломак</string>
+    <string name="rv_fb_hints">Падказкі</string>
+    <string name="rv_fb_popups">Занадта шмат усплывальных вокнаў</string>
+    <string name="rv_fb_broke">Нешта зламалася</string>
+    <string name="rv_fb_other">Нешта іншае</string>
+    <string name="rv_fb_note_label">Яшчэ нешта? (неабавязкова)</string>
+</resources>

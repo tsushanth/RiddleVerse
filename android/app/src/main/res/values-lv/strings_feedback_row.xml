@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Sūtīt atsauksmi</string>
+    <string name="rv_fb_question">Kas tev nepatīk?</string>
+    <string name="rv_fb_too_hard">Mīklas ir pārāk grūtas</string>
+    <string name="rv_fb_too_easy">Mīklas ir pārāk vieglas</string>
+    <string name="rv_fb_not_enough_new">Par maz jaunu mīklu</string>
+    <string name="rv_fb_hints">Padomi</string>
+    <string name="rv_fb_popups">Pārāk daudz uznirstošo logu</string>
+    <string name="rv_fb_broke">Kaut kas salūza</string>
+    <string name="rv_fb_other">Kaut kas cits</string>
+    <string name="rv_fb_note_label">Vēl kaut kas? (nav obligāti)</string>
+</resources>

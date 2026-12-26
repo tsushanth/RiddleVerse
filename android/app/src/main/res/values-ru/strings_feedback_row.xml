@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Отправить отзыв</string>
+    <string name="rv_fb_question">Что вам не нравится?</string>
+    <string name="rv_fb_too_hard">Головоломки слишком сложные</string>
+    <string name="rv_fb_too_easy">Головоломки слишком лёгкие</string>
+    <string name="rv_fb_not_enough_new">Мало новых головоломок</string>
+    <string name="rv_fb_hints">Подсказки</string>
+    <string name="rv_fb_popups">Слишком много всплывающих окон</string>
+    <string name="rv_fb_broke">Что-то сломалось</string>
+    <string name="rv_fb_other">Другое</string>
+    <string name="rv_fb_note_label">Что-то ещё? (необязательно)</string>
+</resources>

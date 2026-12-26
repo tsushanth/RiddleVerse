@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">అభిప్రాయం పంపండి</string>
+    <string name="rv_fb_question">మీకు ఏది సరిగ్గా లేదు?</string>
+    <string name="rv_fb_too_hard">పజిల్స్ చాలా కష్టంగా ఉన్నాయి</string>
+    <string name="rv_fb_too_easy">పజిల్స్ చాలా సులభంగా ఉన్నాయి</string>
+    <string name="rv_fb_not_enough_new">కొత్త పజిల్స్ సరిపోవడం లేదు</string>
+    <string name="rv_fb_hints">సూచనలు</string>
+    <string name="rv_fb_popups">పాప్-అప్‌లు చాలా ఎక్కువ</string>
+    <string name="rv_fb_broke">ఏదో పాడైంది</string>
+    <string name="rv_fb_other">ఇంకేదైనా</string>
+    <string name="rv_fb_note_label">ఇంకా ఏమైనా? (ఐచ్ఛికం)</string>
+</resources>

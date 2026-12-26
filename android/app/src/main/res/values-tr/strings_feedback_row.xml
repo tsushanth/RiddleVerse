@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Geri bildirim gönder</string>
+    <string name="rv_fb_question">Sana ne uymuyor?</string>
+    <string name="rv_fb_too_hard">Bulmacalar çok zor</string>
+    <string name="rv_fb_too_easy">Bulmacalar çok kolay</string>
+    <string name="rv_fb_not_enough_new">Yeterince yeni bulmaca yok</string>
+    <string name="rv_fb_hints">İpuçları</string>
+    <string name="rv_fb_popups">Çok fazla açılır pencere</string>
+    <string name="rv_fb_broke">Bir şey bozuldu</string>
+    <string name="rv_fb_other">Başka bir şey</string>
+    <string name="rv_fb_note_label">Eklemek istediğin bir şey var mı? (isteğe bağlı)</string>
+</resources>

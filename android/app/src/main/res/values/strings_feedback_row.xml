@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Send feedback</string>
+    <string name="rv_fb_question">What is not working for you?</string>
+    <string name="rv_fb_too_hard">Puzzles are too hard</string>
+    <string name="rv_fb_too_easy">Puzzles are too easy</string>
+    <string name="rv_fb_not_enough_new">Not enough new puzzles</string>
+    <string name="rv_fb_hints">Hints</string>
+    <string name="rv_fb_popups">Too many pop-ups</string>
+    <string name="rv_fb_broke">Something broke</string>
+    <string name="rv_fb_other">Something else</string>
+    <string name="rv_fb_note_label">Anything else? (optional)</string>
+</resources>

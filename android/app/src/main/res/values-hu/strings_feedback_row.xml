@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Visszajelzés küldése</string>
+    <string name="rv_fb_question">Mi nem tetszik?</string>
+    <string name="rv_fb_too_hard">Túl nehezek a fejtörők</string>
+    <string name="rv_fb_too_easy">Túl könnyűek a fejtörők</string>
+    <string name="rv_fb_not_enough_new">Kevés az új fejtörő</string>
+    <string name="rv_fb_hints">Tippek</string>
+    <string name="rv_fb_popups">Túl sok felugró ablak</string>
+    <string name="rv_fb_broke">Valami elromlott</string>
+    <string name="rv_fb_other">Valami más</string>
+    <string name="rv_fb_note_label">Még valami? (nem kötelező)</string>
+</resources>

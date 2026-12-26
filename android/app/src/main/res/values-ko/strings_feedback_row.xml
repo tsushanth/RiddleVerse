@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">의견 보내기</string>
+    <string name="rv_fb_question">어떤 점이 불편하신가요?</string>
+    <string name="rv_fb_too_hard">퍼즐이 너무 어려워요</string>
+    <string name="rv_fb_too_easy">퍼즐이 너무 쉬워요</string>
+    <string name="rv_fb_not_enough_new">새 퍼즐이 부족해요</string>
+    <string name="rv_fb_hints">힌트</string>
+    <string name="rv_fb_popups">팝업이 너무 많아요</string>
+    <string name="rv_fb_broke">오류가 있어요</string>
+    <string name="rv_fb_other">기타</string>
+    <string name="rv_fb_note_label">더 하고 싶은 말이 있나요? (선택)</string>
+</resources>

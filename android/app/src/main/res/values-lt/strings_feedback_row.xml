@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Siųsti atsiliepimą</string>
+    <string name="rv_fb_question">Kas tau netinka?</string>
+    <string name="rv_fb_too_hard">Galvosūkiai per sunkūs</string>
+    <string name="rv_fb_too_easy">Galvosūkiai per lengvi</string>
+    <string name="rv_fb_not_enough_new">Per mažai naujų galvosūkių</string>
+    <string name="rv_fb_hints">Užuominos</string>
+    <string name="rv_fb_popups">Per daug iššokančių langų</string>
+    <string name="rv_fb_broke">Kažkas sugedo</string>
+    <string name="rv_fb_other">Kažkas kita</string>
+    <string name="rv_fb_note_label">Dar kas nors? (neprivaloma)</string>
+</resources>

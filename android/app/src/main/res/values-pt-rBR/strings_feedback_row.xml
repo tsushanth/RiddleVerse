@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Enviar feedback</string>
+    <string name="rv_fb_question">O que não está funcionando pra você?</string>
+    <string name="rv_fb_too_hard">Os enigmas são difíceis demais</string>
+    <string name="rv_fb_too_easy">Os enigmas são fáceis demais</string>
+    <string name="rv_fb_not_enough_new">Poucos enigmas novos</string>
+    <string name="rv_fb_hints">Dicas</string>
+    <string name="rv_fb_popups">Pop-ups demais</string>
+    <string name="rv_fb_broke">Algo deu errado</string>
+    <string name="rv_fb_other">Outra coisa</string>
+    <string name="rv_fb_note_label">Mais alguma coisa? (opcional)</string>
+</resources>

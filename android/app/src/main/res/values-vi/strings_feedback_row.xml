@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Gửi phản hồi</string>
+    <string name="rv_fb_question">Điều gì chưa ổn với bạn?</string>
+    <string name="rv_fb_too_hard">Câu đố quá khó</string>
+    <string name="rv_fb_too_easy">Câu đố quá dễ</string>
+    <string name="rv_fb_not_enough_new">Không đủ câu đố mới</string>
+    <string name="rv_fb_hints">Gợi ý</string>
+    <string name="rv_fb_popups">Quá nhiều cửa sổ bật lên</string>
+    <string name="rv_fb_broke">Có gì đó bị lỗi</string>
+    <string name="rv_fb_other">Lý do khác</string>
+    <string name="rv_fb_note_label">Còn gì nữa không? (không bắt buộc)</string>
+</resources>

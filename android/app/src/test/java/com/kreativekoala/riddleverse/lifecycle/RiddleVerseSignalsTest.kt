@@ -83,6 +83,60 @@ class RiddleVerseSignalsTest {
         }
     }
 
+    private fun settingsCtx() = mapOf("build" to "release", RiddleVerseSignals.CTX_SOURCE to RiddleVerseSignals.TRIGGER_SETTINGS)
+
+    @Test fun settingsQuestionSendsEveryOptionWithItsNote() {
+        for (id in RiddleVerseSignals.SETTINGS_OPTIONS) {
+            val t = Capture()
+            val e = engine(t)
+            val r = e.requestPrompt(RiddleVerseSignals.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT, PromptContext(ctx = settingsCtx()))
+            assertTrue((r as PromptResult.Granted).handle.answer(Answer(chips = listOf(id), note = "more levels please")) is AnswerResult.Ok)
+            e.flush()
+            val w = answers(t).single()
+            assertEquals("exit", w["form"])
+            assertEquals("settings_row", w["trigger"])
+            assertEquals(listOf(id), w["answer"])
+            assertEquals("more levels please", w["note"])
+            assertEquals(settingsCtx(), w["ctx"])
+            assertNull(w["sig_id"])
+        }
+    }
+
+    @Test fun onlyTheSettingsQuestionKeepsFreeText() {
+        val t = Capture()
+        val e = engine(t)
+        val r = e.requestPrompt(RiddleVerseSignals.TRIGGER_RETURN, Origin.USER_ACTION, FormFamily.RETURN, PromptContext(ctx = mapOf("build" to "release")))
+        val res = (r as PromptResult.Granted).handle.answer(Answer(chips = listOf("busy"), note = "typed text"))
+        assertTrue(res is AnswerResult.Ok)
+        assertTrue((res as AnswerResult.Ok).dropped.contains("note"))
+        e.flush()
+        assertFalse(answers(t).single().containsKey("note"))
+    }
+
+    @Test fun settingsQuestionIsCountedOpenedAndDismissed() {
+        val t = Capture()
+        val e = engine(t)
+        val r = e.requestPrompt(RiddleVerseSignals.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT, PromptContext(ctx = settingsCtx()))
+        (r as PromptResult.Granted).handle.dismiss()
+        e.flush()
+        val counters = t.sent.filter { it["type"] == "event" }.map { it["trigger"] to it["event"] }.toSet()
+        assertEquals(setOf("settings_row" to "shown", "settings_row" to "dismissed"), counters)
+        assertTrue(answers(t).isEmpty())
+    }
+
+    @Test fun settingsQuestionCanBeOpenedAgainAfterAnAnswer() {
+        val e = engine(Capture())
+        repeat(2) {
+            val r = e.requestPrompt(RiddleVerseSignals.TRIGGER_SETTINGS, Origin.USER_REQUESTED, FormFamily.EXIT, PromptContext(ctx = settingsCtx()))
+            assertTrue(r is PromptResult.Granted)
+            (r as PromptResult.Granted).handle.dismiss()
+        }
+    }
+
+    @Test fun everySettingsOptionHasALabel() {
+        assertEquals(RiddleVerseSignals.SETTINGS_OPTIONS, SETTINGS_LABELS.keys.toList())
+    }
+
     @Test fun sessionGapCountsDays() {
         var stored = -1L
         val g = SessionGap({ stored }, { stored = it })

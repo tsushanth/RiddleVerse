@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Надіслати відгук</string>
+    <string name="rv_fb_question">Що тобі не подобається?</string>
+    <string name="rv_fb_too_hard">Загадки надто складні</string>
+    <string name="rv_fb_too_easy">Загадки надто легкі</string>
+    <string name="rv_fb_not_enough_new">Замало нових загадок</string>
+    <string name="rv_fb_hints">Підказки</string>
+    <string name="rv_fb_popups">Забагато спливних вікон</string>
+    <string name="rv_fb_broke">Щось зламалося</string>
+    <string name="rv_fb_other">Щось інше</string>
+    <string name="rv_fb_note_label">Ще щось? (необов\'язково)</string>
+</resources>

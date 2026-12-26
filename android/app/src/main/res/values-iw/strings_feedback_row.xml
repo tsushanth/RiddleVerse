@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">שליחת משוב</string>
+    <string name="rv_fb_question">מה לא עובד בשבילך?</string>
+    <string name="rv_fb_too_hard">החידות קשות מדי</string>
+    <string name="rv_fb_too_easy">החידות קלות מדי</string>
+    <string name="rv_fb_not_enough_new">אין מספיק חידות חדשות</string>
+    <string name="rv_fb_hints">רמזים</string>
+    <string name="rv_fb_popups">יותר מדי חלונות קופצים</string>
+    <string name="rv_fb_broke">משהו התקלקל</string>
+    <string name="rv_fb_other">משהו אחר</string>
+    <string name="rv_fb_note_label">עוד משהו? (לא חובה)</string>
+</resources>

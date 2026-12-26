@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Wyślij opinię</string>
+    <string name="rv_fb_question">Co ci nie pasuje?</string>
+    <string name="rv_fb_too_hard">Zagadki są za trudne</string>
+    <string name="rv_fb_too_easy">Zagadki są za łatwe</string>
+    <string name="rv_fb_not_enough_new">Za mało nowych zagadek</string>
+    <string name="rv_fb_hints">Podpowiedzi</string>
+    <string name="rv_fb_popups">Za dużo wyskakujących okienek</string>
+    <string name="rv_fb_broke">Coś się zepsuło</string>
+    <string name="rv_fb_other">Coś innego</string>
+    <string name="rv_fb_note_label">Coś jeszcze? (opcjonalnie)</string>
+</resources>

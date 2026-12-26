@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">ส่งความคิดเห็น</string>
+    <string name="rv_fb_question">อะไรที่ยังไม่โอเคสำหรับคุณ?</string>
+    <string name="rv_fb_too_hard">ปริศนายากเกินไป</string>
+    <string name="rv_fb_too_easy">ปริศนาง่ายเกินไป</string>
+    <string name="rv_fb_not_enough_new">ปริศนาใหม่มีไม่พอ</string>
+    <string name="rv_fb_hints">คำใบ้</string>
+    <string name="rv_fb_popups">ป๊อปอัปเยอะเกินไป</string>
+    <string name="rv_fb_broke">มีบางอย่างเสีย</string>
+    <string name="rv_fb_other">อย่างอื่น</string>
+    <string name="rv_fb_note_label">มีอะไรอีกไหม? (ไม่บังคับ)</string>
+</resources>

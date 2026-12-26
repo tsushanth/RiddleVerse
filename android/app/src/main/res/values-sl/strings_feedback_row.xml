@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Pošlji povratne informacije</string>
+    <string name="rv_fb_question">Kaj ti ne ustreza?</string>
+    <string name="rv_fb_too_hard">Uganke so pretežke</string>
+    <string name="rv_fb_too_easy">Uganke so prelahke</string>
+    <string name="rv_fb_not_enough_new">Premalo novih ugank</string>
+    <string name="rv_fb_hints">Namigi</string>
+    <string name="rv_fb_popups">Preveč pojavnih oken</string>
+    <string name="rv_fb_broke">Nekaj se je pokvarilo</string>
+    <string name="rv_fb_other">Nekaj drugega</string>
+    <string name="rv_fb_note_label">Še kaj? (neobvezno)</string>
+</resources>
