@@ -134,7 +134,7 @@ async function dailyPuzzleFor(type, diff) {
   return null
 }
 
-// Color Shape Match: which symbol theme the player had on (Shapes, Animals, ...), on its game events.
+// Pair Match (colorshapematching): which symbol theme the player had on (Shapes, Animals, ...), on its game events.
 const themeParams = (type) => (type === 'colorshapematching' ? { theme: colorShapeTheme() } : {})
 
 export default function PuzzlePage() {
@@ -178,7 +178,7 @@ export default function PuzzlePage() {
     if (isClassicType(type)) return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
     // Letter Balloons picks its word in the browser from the level (as on the phone); the server has no rows for it, so the
     // day-set and legacy calls only cost a round trip and a 404 in the console on every round.
-    // Color Shape Match deals its board in the browser too (2026-12-23: the day set is [] and the legacy endpoint answers 404).
+    // Pair Match (colorshapematching) deals its board in the browser too (2026-12-23: the day set is [] and the legacy endpoint answers 404).
     if (type === 'letterballoons' || type === 'colorshapematching') return { puzzleId: `local-${type}-${Date.now()}`, puzzleType: type, difficulty }
     // Music Match fetches its own round (stored phone puzzle + fresh Deezer / iTunes previews) for the chosen level; the day set
     // and legacy endpoint would hand it rows whose audio is an old uploaded copy.

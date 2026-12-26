@@ -38,7 +38,7 @@ test('every type the renderer accepts, and every catalog game, has a readable ti
 test('phone names where the phone has the game, web names otherwise; aliases and separators find the same entry', () => {
   const expect = {
     antonyms: 'Antonyms', synonyms: 'Synonyms', letterset: 'Letter Search', memorysquares: 'Visual Memory',
-    colorshapematching: 'Color Shape Match', memoryStory: 'Story Recall', geography_cities: 'City Geography',
+    colorshapematching: 'Pair Match', memoryStory: 'Story Recall', geography_cities: 'City Geography',
     which_is_real: 'Real or AI', tipBubble: 'Tip Calculation', subscription: 'Best Value', antonymballoon: 'Antonym Balloons',
     sudoku: 'Sudoku', crowns: 'Crowns', riddles: 'Riddles',
   }

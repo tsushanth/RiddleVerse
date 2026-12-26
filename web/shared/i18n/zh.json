@@ -93,7 +93,8 @@
     "riddles": "谜语",
     "linkup": "Linkup",
     "trail": "一笔画",
-    "crowns": "Crowns"
+    "crowns": "Crowns",
+    "colorshapematching": "翻牌配对"
   },
   "push": {
     "streak_risk_title": "别中断你的连续记录!",
