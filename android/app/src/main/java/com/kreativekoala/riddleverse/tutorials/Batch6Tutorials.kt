@@ -28,11 +28,11 @@ object Batch6Tutorials {
     const val SYMMETRY = "symmetry"
 
     /**
-     * Unique Object: AdaptiveUniqueObjectPuzzleScreen asks DifficultyManager for "uniqueObject" in a fresh manager per
-     * board, so every board plays that level. The example board is an Easy one: 9 objects, 4 shapes, 4 colours.
+     * Unique Object: AdaptiveUniqueObjectPuzzleScreen starts each board at the level chosen on the start screen
+     * (DifficultyManager.selectStartLevel("uniqueObject", ...)). The tutorial quotes Easy: 9 objects, 4 shapes, 4 colours.
      */
     object Odd {
-        val level get() = DifficultyManager().getCurrentDifficulty("uniqueObject")
+        val level get() = DifficultyManager().selectStartLevel("uniqueObject", "Easy")
         private val generated get() = generateAdaptiveUniqueObjectPuzzle(level)
         val objects get() = generated.objects.size
         val seconds get() = level.timeLimit
@@ -68,12 +68,13 @@ object Batch6Tutorials {
     }
 
     /**
-     * Symmetry: AdaptiveSymmetryPuzzleScreen asks DifficultyManager for "symmetry" (Easy, 3 by 3). Easy mirrors only
+     * Symmetry: AdaptiveSymmetryPuzzleScreen starts at the chosen level (selectStartLevel("symmetry", ...)); the tutorial
+     * quotes Easy (3 by 3). Easy mirrors only
      * left to right; a copy pattern has 3 filled squares and a mirror pattern 2 (the generator's fill density).
      */
     object Sym {
         const val N = 3
-        val level get() = DifficultyManager().getCurrentDifficulty("symmetry")
+        val level get() = DifficultyManager().selectStartLevel("symmetry", "Easy")
         val grid get() = generateAdaptiveSymmetryPuzzle(level).gridSize
         val seconds get() = level.timeLimit
         val hearts get() = level.livesAllowed

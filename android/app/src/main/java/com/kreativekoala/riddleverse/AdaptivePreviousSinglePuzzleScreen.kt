@@ -411,7 +411,7 @@ fun SimplifiedAdaptiveMemoryScreen(
     // Difficulty management
     val difficultyManager = remember { DifficultyManager() }
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("memorySingle"))
+        mutableStateOf(difficultyManager.selectStartLevel("memorySingle", initialDifficulty)) // the level chosen on the start screen
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }
