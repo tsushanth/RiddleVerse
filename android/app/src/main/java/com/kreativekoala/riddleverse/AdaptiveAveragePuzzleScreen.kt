@@ -28,12 +28,17 @@ import com.kreativekoala.riddleverse.ui.rvDifficultyLabel
 
 private const val TAG = "AdaptiveAverage"
 
+/** An Average round is won when the answer is within 0.5 of the true average (answers are whole numbers). */
+internal fun averageAnswerIsCorrect(answer: Double, average: Double): Boolean = abs(answer - average) <= 0.5
+
 @Composable
 fun AdaptiveAveragePuzzleScreen(
     initialDifficulty: String = "Medium",
     timer: String,
     onSubmitAnswer: (Double) -> Unit,
     fetchNextPuzzle: (Int) -> Unit,
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     var showHint by remember { mutableStateOf(false) }
@@ -147,7 +152,7 @@ fun AdaptiveAveragePuzzleScreen(
     fun handleAnswer(userAnsweredYes: Boolean) {
         val timeSpent = System.currentTimeMillis() - gameStartTime
         val answer = currentInput.toDoubleOrNull() ?: 0.0
-        val isCorrect = abs(answer - currentPuzzle.average) <= 0.5
+        val isCorrect = averageAnswerIsCorrect(answer, currentPuzzle.average)
 
         totalAnswers++
         if (isCorrect) {
@@ -258,7 +263,7 @@ fun AdaptiveAveragePuzzleScreen(
                         attempts++
 
                         val timeSpent = totalTimeSeconds - timeRemaining
-                        val isCorrect = abs(answer - currentPuzzle.average) <= 0.5
+                        val isCorrect = averageAnswerIsCorrect(answer, currentPuzzle.average)
 
                         totalAnswers++
                         if (isCorrect) {
@@ -286,6 +291,7 @@ fun AdaptiveAveragePuzzleScreen(
                             totalTime = totalTimeSeconds,
                             onComplete = {
                                 DebugLogger.d(TAG, "Feedback completed")
+                                onRoundResult(isCorrect)
                                 onSubmitAnswer(answer)
                                 fetchNextPuzzle(totalScore)
                             }
@@ -313,7 +319,7 @@ fun AdaptiveAveragePuzzleScreen(
             attempts++
 
             val timeSpent = totalTimeSeconds - timeRemaining
-            val isCorrect = abs(finalAnswer - currentPuzzle.average) <= 0.5
+            val isCorrect = averageAnswerIsCorrect(finalAnswer, currentPuzzle.average)
 
             if (!isCorrect) {
                 currentHearts = maxOf(0, currentHearts - 1)
@@ -333,6 +339,7 @@ fun AdaptiveAveragePuzzleScreen(
                 totalTime = totalTimeSeconds,
                 onComplete = {
                     DebugLogger.d(TAG, "Timeout feedback completed - advancing to next puzzle")
+                    onRoundResult(isCorrect)
                     onSubmitAnswer(finalAnswer)
                     fetchNextPuzzle(totalScore)
                 }

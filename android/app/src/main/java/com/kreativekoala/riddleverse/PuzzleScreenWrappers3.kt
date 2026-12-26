@@ -69,16 +69,18 @@ fun CrosswordScreenWrapper(
         val timerText = parsedData["timer"] as String
         val crosswordData = parsedData["crosswordData"] as String
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         CrosswordPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
             puzzleData = crosswordData,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Crossword answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after feedback completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -153,6 +155,7 @@ fun WordPrefixScreenWrapper(
         val answerJson = parsedData["answerJson"] as String
         val timerText = parsedData["timer"] as String
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         WordPrefixPuzzleScreen(
             difficulty = currentPuzzle.difficulty ?: "Easy",
             timer = timerText,
@@ -161,11 +164,12 @@ fun WordPrefixScreenWrapper(
             puzzleData = answerJson,
             prefix = prefix,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Word prefix game result: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after word prefix completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -327,6 +331,7 @@ fun MemoryPreviousPairScreenWrapper(
         Log.d("PuzzleScreen", "🧠 Starting memory previous pair with difficulty: $finalDifficulty, timer: $finalTimerText")
 
         // Use the original MemoryPreviousPairPuzzleScreen
+        val roundOutcome = remember { RoundOutcomeRelay() }
         MemoryPreviousPairPuzzleScreen(
             difficulty = finalDifficulty,
             timer = finalTimerText,
@@ -335,11 +340,12 @@ fun MemoryPreviousPairScreenWrapper(
             puzzleData = puzzleData,
             correctAnswer = correctAnswer,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Memory previous pair answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Memory pair puzzle completed with score: $finalScore")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -478,18 +484,4 @@ fun MemoryPreviousSingleScreenWrapper(
             }
         }
     }
-}
-
-/**
- * Carries a round result reported by a screen's onSubmitAnswer over to its fetchNextPuzzle callback, which only gets
- * the score. [take] returns the last reported result (false if none was reported) and clears it for the next round.
- */
-internal class RoundOutcomeRelay {
-    private var last: Boolean? = null
-
-    fun record(correct: Boolean) {
-        last = correct
-    }
-
-    fun take(): Boolean = (last ?: false).also { last = null }
 }

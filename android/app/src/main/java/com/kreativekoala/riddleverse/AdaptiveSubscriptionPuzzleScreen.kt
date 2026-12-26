@@ -191,6 +191,8 @@ fun AdaptiveSubscriptionPuzzleScreen(
     timer: String,
     onSubmitAnswer: (Int) -> Unit,
     fetchNextPuzzle: (Int) -> Unit,
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     val TAG = "AdaptiveSubscription"
@@ -452,6 +454,7 @@ fun AdaptiveSubscriptionPuzzleScreen(
                             totalTime = totalTimeSeconds,
                             onComplete = {
                                 Log.d("AdaptiveSubscription", "🎊 Feedback completed")
+                                onRoundResult(isCorrect)
                                 onSubmitAnswer(answer)
 
                                 if (currentHearts <= 0) {

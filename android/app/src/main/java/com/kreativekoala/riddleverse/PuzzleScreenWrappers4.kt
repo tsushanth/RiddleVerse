@@ -85,17 +85,19 @@ fun ContextSwitchScreenWrapper(
         }
 
         // Use the adaptive version - note the different parameter signature
+        val roundOutcome = remember { RoundOutcomeRelay() }
         AdaptiveContextSwitchPuzzleScreen(
             initialDifficulty = difficulty,
             timer = timerText,
             hearts = 3,
             level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Adaptive context switch answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after adaptive context switch completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -185,17 +187,19 @@ fun PinballDeflectorScreenWrapper(
     val level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}"
 
     // Use the adaptive pinball deflector screen
+    val roundOutcome = remember { RoundOutcomeRelay() }
     AdaptivePinballDeflectorPuzzleScreen(
         initialDifficulty = initialDifficulty,
         timer = timerText,
         hearts = hearts,
         level = level,
         onSubmitAnswer = { isCorrect ->
+            roundOutcome.record(isCorrect)
             Log.d("PuzzleScreen", "📝 Adaptive pinball deflector answer submitted: $isCorrect")
         },
         fetchNextPuzzle = { finalScore ->
             Log.d("PuzzleScreen", "🔄 Fetching next puzzle after adaptive feedback completion, score=$finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )

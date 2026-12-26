@@ -78,17 +78,19 @@ fun MathComparisonScreenWrapper(
         Log.d("PuzzleScreen", "🎯 Starting adaptive math comparison with difficulty: $finalDifficulty, timer: $finalTimerText")
 
         // Use the adaptive version - note the different parameter signature
+        val roundOutcome = remember { RoundOutcomeRelay() }
         AdaptiveMathComparisonPuzzleScreen(
             initialDifficulty = finalDifficulty,
             timer = finalTimerText,
             hearts = 3,
             level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Adaptive math comparison result submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after adaptive math comparison completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -182,16 +184,18 @@ fun WordSearchScreenWrapper(
         val timerText = parsedData["timer"] as String
         val puzzleData = parsedData["puzzleData"] as String
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         WordSearchPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
             puzzleData = puzzleData,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Word search completed: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after word search completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -281,7 +285,9 @@ fun MathEstimationScreenWrapper(
         Log.d(TAG, "🎯 Starting adaptive math estimation with difficulty: $finalDifficulty, timer: $finalTimerText")
 
         // Use the adaptive version - note the different parameter signature
+        val roundOutcome = remember { RoundOutcomeRelay() }
         AdaptiveMathEstimationScreen(
+            onRoundResult = roundOutcome::record,
             initialDifficulty = finalDifficulty,
             timer = finalTimerText,
             onSubmitAnswer = { estimate ->
@@ -289,7 +295,7 @@ fun MathEstimationScreenWrapper(
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d(TAG, "🎯 Moving to next puzzle after adaptive math estimation with score: $finalScore")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -606,16 +612,18 @@ fun TipBubbleScreenWrapper(
     Log.d(TAG, "🎯 Using Adaptive Tip Bubble puzzle system")
 
     // Use the adaptive tip bubble screen directly - it handles its own puzzle generation
+    val roundOutcome = remember { RoundOutcomeRelay() }
     TipBubblePuzzleScreen(
         initialDifficulty = currentPuzzle.difficulty ?: "Medium",
         timer = currentPuzzle.timer ?: "1:30",
         onSubmitAnswer = { isCorrect ->
+            roundOutcome.record(isCorrect)
             Log.d(TAG, "🎯 User submitted answer - correct: $isCorrect")
             // The adaptive screen handles correctness checking internally
         },
         fetchNextPuzzle = { finalScore ->
             Log.d(TAG, "🎯 Moving to next puzzle with score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )

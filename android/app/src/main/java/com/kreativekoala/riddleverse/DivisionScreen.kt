@@ -55,6 +55,8 @@ fun DivisionPuzzleScreen(
     timer: String,
     onSubmitAnswer: (Int) -> Unit,
     fetchNextPuzzle: (Int) -> Unit,
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     val TAG = "AdaptiveDivision"
@@ -297,6 +299,7 @@ fun DivisionPuzzleScreen(
             onComplete = {
                 Log.d(TAG, "🎊 Feedback completed")
                 if (isCorrect) {
+                    onRoundResult(isCorrect)
                     onSubmitAnswer(currentTotal)
                     fetchNextPuzzle(totalScore)
                 } else {
@@ -307,6 +310,7 @@ fun DivisionPuzzleScreen(
                         currentTotal = 0
                     } else {
                         // Game over
+                        onRoundResult(isCorrect)
                         onSubmitAnswer(currentTotal)
                         fetchNextPuzzle(totalScore)
                     }

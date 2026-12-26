@@ -109,7 +109,7 @@ fun CryptoWordScreenWrapper(
             onBack = onBack,
             onComplete = { isCorrect, finalScore ->
                 Log.d(TAG, "🎊 Adaptive crypto puzzle completed - Success: $isCorrect, Score: $finalScore")
-                handlePuzzleCompletion(true, isCorrect, finalScore)
+                handlePuzzleCompletion(isCorrect, true, finalScore)
             }
         )
     }

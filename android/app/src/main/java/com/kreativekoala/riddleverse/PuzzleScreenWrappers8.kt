@@ -53,7 +53,9 @@ fun AveragesScreenWrapper(
     handlePuzzleCompletion: (Boolean, Boolean, Int) -> Unit
 ) {
     // Simply call the adaptive version with the correct parameters
+    val roundOutcome = remember { RoundOutcomeRelay() }
     AdaptiveAveragePuzzleScreen(
+        onRoundResult = roundOutcome::record,
         initialDifficulty = currentPuzzle.difficulty ?: "Medium",
         timer = when (currentPuzzle.difficulty?.lowercase()) {
             "easy" -> "2:00"
@@ -67,7 +69,7 @@ fun AveragesScreenWrapper(
         },
         fetchNextPuzzle = { finalScore ->
             Log.d("AveragesWrapper", "🔄 Average puzzle completed with score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )
@@ -84,7 +86,9 @@ fun DivisionScreenWrapper(
     Log.d(TAG, "🎯 Using Adaptive Division puzzle system")
 
     // Use the adaptive division screen directly - it handles its own puzzle generation
+    val roundOutcome = remember { RoundOutcomeRelay() }
     DivisionPuzzleScreen(
+        onRoundResult = roundOutcome::record,
         initialDifficulty = currentPuzzle.difficulty ?: "Medium",
         timer = when (currentPuzzle.difficulty?.lowercase()) {
             "easy" -> "2:00"
@@ -99,7 +103,7 @@ fun DivisionScreenWrapper(
         },
         fetchNextPuzzle = { finalScore ->
             Log.d(TAG, "🎯 Division puzzle completed with total score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )

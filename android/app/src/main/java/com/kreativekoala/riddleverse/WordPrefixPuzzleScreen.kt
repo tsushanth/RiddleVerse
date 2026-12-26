@@ -755,11 +755,12 @@ fun WordPrefixPuzzleScreen(
                 onContinue = {
                     showCompletionScreen = false
                     if (foundWords.isEmpty()) {
-                        fetchNextPuzzle(0)
+                        // Result first: the wrapper reads it when fetchNextPuzzle reports the round.
                         onSubmitAnswer(false)
+                        fetchNextPuzzle(0)
                     } else {
-                        fetchNextPuzzle(totalScore)
                         onSubmitAnswer(true)
+                        fetchNextPuzzle(totalScore)
                     }
                 }
             )

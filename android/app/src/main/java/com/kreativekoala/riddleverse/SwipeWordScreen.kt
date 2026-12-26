@@ -48,6 +48,8 @@ import kotlin.math.roundToInt
 fun SwipeWordScreen(
     questionData: WordConnotationQuestion,
     onPuzzleCompleted: (Int) -> Unit = {},
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBackToHome: () -> Unit = {}
 ) {
     val allWords = remember {
@@ -92,6 +94,7 @@ fun SwipeWordScreen(
                 timeRemaining = 0,
                 totalTime = 60,
                 onComplete = {
+                    onRoundResult(false)
                     onPuzzleCompleted(10)
                 }
             )
@@ -235,6 +238,7 @@ fun SwipeWordScreen(
                                 if (isLastWord) {
                                     // This was the last word - complete the puzzle
                                     isCompleted = true
+                                    onRoundResult(true)
                                     onPuzzleCompleted(score.value * 10) // Better scoring based on actual performance
                                 } else {
                                     // More words remain - continue to next word

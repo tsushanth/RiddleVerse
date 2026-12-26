@@ -79,6 +79,7 @@ fun AntonymBalloonScreenWrapper(
         val difficulty = parsedData["difficulty"] as String
         val timerText = parsedData["timer"] as String
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         AntonymBalloonPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
@@ -86,11 +87,12 @@ fun AntonymBalloonScreenWrapper(
             level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
             puzzleData = currentPuzzle.question,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Antonym balloon answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after feedback completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -197,6 +199,7 @@ fun SynonymGroupingScreenWrapper(
         val difficulty = parsedData["difficulty"] as String
         val timerText = parsedData["timer"] as String
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         SynonymGroupingPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
@@ -204,11 +207,12 @@ fun SynonymGroupingScreenWrapper(
             level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
             synonymSets = synonymSets,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Synonym grouping answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after feedback completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -285,6 +289,7 @@ fun MemoryStoryScreenWrapper(
     if (isValidData) {
         val difficulty = currentPuzzle.difficulty ?: "Medium"
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         MemoryStoryPuzzleScreen(
             difficulty = difficulty,
             timer = "2:00",
@@ -293,11 +298,12 @@ fun MemoryStoryScreenWrapper(
             puzzleData = currentPuzzle.question,
             correctAnswer = currentPuzzle.answer,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Memory story answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after feedback completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -399,6 +405,7 @@ fun MemorySequencingScreenWrapper(
         val formattedData = parsedData["formattedData"] as String
         val correctAnswer = currentPuzzle.answer
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         SequencingPuzzleScreen(
             difficulty = currentPuzzle.difficulty ?: "Medium",
             timer = "3:00",
@@ -407,11 +414,12 @@ fun MemorySequencingScreenWrapper(
             puzzleData = formattedData,
             correctAnswer = correctAnswer,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Memory sequencing answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after sequencing completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -486,6 +494,7 @@ fun MemoryRetentionScreenWrapper(
             else -> "2:30"
         }
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         MemoryRetentionPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
@@ -494,11 +503,12 @@ fun MemoryRetentionScreenWrapper(
             puzzleData = puzzleData,
             correctAnswer = correctAnswer,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Memory retention answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after feedback completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )

@@ -195,6 +195,7 @@ fun ColorTextMatchingScreenWrapper(
         }
 
         // Use the adaptive version
+        val roundOutcome = remember { RoundOutcomeRelay() }
         ColorTextMatchingPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
@@ -203,11 +204,12 @@ fun ColorTextMatchingScreenWrapper(
             puzzleData = puzzleDataStr,
             correctAnswer = correctAnswer,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Adaptive color-text matching answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after adaptive color-text matching completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )

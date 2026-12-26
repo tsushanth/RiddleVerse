@@ -105,6 +105,8 @@ fun AdaptiveSubtractionPuzzleScreen(
     timer: String,
     onSubmitAnswer: (Int) -> Unit,
     fetchNextPuzzle: (Int) -> Unit,
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     val TAG = "AdaptiveSubtraction"
@@ -249,6 +251,7 @@ fun AdaptiveSubtractionPuzzleScreen(
                 totalTime = totalTimeSeconds,
                 onComplete = {
                     Log.d("AdaptiveSubtraction", "🎊 Timeout feedback completed - advancing to next puzzle")
+                    onRoundResult(isCorrect)
                     onSubmitAnswer(finalAnswer)
                     fetchNextPuzzle(totalScore)
                 }
@@ -507,6 +510,7 @@ fun AdaptiveSubtractionPuzzleScreen(
                             totalTime = totalTimeSeconds,
                             onComplete = {
                                 Log.d("AdaptiveSubtraction", "🎊 Feedback completed")
+                                onRoundResult(isCorrect)
                                 onSubmitAnswer(answer)
                                 fetchNextPuzzle(totalScore)
                             }
