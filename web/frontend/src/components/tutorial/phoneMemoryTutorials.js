@@ -1,5 +1,5 @@
 // How-to-play tutorials for the phone games ported to the web: Memory Pairs, Image Vortex, Symbol Swipe, Pinball Physics
-// Color Shape Match and Music Match.
+// Color Shape Match and Music Match; also the web's own Pair Match (colorshapematching).
 // Same classic board format as tutorialData.js (see README.md): one lit control per step, text that only explains.
 
 const cell = (v, tone = '') => ({ v, tone })
@@ -105,6 +105,38 @@ const colorMatching = {
   ],
 }
 
+// Pair Match (type colorshapematching, ColorShapeMatchingPuzzle.jsx): flip two cards; the same symbol in the same colour
+// stays face up, anything else turns back over. Not the phone's Color Shape Match above (colormatching).
+const pairMatch = {
+  slug: 'colorshapematching',
+  title: 'Pair Match',
+  board: { kind: 'plain', rows: 2, cols: 2, cells: [cell('?'), cell('?'), cell('?'), cell('?')] },
+  steps: [
+    {
+      say: 'The cards lie face down. Every card has a twin: the same symbol in the same colour. Turn over the top-left card.',
+      tap: { cell: 0, set: { 0: cell('🔴') }, ok: 'It is a red circle.' },
+      pointer: 'Tap the top-left card',
+    },
+    {
+      say: 'Now turn over a second card, the bottom-left one.',
+      tap: { cell: 2, set: { 2: cell('🟦') }, ok: 'A blue square is not a red circle, so both cards turn back over.' },
+      pointer: 'Tap the bottom-left card',
+    },
+    {
+      say: 'Remember where each card was. The red circle is top left: turn it over again.',
+      apply: { 0: cell('?'), 2: cell('?') },
+      tap: { cell: 0, set: { 0: cell('🔴') } },
+      pointer: 'Tap the top-left card',
+    },
+    {
+      say: 'Its twin is under the bottom-right card. Turn it over.',
+      tap: { cell: 3, set: { 0: cell('🔴 ✓', 'right'), 3: cell('🔴 ✓', 'right') }, ok: 'A pair stays face up.' },
+      pointer: 'Tap the bottom-right card',
+    },
+    { say: 'Find every pair before the timer runs out. Harder levels have more cards. The theme menu above the board swaps the shapes for animals, food and more.' },
+  ],
+}
+
 const musicMatch = {
   slug: 'musicidentification',
   title: 'Music Match',
@@ -128,4 +160,5 @@ const musicMatch = {
 export const PHONE_MEMORY_TUTORIALS = {
   memorypreviouspair: memoryPairs, imagevortex: imageVortex,
   symbolswipe: symbolSwipe, pinballdeflector: pinball, colormatching: colorMatching, musicidentification: musicMatch,
+  colorshapematching: pairMatch,
 }

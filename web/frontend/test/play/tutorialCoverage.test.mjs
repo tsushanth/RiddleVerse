@@ -18,7 +18,7 @@ const WITHOUT_TUTORIAL = [
   'wordsnake', 'wordsearch', 'wordprefix', 'antonyms', 'crossword', 'sentencetransitions', 'crypto',
   'progressiverevelation', 'numbersum', 'mathcomparison', 'mathestimation', 'average',
   'discounts', 'mathtipping', 'purchasing', 'conversion', 'dualcard', 'memorystory', 'memoryretention',
-  'memorysequencing', 'uniqueobject', 'colortextmatching', 'imagepuzzle', 'colorshapematching', 'triangledotmemory', 'symmetry',
+  'memorysequencing', 'uniqueobject', 'colortextmatching', 'imagepuzzle', 'triangledotmemory', 'symmetry',
   'letterset',
   'find_object', 'waldopuzzle', 'find_differences', 'imagequestion', 'imagematch', // web picture games: rules shown in the game; tutorials to follow
 ]

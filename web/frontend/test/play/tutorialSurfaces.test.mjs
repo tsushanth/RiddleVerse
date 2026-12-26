@@ -158,8 +158,12 @@ test('the Daily and any timed game never open the tutorial by themselves; the bu
   assert.equal(shouldPulseHint('linkup', human, seen), false)
 })
 
-test('no game in the public catalog is declared timed (none uses a countdown), so none loses the automatic opening', () => {
-  for (const g of catalog.games) assert.equal(TIMED_SLUGS.has(g.slug), false, g.slug)
+// Catalog games with a countdown: their tutorial never opens by itself (the button pulses once instead).
+const TIMED_CATALOG = ['colorshapematching'] // Pair Match (PuzzleTimer in ColorShapeMatchingPuzzle.jsx)
+
+test('only the listed catalog games are declared timed (the others use no countdown), so the rest keep the automatic opening', () => {
+  for (const g of catalog.games) assert.equal(TIMED_SLUGS.has(g.slug), TIMED_CATALOG.includes(g.slug), g.slug)
+  assert.match(read('src/components/puzzles/ColorShapeMatchingPuzzle.jsx'), /PuzzleTimer/, 'Pair Match still has its countdown')
   // the guard that makes this true: none of their sources uses the countdown component
   const dirs = ['grid', 'classic', 'spatial', 'word', 'trail', 'riddles', 'linkup', 'crowns']
   for (const d of dirs) {
