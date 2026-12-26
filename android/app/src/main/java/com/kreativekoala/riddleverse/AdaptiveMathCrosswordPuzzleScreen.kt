@@ -38,7 +38,7 @@ fun AdaptiveMathCrosswordPuzzleScreen(
     // Adaptive difficulty manager - UPDATED to use EnhancedAdaptiveDifficultyManager
     val difficultyManager = remember { DifficultyManager() }
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("mathcrossword"))
+        mutableStateOf(difficultyManager.selectStartLevel("mathcrossword", initialDifficulty)) // the level chosen on the start screen
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }

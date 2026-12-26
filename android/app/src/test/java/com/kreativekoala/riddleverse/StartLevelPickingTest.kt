@@ -4,10 +4,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.json.JSONObject
 import java.io.File
 
 /**
  * Part 2: Number Sequence, Math Expression, Crypto, Subscription and Image Puzzle had the same bug and the same fix.
+ * Part 3: fourteen more (Average, Division, Tip Bubble, Percentage, Conversion, Subtraction, Math Estimation, Number Sum,
+ * Memory Squares, Triangle Dot, Context Switch, Math Comparison, Dual Card, Math Crossword); Memory Pair was not affected.
  *
  * Unique Object, Symmetry and Memory Match ignored the level picked on the start screen and always played Easy: their
  * screens asked a fresh DifficultyManager for its default level, and "uniqueObject" / "memorySingle" had no table of
@@ -172,5 +175,153 @@ class StartLevelPickingTest {
         val game = read("ColorTextMatchingMemoryGame.kt")
         assertTrue(game.contains("generateColorTextPuzzleData(difficulty)"))
         assertTrue(game.contains("\"easy\" -> 10\n        \"medium\" -> 15\n        \"hard\" -> 20"))
+    }
+
+    // ---- Part 3: Average, Division, Tip Bubble, Percentage, Conversion, Subtraction, Math Estimation, Number Sum,
+    // Memory Squares, Triangle Dot, Context Switch, Math Comparison, Dual Card and Math Crossword had the same bug. ----
+
+    /** Keys with no table of their own before part 3; now registered with the shared levels they already played. */
+    private val part3Shared = listOf(
+        "division", "mathtipping", "percentages", "conversion", "subtraction", "mathestimation",
+        "numberSum", "triangleDot", "contextSwitch", "mathComparison", "dualCardTask",
+    )
+
+    @Test fun part3GamesStartAtTheChosenLevel() {
+        for (type in part3Shared + listOf("average", "mathcrossword", "memorysquares")) {
+            for (name in picks) {
+                assertEquals("$type $name", name, start(type, name).name)
+                assertEquals("$type ${name.lowercase()}", name, start(type, name.lowercase()).name)
+            }
+        }
+        // No level or an unknown one keeps each table's own default (the wrappers fill in a level first; see below).
+        for (type in part3Shared + listOf("average", "mathcrossword")) {
+            assertEquals("$type default", "Easy", start(type, null).name)
+            assertEquals("$type unknown", "Easy", start(type, "Nonsense").name)
+        }
+        assertEquals("Medium", start("memorysquares", null).name)
+        val dm = DifficultyManager()
+        for (key in part3Shared) assertEquals(key, dm.getPuzzleConfig("average")!!.levels, dm.getPuzzleConfig(key)!!.levels)
+    }
+
+    /** The source line of a call, cut at its closing bracket (argument order does not matter). */
+    private fun callArgs(file: String, screen: String): String {
+        val after = read(file).substringAfter("$screen(")
+        return after.substring(0, Regex("\n\\s*\\)\\s*\\n").find(after)!!.range.first)
+    }
+
+    @Test fun part3ScreensAndWrappersUseTheChosenLevel() {
+        for ((file, type) in listOf(
+            "AdaptiveAveragePuzzleScreen.kt" to "average", "DivisionScreen.kt" to "division",
+            "TipBubbleScreen.kt" to "mathtipping", "PercentagePuzzleScreen.kt" to "percentages",
+            "AdaptiveConversionPuzzleScreen.kt" to "conversion", "AdaptiveSubtractionPuzzleScreen.kt" to "subtraction",
+            "AdaptiveMathEstimationScreen.kt" to "mathestimation", "AdaptiveNumberSumPuzzleScreen.kt" to "numberSum",
+            "AdaptiveMemorySquaresPuzzleScreen.kt" to "memorysquares", "AdaptiveTriangleDotMemoryPuzzleScreen.kt" to "triangleDot",
+            "AdaptiveContextSwitchPuzzle.kt" to "contextSwitch", "AdaptiveMathComprisonScreen.kt" to "mathComparison",
+            "AdaptiveDualCardPuzzleScreen.kt" to "dualCardTask", "AdaptiveMathCrosswordPuzzleScreen.kt" to "mathcrossword",
+        )) {
+            val s = read(file)
+            assertTrue(file, s.contains("difficultyManager.selectStartLevel(\"$type\", initialDifficulty)"))
+            assertFalse(file, s.contains("getCurrentDifficulty(\"$type\")"))
+            assertFalse(file, s.contains("puzzleType = \"$type\"\n    )) }")) // the old multi-line default lookup
+        }
+        val chosen = "initialDifficulty = currentPuzzle.difficulty ?: \"Medium\""
+        for ((file, screen) in listOf(
+            "PuzzleScreenWrappers8.kt" to "AdaptiveAveragePuzzleScreen", "PuzzleScreenWrappers8.kt" to "DivisionPuzzleScreen",
+            "PuzzleScreenWrappers7.kt" to "TipBubblePuzzleScreen", "PuzzleScreenWrappersMissing.kt" to "AdaptivePercentagePuzzleScreen",
+            "PuzzleScreenWrappersMissing.kt" to "AdaptiveConversionPuzzleScreen", "PuzzleScreenWrappersMissing.kt" to "AdaptiveSubtractionPuzzleScreen",
+        )) assertTrue(screen, callArgs(file, screen).contains(chosen))
+        assertTrue(callArgs("PuzzleScreenWrappers5.kt", "AdaptiveMemorySquaresPuzzleScreen").contains("initialDifficulty = currentPuzzle.difficulty ?: \"Easy\""))
+        for ((file, screen) in listOf(
+            "PuzzleScreenWrappers5.kt" to "AdaptiveNumberSumPuzzleScreen", "PuzzleScreenWrappers5.kt" to "AdaptiveDualCardPuzzleScreen",
+            "PuzzleScreenWrappers4.kt" to "AdaptiveMathCrosswordPuzzleScreen",
+        )) assertTrue(screen, callArgs(file, screen).contains("initialDifficulty = initialDifficulty,"))
+        for ((file, screen) in listOf("PuzzleScreenWrappers7.kt" to "AdaptiveMathEstimationScreen", "PuzzleScreenWrappers7.kt" to "AdaptiveMathComparisonPuzzleScreen"))
+            assertTrue(screen, callArgs(file, screen).contains("initialDifficulty = finalDifficulty,"))
+        for ((file, screen) in listOf("PuzzleScreenWrappers6.kt" to "AdaptiveTriangleDotMemoryPuzzleScreen", "PuzzleScreenWrappers4.kt" to "AdaptiveContextSwitchPuzzleScreen"))
+            assertTrue(screen, callArgs(file, screen).contains("initialDifficulty = difficulty,"))
+        // The Dual Card tutorial keeps quoting Easy.
+        assertTrue(read("tutorials/Batch4Tutorials.kt").contains("selectStartLevel(\"dualCardTask\", \"Easy\")"))
+    }
+
+    @Test fun averageDivisionAndSubtractionLevelsGetHarder() {
+        val avg = picks.map { start("average", it) }
+        assertEquals(listOf(50, 40, 35), avg.map { it.timeLimit })
+        assertEquals(listOf(4, 3, 2), avg.map { it.livesAllowed })
+        val counts = listOf(2..3, 3..4, 4..5)
+        avg.forEachIndexed { i, level ->
+            val made = (1..20).mapNotNull { MathPuzzleGenerators().generateAverage(level.name) } // what the screen's helper calls
+            assertTrue(level.name, made.isNotEmpty())
+            made.forEach { p -> assertTrue("${level.name} ${p.numbers}", p.numbers.size in counts[i]) }
+        }
+        assertTrue(read("AdaptiveAveragePuzzleScreen.kt").contains("generator.generateAverage(difficultyLevel.name)"))
+        val divisors = listOf(setOf(2, 4, 5, 8, 10), setOf(4, 6, 7, 8, 9, 12), setOf(8, 9, 11, 13, 14))
+        val maxDividend = listOf(200, 600, 1200)
+        picks.forEachIndexed { i, name -> repeat(50) {
+            val p = AdaptiveDivisionPuzzleGenerator().generateForLevel(start("division", name))
+            assertTrue("$name ÷${p.divisor}", p.divisor in divisors[i])
+            assertTrue("$name ${p.dividend}", p.dividend <= maxDividend[i])
+        } }
+        assertEquals(listOf(50, 100, 200), picks.map { generateValueButtonsForDifficulty(start("division", it)).first().value })
+        val subRanges = listOf(10..50, 100..500, 500..1500)
+        picks.forEachIndexed { i, name -> repeat(50) {
+            val p = AdaptiveSubtractionPuzzleGenerator().generateForLevel(start("subtraction", name))
+            assertEquals(name, p.difficulty)
+            assertTrue("$name ${p.number1}", p.number1 in subRanges[i])
+        } }
+    }
+
+    @Test fun tipPercentageConversionAndEstimationLevelsGetHarder() {
+        val bills = listOf(20.0..60.0, 40.0..150.0, 100.0..300.0)
+        val totals = listOf(20..100, 100..500, 200..1000)
+        val counts = listOf(2..3, 3..4, 4..5)
+        picks.forEachIndexed { i, name -> repeat(30) {
+            val tip = AdaptiveTipCalculationGenerator().generateForLevel(start("mathtipping", name))
+            assertTrue("$name bill ${tip.billAmount}", tip.billAmount in bills[i])
+            val pct = AdaptiveMathPuzzleGenerators().generatePercentageForLevel(start("percentages", name))!!
+            assertTrue("$name total ${pct.total}", pct.total in totals[i])
+            val est = AdaptiveMathPuzzleGenerators().generateEstimationForLevel(start("mathestimation", name))!!
+            assertTrue("$name numbers ${est.numbers}", est.numbers.size in counts[i])
+        } }
+        // Conversion: Easy compares distance, weight and volume only; Hard brings in area and speed.
+        val easy = (1..200).map { AdaptiveConversionPuzzleGenerator().generateForLevel(start("conversion", "Easy")).conversionType }.toSet()
+        assertEquals(setOf(ConversionType.DISTANCE, ConversionType.WEIGHT, ConversionType.VOLUME), easy)
+        val hard = (1..200).map { AdaptiveConversionPuzzleGenerator().generateForLevel(start("conversion", "Hard")).conversionType }.toSet()
+        assertTrue(hard.toString(), ConversionType.AREA in hard && ConversionType.SPEED in hard)
+    }
+
+    @Test fun memoryAndSwitchingLevelsGetHarder() {
+        val squares = picks.map { start("memorysquares", it) }
+        assertEquals(listOf(4, 5, 6), squares.map { it.gridSize })
+        assertEquals(listOf(3, 5, 8), squares.map { it.targetCount })
+        assertEquals(listOf(4, 3, 2), squares.map { it.memorizeTime })
+        assertEquals(listOf(8, 12, 16), picks.map { generateAdaptiveTriangleDotPuzzleData(start("triangleDot", it)).totalSteps })
+        assertEquals(listOf(10, 15, 20), picks.map { generateAdaptiveDualCardConfig(start("dualCardTask", it)).totalRounds })
+        assertEquals(picks, picks.map { generateAdaptiveDualCardConfig(start("dualCardTask", it)).name })
+        val ctx = picks.map { JSONObject(AdaptiveContextSwitchGenerator.generateAdaptivePuzzle(start("contextSwitch", it)).first) }
+        assertEquals(listOf(2, 3, 4), ctx.map { it.getJSONObject("adaptiveConfig").getInt("workingMemoryLoad") })
+        assertEquals(picks, ctx.map { it.getString("difficulty") })
+    }
+
+    @Test fun numberGamesLevelsGetHarder() {
+        assertEquals(listOf(2, 3, 4), picks.map { generateAdaptiveNumberSumConfig(start("numberSum", it)).correctNumbers.size })
+        assertEquals(picks, picks.map { generateAdaptiveNumberSumConfig(start("numberSum", it)).name })
+        val cmp = picks.map { JSONObject(AdaptiveMathComparisonGenerator.generateAdaptivePuzzle(start("mathComparison", it)).first) }
+        assertEquals(listOf(8, 12, 15), cmp.map { it.getInt("totalPairs") })
+        assertEquals(picks, cmp.map { it.getString("difficulty") })
+        val cross = picks.map { generateAdaptiveMathCrosswordConfig(start("mathcrossword", it)) }
+        assertEquals(listOf(9, 11, 13), cross.map { it.gridSize })
+        assertEquals(listOf(5, 8, 12), cross.map { it.equationCount })
+    }
+
+    /**
+     * Memory Pair never had the bug in play: MemoryPreviousPairScreenWrapper shows MemoryPreviousPairPuzzleScreen with the
+     * chosen level and a puzzle generated for it. AdaptiveMemoryPreviousPairScreen (the default lookup) is not shown.
+     */
+    @Test fun memoryPairAlreadyPlaysTheChosenLevel() {
+        val wrapper = read("PuzzleScreenWrappers3.kt")
+        assertTrue(callArgs("PuzzleScreenWrappers3.kt", "        MemoryPreviousPairPuzzleScreen").contains("difficulty = finalDifficulty,"))
+        val everything = src.walkTopDown().filter { it.extension == "kt" && it.name != "AdaptivePreviousPairPuzzleScreen.kt" }
+        assertFalse(everything.any { it.readText().contains("AdaptiveMemoryPreviousPairScreen(") })
+        assertTrue(wrapper.contains("val difficulty = currentPuzzle.difficulty ?: \"Medium\""))
     }
 }

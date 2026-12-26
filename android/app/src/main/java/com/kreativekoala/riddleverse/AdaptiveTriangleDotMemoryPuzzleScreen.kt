@@ -55,7 +55,7 @@ fun AdaptiveTriangleDotMemoryPuzzleScreen(
     // Adaptive difficulty manager
     val difficultyManager = remember { DifficultyManager() }
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("triangleDot"))
+        mutableStateOf(difficultyManager.selectStartLevel("triangleDot", initialDifficulty)) // the level chosen on the start screen
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }
@@ -669,7 +669,7 @@ private fun AdaptiveTriangleDotCompletionScreen(
 }
 
 // Helper functions to generate adaptive puzzle data
-private fun generateAdaptiveTriangleDotPuzzleData(difficulty: DifficultyManager.DifficultyLevel): TriangleDotPuzzleData {
+internal fun generateAdaptiveTriangleDotPuzzleData(difficulty: DifficultyManager.DifficultyLevel): TriangleDotPuzzleData {
     val totalQuestions = when (difficulty.index) {
         0 -> 6   // Beginner
         1 -> 8   // Easy
