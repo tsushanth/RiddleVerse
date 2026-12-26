@@ -101,11 +101,12 @@ class StartLevelPickingTest {
         assertTrue(image.contains("difficultyManager.selectStartLevel(\"imagePuzzle\", difficulty)"))
         assertFalse(image.contains("getCurrentDifficulty(\"imagePuzzle\")"))
         assertTrue(image.contains("difficulty = currentPuzzle.difficulty ?: \"Easy\""))
-        // The wrappers hand the chosen level to these screens.
-        assertTrue(read("PuzzleScreenWrappers5.kt").contains("AdaptiveNumberSequencePuzzleScreen(\n        initialDifficulty = initialDifficulty"))
-        assertTrue(read("PuzzleScreenWrappers5.kt").contains("AdaptiveMathExpressionPuzzleScreen(\n        initialDifficulty = initialDifficulty"))
-        assertTrue(read("CryptoPuzzleScreenWrapper.kt").contains("initialDifficulty = currentPuzzle.difficulty ?: \"Medium\""))
-        assertTrue(read("PuzzleScreenWrappersMissing.kt").contains("AdaptiveSubscriptionPuzzleScreen(\n        initialDifficulty = currentPuzzle.difficulty"))
+        // The wrappers hand the chosen level to these screens (the argument, whatever its position in the call).
+        fun call(file: String, screen: String) = read(file).substringAfter("$screen(").substringBefore("\n    )")
+        assertTrue(call("PuzzleScreenWrappers5.kt", "AdaptiveNumberSequencePuzzleScreen").contains("initialDifficulty = initialDifficulty,"))
+        assertTrue(call("PuzzleScreenWrappers5.kt", "AdaptiveMathExpressionPuzzleScreen").contains("initialDifficulty = initialDifficulty,"))
+        assertTrue(call("CryptoPuzzleScreenWrapper.kt", "AdaptiveCryptoWordScreenWithTimer").contains("initialDifficulty = currentPuzzle.difficulty"))
+        assertTrue(call("PuzzleScreenWrappersMissing.kt", "AdaptiveSubscriptionPuzzleScreen").contains("initialDifficulty = currentPuzzle.difficulty"))
     }
 
     @Test fun numberSequenceLevelsGetHarder() {
@@ -166,7 +167,7 @@ class StartLevelPickingTest {
      */
     @Test fun colorTextMatchingAlreadyPlaysTheChosenLevel() {
         val wrapper = read("PuzzleScreenWrappers2.kt")
-        assertTrue(wrapper.contains("ColorTextMatchingPuzzleScreen(\n            difficulty = difficulty,"))
+        assertTrue(wrapper.substringAfter("        ColorTextMatchingPuzzleScreen(").substringBefore("\n        )").contains("difficulty = difficulty,"))
         assertFalse(wrapper.contains("AdaptiveColorTextMatchingPuzzleScreen("))
         val game = read("ColorTextMatchingMemoryGame.kt")
         assertTrue(game.contains("generateColorTextPuzzleData(difficulty)"))
