@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Gjej atë pa çift</string>
     <string name="tut_uo_s1_body">Çdo objekt në tabelë, përveç njërit, ka një binjak: të njëjtën formë me të njëjtën ngjyrë. Prek objektin e vetëm që nuk ka binjak.</string>
     <string name="tut_uo_s2_title">Forma dhe ngjyra bashkë</string>
-    <string name="tut_uo_s2_body">Objekti pa çift mund ta ketë formën të njëjtë me disa objekte dhe ngjyrën të njëjtë me të tjerë. Këtu ka trekëndësha të tjerë dhe objekte të tjera blu, por vetëm një trekëndësh blu, ndaj atë duhet të prekësh.</string>
+    <string name="tut_uo_s2_body">Objekti pa çift mund ta ketë formën të njëjtë me disa objekte dhe ngjyrën të njëjtë me të tjerë. Këtu ka çerekë rrethi të tjerë dhe objekte të tjera blu, por vetëm një çerek rrethi blu, ndaj atë duhet të prekësh.</string>
     <string name="tut_uo_s3_title">Zemrat dhe ora</string>
     <string name="tut_uo_s3_body">Çdo tabelë ka %1$d objekte, %2$d sekonda në orë dhe %3$d zemra. Një prekje e gabuar të kushton një zemër dhe e shënon atë objekt, dhe ti vazhdon të kërkosh. Nëse mbaron koha, edhe kjo kushton një zemër dhe ora nis nga e para. Tabela mbetet derisa të gjesh objektin pa çift ose të humbasësh zemrën e fundit, dhe pastaj shfaqet përgjigjja.</string>
     <string name="tut_uo_s4_title">Pikët</string>

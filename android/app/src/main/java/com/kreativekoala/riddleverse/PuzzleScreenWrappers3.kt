@@ -440,6 +440,10 @@ fun MemoryPreviousSingleScreenWrapper(
 
         Log.d("PuzzleScreen", "🧠 Starting adaptive memory previous single with difficulty: $finalDifficulty, timer: $finalTimerText")
 
+        // The screen reports the round result through onSubmitAnswer just before fetchNextPuzzle; carry it over so a
+        // round lost on hearts (or under the pass score) is recorded as a loss, not a hardcoded win.
+        val roundOutcome = remember { RoundOutcomeRelay() }
+
         // Use the adaptive version - note the different parameter signature
         SimplifiedAdaptiveMemoryScreen(
             initialDifficulty = finalDifficulty,
@@ -448,10 +452,12 @@ fun MemoryPreviousSingleScreenWrapper(
             level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
             onSubmitAnswer = { isCorrect ->
                 Log.d("PuzzleScreen", "📝 Adaptive memory previous single answer submitted: $isCorrect")
+                roundOutcome.record(isCorrect)
             },
             fetchNextPuzzle = { finalScore ->
-                Log.d("PuzzleScreen", "🔄 Adaptive memory single puzzle completed with score: $finalScore")
-                handlePuzzleCompletion(true, true, finalScore)
+                val won = roundOutcome.take()
+                Log.d("PuzzleScreen", "🔄 Adaptive memory single puzzle completed with score: $finalScore, won=$won")
+                handlePuzzleCompletion(won, true, finalScore)
             },
             onBack = onBack
         )
@@ -472,4 +478,18 @@ fun MemoryPreviousSingleScreenWrapper(
             }
         }
     }
+}
+
+/**
+ * Carries a round result reported by a screen's onSubmitAnswer over to its fetchNextPuzzle callback, which only gets
+ * the score. [take] returns the last reported result (false if none was reported) and clears it for the next round.
+ */
+internal class RoundOutcomeRelay {
+    private var last: Boolean? = null
+
+    fun record(correct: Boolean) {
+        last = correct
+    }
+
+    fun take(): Boolean = (last ?: false).also { last = null }
 }

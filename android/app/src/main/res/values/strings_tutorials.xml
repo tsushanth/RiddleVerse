@@ -278,7 +278,7 @@
     <string name="tut_uo_s1_title">Find the odd one out</string>
     <string name="tut_uo_s1_body">Every object on the board but one has a twin: the same shape in the same colour. Tap the one object that has no twin.</string>
     <string name="tut_uo_s2_title">Shape and colour together</string>
-    <string name="tut_uo_s2_body">The odd one out can share its shape with some objects and its colour with others. Here there are other triangles and other blue objects, but only one blue triangle, so that is the one to tap.</string>
+    <string name="tut_uo_s2_body">The odd one out can share its shape with some objects and its colour with others. Here there are other quarter circles and other blue objects, but only one blue quarter circle, so that is the one to tap.</string>
     <string name="tut_uo_s3_title">Hearts and the clock</string>
     <string name="tut_uo_s3_body">Each board has %1$d objects, %2$d seconds on the clock and %3$d hearts. A wrong tap costs a heart and marks that object, and you keep looking. If the clock runs out, that costs a heart too and the clock starts again. The board stays until you find the odd one out or lose your last heart, and then the answer is shown.</string>
     <string name="tut_uo_s4_title">Score</string>

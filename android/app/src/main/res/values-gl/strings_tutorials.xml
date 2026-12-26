@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Atopa o diferente</string>
     <string name="tut_uo_s1_body">Todos os obxectos do taboleiro menos un teñen un xemelgo: a mesma forma na mesma cor. Toca o único obxecto que non ten xemelgo.</string>
     <string name="tut_uo_s2_title">Forma e cor á vez</string>
-    <string name="tut_uo_s2_body">O diferente pode compartir a súa forma con algúns obxectos e a súa cor con outros. Aquí hai outros triángulos e outros obxectos azuis, pero só un triángulo azul, así que ese é o que tes que tocar.</string>
+    <string name="tut_uo_s2_body">O diferente pode compartir a súa forma con algúns obxectos e a súa cor con outros. Aquí hai outros cuartos de círculo e outros obxectos azuis, pero só un cuarto de círculo azul, así que ese é o que tes que tocar.</string>
     <string name="tut_uo_s3_title">Corazóns e reloxo</string>
     <string name="tut_uo_s3_body">Cada taboleiro ten %1$d obxectos, %2$d segundos no reloxo e %3$d corazóns. Un toque incorrecto custa un corazón e marca ese obxecto, e segues buscando. Se se acaba o tempo, iso tamén custa un corazón e o reloxo volve empezar. O taboleiro segue ata que atopes o diferente ou perdas o teu último corazón, e entón móstrase a resposta.</string>
     <string name="tut_uo_s4_title">Puntuación</string>

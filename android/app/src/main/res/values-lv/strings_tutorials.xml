@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Atrodiet atšķirīgo</string>
     <string name="tut_uo_s1_body">Katram objektam uz laukuma, izņemot vienu, ir pāris: tādas pašas formas un tādas pašas krāsas objekts. Pieskarieties vienīgajam objektam, kuram pāra nav.</string>
     <string name="tut_uo_s2_title">Forma un krāsa kopā</string>
-    <string name="tut_uo_s2_body">Atšķirīgajam objektam var būt tāda pati forma kā dažiem objektiem un tāda pati krāsa kā citiem. Šeit ir citi trijstūri un citi zili objekti, bet tikai viens zils trijstūris, tāpēc pieskarieties tieši tam.</string>
+    <string name="tut_uo_s2_body">Atšķirīgajam objektam var būt tāda pati forma kā dažiem objektiem un tāda pati krāsa kā citiem. Šeit ir citas apļa ceturtdaļas un citi zili objekti, bet tikai viena zila apļa ceturtdaļa, tāpēc pieskarieties tieši tai.</string>
     <string name="tut_uo_s3_title">Sirsniņas un pulkstenis</string>
     <string name="tut_uo_s3_body">Katrā laukumā ir %1$d objekti, %2$d sekundes pulkstenī un %3$d sirsniņas. Nepareizs pieskāriens maksā sirsniņu un atzīmē šo objektu, un jūs meklējat tālāk. Ja laiks beidzas, arī tas maksā sirsniņu, un pulkstenis sāk no jauna. Laukums paliek, līdz atrodat atšķirīgo objektu vai zaudējat pēdējo sirsniņu, un tad tiek parādīta atbilde.</string>
     <string name="tut_uo_s4_title">Punkti</string>

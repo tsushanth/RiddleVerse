@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Hitta den udda</string>
     <string name="tut_uo_s1_body">Alla föremål på brädet utom ett har en tvilling: samma form i samma färg. Tryck på det enda föremålet som saknar tvilling.</string>
     <string name="tut_uo_s2_title">Form och färg tillsammans</string>
-    <string name="tut_uo_s2_body">Det udda föremålet kan ha samma form som vissa föremål och samma färg som andra. Här finns andra trianglar och andra blå föremål, men bara en blå triangel, så det är den du ska trycka på.</string>
+    <string name="tut_uo_s2_body">Det udda föremålet kan ha samma form som vissa föremål och samma färg som andra. Här finns andra kvartscirklar och andra blå föremål, men bara en blå kvartscirkel, så det är den du ska trycka på.</string>
     <string name="tut_uo_s3_title">Hjärtan och klockan</string>
     <string name="tut_uo_s3_body">Varje bräde har %1$d föremål, %2$d sekunder på klockan och %3$d hjärtan. Ett fel tryck kostar ett hjärta och markerar föremålet, och du fortsätter leta. Om tiden tar slut kostar det också ett hjärta och klockan börjar om. Brädet ligger kvar tills du hittar det udda föremålet eller förlorar ditt sista hjärta, och då visas svaret.</string>
     <string name="tut_uo_s4_title">Poäng</string>

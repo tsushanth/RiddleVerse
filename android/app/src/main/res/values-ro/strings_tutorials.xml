@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Găsește intrusul</string>
     <string name="tut_uo_s1_body">Fiecare obiect de pe tablă, în afară de unul, are o pereche: aceeași formă în aceeași culoare. Atinge singurul obiect care nu are pereche.</string>
     <string name="tut_uo_s2_title">Forma și culoarea împreună</string>
-    <string name="tut_uo_s2_body">Intrusul poate avea aceeași formă ca unele obiecte și aceeași culoare ca altele. Aici sunt și alte triunghiuri și alte obiecte albastre, dar un singur triunghi albastru, deci pe acela trebuie să-l atingi.</string>
+    <string name="tut_uo_s2_body">Intrusul poate avea aceeași formă ca unele obiecte și aceeași culoare ca altele. Aici sunt și alte sferturi de cerc și alte obiecte albastre, dar un singur sfert de cerc albastru, deci pe acela trebuie să-l atingi.</string>
     <string name="tut_uo_s3_title">Inimi și cronometru</string>
     <string name="tut_uo_s3_body">Fiecare tablă are %1$d obiecte, %2$d secunde pe cronometru și %3$d inimi. O atingere greșită costă o inimă și marchează acel obiect, iar tu continui să cauți. Dacă se termină timpul, și asta costă o inimă, iar cronometrul pornește din nou. Tabla rămâne până găsești intrusul sau pierzi ultima inimă, apoi se arată răspunsul.</string>
     <string name="tut_uo_s4_title">Scor</string>

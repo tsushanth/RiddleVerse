@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Finde das Einzelstück</string>
     <string name="tut_uo_s1_body">Jedes Objekt auf dem Spielfeld außer einem hat einen Zwilling: dieselbe Form in derselben Farbe. Tippe das eine Objekt an, das keinen Zwilling hat.</string>
     <string name="tut_uo_s2_title">Form und Farbe zusammen</string>
-    <string name="tut_uo_s2_body">Das Einzelstück kann seine Form mit manchen Objekten und seine Farbe mit anderen teilen. Hier gibt es andere Dreiecke und andere blaue Objekte, aber nur ein blaues Dreieck, also tippst du dieses an.</string>
+    <string name="tut_uo_s2_body">Das Einzelstück kann seine Form mit manchen Objekten und seine Farbe mit anderen teilen. Hier gibt es andere Viertelkreise und andere blaue Objekte, aber nur einen blauen Viertelkreis, also tippst du diesen an.</string>
     <string name="tut_uo_s3_title">Herzen und die Uhr</string>
     <string name="tut_uo_s3_body">Jedes Spielfeld hat %1$d Objekte, %2$d Sekunden auf der Uhr und %3$d Herzen. Ein falsches Tippen kostet ein Herz und markiert dieses Objekt, und du suchst weiter. Läuft die Uhr ab, kostet das ebenfalls ein Herz und die Uhr startet neu. Das Spielfeld bleibt, bis du das Einzelstück findest oder dein letztes Herz verlierst, und dann wird die Lösung gezeigt.</string>
     <string name="tut_uo_s4_title">Punkte</string>

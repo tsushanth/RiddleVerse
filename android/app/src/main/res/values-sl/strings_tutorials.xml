@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Poiščite edinega brez para</string>
     <string name="tut_uo_s1_body">Vsak predmet na plošči razen enega ima dvojčka: enako obliko v enaki barvi. Tapnite edini predmet, ki nima dvojčka.</string>
     <string name="tut_uo_s2_title">Oblika in barva skupaj</string>
-    <string name="tut_uo_s2_body">Predmet brez para ima lahko enako obliko kot nekateri predmeti in enako barvo kot drugi. Tu so še drugi trikotniki in drugi modri predmeti, a le en moder trikotnik, zato tapnite prav tega.</string>
+    <string name="tut_uo_s2_body">Predmet brez para ima lahko enako obliko kot nekateri predmeti in enako barvo kot drugi. Tu so še druge četrtine kroga in drugi modri predmeti, a le ena modra četrtina kroga, zato tapnite prav to.</string>
     <string name="tut_uo_s3_title">Srca in ura</string>
     <string name="tut_uo_s3_body">Vsaka plošča ima %1$d predmetov, %2$d sekund na uri in %3$d src. Napačen tap vzame srce in označi ta predmet, vi pa iščete naprej. Če zmanjka časa, tudi to vzame srce in ura začne znova. Plošča ostane, dokler ne najdete predmeta brez para ali ne izgubite zadnjega srca, nato se prikaže odgovor.</string>
     <string name="tut_uo_s4_title">Rezultat</string>

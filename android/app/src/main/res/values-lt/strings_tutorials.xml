@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Raskite išsiskiriantį</string>
     <string name="tut_uo_s1_body">Kiekvienas lentos objektas, išskyrus vieną, turi porą: tokios pat formos ir tokios pat spalvos objektą. Bakstelėkite tą vienintelį objektą, kuris poros neturi.</string>
     <string name="tut_uo_s2_title">Forma ir spalva kartu</string>
-    <string name="tut_uo_s2_body">Išsiskiriantis objektas gali būti tokios pat formos kaip vieni objektai ir tokios pat spalvos kaip kiti. Čia yra kitų trikampių ir kitų mėlynų objektų, bet tik vienas mėlynas trikampis, todėl bakstelėti reikia jį.</string>
+    <string name="tut_uo_s2_body">Išsiskiriantis objektas gali būti tokios pat formos kaip vieni objektai ir tokios pat spalvos kaip kiti. Čia yra kitų skritulio ketvirčių ir kitų mėlynų objektų, bet tik vienas mėlynas skritulio ketvirtis, todėl bakstelėti reikia jį.</string>
     <string name="tut_uo_s3_title">Širdelės ir laikrodis</string>
     <string name="tut_uo_s3_body">Kiekvienoje lentoje yra %1$d objektų, %2$d sekundžių laikrodyje ir %3$d širdelės. Klaidingas bakstelėjimas atima širdelę ir pažymi tą objektą, o jūs ieškote toliau. Jei baigiasi laikas, tai irgi atima širdelę, o laikrodis pradeda iš naujo. Lenta lieka, kol rasite išsiskiriantį objektą arba prarasite paskutinę širdelę, tada parodomas atsakymas.</string>
     <string name="tut_uo_s4_title">Taškai</string>

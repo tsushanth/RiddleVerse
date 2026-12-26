@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">找出落单的那个</string>
     <string name="tut_uo_s1_body">除了一个之外，棋盘上的每个物体都有一个“双胞胎”：形状相同，颜色也相同。点按那个没有双胞胎的物体。</string>
     <string name="tut_uo_s2_title">形状和颜色一起看</string>
-    <string name="tut_uo_s2_body">落单的物体可能和某些物体形状相同，又和另一些物体颜色相同。这里有其他三角形，也有其他蓝色物体，但蓝色三角形只有一个，所以要点按的就是它。</string>
+    <string name="tut_uo_s2_body">落单的物体可能和某些物体形状相同，又和另一些物体颜色相同。这里有其他四分之一圆，也有其他蓝色物体，但蓝色四分之一圆只有一个，所以要点按的就是它。</string>
     <string name="tut_uo_s3_title">心与时钟</string>
     <string name="tut_uo_s3_body">每个棋盘有 %1$d 个物体、%2$d 秒时间和 %3$d 颗心。点错会失去一颗心并标记该物体，你可以继续寻找。时间耗尽也会失去一颗心，然后时钟重新开始。棋盘会一直保留，直到你找到落单的物体或失去最后一颗心，之后会显示答案。</string>
     <string name="tut_uo_s4_title">得分</string>

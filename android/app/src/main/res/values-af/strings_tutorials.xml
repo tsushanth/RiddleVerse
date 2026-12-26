@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Vind die uitsondering</string>
     <string name="tut_uo_s1_body">Elke voorwerp op die bord behalwe een het \'n tweeling: dieselfde vorm in dieselfde kleur. Tik die een voorwerp wat geen tweeling het nie.</string>
     <string name="tut_uo_s2_title">Vorm en kleur saam</string>
-    <string name="tut_uo_s2_body">Die uitsondering kan sy vorm met sommige voorwerpe deel en sy kleur met ander. Hier is daar ander driehoeke en ander blou voorwerpe, maar net een blou driehoek, so dit is die een om te tik.</string>
+    <string name="tut_uo_s2_body">Die uitsondering kan sy vorm met sommige voorwerpe deel en sy kleur met ander. Hier is daar ander kwartsirkels en ander blou voorwerpe, maar net een blou kwartsirkel, so dit is die een om te tik.</string>
     <string name="tut_uo_s3_title">Harte en die klok</string>
     <string name="tut_uo_s3_body">Elke bord het %1$d voorwerpe, %2$d sekondes op die klok en %3$d harte. \'n Verkeerde tik kos \'n hart en merk daardie voorwerp, en jy soek verder. As die klok uitloop, kos dit ook \'n hart en die klok begin weer. Die bord bly tot jy die uitsondering vind of jou laaste hart verloor, en dan word die antwoord gewys.</string>
     <string name="tut_uo_s4_title">Telling</string>

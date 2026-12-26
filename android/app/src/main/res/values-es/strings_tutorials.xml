@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Encuentra el diferente</string>
     <string name="tut_uo_s1_body">Todos los objetos del tablero menos uno tienen un gemelo: la misma forma en el mismo color. Toca el único objeto que no tiene gemelo.</string>
     <string name="tut_uo_s2_title">Forma y color a la vez</string>
-    <string name="tut_uo_s2_body">El diferente puede compartir su forma con algunos objetos y su color con otros. Aquí hay otros triángulos y otros objetos azules, pero solo un triángulo azul, así que ese es el que debes tocar.</string>
+    <string name="tut_uo_s2_body">El diferente puede compartir su forma con algunos objetos y su color con otros. Aquí hay otros cuartos de círculo y otros objetos azules, pero solo un cuarto de círculo azul, así que ese es el que debes tocar.</string>
     <string name="tut_uo_s3_title">Corazones y reloj</string>
     <string name="tut_uo_s3_body">Cada tablero tiene %1$d objetos, %2$d segundos en el reloj y %3$d corazones. Un toque incorrecto te cuesta un corazón y marca ese objeto, y sigues buscando. Si se acaba el tiempo, también te cuesta un corazón y el reloj vuelve a empezar. El tablero sigue hasta que encuentres el diferente o pierdas tu último corazón, y entonces se muestra la respuesta.</string>
     <string name="tut_uo_s4_title">Puntuación</string>

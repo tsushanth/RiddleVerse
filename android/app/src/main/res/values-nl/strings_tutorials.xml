@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Vind de vreemde eend</string>
     <string name="tut_uo_s1_body">Elk voorwerp op het bord behalve één heeft een tweeling: dezelfde vorm in dezelfde kleur. Tik op het ene voorwerp zonder tweeling.</string>
     <string name="tut_uo_s2_title">Vorm en kleur samen</string>
-    <string name="tut_uo_s2_body">De vreemde eend kan zijn vorm delen met sommige voorwerpen en zijn kleur met andere. Hier zijn andere driehoeken en andere blauwe voorwerpen, maar slechts één blauwe driehoek, dus daar tik je op.</string>
+    <string name="tut_uo_s2_body">De vreemde eend kan zijn vorm delen met sommige voorwerpen en zijn kleur met andere. Hier zijn andere kwartcirkels en andere blauwe voorwerpen, maar slechts één blauwe kwartcirkel, dus daar tik je op.</string>
     <string name="tut_uo_s3_title">Hartjes en de klok</string>
     <string name="tut_uo_s3_body">Elk bord heeft %1$d voorwerpen, %2$d seconden op de klok en %3$d hartjes. Een verkeerde tik kost een hartje en markeert dat voorwerp, en je zoekt verder. Als de tijd op is, kost dat ook een hartje en begint de klok opnieuw. Het bord blijft staan tot je de vreemde eend vindt of je laatste hartje verliest, en dan wordt het antwoord getoond.</string>
     <string name="tut_uo_s4_title">Score</string>

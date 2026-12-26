@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Pronađi uljeza</string>
     <string name="tut_uo_s1_body">Svaki predmet na tabli osim jednog ima blizanca: isti oblik u istoj boji. Dodirni jedini predmet koji nema blizanca.</string>
     <string name="tut_uo_s2_title">Oblik i boja zajedno</string>
-    <string name="tut_uo_s2_body">Uljez može imati isti oblik kao neki predmeti i istu boju kao drugi. Ovdje ima drugih trouglova i drugih plavih predmeta, ali samo jedan plavi trougao, pa njega treba dodirnuti.</string>
+    <string name="tut_uo_s2_body">Uljez može imati isti oblik kao neki predmeti i istu boju kao drugi. Ovdje ima drugih četvrtina kruga i drugih plavih predmeta, ali samo jedna plava četvrtina kruga, pa nju treba dodirnuti.</string>
     <string name="tut_uo_s3_title">Srca i sat</string>
     <string name="tut_uo_s3_body">Svaka tabla ima %1$d predmeta, %2$d sekundi na satu i %3$d srca. Pogrešan dodir košta jedno srce i označi taj predmet, a ti nastavljaš tražiti. Ako vrijeme na satu istekne, i to košta srce i sat kreće ispočetka. Tabla ostaje dok ne pronađeš uljeza ili izgubiš posljednje srce, a onda se prikaže odgovor.</string>
     <string name="tut_uo_s4_title">Rezultat</string>

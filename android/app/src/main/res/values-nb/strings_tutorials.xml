@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Finn den som skiller seg ut</string>
     <string name="tut_uo_s1_body">Alle gjenstandene på brettet unntatt én har en tvilling: samme form i samme farge. Trykk på den ene gjenstanden som ikke har noen tvilling.</string>
     <string name="tut_uo_s2_title">Form og farge sammen</string>
-    <string name="tut_uo_s2_body">Gjenstanden som skiller seg ut, kan ha samme form som noen gjenstander og samme farge som andre. Her finnes det andre trekanter og andre blå gjenstander, men bare én blå trekant, så det er den du skal trykke på.</string>
+    <string name="tut_uo_s2_body">Gjenstanden som skiller seg ut, kan ha samme form som noen gjenstander og samme farge som andre. Her finnes det andre kvartsirkler og andre blå gjenstander, men bare én blå kvartsirkel, så det er den du skal trykke på.</string>
     <string name="tut_uo_s3_title">Hjerter og klokken</string>
     <string name="tut_uo_s3_body">Hvert brett har %1$d gjenstander, %2$d sekunder på klokken og %3$d hjerter. Et feil trykk koster et hjerte og markerer den gjenstanden, og du leter videre. Hvis tiden renner ut, koster det også et hjerte, og klokken starter på nytt. Brettet blir stående til du finner den som skiller seg ut eller mister det siste hjertet, og da vises svaret.</string>
     <string name="tut_uo_s4_title">Poeng</string>

@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Etsi pariton</string>
     <string name="tut_uo_s1_body">Jokaisella laudan esineellä yhtä lukuun ottamatta on pari: sama muoto samassa värissä. Napauta sitä yhtä esinettä, jolla ei ole paria.</string>
     <string name="tut_uo_s2_title">Muoto ja väri yhdessä</string>
-    <string name="tut_uo_s2_body">Parittomalla voi olla sama muoto kuin joillakin esineillä ja sama väri kuin toisilla. Tässä on muitakin kolmioita ja muitakin sinisiä esineitä, mutta vain yksi sininen kolmio, joten napauta sitä.</string>
+    <string name="tut_uo_s2_body">Parittomalla voi olla sama muoto kuin joillakin esineillä ja sama väri kuin toisilla. Tässä on muitakin neljännesympyröitä ja muitakin sinisiä esineitä, mutta vain yksi sininen neljännesympyrä, joten napauta sitä.</string>
     <string name="tut_uo_s3_title">Sydämet ja kello</string>
     <string name="tut_uo_s3_body">Jokaisella laudalla on %1$d esinettä, kellossa %2$d sekuntia ja sinulla %3$d sydäntä. Väärä napautus vie sydämen ja merkitsee sen esineen, ja jatkat etsimistä. Jos aika loppuu, sekin vie sydämen ja kello alkaa alusta. Lauta pysyy, kunnes löydät parittoman tai menetät viimeisen sydämesi, ja sitten vastaus näytetään.</string>
     <string name="tut_uo_s4_title">Pisteet</string>
