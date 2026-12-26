@@ -6,6 +6,7 @@ import { isNewVisitor } from '../utils/starterPuzzle'
 import usePlayLang from '../hooks/usePlayLang'
 import { PLAY_CATEGORIES, PLAY_GAMES, PLAY_INDEX_TITLE, playIndexDescription } from '../utils/playCatalog'
 import { applyPageMeta } from '../utils/pageMeta'
+import GameIcon from '../components/gameIcons/GameIcon'
 
 export default function PlayIndexPage() {
   const { t } = usePlayLang()
@@ -38,10 +39,13 @@ export default function PlayIndexPage() {
               <li key={g.slug}>
                 <Link
                   to={`/play/${g.slug}`}
-                  className="glass block rounded-2xl p-4 h-full hover:bg-white/25 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+                  className="glass flex items-start gap-3 rounded-2xl p-4 h-full hover:bg-white/25 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
                 >
-                  <span className="block font-semibold text-lg">{g.name}</span>
-                  <span className="block text-sm text-white/80 mt-1">{g.summary}</span>
+                  <GameIcon type={g.slug} size={48} className="rounded-[12px]" />
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-lg">{g.name}</span>
+                    <span className="block text-sm text-white/80 mt-1">{g.summary}</span>
+                  </span>
                 </Link>
               </li>
             ))}

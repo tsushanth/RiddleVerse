@@ -28,6 +28,7 @@ import { nextVisualPuzzle } from '../components/puzzles/visual/visualSource.js'
 // Puzzle type display names (utils/puzzleTitle.js: phone names, then web names; unknown keys are title-cased, never raw).
 // Game families merge their own names below.
 import { puzzleTypeNames, puzzleTitle } from '../utils/puzzleTitle.js'
+import GameIcon from '../components/gameIcons/GameIcon'
 // web picture games (phone names)
 Object.assign(puzzleTypeNames, { find_object: 'Find Object', waldopuzzle: 'Find It', find_differences: 'Find Differences', imagequestion: 'Image Questions', imagematch: 'Image Match' })
 // --- web word puzzles (feat/web-puzzles-word) ---
@@ -414,8 +415,9 @@ export default function PuzzlePage() {
           <span>Back</span>
         </button>
 
-        <h1 className="text-xl font-bold text-white">
-          {title}
+        <h1 className="text-xl font-bold text-white flex items-center gap-2">
+          <GameIcon type={type} size={36} className="rounded-[9px]" />
+          <span>{title}</span>
         </h1>
 
         {/* Compact difficulty: its own row on phones and tablets, in the header line on wide screens */}
