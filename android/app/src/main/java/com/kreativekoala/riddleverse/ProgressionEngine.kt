@@ -62,8 +62,10 @@ class ProgressionEngine(
         // Snapshot before recording today's play; afterwards hasPlayedToday is always true
         val dailyBefore = userStatsManager.getDailyActivityData()
 
-        // Record the completion in data layer
-        userStatsManager.recordPuzzleCompletion(puzzleType, score, timeSpentSeconds, isCorrect, difficulty)
+        // No per-type completion record here. Every game screen runs inside PuzzleScreen, and its round result reaches
+        // PuzzleViewModel.handlePuzzleCompletion, which records it once under the puzzle's registry type (the key the
+        // stats screens, dashboards, recommendations and For You read). Recording here as well counted each round twice,
+        // and under the screen's own spelling ("memorysingle", "uniqueObject") with a score of 0.
         userStatsManager.recordDailyActivity()
         userStatsManager.recordWeeklyActivity()
 
@@ -297,7 +299,9 @@ class ProgressionEngine(
         checkAndUnlockAchievement("daily_streak_30", dailyStreak >= 30, newAchievements)
 
         // Puzzle type specific achievements
-        val puzzleStats = userStatsManager.getPuzzleStats(puzzleType)
+        // Wins are recorded under the registry type, which is the screen's key in lower case for the math and word games.
+        val puzzleStats = listOf(puzzleType, puzzleType.lowercase()).distinct()
+            .map { userStatsManager.getPuzzleStats(it) }.maxBy { it.wins }
         if (puzzleType.contains("math", true)) {
             checkAndUnlockAchievement("math_master", puzzleStats.wins >= 25, newAchievements)
         }
