@@ -61,7 +61,7 @@ fun AdaptiveNumberSequencePuzzleScreen(
     // Adaptive difficulty manager
     val difficultyManager = remember { DifficultyManager() }
     var currentDifficultyLevel by remember {
-        mutableStateOf(difficultyManager.getCurrentDifficulty("numberSequence"))
+        mutableStateOf(difficultyManager.selectStartLevel("numberSequence", initialDifficulty)) // the level chosen on the start screen
     }
     var adaptationInfo by remember { mutableStateOf<DifficultyManager.AdaptiveConfig?>(null) }
     var showAdaptationNotification by remember { mutableStateOf(false) }

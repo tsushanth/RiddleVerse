@@ -7,6 +7,8 @@ import org.junit.Test
 import java.io.File
 
 /**
+ * Part 2: Number Sequence, Math Expression, Crypto, Subscription and Image Puzzle had the same bug and the same fix.
+ *
  * Unique Object, Symmetry and Memory Match ignored the level picked on the start screen and always played Easy: their
  * screens asked a fresh DifficultyManager for its default level, and "uniqueObject" / "memorySingle" had no table of
  * their own (they played the shared "average" levels), which selectStartLevel cannot move. They now start at the chosen level, and each level plays
@@ -18,9 +20,11 @@ class StartLevelPickingTest {
     private fun read(f: String) = File(src, f).readText()
     private fun start(type: String, chosen: String?) = DifficultyManager().selectStartLevel(type, chosen)
     private val picks = listOf("Easy", "Medium", "Hard")
+    /** Part 2 (same bug): Number Sequence, Math Expression, Crypto, Subscription, Image Puzzle. */
+    private val part2 = listOf("numberSequence", "mathExpression", "cryptoPuzzle", "subscription", "imagePuzzle")
 
     @Test fun eachGameStartsAtTheChosenLevel() {
-        for (type in listOf("uniqueObject", "symmetry", "memorySingle")) {
+        for (type in listOf("uniqueObject", "symmetry", "memorySingle") + part2) {
             for (name in picks) {
                 assertEquals("$type $name", name, start(type, name).name)
                 assertEquals("$type ${name.lowercase()}", name, start(type, name.lowercase()).name) // start screen sends either case
@@ -73,7 +77,7 @@ class StartLevelPickingTest {
 
     @Test fun uniqueObjectAndMemoryMatchKeepTheLevelsTheyPlayed() {
         val dm = DifficultyManager()
-        for (key in listOf("uniqueObject", "memorySingle")) {
+        for (key in listOf("uniqueObject", "memorySingle") + part2) {
             assertEquals(key, dm.getPuzzleConfig("average")!!.levels, dm.getPuzzleConfig(key)!!.levels)
         }
     }
@@ -83,10 +87,89 @@ class StartLevelPickingTest {
             "AdaptiveUniqueObjectPuzzleScreen.kt" to "uniqueObject",
             "AdaptiveSymmetryPuzzleScreen.kt" to "symmetry",
             "AdaptivePreviousSinglePuzzleScreen.kt" to "memorySingle",
+            "AdaptiveNumberSequencePuzzleScreen.kt" to "numberSequence",
+            "AdaptiveMathExpressionPuzzleScreen.kt" to "mathExpression",
+            "AdaptiveCryptoPuzzleScreen.kt" to "cryptoPuzzle",
+            "AdaptiveSubscriptionPuzzleScreen.kt" to "subscription",
         )) {
             val s = read(file)
             assertTrue(file, s.contains("difficultyManager.selectStartLevel(\"$type\", initialDifficulty)"))
             assertFalse(file, s.contains("getCurrentDifficulty(\"$type\")"))
         }
+        // Image Puzzle's screen takes the chosen level as `difficulty` (ImagePuzzleScreenWrapper passes currentPuzzle.difficulty).
+        val image = read("AdaptiveImagePuzzleScreen.kt")
+        assertTrue(image.contains("difficultyManager.selectStartLevel(\"imagePuzzle\", difficulty)"))
+        assertFalse(image.contains("getCurrentDifficulty(\"imagePuzzle\")"))
+        assertTrue(image.contains("difficulty = currentPuzzle.difficulty ?: \"Easy\""))
+        // The wrappers hand the chosen level to these screens.
+        assertTrue(read("PuzzleScreenWrappers5.kt").contains("AdaptiveNumberSequencePuzzleScreen(\n        initialDifficulty = initialDifficulty"))
+        assertTrue(read("PuzzleScreenWrappers5.kt").contains("AdaptiveMathExpressionPuzzleScreen(\n        initialDifficulty = initialDifficulty"))
+        assertTrue(read("CryptoPuzzleScreenWrapper.kt").contains("initialDifficulty = currentPuzzle.difficulty ?: \"Medium\""))
+        assertTrue(read("PuzzleScreenWrappersMissing.kt").contains("AdaptiveSubscriptionPuzzleScreen(\n        initialDifficulty = currentPuzzle.difficulty"))
+    }
+
+    @Test fun numberSequenceLevelsGetHarder() {
+        val levels = picks.map { start("numberSequence", it) }
+        val configs = levels.map { generateAdaptiveNumberSequenceConfig(it) }
+        assertEquals(picks, configs.map { it.name }) // the header and the game agree on the level
+        assertEquals(listOf(5, 7, 9), configs.map { it.numberCount })
+        assertEquals(listOf(20, 50, 100), configs.map { it.numberRange.last })
+        assertEquals(listOf(50, 40, 35), levels.map { it.timeLimit })
+        assertEquals(listOf(4, 3, 2), levels.map { it.livesAllowed })
+    }
+
+    @Test fun mathExpressionLevelsGetHarder() {
+        val configs = picks.map { generateAdaptiveMathExpressionConfig(start("mathExpression", it)) }
+        assertEquals(picks, configs.map { it.name })
+        assertEquals(listOf(8, 10, 12), configs.map { it.targetExpressions })
+        assertEquals(listOf(15, 25, 50), configs.map { it.numberRange.last })
+        assertFalse("÷" in configs[1].operationTypes)
+        assertTrue("÷" in configs[2].operationTypes) // Hard adds division
+    }
+
+    @Test fun cryptoLevelsGetHarder() {
+        val configs = picks.map { generateAdaptiveCryptoConfig(start("cryptoPuzzle", it)) }
+        assertEquals(picks, configs.map { it.name })
+        assertEquals(listOf(true, false, false), configs.map { it.autoRevealAllInstances })
+        assertEquals(listOf(0.1f, 0.15f, 0.25f), configs.map { it.lockedPositionsRatio })
+        assertEquals(listOf(30, 25, 15), configs.map { it.hintRevealCount })
+    }
+
+    @Test fun subscriptionLevelsGetHarder() {
+        val gen = AdaptiveSubscriptionPuzzleGenerator()
+        val ranges = listOf(15.0..60.0, 30.0..150.0, 75.0..300.0)
+        picks.forEachIndexed { i, name ->
+            val level = start("subscription", name)
+            repeat(100) {
+                val p = gen.generateForLevel(level)
+                assertEquals(name, p.difficulty)
+                assertTrue("$name payment ${p.payment}", p.payment in ranges[i])
+            }
+        }
+        // Hard drops the easy monthly/quarterly payments.
+        val hardFreqs = (1..200).map { gen.generateForLevel(start("subscription", "Hard")).frequency }.toSet()
+        assertFalse(hardFreqs.toString(), "monthly" in hardFreqs || "quarterly" in hardFreqs)
+    }
+
+    @Test fun imagePuzzleLevelsGetHarder() {
+        val configs = picks.map { generateAdaptiveImagePuzzleConfig(start("imagePuzzle", it)) }
+        assertEquals(listOf("Easy Mode", "Medium Mode", "Hard Mode"), configs.map { it.name })
+        assertEquals(listOf(true, true, false), configs.map { it.showPreview })
+        assertEquals(listOf(true, true, false), configs.map { it.hintSystem })
+        assertEquals(listOf(30f, 25f, 20f), configs.map { it.snapTolerance })
+    }
+
+    /**
+     * Color Text Matching never had the bug in play: ColorTextMatchingScreenWrapper shows ColorTextMatchingPuzzleScreen,
+     * which reads the chosen level directly (10 / 15 / 20 questions). AdaptiveColorTextMatchingPuzzleScreen, the one
+     * that asks for the default level, is not shown anywhere.
+     */
+    @Test fun colorTextMatchingAlreadyPlaysTheChosenLevel() {
+        val wrapper = read("PuzzleScreenWrappers2.kt")
+        assertTrue(wrapper.contains("ColorTextMatchingPuzzleScreen(\n            difficulty = difficulty,"))
+        assertFalse(wrapper.contains("AdaptiveColorTextMatchingPuzzleScreen("))
+        val game = read("ColorTextMatchingMemoryGame.kt")
+        assertTrue(game.contains("generateColorTextPuzzleData(difficulty)"))
+        assertTrue(game.contains("\"easy\" -> 10\n        \"medium\" -> 15\n        \"hard\" -> 20"))
     }
 }

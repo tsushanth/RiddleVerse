@@ -263,7 +263,18 @@ class DifficultyManager {
         // the choice sticks. The game details per level come from each screen's generator: Unique Object 9/12/16 objects
         // (generateAdaptiveUniqueObjectPuzzle), Memory Match 300/500/750 ms delay (SimplifiedAdaptiveMemoryGenerator).
         // (The "uniqueobject" table above is not read by any screen.)
-        for ((key, name) in listOf("uniqueObject" to "Unique Object", "memorySingle" to "Memory Match")) {
+        // Same for Number Sequence, Math Expression, Crypto, Subscription and Image Puzzle (1225, part 2): no table under
+        // the key their screen asks for, so the chosen level was dropped and they always played Easy. Their per-level game
+        // settings already exist in each screen's generator, keyed by these levels' index (or name, for Subscription):
+        // generateAdaptiveNumberSequenceConfig (5/7/9 numbers), generateAdaptiveMathExpressionConfig (8/10/12 expressions),
+        // generateAdaptiveCryptoConfig (auto-reveal on Easy, 15%/25% locked letters), AdaptiveSubscriptionPuzzleGenerator
+        // (bigger payments, closer options) and generateAdaptiveImagePuzzleConfig (preview and hints off on Hard).
+        // (The 15-level "crypto" table above is not read by any screen.)
+        for ((key, name) in listOf(
+            "uniqueObject" to "Unique Object", "memorySingle" to "Memory Match",
+            "numberSequence" to "Number Sequence", "mathExpression" to "Math Expression", "cryptoPuzzle" to "Crypto Puzzle",
+            "subscription" to "Subscription", "imagePuzzle" to "Image Puzzle",
+        )) {
             puzzleTypeConfigs[key] = puzzleTypeConfigs["average"]!!.copy(name = name)
         }
 

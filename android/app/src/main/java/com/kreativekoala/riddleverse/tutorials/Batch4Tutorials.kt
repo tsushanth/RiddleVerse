@@ -62,7 +62,7 @@ object Batch4Tutorials {
     /** Number Sequence: one round of the game's first level. */
     object Numbers {
         val SHOWN = listOf(12, 3, 19, 8, 15)
-        val level get() = DifficultyManager().getCurrentDifficulty("numberSequence")
+        val level get() = DifficultyManager().selectStartLevel("numberSequence", "Easy")
         val config get() = generateAdaptiveNumberSequenceConfig(level)
         const val TAP_SECONDS = 1
         val firstTap get() = level.let {
