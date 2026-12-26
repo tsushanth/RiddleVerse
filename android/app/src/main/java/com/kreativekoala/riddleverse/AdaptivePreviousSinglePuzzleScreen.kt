@@ -510,6 +510,8 @@ fun SimplifiedAdaptiveMemoryScreen(
     var lastAnswerCorrect by remember { mutableStateOf(false) }
     var userAnswers by remember { mutableStateOf(mutableListOf<Int>()) }
     var currentHearts by remember { mutableStateOf(hearts) }
+    // The game always plays [hearts] (3); the HUDs draw one slot per livesAllowed, which is 2 on Hard and 4 on Easy.
+    val hudLevel = remember(currentDifficultyLevel) { currentDifficultyLevel.copy(livesAllowed = hearts) }
     var currentStreak by remember { mutableStateOf(0) }
     var startTime by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
@@ -628,7 +630,7 @@ fun SimplifiedAdaptiveMemoryScreen(
                     difficultyName = currentDifficultyLevel.name,
                     timer = "${timeRemaining / 60}:${String.format("%02d", timeRemaining % 60)}",
                     lives = currentHearts,
-                    maxLives = currentDifficultyLevel.livesAllowed,
+                    maxLives = hudLevel.livesAllowed,
                     score = currentScore,
                     streak = streakInfo.currentStreak,
                     onBack = onBack,
@@ -642,7 +644,7 @@ fun SimplifiedAdaptiveMemoryScreen(
                 streakInfo = streakInfo,
                 timer = "${timeRemaining / 60}:${String.format("%02d", timeRemaining % 60)}",
                 lives = currentHearts,
-                currentDifficulty = currentDifficultyLevel,
+                currentDifficulty = hudLevel,
                 score = currentScore,
                 puzzleType = "memorySingle",
                 challengeNumber = currentQuestionIndex + 1,

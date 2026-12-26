@@ -257,6 +257,16 @@ class DifficultyManager {
             thresholds = AdaptationThresholds()
         )
 
+        // Unique Object and Memory Match: the keys their adaptive screens ask for. They had no table, so they played the
+        // "average" levels, and selectStartLevel (which only moves games with a table) dropped the level chosen on the
+        // start screen: both always played Easy (1225). Same levels as before, now registered under the screens' keys so
+        // the choice sticks. The game details per level come from each screen's generator: Unique Object 9/12/16 objects
+        // (generateAdaptiveUniqueObjectPuzzle), Memory Match 300/500/750 ms delay (SimplifiedAdaptiveMemoryGenerator).
+        // (The "uniqueobject" table above is not read by any screen.)
+        for ((key, name) in listOf("uniqueObject" to "Unique Object", "memorySingle" to "Memory Match")) {
+            puzzleTypeConfigs[key] = puzzleTypeConfigs["average"]!!.copy(name = name)
+        }
+
         puzzleTypeConfigs["dualcard"] = PuzzleTypeConfig(
             name = "Dual Card Task",
             levels = listOf(
@@ -730,13 +740,9 @@ class DifficultyManager {
      * Start a game at the difficulty the player chose (Easy / Medium / Hard on the start screen, or a level name from a
      * stored puzzle), matched to this game's own level names ignoring case. Unknown or empty names keep the default.
      * Returns the level the game starts at.
-     *
-     * A game with no table of its own (Unique Object's "uniqueObject", Memory Match's "memorySingle") plays the shared
-     * "average" levels, the same fallback getCurrentDifficulty uses; before 1225 the choice was dropped for those games
-     * and they always started at the default (Easy).
      */
     fun selectStartLevel(puzzleType: String, chosen: String?): DifficultyLevel {
-        val config = puzzleTypeConfigs[puzzleType] ?: puzzleTypeConfigs["average"]
+        val config = puzzleTypeConfigs[puzzleType]
         if (config != null && !chosen.isNullOrBlank()) {
             val index = config.levels.indexOfFirst { it.name.equals(chosen.trim(), ignoreCase = true) }
             if (index >= 0) currentLevelIndices[puzzleType] = index

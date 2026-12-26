@@ -8,8 +8,8 @@ import java.io.File
 
 /**
  * Unique Object, Symmetry and Memory Match ignored the level picked on the start screen and always played Easy: their
- * screens asked a fresh DifficultyManager for its default level, and "uniqueObject" / "memorySingle" have no table of
- * their own, so selectStartLevel dropped the choice for them. They now start at the chosen level, and each level plays
+ * screens asked a fresh DifficultyManager for its default level, and "uniqueObject" / "memorySingle" had no table of
+ * their own (they played the shared "average" levels), which selectStartLevel cannot move. They now start at the chosen level, and each level plays
  * differently.
  */
 class StartLevelPickingTest {
@@ -59,13 +59,23 @@ class StartLevelPickingTest {
         assertEquals(picks, configs.map { it.simpleConfig.name }) // the header and the game agree on the level
         assertEquals(listOf(300L, 500L, 750L), configs.map { it.simpleConfig.delayMs })
         assertEquals(listOf(0.65, 0.55, 0.5), configs.map { it.sameAsPreviousRatio })
-        assertEquals(listOf(4, 3, 2), levels.map { it.livesAllowed })
+        // Hearts stay 3 on every level (the wrapper passes hearts = 3); the HUDs draw those, not livesAllowed (2 on Hard).
+        val screen = read("AdaptivePreviousSinglePuzzleScreen.kt")
+        assertTrue(screen.contains("currentDifficultyLevel.copy(livesAllowed = hearts)"))
+        assertFalse(screen.contains("maxLives = currentDifficultyLevel.livesAllowed"))
     }
 
     /** Each screen keeps its own manager, so a level picked in one game never carries into the next. */
     @Test fun aChoiceInOneManagerDoesNotLeakIntoAnother() {
         DifficultyManager().selectStartLevel("memorySingle", "Hard")
         assertEquals("Easy", DifficultyManager().getCurrentDifficulty("memorySingle").name)
+    }
+
+    @Test fun uniqueObjectAndMemoryMatchKeepTheLevelsTheyPlayed() {
+        val dm = DifficultyManager()
+        for (key in listOf("uniqueObject", "memorySingle")) {
+            assertEquals(key, dm.getPuzzleConfig("average")!!.levels, dm.getPuzzleConfig(key)!!.levels)
+        }
     }
 
     @Test fun screensUseTheChosenLevel() {
