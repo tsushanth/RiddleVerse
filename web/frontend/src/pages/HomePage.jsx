@@ -97,7 +97,7 @@ const puzzleCategories = [
     title: 'Visual & Spatial',
     puzzles: [
       { type: 'imagepuzzle', name: 'Image Puzzle', icon: Image, color: '#f97316', description: 'Assemble the image' },
-      { type: 'colorshapematching', name: 'Shape Match', icon: Shapes, color: '#8b5cf6', description: 'Match colored shapes' },
+      { type: 'colorshapematching', name: 'Pair Match', icon: Shapes, color: '#8b5cf6', description: 'Flip cards to find matching pairs' },
       { type: 'memorysquares', name: 'Grid Memory', icon: SquareStack, color: '#3b82f6', description: 'Recreate grid patterns' },
       { type: 'triangledotmemory', name: 'Dot Memory', icon: Triangle, color: '#22c55e', description: 'Memorize dot positions' },
       { type: 'symmetry', name: 'Symmetry', icon: FlipHorizontal, color: '#06b6d4', description: 'Find the mirror image' },

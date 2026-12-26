@@ -64,7 +64,7 @@ export const puzzleTypeNames = {
   uniqueobject: 'Unique Object',
   colortextmatching: 'Color Match',
   // visual
-  colorshapematching: 'Color Shape Match',
+  colorshapematching: 'Pair Match', // flip-card pairs; not the phone's Color Shape Match (colormatching)
   imagepuzzle: 'Image Puzzle',
   waldo: 'Find It',
   symmetry: 'Symmetry',

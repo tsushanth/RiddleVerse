@@ -1,4 +1,4 @@
-// Color Shape Match themes: every theme maps the six shapes to six distinct symbols, so a board stays one-to-one under
+// Pair Match (type colorshapematching) themes: every theme maps the six shapes to six distinct symbols, so a board stays one-to-one under
 // any theme (matching is colour plus symbol); URL beats the saved choice; the page's level picks the board size.
 import test from 'node:test'
 import assert from 'node:assert/strict'

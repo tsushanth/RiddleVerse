@@ -1,4 +1,4 @@
-// Color Shape Match themes: each theme swaps the six shapes for six symbols of its own (emoji, so no image assets and no
+// Pair Match (type colorshapematching) themes: each theme swaps the six shapes for six symbols of its own (emoji, so no image assets and no
 // licences). A card keeps its stored `shape`; the theme maps that shape's index to its symbol, so matching (colour plus
 // symbol) is unchanged and switching theme mid-game just redraws the same board. On emoji themes the colour is shown as
 // a thick ring and a tinted disc behind the symbol (emoji cannot be recoloured).

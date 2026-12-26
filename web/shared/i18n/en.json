@@ -93,7 +93,8 @@
     "riddles": "Riddles",
     "linkup": "Linkup",
     "trail": "Trail",
-    "crowns": "Crowns"
+    "crowns": "Crowns",
+    "colorshapematching": "Pair Match"
   },
   "push": {
     "streak_risk_title": "Don't break your streak!",

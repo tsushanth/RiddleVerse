@@ -93,7 +93,8 @@
     "riddles": "Bilmeceler",
     "linkup": "Linkup",
     "trail": "İz",
-    "crowns": "Crowns"
+    "crowns": "Crowns",
+    "colorshapematching": "Çift Eşleştirme"
   },
   "push": {
     "streak_risk_title": "Serini bozma!",
