@@ -1,5 +1,11 @@
 # Deployed releases (Play)
 
+## 2026-12-26 05:30 UTC Android: RiddleVerse 217 (versionCode 217, PRs #432 #437, main 819c3fef) on production 100%
+- Built from main 819c3fef (android tree identical). #438 (Memory Match) was merged after the build and is NOT in 217; it ships in 218. Play edit 16097987366563732194, read-back: production = 217 only, name 217.0, notes "Improvements and fixes.", status completed. Previous: 216.
+- Rating card events (moment, ask, held back with reason, card likely shown/ignored) now also go to app_lifecycle.prompt_counters (id-free), not only GA4.
+- Settings > Support > "Send Feedback" (existing row, same title/subtitle) now opens "What is not working for you?" (owner-approved wording, status page item feedback-row-wording): 7 reasons + optional "Anything else?" box, sent to app_lifecycle.feedback as exit form exit_settings, trigger settings_row, ctx source=settings_row; kit counters shown + answered/dismissed/ignored. It replaces the old free-text dialog that posted to puzzleverseai.com/submit-feedback. Strings in all 67 languages. No Firestore reads. Privacy text: kreative-koala-legal #308 (main 9ddf542), live.
+- Phone test (Pixel 9, prtest of the same tree): first Sudoku solved -> card asked (not shown, sideload), Enjoy waited; Send Feedback -> "Too many pop-ups" + note -> row in app_lifecycle.feedback (version 217.0, prtest) and counters settings_row shown/answered.
+
 ## 2026-12-26 03:00 UTC Web: quiz-web-frontend v158 (PR #431, #434, main 2a55df49)
 - v157 -> v158 with `flyctl deploy --remote-only -a quiz-web-frontend` from `web/` of a clean detached checkout of origin/main 2a55df49, under `/tmp/quiz-web-deploy.lock`. Image `deployment-01MAR4A0BW9SCPSJY0J96RF9E6`. The deployed `web/` tree 39d03594 equals origin/main's. #431 and #434 are the only `web/` changes since v157. claudevin deploy-notes: nothing waiting.
 - `/ai-solve-videos.json` now lists all 23 "Watch AI solve it" Shorts (su Ti @suTi-t3m). New: subtraction `_I9n-jQByug` (#431), division `6y3_iAIh1x4`, mathcomparison `MdtzRdKMBmM`, numbersum `pybBIOrz0gU` (#434). All four are public, in the public "Watch AI solve it" playlist (23 videos), audience "not made for kids". The four failed "Daily upload limit reached" entries from 25 Dec were deleted in the app.
