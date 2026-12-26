@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Kamu mendapat %1$d bidak sekaligus, dan bidak baru setelah semuanya ditempatkan. Permainan kalah jika tidak ada bidak yang muat atau bidak habis, jadi jaga papan tetap rapi. Urungkan membatalkan satu langkah, Ulangi memulai lagi, dan Petunjuk menandai tempat yang bagus.</string>
     <string name="tut_pp_s4_title">Skor</string>
     <string name="tut_pp_s4_body">Setiap bidak memberi skor sebanyak kotaknya, dan garis yang dihapus menambah %1$d untuk satu, %2$d untuk dua sekaligus, dan %3$d untuk tiga. Skor akhirmu adalah %4$d ditambah setengahnya, ditambah %5$d untuk setiap bidak tersisa. Mudah dengan %6$d poin dan %7$d bidak tersisa memberi skor %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Temukan yang beda sendiri</string>
+    <string name="tut_uo_s1_body">Setiap benda di papan kecuali satu punya kembaran: bentuk yang sama dengan warna yang sama. Ketuk satu-satunya benda yang tidak punya kembaran.</string>
+    <string name="tut_uo_s2_title">Bentuk dan warna sekaligus</string>
+    <string name="tut_uo_s2_body">Benda yang beda sendiri bisa punya bentuk yang sama dengan beberapa benda dan warna yang sama dengan benda lain. Di sini ada segitiga lain dan benda biru lain, tetapi hanya ada satu segitiga biru, jadi itulah yang harus diketuk.</string>
+    <string name="tut_uo_s3_title">Hati dan jam</string>
+    <string name="tut_uo_s3_body">Setiap papan punya %1$d benda, %2$d detik di jam, dan %3$d hati. Ketukan salah mengurangi satu hati dan menandai benda itu, lalu kamu terus mencari. Jika waktu habis, itu juga mengurangi satu hati dan jam dimulai lagi. Papan tetap ada sampai kamu menemukan yang beda sendiri atau kehilangan hati terakhirmu, lalu jawabannya ditampilkan.</string>
+    <string name="tut_uo_s4_title">Skor</string>
+    <string name="tut_uo_s4_body">Menemukan yang beda sendiri memberi poin, dengan bonus jika cepat. Temukan dengan ketukan pertama dalam %1$d detik untuk %2$d poin; setelah satu ketukan salah, temuan yang sama bernilai %3$d.</string>
+    <string name="tut_sy_s1_title">Salin polanya</string>
+    <string name="tut_sy_s1_body">Kisi di kiri menunjukkan sebuah pola. Ketuk kotak di kisi kanan untuk mengisi kotak yang sama. Ketuk lagi kotak yang terisi untuk mengosongkannya.</string>
+    <string name="tut_sy_s2_title">Ronde cermin</string>
+    <string name="tut_sy_s2_body">Saat tanda cermin 🪞 muncul, gambar polanya dalam keadaan terbalik. ↔ membaliknya dari kiri ke kanan dan ↕ dari atas ke bawah. Di Mudah, cermin selalu membalik dari kiri ke kanan.</string>
+    <string name="tut_sy_s3_title">Diperiksa saat jumlahnya cocok</string>
+    <string name="tut_sy_s3_body">Penghitung menunjukkan berapa kotak yang sudah kamu isi dan berapa yang ada di pola, dan jawabanmu diperiksa begitu keduanya cocok. Satu ronde adalah kisi %1$d kali %1$d dengan %2$d detik, dan kamu punya %3$d hati. Jawaban salah mengurangi satu hati dan mengakhiri rentetanmu, dan ronde berakhir saat waktu habis.</string>
+    <string name="tut_sy_s4_title">Skor</string>
+    <string name="tut_sy_s4_body">Jawaban benar memberi poin, lebih banyak di kisi yang lebih besar dan saat punya rentetan, ditambah bonus untuk jawaban cepat. Jawaban benar dalam %1$d detik di ronde pertamamu bernilai %2$d.</string>
 </resources>

@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Saad korraga %1$d tükki ja uued, kui kõik on paigutatud. Mäng on kaotatud, kui ükski tükk ei mahu või tükid saavad otsa, nii et hoia laud korras. Samm tagasi võtab käigu tagasi, Alusta uuesti alustab otsast ja Vihje toob esile hea koha.</string>
     <string name="tut_pp_s4_title">Skoor</string>
     <string name="tut_pp_s4_body">Iga tükk annab oma ruutude jagu punkte ja kustutatud jooned lisavad %1$d ühe, %2$d kahe korraga ja %3$d kolme eest. Sinu lõppskoor on %4$d pluss pool sellest, pluss %5$d iga järele jäänud tüki eest. Lihtne %6$d punkti ja %7$d tükiga järel annab %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Leia paarita ese</string>
+    <string name="tut_uo_s1_body">Igal laual oleval esemel peale ühe on kaksik: sama kuju samas värvis. Puuduta seda üht eset, millel kaksikut pole.</string>
+    <string name="tut_uo_s2_title">Kuju ja värv koos</string>
+    <string name="tut_uo_s2_body">Paarita esemel võib olla sama kuju kui mõnel esemel ja sama värv kui mõnel teisel. Siin on teisi kolmnurki ja teisi siniseid esemeid, aga ainult üks sinine kolmnurk, nii et just seda tulebki puudutada.</string>
+    <string name="tut_uo_s3_title">Südamed ja kell</string>
+    <string name="tut_uo_s3_body">Igal laual on %1$d eset, kellal %2$d sekundit ja sul %3$d südant. Vale puudutus maksab ühe südame ja märgib selle eseme ning sa otsid edasi. Kui aeg saab otsa, maksab see samuti ühe südame ja kell hakkab uuesti käima. Laud jääb alles, kuni leiad paarita eseme või kaotad viimase südame, ja siis näidatakse vastust.</string>
+    <string name="tut_uo_s4_title">Skoor</string>
+    <string name="tut_uo_s4_body">Paarita eseme leidmine annab punkte ja kiire leidmise eest saab boonust. Leia see esimese puudutusega %1$d sekundiga ja saad %2$d punkti; pärast ühte vale puudutust annab sama leid %3$d.</string>
+    <string name="tut_sy_s1_title">Kopeeri muster</string>
+    <string name="tut_sy_s1_body">Vasakpoolne ruudustik näitab mustrit. Puuduta parempoolse ruudustiku ruute, et täita samad ruudud. Puuduta täidetud ruutu uuesti, et see tühjendada.</string>
+    <string name="tut_sy_s2_title">Peegliraundid</string>
+    <string name="tut_sy_s2_body">Kui kuvatakse 🪞 peeglimärk, joonista muster hoopis peegelpildis. ↔ peegeldab seda vasakult paremale ja ↕ ülevalt alla. Lihtsal tasemel peegeldatakse alati vasakult paremale.</string>
+    <string name="tut_sy_s3_title">Kontroll, kui arv klapib</string>
+    <string name="tut_sy_s3_body">Loendur näitab, mitu ruutu oled täitnud ja mitu ruutu mustris on, ning vastust kontrollitakse kohe, kui need klapivad. Raund on %1$d korda %1$d ruudustik %2$d sekundiga ja sul on %3$d südant. Vale vastus maksab ühe südame ja katkestab seeria ning raund lõpeb, kui aeg saab otsa.</string>
+    <string name="tut_sy_s4_title">Skoor</string>
+    <string name="tut_sy_s4_body">Õige vastus annab punkte, rohkem suuremate ruudustike ja seeria korral, pluss boonus kiire vastamise eest. Õige vastus %1$d sekundiga sinu esimeses raundis annab %2$d.</string>
 </resources>

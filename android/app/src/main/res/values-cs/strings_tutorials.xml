@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Dostaneš %1$d dílků naráz a nové, až jsou všechny umístěny. Hra je prohraná, když se nevejde žádný dílek nebo dílky dojdou, tak udržuj desku uklizenou. Zpět vezme tah zpět, Restart začne znovu a Nápověda orámuje dobré místo.</string>
     <string name="tut_pp_s4_title">Skóre</string>
     <string name="tut_pp_s4_body">Každý dílek získá body za svá políčka a řady, které smaže, přidají %1$d za jednu, %2$d za dvě naráz a %3$d za tři. Tvé konečné skóre je %4$d plus polovina z toho, plus %5$d za každý zbylý dílek. Lehká s %6$d body a %7$d zbylými dílky získá %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Najdi ten jiný</string>
+    <string name="tut_uo_s1_body">Každý předmět na ploše kromě jednoho má dvojče: stejný tvar ve stejné barvě. Klepni na jediný předmět, který dvojče nemá.</string>
+    <string name="tut_uo_s2_title">Tvar a barva dohromady</string>
+    <string name="tut_uo_s2_body">Ten jiný předmět může mít stejný tvar jako některé předměty a stejnou barvu jako jiné. Tady jsou další trojúhelníky i další modré předměty, ale jen jeden modrý trojúhelník, takže klepni právě na něj.</string>
+    <string name="tut_uo_s3_title">Srdce a hodiny</string>
+    <string name="tut_uo_s3_body">Každá plocha má %1$d předmětů, %2$d sekund na hodinách a %3$d srdcí. Špatné klepnutí stojí jedno srdce a označí ten předmět, a ty hledáš dál. Když vyprší čas, stojí to také srdce a hodiny se spustí znovu. Plocha zůstane, dokud nenajdeš ten jiný předmět nebo neztratíš poslední srdce, a pak se ukáže odpověď.</string>
+    <string name="tut_uo_s4_title">Skóre</string>
+    <string name="tut_uo_s4_body">Nalezení toho jiného předmětu přináší body a za rychlost je bonus. Najdi ho prvním klepnutím za %1$d sekund a získáš %2$d bodů; po jednom špatném klepnutí dá stejný nález %3$d.</string>
+    <string name="tut_sy_s1_title">Zkopíruj vzor</string>
+    <string name="tut_sy_s1_body">Mřížka vlevo ukazuje vzor. Klepáním na políčka v mřížce vpravo vyplň stejná políčka. Dalším klepnutím na vyplněné políčko ho vymažeš.</string>
+    <string name="tut_sy_s2_title">Zrcadlová kola</string>
+    <string name="tut_sy_s2_body">Když se ukáže znak zrcadla 🪞, nakresli vzor převrácený. ↔ ho převrátí zleva doprava a ↕ shora dolů. V Lehkém zrcadla vždy převracejí zleva doprava.</string>
+    <string name="tut_sy_s3_title">Kontrola, když počet sedí</string>
+    <string name="tut_sy_s3_body">Počítadlo ukazuje, kolik políček jsi vyplnil a kolik jich má vzor, a tvoje odpověď se zkontroluje, jakmile se shodují. Kolo je mřížka %1$d x %1$d s %2$d sekundami a máš %3$d srdcí. Špatná odpověď stojí srdce a přeruší tvou sérii, a kolo skončí, když vyprší čas.</string>
+    <string name="tut_sy_s4_title">Skóre</string>
+    <string name="tut_sy_s4_body">Správná odpověď přináší body, víc na větších mřížkách a v sérii, plus bonus za rychlou odpověď. Správná odpověď za %1$d sekund v prvním kole dá %2$d.</string>
 </resources>

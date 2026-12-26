@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Du får %1$d brikker ad gangen, og nye, når alle er placeret. Spillet er tabt, når ingen brik passer, eller brikkerne er brugt op, så hold brættet ryddeligt. Fortryd tager et træk tilbage, Start forfra starter igen, og Hint viser et godt sted.</string>
     <string name="tut_pp_s4_title">Point</string>
     <string name="tut_pp_s4_body">Hver brik giver point svarende til sine felter, og de linjer, den rydder, giver %1$d for én, %2$d for to på én gang og %3$d for tre. Din slutscore er %4$d plus halvdelen af det, plus %5$d for hver brik tilbage. Let med %6$d point og %7$d brikker tilbage giver %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Find den, der skiller sig ud</string>
+    <string name="tut_uo_s1_body">Alle genstande på brættet undtagen én har en tvilling: samme form i samme farve. Tryk på den ene genstand, der ikke har en tvilling.</string>
+    <string name="tut_uo_s2_title">Form og farve sammen</string>
+    <string name="tut_uo_s2_body">Den, der skiller sig ud, kan have samme form som nogle genstande og samme farve som andre. Her er der andre trekanter og andre blå genstande, men kun én blå trekant, så det er den, du skal trykke på.</string>
+    <string name="tut_uo_s3_title">Hjerter og uret</string>
+    <string name="tut_uo_s3_body">Hvert bræt har %1$d genstande, %2$d sekunder på uret og %3$d hjerter. Et forkert tryk koster et hjerte og markerer genstanden, og du leder videre. Hvis tiden løber ud, koster det også et hjerte, og uret starter forfra. Brættet bliver, indtil du finder den, der skiller sig ud, eller mister dit sidste hjerte, og så vises svaret.</string>
+    <string name="tut_uo_s4_title">Point</string>
+    <string name="tut_uo_s4_body">Du får point for at finde den, der skiller sig ud, med en bonus for at finde den hurtigt. Find den med dit første tryk på %1$d sekunder for %2$d point; efter ét forkert tryk giver samme fund %3$d.</string>
+    <string name="tut_sy_s1_title">Kopiér mønsteret</string>
+    <string name="tut_sy_s1_body">Gitteret til venstre viser et mønster. Tryk på felter i gitteret til højre for at udfylde de samme felter. Tryk på et udfyldt felt igen for at rydde det.</string>
+    <string name="tut_sy_s2_title">Spejlrunder</string>
+    <string name="tut_sy_s2_body">Når spejltegnet 🪞 vises, skal du i stedet tegne mønsteret spejlvendt. ↔ vender det fra venstre mod højre, og ↕ vender det fra top til bund. På Let vender spejle altid fra venstre mod højre.</string>
+    <string name="tut_sy_s3_title">Tjekkes, når antallet passer</string>
+    <string name="tut_sy_s3_body">Tælleren viser, hvor mange felter du har udfyldt, og hvor mange mønsteret har, og dit svar tjekkes, så snart de passer. En runde er et gitter på %1$d gange %1$d med %2$d sekunder, og du har %3$d hjerter. Et forkert svar koster et hjerte og afslutter din serie, og runden slutter, når tiden løber ud.</string>
+    <string name="tut_sy_s4_title">Point</string>
+    <string name="tut_sy_s4_body">Et rigtigt svar giver point, flere på større gitre og med en serie, plus en bonus for at svare hurtigt. Et rigtigt svar på %1$d sekunder i din første runde giver %2$d.</string>
 </resources>

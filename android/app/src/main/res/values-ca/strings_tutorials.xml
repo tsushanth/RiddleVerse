@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Reps %1$d peces alhora, i de noves quan les has col·locat totes. La partida es perd quan no hi cap cap peça o s\'acaben les peces, així que mantén el tauler ordenat. Desfés recupera un moviment, Reinicia torna a començar i Pista emmarca un bon lloc.</string>
     <string name="tut_pp_s4_title">Puntuació</string>
     <string name="tut_pp_s4_body">Cada peça puntua les seves caselles, i les línies que elimina afegeixen %1$d per una, %2$d per dues alhora i %3$d per tres. La puntuació final és %4$d més la meitat, més %5$d per cada peça que sobra. Fàcil amb %6$d punts i %7$d peces que sobren puntua %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Troba l\'intrús</string>
+    <string name="tut_uo_s1_body">Tots els objectes del tauler excepte un tenen un bessó: la mateixa forma del mateix color. Toca l\'únic objecte que no té bessó.</string>
+    <string name="tut_uo_s2_title">Forma i color alhora</string>
+    <string name="tut_uo_s2_body">L\'intrús pot compartir la forma amb alguns objectes i el color amb d\'altres. Aquí hi ha altres triangles i altres objectes blaus, però només un triangle blau, així que aquest és el que has de tocar.</string>
+    <string name="tut_uo_s3_title">Cors i rellotge</string>
+    <string name="tut_uo_s3_body">Cada tauler té %1$d objectes, %2$d segons al rellotge i %3$d cors. Un toc erroni costa un cor i marca aquell objecte, i continues buscant. Si s\'acaba el temps, també costa un cor i el rellotge torna a començar. El tauler es manté fins que trobes l\'intrús o perds l\'últim cor, i llavors es mostra la resposta.</string>
+    <string name="tut_uo_s4_title">Puntuació</string>
+    <string name="tut_uo_s4_body">Trobar l\'intrús puntua, amb una bonificació si el trobes ràpid. Troba\'l amb el primer toc en %1$d segons per obtenir %2$d punts; després d\'un toc erroni, la mateixa troballa puntua %3$d.</string>
+    <string name="tut_sy_s1_title">Copia el patró</string>
+    <string name="tut_sy_s1_body">La graella de l\'esquerra mostra un patró. Toca caselles de la graella de la dreta per omplir les mateixes caselles. Torna a tocar una casella plena per buidar-la.</string>
+    <string name="tut_sy_s2_title">Rondes de mirall</string>
+    <string name="tut_sy_s2_body">Quan aparegui el senyal de mirall 🪞, dibuixa el patró girat. ↔ el gira d\'esquerra a dreta i ↕ de dalt a baix. En Fàcil, els miralls sempre giren d\'esquerra a dreta.</string>
+    <string name="tut_sy_s3_title">Es comprova quan el recompte coincideix</string>
+    <string name="tut_sy_s3_body">El comptador mostra quantes caselles has omplert i quantes en té el patró, i la resposta es comprova tan bon punt coincideixen. Una ronda és una graella de %1$d per %1$d amb %2$d segons, i tens %3$d cors. Una resposta errònia costa un cor i acaba la ratxa, i la ronda acaba quan s\'esgota el temps.</string>
+    <string name="tut_sy_s4_title">Puntuació</string>
+    <string name="tut_sy_s4_body">Una resposta correcta puntua, més en graelles més grans i amb ratxa, més una bonificació per respondre ràpid. Una resposta correcta en %1$d segons a la primera ronda puntua %2$d.</string>
 </resources>

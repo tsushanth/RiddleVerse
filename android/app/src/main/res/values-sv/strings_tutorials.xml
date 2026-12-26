@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Du får %1$d bitar åt gången, och nya när alla är placerade. Spelet är förlorat när ingen bit får plats eller bitarna tar slut, så håll brädet snyggt. Ångra tar tillbaka ett drag, Börja om startar igen och Tips markerar en bra plats.</string>
     <string name="tut_pp_s4_title">Poäng</string>
     <string name="tut_pp_s4_body">Varje bit ger poäng för sina rutor, och raderna den rensar ger %1$d för en, %2$d för två samtidigt och %3$d för tre. Din slutpoäng är %4$d plus hälften av det, plus %5$d för varje bit kvar. Lätt med %6$d poäng och %7$d bitar kvar ger %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Hitta den udda</string>
+    <string name="tut_uo_s1_body">Alla föremål på brädet utom ett har en tvilling: samma form i samma färg. Tryck på det enda föremålet som saknar tvilling.</string>
+    <string name="tut_uo_s2_title">Form och färg tillsammans</string>
+    <string name="tut_uo_s2_body">Det udda föremålet kan ha samma form som vissa föremål och samma färg som andra. Här finns andra trianglar och andra blå föremål, men bara en blå triangel, så det är den du ska trycka på.</string>
+    <string name="tut_uo_s3_title">Hjärtan och klockan</string>
+    <string name="tut_uo_s3_body">Varje bräde har %1$d föremål, %2$d sekunder på klockan och %3$d hjärtan. Ett fel tryck kostar ett hjärta och markerar föremålet, och du fortsätter leta. Om tiden tar slut kostar det också ett hjärta och klockan börjar om. Brädet ligger kvar tills du hittar det udda föremålet eller förlorar ditt sista hjärta, och då visas svaret.</string>
+    <string name="tut_uo_s4_title">Poäng</string>
+    <string name="tut_uo_s4_body">Att hitta det udda föremålet ger poäng, med en bonus för att hitta det snabbt. Hitta det med första trycket på %1$d sekunder för %2$d poäng; efter ett fel tryck ger samma fynd %3$d.</string>
+    <string name="tut_sy_s1_title">Kopiera mönstret</string>
+    <string name="tut_sy_s1_body">Rutnätet till vänster visar ett mönster. Tryck på rutor i rutnätet till höger för att fylla i samma rutor. Tryck på en ifylld ruta igen för att tömma den.</string>
+    <string name="tut_sy_s2_title">Spegelrundor</string>
+    <string name="tut_sy_s2_body">När spegeltecknet 🪞 visas ritar du mönstret spegelvänt i stället. ↔ vänder det från vänster till höger och ↕ uppifrån och ned. På Lätt vänder speglar alltid från vänster till höger.</string>
+    <string name="tut_sy_s3_title">Kontrolleras när antalet stämmer</string>
+    <string name="tut_sy_s3_body">Räknaren visar hur många rutor du har fyllt i och hur många mönstret har, och ditt svar kontrolleras så fort de stämmer. En runda är ett rutnät på %1$d gånger %1$d med %2$d sekunder, och du har %3$d hjärtan. Ett fel svar kostar ett hjärta och bryter din svit, och rundan tar slut när tiden går ut.</string>
+    <string name="tut_sy_s4_title">Poäng</string>
+    <string name="tut_sy_s4_body">Ett rätt svar ger poäng, mer på större rutnät och med en svit, plus en bonus för snabba svar. Ett rätt svar på %1$d sekunder i din första runda ger %2$d.</string>
 </resources>

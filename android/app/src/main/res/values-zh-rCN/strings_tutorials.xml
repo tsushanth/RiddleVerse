@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">每次给你%1$d块方块,全部放完后会给新的。当没有方块放得下或方块用完时游戏失败,所以要保持棋盘整洁。撤销可收回一步,重新开始会重来,提示会圈出一个好位置。</string>
     <string name="tut_pp_s4_title">得分</string>
     <string name="tut_pp_s4_body">每块方块按它的格数得分,消除的行列另加分:一条%1$d分,同时两条%2$d分,三条%3$d分。最终得分是%4$d加上它的一半,再加每剩一块方块%5$d分。简单模式%6$d分、剩%7$d块方块,得%8$d分。</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">找出落单的那个</string>
+    <string name="tut_uo_s1_body">除了一个之外，棋盘上的每个物体都有一个“双胞胎”：形状相同，颜色也相同。点按那个没有双胞胎的物体。</string>
+    <string name="tut_uo_s2_title">形状和颜色一起看</string>
+    <string name="tut_uo_s2_body">落单的物体可能和某些物体形状相同，又和另一些物体颜色相同。这里有其他三角形，也有其他蓝色物体，但蓝色三角形只有一个，所以要点按的就是它。</string>
+    <string name="tut_uo_s3_title">心与时钟</string>
+    <string name="tut_uo_s3_body">每个棋盘有 %1$d 个物体、%2$d 秒时间和 %3$d 颗心。点错会失去一颗心并标记该物体，你可以继续寻找。时间耗尽也会失去一颗心，然后时钟重新开始。棋盘会一直保留，直到你找到落单的物体或失去最后一颗心，之后会显示答案。</string>
+    <string name="tut_uo_s4_title">得分</string>
+    <string name="tut_uo_s4_body">找到落单的物体即可得分，找得快还有奖励。第一次点按就在 %1$d 秒内找到，可得 %2$d 分；点错一次后再找到，可得 %3$d 分。</string>
+    <string name="tut_sy_s1_title">复制图案</string>
+    <string name="tut_sy_s1_body">左边的方格显示一个图案。点按右边方格中的格子，填满相同的格子。再次点按已填的格子可将其清除。</string>
+    <string name="tut_sy_s2_title">镜像回合</string>
+    <string name="tut_sy_s2_body">出现 🪞 镜子标志时，要画出翻转后的图案。↔ 表示左右翻转，↕ 表示上下翻转。简单难度下，镜像总是左右翻转。</string>
+    <string name="tut_sy_s3_title">数量一致时检查</string>
+    <string name="tut_sy_s3_body">计数器显示你已填的格子数和图案的格子数，两者一致时会立即检查你的答案。每回合是 %1$d×%1$d 的方格，限时 %2$d 秒，你有 %3$d 颗心。答错会失去一颗心并中断连对，时间用完回合即结束。</string>
+    <string name="tut_sy_s4_title">得分</string>
+    <string name="tut_sy_s4_body">答对即可得分，方格越大、连对越多得分越高，快速作答还有奖励。第一回合在 %1$d 秒内答对可得 %2$d 分。</string>
 </resources>

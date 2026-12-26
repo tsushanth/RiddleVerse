@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Dostajesz naraz %1$d elementy, a nowe, gdy wszystkie są położone. Gra jest przegrana, gdy żaden element się nie mieści lub elementy się skończą, więc dbaj o porządek na planszy. Cofnij cofa ruch, Restart zaczyna od nowa, a Podpowiedź zaznacza dobre miejsce.</string>
     <string name="tut_pp_s4_title">Wynik</string>
     <string name="tut_pp_s4_body">Każdy element daje tyle punktów, ile ma pól, a wyczyszczone linie dodają %1$d za jedną, %2$d za dwie naraz i %3$d za trzy. Twój wynik końcowy to %4$d plus połowa tej wartości, plus %5$d za każdy pozostały element. Łatwy z %6$d punktami i %7$d pozostałymi elementami daje %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Znajdź ten bez pary</string>
+    <string name="tut_uo_s1_body">Każdy obiekt na planszy oprócz jednego ma swoją parę: ten sam kształt w tym samym kolorze. Dotknij jedynego obiektu, który nie ma pary.</string>
+    <string name="tut_uo_s2_title">Kształt i kolor razem</string>
+    <string name="tut_uo_s2_body">Obiekt bez pary może mieć ten sam kształt co niektóre obiekty, a ten sam kolor co inne. Tutaj są inne trójkąty i inne niebieskie obiekty, ale tylko jeden niebieski trójkąt, więc to jego trzeba dotknąć.</string>
+    <string name="tut_uo_s3_title">Serca i zegar</string>
+    <string name="tut_uo_s3_body">Każda plansza ma %1$d obiektów, %2$d sekund na zegarze i %3$d serc. Złe dotknięcie kosztuje serce i oznacza ten obiekt, a ty szukasz dalej. Jeśli skończy się czas, to też kosztuje serce, a zegar rusza od nowa. Plansza zostaje, dopóki nie znajdziesz obiektu bez pary lub nie stracisz ostatniego serca, a wtedy pokazywana jest odpowiedź.</string>
+    <string name="tut_uo_s4_title">Wynik</string>
+    <string name="tut_uo_s4_body">Znalezienie obiektu bez pary daje punkty, z bonusem za szybkość. Znajdź go pierwszym dotknięciem w %1$d sekund, a dostaniesz %2$d punktów; po jednym złym dotknięciu to samo znalezisko daje %3$d.</string>
+    <string name="tut_sy_s1_title">Skopiuj wzór</string>
+    <string name="tut_sy_s1_body">Siatka po lewej pokazuje wzór. Dotykaj pól na siatce po prawej, aby wypełnić te same pola. Dotknij wypełnionego pola ponownie, aby je wyczyścić.</string>
+    <string name="tut_sy_s2_title">Rundy z lustrem</string>
+    <string name="tut_sy_s2_body">Gdy pojawi się znak lustra 🪞, narysuj wzór odwrócony. ↔ odwraca go z lewej na prawą, a ↕ z góry na dół. Na poziomie Łatwym lustro zawsze odwraca z lewej na prawą.</string>
+    <string name="tut_sy_s3_title">Sprawdzanie, gdy liczby się zgadzają</string>
+    <string name="tut_sy_s3_body">Licznik pokazuje, ile pól wypełniłeś i ile ma wzór, a twoja odpowiedź jest sprawdzana, gdy tylko te liczby się zrównają. Runda to siatka %1$d na %1$d i %2$d sekund, a masz %3$d serc. Zła odpowiedź kosztuje serce i przerywa serię, a runda kończy się, gdy skończy się czas.</string>
+    <string name="tut_sy_s4_title">Wynik</string>
+    <string name="tut_sy_s4_body">Poprawna odpowiedź daje punkty, więcej na większych siatkach i przy serii, plus bonus za szybką odpowiedź. Poprawna odpowiedź w %1$d sekund w pierwszej rundzie daje %2$d.</string>
 </resources>

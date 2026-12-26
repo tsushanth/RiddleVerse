@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">你一次會拿到 %1$d 個方塊，全部放完後會補上新的。當沒有方塊放得下，或方塊用完時就輸了，所以要讓棋盤保持整齊。復原會收回一步，重新開始會從頭來過，提示會框出好位置。</string>
     <string name="tut_pp_s4_title">得分</string>
     <string name="tut_pp_s4_body">每個方塊按其格數得分，消除的線數另外加分：一條 %1$d 分，同時兩條 %2$d 分，三條 %3$d 分。最終得分是 %4$d 加上它的一半，再加上每個剩餘方塊 %5$d 分。簡單模式 %6$d 分且剩 %7$d 個方塊，可得 %8$d 分。</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">找出落單的那一個</string>
+    <string name="tut_uo_s1_body">盤面上除了一個物件之外，每個物件都有一個雙胞胎：形狀相同、顏色也相同。點一下那個沒有雙胞胎的物件。</string>
+    <string name="tut_uo_s2_title">形狀和顏色要一起看</string>
+    <string name="tut_uo_s2_body">落單的物件可能和某些物件形狀相同，又和其他物件顏色相同。這裡還有其他三角形和其他藍色物件，但藍色三角形只有一個，所以要點的就是它。</string>
+    <string name="tut_uo_s3_title">愛心與時鐘</string>
+    <string name="tut_uo_s3_body">每個盤面有 %1$d 個物件、時鐘上有 %2$d 秒，以及 %3$d 顆愛心。點錯會扣一顆愛心並標記那個物件，你可以繼續找。時間用完也會扣一顆愛心，時鐘會重新開始。盤面會一直保留，直到你找到落單的物件或失去最後一顆愛心，然後會顯示答案。</string>
+    <string name="tut_uo_s4_title">分數</string>
+    <string name="tut_uo_s4_body">找到落單的物件就能得分，找得越快還有額外加分。在 %1$d 秒內第一次點擊就找到，可得 %2$d 分；點錯一次之後再找到，則得 %3$d 分。</string>
+    <string name="tut_sy_s1_title">複製圖案</string>
+    <string name="tut_sy_s1_body">左邊的方格顯示一個圖案。在右邊的方格點選格子，填滿相同的格子。再點一次已填滿的格子即可清除。</string>
+    <string name="tut_sy_s2_title">鏡像回合</string>
+    <string name="tut_sy_s2_body">出現 🪞 鏡子標誌時，要改畫翻轉後的圖案。↔ 表示左右翻轉，↕ 表示上下翻轉。簡單難度下，鏡像一律左右翻轉。</string>
+    <string name="tut_sy_s3_title">數量相符時檢查</string>
+    <string name="tut_sy_s3_body">計數器會顯示你已填滿的格數和圖案的格數，兩者一相符就會檢查你的答案。每個回合是 %1$d×%1$d 的方格，有 %2$d 秒，你有 %3$d 顆愛心。答錯會扣一顆愛心並中斷連擊，時間用完時回合結束。</string>
+    <string name="tut_sy_s4_title">分數</string>
+    <string name="tut_sy_s4_body">答對就能得分，方格越大、連擊越多，得分越高，快速作答還有額外加分。在第一回合於 %1$d 秒內答對，可得 %2$d 分。</string>
 </resources>

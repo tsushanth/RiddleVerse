@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Recibes %1$d pezas á vez, e outras novas cando colocas todas. Perdes a partida cando ningunha peza cabe ou se esgotan as pezas, así que mantén o taboleiro ordenado. Desfacer retira un movemento, Reiniciar comeza de novo e Pista marca un bo sitio.</string>
     <string name="tut_pp_s4_title">Puntuación</string>
     <string name="tut_pp_s4_body">Cada peza puntúa tantos puntos como cadrados, e as liñas que limpa suman %1$d por unha, %2$d por dúas á vez e %3$d por tres. A túa puntuación final é %4$d máis a metade, máis %5$d por cada peza que sobre. Fácil con %6$d puntos e %7$d pezas restantes puntúa %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Atopa o diferente</string>
+    <string name="tut_uo_s1_body">Todos os obxectos do taboleiro menos un teñen un xemelgo: a mesma forma na mesma cor. Toca o único obxecto que non ten xemelgo.</string>
+    <string name="tut_uo_s2_title">Forma e cor á vez</string>
+    <string name="tut_uo_s2_body">O diferente pode compartir a súa forma con algúns obxectos e a súa cor con outros. Aquí hai outros triángulos e outros obxectos azuis, pero só un triángulo azul, así que ese é o que tes que tocar.</string>
+    <string name="tut_uo_s3_title">Corazóns e reloxo</string>
+    <string name="tut_uo_s3_body">Cada taboleiro ten %1$d obxectos, %2$d segundos no reloxo e %3$d corazóns. Un toque incorrecto custa un corazón e marca ese obxecto, e segues buscando. Se se acaba o tempo, iso tamén custa un corazón e o reloxo volve empezar. O taboleiro segue ata que atopes o diferente ou perdas o teu último corazón, e entón móstrase a resposta.</string>
+    <string name="tut_uo_s4_title">Puntuación</string>
+    <string name="tut_uo_s4_body">Atopar o diferente dá puntos, cun bonus por atopalo rápido. Atópao co teu primeiro toque en %1$d segundos para %2$d puntos; despois dun toque incorrecto, o mesmo achado vale %3$d.</string>
+    <string name="tut_sy_s1_title">Copia o patrón</string>
+    <string name="tut_sy_s1_body">A cuadrícula da esquerda mostra un patrón. Toca cadrados na cuadrícula da dereita para encher os mesmos cadrados. Toca de novo un cadrado cheo para baleiralo.</string>
+    <string name="tut_sy_s2_title">Roldas espello</string>
+    <string name="tut_sy_s2_body">Cando aparece o signo de espello 🪞, debuxa o patrón volteado. ↔ voltéao de esquerda a dereita e ↕ de arriba abaixo. En Fácil, os espellos sempre voltean de esquerda a dereita.</string>
+    <string name="tut_sy_s3_title">Compróbase cando o número coincide</string>
+    <string name="tut_sy_s3_body">O contador mostra cantos cadrados encheches e cantos ten o patrón, e a túa resposta compróbase en canto coinciden. Unha rolda é unha cuadrícula de %1$d por %1$d con %2$d segundos, e tes %3$d corazóns. Unha resposta incorrecta custa un corazón e remata a túa racha, e a rolda remata cando se acaba o tempo.</string>
+    <string name="tut_sy_s4_title">Puntuación</string>
+    <string name="tut_sy_s4_body">Unha resposta correcta dá puntos, máis en cuadrículas máis grandes e con racha, ademais dun bonus por responder rápido. Unha resposta correcta en %1$d segundos na túa primeira rolda vale %2$d.</string>
 </resources>

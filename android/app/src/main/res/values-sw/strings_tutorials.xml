@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Unapata vipande %1$d kwa wakati, na vipya baada ya vyote kuwekwa. Mchezo hupotea hakuna kipande kinachotoshea au vipande vikiisha, kwa hivyo weka ubao nadhifu. Tendua hurudisha hatua moja, Anza upya huanza tena, na Kidokezo huonyesha mahali pazuri.</string>
     <string name="tut_pp_s4_title">Alama</string>
     <string name="tut_pp_s4_body">Kila kipande kinapata alama za miraba yake, na mistari inayosafisha huongeza %1$d kwa mmoja, %2$d kwa miwili kwa wakati mmoja na %3$d kwa mitatu. Alama yako ya mwisho ni %4$d pamoja na nusu yake, pamoja na %5$d kwa kila kipande kilichobaki. Rahisi yenye pointi %6$d na vipande %7$d vilivyobaki inapata %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Tafuta kilicho tofauti</string>
+    <string name="tut_uo_s1_body">Kila kitu ubaoni isipokuwa kimoja kina pacha: umbo lile lile kwa rangi ile ile. Gusa kitu kimoja kisicho na pacha.</string>
+    <string name="tut_uo_s2_title">Umbo na rangi pamoja</string>
+    <string name="tut_uo_s2_body">Kitu tofauti kinaweza kufanana kwa umbo na baadhi ya vitu na kwa rangi na vingine. Hapa kuna pembetatu nyingine na vitu vingine vya bluu, lakini kuna pembetatu moja tu ya bluu, kwa hiyo hiyo ndiyo ya kugusa.</string>
+    <string name="tut_uo_s3_title">Mioyo na saa</string>
+    <string name="tut_uo_s3_body">Kila ubao una vitu %1$d, sekunde %2$d kwenye saa na mioyo %3$d. Mguso usio sahihi hugharimu moyo mmoja na huweka alama kwenye kitu hicho, nawe unaendelea kutafuta. Muda ukiisha, hilo pia hugharimu moyo na saa huanza upya. Ubao hubaki hadi upate kitu tofauti au upoteze moyo wako wa mwisho, kisha jibu huonyeshwa.</string>
+    <string name="tut_uo_s4_title">Alama</string>
+    <string name="tut_uo_s4_body">Kupata kitu tofauti hupata pointi, pamoja na bonasi ya kukipata haraka. Kipate kwa mguso wako wa kwanza ndani ya sekunde %1$d upate pointi %2$d; baada ya mguso mmoja usio sahihi, kukipata vivyo hivyo hupata %3$d.</string>
+    <string name="tut_sy_s1_title">Nakili mchoro</string>
+    <string name="tut_sy_s1_body">Gridi ya kushoto inaonyesha mchoro. Gusa miraba kwenye gridi ya kulia ili kujaza miraba ile ile. Gusa tena mraba uliojazwa ili kuufuta.</string>
+    <string name="tut_sy_s2_title">Raundi za kioo</string>
+    <string name="tut_sy_s2_body">Ishara ya kioo 🪞 ikionekana, chora mchoro ukiwa umegeuzwa badala yake. ↔ huugeuza kushoto kwenda kulia na ↕ huugeuza juu kwenda chini. Katika Rahisi, kioo hugeuza kushoto kwenda kulia kila mara.</string>
+    <string name="tut_sy_s3_title">Hukaguliwa idadi ikilingana</string>
+    <string name="tut_sy_s3_body">Kihesabu kinaonyesha miraba mingapi umejaza na mingapi iko kwenye mchoro, na jibu lako hukaguliwa mara tu zinapolingana. Raundi ni gridi ya %1$d kwa %1$d yenye sekunde %2$d, na una mioyo %3$d. Jibu lisilo sahihi hugharimu moyo na huvunja mfululizo wako, na raundi huisha muda ukiisha.</string>
+    <string name="tut_sy_s4_title">Alama</string>
+    <string name="tut_sy_s4_body">Jibu sahihi hupata pointi, zaidi kwenye gridi kubwa na kwa mfululizo, pamoja na bonasi ya kujibu haraka. Jibu sahihi ndani ya sekunde %1$d katika raundi yako ya kwanza hupata %2$d.</string>
 </resources>

@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Du får %1$d brikker om gangen, og nye når alle er plassert. Spillet er tapt når ingen brikke passer eller brikkene tar slutt, så hold brettet ryddig. Angre tar tilbake et trekk, Start på nytt begynner igjen, og Hint viser et godt sted.</string>
     <string name="tut_pp_s4_title">Poeng</string>
     <string name="tut_pp_s4_body">Hver brikke gir poeng for rutene sine, og linjene den fjerner gir %1$d for én, %2$d for to samtidig og %3$d for tre. Sluttpoengsummen din er %4$d pluss halvparten av det, pluss %5$d for hver brikke som er igjen. Lett med %6$d poeng og %7$d brikker igjen gir %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Finn den som skiller seg ut</string>
+    <string name="tut_uo_s1_body">Alle gjenstandene på brettet unntatt én har en tvilling: samme form i samme farge. Trykk på den ene gjenstanden som ikke har noen tvilling.</string>
+    <string name="tut_uo_s2_title">Form og farge sammen</string>
+    <string name="tut_uo_s2_body">Gjenstanden som skiller seg ut, kan ha samme form som noen gjenstander og samme farge som andre. Her finnes det andre trekanter og andre blå gjenstander, men bare én blå trekant, så det er den du skal trykke på.</string>
+    <string name="tut_uo_s3_title">Hjerter og klokken</string>
+    <string name="tut_uo_s3_body">Hvert brett har %1$d gjenstander, %2$d sekunder på klokken og %3$d hjerter. Et feil trykk koster et hjerte og markerer den gjenstanden, og du leter videre. Hvis tiden renner ut, koster det også et hjerte, og klokken starter på nytt. Brettet blir stående til du finner den som skiller seg ut eller mister det siste hjertet, og da vises svaret.</string>
+    <string name="tut_uo_s4_title">Poeng</string>
+    <string name="tut_uo_s4_body">Å finne den som skiller seg ut gir poeng, med en bonus for å finne den raskt. Finn den med første trykk på %1$d sekunder for %2$d poeng; etter ett feil trykk gir det samme funnet %3$d.</string>
+    <string name="tut_sy_s1_title">Kopier mønsteret</string>
+    <string name="tut_sy_s1_body">Rutenettet til venstre viser et mønster. Trykk på ruter i rutenettet til høyre for å fylle de samme rutene. Trykk på en fylt rute igjen for å tømme den.</string>
+    <string name="tut_sy_s2_title">Speilrunder</string>
+    <string name="tut_sy_s2_body">Når speiltegnet 🪞 vises, tegner du mønsteret speilvendt i stedet. ↔ snur det fra venstre til høyre, og ↕ snur det opp ned. På Lett snur speilet alltid fra venstre til høyre.</string>
+    <string name="tut_sy_s3_title">Sjekkes når antallet stemmer</string>
+    <string name="tut_sy_s3_body">Telleren viser hvor mange ruter du har fylt og hvor mange mønsteret har, og svaret ditt sjekkes så snart tallene stemmer. En runde er et rutenett på %1$d ganger %1$d med %2$d sekunder, og du har %3$d hjerter. Et feil svar koster et hjerte og avslutter serien din, og runden slutter når tiden er ute.</string>
+    <string name="tut_sy_s4_title">Poeng</string>
+    <string name="tut_sy_s4_body">Et riktig svar gir poeng, mer på større rutenett og med en serie, pluss en bonus for raske svar. Et riktig svar på %1$d sekunder i første runde gir %2$d.</string>
 </resources>

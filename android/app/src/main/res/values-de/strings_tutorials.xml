@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Du bekommst %1$d Teile auf einmal, und neue, sobald alle gesetzt sind. Das Spiel ist verloren, wenn kein Teil passt oder die Teile ausgehen, also halte das Spielfeld ordentlich. Rückgängig nimmt einen Zug zurück, Neustart beginnt von vorn und Tipp umrandet eine gute Stelle.</string>
     <string name="tut_pp_s4_title">Punkte</string>
     <string name="tut_pp_s4_body">Jedes Teil bringt Punkte für seine Felder, und die Linien, die es räumt, bringen %1$d für eine, %2$d für zwei gleichzeitig und %3$d für drei. Dein Endergebnis ist %4$d plus die Hälfte davon, plus %5$d für jedes übrige Teil. Leicht mit %6$d Punkten und %7$d übrigen Teilen bringt %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Finde das Einzelstück</string>
+    <string name="tut_uo_s1_body">Jedes Objekt auf dem Spielfeld außer einem hat einen Zwilling: dieselbe Form in derselben Farbe. Tippe das eine Objekt an, das keinen Zwilling hat.</string>
+    <string name="tut_uo_s2_title">Form und Farbe zusammen</string>
+    <string name="tut_uo_s2_body">Das Einzelstück kann seine Form mit manchen Objekten und seine Farbe mit anderen teilen. Hier gibt es andere Dreiecke und andere blaue Objekte, aber nur ein blaues Dreieck, also tippst du dieses an.</string>
+    <string name="tut_uo_s3_title">Herzen und die Uhr</string>
+    <string name="tut_uo_s3_body">Jedes Spielfeld hat %1$d Objekte, %2$d Sekunden auf der Uhr und %3$d Herzen. Ein falsches Tippen kostet ein Herz und markiert dieses Objekt, und du suchst weiter. Läuft die Uhr ab, kostet das ebenfalls ein Herz und die Uhr startet neu. Das Spielfeld bleibt, bis du das Einzelstück findest oder dein letztes Herz verlierst, und dann wird die Lösung gezeigt.</string>
+    <string name="tut_uo_s4_title">Punkte</string>
+    <string name="tut_uo_s4_body">Das Einzelstück zu finden bringt Punkte, mit einem Bonus, wenn du es schnell findest. Findest du es mit dem ersten Tippen in %1$d Sekunden, bekommst du %2$d Punkte; nach einem falschen Tippen bringt derselbe Fund %3$d.</string>
+    <string name="tut_sy_s1_title">Kopiere das Muster</string>
+    <string name="tut_sy_s1_body">Das Raster links zeigt ein Muster. Tippe Felder im rechten Raster an, um dieselben Felder zu füllen. Tippe ein gefülltes Feld erneut an, um es zu leeren.</string>
+    <string name="tut_sy_s2_title">Spiegelrunden</string>
+    <string name="tut_sy_s2_body">Wenn das 🪞 Spiegelzeichen erscheint, zeichne das Muster stattdessen gespiegelt. ↔ spiegelt es von links nach rechts und ↕ von oben nach unten. Bei Leicht wird immer von links nach rechts gespiegelt.</string>
+    <string name="tut_sy_s3_title">Geprüft, wenn die Anzahl stimmt</string>
+    <string name="tut_sy_s3_body">Der Zähler zeigt, wie viele Felder du gefüllt hast und wie viele das Muster hat, und deine Antwort wird geprüft, sobald beide gleich sind. Eine Runde ist ein Raster mit %1$d mal %1$d Feldern und %2$d Sekunden, und du hast %3$d Herzen. Eine falsche Antwort kostet ein Herz und beendet deine Serie, und die Runde endet, wenn die Zeit abläuft.</string>
+    <string name="tut_sy_s4_title">Punkte</string>
+    <string name="tut_sy_s4_body">Eine richtige Antwort bringt Punkte, mehr bei größeren Rastern und mit einer Serie, plus einen Bonus für schnelles Antworten. Eine richtige Antwort in %1$d Sekunden in deiner ersten Runde bringt %2$d.</string>
 </resources>

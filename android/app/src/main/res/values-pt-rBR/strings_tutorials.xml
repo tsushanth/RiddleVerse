@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Você recebe %1$d peças por vez, e novas quando todas forem colocadas. O jogo termina quando nenhuma peça cabe ou as peças acabam, então mantenha o tabuleiro organizado. Desfazer volta um movimento, Reiniciar começa de novo e Dica contorna um bom lugar.</string>
     <string name="tut_pp_s4_title">Pontuação</string>
     <string name="tut_pp_s4_body">Cada peça vale seus quadrados, e as linhas que ela limpa somam %1$d por uma, %2$d por duas de uma vez e %3$d por três. Sua pontuação final é %4$d mais a metade disso, mais %5$d por cada peça restante. O Fácil com %6$d pontos e %7$d peças restantes vale %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Ache o diferente</string>
+    <string name="tut_uo_s1_body">Todo objeto no tabuleiro, menos um, tem um par: a mesma forma na mesma cor. Toque no único objeto que não tem par.</string>
+    <string name="tut_uo_s2_title">Forma e cor juntas</string>
+    <string name="tut_uo_s2_body">O diferente pode ter a mesma forma de alguns objetos e a mesma cor de outros. Aqui há outros triângulos e outros objetos azuis, mas só um triângulo azul, então é nele que você deve tocar.</string>
+    <string name="tut_uo_s3_title">Corações e relógio</string>
+    <string name="tut_uo_s3_body">Cada tabuleiro tem %1$d objetos, %2$d segundos no relógio e %3$d corações. Um toque errado custa um coração e marca aquele objeto, e você continua procurando. Se o tempo acabar, isso também custa um coração e o relógio recomeça. O tabuleiro fica até você achar o diferente ou perder seu último coração, e então a resposta é mostrada.</string>
+    <string name="tut_uo_s4_title">Pontuação</string>
+    <string name="tut_uo_s4_body">Achar o diferente vale pontos, com bônus por achar rápido. Ache no primeiro toque em %1$d segundos para ganhar %2$d pontos; depois de um toque errado, o mesmo acerto vale %3$d.</string>
+    <string name="tut_sy_s1_title">Copie o padrão</string>
+    <string name="tut_sy_s1_body">A grade da esquerda mostra um padrão. Toque nos quadrados da grade da direita para preencher os mesmos quadrados. Toque de novo em um quadrado preenchido para limpá-lo.</string>
+    <string name="tut_sy_s2_title">Rodadas de espelho</string>
+    <string name="tut_sy_s2_body">Quando o sinal de espelho 🪞 aparecer, desenhe o padrão invertido. ↔ inverte da esquerda para a direita e ↕ de cima para baixo. No Fácil, o espelho sempre inverte da esquerda para a direita.</string>
+    <string name="tut_sy_s3_title">Conferido quando a contagem bate</string>
+    <string name="tut_sy_s3_body">O contador mostra quantos quadrados você preencheu e quantos o padrão tem, e sua resposta é conferida assim que os números batem. Uma rodada é uma grade de %1$d por %1$d com %2$d segundos, e você tem %3$d corações. Uma resposta errada custa um coração e encerra sua sequência, e a rodada termina quando o tempo acaba.</string>
+    <string name="tut_sy_s4_title">Pontuação</string>
+    <string name="tut_sy_s4_body">Uma resposta certa vale pontos, mais em grades maiores e com sequência, além de um bônus por responder rápido. Uma resposta certa em %1$d segundos na primeira rodada vale %2$d.</string>
 </resources>

@@ -271,4 +271,21 @@
     <string name="tut_pp_s3_body">Aldi berean %1$d pieza jasotzen dituzu, eta berriak guztiak jarri ondoren. Partida galtzen da pieza bat ere ez denean kabitzen edo piezak amaitzen direnean, beraz mantendu taula txukun. Desegin botoiak mugimendu bat atzera egiten du, Berrabiarazi botoiak berriro hasten du eta Pistak toki on bat azpimarratzen du.</string>
     <string name="tut_pp_s4_title">Puntuazioa</string>
     <string name="tut_pp_s4_body">Pieza bakoitzak bere lauki kopuruaren puntuak ematen ditu, eta garbitzen dituen lerroek %1$d gehitzen dute batengatik, %2$d bi batera eta %3$d hiruengatik. Azken puntuazioa %4$d gehi horren erdia da, gehi %5$d geratzen den pieza bakoitzeko. Errazean %6$d punturekin eta %7$d pieza geratuta %8$d puntu lortzen dira.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Aurkitu bikirik gabekoa</string>
+    <string name="tut_uo_s1_body">Taulako objektu guztiek, batek izan ezik, badute biki bat: forma bera kolore berean. Sakatu bikirik ez duen objektu bakarra.</string>
+    <string name="tut_uo_s2_title">Forma eta kolorea batera</string>
+    <string name="tut_uo_s2_body">Bikirik gabekoak objektu batzuekin parteka dezake forma eta beste batzuekin kolorea. Hemen beste triangelu batzuk eta beste objektu urdin batzuk daude, baina triangelu urdin bakarra, beraz hori da sakatu behar duzuna.</string>
+    <string name="tut_uo_s3_title">Bihotzak eta erlojua</string>
+    <string name="tut_uo_s3_body">Taula bakoitzak %1$d objektu ditu, %2$d segundo erlojuan eta %3$d bihotz. Sakatze oker batek bihotz bat kentzen du eta objektu hori markatzen du, eta bilatzen jarraitzen duzu. Erlojua amaitzen bada, horrek ere bihotz bat kentzen du eta erlojua berriro hasten da. Taulak bere horretan jarraitzen du bikirik gabekoa aurkitu arte edo azken bihotza galdu arte, eta orduan erantzuna erakusten da.</string>
+    <string name="tut_uo_s4_title">Puntuazioa</string>
+    <string name="tut_uo_s4_body">Bikirik gabekoa aurkitzeak puntuak ematen ditu, eta hobaria azkar aurkitzeagatik. Aurkitu lehen sakatzean %1$d segundotan %2$d puntu lortzeko; sakatze oker baten ondoren, aurkikuntza berak %3$d puntu ematen ditu.</string>
+    <string name="tut_sy_s1_title">Kopiatu eredua</string>
+    <string name="tut_sy_s1_body">Ezkerreko saretak eredu bat erakusten du. Sakatu eskuineko saretako laukiak lauki berak betetzeko. Sakatu berriro betetako lauki bat hustu egiteko.</string>
+    <string name="tut_sy_s2_title">Ispilu-erronkak</string>
+    <string name="tut_sy_s2_body">🪞 ispilu ikurra agertzen denean, marraztu eredua iraulita. ↔ ikurrak ezkerretik eskuinera iraultzen du eta ↕ ikurrak goitik behera. Errazean, ispiluek beti ezkerretik eskuinera iraultzen dute.</string>
+    <string name="tut_sy_s3_title">Kopurua bat datorrenean egiaztatzen da</string>
+    <string name="tut_sy_s3_body">Kontagailuak erakusten du zenbat lauki bete dituzun eta ereduak zenbat dituen, eta zure erantzuna bat datozen unean egiaztatzen da. Erronka bakoitza %1$d bider %1$d sareta bat da %2$d segundorekin, eta %3$d bihotz dituzu. Erantzun oker batek bihotz bat kentzen du eta zure bolada amaitzen du, eta erronka denbora amaitzean bukatzen da.</string>
+    <string name="tut_sy_s4_title">Puntuazioa</string>
+    <string name="tut_sy_s4_body">Erantzun zuzen batek puntuak ematen ditu, gehiago sareta handiagoetan eta boladarekin, gehi hobaria azkar erantzuteagatik. Zure lehen erronkan %1$d segundotan emandako erantzun zuzenak %2$d puntu ematen ditu.</string>
 </resources>

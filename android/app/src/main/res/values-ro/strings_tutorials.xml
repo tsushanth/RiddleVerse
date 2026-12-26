@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Primești %1$d piese odată, iar altele noi după ce le-ai pus pe toate. Jocul este pierdut când nicio piesă nu încape sau piesele se termină, așa că ține tabla ordonată. Anulează retrage o mutare, Repornește începe din nou, iar Indiciul conturează un loc bun.</string>
     <string name="tut_pp_s4_title">Scor</string>
     <string name="tut_pp_s4_body">Fiecare piesă aduce atâtea puncte câte pătrate are, iar liniile pe care le curăță adaugă %1$d pentru una, %2$d pentru două deodată și %3$d pentru trei. Scorul tău final este %4$d plus jumătate din acesta, plus %5$d pentru fiecare piesă rămasă. Ușor cu %6$d puncte și %7$d piese rămase aduce %8$d.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Găsește intrusul</string>
+    <string name="tut_uo_s1_body">Fiecare obiect de pe tablă, în afară de unul, are o pereche: aceeași formă în aceeași culoare. Atinge singurul obiect care nu are pereche.</string>
+    <string name="tut_uo_s2_title">Forma și culoarea împreună</string>
+    <string name="tut_uo_s2_body">Intrusul poate avea aceeași formă ca unele obiecte și aceeași culoare ca altele. Aici sunt și alte triunghiuri și alte obiecte albastre, dar un singur triunghi albastru, deci pe acela trebuie să-l atingi.</string>
+    <string name="tut_uo_s3_title">Inimi și cronometru</string>
+    <string name="tut_uo_s3_body">Fiecare tablă are %1$d obiecte, %2$d secunde pe cronometru și %3$d inimi. O atingere greșită costă o inimă și marchează acel obiect, iar tu continui să cauți. Dacă se termină timpul, și asta costă o inimă, iar cronometrul pornește din nou. Tabla rămâne până găsești intrusul sau pierzi ultima inimă, apoi se arată răspunsul.</string>
+    <string name="tut_uo_s4_title">Scor</string>
+    <string name="tut_uo_s4_body">Găsirea intrusului aduce puncte, cu un bonus dacă îl găsești repede. Găsește-l din prima atingere în %1$d secunde pentru %2$d puncte; după o atingere greșită, aceeași găsire aduce %3$d.</string>
+    <string name="tut_sy_s1_title">Copiază modelul</string>
+    <string name="tut_sy_s1_body">Grila din stânga arată un model. Atinge pătratele din grila din dreapta ca să completezi aceleași pătrate. Atinge din nou un pătrat completat ca să-l golești.</string>
+    <string name="tut_sy_s2_title">Runde cu oglindă</string>
+    <string name="tut_sy_s2_body">Când apare semnul de oglindă 🪞, desenează modelul răsturnat. ↔ îl întoarce de la stânga la dreapta, iar ↕ de sus în jos. La Ușor, oglinda întoarce mereu de la stânga la dreapta.</string>
+    <string name="tut_sy_s3_title">Verificat când numărul se potrivește</string>
+    <string name="tut_sy_s3_body">Contorul arată câte pătrate ai completat și câte are modelul, iar răspunsul tău este verificat imediat ce cele două se potrivesc. O rundă este o grilă de %1$d pe %1$d cu %2$d secunde, iar tu ai %3$d inimi. Un răspuns greșit costă o inimă și îți încheie seria, iar runda se termină când expiră timpul.</string>
+    <string name="tut_sy_s4_title">Scor</string>
+    <string name="tut_sy_s4_body">Un răspuns corect aduce puncte, mai multe pe grile mai mari și cu o serie, plus un bonus pentru răspuns rapid. Un răspuns corect în %1$d secunde în prima rundă aduce %2$d.</string>
 </resources>

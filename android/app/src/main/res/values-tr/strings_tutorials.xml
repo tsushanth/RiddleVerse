@@ -270,4 +270,21 @@
     <string name="tut_pp_s3_body">Aynı anda %1$d parça alırsın; hepsi yerleştirilince yenileri gelir. Hiçbir parça sığmazsa ya da parçalar biterse oyun kaybedilir, bu yüzden tahtayı düzenli tut. Geri Al bir hamleyi geri alır, Yeniden Başlat baştan başlatır, İpucu iyi bir yeri çizgiyle gösterir.</string>
     <string name="tut_pp_s4_title">Puan</string>
     <string name="tut_pp_s4_body">Her parça kapladığı kare kadar puan getirir; temizlediği çizgiler bir çizgi için %1$d, aynı anda iki çizgi için %2$d, üç çizgi için %3$d ekler. Son puanın %4$d artı bunun yarısı, artı kalan her parça için %5$d olur. Kolay modda %6$d puan ve %7$d kalan parça %8$d puan getirir.</string>
+    <!-- Batch 6 step tutorials -->
+    <string name="tut_uo_s1_title">Farklı olanı bul</string>
+    <string name="tut_uo_s1_body">Tahtadaki nesnelerin biri hariç hepsinin bir eşi var: aynı şekil, aynı renk. Eşi olmayan tek nesneye dokun.</string>
+    <string name="tut_uo_s2_title">Şekil ve renk birlikte</string>
+    <string name="tut_uo_s2_body">Farklı olan nesne şeklini bazı nesnelerle, rengini de başkalarıyla paylaşabilir. Burada başka üçgenler ve başka mavi nesneler var, ama yalnızca bir mavi üçgen var; dokunman gereken o.</string>
+    <string name="tut_uo_s3_title">Kalpler ve saat</string>
+    <string name="tut_uo_s3_body">Her tahtada %1$d nesne, saatte %2$d saniye ve %3$d kalp vardır. Yanlış dokunuş bir kalbe mal olur ve o nesneyi işaretler, sen de aramaya devam edersin. Süre biterse bu da bir kalbe mal olur ve saat yeniden başlar. Tahta, farklı olanı bulana ya da son kalbini kaybedene kadar kalır, sonra cevap gösterilir.</string>
+    <string name="tut_uo_s4_title">Puan</string>
+    <string name="tut_uo_s4_body">Farklı olanı bulmak puan kazandırır, hızlı bulursan bonus da alırsın. İlk dokunuşunda %1$d saniyede bulursan %2$d puan; bir yanlış dokunuştan sonra aynı bulma %3$d puan getirir.</string>
+    <string name="tut_sy_s1_title">Deseni kopyala</string>
+    <string name="tut_sy_s1_body">Soldaki tablo bir desen gösterir. Aynı kareleri doldurmak için sağdaki tablodaki karelere dokun. Dolu bir kareyi temizlemek için ona tekrar dokun.</string>
+    <string name="tut_sy_s2_title">Ayna turları</string>
+    <string name="tut_sy_s2_body">🪞 ayna işareti görünürse deseni ters çevrilmiş olarak çiz. ↔ soldan sağa, ↕ yukarıdan aşağıya çevirir. Kolay modda aynalar her zaman soldan sağa çevirir.</string>
+    <string name="tut_sy_s3_title">Sayı eşleşince kontrol</string>
+    <string name="tut_sy_s3_body">Sayaç kaç kare doldurduğunu ve desende kaç kare olduğunu gösterir; sayılar eşleştiği anda cevabın kontrol edilir. Bir tur %2$d saniyelik %1$d x %1$d bir tablodur ve %3$d kalbin vardır. Yanlış cevap bir kalbe mal olur ve serini bitirir; süre dolunca tur sona erer.</string>
+    <string name="tut_sy_s4_title">Puan</string>
+    <string name="tut_sy_s4_body">Doğru cevap puan kazandırır; büyük tablolarda ve seriyle daha fazla, hızlı cevaba da bonus. İlk turunda %1$d saniyede verilen doğru cevap %2$d puan getirir.</string>
 </resources>
