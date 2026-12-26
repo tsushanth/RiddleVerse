@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">找出落單的那個</string>
     <string name="tut_uo_s1_body">除了一件之外，棋盤上每件物件都有一件配對：形狀相同，顏色也相同。點按那件沒有配對的物件。</string>
     <string name="tut_uo_s2_title">形狀和顏色一起看</string>
-    <string name="tut_uo_s2_body">落單的物件可能和某些物件形狀相同，又和另一些物件顏色相同。這裡有其他三角形，也有其他藍色物件，但藍色三角形只有一個，所以要點按的就是它。</string>
+    <string name="tut_uo_s2_body">落單的物件可能和某些物件形狀相同，又和另一些物件顏色相同。這裡有其他四分之一圓，也有其他藍色物件，但藍色四分之一圓只有一個，所以要點按的就是它。</string>
     <string name="tut_uo_s3_title">心與時鐘</string>
     <string name="tut_uo_s3_body">每個棋盤有 %1$d 件物件、%2$d 秒時間和 %3$d 顆心。點錯會失去一顆心並標記該物件，你可以繼續尋找。時間用完也會失去一顆心，然後時鐘重新開始。棋盤會一直保留，直到你找到落單的物件或失去最後一顆心，之後會顯示答案。</string>
     <string name="tut_uo_s4_title">得分</string>

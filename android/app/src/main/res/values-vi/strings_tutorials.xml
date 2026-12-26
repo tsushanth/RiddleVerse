@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Tìm vật khác biệt</string>
     <string name="tut_uo_s1_body">Mọi vật trên bàn chơi, trừ một vật, đều có một vật giống hệt: cùng hình dạng và cùng màu. Hãy chạm vào vật duy nhất không có cặp.</string>
     <string name="tut_uo_s2_title">Hình dạng và màu cùng lúc</string>
-    <string name="tut_uo_s2_body">Vật khác biệt có thể cùng hình dạng với một số vật và cùng màu với một số vật khác. Ở đây có những hình tam giác khác và những vật màu xanh dương khác, nhưng chỉ có một hình tam giác xanh dương, nên đó là vật cần chạm.</string>
+    <string name="tut_uo_s2_body">Vật khác biệt có thể cùng hình dạng với một số vật và cùng màu với một số vật khác. Ở đây có những hình một phần tư hình tròn khác và những vật màu xanh dương khác, nhưng chỉ có một hình một phần tư hình tròn xanh dương, nên đó là vật cần chạm.</string>
     <string name="tut_uo_s3_title">Trái tim và đồng hồ</string>
     <string name="tut_uo_s3_body">Mỗi bàn chơi có %1$d vật, %2$d giây trên đồng hồ và %3$d trái tim. Chạm sai mất một trái tim và vật đó bị đánh dấu, rồi bạn tiếp tục tìm. Nếu hết giờ, bạn cũng mất một trái tim và đồng hồ chạy lại từ đầu. Bàn chơi giữ nguyên cho đến khi bạn tìm ra vật khác biệt hoặc mất trái tim cuối cùng, rồi đáp án được hiển thị.</string>
     <string name="tut_uo_s4_title">Điểm</string>

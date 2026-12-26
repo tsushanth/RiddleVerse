@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">找出落單的那一個</string>
     <string name="tut_uo_s1_body">盤面上除了一個物件之外，每個物件都有一個雙胞胎：形狀相同、顏色也相同。點一下那個沒有雙胞胎的物件。</string>
     <string name="tut_uo_s2_title">形狀和顏色要一起看</string>
-    <string name="tut_uo_s2_body">落單的物件可能和某些物件形狀相同，又和其他物件顏色相同。這裡還有其他三角形和其他藍色物件，但藍色三角形只有一個，所以要點的就是它。</string>
+    <string name="tut_uo_s2_body">落單的物件可能和某些物件形狀相同，又和其他物件顏色相同。這裡還有其他四分之一圓和其他藍色物件，但藍色四分之一圓只有一個，所以要點的就是它。</string>
     <string name="tut_uo_s3_title">愛心與時鐘</string>
     <string name="tut_uo_s3_body">每個盤面有 %1$d 個物件、時鐘上有 %2$d 秒，以及 %3$d 顆愛心。點錯會扣一顆愛心並標記那個物件，你可以繼續找。時間用完也會扣一顆愛心，時鐘會重新開始。盤面會一直保留，直到你找到落單的物件或失去最後一顆愛心，然後會顯示答案。</string>
     <string name="tut_uo_s4_title">分數</string>

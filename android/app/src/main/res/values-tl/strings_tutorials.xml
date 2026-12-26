@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Hanapin ang naiiba</string>
     <string name="tut_uo_s1_body">Bawat bagay sa board maliban sa isa ay may kakambal: parehong hugis at parehong kulay. I-tap ang nag-iisang bagay na walang kakambal.</string>
     <string name="tut_uo_s2_title">Hugis at kulay nang sabay</string>
-    <string name="tut_uo_s2_body">Ang naiiba ay maaaring kahugis ng ilang bagay at kakulay ng iba. Dito may ibang mga tatsulok at ibang asul na bagay, pero iisa lang ang asul na tatsulok, kaya iyon ang dapat i-tap.</string>
+    <string name="tut_uo_s2_body">Ang naiiba ay maaaring kahugis ng ilang bagay at kakulay ng iba. Dito may ibang mga kapat na bilog at ibang asul na bagay, pero iisa lang ang asul na kapat na bilog, kaya iyon ang dapat i-tap.</string>
     <string name="tut_uo_s3_title">Mga puso at ang orasan</string>
     <string name="tut_uo_s3_body">Bawat board ay may %1$d bagay, %2$d segundo sa orasan at %3$d puso. Ang maling tap ay nagbabawas ng isang puso at minamarkahan ang bagay na iyon, at patuloy kang maghahanap. Kapag naubos ang oras, mababawasan ka rin ng puso at magsisimula ulit ang orasan. Mananatili ang board hanggang mahanap mo ang naiiba o mawala ang huli mong puso, at saka ipapakita ang sagot.</string>
     <string name="tut_uo_s4_title">Puntos</string>

@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Fərqlini tapın</string>
     <string name="tut_uo_s1_body">Lövhədəki obyektlərdən biri istisna olmaqla hamısının əkizi var: eyni rəngdə eyni fiqur. Əkizi olmayan yeganə obyektə toxunun.</string>
     <string name="tut_uo_s2_title">Fiqur və rəng birlikdə</string>
-    <string name="tut_uo_s2_body">Fərqli obyektin fiquru bəzi obyektlərlə, rəngi isə başqaları ilə eyni ola bilər. Burada başqa üçbucaqlar və başqa mavi obyektlər var, amma yalnız bir mavi üçbucaq var, ona görə toxunmalı olduğunuz odur.</string>
+    <string name="tut_uo_s2_body">Fərqli obyektin fiquru bəzi obyektlərlə, rəngi isə başqaları ilə eyni ola bilər. Burada başqa dörddəbir dairələr və başqa mavi obyektlər var, amma yalnız bir mavi dörddəbir dairə var, ona görə toxunmalı olduğunuz odur.</string>
     <string name="tut_uo_s3_title">Ürəklər və saat</string>
     <string name="tut_uo_s3_body">Hər lövhədə %1$d obyekt, saatda %2$d saniyə və %3$d ürək var. Yanlış toxunuş bir ürəyə başa gəlir və həmin obyekti işarələyir, siz isə axtarmağa davam edirsiniz. Vaxt bitsə, bu da bir ürəyə başa gəlir və saat yenidən başlayır. Lövhə siz fərqlini tapana və ya son ürəyinizi itirənə qədər qalır, sonra cavab göstərilir.</string>
     <string name="tut_uo_s4_title">Xal</string>

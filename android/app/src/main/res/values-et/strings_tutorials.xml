@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Leia paarita ese</string>
     <string name="tut_uo_s1_body">Igal laual oleval esemel peale ühe on kaksik: sama kuju samas värvis. Puuduta seda üht eset, millel kaksikut pole.</string>
     <string name="tut_uo_s2_title">Kuju ja värv koos</string>
-    <string name="tut_uo_s2_body">Paarita esemel võib olla sama kuju kui mõnel esemel ja sama värv kui mõnel teisel. Siin on teisi kolmnurki ja teisi siniseid esemeid, aga ainult üks sinine kolmnurk, nii et just seda tulebki puudutada.</string>
+    <string name="tut_uo_s2_body">Paarita esemel võib olla sama kuju kui mõnel esemel ja sama värv kui mõnel teisel. Siin on teisi veerandringe ja teisi siniseid esemeid, aga ainult üks sinine veerandring, nii et just seda tulebki puudutada.</string>
     <string name="tut_uo_s3_title">Südamed ja kell</string>
     <string name="tut_uo_s3_body">Igal laual on %1$d eset, kellal %2$d sekundit ja sul %3$d südant. Vale puudutus maksab ühe südame ja märgib selle eseme ning sa otsid edasi. Kui aeg saab otsa, maksab see samuti ühe südame ja kell hakkab uuesti käima. Laud jääb alles, kuni leiad paarita eseme või kaotad viimase südame, ja siis näidatakse vastust.</string>
     <string name="tut_uo_s4_title">Skoor</string>

@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Ache o diferente</string>
     <string name="tut_uo_s1_body">Todo objeto no tabuleiro, menos um, tem um par: a mesma forma na mesma cor. Toque no único objeto que não tem par.</string>
     <string name="tut_uo_s2_title">Forma e cor juntas</string>
-    <string name="tut_uo_s2_body">O diferente pode ter a mesma forma de alguns objetos e a mesma cor de outros. Aqui há outros triângulos e outros objetos azuis, mas só um triângulo azul, então é nele que você deve tocar.</string>
+    <string name="tut_uo_s2_body">O diferente pode ter a mesma forma de alguns objetos e a mesma cor de outros. Aqui há outros quartos de círculo e outros objetos azuis, mas só um quarto de círculo azul, então é nele que você deve tocar.</string>
     <string name="tut_uo_s3_title">Corações e relógio</string>
     <string name="tut_uo_s3_body">Cada tabuleiro tem %1$d objetos, %2$d segundos no relógio e %3$d corações. Um toque errado custa um coração e marca aquele objeto, e você continua procurando. Se o tempo acabar, isso também custa um coração e o relógio recomeça. O tabuleiro fica até você achar o diferente ou perder seu último coração, e então a resposta é mostrada.</string>
     <string name="tut_uo_s4_title">Pontuação</string>

@@ -23,6 +23,20 @@ class Batch6TutorialTest {
     private val main: File = listOf("src/main", "android/app/src/main").map { File(it) }.first { it.isDirectory }
     private val types = listOf("uniqueobject", "symmetry")
 
+    @Test fun uniqueObjectTextCallsTheQuarterRoundShapeAQuarterCircleInEveryLocale() {
+        val res = File(main, "res")
+        val files = res.listFiles()!!.filter { it.name.startsWith("values") }.map { File(it, "strings_tutorials.xml") }.filter { it.isFile }
+        assertEquals(68, files.size)
+        val en = Regex("<string name=\"tut_uo_s2_body\">(.*?)</string>").find(File(res, "values/strings_tutorials.xml").readText())!!.groupValues[1]
+        assertTrue(en, en.contains("quarter circle") && !en.contains("triangle", ignoreCase = true))
+        // Every locale's step 2 was changed with the English one (none may still be the old triangle text).
+        val triangle = listOf("triang", "Dreieck", "driehoek", "trekant", "triangel", "трикут", "треуголь", "трохвуголь", "三角", "삼각", "segitiga", "segi tiga", "üçgen", "üçbucaq", "trójkąt", "trojúhel", "trojuhol", "trikotnik", "trokut", "троуг", "trougl", "τρίγων", "kolmi", "kolmnur", "háromszög", "triunghi", "trijstūr", "trikamp", "მკუთხ", "եռանկյուն", "ত্রিভুজ", "त्रिकोण", "ત્રિકોણ", "ਤਿਕੋਣ", "ತ್ರಿಕೋನ", "ത്രികോണ", "முக்கோண", "త్రిభుజ", "ත්‍රිකෝණ", "สามเหลี่ยม", "tatsulok", "pembetatu", "مثلث", "تکون", "משולש", "трикотник", "триаголн", "триъгълн", "үшбұрыш", "гурвалжин", "þríhyrn", "trekënd", "tam giác")
+        for (f in files) {
+            val body = Regex("<string name=\"tut_uo_s2_body\">(.*?)</string>").find(f.readText())!!.groupValues[1]
+            triangle.forEach { assertFalse("${f.parentFile.name}: $body", body.contains(it, ignoreCase = true)) }
+        }
+    }
+
     @Test fun everyBatch6GameHasAStepTutorialAndOneHelpEntry() {
         for (t in types) {
             assertTrue(t, StepTutorialKeys.has(t))
@@ -89,6 +103,7 @@ class Batch6TutorialTest {
         assertEquals(o.objects, o.BOARD.size)
         assertTrue(o.BOARD.all { it.shape < o.shapeNames.size && it.color < o.colorNames.size })
         assertEquals(5, o.ODD)
+        // The game's "triangle" key is drawn as a quarter circle (one big rounded corner), so the text says quarter circle.
         assertEquals("triangle", o.shapeNames[o.BOARD[o.ODD].shape.toString()])
         assertEquals("blue", o.colorNames[o.BOARD[o.ODD].color.toString()])
         assertTrue(o.BOARD.indices.any { it != o.ODD && o.BOARD[it].shape == o.BOARD[o.ODD].shape })

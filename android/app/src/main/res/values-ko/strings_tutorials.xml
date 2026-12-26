@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">짝이 없는 하나를 찾아요</string>
     <string name="tut_uo_s1_body">보드 위의 물건은 하나만 빼고 모두 짝이 있어요. 짝은 모양과 색이 같은 물건이에요. 짝이 없는 물건 하나를 탭하세요.</string>
     <string name="tut_uo_s2_title">모양과 색을 함께 봐요</string>
-    <string name="tut_uo_s2_body">짝이 없는 물건은 어떤 물건과는 모양이, 다른 물건과는 색이 같을 수 있어요. 여기에는 다른 삼각형도 있고 다른 파란 물건도 있지만, 파란 삼각형은 하나뿐이라서 그것을 탭하면 돼요.</string>
+    <string name="tut_uo_s2_body">짝이 없는 물건은 어떤 물건과는 모양이, 다른 물건과는 색이 같을 수 있어요. 여기에는 다른 사분원도 있고 다른 파란 물건도 있지만, 파란 사분원은 하나뿐이라서 그것을 탭하면 돼요.</string>
     <string name="tut_uo_s3_title">하트와 시계</string>
     <string name="tut_uo_s3_body">보드마다 물건 %1$d개, 제한 시간 %2$d초, 하트 %3$d개가 주어져요. 잘못 탭하면 하트 하나를 잃고 그 물건에 표시가 되며, 계속 찾으면 돼요. 시간이 다 되면 그때도 하트 하나를 잃고 시계가 다시 시작돼요. 보드는 짝이 없는 물건을 찾거나 마지막 하트를 잃을 때까지 그대로이고, 그 뒤에 정답이 표시돼요.</string>
     <string name="tut_uo_s4_title">점수</string>

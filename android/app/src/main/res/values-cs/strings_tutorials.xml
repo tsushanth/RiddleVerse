@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Najdi ten jiný</string>
     <string name="tut_uo_s1_body">Každý předmět na ploše kromě jednoho má dvojče: stejný tvar ve stejné barvě. Klepni na jediný předmět, který dvojče nemá.</string>
     <string name="tut_uo_s2_title">Tvar a barva dohromady</string>
-    <string name="tut_uo_s2_body">Ten jiný předmět může mít stejný tvar jako některé předměty a stejnou barvu jako jiné. Tady jsou další trojúhelníky i další modré předměty, ale jen jeden modrý trojúhelník, takže klepni právě na něj.</string>
+    <string name="tut_uo_s2_body">Ten jiný předmět může mít stejný tvar jako některé předměty a stejnou barvu jako jiné. Tady jsou další čtvrtkruhy i další modré předměty, ale jen jeden modrý čtvrtkruh, takže klepni právě na něj.</string>
     <string name="tut_uo_s3_title">Srdce a hodiny</string>
     <string name="tut_uo_s3_body">Každá plocha má %1$d předmětů, %2$d sekund na hodinách a %3$d srdcí. Špatné klepnutí stojí jedno srdce a označí ten předmět, a ty hledáš dál. Když vyprší čas, stojí to také srdce a hodiny se spustí znovu. Plocha zůstane, dokud nenajdeš ten jiný předmět nebo neztratíš poslední srdce, a pak se ukáže odpověď.</string>
     <string name="tut_uo_s4_title">Skóre</string>

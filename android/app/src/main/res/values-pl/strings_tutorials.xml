@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Znajdź ten bez pary</string>
     <string name="tut_uo_s1_body">Każdy obiekt na planszy oprócz jednego ma swoją parę: ten sam kształt w tym samym kolorze. Dotknij jedynego obiektu, który nie ma pary.</string>
     <string name="tut_uo_s2_title">Kształt i kolor razem</string>
-    <string name="tut_uo_s2_body">Obiekt bez pary może mieć ten sam kształt co niektóre obiekty, a ten sam kolor co inne. Tutaj są inne trójkąty i inne niebieskie obiekty, ale tylko jeden niebieski trójkąt, więc to jego trzeba dotknąć.</string>
+    <string name="tut_uo_s2_body">Obiekt bez pary może mieć ten sam kształt co niektóre obiekty, a ten sam kolor co inne. Tutaj są inne ćwiartki koła i inne niebieskie obiekty, ale tylko jedna niebieska ćwiartka koła, więc to ją trzeba dotknąć.</string>
     <string name="tut_uo_s3_title">Serca i zegar</string>
     <string name="tut_uo_s3_body">Każda plansza ma %1$d obiektów, %2$d sekund na zegarze i %3$d serc. Złe dotknięcie kosztuje serce i oznacza ten obiekt, a ty szukasz dalej. Jeśli skończy się czas, to też kosztuje serce, a zegar rusza od nowa. Plansza zostaje, dopóki nie znajdziesz obiektu bez pary lub nie stracisz ostatniego serca, a wtedy pokazywana jest odpowiedź.</string>
     <string name="tut_uo_s4_title">Wynik</string>

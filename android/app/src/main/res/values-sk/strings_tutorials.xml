@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Nájdite ten bez páru</string>
     <string name="tut_uo_s1_body">Každý objekt na ploche okrem jedného má svoje dvojča: rovnaký tvar v rovnakej farbe. Ťuknite na jediný objekt, ktorý dvojča nemá.</string>
     <string name="tut_uo_s2_title">Tvar a farba spolu</string>
-    <string name="tut_uo_s2_body">Objekt bez páru môže mať rovnaký tvar ako niektoré objekty a rovnakú farbu ako iné. Tu sú aj iné trojuholníky a iné modré objekty, ale len jeden modrý trojuholník, takže ťuknite práve naň.</string>
+    <string name="tut_uo_s2_body">Objekt bez páru môže mať rovnaký tvar ako niektoré objekty a rovnakú farbu ako iné. Tu sú aj iné štvrťkruhy a iné modré objekty, ale len jeden modrý štvrťkruh, takže ťuknite práve naň.</string>
     <string name="tut_uo_s3_title">Srdcia a hodiny</string>
     <string name="tut_uo_s3_body">Každá plocha má %1$d objektov, %2$d sekúnd na hodinách a %3$d srdcí. Zlé ťuknutie stojí srdce a označí daný objekt a vy hľadáte ďalej. Ak vyprší čas, aj to stojí srdce a hodiny sa spustia znova. Plocha zostane, kým nenájdete objekt bez páru alebo nestratíte posledné srdce, a potom sa zobrazí odpoveď.</string>
     <string name="tut_uo_s4_title">Skóre</string>

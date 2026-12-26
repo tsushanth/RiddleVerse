@@ -40,15 +40,18 @@ object Batch6Tutorials {
         val shapeNames get() = generated.shapeMappings
         val colorNames get() = generated.colorMappings
 
-        /** shape 0 circle, 1 square, 2 triangle, 3 diamond; colour 0 red, 1 blue, 2 yellow, 3 green. */
+        /**
+         * shape 0 circle, 1 square, 2 "triangle" (drawn as a quarter circle: one big rounded corner), 3 diamond;
+         * colour 0 red, 1 blue, 2 yellow, 3 green.
+         */
         val BOARD = listOf(
             UniqueObject(0, 1), UniqueObject(2, 0), UniqueObject(1, 2),
             UniqueObject(3, 3), UniqueObject(1, 2), UniqueObject(2, 1),
             UniqueObject(2, 0), UniqueObject(3, 3), UniqueObject(0, 1),
         )
-        /** The blue triangle: there are other triangles and other blue objects, but no other blue triangle. */
+        /** The blue quarter circle: there are other quarter circles and other blue objects, but no other blue one. */
         val ODD get() = uniqueObjectCorrectIndex(BOARD)!!
-        /** A red triangle: the wrong pick shown in step 3. */
+        /** A red quarter circle: the wrong pick shown in step 3. */
         const val DECOY = 1
         fun start() = UniqueObjectRound.start(ODD, hearts)
         fun afterMiss() = start().pick(DECOY).first

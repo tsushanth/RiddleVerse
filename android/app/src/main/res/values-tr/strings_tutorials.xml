@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Farklı olanı bul</string>
     <string name="tut_uo_s1_body">Tahtadaki nesnelerin biri hariç hepsinin bir eşi var: aynı şekil, aynı renk. Eşi olmayan tek nesneye dokun.</string>
     <string name="tut_uo_s2_title">Şekil ve renk birlikte</string>
-    <string name="tut_uo_s2_body">Farklı olan nesne şeklini bazı nesnelerle, rengini de başkalarıyla paylaşabilir. Burada başka üçgenler ve başka mavi nesneler var, ama yalnızca bir mavi üçgen var; dokunman gereken o.</string>
+    <string name="tut_uo_s2_body">Farklı olan nesne şeklini bazı nesnelerle, rengini de başkalarıyla paylaşabilir. Burada başka çeyrek daireler ve başka mavi nesneler var, ama yalnızca bir mavi çeyrek daire var; dokunman gereken o.</string>
     <string name="tut_uo_s3_title">Kalpler ve saat</string>
     <string name="tut_uo_s3_body">Her tahtada %1$d nesne, saatte %2$d saniye ve %3$d kalp vardır. Yanlış dokunuş bir kalbe mal olur ve o nesneyi işaretler, sen de aramaya devam edersin. Süre biterse bu da bir kalbe mal olur ve saat yeniden başlar. Tahta, farklı olanı bulana ya da son kalbini kaybedene kadar kalır, sonra cevap gösterilir.</string>
     <string name="tut_uo_s4_title">Puan</string>

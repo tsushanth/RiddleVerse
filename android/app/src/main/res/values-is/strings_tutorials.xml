@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Finndu þann sem sker sig úr</string>
     <string name="tut_uo_s1_body">Allir hlutir á borðinu nema einn eiga sér tvífara: sömu lögun í sama lit. Ýttu á eina hlutinn sem á engan tvífara.</string>
     <string name="tut_uo_s2_title">Lögun og litur saman</string>
-    <string name="tut_uo_s2_body">Hluturinn sem sker sig úr getur haft sömu lögun og sumir hlutir og sama lit og aðrir. Hér eru aðrir þríhyrningar og aðrir bláir hlutir, en aðeins einn blár þríhyrningur, svo það er hann sem þú ýtir á.</string>
+    <string name="tut_uo_s2_body">Hluturinn sem sker sig úr getur haft sömu lögun og sumir hlutir og sama lit og aðrir. Hér eru aðrir fjórðungshringir og aðrir bláir hlutir, en aðeins einn blár fjórðungshringur, svo það er hann sem þú ýtir á.</string>
     <string name="tut_uo_s3_title">Hjörtu og klukkan</string>
     <string name="tut_uo_s3_body">Hvert borð hefur %1$d hluti, %2$d sekúndur á klukkunni og %3$d hjörtu. Röng ýting kostar hjarta og merkir hlutinn, og þú heldur áfram að leita. Ef tíminn rennur út kostar það líka hjarta og klukkan byrjar aftur. Borðið helst þar til þú finnur þann sem sker sig úr eða missir síðasta hjartað, og þá er svarið sýnt.</string>
     <string name="tut_uo_s4_title">Stig</string>

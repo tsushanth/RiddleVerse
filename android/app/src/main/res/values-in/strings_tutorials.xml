@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Temukan yang beda sendiri</string>
     <string name="tut_uo_s1_body">Setiap benda di papan kecuali satu punya kembaran: bentuk yang sama dengan warna yang sama. Ketuk satu-satunya benda yang tidak punya kembaran.</string>
     <string name="tut_uo_s2_title">Bentuk dan warna sekaligus</string>
-    <string name="tut_uo_s2_body">Benda yang beda sendiri bisa punya bentuk yang sama dengan beberapa benda dan warna yang sama dengan benda lain. Di sini ada segitiga lain dan benda biru lain, tetapi hanya ada satu segitiga biru, jadi itulah yang harus diketuk.</string>
+    <string name="tut_uo_s2_body">Benda yang beda sendiri bisa punya bentuk yang sama dengan beberapa benda dan warna yang sama dengan benda lain. Di sini ada bentuk seperempat lingkaran lain dan benda biru lain, tetapi hanya ada satu seperempat lingkaran biru, jadi itulah yang harus diketuk.</string>
     <string name="tut_uo_s3_title">Hati dan jam</string>
     <string name="tut_uo_s3_body">Setiap papan punya %1$d benda, %2$d detik di jam, dan %3$d hati. Ketukan salah mengurangi satu hati dan menandai benda itu, lalu kamu terus mencari. Jika waktu habis, itu juga mengurangi satu hati dan jam dimulai lagi. Papan tetap ada sampai kamu menemukan yang beda sendiri atau kehilangan hati terakhirmu, lalu jawabannya ditampilkan.</string>
     <string name="tut_uo_s4_title">Skor</string>

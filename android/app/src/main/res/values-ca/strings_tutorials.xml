@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Troba l\'intrús</string>
     <string name="tut_uo_s1_body">Tots els objectes del tauler excepte un tenen un bessó: la mateixa forma del mateix color. Toca l\'únic objecte que no té bessó.</string>
     <string name="tut_uo_s2_title">Forma i color alhora</string>
-    <string name="tut_uo_s2_body">L\'intrús pot compartir la forma amb alguns objectes i el color amb d\'altres. Aquí hi ha altres triangles i altres objectes blaus, però només un triangle blau, així que aquest és el que has de tocar.</string>
+    <string name="tut_uo_s2_body">L\'intrús pot compartir la forma amb alguns objectes i el color amb d\'altres. Aquí hi ha altres quarts de cercle i altres objectes blaus, però només un quart de cercle blau, així que aquest és el que has de tocar.</string>
     <string name="tut_uo_s3_title">Cors i rellotge</string>
     <string name="tut_uo_s3_body">Cada tauler té %1$d objectes, %2$d segons al rellotge i %3$d cors. Un toc erroni costa un cor i marca aquell objecte, i continues buscant. Si s\'acaba el temps, també costa un cor i el rellotge torna a començar. El tauler es manté fins que trobes l\'intrús o perds l\'últim cor, i llavors es mostra la resposta.</string>
     <string name="tut_uo_s4_title">Puntuació</string>

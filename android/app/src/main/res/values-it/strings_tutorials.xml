@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Trova l\'intruso</string>
     <string name="tut_uo_s1_body">Ogni oggetto sul tabellone tranne uno ha un gemello: stessa forma e stesso colore. Tocca l\'unico oggetto senza gemello.</string>
     <string name="tut_uo_s2_title">Forma e colore insieme</string>
-    <string name="tut_uo_s2_body">L\'intruso può avere la stessa forma di alcuni oggetti e lo stesso colore di altri. Qui ci sono altri triangoli e altri oggetti blu, ma un solo triangolo blu, quindi è quello da toccare.</string>
+    <string name="tut_uo_s2_body">L\'intruso può avere la stessa forma di alcuni oggetti e lo stesso colore di altri. Qui ci sono altri quarti di cerchio e altri oggetti blu, ma un solo quarto di cerchio blu, quindi è quello da toccare.</string>
     <string name="tut_uo_s3_title">Cuori e orologio</string>
     <string name="tut_uo_s3_body">Ogni tabellone ha %1$d oggetti, %2$d secondi sull\'orologio e %3$d cuori. Un tocco sbagliato costa un cuore e segna quell\'oggetto, e continui a cercare. Se il tempo scade, anche questo costa un cuore e l\'orologio riparte. Il tabellone resta finché non trovi l\'intruso o perdi l\'ultimo cuore, e allora viene mostrata la risposta.</string>
     <string name="tut_uo_s4_title">Punteggio</string>

@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Cari yang berbeza</string>
     <string name="tut_uo_s1_body">Setiap objek di papan kecuali satu mempunyai pasangan: bentuk yang sama dengan warna yang sama. Ketik satu objek yang tiada pasangan.</string>
     <string name="tut_uo_s2_title">Bentuk dan warna bersama</string>
-    <string name="tut_uo_s2_body">Objek yang berbeza itu boleh berkongsi bentuk dengan sesetengah objek dan warna dengan objek lain. Di sini ada segi tiga lain dan objek biru lain, tetapi hanya satu segi tiga biru, jadi itulah yang perlu diketik.</string>
+    <string name="tut_uo_s2_body">Objek yang berbeza itu boleh berkongsi bentuk dengan sesetengah objek dan warna dengan objek lain. Di sini ada suku bulatan lain dan objek biru lain, tetapi hanya satu suku bulatan biru, jadi itulah yang perlu diketik.</string>
     <string name="tut_uo_s3_title">Nyawa dan jam</string>
     <string name="tut_uo_s3_body">Setiap papan ada %1$d objek, %2$d saat pada jam dan %3$d nyawa. Ketikan yang salah menelan satu nyawa dan menandakan objek itu, dan anda terus mencari. Jika masa habis, itu juga menelan satu nyawa dan jam bermula semula. Papan kekal sehingga anda menemui objek yang berbeza atau kehilangan nyawa terakhir, dan kemudian jawapan ditunjukkan.</string>
     <string name="tut_uo_s4_title">Skor</string>

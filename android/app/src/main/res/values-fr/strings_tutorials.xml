@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Trouve l\'intrus</string>
     <string name="tut_uo_s1_body">Tous les objets du plateau sauf un ont un jumeau : la même forme dans la même couleur. Touche le seul objet qui n\'a pas de jumeau.</string>
     <string name="tut_uo_s2_title">Forme et couleur ensemble</string>
-    <string name="tut_uo_s2_body">L\'intrus peut partager sa forme avec certains objets et sa couleur avec d\'autres. Ici, il y a d\'autres triangles et d\'autres objets bleus, mais un seul triangle bleu : c\'est donc lui qu\'il faut toucher.</string>
+    <string name="tut_uo_s2_body">L\'intrus peut partager sa forme avec certains objets et sa couleur avec d\'autres. Ici, il y a d\'autres quarts de cercle et d\'autres objets bleus, mais un seul quart de cercle bleu : c\'est donc lui qu\'il faut toucher.</string>
     <string name="tut_uo_s3_title">Cœurs et chrono</string>
     <string name="tut_uo_s3_body">Chaque plateau a %1$d objets, %2$d secondes au chrono et %3$d cœurs. Un mauvais appui coûte un cœur et marque cet objet, et tu continues à chercher. Si le chrono arrive à zéro, cela coûte aussi un cœur et le chrono repart. Le plateau reste jusqu\'à ce que tu trouves l\'intrus ou perdes ton dernier cœur, puis la réponse s\'affiche.</string>
     <string name="tut_uo_s4_title">Score</string>

@@ -274,7 +274,7 @@
     <string name="tut_uo_s1_title">Keresd a kakukktojást</string>
     <string name="tut_uo_s1_body">A táblán egy kivételével minden tárgynak van párja: ugyanolyan alakú és ugyanolyan színű. Koppints arra az egy tárgyra, amelynek nincs párja.</string>
     <string name="tut_uo_s2_title">Alak és szín együtt</string>
-    <string name="tut_uo_s2_body">A kakukktojás alakja egyezhet néhány tárgyéval, színe pedig másokéval. Itt vannak más háromszögek és más kék tárgyak is, de csak egy kék háromszög, ezért arra kell koppintani.</string>
+    <string name="tut_uo_s2_body">A kakukktojás alakja egyezhet néhány tárgyéval, színe pedig másokéval. Itt vannak más negyedkörök és más kék tárgyak is, de csak egy kék negyedkör, ezért arra kell koppintani.</string>
     <string name="tut_uo_s3_title">Szívek és az óra</string>
     <string name="tut_uo_s3_body">Minden táblán %1$d tárgy van, az órán %2$d másodperc, és %3$d szíved van. A rossz koppintás egy szívbe kerül és megjelöli azt a tárgyat, te pedig keresel tovább. Ha lejár az idő, az is egy szívbe kerül, és az óra újraindul. A tábla addig marad, amíg meg nem találod a kakukktojást vagy el nem veszíted az utolsó szívedet, és ekkor megjelenik a megoldás.</string>
     <string name="tut_uo_s4_title">Pontszám</string>

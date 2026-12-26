@@ -275,7 +275,7 @@
     <string name="tut_uo_s1_title">Aurkitu bikirik gabekoa</string>
     <string name="tut_uo_s1_body">Taulako objektu guztiek, batek izan ezik, badute biki bat: forma bera kolore berean. Sakatu bikirik ez duen objektu bakarra.</string>
     <string name="tut_uo_s2_title">Forma eta kolorea batera</string>
-    <string name="tut_uo_s2_body">Bikirik gabekoak objektu batzuekin parteka dezake forma eta beste batzuekin kolorea. Hemen beste triangelu batzuk eta beste objektu urdin batzuk daude, baina triangelu urdin bakarra, beraz hori da sakatu behar duzuna.</string>
+    <string name="tut_uo_s2_body">Bikirik gabekoak objektu batzuekin parteka dezake forma eta beste batzuekin kolorea. Hemen beste zirkulu-laurden batzuk eta beste objektu urdin batzuk daude, baina zirkulu-laurden urdin bakarra, beraz hori da sakatu behar duzuna.</string>
     <string name="tut_uo_s3_title">Bihotzak eta erlojua</string>
     <string name="tut_uo_s3_body">Taula bakoitzak %1$d objektu ditu, %2$d segundo erlojuan eta %3$d bihotz. Sakatze oker batek bihotz bat kentzen du eta objektu hori markatzen du, eta bilatzen jarraitzen duzu. Erlojua amaitzen bada, horrek ere bihotz bat kentzen du eta erlojua berriro hasten da. Taulak bere horretan jarraitzen du bikirik gabekoa aurkitu arte edo azken bihotza galdu arte, eta orduan erantzuna erakusten da.</string>
     <string name="tut_uo_s4_title">Puntuazioa</string>
