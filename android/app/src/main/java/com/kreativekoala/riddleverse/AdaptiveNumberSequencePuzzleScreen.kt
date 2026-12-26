@@ -127,6 +127,15 @@ fun AdaptiveNumberSequencePuzzleScreen(
     var showHint by remember { mutableStateOf(false) }
 
 
+    // One result per session. Time-up, out-of-hearts and the session handler all end up here; the first call reports and
+    // the rest are ignored, so an early placeholder can no longer be counted ahead of the real result.
+    val resultReport = remember { PuzzleReportOnce() }
+    fun reportResult() {
+        if (!resultReport.claim()) return
+        val result = NumberSequenceSessionResult.of(correctRounds, totalScore)
+        onGameComplete(result.isWin, result.score)
+    }
+
     // ✅ UPDATED: Performance recording function
     fun recordPerformance(isCorrect: Boolean, timeSpent: Long) {
         recordUnifiedPerformance(
@@ -255,10 +264,10 @@ fun AdaptiveNumberSequencePuzzleScreen(
                 timeLeft--
             }
             if (timeLeft == 0) {
-                // Time's up - record poor performance
+                // Time's up ends the session (there is no round limit); the rounds finished so far decide the result.
                 recordPerformance(false, currentDifficultyLevel.timeLimit * 1000L)
                 gameCompleted = true
-                onGameComplete(false, 10)
+                reportResult()
             }
         }
     }
@@ -319,7 +328,7 @@ fun AdaptiveNumberSequencePuzzleScreen(
             feedbackColor = RvError
             showFeedback = true
             delay(2000)
-            onGameComplete(false, 10)
+            reportResult()
         }
     }
 
@@ -343,7 +352,7 @@ fun AdaptiveNumberSequencePuzzleScreen(
             ),
             currentDifficulty = currentDifficultyLevel
         ) { result ->
-            onGameComplete(correctRounds > 0, totalScore)
+            reportResult()
         }
     }
 
@@ -835,4 +844,16 @@ internal fun groupEOn(fill: Color): Color {
     val contrastInk = (l + 0.05f) / (inkL + 0.05f)
     val contrastWhite = 1.05f / (l + 0.05f)
     return if (contrastInk >= contrastWhite) ink else Color.White
+}
+
+/**
+ * Number Sequence has no round limit: a session runs until time or hearts run out, and only finished rounds are counted
+ * (a round cut short by time-up never reaches correctRounds). The session is a win when at least one round was finished,
+ * scored with the points those rounds earned. Same rule the session handler always used; time-up and out-of-hearts used
+ * to report a loss with 10 points first, and the first report is the one that counts.
+ */
+internal data class NumberSequenceSessionResult(val isWin: Boolean, val score: Int) {
+    companion object {
+        fun of(correctRounds: Int, totalScore: Int) = NumberSequenceSessionResult(correctRounds > 0, totalScore)
+    }
 }
