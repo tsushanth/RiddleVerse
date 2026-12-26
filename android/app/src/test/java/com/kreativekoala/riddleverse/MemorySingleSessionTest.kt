@@ -22,7 +22,8 @@ class MemorySingleSessionTest : LayoutMatrixBase() {
     @Test @Config(qualifiers = Devices.TYPICAL_PHONE)
     fun puzzleIsGeneratedOnce_evenWhenAdaptationFires() {
         val before = SimplifiedAdaptiveMemoryGenerator.generatedCount
-        render(1f) { SimplifiedAdaptiveMemoryScreen("Easy", "2:00", 3, "1/5", {}, {}, {}) }
+        // Plenty of hearts: losing all hearts now ends the round, and this test deliberately answers wrong.
+        render(1f) { SimplifiedAdaptiveMemoryScreen("Easy", "2:00", 20, "1/5", {}, {}, {}) }
         compose.mainClock.advanceTimeBy(700); compose.waitForIdle()
         compose.onNodeWithText("START CHALLENGE").performClick()
         compose.mainClock.advanceTimeBy(3000); compose.waitForIdle()   // first symbol auto-advances after 2 s

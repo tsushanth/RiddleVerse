@@ -28,9 +28,10 @@ object CrateShiftEngine {
     private data class Cfg(val w: Int, val h: Int, val boxes: Int, val walls: Int, val minPushes: Int, val pullSteps: Int)
 
     private fun cfg(d: String) = when (d.lowercase()) {
-        "easy" -> Cfg(7, 6, 2, 3, 4, 90)
-        "hard" -> Cfg(8, 8, 4, 9, 16, 160)
-        else -> Cfg(8, 7, 3, 6, 10, 90)
+        // pullSteps = deliberate reverse pushes (see generateOrNull), not random walking steps
+        "easy" -> Cfg(7, 6, 2, 3, 4, 12)
+        "hard" -> Cfg(8, 8, 4, 6, 16, 60)   // 9 inner walls left too little room to move 4 crates far
+        else -> Cfg(8, 7, 3, 6, 10, 36)
     }
 
     /** neighbour index in direction d or -1 if outside. */
@@ -163,11 +164,26 @@ object CrateShiftEngine {
 
     // ---------- Generator ----------
 
-    fun generate(difficulty: String, seed: Long): CrateLevel {
+    private const val ATTEMPTS = 1000
+
+    fun generate(difficulty: String, seed: Long): CrateLevel = generateOrNull(difficulty, seed) ?: fallback()
+
+    /**
+     * Random level for [difficulty], or null when no attempt met the config (the caller then uses [fallback]).
+     *
+     * Boxes start on the goals and are moved away by deliberate reverse pushes ("pulls"): each pull picks a box the
+     * player can reach and drags it one cell, and runs of pulls on the same box keep going so boxes travel far.
+     * Every pull is the inverse of a legal push, so the result is solvable by construction; the forward solver then
+     * measures the push-optimal length, which must reach the difficulty's minimum.
+     * (The old generator took random walking steps and only sometimes dragged a box that happened to be behind the
+     * player, so boxes barely moved: Medium and Hard almost never reached their minimum pushes and fell back to the
+     * one-crate 6x5 level.)
+     */
+    internal fun generateOrNull(difficulty: String, seed: Long): CrateLevel? {
         val cfg = cfg(difficulty)
         val rnd = Random(seed)
-        for (attempt in 0 until 400) {
-            val w = cfg.w; val h = cfg.h
+        val w = cfg.w; val h = cfg.h
+        for (attempt in 0 until ATTEMPTS) {
             val walls = BooleanArray(w * h) { val r = it / w; val c = it % w; r == 0 || c == 0 || r == h - 1 || c == w - 1 }
             var placed = 0
             var guard = 0
@@ -179,30 +195,91 @@ object CrateShiftEngine {
             }
             val floor = (0 until w * h).filter { !walls[it] }.toMutableList()
             floor.shuffle(rnd)
-            val goalCells = floor.take(cfg.boxes)
             val goals = BooleanArray(w * h)
             val boxes = BooleanArray(w * h)
-            for (g in goalCells) { goals[g] = true; boxes[g] = true }
+            for (g in floor.take(cfg.boxes)) { goals[g] = true; boxes[g] = true }
             var player = floor.first { !boxes[it] }
-            // reverse random walk
+
+            var lastBox = -1; var lastDir = -1
             for (s in 0 until cfg.pullSteps) {
-                val d = rnd.nextInt(4)
-                val q = step(w, h, player, d)
-                if (q < 0 || walls[q] || boxes[q]) continue
-                val behind = step(w, h, player, (d + 2) % 4)
-                if (behind >= 0 && boxes[behind] && rnd.nextDouble() < 0.75) {
-                    boxes[behind] = false; boxes[player] = true
+                var mask = 0L
+                for (i in boxes.indices) if (boxes[i]) mask = mask or (1L shl i)
+                val region = reach(w, h, walls, mask, player)
+                // a pull of box b in direction d: player stands at p1 = b+d, steps to p2 = b+2d, box follows to p1
+                val options = ArrayList<Int>()
+                val outward = ArrayList<Int>()   // pulls that lengthen the shortest box-to-goal assignment
+                val before = matchingDistance(w, boxes, goals)
+                var keepGoing = -1
+                for (b in boxes.indices) {
+                    if (!boxes[b]) continue
+                    for (d in 0..3) {
+                        val p1 = step(w, h, b, d); if (p1 < 0 || walls[p1] || boxes[p1] || !region[p1]) continue
+                        val p2 = step(w, h, p1, d); if (p2 < 0 || walls[p2] || boxes[p2]) continue
+                        val o = b * 4 + d
+                        options.add(o)
+                        boxes[b] = false; boxes[p1] = true
+                        val out = matchingDistance(w, boxes, goals) > before
+                        boxes[p1] = false; boxes[b] = true
+                        if (out) outward.add(o)
+                        if (out && b == lastBox && d == lastDir) keepGoing = o
+                    }
                 }
-                player = q
+                if (options.isEmpty()) break
+                // Random pulls mostly undo each other (the push-optimal answer stays ~4 pushes), so favour pulls
+                // that lengthen the box-to-goal assignment, and keep a box moving in a straight run.
+                val r = rnd.nextDouble()
+                val pick = when {
+                    keepGoing >= 0 && r < 0.5 -> keepGoing
+                    outward.isNotEmpty() && r < 0.9 -> outward[rnd.nextInt(outward.size)]
+                    else -> options[rnd.nextInt(options.size)]
+                }
+                val b = pick / 4; val d = pick % 4
+                val p1 = step(w, h, b, d)
+                boxes[b] = false; boxes[p1] = true
+                player = step(w, h, p1, d)
+                lastBox = p1; lastDir = d
             }
-            // reject if any box ended inside a dead corner (unsolvable) -- solver would also reject
-            val sol = solveFrom(w, h, walls, goals, boxes, player, 150_000) ?: continue
+            if ((0 until w * h).all { boxes[it] == goals[it] }) continue
+            // the player may start anywhere it can reach; pick a random spot so the start is not next to a box
+            var mask = 0L
+            for (i in boxes.indices) if (boxes[i]) mask = mask or (1L shl i)
+            val reachable = reach(w, h, walls, mask, player)
+            val starts = (0 until w * h).filter { reachable[it] }
+            player = starts[rnd.nextInt(starts.size)]
+
+            // cheap lower bound first: most candidates are too short and are dropped without running the solver
+            if (matchingDistance(w, boxes, goals) < cfg.minPushes) continue
+            val sol = solveFrom(w, h, walls, goals, boxes, player, 150_000)
+            if (sol == null) continue
             val pushes = pushCount(w, h, boxes, player, sol)
             if (pushes < cfg.minPushes) continue
-            if ((0 until w * h).all { boxes[it] == goals[it] }) continue
             return CrateLevel(w, h, walls, goals, boxes, player, sol.size, pushes)
         }
-        return fallback()
+        return null
+    }
+
+    /**
+     * Smallest total Manhattan distance over all ways to send each box to its own goal: a lower bound on the
+     * pushes any solution needs. Boxes are at most a handful, so trying every assignment is cheap.
+     */
+    internal fun matchingDistance(w: Int, boxes: BooleanArray, goals: BooleanArray): Int {
+        val bs = boxes.indices.filter { boxes[it] }
+        val gs = goals.indices.filter { goals[it] }
+        val used = BooleanArray(gs.size)
+        fun best(i: Int): Int {
+            if (i == bs.size) return 0
+            var m = Int.MAX_VALUE
+            for (j in gs.indices) {
+                if (used[j]) continue
+                used[j] = true
+                val d = Math.abs(bs[i] / w - gs[j] / w) + Math.abs(bs[i] % w - gs[j] % w)
+                val rest = best(i + 1)
+                if (rest != Int.MAX_VALUE && d + rest < m) m = d + rest
+                used[j] = false
+            }
+            return m
+        }
+        return best(0)
     }
 
     private fun pushCount(w: Int, h: Int, boxes: BooleanArray, player: Int, moves: IntArray): Int {

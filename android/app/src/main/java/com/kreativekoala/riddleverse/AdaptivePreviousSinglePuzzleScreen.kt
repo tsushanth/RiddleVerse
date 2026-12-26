@@ -742,7 +742,7 @@ fun SimplifiedAdaptiveMemoryScreen(
                             currentStreak++
                             correctCount++
                         } else {
-                            currentHearts = maxOf(0, currentHearts - 1)
+                            currentHearts = MemoryMatchRules.heartsAfterAnswer(currentHearts, isCorrect)
                             currentStreak = 0
                         }
 
@@ -753,11 +753,12 @@ fun SimplifiedAdaptiveMemoryScreen(
                             delay(SimplifiedAdaptiveMemoryGenerator.FEEDBACK_PAUSE_MS)
                             showFeedback = false
 
-                            if (currentQuestionIndex < questionSequence.size - 1) {
+                            if (!MemoryMatchRules.roundOver(currentHearts, currentQuestionIndex, questionSequence.size)) {
                                 Log.d(TAG, "Moving to next symbol: ${currentQuestionIndex + 1}")
                                 currentQuestionIndex++
                             } else {
-                                Log.d(TAG, "All symbols shown, completing game")
+                                // Out of hearts ends the round like every other heart game (shared completion flow).
+                                Log.d(TAG, "Round over (hearts=$currentHearts), completing game")
                                 gameState = "completed"
                             }
                         }
@@ -784,7 +785,7 @@ fun SimplifiedAdaptiveMemoryScreen(
                     ),
                     currentDifficulty = currentDifficultyLevel
                 ) { result ->
-                    val isSuccess = currentScore >= memorySinglePassScore(correctAnswers.size, simpleConfig)
+                    val isSuccess = MemoryMatchRules.passed(currentScore, currentHearts, memorySinglePassScore(correctAnswers.size, simpleConfig))
 
                     feedbackManager.showFeedback(
                         puzzleType = "memorysingle",
@@ -1112,6 +1113,18 @@ private fun SimpleGameScreen(
             Spacer(modifier = Modifier.height(4.dp))
         }
     }
+}
+
+/** Memory Match round rules, kept pure so they can be unit-tested. */
+internal object MemoryMatchRules {
+    fun heartsAfterAnswer(hearts: Int, correct: Boolean): Int = if (correct) hearts else maxOf(0, hearts - 1)
+
+    /** The round ends after the last symbol, or as soon as the hearts run out. */
+    fun roundOver(hearts: Int, questionIndex: Int, symbolCount: Int): Boolean =
+        hearts <= 0 || questionIndex >= symbolCount - 1
+
+    /** Losing every heart is a loss whatever the score; otherwise [passScore] (see memorySinglePassScore) passes. */
+    fun passed(score: Int, hearts: Int, passScore: Int): Boolean = hearts > 0 && score >= passScore
 }
 
 /** Score a game needs to count as passed: 60% of the points for answering every question right. */
