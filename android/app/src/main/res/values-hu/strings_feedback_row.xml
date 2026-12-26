@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Visszajelzés küldése</string>
     <string name="rv_fb_question">Mi nem tetszik?</string>
     <string name="rv_fb_too_hard">Túl nehezek a fejtörők</string>
     <string name="rv_fb_too_easy">Túl könnyűek a fejtörők</string>

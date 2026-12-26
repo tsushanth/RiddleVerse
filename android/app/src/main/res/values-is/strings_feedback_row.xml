@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Senda ábendingu</string>
     <string name="rv_fb_question">Hvað er ekki að virka fyrir þig?</string>
     <string name="rv_fb_too_hard">Gáturnar eru of erfiðar</string>
     <string name="rv_fb_too_easy">Gáturnar eru of auðveldar</string>

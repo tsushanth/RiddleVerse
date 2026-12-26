@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Αποστολή σχολίων</string>
     <string name="rv_fb_question">Τι δεν σου αρέσει;</string>
     <string name="rv_fb_too_hard">Οι γρίφοι είναι πολύ δύσκολοι</string>
     <string name="rv_fb_too_easy">Οι γρίφοι είναι πολύ εύκολοι</string>

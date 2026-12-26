@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Lähetä palautetta</string>
     <string name="rv_fb_question">Mikä ei toimi sinulle?</string>
     <string name="rv_fb_too_hard">Pulmat ovat liian vaikeita</string>
     <string name="rv_fb_too_easy">Pulmat ovat liian helppoja</string>

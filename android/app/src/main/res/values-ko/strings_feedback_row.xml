@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">의견 보내기</string>
     <string name="rv_fb_question">어떤 점이 불편하신가요?</string>
     <string name="rv_fb_too_hard">퍼즐이 너무 어려워요</string>
     <string name="rv_fb_too_easy">퍼즐이 너무 쉬워요</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">মতামত পাঠাও</string>
     <string name="rv_fb_question">কী তোমার ভালো লাগছে না?</string>
     <string name="rv_fb_too_hard">ধাঁধাগুলো খুব কঠিন</string>
     <string name="rv_fb_too_easy">ধাঁধাগুলো খুব সহজ</string>

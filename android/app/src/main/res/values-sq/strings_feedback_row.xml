@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Dërgo komente</string>
     <string name="rv_fb_question">Çfarë nuk të pëlqen?</string>
     <string name="rv_fb_too_hard">Enigmat janë shumë të vështira</string>
     <string name="rv_fb_too_easy">Enigmat janë shumë të lehta</string>

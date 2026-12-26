@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Poslať spätnú väzbu</string>
     <string name="rv_fb_question">Čo ti nevyhovuje?</string>
     <string name="rv_fb_too_hard">Hádanky sú príliš ťažké</string>
     <string name="rv_fb_too_easy">Hádanky sú príliš ľahké</string>

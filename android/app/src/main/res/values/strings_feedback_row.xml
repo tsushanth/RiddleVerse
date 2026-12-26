@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Send feedback</string>
     <string name="rv_fb_question">What is not working for you?</string>
     <string name="rv_fb_too_hard">Puzzles are too hard</string>
     <string name="rv_fb_too_easy">Puzzles are too easy</string>

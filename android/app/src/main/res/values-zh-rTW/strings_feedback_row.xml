@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">傳送意見回饋</string>
     <string name="rv_fb_question">哪裡不合你意？</string>
     <string name="rv_fb_too_hard">謎題太難了</string>
     <string name="rv_fb_too_easy">謎題太簡單了</string>

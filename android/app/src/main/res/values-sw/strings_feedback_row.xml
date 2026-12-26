@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Tuma maoni</string>
     <string name="rv_fb_question">Nini hakikufai?</string>
     <string name="rv_fb_too_hard">Mafumbo ni magumu mno</string>
     <string name="rv_fb_too_easy">Mafumbo ni rahisi mno</string>

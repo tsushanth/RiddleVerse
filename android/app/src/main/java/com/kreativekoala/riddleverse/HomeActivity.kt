@@ -1702,9 +1702,7 @@ fun SettingsTab(
 @Composable
 fun RatingSection() {
     val context = LocalContext.current
-    var showFeedbackDialog by remember { mutableStateOf(false) }
     val couldNotOpenPlayText = stringResource(R.string.home_toast_cannot_open_play)
-    val feedbackThanksText = stringResource(R.string.home_toast_feedback_thanks)
 
     SettingsSection(title = stringResource(R.string.home_support_feedback_title)) {
         Column {
@@ -1725,9 +1723,8 @@ fun RatingSection() {
                 icon = Icons.Default.BugReport,
                 title = stringResource(R.string.home_send_feedback_title),
                 subtitle = stringResource(R.string.home_send_feedback_subtitle),
-                onClick = {
-                    showFeedbackDialog = true
-                }
+                // Opens "What is not working for you?" (lifecycle/SettingsFeedback.kt); answers go to our feedback store.
+                onClick = { com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.onSettingsRow(context) }
             )
 
             // ADD: Contact support option
@@ -1742,20 +1739,6 @@ fun RatingSection() {
                 }
             )
         }
-    }
-
-    // Show feedback dialog when triggered from settings
-    if (showFeedbackDialog) {
-        FeedbackDialog(
-            isPositive = false,
-            onDismiss = {
-                showFeedbackDialog = false
-            },
-            onSubmitted = {
-                showFeedbackDialog = false
-                Toast.makeText(context, feedbackThanksText, Toast.LENGTH_SHORT).show()
-            }
-        )
     }
 }
 
@@ -2447,15 +2430,6 @@ fun AppFeaturesSection(
                 title = stringResource(R.string.tg_connect_title),
                 subtitle = stringResource(R.string.tg_connect_subtitle),
                 onClick = { TelegramPromo.open(appContext, "link", "settings_link") }
-            )
-
-            HorizontalDivider(modifier = Modifier.padding(start = 50.dp))
-
-            // Opens "What is not working for you?" (lifecycle/SettingsFeedback.kt); answers go to our server.
-            SettingsRow(
-                icon = Icons.Default.Feedback,
-                title = stringResource(R.string.rv_fb_row_title),
-                onClick = { com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.onSettingsRow(appContext) }
             )
         }
     }

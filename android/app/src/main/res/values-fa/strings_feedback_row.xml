@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">ارسال بازخورد</string>
     <string name="rv_fb_question">چه چیزی اذیتت می‌کند؟</string>
     <string name="rv_fb_too_hard">معماها خیلی سخت‌اند</string>
     <string name="rv_fb_too_easy">معماها خیلی آسان‌اند</string>

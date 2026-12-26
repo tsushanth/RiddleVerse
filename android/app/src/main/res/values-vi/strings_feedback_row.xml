@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Gửi phản hồi</string>
     <string name="rv_fb_question">Điều gì chưa ổn với bạn?</string>
     <string name="rv_fb_too_hard">Câu đố quá khó</string>
     <string name="rv_fb_too_easy">Câu đố quá dễ</string>

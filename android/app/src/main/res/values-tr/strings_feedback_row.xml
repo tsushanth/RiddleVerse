@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Geri bildirim gönder</string>
     <string name="rv_fb_question">Sana ne uymuyor?</string>
     <string name="rv_fb_too_hard">Bulmacalar çok zor</string>
     <string name="rv_fb_too_easy">Bulmacalar çok kolay</string>
