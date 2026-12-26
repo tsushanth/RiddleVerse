@@ -7,6 +7,12 @@
 - `wrangler email sending enable puzzleverseai.com` added DNS: cf-bounce MX x3, SPF TXT on cf-bounce, DKIM `cf-bounce._domainkey`, and `_dmarc` `v=DMARC1; p=reject;`. The root SPF (Namecheap forwarding) is unchanged.
 - Leaderboard: poojamehta8723@gmail.com 232,330 -> 33,656 (sum of the account's best score per puzzle type and level in Firestore user_rankings, 49 docs; no other score history exists). Backup: `public.leaderboard_backup_20261225_pm`.
 
+## 2026-12-26 01:05 UTC Android: RiddleVerse 216 (versionCode 216, PRs #426 #427, main dabdee21) on production 100%
+
+- Built from main dabdee21 (android tree 0f83c044, unchanged on main 209915e4). Play read-back: production = 216 only, name 216.0, notes "Improvements and fixes.", status completed. Previous: 215.
+- Change: the existing daily-reminder offer ("Get a reminder for tomorrow's puzzle?", text unchanged) now shows after any finished puzzle set, not only one with a right answer. The review ask still takes the first 2 solved results (RatingMoments.MAX_YIELDS). Events: notif_shown {kind} and notif_opened {kind} (Firebase Analytics; open also as deeplink_open channel daily_reminder in /api/puzzle-events), notif_permission {result, source reminder_offer|settings}.
+- Phone test (Pixel 9, prtest build of the same tree): new guest, Sudoku solved (review-first, no offer), then a Math set with 0/5 right showed the offer; Remind me -> system dialog -> Allow -> "Reminder on", POST_NOTIFICATIONS granted, alarm scheduled.
+
 ## 2026-12-25 22:07 UTC Android: RiddleVerse 215 (versionCode 215, PR #422, main f514e771) on production 100%
 - Leaderboard name field (label "Leaderboard name", hint "Shown to other players") in Settings > Profile; `/update-score` now sends the account token; Expert/Master map to the server's hard level (ServerDifficulty) and fallback generators no longer drop them to easy/medium.
 - Built from a tree identical to main f514e771 (android tree 09353d3c). Play read-back: production = 215 only, status completed. Previous: 214.
