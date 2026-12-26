@@ -8,6 +8,7 @@ import { startsNextRoundOnAnswer } from '../utils/playRound'
 import TutorialHelp from '../components/tutorial/TutorialHelp'
 import { activeNow } from '../utils/tutorialPause'
 import { applyPageMeta } from '../utils/pageMeta'
+import GameIcon from '../components/gameIcons/GameIcon'
 import { webPlay, createRoundTracker } from '../utils/webPlayAnalytics'
 import usePlayLang from '../hooks/usePlayLang'
 import { parseTelegramContext, submitScore, telegramShareUrl } from '../utils/telegramPlay'
@@ -96,7 +97,10 @@ function PlayGame({ game }) {
         <Link to="/play" className="hover:underline">Play</Link> <span aria-hidden="true">/</span> {game.name}
       </nav>
 
-      <h1 className="text-3xl font-extrabold">Play {game.name} online, free</h1>
+      <h1 className="text-3xl font-extrabold flex items-center gap-3">
+        <GameIcon type={game.slug} size={48} className="rounded-[12px]" />
+        <span>Play {game.name} online, free</span>
+      </h1>
 
       {/* Guided sample-board tutorial: the button, plus one automatic opening on the first visit (see TutorialHelp). */}
       <TutorialHelp type={game.slug} surface="play" typeMap={typeMap} />

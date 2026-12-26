@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 import { useGameContext } from '../context/GameContext'
 import StreakBanner from '../components/StreakBanner'
+import GameIcon from '../components/gameIcons/GameIcon'
 import {
   Brain, Lightbulb, BookOpen, Calculator, Globe, Puzzle,
   MessageSquare, Hash, Shuffle, Timer, Zap, Target,
@@ -272,7 +273,6 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {category.puzzles.map((puzzle) => {
-              const Icon = puzzle.icon
               return (
                 <motion.button
                   key={puzzle.type}
@@ -282,10 +282,8 @@ export default function HomePage() {
                   whileHover={{ y: -4 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  {/* Icon */}
-                  <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mb-3">
-                    <Icon className="text-white" size={20} />
-                  </div>
+                  {/* Mini-board picture of the game (decorative: the tile's name is the label); lucide icon if no art */}
+                  <GameIcon type={puzzle.type} accent={puzzle.color} fallback={puzzle.icon} size={44} className="mb-2 shadow-sm rounded-[11px]" />
 
                   {/* Text */}
                   <h3 className="font-semibold text-white text-sm leading-tight mb-1">
