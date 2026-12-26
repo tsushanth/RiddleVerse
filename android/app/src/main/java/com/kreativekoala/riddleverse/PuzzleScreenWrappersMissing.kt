@@ -22,7 +22,9 @@ fun PercentageScreenWrapper(
     Log.d(TAG, "🎯 Using Adaptive Percentage puzzle system")
 
     // Use the adaptive percentage screen directly - it handles its own puzzle generation
+    val roundOutcome = remember { RoundOutcomeRelay() }
     AdaptivePercentagePuzzleScreen(
+        onRoundResult = roundOutcome::record,
         initialDifficulty = currentPuzzle.difficulty ?: "Medium",
         timer = currentPuzzle.timer ?: "1:30",
         onSubmitAnswer = { answer ->
@@ -32,7 +34,7 @@ fun PercentageScreenWrapper(
         },
         fetchNextPuzzle = { finalScore ->
             Log.d(TAG, "🔄 Adaptive puzzle completed with score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )
@@ -97,6 +99,7 @@ fun DiscountPriceScreenWrapper(
         )
     }
 
+    val roundOutcome = remember { RoundOutcomeRelay() }
     PriceOrderingPuzzleScreen(
         difficulty = currentPuzzle.difficulty ?: "Medium",
         timer = when (currentPuzzle.difficulty?.lowercase()) {
@@ -116,6 +119,7 @@ fun DiscountPriceScreenWrapper(
         onSubmitAnswer = { selectedOrder ->
             Log.d(TAG, "📝 Discount order submitted: $selectedOrder")
             val isCorrect = selectedOrder == discountPuzzle!!.correctOrder
+            roundOutcome.record(isCorrect)
             Log.d(TAG, "🎯 Order result: correct=$isCorrect")
             Log.d(TAG, "📊 Expected: ${discountPuzzle!!.correctOrder}")
             Log.d(TAG, "📊 User answer: $selectedOrder")
@@ -128,7 +132,7 @@ fun DiscountPriceScreenWrapper(
         },
         fetchNextPuzzle = { finalScore ->
             Log.d(TAG, "🔄 Discount puzzle completed with score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )
@@ -145,7 +149,9 @@ fun SubscriptionScreenWrapper(
     Log.d(TAG, "🎯 Using Adaptive Subscription puzzle system")
 
     // Use the adaptive subscription screen directly - it handles its own puzzle generation
+    val roundOutcome = remember { RoundOutcomeRelay() }
     AdaptiveSubscriptionPuzzleScreen(
+        onRoundResult = roundOutcome::record,
         initialDifficulty = currentPuzzle.difficulty ?: "Medium",
         timer = when (currentPuzzle.difficulty?.lowercase()) {
             "easy" -> "2:30"
@@ -160,7 +166,7 @@ fun SubscriptionScreenWrapper(
         },
         fetchNextPuzzle = { finalScore ->
             Log.d(TAG, "🔄 Adaptive subscription puzzle completed with score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )
@@ -177,7 +183,9 @@ fun ConversionScreenWrapper(
     Log.d(TAG, "🎯 Using Adaptive Conversion puzzle system")
 
     // Use the adaptive conversion screen directly - it handles its own puzzle generation
+    val roundOutcome = remember { RoundOutcomeRelay() }
     AdaptiveConversionPuzzleScreen(
+        onRoundResult = roundOutcome::record,
         initialDifficulty = currentPuzzle.difficulty ?: "Medium",
         timer = when (currentPuzzle.difficulty?.lowercase()) {
             "easy" -> "2:00"
@@ -192,7 +200,7 @@ fun ConversionScreenWrapper(
         },
         fetchNextPuzzle = { finalScore ->
             Log.d(TAG, "🔄 Adaptive conversion puzzle completed with score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )
@@ -209,7 +217,9 @@ fun SubtractionScreenWrapper(
     Log.d(TAG, "🎯 Using Adaptive Subtraction puzzle system")
 
     // Use the adaptive subtraction screen directly - it handles its own puzzle generation
+    val roundOutcome = remember { RoundOutcomeRelay() }
     AdaptiveSubtractionPuzzleScreen(
+        onRoundResult = roundOutcome::record,
         initialDifficulty = currentPuzzle.difficulty ?: "Medium",
         timer = when (currentPuzzle.difficulty?.lowercase()) {
             "easy" -> "2:00"
@@ -224,7 +234,7 @@ fun SubtractionScreenWrapper(
         },
         fetchNextPuzzle = { finalScore ->
             Log.d(TAG, "🔄 Adaptive subtraction puzzle completed with score: $finalScore")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )

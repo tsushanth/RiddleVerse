@@ -42,6 +42,8 @@ fun AdaptiveMathEstimationScreen(
     timer: String,
     onSubmitAnswer: (Double) -> Unit,
     fetchNextPuzzle: (Int) -> Unit,
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBack: (() -> Unit)? = null
 ) {
     val TAG = "AdaptiveEstimation"
@@ -225,6 +227,7 @@ fun AdaptiveMathEstimationScreen(
                 timeRemaining = timeRemaining ?: 0,
                 totalTime = currentDifficultyLevel.timeLimit,
                 onComplete = {
+                    onRoundResult(isCorrect)
                     onSubmitAnswer(estimate)
                     fetchNextPuzzle(totalScore)
                 }

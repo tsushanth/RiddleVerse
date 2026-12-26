@@ -121,17 +121,19 @@ fun MemorySquaresScreenWrapper(
     onBack: () -> Unit,
     handlePuzzleCompletion: (Boolean, Boolean, Int) -> Unit
 ) {
+    val roundOutcome = remember { RoundOutcomeRelay() }
     AdaptiveMemorySquaresPuzzleScreen(
         initialDifficulty = currentPuzzle.difficulty ?: "Easy",
         timer = "1:30",
         hearts = 3,
         level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
         onSubmitAnswer = { isCorrect ->
+            roundOutcome.record(isCorrect)
             Log.d("PuzzleScreen", "📝 Memory squares answer submitted: $isCorrect")
         },
         fetchNextPuzzle = { finalScore ->
             Log.d("PuzzleScreen", "🔄 Memory squares completed - using normal completion flow")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBack = onBack
     )
@@ -238,17 +240,19 @@ fun ImageVortexScreenWrapper(
         }
 
         // Use the adaptive version - note the simplified parameter signature
+        val roundOutcome = remember { RoundOutcomeRelay() }
         AdaptiveImageVortexPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
             hearts = 3,
             level = "${if (viewModel.isCustomPuzzleFlow) viewModel.currentQuestionNumber else viewModel.currentPuzzleNumber}/${if (viewModel.isCustomPuzzleFlow) viewModel.totalQuestions else viewModel.targetPuzzleCount}",
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "🖼️ Adaptive image vortex completed: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after adaptive image vortex completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -285,11 +289,13 @@ fun SwipeWordScreenWrapper(
         WordConnotationQuestion("", emptyList(), emptyList(), "")
     }
 
+    val roundOutcome = remember { RoundOutcomeRelay() }
     SwipeWordScreen(
+        onRoundResult = roundOutcome::record,
         questionData = wordQuestion,
         onPuzzleCompleted = { finalScore ->
             Log.d("PuzzleScreen", "🔄 SwipeWord puzzle completed")
-            handlePuzzleCompletion(true, true, finalScore)
+            roundOutcome.complete(finalScore, handlePuzzleCompletion)
         },
         onBackToHome = onBack
     )

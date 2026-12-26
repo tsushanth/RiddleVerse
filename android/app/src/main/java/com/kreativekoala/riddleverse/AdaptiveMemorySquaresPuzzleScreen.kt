@@ -63,6 +63,10 @@ fun amrecordGamePerformance(
     onAdaptation(adaptiveConfig)
 }
 
+/** A submitted Memory Squares grid wins only with every target picked and no wrong square. */
+internal fun memorySquaresSubmitWon(correctCount: Int, incorrectCount: Int, targetCount: Int): Boolean =
+    correctCount == targetCount && incorrectCount == 0
+
 @Composable
 fun AdaptiveMemorySquaresPuzzleScreen(
     initialDifficulty: String = "Medium",
@@ -485,19 +489,19 @@ fun AdaptiveMemorySquaresPuzzleScreen(
                         val finalAccuracy = if (targetCount > 0) correctCount.toFloat() / targetCount else 0f
 
                         val gameScore = calculateScore(
-                            correctCount == targetCount && incorrectCount == 0,
+                            memorySquaresSubmitWon(correctCount, incorrectCount, targetCount),
                             timeSpent
                         )
 
                         recordPerformance(
-                            correctCount == targetCount && incorrectCount == 0,
+                            memorySquaresSubmitWon(correctCount, incorrectCount, targetCount),
                             timeSpent
                         )
 
                         totalScore = gameScore
-                        currentStreak = if (correctCount == targetCount && incorrectCount == 0) currentStreak + 1 else 0
+                        currentStreak = if (memorySquaresSubmitWon(correctCount, incorrectCount, targetCount)) currentStreak + 1 else 0
                         gamesPlayedThisSession++
-                        isCorrect = correctCount == targetCount && incorrectCount == 0
+                        isCorrect = memorySquaresSubmitWon(correctCount, incorrectCount, targetCount)
                         gamePhase = MemoryGamePhase.FEEDBACK
                         showFeedback = true
                     },

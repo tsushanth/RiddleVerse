@@ -44,6 +44,8 @@ fun AdaptivePercentagePuzzleScreen(
     timer: String,
     onSubmitAnswer: (Int) -> Unit,
     fetchNextPuzzle: (Int) -> Unit,
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     // Adaptive difficulty manager
@@ -302,6 +304,7 @@ fun AdaptivePercentagePuzzleScreen(
                                 totalTime = totalTimeSeconds,
                                 onComplete = {
                                     Log.d("AdaptivePercentage", "🎊 Feedback completed")
+                                    onRoundResult(isCorrect)
                                     onSubmitAnswer(answer)
                                     fetchNextPuzzle(totalScore)
                                 }
@@ -429,6 +432,7 @@ fun AdaptivePercentagePuzzleScreen(
                     totalTime = totalTimeSeconds,
                     onComplete = {
                         Log.d("AdaptivePercentage", "🎊 Timeout feedback completed - advancing to next puzzle")
+                        onRoundResult(isCorrect)
                         onSubmitAnswer(finalAnswer)
                         fetchNextPuzzle(totalScore)
                     }

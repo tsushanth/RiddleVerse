@@ -159,6 +159,7 @@ fun GeographyCountryScreenWrapper(
             else -> "5:00"
         }
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         GeographyCountryDragDropPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
@@ -167,11 +168,12 @@ fun GeographyCountryScreenWrapper(
             puzzleData = puzzleDataStr,
             correctAnswer = correctAnswer,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Geography country drag drop answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after geography country completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
@@ -249,6 +251,7 @@ fun GeographyCityScreenWrapper(
             else -> "5:00"
         }
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         GeographyDragDropPuzzleScreen(
             difficulty = difficulty,
             timer = timerText,
@@ -257,11 +260,12 @@ fun GeographyCityScreenWrapper(
             puzzleData = puzzleDataStr,
             correctAnswer = correctAnswer,
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d("PuzzleScreen", "📝 Geography cities drag drop answer submitted: $isCorrect")
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d("PuzzleScreen", "🔄 Fetching next puzzle after geography cities completion")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )

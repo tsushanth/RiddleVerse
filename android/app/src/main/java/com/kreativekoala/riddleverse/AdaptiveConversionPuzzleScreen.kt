@@ -318,6 +318,8 @@ fun AdaptiveConversionPuzzleScreen(
     timer: String,
     onSubmitAnswer: (ComparisonResult) -> Unit,
     fetchNextPuzzle: (Int) -> Unit,
+    /** The round result (won or lost), reported just before the completion callback, which only gets the score. */
+    onRoundResult: (Boolean) -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     val TAG = "AdaptiveConversion"
@@ -653,6 +655,7 @@ fun AdaptiveConversionPuzzleScreen(
                             timeRemaining = timeRemaining,
                             totalTime = totalTimeSeconds,
                             onComplete = {
+                                onRoundResult(isCorrect)
                                 onSubmitAnswer(userAnswer)
                                 if (isCorrect) {
                                     fetchNextPuzzle(totalScore)
@@ -694,6 +697,7 @@ fun AdaptiveConversionPuzzleScreen(
             hasSubmitted = true
 
             recordPerformance(false, totalTimeSeconds.toLong() * 1000L, 0.5f)
+            onRoundResult(false)
             onSubmitAnswer(ComparisonResult.EQUAL)
             fetchNextPuzzle(totalScore)
         }

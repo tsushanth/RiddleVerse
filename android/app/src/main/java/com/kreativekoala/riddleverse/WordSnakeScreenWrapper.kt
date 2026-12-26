@@ -73,6 +73,7 @@ fun WordSnakeScreenWrapper(
     key(puzzleKey) {
         Log.d(TAG, "🔄 Recomposing WordSnakeScreen with key: $puzzleKey")
 
+        val roundOutcome = remember { RoundOutcomeRelay() }
         WordSnakeScreen(
             difficulty = currentPuzzle.difficulty ?: "Medium",
             timer = when (currentPuzzle.difficulty?.lowercase()) {
@@ -84,12 +85,13 @@ fun WordSnakeScreenWrapper(
             },
             puzzleData = currentPuzzle.question ?: "{}",
             onSubmitAnswer = { isCorrect ->
+                roundOutcome.record(isCorrect)
                 Log.d(TAG, "🎊 WordSnake puzzle completed - Success: $isCorrect")
                 // The completion is handled by fetchNextPuzzle callback
             },
             fetchNextPuzzle = { finalScore ->
                 Log.d(TAG, "🎯 WordSnake completed with score: $finalScore")
-                handlePuzzleCompletion(true, true, finalScore)
+                roundOutcome.complete(finalScore, handlePuzzleCompletion)
             },
             onBack = onBack
         )
