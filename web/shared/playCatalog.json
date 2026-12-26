@@ -352,6 +352,20 @@
         "Use the arrow keys and Space to play with a keyboard, and Undo or Hint if you get stuck."
       ],
       "tip": "Look for a colour that fits in only one row or column: its crown is there, which rules out the rest of that line."
+    },
+    {
+      "slug": "colorshapematching",
+      "name": "Pair Match",
+      "category": "spatial",
+      "summary": "Flip cards to find matching pairs.",
+      "description": "Flip cards to find matching pairs.",
+      "howToPlay": [
+        "Tap a card to turn it over, then tap a second card.",
+        "If both cards show the same symbol in the same colour, they stay face up. If not, they turn back over.",
+        "Find every pair before the timer runs out. Harder levels have more cards.",
+        "Use the theme menu above the board to play with shapes, animals, food and more."
+      ],
+      "tip": "Two cards can share a symbol but not the colour, so check both before you tap the second card."
     }
   ]
 }

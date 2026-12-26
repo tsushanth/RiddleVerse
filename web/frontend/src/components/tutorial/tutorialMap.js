@@ -14,6 +14,7 @@ export const TUTORIAL_SLUGS = [
   'percentage', 'division', 'subtraction', 'contextswitch',
   'mathcrossword', 'connotationwords', 'geographycities', 'geographycountries', // phone ports (mathgeo)
   'memorypreviouspair', 'imagevortex', 'symbolswipe', 'pinballdeflector', 'colormatching', 'musicidentification', // phoneMemoryTutorials.js
+  'colorshapematching', // Pair Match, phoneMemoryTutorials.js
 ]
 const HAS = new Set(TUTORIAL_SLUGS)
 
@@ -26,6 +27,7 @@ export const TIMED_SLUGS = new Set([
   'percentage', 'division', 'subtraction', 'contextswitch',
   'mathcrossword', 'connotationwords', 'geographycities', 'geographycountries', // phone ports (mathgeo)
   'memorypreviouspair', 'imagevortex', 'symbolswipe', 'pinballdeflector', 'colormatching', 'musicidentification',
+  'colorshapematching', // Pair Match has a countdown
 ])
 
 const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[^a-z]/g, '')
