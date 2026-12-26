@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Tuma maoni</string>
+    <string name="rv_fb_question">Nini hakikufai?</string>
+    <string name="rv_fb_too_hard">Mafumbo ni magumu mno</string>
+    <string name="rv_fb_too_easy">Mafumbo ni rahisi mno</string>
+    <string name="rv_fb_not_enough_new">Hakuna mafumbo mapya ya kutosha</string>
+    <string name="rv_fb_hints">Vidokezo</string>
+    <string name="rv_fb_popups">Madirisha ibukizi mengi mno</string>
+    <string name="rv_fb_broke">Kuna kitu kimeharibika</string>
+    <string name="rv_fb_other">Kitu kingine</string>
+    <string name="rv_fb_note_label">Kuna jingine? (si lazima)</string>
+</resources>

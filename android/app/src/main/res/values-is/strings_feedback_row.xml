@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Senda ábendingu</string>
+    <string name="rv_fb_question">Hvað er ekki að virka fyrir þig?</string>
+    <string name="rv_fb_too_hard">Gáturnar eru of erfiðar</string>
+    <string name="rv_fb_too_easy">Gáturnar eru of auðveldar</string>
+    <string name="rv_fb_not_enough_new">Of fáar nýjar gátur</string>
+    <string name="rv_fb_hints">Vísbendingar</string>
+    <string name="rv_fb_popups">Of margir sprettigluggar</string>
+    <string name="rv_fb_broke">Eitthvað bilaði</string>
+    <string name="rv_fb_other">Eitthvað annað</string>
+    <string name="rv_fb_note_label">Eitthvað fleira? (valfrjálst)</string>
+</resources>

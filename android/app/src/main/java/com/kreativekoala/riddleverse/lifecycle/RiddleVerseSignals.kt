@@ -22,22 +22,27 @@ import com.kreativekoala.usersignal.Transport
  * RiddleVerse's feedback forms for UserSignalKit, sent to the shared lifecycle store (Supabase `app_lifecycle.feedback`,
  * through the `lifecycle` Edge Function, app id `riddleverse`). Same shape as ReadAloud's `ReadAloudSignals`.
  *
- * Privacy: no install id is sent (`sendSigId = false`), no free text (notes off), no account or device id. A row holds the
- * chosen option id, the app version, the Android SDK level, the language and the build type.
+ * Privacy: no install id is sent (`sendSigId = false`), no account or device id. A row holds the chosen option id, the app
+ * version, the Android SDK level, the language and the build type. Free text is accepted only by the Settings question
+ * (its optional "Anything else?" box, from 217); the other two forms keep notes off.
  *
- * Two forms:
+ * Three forms:
  *  - `exit_cancel_survey`: the RevenueCat Customer Center cancel survey (RevenueCat shows the survey; we only record the
  *    option the person picked, because RevenueCat keeps no readable copy of these answers).
  *  - `return_after_gap`: "Welcome back. What kept you away?" on the first open after 14+ days away (our own dialog).
+ *  - `exit_settings`: "What is not working for you?" from the Settings "Send feedback" row (trigger `settings_row`), with an
+ *    optional note. The kit counts it (shown, then answered / dismissed / ignored) in `app_lifecycle.prompt_counters`.
  */
 object RiddleVerseSignals {
     const val APP = "riddleverse"
 
     const val TRIGGER_CANCEL_SURVEY = "cancel_survey"
     const val TRIGGER_RETURN = "return_after_inactivity"
+    const val TRIGGER_SETTINGS = "settings_row"
 
     const val FORM_CANCEL = "exit_cancel_survey"
     const val FORM_RETURN = "return_after_gap"
+    const val FORM_SETTINGS = "exit_settings"
 
     /** Days away before the "welcome back" question may appear on the next open. */
     const val RETURN_AFTER_DAYS = 14L
@@ -46,6 +51,8 @@ object RiddleVerseSignals {
     const val CTX_BUILD = "build"
     const val CTX_TITLE = "title"
     const val CTX_RC_OPTION = "rc_option"
+    /** ctx `source` on Settings answers: where the question was opened ("settings_row"). */
+    const val CTX_SOURCE = "source"
 
     /** Chip used when RevenueCat sends an option id this build does not know (the dashboard survey was edited). */
     const val OPTION_OTHER = "other"
@@ -62,6 +69,9 @@ object RiddleVerseSignals {
 
     /** Option ids of the "What kept you away?" question (same ids as ReadAloud's, so answers compare across apps). */
     val RETURN_OPTIONS: List<String> = listOf("was_broken", "forgot", "other_app", "busy")
+
+    /** Option ids of the Settings question, in display order (labels in res/values/strings_feedback_row.xml). */
+    val SETTINGS_OPTIONS: List<String> = listOf("too_hard", "too_easy", "not_enough_new", "hints", "too_many_popups", "something_broke", "other")
 
     private fun chips(id: String, prompt: String, options: List<Pair<String, String>>) = Question(
         id = id, type = QuestionType.CHIPS, prompt = Localized.en(prompt),
@@ -95,11 +105,26 @@ object RiddleVerseSignals {
                 ),
                 maxShows = 1, note = FieldMode.OFF,
             ),
+            FormConfig(
+                id = FORM_SETTINGS, family = FormFamily.EXIT, triggers = setOf(TRIGGER_SETTINGS),
+                questions = listOf(
+                    chips(
+                        "not_working", "What is not working for you?",
+                        listOf(
+                            "too_hard" to "Puzzles are too hard", "too_easy" to "Puzzles are too easy",
+                            "not_enough_new" to "Not enough new puzzles", "hints" to "Hints", "too_many_popups" to "Too many pop-ups",
+                            "something_broke" to "Something broke", "other" to "Something else",
+                        ),
+                    )
+                ),
+                // Opened from Settings by the person (USER_REQUESTED). The optional box is the only free text RiddleVerse sends.
+                maxShows = 3, note = FieldMode.OPTIONAL,
+            ),
         ),
         funnelSteps = emptyList(),
-        ctxKeys = listOf(CTX_BUILD, CTX_TITLE, CTX_RC_OPTION),
+        ctxKeys = listOf(CTX_BUILD, CTX_TITLE, CTX_RC_OPTION, CTX_SOURCE),
         sendSigId = false,
-        noteAllowed = false,
+        noteAllowed = true, // per form: only FORM_SETTINGS has note = OPTIONAL
     )
 
     /** The chip and ctx to record for a RevenueCat survey option id. Unknown ids become [OPTION_OTHER] with the raw id in ctx. */

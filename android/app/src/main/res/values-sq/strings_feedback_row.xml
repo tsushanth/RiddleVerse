@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Dërgo komente</string>
+    <string name="rv_fb_question">Çfarë nuk të pëlqen?</string>
+    <string name="rv_fb_too_hard">Enigmat janë shumë të vështira</string>
+    <string name="rv_fb_too_easy">Enigmat janë shumë të lehta</string>
+    <string name="rv_fb_not_enough_new">Nuk ka mjaft enigma të reja</string>
+    <string name="rv_fb_hints">Ndihmat</string>
+    <string name="rv_fb_popups">Shumë dritare kërcyese</string>
+    <string name="rv_fb_broke">Diçka u prish</string>
+    <string name="rv_fb_other">Diçka tjetër</string>
+    <string name="rv_fb_note_label">Ndonjë gjë tjetër? (opsionale)</string>
+</resources>

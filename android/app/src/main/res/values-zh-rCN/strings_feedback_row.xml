@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">发送反馈</string>
+    <string name="rv_fb_question">哪里不合你意？</string>
+    <string name="rv_fb_too_hard">谜题太难了</string>
+    <string name="rv_fb_too_easy">谜题太简单了</string>
+    <string name="rv_fb_not_enough_new">新谜题不够多</string>
+    <string name="rv_fb_hints">提示</string>
+    <string name="rv_fb_popups">弹窗太多了</string>
+    <string name="rv_fb_broke">出故障了</string>
+    <string name="rv_fb_other">其他</string>
+    <string name="rv_fb_note_label">还有别的吗？（选填）</string>
+</resources>

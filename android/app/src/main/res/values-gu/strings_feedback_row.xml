@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">પ્રતિસાદ મોકલો</string>
+    <string name="rv_fb_question">તમને શું બરાબર નથી લાગતું?</string>
+    <string name="rv_fb_too_hard">કોયડા ખૂબ અઘરા છે</string>
+    <string name="rv_fb_too_easy">કોયડા ખૂબ સરળ છે</string>
+    <string name="rv_fb_not_enough_new">પૂરતા નવા કોયડા નથી</string>
+    <string name="rv_fb_hints">સંકેતો</string>
+    <string name="rv_fb_popups">ઘણા બધા પૉપ-અપ</string>
+    <string name="rv_fb_broke">કંઈક બગડી ગયું</string>
+    <string name="rv_fb_other">બીજું કંઈક</string>
+    <string name="rv_fb_note_label">બીજું કંઈ? (વૈકલ્પિક)</string>
+</resources>

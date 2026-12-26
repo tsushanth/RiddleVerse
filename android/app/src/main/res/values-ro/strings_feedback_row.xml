@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Trimite feedback</string>
+    <string name="rv_fb_question">Ce nu-ți place?</string>
+    <string name="rv_fb_too_hard">Ghicitorile sunt prea grele</string>
+    <string name="rv_fb_too_easy">Ghicitorile sunt prea ușoare</string>
+    <string name="rv_fb_not_enough_new">Prea puține ghicitori noi</string>
+    <string name="rv_fb_hints">Indicii</string>
+    <string name="rv_fb_popups">Prea multe pop-up-uri</string>
+    <string name="rv_fb_broke">Ceva s-a stricat</string>
+    <string name="rv_fb_other">Altceva</string>
+    <string name="rv_fb_note_label">Mai e ceva? (opțional)</string>
+</resources>

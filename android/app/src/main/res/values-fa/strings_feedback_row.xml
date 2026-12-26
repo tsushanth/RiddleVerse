@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">ارسال بازخورد</string>
+    <string name="rv_fb_question">چه چیزی اذیتت می‌کند؟</string>
+    <string name="rv_fb_too_hard">معماها خیلی سخت‌اند</string>
+    <string name="rv_fb_too_easy">معماها خیلی آسان‌اند</string>
+    <string name="rv_fb_not_enough_new">معمای جدید به اندازه کافی نیست</string>
+    <string name="rv_fb_hints">راهنمایی‌ها</string>
+    <string name="rv_fb_popups">پنجره‌های بازشوی خیلی زیاد</string>
+    <string name="rv_fb_broke">یک چیزی خراب شد</string>
+    <string name="rv_fb_other">چیز دیگری</string>
+    <string name="rv_fb_note_label">حرف دیگری داری؟ (اختیاری)</string>
+</resources>

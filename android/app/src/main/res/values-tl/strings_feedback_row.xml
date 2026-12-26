@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Magpadala ng feedback</string>
+    <string name="rv_fb_question">Ano ang hindi gumagana para sa iyo?</string>
+    <string name="rv_fb_too_hard">Masyadong mahirap ang mga puzzle</string>
+    <string name="rv_fb_too_easy">Masyadong madali ang mga puzzle</string>
+    <string name="rv_fb_not_enough_new">Kulang ang mga bagong puzzle</string>
+    <string name="rv_fb_hints">Mga hint</string>
+    <string name="rv_fb_popups">Sobrang daming pop-up</string>
+    <string name="rv_fb_broke">May nasira</string>
+    <string name="rv_fb_other">Iba pa</string>
+    <string name="rv_fb_note_label">May iba pa? (opsyonal)</string>
+</resources>

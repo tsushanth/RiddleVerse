@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Ուղարկել կարծիք</string>
+    <string name="rv_fb_question">Ի՞նչն է քեզ դուր չգալիս</string>
+    <string name="rv_fb_too_hard">Հանելուկները շատ դժվար են</string>
+    <string name="rv_fb_too_easy">Հանելուկները շատ հեշտ են</string>
+    <string name="rv_fb_not_enough_new">Նոր հանելուկները քիչ են</string>
+    <string name="rv_fb_hints">Հուշումներ</string>
+    <string name="rv_fb_popups">Չափազանց շատ թռուցիկ պատուհաններ</string>
+    <string name="rv_fb_broke">Ինչ-որ բան փչացավ</string>
+    <string name="rv_fb_other">Այլ բան</string>
+    <string name="rv_fb_note_label">Ուրիշ բա՞ն կա (ըստ ցանկության)</string>
+</resources>

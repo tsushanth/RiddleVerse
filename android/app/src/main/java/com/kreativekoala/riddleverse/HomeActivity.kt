@@ -2448,6 +2448,15 @@ fun AppFeaturesSection(
                 subtitle = stringResource(R.string.tg_connect_subtitle),
                 onClick = { TelegramPromo.open(appContext, "link", "settings_link") }
             )
+
+            HorizontalDivider(modifier = Modifier.padding(start = 50.dp))
+
+            // Opens "What is not working for you?" (lifecycle/SettingsFeedback.kt); answers go to our server.
+            SettingsRow(
+                icon = Icons.Default.Feedback,
+                title = stringResource(R.string.rv_fb_row_title),
+                onClick = { com.kreativekoala.riddleverse.lifecycle.FeedbackSignals.onSettingsRow(appContext) }
+            )
         }
     }
 }
@@ -2797,6 +2806,7 @@ class HomeActivity : AppCompatActivity() {
                     } else {
                         com.kreativekoala.riddleverse.lifecycle.ReturnCheckInHost()
                     }
+                    com.kreativekoala.riddleverse.lifecycle.SettingsFeedbackHost()
                 }
             }
         }

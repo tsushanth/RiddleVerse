@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Санал хүсэлт илгээх</string>
+    <string name="rv_fb_question">Юу тань таалагдахгүй байна?</string>
+    <string name="rv_fb_too_hard">Тааврууд хэтэрхий хэцүү</string>
+    <string name="rv_fb_too_easy">Тааврууд хэтэрхий амархан</string>
+    <string name="rv_fb_not_enough_new">Шинэ таавар хангалтгүй</string>
+    <string name="rv_fb_hints">Сануулга</string>
+    <string name="rv_fb_popups">Хэт олон попап</string>
+    <string name="rv_fb_broke">Ямар нэг юм эвдэрсэн</string>
+    <string name="rv_fb_other">Өөр зүйл</string>
+    <string name="rv_fb_note_label">Өөр юм байна уу? (заавал биш)</string>
+</resources>

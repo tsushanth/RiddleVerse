@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Αποστολή σχολίων</string>
+    <string name="rv_fb_question">Τι δεν σου αρέσει;</string>
+    <string name="rv_fb_too_hard">Οι γρίφοι είναι πολύ δύσκολοι</string>
+    <string name="rv_fb_too_easy">Οι γρίφοι είναι πολύ εύκολοι</string>
+    <string name="rv_fb_not_enough_new">Δεν υπάρχουν αρκετοί νέοι γρίφοι</string>
+    <string name="rv_fb_hints">Υποδείξεις</string>
+    <string name="rv_fb_popups">Πάρα πολλά αναδυόμενα</string>
+    <string name="rv_fb_broke">Κάτι χάλασε</string>
+    <string name="rv_fb_other">Κάτι άλλο</string>
+    <string name="rv_fb_note_label">Κάτι ακόμα; (προαιρετικό)</string>
+</resources>

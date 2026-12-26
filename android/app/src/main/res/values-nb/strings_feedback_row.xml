@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Send tilbakemelding</string>
+    <string name="rv_fb_question">Hva fungerer ikke for deg?</string>
+    <string name="rv_fb_too_hard">Gåtene er for vanskelige</string>
+    <string name="rv_fb_too_easy">Gåtene er for lette</string>
+    <string name="rv_fb_not_enough_new">For få nye gåter</string>
+    <string name="rv_fb_hints">Hint</string>
+    <string name="rv_fb_popups">For mange popup-vinduer</string>
+    <string name="rv_fb_broke">Noe er ødelagt</string>
+    <string name="rv_fb_other">Noe annet</string>
+    <string name="rv_fb_note_label">Noe mer? (valgfritt)</string>
+</resources>

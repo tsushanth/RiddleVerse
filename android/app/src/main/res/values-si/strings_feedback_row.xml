@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">ප්‍රතිචාර යවන්න</string>
+    <string name="rv_fb_question">ඔබට හරි නොයන්නේ මොකක්ද?</string>
+    <string name="rv_fb_too_hard">ප්‍රහේලිකා ගොඩක් අමාරුයි</string>
+    <string name="rv_fb_too_easy">ප්‍රහේලිකා ගොඩක් ලේසියි</string>
+    <string name="rv_fb_not_enough_new">අලුත් ප්‍රහේලිකා මදි</string>
+    <string name="rv_fb_hints">ඉඟි</string>
+    <string name="rv_fb_popups">පොප්-අප් වැඩියි</string>
+    <string name="rv_fb_broke">මොකක් හරි කැඩුණා</string>
+    <string name="rv_fb_other">වෙන දෙයක්</string>
+    <string name="rv_fb_note_label">තව මොනවා හරි? (අනිවාර්ය නැත)</string>
+</resources>

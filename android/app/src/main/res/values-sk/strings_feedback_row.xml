@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Poslať spätnú väzbu</string>
+    <string name="rv_fb_question">Čo ti nevyhovuje?</string>
+    <string name="rv_fb_too_hard">Hádanky sú príliš ťažké</string>
+    <string name="rv_fb_too_easy">Hádanky sú príliš ľahké</string>
+    <string name="rv_fb_not_enough_new">Málo nových hádaniek</string>
+    <string name="rv_fb_hints">Nápovedy</string>
+    <string name="rv_fb_popups">Príliš veľa vyskakovacích okien</string>
+    <string name="rv_fb_broke">Niečo sa pokazilo</string>
+    <string name="rv_fb_other">Niečo iné</string>
+    <string name="rv_fb_note_label">Ešte niečo? (nepovinné)</string>
+</resources>

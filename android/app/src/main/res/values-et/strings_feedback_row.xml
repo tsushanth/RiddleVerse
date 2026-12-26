@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Saada tagasisidet</string>
+    <string name="rv_fb_question">Mis sulle ei sobi?</string>
+    <string name="rv_fb_too_hard">Mõistatused on liiga rasked</string>
+    <string name="rv_fb_too_easy">Mõistatused on liiga lihtsad</string>
+    <string name="rv_fb_not_enough_new">Liiga vähe uusi mõistatusi</string>
+    <string name="rv_fb_hints">Vihjed</string>
+    <string name="rv_fb_popups">Liiga palju hüpikaknaid</string>
+    <string name="rv_fb_broke">Midagi läks katki</string>
+    <string name="rv_fb_other">Midagi muud</string>
+    <string name="rv_fb_note_label">Veel midagi? (valikuline)</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Bidali iritzia</string>
+    <string name="rv_fb_question">Zer ez zaizu gustatzen?</string>
+    <string name="rv_fb_too_hard">Igarkizunak zailegiak dira</string>
+    <string name="rv_fb_too_easy">Igarkizunak errazegiak dira</string>
+    <string name="rv_fb_not_enough_new">Ez dago igarkizun berri nahikorik</string>
+    <string name="rv_fb_hints">Pistak</string>
+    <string name="rv_fb_popups">Leiho gainerakor gehiegi</string>
+    <string name="rv_fb_broke">Zerbait hautsi da</string>
+    <string name="rv_fb_other">Beste zerbait</string>
+    <string name="rv_fb_note_label">Beste ezer? (aukerakoa)</string>
+</resources>

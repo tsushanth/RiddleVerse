@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Stuur terugvoer</string>
+    <string name="rv_fb_question">Wat werk nie vir jou nie?</string>
+    <string name="rv_fb_too_hard">Raaisels is te moeilik</string>
+    <string name="rv_fb_too_easy">Raaisels is te maklik</string>
+    <string name="rv_fb_not_enough_new">Nie genoeg nuwe raaisels nie</string>
+    <string name="rv_fb_hints">Wenke</string>
+    <string name="rv_fb_popups">Te veel opspringers</string>
+    <string name="rv_fb_broke">Iets het gebreek</string>
+    <string name="rv_fb_other">Iets anders</string>
+    <string name="rv_fb_note_label">Nog iets? (opsioneel)</string>
+</resources>

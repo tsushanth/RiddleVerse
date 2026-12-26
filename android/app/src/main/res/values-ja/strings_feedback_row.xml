@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">フィードバックを送る</string>
+    <string name="rv_fb_question">どこが合わないですか？</string>
+    <string name="rv_fb_too_hard">パズルが難しすぎる</string>
+    <string name="rv_fb_too_easy">パズルが簡単すぎる</string>
+    <string name="rv_fb_not_enough_new">新しいパズルが少ない</string>
+    <string name="rv_fb_hints">ヒント</string>
+    <string name="rv_fb_popups">ポップアップが多すぎる</string>
+    <string name="rv_fb_broke">不具合がある</string>
+    <string name="rv_fb_other">その他</string>
+    <string name="rv_fb_note_label">ほかに何かあれば（任意）</string>
+</resources>

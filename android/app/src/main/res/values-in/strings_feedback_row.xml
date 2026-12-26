@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
+<resources>
+    <string name="rv_fb_row_title">Kirim masukan</string>
+    <string name="rv_fb_question">Apa yang kurang cocok buatmu?</string>
+    <string name="rv_fb_too_hard">Teka-tekinya terlalu sulit</string>
+    <string name="rv_fb_too_easy">Teka-tekinya terlalu mudah</string>
+    <string name="rv_fb_not_enough_new">Kurang banyak teka-teki baru</string>
+    <string name="rv_fb_hints">Petunjuk</string>
+    <string name="rv_fb_popups">Terlalu banyak pop-up</string>
+    <string name="rv_fb_broke">Ada yang rusak</string>
+    <string name="rv_fb_other">Lainnya</string>
+    <string name="rv_fb_note_label">Ada lagi? (opsional)</string>
+</resources>
