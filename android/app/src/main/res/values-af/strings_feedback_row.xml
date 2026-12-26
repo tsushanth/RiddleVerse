@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Stuur terugvoer</string>
     <string name="rv_fb_question">Wat werk nie vir jou nie?</string>
     <string name="rv_fb_too_hard">Raaisels is te moeilik</string>
     <string name="rv_fb_too_easy">Raaisels is te maklik</string>

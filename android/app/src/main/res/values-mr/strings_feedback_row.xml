@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">अभिप्राय पाठवा</string>
     <string name="rv_fb_question">तुम्हाला काय आवडत नाहीये?</string>
     <string name="rv_fb_too_hard">कोडी खूप अवघड आहेत</string>
     <string name="rv_fb_too_easy">कोडी खूप सोपी आहेत</string>

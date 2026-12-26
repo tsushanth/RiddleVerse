@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">ส่งความคิดเห็น</string>
     <string name="rv_fb_question">อะไรที่ยังไม่โอเคสำหรับคุณ?</string>
     <string name="rv_fb_too_hard">ปริศนายากเกินไป</string>
     <string name="rv_fb_too_easy">ปริศนาง่ายเกินไป</string>

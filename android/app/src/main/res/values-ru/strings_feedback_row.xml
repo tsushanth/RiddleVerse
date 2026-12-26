@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Отправить отзыв</string>
     <string name="rv_fb_question">Что вам не нравится?</string>
     <string name="rv_fb_too_hard">Головоломки слишком сложные</string>
     <string name="rv_fb_too_easy">Головоломки слишком лёгкие</string>

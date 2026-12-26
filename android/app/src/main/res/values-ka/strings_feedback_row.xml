@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">გამოხმაურების გაგზავნა</string>
     <string name="rv_fb_question">რა არ მოგწონს?</string>
     <string name="rv_fb_too_hard">თავსატეხები ძალიან რთულია</string>
     <string name="rv_fb_too_easy">თავსატეხები ძალიან მარტივია</string>

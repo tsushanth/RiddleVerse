@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Испрати повратни информации</string>
     <string name="rv_fb_question">Што не ти одговара?</string>
     <string name="rv_fb_too_hard">Загатките се претешки</string>
     <string name="rv_fb_too_easy">Загатките се прелесни</string>

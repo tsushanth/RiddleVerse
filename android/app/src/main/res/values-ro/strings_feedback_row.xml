@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings "Send feedback" row and its question (lifecycle/SettingsFeedback.kt). -->
 <resources>
-    <string name="rv_fb_row_title">Trimite feedback</string>
     <string name="rv_fb_question">Ce nu-ți place?</string>
     <string name="rv_fb_too_hard">Ghicitorile sunt prea grele</string>
     <string name="rv_fb_too_easy">Ghicitorile sunt prea ușoare</string>
